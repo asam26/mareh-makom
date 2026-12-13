@@ -136,8 +136,39 @@ main.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:
 #collectBox p{margin:0;flex:1 1 220px;font-size:14px}
 #list{list-style:none;margin:0;padding:0}
 #list li{border-top:1px solid var(--line)}
-#list li button{display:block;width:100%;text-align:start;border:0;background:none;padding:14px 4px;min-height:44px}
-#list li button:hover,#list li.on button{background:var(--soft)}
+#list .open{display:block;width:100%;text-align:start;border:0;background:none;padding:14px 4px 8px;min-height:44px}
+#list .open:hover,#list li.on .open{background:var(--soft)}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:0 4px 12px}
+.tagrow button,.vtag button{min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:13px}
+button[data-t=rel][aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+button[data-t=tan][aria-pressed=true]{background:light-dark(#fde7c4,#5a4218);border-color:#c98a1b}
+button[data-t=irr][aria-pressed=true]{background:light-dark(#e4e6eb,#2c3242);border-color:var(--mute);text-decoration:line-through}
+.notep{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+li.t-irr .open{opacity:.55}
+li.t-rel{box-shadow:inset 3px 0 var(--band)}
+.vbar2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.seg2{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg2 button{min-height:40px;padding:6px 14px;border:0;background:var(--bg)}
+.seg2 button[aria-pressed=true]{background:var(--band);color:#fff;font-weight:600}
+.vbar2 select{min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+.vbar2 .btn{min-height:40px;padding:6px 12px;font-size:14px}
+#tagSum{font-size:13px;color:var(--mute);flex:1 1 100%}
+#list li.kw{border-top:1px solid var(--line)}
+#list .kwrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:8px;align-items:baseline;width:100%;border:0;background:none;padding:9px 4px;text-align:start;min-height:44px}
+#list .kwrow:hover,#list li.on .kwrow{background:var(--soft)}
+.kpre,.kpost{display:flex;overflow:hidden;white-space:nowrap}
+.kpre{justify-content:flex-end}
+.kkey{font-weight:700;color:var(--acc);white-space:nowrap}
+.kwrow[dir=rtl]{font-family:var(--he);font-size:19px}
+.kref{grid-column:1/-1;font-size:12.5px;color:var(--mute);font-family:"Public Sans",system-ui,sans-serif;text-align:center}
+#tlBox{margin:6px 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
+#tlBox h3{font-size:15px;margin:0}
+.tlhead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:6px}
+#tlMsg{font-size:13px;color:var(--mute)}
+#tl{display:grid;gap:4px}
+#tl .bar.on i{background:var(--acc)}
+#tl .bar.zero em{opacity:.5}
+#tl .gap span{color:var(--mute);font-style:italic}
 .ref{font-weight:700;margin-right:8px}
 .heref{font-family:var(--he);color:var(--mute)}
 .path{display:block;font-size:13px;color:var(--mute);margin:2px 0 6px}
@@ -167,6 +198,21 @@ main.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:
    <button class="btn pri" id="collectBtn" type="button">Collect every hit</button>
    <button class="btn" id="copyBtn" type="button">Copy list</button>
    <button class="btn" id="csvBtn" type="button">Download CSV</button>
+  </div>
+  <div id="tlBox" hidden>
+   <div class="tlhead"><h3>When it appears, by century</h3><button class="btn" id="tlBtn" type="button">Build timeline</button></div>
+   <div id="tlMsg"></div>
+   <div id="tl"></div>
+  </div>
+  <div class="vbar2" id="vbar2" hidden>
+   <div class="seg2" role="group" aria-label="Result layout"><button type="button" data-view="list">List</button><button type="button" data-view="kwic">Concordance</button></div>
+   <label class="small" for="tf">Show</label>
+   <select id="tf"><option value="all">All passages</option><option value="none">Untagged</option><option value="rel">Relevant</option><option value="tan">Tangential</option><option value="irr">Irrelevant</option></select>
+   <button class="btn" id="methodBtn" type="button">Method note</button>
+   <button class="btn" id="saveBtn" type="button">Save project</button>
+   <button class="btn" id="openBtn" type="button">Open project</button>
+   <input type="file" id="openFile" accept=".json,application/json" hidden>
+   <div id="tagSum"></div>
   </div>
   <ol id="list"></ol>
   <div class="pager">
@@ -198,6 +244,9 @@ main.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:
 .about dt{font-weight:600;font-size:13px;color:var(--mute);margin-top:6px}
 .about dd{margin:0}
 .vempty{color:var(--mute);padding:40px 8px;text-align:center}
+.vtag{padding:10px 16px;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.tagbtns{display:flex;gap:6px;flex-wrap:wrap}
+#vNote{width:100%;min-height:52px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;resize:vertical}
 .vempty b{display:block;font:700 64px/1 var(--he);color:var(--line);margin-bottom:12px}
 </style>
  <aside id="viewer" aria-label="Passage viewer">
@@ -210,6 +259,11 @@ main.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:
    <button class="btn" id="vAbout" type="button">About this text</button>
    <button class="btn" id="vCopy" type="button">Copy text</button>
    <a class="btn" id="vOpen" href="https://www.sefaria.org" target="_blank" rel="noopener">Open on Sefaria ↗</a>
+  </div>
+  <div class="vtag" id="vtag" hidden>
+   <div class="tagbtns"><button type="button" data-t="rel">Relevant</button><button type="button" data-t="tan">Tangential</button><button type="button" data-t="irr">Irrelevant</button></div>
+   <label for="vNote" class="small muted">Your note on this passage</label>
+   <textarea id="vNote" rows="2" placeholder="Why it matters, how it uses the term, follow-ups…"></textarea>
   </div>
   <div id="vbody"><div class="vempty"><b>ספר</b>Choose a result to read it here, with your search words marked.</div></div>
  </aside>
@@ -225,6 +279,15 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 .drow{display:flex;gap:8px;justify-content:end;margin-top:18px}
 </style>
 <footer><div class="wrap">Mareh Makom is an independent research tool, not affiliated with or endorsed by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.</div></footer>
+
+<dialog id="methodDlg">
+ <form method="dialog">
+  <h2>Method note</h2>
+  <p class="muted small">Paste this into a footnote or methods section so others can repeat the search.</p>
+  <textarea id="methodText" rows="9" readonly style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:15px;line-height:1.5"></textarea>
+  <div class="drow"><button class="btn" value="close" type="submit">Close</button><button class="btn pri" id="methodCopy" type="button">Copy note</button></div>
+ </form>
+</dialog>
 
 <dialog id="conn">
  <form method="dialog" id="connForm">
@@ -243,14 +306,18 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const HEB=/[֐-׿]/;
 const DEF='https://www.sefaria.org';
 const MAXR=10000;
+const TAGS={rel:'Relevant',tan:'Tangential',irr:'Irrelevant'};
 const store={get(k,d){try{const v=localStorage.getItem('sfs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sfs.'+k,JSON.stringify(v))}catch(e){}}};
-const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:store.get('lang','all'),rank:store.get('rank','score'),filters:store.get('filters',[]),q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null};
+const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:store.get('lang','all'),rank:store.get('rank','score'),filters:store.get('filters',[]),view:store.get('view','list'),tags:store.get('tags',{}),dates:store.get('dates',{}),tf:'all',cent:null,tl:null,tlBusy:false,tlStop:false,q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
 
 const norm=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/[֑-ׇ]/g,'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
 const fragHtml=f=>esc(String(f||'').replace(/<(?!\/?b>)[^>]*>/g,'')).replace(/&lt;b&gt;/g,'<mark>').replace(/&lt;\/b&gt;/g,'</mark>');
+const plain=f=>String(f||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
 const dirOf=s=>HEB.test(s)?'rtl':'ltr';
 const url=p=>S.base.replace(/\/+$/,'')+p;
 const status=t=>{$('#status').textContent=t};
+const sleep=ms=>new Promise(ok=>setTimeout(ok,ms));
+const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 
 async function api(path,body){
  const u=url(path);
@@ -267,10 +334,14 @@ function netErr(e){
  return 'Search failed: '+e.message;
 }
 
-function body(start,size){
+function settings(){
  const heb=HEB.test(S.q);let field='exact',slop=0;
  if(S.mode==='tolerant'){field=heb?'naive_lemmatizer':'exact';slop=10}
  else if(S.mode==='custom'){field=(S.match==='lemma'&&heb)?'naive_lemmatizer':'exact';slop=S.flow==='near'?Math.max(1,+S.slop||10):0}
+ return{field,slop};
+}
+function body(start,size){
+ const{field,slop}=settings();
  const b={query:S.q,type:'text',field,slop,start,size,filters:S.filters,filter_fields:S.filters.map(()=>'path'),aggs:['path']};
  if(S.rank==='score'){b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04}
  else{b.sort_method='sort';b.sort_fields=S.rank==='order'?['order']:['comp_date','order'];b.sort_reverse=S.rank==='dateRev'}
@@ -280,27 +351,81 @@ function parse(d){
  const h=d.hits||{};
  const total=typeof h.total==='number'?h.total:(h.total&&h.total.value)||0;
  const rows=(h.hits||[]).map(x=>{const s=x._source||{};const hl=x.highlight||{};const arr=hl.naive_lemmatizer||hl.exact||Object.values(hl)[0]||[];
-  return{ref:s.ref||x._id,he:s.heRef||'',path:s.path||(s.categories||[]).join('/'),ver:s.version||'',lang:s.lang||'',frag:arr.join(' … ')}});
+  return{ref:s.ref||x._id,he:s.heRef||'',path:s.path||(s.categories||[]).join('/'),ver:s.version||'',lang:s.lang||'',date:s.comp_date,frag:arr.join(' … ')}});
  const buckets=(d.aggregations&&d.aggregations.path&&d.aggregations.path.buckets)||[];
  return{total,rows,buckets};
 }
 function merge(map,r){
  const k=r.ref;const v={ver:r.ver,lang:r.lang};
- if(map.has(k)){const m=map.get(k);if(!m.vers.some(x=>x.ver===v.ver))m.vers.push(v);if(!HEB.test(m.frag)&&HEB.test(r.frag)&&S.lang!=='en')m.frag=r.frag}
+ if(map.has(k)){const m=map.get(k);if(!m.vers.some(x=>x.ver===v.ver))m.vers.push(v);if(!HEB.test(m.frag)&&HEB.test(r.frag)&&S.lang!=='en')m.frag=r.frag;if(m.date==null&&r.date!=null)m.date=r.date}
  else map.set(k,{...r,vers:[v]});
 }
 const dedupe=rows=>{const m=new Map();rows.forEach(r=>merge(m,r));return[...m.values()]};
 const langOk=r=>S.lang==='all'||r.vers.some(v=>v.lang===S.lang);
+const tagOf=ref=>(S.tags[ref]&&S.tags[ref].t)||'';
+const noteOf=ref=>(S.tags[ref]&&S.tags[ref].n)||'';
+const tagOk=r=>S.tf==='all'||(S.tf==='none'?!tagOf(r.ref):tagOf(r.ref)===S.tf);
+const centOk=r=>S.cent===null||centKey(rowYear(r))===S.cent;
+const visible=rows=>rows.filter(r=>langOk(r)&&tagOk(r)&&centOk(r));
 
+/* ---------- dates & timeline ---------- */
+const validYear=y=>{y=Number(y);return y!==0&&isFinite(y)&&y>-3500&&y<2100?y:null};
+const bookOf=r=>{const p=String(r.path||'').split('/').filter(Boolean);return p.length?p[p.length-1]:String(r.ref).replace(/\s+[\d:a-b.\-]+$/,'')};
+const rowYear=r=>{const y=validYear(r.date);if(y!==null)return y;const d=S.dates[bookOf(r)];return d==null?null:validYear(d)};
+function centKey(y){if(y===null||y===undefined)return 'u';return y>0?Math.floor((y-1)/100):-(Math.floor((-y-1)/100)+1)}
+function ord(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
+function centLabel(k){return k>=0?ord(k+1)+' c. CE':ord(-k)+' c. BCE'}
+async function buildTimeline(){
+ if(S.tlBusy){S.tlStop=true;return}
+ const rows=S.collected||S.rows;if(!rows.length)return;
+ S.tlBusy=true;S.tlStop=false;$('#tlBtn').textContent='Stop';
+ const need=[...new Set(rows.filter(r=>validYear(r.date)===null).map(bookOf))].filter(t=>!(t in S.dates));
+ let i=0;
+ for(const t of need){
+  if(S.tlStop)break;
+  i++;$('#tlMsg').textContent=`Looking up composition dates: ${i} of ${need.length} books…`;
+  try{const d=await api('/api/v2/raw/index/'+encodeURIComponent(t.replace(/ /g,'_')));
+   const c=Array.isArray(d.compDate)?d.compDate:[d.compDate];S.dates[t]=validYear(c.find(x=>validYear(x)!==null))}
+  catch(e){if(e instanceof TypeError){$('#tlMsg').textContent=netErr(e);break}S.dates[t]=null}
+  if(i%25===0)store.set('dates',S.dates);
+  await sleep(150);
+ }
+ store.set('dates',S.dates);
+ S.tlBusy=false;S.tlStop=false;$('#tlBtn').textContent='Rebuild timeline';
+ S.tl=true;renderTimeline();
+}
+function renderTimeline(){
+ const box=$('#tlBox');box.hidden=!S.q&&!S.collected;
+ if(!S.tl){$('#tl').innerHTML='';if(!S.tlBusy)$('#tlMsg').textContent=S.collected?'Chart every collected passage by the century its book was composed.':'Charts this page of results. Collect every hit first for the full picture.';return}
+ const rows=(S.collected||S.rows).filter(langOk);
+ const counts=new Map();let und=0;
+ rows.forEach(r=>{const k=centKey(rowYear(r));if(k==='u')und++;else counts.set(k,(counts.get(k)||0)+1)});
+ const keys=[...counts.keys()];
+ if(!keys.length){$('#tl').innerHTML='';$('#tlMsg').textContent='No composition dates found for these passages.';return}
+ const lo=Math.min(...keys),hi=Math.max(...keys),max=Math.max(...counts.values(),und);
+ const out=[];
+ for(let k=lo;k<=hi;k++){
+  const n=counts.get(k)||0;
+  if(!n){let e=k;while(e+1<=hi&&!counts.get(e+1))e++;
+   if(e-k>=2){out.push(`<div class="bar zero gap"><span>${esc(centLabel(k))} – ${esc(centLabel(e))}</span><i style="width:0"></i><em>0</em></div>`);k=e;continue}}
+  out.push(`<button class="bar${S.cent===k?' on':''}${n?'':' zero'}" type="button" data-c="${k}" title="Show only ${esc(centLabel(k))}"><span>${esc(centLabel(k))}</span><i style="width:${n?Math.max(1.5,n/max*100).toFixed(1):0}%"></i><em>${n.toLocaleString()}</em></button>`)}
+ if(und)out.push(`<button class="bar${S.cent==='u'?' on':''}" type="button" data-c="u"><span>Undated</span><i style="width:${Math.max(1.5,und/max*100).toFixed(1)}%;background:var(--mute)"></i><em>${und.toLocaleString()}</em></button>`);
+ $('#tl').innerHTML=out.join('');
+ const dated=rows.length-und;
+ $('#tlMsg').textContent=(S.collected?'':'This page only. ')+`${dated.toLocaleString()} of ${rows.length.toLocaleString()} passages dated by their book's composition date. `+(S.cent!==null?`Showing ${S.cent==='u'?'undated passages':centLabel(S.cent)} only; click it again to clear.`:'Click a century to list only its passages.');
+}
+
+/* ---------- search ---------- */
 async function search(page=0){
  S.q=$('#q').value.trim();if(!S.q)return;
  S.page=page;S.collected=null;S.stop=true;
+ if(page===0){S.tl=null;S.cent=null;S.searchedAt=today()}
  try{history.replaceState(null,'','#'+new URLSearchParams({q:S.q}))}catch(e){}
  status('Searching…');
  try{
   const d=parse(await api('/api/search-wrapper',body(page*S.size,S.size)));
   S.total=d.total;S.rows=dedupe(d.rows);if(page===0||d.buckets.length)S.buckets=d.buckets;
-  status(modeText());render();
+  status(modeText());render();if(S.tl)renderTimeline();
  }catch(e){status(netErr(e));S.rows=[];S.total=0;S.buckets=[];render()}
 }
 function modeText(){
@@ -308,6 +433,12 @@ function modeText(){
  if(S.mode==='exact')return 'Exact: the words exactly as written, in this order.';
  if(S.mode==='tolerant')return heb?'Tolerant: ignores vowels and prefixes, allows spelling variants, words within 10 of each other in any order.':'Tolerant: words within 10 of each other in any order. Vowel and prefix matching applies to Hebrew queries only.';
  return 'Custom settings from Search options.';
+}
+function methodSummary(){
+ const heb=HEB.test(S.q);const{field,slop}=settings();
+ const match=field==='naive_lemmatizer'?'ignoring vowels and prefixes and allowing spelling variants':'matching the words exactly as written';
+ const order=slop?`with the words within ${slop} words of each other, in any order`:'as a phrase, in order';
+ return S.q.trim().split(/\s+/).length>1?`${match}, ${order}`:match;
 }
 
 function renderDist(){
@@ -319,25 +450,43 @@ function renderDist(){
  const bar=(key,label,n,m)=>`<button class="bar" type="button" data-path="${esc(key)}" title="Limit to ${esc(key)}"><span>${esc(label)}</span><i style="width:${Math.max(2,n/m*100).toFixed(1)}%"></i><em>${n.toLocaleString()}</em></button>`;
  el.innerHTML='<h3>Where it surfaces, by corpus</h3>'+cats.map(([k,n])=>bar(k,k,n,m1)).join('')+'<h3>Busiest books</h3>'+books.map(b=>bar(b.key,b.key.split('/').pop(),b.doc_count,m2)).join('')+'<p class="muted small" style="margin:4px 0 0">Counts are hits across all versions. Click a bar to limit the search to it.</p>';
 }
+function tagSummary(){
+ const rows=(S.collected||S.rows);const c={rel:0,tan:0,irr:0};let n=0;
+ rows.forEach(r=>{const t=tagOf(r.ref);if(t){c[t]++;n++}});
+ $('#tagSum').textContent=n?`Tagged in this set: ${c.rel} relevant · ${c.tan} tangential · ${c.irr} irrelevant · ${(rows.length-n).toLocaleString()} untagged`:'Tag passages as you read them. Tags and notes stay in this browser; Save project to keep or share them.';
+}
+function kwic(r){
+ const f=String(r.frag||'').replace(/<(?!\/?b>)[^>]*>/g,'');
+ const a=f.indexOf('<b>'),z=f.lastIndexOf('</b>');
+ if(a<0||z<0)return{pre:'',key:plain(f).slice(0,40),post:''};
+ const pre=plain(f.slice(0,a)),key=plain(f.slice(a,z+4)),post=plain(f.slice(z+4));
+ return{pre:pre.length>70?'…'+pre.slice(-70):pre,key:key.length>60?key.slice(0,60)+'…':key,post:post.length>70?post.slice(0,70)+'…':post};
+}
 function render(){
  $('#count').textContent=S.q?S.total.toLocaleString()+' hits':'';
  $('#countNote').textContent=S.q?(S.total>MAXR?'Sefaria returns up to 10,000 hits per query; narrow the corpus to see the rest.':'Each hit is one segment in one version; the list merges versions of the same passage.'):'';
  renderDist();
- const box=$('#collectBox');box.hidden=!S.q||!S.total;
+ const has=!!(S.q&&(S.total||S.collected));
+ $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;$('#tlBox').hidden=!has;
  const col=S.collected;
  $('#collectMsg').textContent=col?`Collected ${col.length.toLocaleString()} unique passages from ${Math.min(S.total,MAXR).toLocaleString()} hits. Copy or download the full list.`:`Showing one page. Collect every hit for a complete list of passages you can export.`;
  $('#collectBtn').textContent=S.busy?'Stop':'Collect every hit';
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
+ $('#tf').value=S.tf;
  let rows,pages,page;
- if(col){const f=col.filter(langOk);pages=Math.max(1,Math.ceil(f.length/100));page=S.cpage;rows=f.slice(page*100,page*100+100)}
- else{rows=S.rows.filter(langOk);pages=Math.max(1,Math.ceil(Math.min(S.total,MAXR)/S.size));page=S.page}
+ if(col){const f=visible(col);pages=Math.max(1,Math.ceil(f.length/100));S.cpage=Math.min(S.cpage,pages-1);page=S.cpage;rows=f.slice(page*100,page*100+100)}
+ else{rows=visible(S.rows);pages=Math.max(1,Math.ceil(Math.min(S.total,MAXR)/S.size));page=S.page}
  const list=$('#list');
  if(!S.q){list.innerHTML='<li class="empty">Enter a word or phrase to search the library.</li>'}
- else if(!rows.length){list.innerHTML='<li class="empty">No passages on this page match. Try Tolerant mode, a different spelling, or a wider corpus.</li>'}
- else list.innerHTML=rows.map((r,i)=>{const p=r.path.split('/');p.pop();const fd=dirOf(r.frag);
-  return `<li class="${S.sel===r.ref?'on':''}"><button type="button" data-i="${i}"><span class="ref">${esc(r.ref)}</span><span class="heref" dir="rtl">${esc(r.he)}</span><span class="path">${esc(p.join(' › '))}</span><span class="frag" dir="${fd}">${fragHtml(r.frag)}</span><span class="vers">${esc(r.vers.map(v=>v.ver+(v.lang?' ['+v.lang+']':'')).join(' · '))}</span></button></li>`}).join('');
+ else if(!rows.length){list.innerHTML='<li class="empty">'+(S.tf!=='all'||S.cent!==null?'No passages here match the current tag or century filter.':'No passages on this page match. Try Tolerant mode, a different spelling, or a wider corpus.')+'</li>'}
+ else if(S.view==='kwic')list.innerHTML=rows.map((r,i)=>{const k=kwic(r);const d=dirOf(r.frag);const t=tagOf(r.ref);
+  return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${esc(r.ref)}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button></li>`}).join('');
+ else list.innerHTML=rows.map((r,i)=>{const p=r.path.split('/');p.pop();const fd=dirOf(r.frag);const t=tagOf(r.ref);const n=noteOf(r.ref);
+  return `<li class="${S.sel===r.ref?'on':''}${t?' t-'+t:''}"><button type="button" class="open" data-i="${i}"><span class="ref">${esc(r.ref)}</span><span class="heref" dir="rtl">${esc(r.he)}</span><span class="path">${esc(p.join(' › '))}</span><span class="frag" dir="${fd}">${fragHtml(r.frag)}</span><span class="vers">${esc(r.vers.map(v=>v.ver+(v.lang?' ['+v.lang+']':'')).join(' · '))}</span></button><div class="tagrow">${Object.entries(TAGS).map(([k,l])=>`<button type="button" data-t="${k}" data-i="${i}" aria-pressed="${t===k}">${l}</button>`).join('')}${n?`<span class="notep">Note: ${esc(n)}</span>`:''}</div></li>`}).join('');
  list._rows=rows;
  $('#pageInfo').textContent=S.q?`Page ${page+1} of ${pages.toLocaleString()}`:'';
  $('#prev').disabled=!S.q||page<=0;$('#next').disabled=!S.q||page>=pages-1;
+ tagSummary();
 }
 
 async function collect(){
@@ -349,23 +498,87 @@ async function collect(){
    status(`Collecting… ${start.toLocaleString()} of ${max.toLocaleString()} hits`);
    const d=parse(await api('/api/search-wrapper',body(start,100)));
    if(!d.rows.length)break;d.rows.forEach(r=>merge(map,r));start+=100;
-   if(start<max)await new Promise(ok=>setTimeout(ok,400));
+   if(start<max)await sleep(400);
   }
   S.collected=[...map.values()];S.cpage=0;
   status(S.stop?`Stopped at ${start.toLocaleString()} hits.`:`Collected all ${Math.min(start,max).toLocaleString()} hits.`);
  }catch(e){status(netErr(e));if(map.size){S.collected=[...map.values()];S.cpage=0}}
- S.busy=false;S.stop=false;render();
+ S.busy=false;S.stop=false;
+ if(S.tl)S.tl=null;
+ render();renderTimeline();
 }
-const plain=f=>String(f||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
-function exportRows(){return(S.collected||S.rows).filter(langOk)}
+function exportRows(){return visible(S.collected||S.rows)}
 function toTable(sep){
  const q=v=>{v=String(v??'');return sep===','?'"'+v.replace(/"/g,'""')+'"':v.replace(/[\t\n]/g,' ')};
- const head=['Ref','Hebrew ref','Category path','Versions','Snippet','Link'];
- return[head,...exportRows().map(r=>[r.ref,r.he,r.path,r.vers.map(v=>v.ver).join('; '),plain(r.frag),sUrl(r.ref)])].map(a=>a.map(q).join(sep)).join('\n');
+ const head=['Ref','Hebrew ref','Category path','Composed (year)','Tag','Note','Versions','Snippet','Link'];
+ return[head,...exportRows().map(r=>[r.ref,r.he,r.path,rowYear(r)??'',TAGS[tagOf(r.ref)]||'',noteOf(r.ref),r.vers.map(v=>v.ver).join('; '),plain(r.frag),sUrl(r.ref)])].map(a=>a.map(q).join(sep)).join('\n');
 }
 const sUrl=ref=>'https://www.sefaria.org/'+encodeURI(String(ref).replace(/:/g,'.').replace(/ /g,'_'));
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+const slug=()=>(norm(S.q).slice(0,40)||'search');
 
-/* viewer */
+/* ---------- tags ---------- */
+function setTag(ref,t){
+ const cur=S.tags[ref]||{};
+ cur.t=cur.t===t?'':t;
+ if(!cur.t&&!cur.n)delete S.tags[ref];else S.tags[ref]=cur;
+ store.set('tags',S.tags);
+}
+function setNote(ref,n){
+ const cur=S.tags[ref]||{};cur.n=n.trim();
+ if(!cur.t&&!cur.n)delete S.tags[ref];else S.tags[ref]=cur;
+ store.set('tags',S.tags);
+}
+function syncViewerTags(){
+ if(!S.cur)return;const t=tagOf(S.cur.r.ref);
+ document.querySelectorAll('#vtag [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+}
+
+/* ---------- method note & projects ---------- */
+function methodNote(){
+ const site=location.origin+location.pathname;
+ const link=site+'#'+new URLSearchParams({q:S.q});
+ const corpus=S.filters.length?'limited to '+S.filters.map(f=>f.split('/').join(' › ')).join('; '):'across the whole Sefaria library';
+ const lang=S.lang==='all'?'':` Only ${S.lang==='he'?'Hebrew and Aramaic':'English'} versions were counted.`;
+ const rows=S.collected||S.rows;const c={rel:0,tan:0,irr:0};rows.forEach(r=>{const t=tagOf(r.ref);if(t)c[t]++});
+ const tagged=c.rel+c.tan+c.irr;
+ let t=`Sources were located with Mareh Makom (${site}), which queries the Sefaria library through its public API, on ${S.searchedAt||today()}. The search for "${S.q}" ran ${corpus}, ${methodSummary()}.${lang} It returned ${S.total.toLocaleString()} hits across all text versions`;
+ t+=S.collected?`, merged into ${S.collected.length.toLocaleString()} unique passages${S.total>MAXR?' (Sefaria returns at most 10,000 hits per query)':''}.`:'.';
+ const pl=n=>n===1?'1 passage was':n+' passages were';
+ if(tagged)t+=` On review, ${pl(c.rel)} judged relevant, ${c.tan} tangential and ${c.irr} irrelevant.`;
+ t+=` Search link: ${link}`;
+ return t;
+}
+function saveProject(){
+ const rows=S.collected||S.rows;
+ const tags={};rows.forEach(r=>{if(S.tags[r.ref])tags[r.ref]=S.tags[r.ref]});
+ const p={app:'mareh-makom',version:1,saved:new Date().toISOString(),searchedAt:S.searchedAt,query:S.q,settings:{mode:S.mode,match:S.match,flow:S.flow,slop:S.slop,lang:S.lang,rank:S.rank,filters:S.filters},total:S.total,collected:!!S.collected,rows,tags,dates:S.dates};
+ download('mareh-makom-'+slug()+'.json',JSON.stringify(p,null,1),'application/json');
+}
+async function openProject(file){
+ try{
+  const txt=file.text?await file.text():await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=()=>no(fr.error);fr.readAsText(file)});
+  const p=JSON.parse(txt);
+  if(!p||p.app!=='mareh-makom'||!Array.isArray(p.rows))throw new Error('not a Mareh Makom project file');
+  const st=p.settings||{};
+  ['mode','match','flow','lang','rank'].forEach(k=>{if(typeof st[k]==='string'){S[k]=st[k];store.set(k,st[k])}});
+  if(Number.isFinite(+st.slop))S.slop=+st.slop;
+  S.filters=Array.isArray(st.filters)?st.filters.filter(x=>typeof x==='string'):[];store.set('filters',S.filters);
+  const str=v=>typeof v==='string'?v:String(v??'');
+  const rows=p.rows.filter(r=>r&&typeof r.ref==='string').map(r=>({ref:r.ref,he:str(r.he),path:str(r.path),ver:str(r.ver),lang:str(r.lang),date:r.date,frag:str(r.frag),vers:Array.isArray(r.vers)?r.vers.map(v=>({ver:str(v&&v.ver),lang:str(v&&v.lang)})):[]}));
+  if(p.tags&&typeof p.tags==='object')for(const[k,v]of Object.entries(p.tags)){if(v&&typeof v==='object')S.tags[k]={t:TAGS[v.t]?v.t:'',n:str(v.n)}}
+  store.set('tags',S.tags);
+  if(p.dates&&typeof p.dates==='object')for(const[k,v]of Object.entries(p.dates)){if(!(k in S.dates))S.dates[k]=validYear(v)}
+  store.set('dates',S.dates);
+  S.q=str(p.query);$('#q').value=S.q;$('#q').dir=dirOf(S.q);S.total=+p.total||rows.length;S.searchedAt=str(p.searchedAt)||null;
+  S.collected=rows;S.rows=rows.slice(0,50);S.cpage=0;S.page=0;S.buckets=[];S.tl=null;S.cent=null;S.tf='all';
+  setMode(S.mode);syncOpts();chips();
+  status(`Opened project: "${S.q}", ${rows.length.toLocaleString()} passages, saved ${str(p.saved).slice(0,10)}.`);
+  render();renderTimeline();
+ }catch(e){status('Could not open that file: '+e.message)}
+}
+
+/* ---------- viewer ---------- */
 const flat=t=>Array.isArray(t)?t.flat(Infinity).filter(x=>x!=null&&x!=='').join(' '):String(t||'');
 function markSet(r){const s=new Set();String(r.frag||'').replace(/<b>(.*?)<\/b>/g,(m,w)=>{w.split(/\s+/).forEach(x=>{const n=norm(x);if(n)s.add(n)});return m});S.q.split(/\s+/).forEach(x=>{const n=norm(x);if(n)s.add(n)});return s}
 function markText(t,set){return String(t).replace(/<[^>]*>/g,'').split(/(\s+)/).map(tok=>{const n=norm(tok);const hit=n&&(set.has(n)||(HEB.test(n)&&n.length>2&&(set.has(n.slice(1))||set.has(n.slice(2)))));return hit?'<mark>'+esc(tok)+'</mark>':esc(tok)}).join('')}
@@ -373,10 +586,12 @@ function showViewer(){$('#viewer').classList.add('open')}
 async function openRef(r){
  S.sel=r.ref;render();showViewer();
  $('#vRef').textContent=r.ref;$('#vHe').textContent=r.he;$('#vbar').hidden=false;$('#vOpen').href=sUrl(r.ref);
+ S.cur={r,d:{},set:markSet(r)};
+ $('#vtag').hidden=false;$('#vNote').value=noteOf(r.ref);syncViewerTags();
  const vb=$('#vbody');vb.innerHTML='<p class="muted">Loading passage…</p>';
  try{
   const d=await api('/api/v3/texts/'+encodeURIComponent(r.ref)+'?version=primary&version=translation&return_format=text_only');
-  S.cur={r,d,set:markSet(r)};
+  if(S.cur.r!==r)return;S.cur.d=d;
   const vs=(d.versions||[]).filter(v=>flat(v.text));
   vb.innerHTML=vs.length?vs.map(v=>{const t=flat(v.text);const dir=v.direction||(v.language==='he'||HEB.test(t)?'rtl':'ltr');return`<div class="ver"><h3>${esc(v.versionTitle||'')}${v.language?' · '+esc(v.language):''}</h3><div dir="${dir}">${markText(t,S.cur.set)}</div></div>`}).join(''):'<p class="muted">No text returned for this reference.</p>';
  }catch(e){vb.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>'}
@@ -396,7 +611,7 @@ async function showSection(){
 }
 async function showAbout(){
  const c=S.cur;if(!c)return;
- const title=c.d.indexTitle||c.d.book||c.r.ref.replace(/\s+[\d:a-b.\-]+$/,'');
+ const title=c.d.indexTitle||c.d.book||bookOf(c.r);
  const vb=$('#vbody');const box=document.createElement('dl');box.className='about';box.textContent='Loading…';vb.prepend(box);
  try{
   const d=await api('/api/v2/raw/index/'+encodeURIComponent(title.replace(/ /g,'_')));
@@ -405,7 +620,7 @@ async function showAbout(){
  }catch(e){box.textContent='No catalogue details found for '+title+'.'}
 }
 
-/* corpus */
+/* ---------- corpus ---------- */
 function chips(){
  const el=$('#chips');
  el.innerHTML=S.filters.length?S.filters.map((f,i)=>`<span class="chip">${esc(f.split('/').join(' › '))}<button type="button" data-x="${i}" aria-label="Remove ${esc(f)}">×</button></span>`).join(''):'<span class="muted small">Searching the whole library.</span>';
@@ -427,23 +642,43 @@ async function showCat(){
  el.innerHTML=items.length?items.map(x=>`<button type="button" data-p="${esc(x.p)}"><span>${x.cat?'<b>'+esc(x.t)+'</b>':esc(x.t)} <span dir="rtl" class="heref">${esc(x.he)}</span></span><small>${esc(x.p.split('/').slice(0,-1).join(' › ')||'Category')}</small></button>`).join(''):'<p class="muted" style="padding:10px 12px;margin:0">No book or category by that name.</p>';
 }
 
-/* wiring */
+/* ---------- wiring ---------- */
 function setMode(m){S.mode=m;store.set('mode',m);document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));$('#opts').hidden=m!=='custom';
  $('#modeHint').textContent=m==='exact'?'Words exactly as written':m==='tolerant'?'Maximum recall · any order, nearby':'Your settings below'}
+function syncOpts(){
+ [['match','match'],['flow','flow'],['lang','lang']].forEach(([n,k])=>document.querySelectorAll(`input[name=${n}]`).forEach(x=>{x.checked=x.value===S[k]}));
+ $('#slop').value=S.slop;$('#rank').value=S.rank;
+}
 document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.mode);if(S.q)search(0)}));
 $('#qform').addEventListener('submit',e=>{e.preventDefault();search(0)});
 $('#q').addEventListener('input',e=>{e.target.dir=HEB.test(e.target.value)?'rtl':'ltr'});
-const radios=(name,key)=>{document.querySelectorAll(`input[name=${name}]`).forEach(x=>{x.checked=x.value===S[key];x.addEventListener('change',()=>{S[key]=x.value;store.set(key,x.value);if(key==='lang'){S.cpage=0;render()}else if(S.q)search(0)})})};
-radios('match','match');radios('flow','flow');radios('lang','lang');
-$('#slop').value=S.slop;$('#slop').addEventListener('change',e=>{S.slop=Math.min(30,Math.max(1,+e.target.value||10));store.set('slop',S.slop);if(S.q&&S.mode==='custom')search(0)});
-$('#rank').value=S.rank;$('#rank').addEventListener('change',e=>{S.rank=e.target.value;store.set('rank',S.rank);if(S.q)search(0)});
+const radios=(name,key)=>{document.querySelectorAll(`input[name=${name}]`).forEach(x=>{x.addEventListener('change',()=>{S[key]=x.value;store.set(key,x.value);if(key==='lang'){S.cpage=0;render();if(S.tl)renderTimeline()}else if(S.q)search(0)})})};
+radios('match','match');radios('flow','flow');radios('lang','lang');syncOpts();
+$('#slop').addEventListener('change',e=>{S.slop=Math.min(30,Math.max(1,+e.target.value||10));store.set('slop',S.slop);if(S.q&&S.mode==='custom')search(0)});
+$('#rank').addEventListener('change',e=>{S.rank=e.target.value;store.set('rank',S.rank);if(S.q)search(0)});
 $('#prev').addEventListener('click',()=>{if(S.collected){S.cpage--;render()}else search(S.page-1);$('#rh').scrollIntoView()});
 $('#next').addEventListener('click',()=>{if(S.collected){S.cpage++;render()}else search(S.page+1);$('#rh').scrollIntoView()});
-$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)openRef($('#list')._rows[+b.dataset.i])});
+$('#list').addEventListener('click',e=>{
+ const rows=$('#list')._rows||[];
+ const tb=e.target.closest('button[data-t]');
+ if(tb){const r=rows[+tb.dataset.i];if(r){setTag(r.ref,tb.dataset.t);render();if(S.cur&&S.cur.r.ref===r.ref)syncViewerTags()}return}
+ const b=e.target.closest('button[data-i]');if(b&&rows[+b.dataset.i])openRef(rows[+b.dataset.i]);
+});
+$('#vtag').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(!b||!S.cur)return;setTag(S.cur.r.ref,b.dataset.t);syncViewerTags();render()});
+let nt;$('#vNote').addEventListener('input',e=>{if(!S.cur)return;const ref=S.cur.r.ref,v=e.target.value;clearTimeout(nt);nt=setTimeout(()=>{setNote(ref,v);render()},400)});
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{S.view=b.dataset.view;store.set('view',S.view);render()}));
+$('#tf').addEventListener('change',e=>{S.tf=e.target.value;S.cpage=0;render()});
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c==='u'?'u':+b.dataset.c;S.cent=S.cent===k?null:k;S.cpage=0;render();renderTimeline()});
+$('#tlBtn').addEventListener('click',buildTimeline);
 $('#dist').addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)addFilter(b.dataset.path)});
 $('#collectBtn').addEventListener('click',collect);
 $('#copyBtn').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(toTable('\t'));e.target.textContent='Copied'}catch(x){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy list',1600)});
-$('#csvBtn').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+toTable(',')],{type:'text/csv;charset=utf-8'}));a.download='sefaria-'+norm(S.q).slice(0,40)+'.csv';document.body.append(a);a.click();a.remove()});
+$('#csvBtn').addEventListener('click',()=>download('mareh-makom-'+slug()+'.csv','﻿'+toTable(','),'text/csv;charset=utf-8'));
+$('#methodBtn').addEventListener('click',()=>{$('#methodText').value=methodNote();$('#methodDlg').showModal()});
+$('#methodCopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#methodText').value);e.target.textContent='Copied'}catch(x){$('#methodText').select();e.target.textContent='Press Cmd+C'}setTimeout(()=>e.target.textContent='Copy note',1800)});
+$('#saveBtn').addEventListener('click',saveProject);
+$('#openBtn').addEventListener('click',()=>$('#openFile').click());
+$('#openFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)openProject(f);e.target.value=''});
 $('#vClose').addEventListener('click',()=>$('#viewer').classList.remove('open'));
 $('#vSection').addEventListener('click',showSection);
 $('#vAbout').addEventListener('click',showAbout);
