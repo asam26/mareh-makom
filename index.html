@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mareh Makom · powered by Sefaria</title>
+<meta name="description" content="Mareh Makom: full-text search across the Jewish library, powered by the public Sefaria API. Independent project, not affiliated with Sefaria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#14171f,#e9ecf3);--mute:light-dark(#5b6272,#9aa3b8);--band:light-dark(#1d3a8a,#132658);--soft:light-dark(#eef1f8,#161d30);--line:light-dark(#d9deea,#2a3350);--acc:#e5482f;--mark:light-dark(#ffe0d8,#5c2318);--he:"Frank Ruhl Libre","Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+[dir=rtl]{font-family:var(--he)}
+.wrap{max-width:1320px;margin:0 auto;padding-inline:max(16px,3vw)}
+.btn{min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff;padding-block:18px 26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;line-height:1.25}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:#fff;color:var(--band);font:700 24px/1 var(--he)}
+.top .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+h1{font:700 clamp(30px,4.4vw,48px)/1.05 var(--he);margin:0 0 6px}
+.lede{margin:0 0 18px;color:rgba(255,255,255,.82);max-width:68ch}
+form.q{display:flex;gap:8px;flex-wrap:wrap}
+form.q input{flex:1 1 320px;min-height:52px;padding:10px 16px;border-radius:12px;border:0;background:#fff;color:#14171f;font-size:19px}
+form.q input:lang(he),form.q input[dir=rtl]{font-family:var(--he);font-size:21px}
+form.q .btn{min-height:52px;padding-inline:22px}
+.modes{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.modes button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff}
+.modes button[aria-pressed=true]{background:#fff;color:var(--band);border-color:#fff;font-weight:600}
+.modes .hint{color:rgba(255,255,255,.75);font-size:14px;margin-left:6px}
+#opts{margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+#opts[hidden]{display:none}
+#opts fieldset{border:0;margin:0;padding:0}
+#opts legend{font-weight:600;margin-bottom:4px}
+#opts label{display:flex;gap:8px;align-items:center;min-height:32px}
+#opts input[type=number]{width:72px;min-height:36px;padding:4px 8px;border-radius:8px;border:0;color:#14171f;background:#fff}
+#status{margin:12px 0 0;color:rgba(255,255,255,.85);font-size:14px;min-height:1.4em}
+</style>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <a class="logo" href="#"><b>מ</b><span>Mareh Makom <span dir="rtl" style="font-family:var(--he);font-weight:500">מראה מקום</span><br><span style="font-weight:400;font-size:14px;opacity:.8">powered by Sefaria</span></span></a>
+   <button class="btn" id="connBtn" type="button">Connection</button>
+  </div>
+  <h1>Search where a word surfaces across the Jewish library.</h1>
+  <p class="lede">Full-text search over every indexed version in Sefaria. See which corpora a term lives in, collect every hit for export, and read each passage in Hebrew and English.</p>
+  <form class="q" id="qform" role="search">
+   <input id="q" type="search" autocomplete="off" placeholder="Search a word or phrase — Hebrew, Aramaic or English" aria-label="Search the Sefaria library">
+   <button class="btn pri" type="submit">Search</button>
+  </form>
+  <div class="modes" role="group" aria-label="Search mode">
+   <button type="button" data-mode="exact">Exact</button>
+   <button type="button" data-mode="tolerant">Tolerant</button>
+   <button type="button" data-mode="custom">Search options</button>
+   <span class="hint" id="modeHint"></span>
+  </div>
+  <div id="opts" hidden>
+   <fieldset><legend>Matching</legend>
+    <label><input type="radio" name="match" value="exact" id="mExact"> Exact as written</label>
+    <label><input type="radio" name="match" value="lemma" id="mLemma"> Ignore vowels, prefixes and spelling variants (Hebrew)</label>
+   </fieldset>
+   <fieldset><legend>Word order</legend>
+    <label><input type="radio" name="flow" value="order" id="fOrder"> As a phrase, in order</label>
+    <label><input type="radio" name="flow" value="near" id="fNear"> Nearby, any order</label>
+    <label>Within <input type="number" id="slop" min="1" max="30" value="10"> words</label>
+   </fieldset>
+   <fieldset><legend>Show versions</legend>
+    <label><input type="radio" name="lang" value="all" id="lAll"> All</label>
+    <label><input type="radio" name="lang" value="he" id="lHe"> Hebrew / Aramaic</label>
+    <label><input type="radio" name="lang" value="en" id="lEn"> English</label>
+   </fieldset>
+  </div>
+  <p id="status" aria-live="polite"></p>
+ </div>
+</header>
+
+<style>
+.corpus{background:var(--soft);border-bottom:1px solid var(--line);padding-block:14px}
+.crow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.crow h2{font-size:17px;margin:0 8px 0 0}
+#cfilter{flex:1 1 240px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+#chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-radius:999px;background:var(--band);color:#fff;font-size:14px}
+.chip button{border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:999px;width:26px;height:26px}
+#cat{margin-top:10px;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+#cat[hidden]{display:none}
+#cat button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:start;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:none;min-height:44px}
+#cat button:hover{background:var(--soft)}
+#cat small{color:var(--mute)}
+</style>
+<section class="corpus" aria-label="Limit to books or categories">
+ <div class="wrap">
+  <div class="crow">
+   <h2>Corpus</h2>
+   <input id="cfilter" type="search" placeholder="Limit to a book or category, e.g. Mishneh Torah, Midrash, Zohar" aria-label="Filter books and categories">
+   <button class="btn" id="catBtn" type="button">Show catalog</button>
+  </div>
+  <div id="chips"><span class="muted small">Searching the whole library.</span></div>
+  <div id="cat" hidden></div>
+ </div>
+</section>
+
+<style>
+main.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding-block:22px 48px}
+@media(max-width:899px){main.wrap{grid-template-columns:minmax(0,1fr)}}
+.rhead{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between}
+.rhead h2{margin:0;font-size:22px}
+#count{font:700 clamp(30px,4vw,44px)/1 var(--he);color:var(--acc)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools select{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
+#dist{margin:18px 0;display:grid;gap:6px}
+#dist h3{font-size:15px;margin:10px 0 2px}
+.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;border:0;background:none;padding:2px 0;text-align:start;min-height:32px;width:100%}
+.bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.bar i{display:block;height:14px;border-radius:4px;background:var(--band)}
+.bar:hover i{background:var(--acc)}
+.bar em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
+#collectBox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 14px;border-radius:12px;background:var(--soft);margin-bottom:14px}
+#collectBox p{margin:0;flex:1 1 220px;font-size:14px}
+#list{list-style:none;margin:0;padding:0}
+#list li{border-top:1px solid var(--line)}
+#list li button{display:block;width:100%;text-align:start;border:0;background:none;padding:14px 4px;min-height:44px}
+#list li button:hover,#list li.on button{background:var(--soft)}
+.ref{font-weight:700;margin-right:8px}
+.heref{font-family:var(--he);color:var(--mute)}
+.path{display:block;font-size:13px;color:var(--mute);margin:2px 0 6px}
+.frag{display:block}
+.frag[dir=rtl]{font-size:19px;line-height:1.6}
+.vers{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:16px}
+.empty{padding:28px 0;color:var(--mute)}
+</style>
+<main class="wrap">
+ <section aria-labelledby="rh">
+  <div class="rhead">
+   <div><h2 id="rh">Search results</h2><div id="count"></div><div class="muted small" id="countNote"></div></div>
+   <div class="tools">
+    <label class="small" for="rank">Ranked by</label>
+    <select id="rank">
+     <option value="score">Best match</option>
+     <option value="order">Library order</option>
+     <option value="date">Oldest work first</option>
+     <option value="dateRev">Newest work first</option>
+    </select>
+   </div>
+  </div>
+  <div id="dist"></div>
+  <div id="collectBox" hidden>
+   <p id="collectMsg"></p>
+   <button class="btn pri" id="collectBtn" type="button">Collect every hit</button>
+   <button class="btn" id="copyBtn" type="button">Copy list</button>
+   <button class="btn" id="csvBtn" type="button">Download CSV</button>
+  </div>
+  <ol id="list"></ol>
+  <div class="pager">
+   <button class="btn" id="prev" type="button">← Previous page</button>
+   <span class="muted small" id="pageInfo"></span>
+   <button class="btn" id="next" type="button">Next page →</button>
+  </div>
+ </section>
+
+<style>
+#viewer{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+@media(max-width:899px){#viewer{position:fixed;inset:0;max-height:none;border-radius:0;border:0;z-index:30;display:none}#viewer.open{display:flex}}
+.vhead{padding:14px 16px;background:var(--soft);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:start;justify-content:space-between}
+.vhead h2{margin:0;font-size:20px}
+.vhead .heref{font-size:18px}
+#vClose{display:none}
+@media(max-width:899px){#vClose{display:inline-block}}
+.vbar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line)}
+.vbar .btn,.vbar a.btn{min-height:40px;padding:6px 12px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
+#vbody{overflow:auto;padding:16px;flex:1}
+.ver{margin-bottom:22px}
+.ver h3{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.ver div[dir=rtl]{font-size:22px;line-height:1.75}
+.ver div[dir=ltr]{font-size:17px;line-height:1.65;max-width:68ch}
+.seg{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.seg b{color:var(--mute);font-size:13px;font-weight:500}
+.seg.here{background:var(--soft);border-radius:8px}
+.about{font-size:15px;padding:12px 14px;border-radius:10px;background:var(--soft)}
+.about dt{font-weight:600;font-size:13px;color:var(--mute);margin-top:6px}
+.about dd{margin:0}
+.vempty{color:var(--mute);padding:40px 8px;text-align:center}
+.vempty b{display:block;font:700 64px/1 var(--he);color:var(--line);margin-bottom:12px}
+</style>
+ <aside id="viewer" aria-label="Passage viewer">
+  <div class="vhead">
+   <div><h2 id="vRef">Passage viewer</h2><div class="heref" id="vHe" dir="rtl"></div></div>
+   <button class="btn" id="vClose" type="button">Close</button>
+  </div>
+  <div class="vbar" id="vbar" hidden>
+   <button class="btn" id="vSection" type="button">Show whole section</button>
+   <button class="btn" id="vAbout" type="button">About this text</button>
+   <button class="btn" id="vCopy" type="button">Copy text</button>
+   <a class="btn" id="vOpen" href="https://www.sefaria.org" target="_blank" rel="noopener">Open on Sefaria ↗</a>
+  </div>
+  <div id="vbody"><div class="vempty"><b>ספר</b>Choose a result to read it here, with your search words marked.</div></div>
+ </aside>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding-block:18px;font-size:14px;color:var(--mute)}
+dialog{border:0;border-radius:16px;padding:22px;max-width:min(520px,92vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,15,30,.55)}
+dialog h2{margin:0 0 8px;font-size:20px}
+dialog label{display:block;font-weight:600;margin:14px 0 6px}
+dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
+.drow{display:flex;gap:8px;justify-content:end;margin-top:18px}
+</style>
+<footer><div class="wrap">Mareh Makom is an independent research tool, not affiliated with or endorsed by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.</div></footer>
+
+<dialog id="conn">
+ <form method="dialog" id="connForm">
+  <h2>Search connection</h2>
+  <p class="muted small">Point the page at Sefaria directly, or at your own proxy if your browser blocks cross-site requests. Saved only in this browser.</p>
+  <label for="base">API base URL</label>
+  <input id="base" type="url" placeholder="https://www.sefaria.org">
+  <div class="drow"><button class="btn" value="cancel" type="submit">Cancel</button><button class="btn" id="resetBase" type="button">Reset</button><button class="btn pri" value="save" type="submit">Save connection</button></div>
+ </form>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const HEB=/[֐-׿]/;
+const DEF='https://www.sefaria.org';
+const MAXR=10000;
+const store={get(k,d){try{const v=localStorage.getItem('sfs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sfs.'+k,JSON.stringify(v))}catch(e){}}};
+const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:store.get('lang','all'),rank:store.get('rank','score'),filters:store.get('filters',[]),q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null};
+
+const norm=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/[֑-ׇ]/g,'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
+const fragHtml=f=>esc(String(f||'').replace(/<(?!\/?b>)[^>]*>/g,'')).replace(/&lt;b&gt;/g,'<mark>').replace(/&lt;\/b&gt;/g,'</mark>');
+const dirOf=s=>HEB.test(s)?'rtl':'ltr';
+const url=p=>S.base.replace(/\/+$/,'')+p;
+const status=t=>{$('#status').textContent=t};
+
+async function api(path,body){
+ const u=url(path);
+ let r;
+ if(body){
+  r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+  if(!r.ok&&r.status>=400&&r.status<500)r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json;charset=utf-8'},body:JSON.stringify(body)});
+ }else r=await fetch(u);
+ if(!r.ok)throw new Error('HTTP '+r.status+' from '+u);
+ return r.json();
+}
+function netErr(e){
+ if(e instanceof TypeError)return 'Could not reach '+S.base+'. If your browser blocks requests from a file opened on disk, host this page (GitHub Pages, Netlify) or set a proxy under Connection.';
+ return 'Search failed: '+e.message;
+}
+
+function body(start,size){
+ const heb=HEB.test(S.q);let field='exact',slop=0;
+ if(S.mode==='tolerant'){field=heb?'naive_lemmatizer':'exact';slop=10}
+ else if(S.mode==='custom'){field=(S.match==='lemma'&&heb)?'naive_lemmatizer':'exact';slop=S.flow==='near'?Math.max(1,+S.slop||10):0}
+ const b={query:S.q,type:'text',field,slop,start,size,filters:S.filters,filter_fields:S.filters.map(()=>'path'),aggs:['path']};
+ if(S.rank==='score'){b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04}
+ else{b.sort_method='sort';b.sort_fields=S.rank==='order'?['order']:['comp_date','order'];b.sort_reverse=S.rank==='dateRev'}
+ return b;
+}
+function parse(d){
+ const h=d.hits||{};
+ const total=typeof h.total==='number'?h.total:(h.total&&h.total.value)||0;
+ const rows=(h.hits||[]).map(x=>{const s=x._source||{};const hl=x.highlight||{};const arr=hl.naive_lemmatizer||hl.exact||Object.values(hl)[0]||[];
+  return{ref:s.ref||x._id,he:s.heRef||'',path:s.path||(s.categories||[]).join('/'),ver:s.version||'',lang:s.lang||'',frag:arr.join(' … ')}});
+ const buckets=(d.aggregations&&d.aggregations.path&&d.aggregations.path.buckets)||[];
+ return{total,rows,buckets};
+}
+function merge(map,r){
+ const k=r.ref;const v={ver:r.ver,lang:r.lang};
+ if(map.has(k)){const m=map.get(k);if(!m.vers.some(x=>x.ver===v.ver))m.vers.push(v);if(!HEB.test(m.frag)&&HEB.test(r.frag)&&S.lang!=='en')m.frag=r.frag}
+ else map.set(k,{...r,vers:[v]});
+}
+const dedupe=rows=>{const m=new Map();rows.forEach(r=>merge(m,r));return[...m.values()]};
+const langOk=r=>S.lang==='all'||r.vers.some(v=>v.lang===S.lang);
+
+async function search(page=0){
+ S.q=$('#q').value.trim();if(!S.q)return;
+ S.page=page;S.collected=null;S.stop=true;
+ try{history.replaceState(null,'','#'+new URLSearchParams({q:S.q}))}catch(e){}
+ status('Searching…');
+ try{
+  const d=parse(await api('/api/search-wrapper',body(page*S.size,S.size)));
+  S.total=d.total;S.rows=dedupe(d.rows);if(page===0||d.buckets.length)S.buckets=d.buckets;
+  status(modeText());render();
+ }catch(e){status(netErr(e));S.rows=[];S.total=0;S.buckets=[];render()}
+}
+function modeText(){
+ const heb=HEB.test(S.q);
+ if(S.mode==='exact')return 'Exact: the words exactly as written, in this order.';
+ if(S.mode==='tolerant')return heb?'Tolerant: ignores vowels and prefixes, allows spelling variants, words within 10 of each other in any order.':'Tolerant: words within 10 of each other in any order. Vowel and prefix matching applies to Hebrew queries only.';
+ return 'Custom settings from Search options.';
+}
+
+function renderDist(){
+ const el=$('#dist');
+ if(!S.buckets.length){el.innerHTML='';return}
+ const top=new Map();S.buckets.forEach(b=>{const k=b.key.split('/')[0];top.set(k,(top.get(k)||0)+b.doc_count)});
+ const cats=[...top].sort((a,b)=>b[1]-a[1]);const m1=cats[0][1];
+ const books=[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count).slice(0,8);const m2=books[0].doc_count;
+ const bar=(key,label,n,m)=>`<button class="bar" type="button" data-path="${esc(key)}" title="Limit to ${esc(key)}"><span>${esc(label)}</span><i style="width:${Math.max(2,n/m*100).toFixed(1)}%"></i><em>${n.toLocaleString()}</em></button>`;
+ el.innerHTML='<h3>Where it surfaces, by corpus</h3>'+cats.map(([k,n])=>bar(k,k,n,m1)).join('')+'<h3>Busiest books</h3>'+books.map(b=>bar(b.key,b.key.split('/').pop(),b.doc_count,m2)).join('')+'<p class="muted small" style="margin:4px 0 0">Counts are hits across all versions. Click a bar to limit the search to it.</p>';
+}
+function render(){
+ $('#count').textContent=S.q?S.total.toLocaleString()+' hits':'';
+ $('#countNote').textContent=S.q?(S.total>MAXR?'Sefaria returns up to 10,000 hits per query; narrow the corpus to see the rest.':'Each hit is one segment in one version; the list merges versions of the same passage.'):'';
+ renderDist();
+ const box=$('#collectBox');box.hidden=!S.q||!S.total;
+ const col=S.collected;
+ $('#collectMsg').textContent=col?`Collected ${col.length.toLocaleString()} unique passages from ${Math.min(S.total,MAXR).toLocaleString()} hits. Copy or download the full list.`:`Showing one page. Collect every hit for a complete list of passages you can export.`;
+ $('#collectBtn').textContent=S.busy?'Stop':'Collect every hit';
+ let rows,pages,page;
+ if(col){const f=col.filter(langOk);pages=Math.max(1,Math.ceil(f.length/100));page=S.cpage;rows=f.slice(page*100,page*100+100)}
+ else{rows=S.rows.filter(langOk);pages=Math.max(1,Math.ceil(Math.min(S.total,MAXR)/S.size));page=S.page}
+ const list=$('#list');
+ if(!S.q){list.innerHTML='<li class="empty">Enter a word or phrase to search the library.</li>'}
+ else if(!rows.length){list.innerHTML='<li class="empty">No passages on this page match. Try Tolerant mode, a different spelling, or a wider corpus.</li>'}
+ else list.innerHTML=rows.map((r,i)=>{const p=r.path.split('/');p.pop();const fd=dirOf(r.frag);
+  return `<li class="${S.sel===r.ref?'on':''}"><button type="button" data-i="${i}"><span class="ref">${esc(r.ref)}</span><span class="heref" dir="rtl">${esc(r.he)}</span><span class="path">${esc(p.join(' › '))}</span><span class="frag" dir="${fd}">${fragHtml(r.frag)}</span><span class="vers">${esc(r.vers.map(v=>v.ver+(v.lang?' ['+v.lang+']':'')).join(' · '))}</span></button></li>`}).join('');
+ list._rows=rows;
+ $('#pageInfo').textContent=S.q?`Page ${page+1} of ${pages.toLocaleString()}`:'';
+ $('#prev').disabled=!S.q||page<=0;$('#next').disabled=!S.q||page>=pages-1;
+}
+
+async function collect(){
+ if(S.busy){S.stop=true;return}
+ S.busy=true;S.stop=false;render();
+ const map=new Map();const max=Math.min(S.total,MAXR);let start=0;
+ try{
+  while(start<max&&!S.stop){
+   status(`Collecting… ${start.toLocaleString()} of ${max.toLocaleString()} hits`);
+   const d=parse(await api('/api/search-wrapper',body(start,100)));
+   if(!d.rows.length)break;d.rows.forEach(r=>merge(map,r));start+=100;
+   if(start<max)await new Promise(ok=>setTimeout(ok,400));
+  }
+  S.collected=[...map.values()];S.cpage=0;
+  status(S.stop?`Stopped at ${start.toLocaleString()} hits.`:`Collected all ${Math.min(start,max).toLocaleString()} hits.`);
+ }catch(e){status(netErr(e));if(map.size){S.collected=[...map.values()];S.cpage=0}}
+ S.busy=false;S.stop=false;render();
+}
+const plain=f=>String(f||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
+function exportRows(){return(S.collected||S.rows).filter(langOk)}
+function toTable(sep){
+ const q=v=>{v=String(v??'');return sep===','?'"'+v.replace(/"/g,'""')+'"':v.replace(/[\t\n]/g,' ')};
+ const head=['Ref','Hebrew ref','Category path','Versions','Snippet','Link'];
+ return[head,...exportRows().map(r=>[r.ref,r.he,r.path,r.vers.map(v=>v.ver).join('; '),plain(r.frag),sUrl(r.ref)])].map(a=>a.map(q).join(sep)).join('\n');
+}
+const sUrl=ref=>'https://www.sefaria.org/'+encodeURI(String(ref).replace(/:/g,'.').replace(/ /g,'_'));
+
+/* viewer */
+const flat=t=>Array.isArray(t)?t.flat(Infinity).filter(x=>x!=null&&x!=='').join(' '):String(t||'');
+function markSet(r){const s=new Set();String(r.frag||'').replace(/<b>(.*?)<\/b>/g,(m,w)=>{w.split(/\s+/).forEach(x=>{const n=norm(x);if(n)s.add(n)});return m});S.q.split(/\s+/).forEach(x=>{const n=norm(x);if(n)s.add(n)});return s}
+function markText(t,set){return String(t).replace(/<[^>]*>/g,'').split(/(\s+)/).map(tok=>{const n=norm(tok);const hit=n&&(set.has(n)||(HEB.test(n)&&n.length>2&&(set.has(n.slice(1))||set.has(n.slice(2)))));return hit?'<mark>'+esc(tok)+'</mark>':esc(tok)}).join('')}
+function showViewer(){$('#viewer').classList.add('open')}
+async function openRef(r){
+ S.sel=r.ref;render();showViewer();
+ $('#vRef').textContent=r.ref;$('#vHe').textContent=r.he;$('#vbar').hidden=false;$('#vOpen').href=sUrl(r.ref);
+ const vb=$('#vbody');vb.innerHTML='<p class="muted">Loading passage…</p>';
+ try{
+  const d=await api('/api/v3/texts/'+encodeURIComponent(r.ref)+'?version=primary&version=translation&return_format=text_only');
+  S.cur={r,d,set:markSet(r)};
+  const vs=(d.versions||[]).filter(v=>flat(v.text));
+  vb.innerHTML=vs.length?vs.map(v=>{const t=flat(v.text);const dir=v.direction||(v.language==='he'||HEB.test(t)?'rtl':'ltr');return`<div class="ver"><h3>${esc(v.versionTitle||'')}${v.language?' · '+esc(v.language):''}</h3><div dir="${dir}">${markText(t,S.cur.set)}</div></div>`}).join(''):'<p class="muted">No text returned for this reference.</p>';
+ }catch(e){vb.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>'}
+}
+async function showSection(){
+ const c=S.cur;if(!c)return;
+ const sec=c.d.sectionRef||c.r.ref.replace(/[:.]\d+(-\d+)?$/,'');
+ const n=+((c.r.ref.match(/(\d+)\s*$/)||[])[1]||0);
+ const vb=$('#vbody');vb.innerHTML='<p class="muted">Loading '+esc(sec)+'…</p>';
+ try{
+  const d=await api('/api/v3/texts/'+encodeURIComponent(sec)+'?version=primary&version=translation&return_format=text_only');
+  const vs=(d.versions||[]).filter(v=>Array.isArray(v.text)?v.text.length:v.text);
+  vb.innerHTML='<p class="muted small">'+esc(sec)+'</p>'+vs.map(v=>{const segs=Array.isArray(v.text)?v.text:[v.text];const dir=v.direction||(v.language==='he'?'rtl':'ltr');
+   return`<div class="ver"><h3>${esc(v.versionTitle||'')}${v.language?' · '+esc(v.language):''}</h3>`+segs.map((s,i)=>`<div class="seg${i+1===n?' here':''}" dir="${dir}"><b>${i+1}</b><span>${i+1===n?markText(flat(s),c.set):esc(flat(s).replace(/<[^>]*>/g,''))}</span></div>`).join('')+'</div>'}).join('');
+  const h=vb.querySelector('.seg.here');if(h)h.scrollIntoView({block:'center'});
+ }catch(e){vb.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>'}
+}
+async function showAbout(){
+ const c=S.cur;if(!c)return;
+ const title=c.d.indexTitle||c.d.book||c.r.ref.replace(/\s+[\d:a-b.\-]+$/,'');
+ const vb=$('#vbody');const box=document.createElement('dl');box.className='about';box.textContent='Loading…';vb.prepend(box);
+ try{
+  const d=await api('/api/v2/raw/index/'+encodeURIComponent(title.replace(/ /g,'_')));
+  const rows=[['Title',d.title],['Hebrew title',d.heTitle],['Categories',(d.categories||[]).join(' › ')],['Composed',d.compDateString&&d.compDateString.en||(d.compDate||[]).join('–')],['Place',d.compPlace],['Authors',(d.authors||[]).map(a=>a.en||a).join(', ')],['About',d.enShortDesc||d.enDesc]].filter(x=>x[1]&&String(x[1]).trim());
+  box.innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd${HEB.test(v)?' dir="rtl"':''}>${esc(v)}</dd>`).join('')||'No catalogue details for '+esc(title)+'.';
+ }catch(e){box.textContent='No catalogue details found for '+title+'.'}
+}
+
+/* corpus */
+function chips(){
+ const el=$('#chips');
+ el.innerHTML=S.filters.length?S.filters.map((f,i)=>`<span class="chip">${esc(f.split('/').join(' › '))}<button type="button" data-x="${i}" aria-label="Remove ${esc(f)}">×</button></span>`).join(''):'<span class="muted small">Searching the whole library.</span>';
+}
+function addFilter(p){if(!S.filters.includes(p)){S.filters.push(p);store.set('filters',S.filters);chips();if(S.q)search(0)}}
+async function loadToc(){
+ if(S.toc)return S.toc;
+ $('#cat').hidden=false;$('#cat').innerHTML='<p class="muted" style="padding:10px 12px;margin:0">Loading the catalog…</p>';
+ const out=[];
+ const walk=(nodes,path)=>{for(const n of nodes||[]){if(n.category){const p=[...path,n.category];out.push({t:n.category,he:n.heCategory||'',p:p.join('/'),cat:1});walk(n.contents,p)}else if(n.title)out.push({t:n.title,he:n.heTitle||'',p:[...path,n.title].join('/')})}};
+ try{walk(await api('/api/index'),[]);S.toc=out}catch(e){$('#cat').innerHTML='<p class="muted" style="padding:10px 12px;margin:0">'+esc(netErr(e))+'</p>';return null}
+ return out;
+}
+async function showCat(){
+ const toc=await loadToc();if(!toc)return;
+ const f=norm($('#cfilter').value);
+ const items=(f?toc.filter(x=>norm(x.t).includes(f)||norm(x.he).includes(f)):toc.filter(x=>x.cat&&!x.p.includes('/'))).slice(0,60);
+ const el=$('#cat');el.hidden=false;
+ el.innerHTML=items.length?items.map(x=>`<button type="button" data-p="${esc(x.p)}"><span>${x.cat?'<b>'+esc(x.t)+'</b>':esc(x.t)} <span dir="rtl" class="heref">${esc(x.he)}</span></span><small>${esc(x.p.split('/').slice(0,-1).join(' › ')||'Category')}</small></button>`).join(''):'<p class="muted" style="padding:10px 12px;margin:0">No book or category by that name.</p>';
+}
+
+/* wiring */
+function setMode(m){S.mode=m;store.set('mode',m);document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));$('#opts').hidden=m!=='custom';
+ $('#modeHint').textContent=m==='exact'?'Words exactly as written':m==='tolerant'?'Maximum recall · any order, nearby':'Your settings below'}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.mode);if(S.q)search(0)}));
+$('#qform').addEventListener('submit',e=>{e.preventDefault();search(0)});
+$('#q').addEventListener('input',e=>{e.target.dir=HEB.test(e.target.value)?'rtl':'ltr'});
+const radios=(name,key)=>{document.querySelectorAll(`input[name=${name}]`).forEach(x=>{x.checked=x.value===S[key];x.addEventListener('change',()=>{S[key]=x.value;store.set(key,x.value);if(key==='lang'){S.cpage=0;render()}else if(S.q)search(0)})})};
+radios('match','match');radios('flow','flow');radios('lang','lang');
+$('#slop').value=S.slop;$('#slop').addEventListener('change',e=>{S.slop=Math.min(30,Math.max(1,+e.target.value||10));store.set('slop',S.slop);if(S.q&&S.mode==='custom')search(0)});
+$('#rank').value=S.rank;$('#rank').addEventListener('change',e=>{S.rank=e.target.value;store.set('rank',S.rank);if(S.q)search(0)});
+$('#prev').addEventListener('click',()=>{if(S.collected){S.cpage--;render()}else search(S.page-1);$('#rh').scrollIntoView()});
+$('#next').addEventListener('click',()=>{if(S.collected){S.cpage++;render()}else search(S.page+1);$('#rh').scrollIntoView()});
+$('#list').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)openRef($('#list')._rows[+b.dataset.i])});
+$('#dist').addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)addFilter(b.dataset.path)});
+$('#collectBtn').addEventListener('click',collect);
+$('#copyBtn').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(toTable('\t'));e.target.textContent='Copied'}catch(x){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy list',1600)});
+$('#csvBtn').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+toTable(',')],{type:'text/csv;charset=utf-8'}));a.download='sefaria-'+norm(S.q).slice(0,40)+'.csv';document.body.append(a);a.click();a.remove()});
+$('#vClose').addEventListener('click',()=>$('#viewer').classList.remove('open'));
+$('#vSection').addEventListener('click',showSection);
+$('#vAbout').addEventListener('click',showAbout);
+$('#vCopy').addEventListener('click',async e=>{const t=$('#vbody').innerText;try{await navigator.clipboard.writeText(($('#vRef').textContent+'\n\n'+t).trim());e.target.textContent='Copied'}catch(x){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy text',1600)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;S.filters.splice(+b.dataset.x,1);store.set('filters',S.filters);chips();if(S.q)search(0)});
+$('#catBtn').addEventListener('click',()=>{const c=$('#cat');if(!c.hidden&&S.toc){c.hidden=true;$('#catBtn').textContent='Show catalog';return}$('#catBtn').textContent='Hide catalog';showCat()});
+let ct;$('#cfilter').addEventListener('input',()=>{clearTimeout(ct);ct=setTimeout(()=>{$('#catBtn').textContent='Hide catalog';showCat()},200)});
+$('#cat').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){addFilter(b.dataset.p);$('#cfilter').value=''}});
+$('#connBtn').addEventListener('click',()=>{$('#base').value=S.base;$('#conn').showModal()});
+$('#resetBase').addEventListener('click',()=>{$('#base').value=DEF});
+$('#conn').addEventListener('close',()=>{if($('#conn').returnValue==='save'){S.base=($('#base').value.trim()||DEF).replace(/\/+$/,'');store.set('base',S.base);S.toc=null;if(S.q)search(0)}});
+
+setMode(S.mode);chips();
+let start='';try{start=new URLSearchParams(location.hash.slice(1)).get('q')||''}catch(e){}
+$('#q').value=start||'קל וחומר';$('#q').dir=HEB.test($('#q').value)?'rtl':'ltr';
+render();search(0);
+}
+</script>
+</body>
+</html>
