@@ -308,7 +308,7 @@ const DEF='https://www.sefaria.org';
 const MAXR=10000;
 const TAGS={rel:'Relevant',tan:'Tangential',irr:'Irrelevant'};
 const store={get(k,d){try{const v=localStorage.getItem('sfs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sfs.'+k,JSON.stringify(v))}catch(e){}}};
-const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:store.get('lang','all'),rank:store.get('rank','score'),filters:store.get('filters',[]),view:store.get('view','list'),tags:store.get('tags',{}),dates:store.get('dates',{}),tf:'all',cent:null,tl:null,tlBusy:false,tlStop:false,q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
+const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:store.get('lang','all'),rank:store.get('rank','score'),filters:store.get('filters',[]),view:store.get('view','list'),tags:store.get('tags',{}),dates:store.get('dates2',{}),tf:'all',cent:null,tl:null,tlBusy:false,tlStop:false,q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
 
 const norm=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/[֑-ׇ]/g,'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
 const fragHtml=f=>esc(String(f||'').replace(/<(?!\/?b>)[^>]*>/g,'')).replace(/&lt;b&gt;/g,'<mark>').replace(/&lt;\/b&gt;/g,'</mark>');
@@ -342,7 +342,7 @@ function settings(){
 }
 function body(start,size){
  const{field,slop}=settings();
- const b={query:S.q,type:'text',field,slop,start,size,filters:S.filters,filter_fields:S.filters.map(()=>'path'),aggs:['path']};
+ const b={query:S.q,type:'text',field,slop,start,size,filters:S.filters,filter_fields:S.filters.map(()=>'path'),aggs:['path'],source_proj:['ref','heRef','path','version','lang','comp_date','categories']};
  if(S.rank==='score'){b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04}
  else{b.sort_method='sort';b.sort_fields=S.rank==='order'?['order']:['comp_date','order'];b.sort_reverse=S.rank==='dateRev'}
  return b;
@@ -351,7 +351,8 @@ function parse(d){
  const h=d.hits||{};
  const total=typeof h.total==='number'?h.total:(h.total&&h.total.value)||0;
  const rows=(h.hits||[]).map(x=>{const s=x._source||{};const hl=x.highlight||{};const arr=hl.naive_lemmatizer||hl.exact||Object.values(hl)[0]||[];
-  return{ref:s.ref||x._id,he:s.heRef||'',path:s.path||(s.categories||[]).join('/'),ver:s.version||'',lang:s.lang||'',date:s.comp_date,frag:arr.join(' … ')}});
+  const idm=String(x._id||'').match(/^(.*?) \((.*)\[(\w+)\]\)$/);
+  return{ref:s.ref||(idm?idm[1]:x._id),he:s.heRef||'',path:s.path||(s.categories||[]).join('/'),ver:s.version||(idm?idm[2].trim():''),lang:s.lang||(idm?idm[3]:''),date:s.comp_date,frag:arr.join(' … ')}});
  const buckets=(d.aggregations&&d.aggregations.path&&d.aggregations.path.buckets)||[];
  return{total,rows,buckets};
 }
@@ -380,19 +381,20 @@ async function buildTimeline(){
  const rows=S.collected||S.rows;if(!rows.length)return;
  S.tlBusy=true;S.tlStop=false;$('#tlBtn').textContent='Stop';
  const need=[...new Set(rows.filter(r=>validYear(r.date)===null).map(bookOf))].filter(t=>!(t in S.dates));
- let i=0;
+ let i=0,fail=0;
  for(const t of need){
   if(S.tlStop)break;
   i++;$('#tlMsg').textContent=`Looking up composition dates: ${i} of ${need.length} books…`;
   try{const d=await api('/api/v2/raw/index/'+encodeURIComponent(t.replace(/ /g,'_')));
    const c=Array.isArray(d.compDate)?d.compDate:[d.compDate];S.dates[t]=validYear(c.find(x=>validYear(x)!==null))}
-  catch(e){if(e instanceof TypeError){$('#tlMsg').textContent=netErr(e);break}S.dates[t]=null}
-  if(i%25===0)store.set('dates',S.dates);
+  catch(e){if(e instanceof TypeError){fail++;break}if(/HTTP 404/.test(e.message))S.dates[t]=null;else fail++}
+  if(i%25===0)store.set('dates2',S.dates);
   await sleep(150);
  }
- store.set('dates',S.dates);
+ store.set('dates2',S.dates);
  S.tlBusy=false;S.tlStop=false;$('#tlBtn').textContent='Rebuild timeline';
  S.tl=true;renderTimeline();
+ if(fail)$('#tlMsg').textContent+=` ${fail} date lookup${fail>1?'s':''} failed; click Rebuild timeline to retry them.`;
 }
 function renderTimeline(){
  const box=$('#tlBox');box.hidden=!S.q&&!S.collected;
@@ -569,7 +571,7 @@ async function openProject(file){
   if(p.tags&&typeof p.tags==='object')for(const[k,v]of Object.entries(p.tags)){if(v&&typeof v==='object')S.tags[k]={t:TAGS[v.t]?v.t:'',n:str(v.n)}}
   store.set('tags',S.tags);
   if(p.dates&&typeof p.dates==='object')for(const[k,v]of Object.entries(p.dates)){if(!(k in S.dates))S.dates[k]=validYear(v)}
-  store.set('dates',S.dates);
+  store.set('dates2',S.dates);
   S.q=str(p.query);$('#q').value=S.q;$('#q').dir=dirOf(S.q);S.total=+p.total||rows.length;S.searchedAt=str(p.searchedAt)||null;
   S.collected=rows;S.rows=rows.slice(0,50);S.cpage=0;S.page=0;S.buckets=[];S.tl=null;S.cent=null;S.tf='all';
   setMode(S.mode);syncOpts();chips();
