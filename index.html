@@ -57,7 +57,7 @@ form.q .btn{min-height:52px;padding-inline:22px}
  <div class="wrap">
   <div class="top">
    <a class="logo" href="#"><b>מ</b><span>Mareh Makom <span dir="rtl" style="font-family:var(--he);font-weight:500">מראה מקום</span><br><span style="font-weight:400;font-size:14px;opacity:.8">powered by Sefaria</span></span></a>
-   <button class="btn" id="connBtn" type="button">Connection</button>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="projBtn" type="button">My projects</button><button class="btn" id="connBtn" type="button">Connection</button></div>
   </div>
   <h1>Search where a word surfaces across the Jewish library.</h1>
   <p class="lede">Full-text search over every indexed version in Sefaria. See which corpora a term lives in, collect every hit for export, and read each passage in Hebrew and English.</p>
@@ -200,18 +200,16 @@ li.t-rel{box-shadow:inset 3px 0 var(--band)}
    <button class="btn" id="csvBtn" type="button">Download CSV</button>
   </div>
   <div id="tlBox" hidden>
-   <div class="tlhead"><h3>When it appears, by century</h3><button class="btn" id="tlBtn" type="button">Build timeline</button></div>
+   <div class="tlhead"><h3>When it appears, by century</h3><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div>
    <div id="tlMsg"></div>
    <div id="tl"></div>
   </div>
   <div class="vbar2" id="vbar2" hidden>
    <div class="seg2" role="group" aria-label="Result layout"><button type="button" data-view="list">List</button><button type="button" data-view="kwic">Concordance</button></div>
    <label class="small" for="tf">Show</label>
-   <select id="tf"><option value="all">All passages</option><option value="none">Untagged</option><option value="rel">Relevant</option><option value="tan">Tangential</option><option value="irr">Irrelevant</option></select>
+   <select id="tf"><option value="all">All passages</option><option value="none">Untagged</option><option value="any">All tagged or noted</option><option value="rel">Relevant</option><option value="tan">Tangential</option><option value="irr">Irrelevant</option></select>
    <button class="btn" id="methodBtn" type="button">Method note</button>
-   <button class="btn" id="saveBtn" type="button">Save project</button>
-   <button class="btn" id="openBtn" type="button">Open project</button>
-   <input type="file" id="openFile" accept=".json,application/json" hidden>
+   <button class="btn" id="taggedCsv" type="button">Download tagged CSV</button>
    <div id="tagSum"></div>
   </div>
   <ol id="list"></ol>
@@ -277,8 +275,30 @@ dialog h2{margin:0 0 8px;font-size:20px}
 dialog label{display:block;font-weight:600;margin:14px 0 6px}
 dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
 .drow{display:flex;gap:8px;justify-content:end;margin-top:18px}
+#projList{display:grid;gap:0;max-height:55vh;overflow:auto;border-top:1px solid var(--line)}
+.pj{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 2px;border-bottom:1px solid var(--line)}
+.pj b{font-size:18px}
+.pj b[dir=rtl]{font-family:var(--he);font-size:21px}
+.pj small{display:block;color:var(--mute);font-size:13px}
+.pj .pjb{display:flex;gap:6px;flex-wrap:wrap}
+.pj .btn{min-height:40px;padding:6px 12px;font-size:14px}
+.pj.cur{background:var(--soft)}
+.pjempty{padding:24px 4px;color:var(--mute)}
 </style>
 <footer><div class="wrap">Mareh Makom is an independent research tool, not affiliated with or endorsed by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.</div></footer>
+
+<dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
+ <form method="dialog">
+  <h2>My projects</h2>
+  <p class="muted small" style="margin-top:0">Every search you tag or annotate is saved here automatically, in this browser. Open one to re-run its search with your tags and notes.</p>
+  <div id="projList"></div>
+  <div class="drow" style="flex-wrap:wrap;justify-content:space-between">
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="backupBtn" type="button">Back up all</button><button class="btn" id="restoreBtn" type="button">Restore backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
+   <button class="btn pri" value="close" type="submit">Close</button>
+  </div>
+  <p class="muted small" id="projMsg" style="margin:10px 0 0"></p>
+ </form>
+</dialog>
 
 <dialog id="methodDlg">
  <form method="dialog">
@@ -308,7 +328,7 @@ const DEF='https://www.sefaria.org';
 const MAXR=10000;
 const TAGS={rel:'Relevant',tan:'Tangential',irr:'Irrelevant'};
 const store={get(k,d){try{const v=localStorage.getItem('sfs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sfs.'+k,JSON.stringify(v))}catch(e){}}};
-const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:store.get('lang','all'),rank:store.get('rank','score'),filters:store.get('filters',[]),view:store.get('view','list'),tags:store.get('tags',{}),dates:store.get('dates2',{}),tf:'all',cent:null,tl:null,tlBusy:false,tlStop:false,q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
+const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:store.get('lang','all'),rank:store.get('rank','score'),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
 
 const norm=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/[֑-ׇ]/g,'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
 const fragHtml=f=>esc(String(f||'').replace(/<(?!\/?b>)[^>]*>/g,'')).replace(/&lt;b&gt;/g,'<mark>').replace(/&lt;\/b&gt;/g,'</mark>');
@@ -365,7 +385,7 @@ const dedupe=rows=>{const m=new Map();rows.forEach(r=>merge(m,r));return[...m.va
 const langOk=r=>S.lang==='all'||r.vers.some(v=>v.lang===S.lang);
 const tagOf=ref=>(S.tags[ref]&&S.tags[ref].t)||'';
 const noteOf=ref=>(S.tags[ref]&&S.tags[ref].n)||'';
-const tagOk=r=>S.tf==='all'||(S.tf==='none'?!tagOf(r.ref):tagOf(r.ref)===S.tf);
+const tagOk=r=>S.tf==='all'||(S.tf==='none'?!tagOf(r.ref)&&!noteOf(r.ref):S.tf==='any'?!!(tagOf(r.ref)||noteOf(r.ref)):tagOf(r.ref)===S.tf);
 const centOk=r=>S.cent===null||centKey(rowYear(r))===S.cent;
 const visible=rows=>rows.filter(r=>langOk(r)&&tagOk(r)&&centOk(r));
 
@@ -376,15 +396,23 @@ const rowYear=r=>{const y=validYear(r.date);if(y!==null)return y;const d=S.dates
 function centKey(y){if(y===null||y===undefined)return 'u';return y>0?Math.floor((y-1)/100):-(Math.floor((-y-1)/100)+1)}
 function ord(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
 function centLabel(k){return k>=0?ord(k+1)+' c. CE':ord(-k)+' c. BCE'}
-async function buildTimeline(){
+function undatedBooks(){
+ const rows=S.collected||S.rows;
+ return[...new Set(rows.filter(r=>validYear(r.date)===null).map(bookOf))].filter(t=>!(t in S.dates));
+}
+function autoTimeline(){
+ S.tl=true;S.tlNeed=undatedBooks();
+ renderTimeline();
+ if(S.tlNeed.length&&S.tlNeed.length<=25)lookupDates();
+}
+async function lookupDates(){
  if(S.tlBusy){S.tlStop=true;return}
- const rows=S.collected||S.rows;if(!rows.length)return;
- S.tlBusy=true;S.tlStop=false;$('#tlBtn').textContent='Stop';
- const need=[...new Set(rows.filter(r=>validYear(r.date)===null).map(bookOf))].filter(t=>!(t in S.dates));
+ const need=undatedBooks();if(!need.length)return;
+ S.tlBusy=true;S.tlStop=false;const btn=$('#tlBtn');btn.hidden=false;btn.textContent='Stop';
  let i=0,fail=0;
  for(const t of need){
   if(S.tlStop)break;
-  i++;$('#tlMsg').textContent=`Looking up composition dates: ${i} of ${need.length} books…`;
+  i++;$('#tlMsg').textContent=`Looking up composition dates for undated books: ${i} of ${need.length}…`;
   try{const d=await api('/api/v2/raw/index/'+encodeURIComponent(t.replace(/ /g,'_')));
    const c=Array.isArray(d.compDate)?d.compDate:[d.compDate];S.dates[t]=validYear(c.find(x=>validYear(x)!==null))}
   catch(e){if(e instanceof TypeError){fail++;break}if(/HTTP 404/.test(e.message))S.dates[t]=null;else fail++}
@@ -392,18 +420,19 @@ async function buildTimeline(){
   await sleep(150);
  }
  store.set('dates2',S.dates);
- S.tlBusy=false;S.tlStop=false;$('#tlBtn').textContent='Rebuild timeline';
- S.tl=true;renderTimeline();
- if(fail)$('#tlMsg').textContent+=` ${fail} date lookup${fail>1?'s':''} failed; click Rebuild timeline to retry them.`;
+ S.tlBusy=false;S.tlStop=false;S.tlNeed=undatedBooks();
+ renderTimeline();
+ if(fail)$('#tlMsg').textContent+=` ${fail} date lookup${fail>1?'s':''} failed; click Look up dates to retry.`;
 }
 function renderTimeline(){
  const box=$('#tlBox');box.hidden=!S.q&&!S.collected;
- if(!S.tl){$('#tl').innerHTML='';if(!S.tlBusy)$('#tlMsg').textContent=S.collected?'Chart every collected passage by the century its book was composed.':'Charts this page of results. Collect every hit first for the full picture.';return}
+ const btn=$('#tlBtn');if(!S.tlBusy){btn.hidden=!S.tlNeed.length;btn.textContent=`Look up dates for ${S.tlNeed.length} book${S.tlNeed.length===1?'':'s'}`}
+ if(!S.tl){$('#tl').innerHTML='';return}
  const rows=(S.collected||S.rows).filter(langOk);
  const counts=new Map();let und=0;
  rows.forEach(r=>{const k=centKey(rowYear(r));if(k==='u')und++;else counts.set(k,(counts.get(k)||0)+1)});
  const keys=[...counts.keys()];
- if(!keys.length){$('#tl').innerHTML='';$('#tlMsg').textContent='No composition dates found for these passages.';return}
+ if(!keys.length){$('#tl').innerHTML='';if(!S.tlBusy)$('#tlMsg').textContent=S.tlNeed.length?'These passages have no dates yet. Look up their books to chart them.':'No composition dates found for these passages.';return}
  const lo=Math.min(...keys),hi=Math.max(...keys),max=Math.max(...counts.values(),und);
  const out=[];
  for(let k=lo;k<=hi;k++){
@@ -414,20 +443,21 @@ function renderTimeline(){
  if(und)out.push(`<button class="bar${S.cent==='u'?' on':''}" type="button" data-c="u"><span>Undated</span><i style="width:${Math.max(1.5,und/max*100).toFixed(1)}%;background:var(--mute)"></i><em>${und.toLocaleString()}</em></button>`);
  $('#tl').innerHTML=out.join('');
  const dated=rows.length-und;
- $('#tlMsg').textContent=(S.collected?'':'This page only. ')+`${dated.toLocaleString()} of ${rows.length.toLocaleString()} passages dated by their book's composition date. `+(S.cent!==null?`Showing ${S.cent==='u'?'undated passages':centLabel(S.cent)} only; click it again to clear.`:'Click a century to list only its passages.');
+ if(S.tlBusy)return;
+ $('#tlMsg').textContent=(S.collected?'':'This page only; collect every hit for the full picture. ')+`${dated.toLocaleString()} of ${rows.length.toLocaleString()} passages dated by their book's composition date. `+(S.cent!==null?`Showing ${S.cent==='u'?'undated passages':centLabel(S.cent)} only; click it again to clear.`:'Click a century to list only its passages.');
 }
 
 /* ---------- search ---------- */
 async function search(page=0){
  S.q=$('#q').value.trim();if(!S.q)return;
  S.page=page;S.collected=null;S.stop=true;
- if(page===0){S.tl=null;S.cent=null;S.searchedAt=today()}
+ if(page===0){S.tl=null;S.cent=null;S.searchedAt=today();loadProject()}
  try{history.replaceState(null,'','#'+new URLSearchParams({q:S.q}))}catch(e){}
  status('Searching…');
  try{
   const d=parse(await api('/api/search-wrapper',body(page*S.size,S.size)));
   S.total=d.total;S.rows=dedupe(d.rows);if(page===0||d.buckets.length)S.buckets=d.buckets;
-  status(modeText());render();if(S.tl)renderTimeline();
+  status(modeText());render();autoTimeline();
  }catch(e){status(netErr(e));S.rows=[];S.total=0;S.buckets=[];render()}
 }
 function modeText(){
@@ -453,9 +483,10 @@ function renderDist(){
  el.innerHTML='<h3>Where it surfaces, by corpus</h3>'+cats.map(([k,n])=>bar(k,k,n,m1)).join('')+'<h3>Busiest books</h3>'+books.map(b=>bar(b.key,b.key.split('/').pop(),b.doc_count,m2)).join('')+'<p class="muted small" style="margin:4px 0 0">Counts are hits across all versions. Click a bar to limit the search to it.</p>';
 }
 function tagSummary(){
- const rows=(S.collected||S.rows);const c={rel:0,tan:0,irr:0};let n=0;
- rows.forEach(r=>{const t=tagOf(r.ref);if(t){c[t]++;n++}});
- $('#tagSum').textContent=n?`Tagged in this set: ${c.rel} relevant · ${c.tan} tangential · ${c.irr} irrelevant · ${(rows.length-n).toLocaleString()} untagged`:'Tag passages as you read them. Tags and notes stay in this browser; Save project to keep or share them.';
+ const pr=curProj();
+ if(!pr||!Object.keys(pr.rows).length){$('#tagSum').textContent='Tag passages as you read them. Tagged searches save automatically under My projects, in this browser.';return}
+ const c=projCounts(pr);
+ $('#tagSum').textContent=`This project: ${c.rel} relevant · ${c.tan} tangential · ${c.irr} irrelevant · ${c.notes} with notes. Saved automatically under My projects.`;
 }
 function kwic(r){
  const f=String(r.frag||'').replace(/<(?!\/?b>)[^>]*>/g,'');
@@ -476,11 +507,12 @@ function render(){
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
  $('#tf').value=S.tf;
  let rows,pages,page;
- if(col){const f=visible(col);pages=Math.max(1,Math.ceil(f.length/100));S.cpage=Math.min(S.cpage,pages-1);page=S.cpage;rows=f.slice(page*100,page*100+100)}
+ const pr=curProj();const tagView=['any','rel','tan','irr'].includes(S.tf);
+ if(tagView||col){const f=visible(tagView?(pr?Object.values(pr.rows):[]):col);pages=Math.max(1,Math.ceil(f.length/100));S.cpage=Math.max(0,Math.min(S.cpage,pages-1));page=S.cpage;rows=f.slice(page*100,page*100+100)}
  else{rows=visible(S.rows);pages=Math.max(1,Math.ceil(Math.min(S.total,MAXR)/S.size));page=S.page}
  const list=$('#list');
  if(!S.q){list.innerHTML='<li class="empty">Enter a word or phrase to search the library.</li>'}
- else if(!rows.length){list.innerHTML='<li class="empty">'+(S.tf!=='all'||S.cent!==null?'No passages here match the current tag or century filter.':'No passages on this page match. Try Tolerant mode, a different spelling, or a wider corpus.')+'</li>'}
+ else if(!rows.length){list.innerHTML='<li class="empty">'+(tagView?'Nothing tagged here yet. Tag passages with the buttons under each result.':S.tf!=='all'||S.cent!==null?'No passages here match the current tag or century filter.':'No passages on this page match. Try Tolerant mode, a different spelling, or a wider corpus.')+'</li>'}
  else if(S.view==='kwic')list.innerHTML=rows.map((r,i)=>{const k=kwic(r);const d=dirOf(r.frag);const t=tagOf(r.ref);
   return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${esc(r.ref)}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button></li>`}).join('');
  else list.innerHTML=rows.map((r,i)=>{const p=r.path.split('/');p.pop();const fd=dirOf(r.frag);const t=tagOf(r.ref);const n=noteOf(r.ref);
@@ -489,6 +521,7 @@ function render(){
  $('#pageInfo').textContent=S.q?`Page ${page+1} of ${pages.toLocaleString()}`:'';
  $('#prev').disabled=!S.q||page<=0;$('#next').disabled=!S.q||page>=pages-1;
  tagSummary();
+ $('#taggedCsv').disabled=!(pr&&Object.keys(pr.rows).length);
 }
 
 async function collect(){
@@ -506,8 +539,7 @@ async function collect(){
   status(S.stop?`Stopped at ${start.toLocaleString()} hits.`:`Collected all ${Math.min(start,max).toLocaleString()} hits.`);
  }catch(e){status(netErr(e));if(map.size){S.collected=[...map.values()];S.cpage=0}}
  S.busy=false;S.stop=false;
- if(S.tl)S.tl=null;
- render();renderTimeline();
+ render();autoTimeline();
 }
 function exportRows(){return visible(S.collected||S.rows)}
 function toTable(sep){
@@ -519,17 +551,74 @@ const sUrl=ref=>'https://www.sefaria.org/'+encodeURI(String(ref).replace(/:/g,'.
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 const slug=()=>(norm(S.q).slice(0,40)||'search');
 
-/* ---------- tags ---------- */
-function setTag(ref,t){
- const cur=S.tags[ref]||{};
- cur.t=cur.t===t?'':t;
- if(!cur.t&&!cur.n)delete S.tags[ref];else S.tags[ref]=cur;
- store.set('tags',S.tags);
+/* ---------- projects & tags ---------- */
+function projKey(){
+ const{field,slop}=settings();
+ return JSON.stringify({q:S.q.trim(),field,slop,filters:[...S.filters].sort()});
 }
-function setNote(ref,n){
- const cur=S.tags[ref]||{};cur.n=n.trim();
- if(!cur.t&&!cur.n)delete S.tags[ref];else S.tags[ref]=cur;
- store.set('tags',S.tags);
+function projId(k){let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return 'p'+(h>>>0).toString(36)}
+const curProj=()=>S.pid?S.projects[S.pid]:null;
+function loadProject(){S.pid=projId(projKey());const p=S.projects[S.pid];S.tags=p?p.tags:{}}
+function saveProjects(){try{localStorage.setItem('sfs.projects',JSON.stringify(S.projects));return true}catch(e){status('Could not save to this browser’s storage (it may be full). Back up and delete old projects under My projects.');return false}}
+function ensureProject(){
+ if(!S.pid)loadProject();
+ let p=S.projects[S.pid];
+ if(!p){p=S.projects[S.pid]={id:S.pid,query:S.q,settings:{mode:S.mode,match:S.match,flow:S.flow,slop:S.slop,rank:S.rank,filters:[...S.filters]},created:new Date().toISOString(),updated:'',searchedAt:S.searchedAt,total:S.total,tags:{},rows:{}};S.tags=p.tags}
+ return p;
+}
+const slim=r=>({ref:r.ref,he:r.he,path:r.path,date:r.date,frag:r.frag,vers:r.vers});
+function findRow(ref){return(S.collected||[]).find(r=>r.ref===ref)||S.rows.find(r=>r.ref===ref)||(curProj()&&curProj().rows[ref])||(S.cur&&S.cur.r.ref===ref?S.cur.r:null)}
+function touch(p,ref){
+ const t=p.tags[ref];
+ if(!t||(!t.t&&!t.n)){delete p.tags[ref];delete p.rows[ref]}
+ else if(!p.rows[ref]){const r=findRow(ref);if(r)p.rows[ref]=slim(r)}
+ p.updated=new Date().toISOString();p.total=S.total||p.total;
+ if(!Object.keys(p.tags).length)delete S.projects[p.id];
+ saveProjects();
+}
+function setTag(ref,t){const p=ensureProject();const cur=p.tags[ref]||{};cur.t=cur.t===t?'':t;p.tags[ref]=cur;touch(p,ref)}
+function setNote(ref,n){const p=ensureProject();const cur=p.tags[ref]||{};cur.n=n.trim();p.tags[ref]=cur;touch(p,ref)}
+function projCounts(p){const c={rel:0,tan:0,irr:0,notes:0};for(const v of Object.values(p.tags)){if(v.t)c[v.t]++;if(v.n)c.notes++}return c}
+function projCsv(p){
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const head=['Ref','Hebrew ref','Category path','Composed (year)','Tag','Note','Versions','Snippet','Link'];
+ const rows=Object.values(p.rows).map(r=>{const t=p.tags[r.ref]||{};return[r.ref,r.he,r.path,rowYear(r)??'',TAGS[t.t]||'',t.n||'',(r.vers||[]).map(v=>v.ver).join('; '),plain(r.frag),sUrl(r.ref)]});
+ return'﻿'+[head,...rows].map(a=>a.map(q).join(',')).join('\n');
+}
+function renderProjects(){
+ const ps=Object.values(S.projects).sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));
+ $('#projList').innerHTML=ps.length?ps.map(p=>{const c=projCounts(p);const f=(p.settings&&p.settings.filters)||[];const d=String(p.updated||p.created).slice(0,10);
+  return`<div class="pj${p.id===S.pid?' cur':''}"><div><b dir="${dirOf(p.query)}">${esc(p.query)}</b><small>${esc(d)} · ${c.rel} relevant · ${c.tan} tangential · ${c.irr} irrelevant · ${c.notes} notes${f.length?' · limited to '+esc(f.map(x=>x.split('/').pop()).join(', ')):''}</small></div><div class="pjb"><button class="btn pri" type="button" data-po="${esc(p.id)}">Open</button><button class="btn" type="button" data-pc="${esc(p.id)}">CSV</button><button class="btn" type="button" data-pd="${esc(p.id)}">Delete</button></div></div>`}).join(''):'<div class="pjempty">No projects yet. Tag or annotate a passage and its search is saved here.</div>';
+}
+function openProj(id){
+ const p=S.projects[id];if(!p)return;const st=p.settings||{};
+ ['mode','match','flow','rank'].forEach(k=>{if(typeof st[k]==='string'){S[k]=st[k];store.set(k,st[k])}});
+ if(Number.isFinite(+st.slop)){S.slop=+st.slop;store.set('slop',S.slop)}
+ S.filters=Array.isArray(st.filters)?[...st.filters]:[];store.set('filters',S.filters);
+ $('#q').value=p.query;$('#q').dir=dirOf(p.query);
+ setMode(S.mode);syncOpts();chips();$('#projDlg').close();
+ S.tf='any';search(0);
+}
+function backupAll(){download('mareh-makom-projects-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({app:'mareh-makom',kind:'projects',version:2,saved:new Date().toISOString(),projects:S.projects,dates:S.dates}),'application/json')}
+async function restoreAll(file){
+ try{
+  const txt=file.text?await file.text():await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=()=>no(fr.error);fr.readAsText(file)});
+  const b=JSON.parse(txt);if(!b||b.app!=='mareh-makom'||!b.projects||typeof b.projects!=='object')throw new Error('not a Mareh Makom backup');
+  const str=v=>typeof v==='string'?v:String(v??'');let n=0;
+  for(const p of Object.values(b.projects)){
+   if(!p||typeof p.query!=='string'||!p.tags||typeof p.tags!=='object')continue;
+   const tags={},rows={};
+   for(const[k,v]of Object.entries(p.tags)){if(v&&typeof v==='object'&&(TAGS[v.t]||v.n))tags[k]={t:TAGS[v.t]?v.t:'',n:str(v.n)}}
+   for(const[k,r]of Object.entries(p.rows||{})){if(r&&tags[k])rows[k]={ref:str(r.ref||k),he:str(r.he),path:str(r.path),date:r.date,frag:str(r.frag),vers:Array.isArray(r.vers)?r.vers.map(v=>({ver:str(v&&v.ver),lang:str(v&&v.lang)})):[]}}
+   const st=p.settings||{};
+   const clean={id:'',query:p.query,settings:{mode:str(st.mode||'tolerant'),match:str(st.match||'lemma'),flow:str(st.flow||'near'),slop:+st.slop||10,rank:str(st.rank||'score'),filters:Array.isArray(st.filters)?st.filters.filter(x=>typeof x==='string'):[]},created:str(p.created),updated:str(p.updated),searchedAt:str(p.searchedAt),total:+p.total||0,tags,rows};
+   const id=typeof p.id==='string'&&/^p[0-9a-z]+$/.test(p.id)?p.id:'p'+Math.random().toString(36).slice(2);clean.id=id;
+   const ex=S.projects[id];if(!ex||String(clean.updated)>String(ex.updated)){S.projects[id]=clean;n++}
+  }
+  if(b.dates&&typeof b.dates==='object')for(const[k,v]of Object.entries(b.dates)){if(!(k in S.dates))S.dates[k]=validYear(v)}
+  store.set('dates2',S.dates);saveProjects();if(S.pid&&S.projects[S.pid])S.tags=S.projects[S.pid].tags;
+  renderProjects();render();$('#projMsg').textContent=`Restored ${n} project${n===1?'':'s'}.`;
+ }catch(e){$('#projMsg').textContent='Could not restore that file: '+e.message}
 }
 function syncViewerTags(){
  if(!S.cur)return;const t=tagOf(S.cur.r.ref);
@@ -542,7 +631,7 @@ function methodNote(){
  const link=site+'#'+new URLSearchParams({q:S.q});
  const corpus=S.filters.length?'limited to '+S.filters.map(f=>f.split('/').join(' › ')).join('; '):'across the whole Sefaria library';
  const lang=S.lang==='all'?'':` Only ${S.lang==='he'?'Hebrew and Aramaic':'English'} versions were counted.`;
- const rows=S.collected||S.rows;const c={rel:0,tan:0,irr:0};rows.forEach(r=>{const t=tagOf(r.ref);if(t)c[t]++});
+ const pr=curProj();const c=pr?projCounts(pr):{rel:0,tan:0,irr:0};
  const tagged=c.rel+c.tan+c.irr;
  let t=`Sources were located with Mareh Makom (${site}), which queries the Sefaria library through its public API, on ${S.searchedAt||today()}. The search for "${S.q}" ran ${corpus}, ${methodSummary()}.${lang} It returned ${S.total.toLocaleString()} hits across all text versions`;
  t+=S.collected?`, merged into ${S.collected.length.toLocaleString()} unique passages${S.total>MAXR?' (Sefaria returns at most 10,000 hits per query)':''}.`:'.';
@@ -551,35 +640,6 @@ function methodNote(){
  t+=` Search link: ${link}`;
  return t;
 }
-function saveProject(){
- const rows=S.collected||S.rows;
- const tags={};rows.forEach(r=>{if(S.tags[r.ref])tags[r.ref]=S.tags[r.ref]});
- const p={app:'mareh-makom',version:1,saved:new Date().toISOString(),searchedAt:S.searchedAt,query:S.q,settings:{mode:S.mode,match:S.match,flow:S.flow,slop:S.slop,lang:S.lang,rank:S.rank,filters:S.filters},total:S.total,collected:!!S.collected,rows,tags,dates:S.dates};
- download('mareh-makom-'+slug()+'.json',JSON.stringify(p,null,1),'application/json');
-}
-async function openProject(file){
- try{
-  const txt=file.text?await file.text():await new Promise((ok,no)=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.onerror=()=>no(fr.error);fr.readAsText(file)});
-  const p=JSON.parse(txt);
-  if(!p||p.app!=='mareh-makom'||!Array.isArray(p.rows))throw new Error('not a Mareh Makom project file');
-  const st=p.settings||{};
-  ['mode','match','flow','lang','rank'].forEach(k=>{if(typeof st[k]==='string'){S[k]=st[k];store.set(k,st[k])}});
-  if(Number.isFinite(+st.slop))S.slop=+st.slop;
-  S.filters=Array.isArray(st.filters)?st.filters.filter(x=>typeof x==='string'):[];store.set('filters',S.filters);
-  const str=v=>typeof v==='string'?v:String(v??'');
-  const rows=p.rows.filter(r=>r&&typeof r.ref==='string').map(r=>({ref:r.ref,he:str(r.he),path:str(r.path),ver:str(r.ver),lang:str(r.lang),date:r.date,frag:str(r.frag),vers:Array.isArray(r.vers)?r.vers.map(v=>({ver:str(v&&v.ver),lang:str(v&&v.lang)})):[]}));
-  if(p.tags&&typeof p.tags==='object')for(const[k,v]of Object.entries(p.tags)){if(v&&typeof v==='object')S.tags[k]={t:TAGS[v.t]?v.t:'',n:str(v.n)}}
-  store.set('tags',S.tags);
-  if(p.dates&&typeof p.dates==='object')for(const[k,v]of Object.entries(p.dates)){if(!(k in S.dates))S.dates[k]=validYear(v)}
-  store.set('dates2',S.dates);
-  S.q=str(p.query);$('#q').value=S.q;$('#q').dir=dirOf(S.q);S.total=+p.total||rows.length;S.searchedAt=str(p.searchedAt)||null;
-  S.collected=rows;S.rows=rows.slice(0,50);S.cpage=0;S.page=0;S.buckets=[];S.tl=null;S.cent=null;S.tf='all';
-  setMode(S.mode);syncOpts();chips();
-  status(`Opened project: "${S.q}", ${rows.length.toLocaleString()} passages, saved ${str(p.saved).slice(0,10)}.`);
-  render();renderTimeline();
- }catch(e){status('Could not open that file: '+e.message)}
-}
-
 /* ---------- viewer ---------- */
 const flat=t=>Array.isArray(t)?t.flat(Infinity).filter(x=>x!=null&&x!=='').join(' '):String(t||'');
 function markSet(r){const s=new Set();String(r.frag||'').replace(/<b>(.*?)<\/b>/g,(m,w)=>{w.split(/\s+/).forEach(x=>{const n=norm(x);if(n)s.add(n)});return m});S.q.split(/\s+/).forEach(x=>{const n=norm(x);if(n)s.add(n)});return s}
@@ -658,8 +718,9 @@ const radios=(name,key)=>{document.querySelectorAll(`input[name=${name}]`).forEa
 radios('match','match');radios('flow','flow');radios('lang','lang');syncOpts();
 $('#slop').addEventListener('change',e=>{S.slop=Math.min(30,Math.max(1,+e.target.value||10));store.set('slop',S.slop);if(S.q&&S.mode==='custom')search(0)});
 $('#rank').addEventListener('change',e=>{S.rank=e.target.value;store.set('rank',S.rank);if(S.q)search(0)});
-$('#prev').addEventListener('click',()=>{if(S.collected){S.cpage--;render()}else search(S.page-1);$('#rh').scrollIntoView()});
-$('#next').addEventListener('click',()=>{if(S.collected){S.cpage++;render()}else search(S.page+1);$('#rh').scrollIntoView()});
+const clientPaged=()=>S.collected||['any','rel','tan','irr'].includes(S.tf);
+$('#prev').addEventListener('click',()=>{if(clientPaged()){S.cpage--;render()}else search(S.page-1);$('#rh').scrollIntoView()});
+$('#next').addEventListener('click',()=>{if(clientPaged()){S.cpage++;render()}else search(S.page+1);$('#rh').scrollIntoView()});
 $('#list').addEventListener('click',e=>{
  const rows=$('#list')._rows||[];
  const tb=e.target.closest('button[data-t]');
@@ -670,17 +731,26 @@ $('#vtag').addEventListener('click',e=>{const b=e.target.closest('button[data-t]
 let nt;$('#vNote').addEventListener('input',e=>{if(!S.cur)return;const ref=S.cur.r.ref,v=e.target.value;clearTimeout(nt);nt=setTimeout(()=>{setNote(ref,v);render()},400)});
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{S.view=b.dataset.view;store.set('view',S.view);render()}));
 $('#tf').addEventListener('change',e=>{S.tf=e.target.value;S.cpage=0;render()});
+try{localStorage.removeItem('sfs.tags')}catch(e){}
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c==='u'?'u':+b.dataset.c;S.cent=S.cent===k?null:k;S.cpage=0;render();renderTimeline()});
-$('#tlBtn').addEventListener('click',buildTimeline);
+$('#tlBtn').addEventListener('click',lookupDates);
 $('#dist').addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)addFilter(b.dataset.path)});
 $('#collectBtn').addEventListener('click',collect);
 $('#copyBtn').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(toTable('\t'));e.target.textContent='Copied'}catch(x){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy list',1600)});
 $('#csvBtn').addEventListener('click',()=>download('mareh-makom-'+slug()+'.csv','﻿'+toTable(','),'text/csv;charset=utf-8'));
 $('#methodBtn').addEventListener('click',()=>{$('#methodText').value=methodNote();$('#methodDlg').showModal()});
 $('#methodCopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#methodText').value);e.target.textContent='Copied'}catch(x){$('#methodText').select();e.target.textContent='Press Cmd+C'}setTimeout(()=>e.target.textContent='Copy note',1800)});
-$('#saveBtn').addEventListener('click',saveProject);
-$('#openBtn').addEventListener('click',()=>$('#openFile').click());
-$('#openFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)openProject(f);e.target.value=''});
+$('#taggedCsv').addEventListener('click',()=>{const p=curProj();if(p)download('mareh-makom-tagged-'+slug()+'.csv',projCsv(p),'text/csv;charset=utf-8')});
+$('#projBtn').addEventListener('click',()=>{$('#projMsg').textContent='';renderProjects();$('#projDlg').showModal()});
+$('#projList').addEventListener('click',e=>{
+ const o=e.target.closest('[data-po]'),c=e.target.closest('[data-pc]'),d=e.target.closest('[data-pd]');
+ if(o)openProj(o.dataset.po);
+ else if(c){const p=S.projects[c.dataset.pc];if(p)download('mareh-makom-tagged-'+(norm(p.query).slice(0,40)||'search')+'.csv',projCsv(p),'text/csv;charset=utf-8')}
+ else if(d){if(d.dataset.sure){delete S.projects[d.dataset.pd];if(d.dataset.pd===S.pid)S.tags={};saveProjects();renderProjects();render()}else{d.dataset.sure='1';d.textContent='Confirm delete'}}
+});
+$('#backupBtn').addEventListener('click',backupAll);
+$('#restoreBtn').addEventListener('click',()=>$('#restoreFile').click());
+$('#restoreFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)restoreAll(f);e.target.value=''});
 $('#vClose').addEventListener('click',()=>$('#viewer').classList.remove('open'));
 $('#vSection').addEventListener('click',showSection);
 $('#vAbout').addEventListener('click',showAbout);
