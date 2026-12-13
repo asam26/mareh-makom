@@ -458,8 +458,8 @@ $('#conn').addEventListener('close',()=>{if($('#conn').returnValue==='save'){S.b
 
 setMode(S.mode);chips();
 let start='';try{start=new URLSearchParams(location.hash.slice(1)).get('q')||''}catch(e){}
-$('#q').value=start||'קל וחומר';$('#q').dir=HEB.test($('#q').value)?'rtl':'ltr';
-render();search(0);
+$('#q').value=start;$('#q').dir=HEB.test(start)?'rtl':'ltr';
+render();if(start)search(0);
 }
 </script>
 </body>
