@@ -2136,8 +2136,10 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-cxm]');if(
 const UMAMI={id:'e3309b73-1b75-4065-a1d1-46c5024966a0',src:'https://cloud.umami.is/script.js',host:'marehmakom.org'};
 const TR={lastSearch:'',cards:new Map(),sent:new Set()};
 const trOff=()=>{try{return localStorage.getItem('umami.disabled')==='1'}catch(e){return false}};
-function track(name,data){try{if(!trOff()&&window.umami&&typeof umami.track==='function')umami.track(name,data)}catch(e){}}
-(function loadUmami(){if(!UMAMI.id||location.hostname!==UMAMI.host||trOff())return;const s=document.createElement('script');s.defer=true;s.src=UMAMI.src;s.dataset.websiteId=UMAMI.id;s.dataset.domains=UMAMI.host;s.dataset.excludeHash='true';s.dataset.excludeSearch='true';s.dataset.doNotTrack='true';document.head.append(s)})();
+const trQ=[];let trOn=false;
+function track(name,data){try{if(trOff()||!trOn)return;if(window.umami&&typeof umami.track==='function')umami.track(name,data);else if(trQ.length<30)trQ.push([name,data])}catch(e){}}
+function trDrain(){try{while(trQ.length&&window.umami&&typeof umami.track==='function'){const[n,d]=trQ.shift();umami.track(n,d)}}catch(e){}}
+(function loadUmami(){if(!UMAMI.id||location.hostname!==UMAMI.host||trOff())return;trOn=true;const s=document.createElement('script');s.defer=true;s.onload=()=>setTimeout(trDrain,300);s.src=UMAMI.src;s.dataset.websiteId=UMAMI.id;s.dataset.domains=UMAMI.host;s.dataset.excludeHash='true';s.dataset.excludeSearch='true';s.dataset.doNotTrack='true';document.head.append(s)})();
 function trSearch(){const key=S.q+'|'+(S.vis?'visual':'textual');if(key===TR.lastSearch)return;trFlush();TR.lastSearch=key;TR.sent.clear();
  track('search',{mode:S.vis?'visual':'textual',query:S.q.slice(0,60),language:HEB.test(S.q)?'hebrew':/[a-z]/i.test(S.q)?'latin':'other'})}
 const TR_CARDS={tlBox:'when-it-appears',relCard:'relative-usage',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
