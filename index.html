@@ -211,6 +211,8 @@ main.wrap{padding-block:22px 48px}
 #tlMsg{font-size:13px;color:var(--mute);margin-bottom:4px}
 #list{list-style:none;margin:0;padding:0}
 #list li{border-top:1px solid var(--line)}
+#list.loading,#narrowBox.loading #charts{opacity:.45;pointer-events:none;transition:opacity .15s}
+#count small{font:600 15px/1.3 "Public Sans",system-ui,sans-serif;color:var(--ink);margin-left:8px}
 #list.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:12px}
 #list.cards>li{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
 #list.cards>li.empty{border:0}
@@ -543,13 +545,13 @@ async function search(page=0){
  S.page=page;S.collected=null;S.stop=true;
  if(page===0){S.tl=null;S.cent=null;S.more={c:false,b:false};S.searchedAt=today();loadProject()}
  try{history.replaceState(null,'',shareHash())}catch(e){}
- status('Searching…');
+ status('Searching…');$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
  try{
   const d=parse(await api('/api/search-wrapper',body(page*S.size,S.size)));
   S.rows=dedupe(d.rows);if(page===0||d.buckets.length)S.buckets=d.buckets;
   if(page===0){S.years=d.years||[];const sum=S.buckets.reduce((a,b)=>a+b.doc_count,0);S.capped=d.capped;S.total=d.capped?Math.max(d.total,sum):d.total;S.cinfo=null}
-  status('');render();autoTimeline();
- }catch(e){status(netErr(e));S.rows=[];S.total=0;S.buckets=[];render()}
+  status('');$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();autoTimeline();
+ }catch(e){status(netErr(e));S.rows=[];S.total=0;S.buckets=[];$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render()}
 }
 function shareHash(){
  const p=new URLSearchParams({q:S.q});
@@ -607,7 +609,8 @@ function kwic(r){
  return{pre:pre.length>70?'…'+pre.slice(-70):pre,key:key.length>60?key.slice(0,60)+'…':key,post:post.length>70?post.slice(0,70)+'…':post};
 }
 function render(){
- $('#count').textContent=S.q?S.total.toLocaleString()+' results':'';
+ const cnt=$('#count');cnt.textContent=S.q?S.total.toLocaleString()+' results':'';
+ if(S.q&&S.filters.length){const sm=document.createElement('small');sm.textContent='in '+S.filters.map(f=>f.split('/').pop()).join(', ');cnt.append(sm)}
  $('#countNote').textContent=S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Each result is one segment in one version; the list merges versions of the same passage.'):'';
  renderDist();
  const has=!!(S.q&&(S.total||S.collected));
