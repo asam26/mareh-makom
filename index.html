@@ -1118,10 +1118,10 @@ const VAUTO=180,SAMPLE_N=20,SAMPLE_SZ=50;
 function visSecs(){
  const n=S.total,need=!(S.collected||C.sample||n<=S.size);
  const cs=need?Math.ceil(n/CPAGE)*1.1+2:0;
- let ch;if(!need){const rows=connRows();ch=[...new Set(rows.map(r=>secOf(r.ref)))].filter(x=>!C.cache.has(x)).length}else ch=Math.max(1,Math.round(n*0.75*0.4));
- return{cs,ls:ch*0.45,ch,need};
+ let ch;if(!need){const rows=connRows();ch=[...new Set(rows.map(r=>secOf(r.ref)))].filter(x=>!C.cache.has(x)).length}else ch=Math.max(1,Math.round(n*0.7));
+ return{cs,ls:ch*0.18,ch,need};
 }
-const sampleSecs=()=>SAMPLE_N*1.4+Math.round(Math.min(S.total,SAMPLE_N*SAMPLE_SZ)*0.75*0.4)*0.45;
+const sampleSecs=()=>SAMPLE_N*1.4+Math.round(Math.min(S.total,SAMPLE_N*SAMPLE_SZ)*0.7)*0.18;
 function visMsg(){
  const e=visSecs(),t=e.cs+e.ls,n=S.total.toLocaleString();
  let m=e.need?`Visual Search maps how all ${n} results cite one another. Step 1 collects every result (${fmtDur(e.cs)}); step 2 looks up Sefaria’s links for roughly ${e.ch.toLocaleString()} chapters (${fmtDur(e.ls)}). Estimated time: ${fmtDur(t)}.`:`Looks up Sefaria’s links for ${e.ch.toLocaleString()} chapter${e.ch===1?'':'s'}. Estimated time: ${fmtDur(t)}.`;
@@ -1278,7 +1278,7 @@ function drawLegend(){
 function drawArcs(R){
  const box=$('#arc'),W=Math.max(300,Math.round(box.clientWidth||700)),H=W<600?280:400,base=H-46,m=16;
  let nodes=R.rows.filter(r=>R.deg.has(r.ref));const CAP=W<600?120:260;let note='';
- if(nodes.length>CAP){nodes=[...nodes].sort((a,b)=>R.deg.get(b.ref)-R.deg.get(a.ref)).slice(0,CAP);note=`Showing the ${CAP} most connected of ${R.deg.size.toLocaleString()} connected ${R.books?'books':'passages'}. Switch to books, or drag across the timeline to zoom in.`}
+ if(nodes.length>CAP){nodes=[...nodes].sort((a,b)=>R.deg.get(b.ref)-R.deg.get(a.ref)).slice(0,CAP);note=`Showing the ${CAP} most connected of ${R.deg.size.toLocaleString()} connected ${R.books?'books':'passages'}. ${R.books?'Drag':'Switch to books, or drag'} across the timeline to zoom in and see the rest.`}
  $('#arcNote').textContent=nodes.length?note:'No connections match the current filters.';
  C.pos=[];
  if(!nodes.length){box.innerHTML='';return}
