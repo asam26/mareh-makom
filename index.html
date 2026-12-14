@@ -68,10 +68,16 @@ form.q .btn{min-height:52px;padding-inline:22px}
 .langs summary::marker{color:rgba(255,255,255,.7)}
 .lpanel{margin-top:10px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.1);font-size:14px;color:rgba(255,255,255,.9)}
 .lpanel p{margin:0 0 10px;max-width:80ch}
-.lpanel ul{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:4px 18px}
+.lpanel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:4px 18px}
 .lpanel li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.15)}
-.lpanel li b{font-weight:600;color:#fff;white-space:nowrap}
-.lpanel .lnote{font-size:12.5px;color:rgba(255,255,255,.75);margin:0}
+.wbtn{border:0;background:none;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px;padding:2px 0;min-height:28px;cursor:pointer}
+.wbtn[aria-expanded=true]{color:#ffd9cf;text-decoration-color:currentColor}
+.lpanel li.wl{grid-column:1/-1;display:block;border-bottom:0;background:rgba(0,0,0,.18);border-radius:10px;padding:10px 12px;margin:2px 0 8px;max-height:280px;overflow:auto}
+.wl h4{margin:0 0 6px;font-size:14px;color:#fff}
+.wl p{margin:0 0 6px;font-size:13px;line-height:1.5}
+.wl p b{color:#fff}
+.wl a{color:#fff;text-decoration-color:rgba(255,255,255,.4)}
+.wl a:hover{text-decoration-color:#fff}
 </style>
 <header>
  <div class="wrap">
@@ -81,7 +87,7 @@ form.q .btn{min-height:52px;padding-inline:22px}
   </div>
   <div class="projrow"><button class="btn" id="projBtn" type="button">My projects</button></div>
   <h1>Explore a word or phrase<br>across Jewish textual history</h1>
-  <p class="lede">Full-text search over every indexed version in Sefaria. See where and when a term appears, collect every result for export, or curate your own list for export in our Passage Viewer.</p>
+  <p class="lede">Count and chart every result, narrow by corpus, book or century, and export the full list or your own curated selection as a CSV.</p>
   <form class="q" id="qform" role="search">
    <input id="q" type="search" autocomplete="off" placeholder="Search any word or phrase in 22 languages" aria-label="Search the Sefaria library">
    <button class="btn pri" type="submit">Search</button>
@@ -104,11 +110,10 @@ form.q .btn{min-height:52px;padding-inline:22px}
    </fieldset>
   </div>
   <details class="langs" id="langs">
-   <summary>See the 22 supported languages and how much of the library each covers</summary>
+   <summary>Learn more about the 22 supported languages here</summary>
    <div class="lpanel">
-    <p>The full library is searchable in its original Hebrew and Aramaic. A search in another language finds passages only in the works Sefaria has translated into it, so coverage varies widely.</p>
-    <ul><li><span>Hebrew & Aramaic</span><b>6,677 works</b></li><li><span>English</span><b>460+ works</b></li><li><span>German</span><b>225 works</b></li><li><span>French</span><b>186 works</b></li><li><span>Portuguese</span><b>154 works</b></li><li><span>Spanish</span><b>62 works</b></li><li><span>Yiddish</span><b>40 works</b></li><li><span>Esperanto</span><b>39 works</b></li><li><span>Polish</span><b>34 works</b></li><li><span>Russian</span><b>16 works</b></li><li><span>Persian</span><b>11 works</b></li><li><span>Italian</span><b>8 works</b></li><li><span>Turkish</span><b>8 works</b></li><li><span>Finnish</span><b>5 works</b></li><li><span>Arabic</span><b>3 works</b></li><li><span>Hungarian</span><b>2 works</b></li><li><span>Judeo-Arabic</span><b>2 works</b></li><li><span>Catalan</span><b>1 work</b></li><li><span>Czech</span><b>1 work</b></li><li><span>Korean</span><b>1 work</b></li><li><span>Ladino</span><b>1 work</b></li><li><span>Judeo-Italian</span><b>1 work</b></li></ul>
-    <p class="lnote">Hebrew & Aramaic counts Sefaria’s whole catalog, which includes a small number of modern works written in other languages. Other counts are works with a translation, from Sefaria’s translation catalog. All figures as of December 2026. Some languages, English especially, also have community translations not counted here. Prefixes, vowels and spelling variants are handled for Hebrew only; other languages match the word as typed, ignoring accents.</p>
+    <p>A search in any language returns passages only in the works Sefaria has translated into it. Prefixes, vowels and spelling variants are handled for Hebrew only; other languages match the word as typed, ignoring accents.</p>
+    <ul id="langList"><li><span>Hebrew & Aramaic</span><button type="button" class="wbtn" data-lc="he" data-ln="Hebrew & Aramaic" aria-expanded="false" title="Show the works">6,677 works</button></li><li><span>English</span><button type="button" class="wbtn" data-lc="en" data-ln="English" aria-expanded="false" title="Show the works">460+ works</button></li><li><span>German</span><button type="button" class="wbtn" data-lc="de" data-ln="German" aria-expanded="false" title="Show the works">225 works</button></li><li><span>French</span><button type="button" class="wbtn" data-lc="fr" data-ln="French" aria-expanded="false" title="Show the works">186 works</button></li><li><span>Portuguese</span><button type="button" class="wbtn" data-lc="pt" data-ln="Portuguese" aria-expanded="false" title="Show the works">154 works</button></li><li><span>Spanish</span><button type="button" class="wbtn" data-lc="es" data-ln="Spanish" aria-expanded="false" title="Show the works">62 works</button></li><li><span>Yiddish</span><button type="button" class="wbtn" data-lc="yi" data-ln="Yiddish" aria-expanded="false" title="Show the works">40 works</button></li><li><span>Esperanto</span><button type="button" class="wbtn" data-lc="eo" data-ln="Esperanto" aria-expanded="false" title="Show the works">39 works</button></li><li><span>Polish</span><button type="button" class="wbtn" data-lc="pl" data-ln="Polish" aria-expanded="false" title="Show the works">34 works</button></li><li><span>Russian</span><button type="button" class="wbtn" data-lc="ru" data-ln="Russian" aria-expanded="false" title="Show the works">16 works</button></li><li><span>Persian</span><button type="button" class="wbtn" data-lc="fa" data-ln="Persian" aria-expanded="false" title="Show the works">11 works</button></li><li><span>Italian</span><button type="button" class="wbtn" data-lc="it" data-ln="Italian" aria-expanded="false" title="Show the works">8 works</button></li><li><span>Turkish</span><button type="button" class="wbtn" data-lc="tr" data-ln="Turkish" aria-expanded="false" title="Show the works">8 works</button></li><li><span>Finnish</span><button type="button" class="wbtn" data-lc="fi" data-ln="Finnish" aria-expanded="false" title="Show the works">5 works</button></li><li><span>Arabic</span><button type="button" class="wbtn" data-lc="ar" data-ln="Arabic" aria-expanded="false" title="Show the works">3 works</button></li><li><span>Hungarian</span><button type="button" class="wbtn" data-lc="hu" data-ln="Hungarian" aria-expanded="false" title="Show the works">2 works</button></li><li><span>Judeo-Arabic</span><button type="button" class="wbtn" data-lc="jrb" data-ln="Judeo-Arabic" aria-expanded="false" title="Show the works">2 works</button></li><li><span>Catalan</span><button type="button" class="wbtn" data-lc="ca" data-ln="Catalan" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Czech</span><button type="button" class="wbtn" data-lc="cs" data-ln="Czech" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Korean</span><button type="button" class="wbtn" data-lc="ko" data-ln="Korean" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Ladino</span><button type="button" class="wbtn" data-lc="lad" data-ln="Ladino" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Judeo-Italian</span><button type="button" class="wbtn" data-lc="itk" data-ln="Judeo-Italian" aria-expanded="false" title="Show the works">1 work</button></li></ul>
    </div>
   </details>
   <p id="status" aria-live="polite"></p>
@@ -903,6 +908,34 @@ $('#connBtn').addEventListener('click',()=>{$('#base').value=S.base;$('#conn').s
 $('#resetBase').addEventListener('click',()=>{$('#base').value=DEF});
 $('#conn').addEventListener('close',()=>{if($('#conn').returnValue==='save'){S.base=($('#base').value.trim()||DEF).replace(/\/+$/,'');store.set('base',S.base);S.toc=null;if(S.q)search(0)}});
 
+/* language coverage lists */
+const wcache={};
+async function worksFor(code){
+ if(wcache[code])return wcache[code];
+ const j=await fetch(DEF+'/api/texts/translations/'+encodeURIComponent(code)).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+ const groups=new Map(),seen=new Set();
+ const walk=(x,top)=>{if(Array.isArray(x))x.forEach(y=>walk(y,top));else if(x&&typeof x==='object'){if(typeof x.title==='string'){if(!seen.has(x.title)){seen.add(x.title);if(!groups.has(top))groups.set(top,[]);groups.get(top).push({t:x.title,u:typeof x.url==='string'&&x.url.startsWith('/')?x.url:'/'+encodeURI(x.title.replace(/ /g,'_'))})}}else for(const[k,v]of Object.entries(x))if(v&&typeof v==='object')walk(v,top||k)}};
+ walk(j,null);
+ return wcache[code]={n:seen.size,groups:[...groups].sort((a,b)=>b[1].length-a[1].length)};
+}
+$('#langList').addEventListener('click',async e=>{
+ const b=e.target.closest('.wbtn');if(!b)return;
+ const li=b.closest('li'),open=b.getAttribute('aria-expanded')==='true';
+ document.querySelectorAll('#langList .wl').forEach(x=>x.remove());
+ document.querySelectorAll('#langList .wbtn').forEach(x=>x.setAttribute('aria-expanded','false'));
+ if(open)return;
+ b.setAttribute('aria-expanded','true');
+ const box=document.createElement('li');box.className='wl';box.setAttribute('aria-live','polite');
+ let last=li;for(const x of li.parentElement.children){if(!x.classList.contains('wl')&&x.offsetTop===li.offsetTop)last=x}last.after(box);
+ const code=b.dataset.lc,name=b.dataset.ln;
+ if(code==='he'){box.innerHTML='<h4>Hebrew &amp; Aramaic: the full library</h4><p>Every work in Sefaria’s catalog is searchable in its original language. <a href="https://www.sefaria.org/texts" target="_blank" rel="noopener">Browse the full library on Sefaria ↗</a></p>';return}
+ box.textContent='Loading the list of works…';
+ try{
+  const w=await worksFor(code);
+  if(b.getAttribute('aria-expanded')!=='true')return;
+  box.innerHTML=`<h4>${esc(name)}: ${w.n.toLocaleString()} work${w.n===1?'':'s'} with a translation</h4>`+w.groups.map(([g,ts])=>`<p><b>${esc(g||'Other')}:</b> ${ts.sort((a,c)=>a.t.localeCompare(c.t)).map(t=>`<a href="https://www.sefaria.org${esc(t.u)}" target="_blank" rel="noopener">${esc(t.t)}</a>`).join(', ')}</p>`).join('');
+ }catch(err){box.textContent='Could not load the list from Sefaria right now. '+(err instanceof TypeError?'Check your connection and try again.':err.message)}
+});
 setMode(S.mode);chips();
 const phMQ=window.matchMedia?window.matchMedia('(max-width:480px)'):null;const setPh=()=>{$('#q').placeholder=phMQ&&phMQ.matches?'Search in 22 languages':'Search any word or phrase in 22 languages'};setPh();if(phMQ&&phMQ.addEventListener)phMQ.addEventListener('change',setPh);
 let start='';try{start=new URLSearchParams(location.hash.slice(1)).get('q')||''}catch(e){}
