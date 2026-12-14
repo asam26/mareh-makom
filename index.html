@@ -32,7 +32,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 <style>
 header{background:var(--band);color:#fff;padding-block:18px 26px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:0}
-.projrow{margin:20px 0 24px}
+.projrow{margin:26px 0 19px}
 .projrow .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:42px;padding:8px 16px}
 .logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;line-height:1.1}
 .lname{display:flex;flex-direction:column;justify-content:center;height:52px;white-space:nowrap}
@@ -71,7 +71,7 @@ form.q .btn{min-height:52px;padding-inline:22px}
    <div class="topr"><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
   <div class="projrow"><button class="btn" id="projBtn" type="button">My projects</button></div>
-  <h1>Explore a word or phrase<br>across Jewish textual history.</h1>
+  <h1>Explore a word or phrase<br>across Jewish textual history</h1>
   <p class="lede">Full-text search over every indexed version in Sefaria. See where and when a term appears, collect every result for export, and read each passage in Hebrew and English.</p>
   <form class="q" id="qform" role="search">
    <input id="q" type="search" autocomplete="off" placeholder="Search a word or phrase — Hebrew, Aramaic or English" aria-label="Search the Sefaria library">
@@ -131,19 +131,30 @@ form.q .btn{min-height:52px;padding-inline:22px}
 
 <style>
 main.wrap{padding-block:22px 48px}
-.sech{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between;border-bottom:3px solid var(--band);padding-bottom:10px;margin:0 0 14px}
+.sech{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between;border-bottom:3px solid var(--band);padding-bottom:10px;margin:0 0 12px}
 .sech h2{margin:0;font:700 clamp(24px,2.6vw,30px)/1.1 var(--he);color:var(--band)}
 :root[data-theme=dark] .sech h2{color:var(--ink)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sech h2{color:var(--ink)}}
-.over{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between}
+.over{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin:0 0 12px}
+#narrowBox{background:var(--soft);border-radius:14px;padding:14px;margin:0 0 16px}
+.nhead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}
+.nhead b{font-size:16px}
+#narrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:10px}
+#narrow:empty{display:none}
+#narrow .nl{font-size:14px;font-weight:600;margin-right:4px}
+.nchip{display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 12px;border-radius:999px;background:var(--acc);color:#fff;font-size:14px;font-weight:600}
+.nchip button{border:0;background:rgba(255,255,255,.25);color:#fff;border-radius:999px;width:26px;height:26px;font-size:15px;line-height:1}
+.nclear{border:0;background:none;color:var(--band);text-decoration:underline;font-size:14px;min-height:32px;padding:0 6px}
+.chart .bar.on span:first-child{font-weight:700;color:var(--acc)}
+.chart .bar.on i{background:var(--acc)}
+.vbar2 .hint{margin-left:auto}
 #count{font:700 clamp(30px,4vw,44px)/1 var(--he);color:var(--acc)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tools select{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
-#charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 6px;align-items:stretch}
-@media(max-width:899px){#charts{grid-template-columns:minmax(0,1fr)}}
+#charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;align-items:stretch}
+@media(max-width:899px){#charts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;margin-inline:-14px;padding-inline:14px;scroll-padding-inline:14px}#charts .chart{flex:0 0 84%;scroll-snap-align:start}}
 .chart{border:1px solid var(--line);border-radius:12px;padding:10px 14px 8px;background:var(--bg);display:flex;flex-direction:column;gap:2px;min-width:0}
 .chart h3{font-size:16px;margin:0 0 6px;line-height:1.2}
-#chartNote{margin:0 0 14px}
 .bar{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.6em;gap:8px;align-items:center;border:0;background:none;padding:0;text-align:start;min-height:24px;width:100%}
 .bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 .bar i{display:block;height:9px;border-radius:3px;background:var(--band)}
@@ -240,9 +251,8 @@ body.lock{overflow:hidden}
 #vNote{width:100%;min-height:52px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;resize:vertical}
 </style>
 <main class="wrap">
- <section aria-label="Search overview" id="overview">
-  <div class="over">
-   <div><div id="count"></div><div class="muted small" id="countNote"></div></div>
+ <section aria-labelledby="rh" class="results">
+  <div class="sech"><h2 id="rh">Search results</h2>
    <div class="tools">
     <label class="small" for="rank">Ranked by</label>
     <select id="rank">
@@ -253,27 +263,29 @@ body.lock{overflow:hidden}
     </select>
    </div>
   </div>
-  <div id="charts" hidden>
-   <div class="chart"><h3>Where it surfaces, by corpus</h3><div id="distC"></div></div>
-   <div class="chart"><h3>Where it surfaces, by book</h3><div id="distB"></div></div>
-   <div class="chart" id="tlBox"><div class="tlhead"><h3>When it appears, by century</h3><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div id="tlMsg"></div><div id="tl"></div></div>
+  <div class="over"><div id="count"></div><div class="muted small" id="countNote"></div></div>
+  <div id="narrowBox" hidden>
+   <div class="nhead"><b>Narrow these results</b><span class="muted small">Click any bar or column to show only those passages below. Click it again to undo.</span></div>
+   <div id="narrow" aria-live="polite"></div>
+   <div id="charts">
+    <div class="chart"><h3>Where it surfaces, by corpus</h3><div id="distC"></div></div>
+    <div class="chart"><h3>Where it surfaces, by book</h3><div id="distB"></div></div>
+    <div class="chart" id="tlBox"><div class="tlhead"><h3>When it appears, by century</h3><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div id="tlMsg"></div><div id="tl"></div></div>
+   </div>
   </div>
-  <p class="muted small" id="chartNote" hidden>Counts are results across all versions. Click a corpus or book to limit the search to it; click a century to list only its passages.</p>
   <div id="collectBox" hidden>
    <p id="collectMsg"></p>
    <button class="btn pri" id="collectBtn" type="button">Collect every result</button>
    <button class="btn" id="copyBtn" type="button">Copy list</button>
    <button class="btn" id="csvBtn" type="button">Download CSV</button>
   </div>
- </section>
- <section aria-labelledby="rh" class="results">
-  <div class="sech"><h2 id="rh">Search results</h2><span class="muted small">Click a passage to open it.</span></div>
   <div class="vbar2" id="vbar2" hidden>
    <div class="seg2" role="group" aria-label="Result layout"><button type="button" data-view="list">Cards</button><button type="button" data-view="kwic">Concordance</button></div>
    <label class="small" for="tf">Show</label>
    <select id="tf"><option value="all">All passages</option><option value="none">Untagged</option><option value="any">All tagged or noted</option><option value="rel">Relevant</option><option value="tan">Tangential</option><option value="irr">Irrelevant</option></select>
    <button class="btn" id="methodBtn" type="button">Method note</button>
    <button class="btn" id="taggedCsv" type="button">Download tagged CSV</button>
+   <span class="muted small hint">Click a passage to open it.</span>
    <div id="tagSum"></div>
   </div>
   <ol id="list" class="cards"></ol>
@@ -328,7 +340,8 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 <dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
  <form method="dialog">
   <h2>My projects</h2>
-  <p class="muted small" style="margin-top:0">Every search you tag or annotate is saved here automatically, in this browser. Open one to re-run its search with your tags and notes, or download its tagged passages as a CSV file.</p>
+  <p class="muted small" style="margin-top:0">Every search you tag or annotate is saved here automatically. Open one to re-run its search with your tags and notes, or download its tagged passages as a CSV file.</p>
+  <p class="small" style="margin-top:0;padding:10px 12px;border-radius:10px;background:var(--soft)"><b>How long are projects kept?</b> They live in this browser only, until you clear its browsing data (cache, cookies and site data). They don’t follow you to another browser or device. Use <b>Back up all</b> to save a copy you can restore anywhere.</p>
   <div id="projList"></div>
   <div class="drow" style="flex-wrap:wrap;justify-content:space-between">
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="backupBtn" type="button">Back up all</button><button class="btn" id="restoreBtn" type="button">Restore backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
@@ -519,7 +532,7 @@ function renderDist(){
  const allBooks=[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count);const m2=allBooks[0].doc_count;
  const cats=allCats.slice(0,S.more.c?18:7),books=allBooks.slice(0,S.more.b?18:7);
  const more=(k,all)=>all.length>7?`<button type="button" class="more" data-more="${k}">${S.more[k]?'Show fewer':`Show more (${Math.min(all.length,18)-7} more)`}</button>`:'';
- const bar=(key,label,n,m)=>`<button class="bar" type="button" data-path="${esc(key)}" title="Limit to ${esc(key)}"><span>${esc(label)}</span><i style="width:${Math.max(2,n/m*100).toFixed(1)}%"></i><em>${n.toLocaleString()}</em></button>`;
+ const bar=(key,label,n,m)=>`<button class="bar${S.filters.includes(key)?' on':''}" type="button" data-path="${esc(key)}" aria-pressed="${S.filters.includes(key)}" title="${S.filters.includes(key)?'Remove this narrowing':'Show only '+esc(key.split('/').join(' › '))}"><span>${esc(label)}</span><i style="width:${Math.max(2,n/m*100).toFixed(1)}%"></i><em>${n.toLocaleString()}</em></button>`;
  $('#distC').innerHTML=cats.map(([k,n])=>bar(k,k,n,m1)).join('')+more('c',allCats);
  $('#distB').innerHTML=books.map(b=>bar(b.key,b.key.split('/').pop(),b.doc_count,m2)).join('')+more('b',allBooks);
 }
@@ -541,7 +554,7 @@ function render(){
  $('#countNote').textContent=S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Each result is one segment in one version; the list merges versions of the same passage.'):'';
  renderDist();
  const has=!!(S.q&&(S.total||S.collected));
- $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;$('#charts').hidden=!has;$('#chartNote').hidden=!has;
+ $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;$('#narrowBox').hidden=!has;renderNarrow();
  const col=S.collected;
  const ci=S.cinfo;
  $('#collectMsg').textContent=col?`${col.length.toLocaleString()} unique passages from ${(ci?ci.hits:col.length).toLocaleString()} results${ci&&ci.hits<ci.expected?` (of ${ci.expected.toLocaleString()})`:''}, listed in library order. Copy or download the full list.`:S.total>MAXR?`Showing one page. Collecting all ${S.total.toLocaleString()} results takes about ${estMin(S.total)} min and splits the search by corpus.`:`Showing one page. Collect every result for a complete list of passages you can export.`;
@@ -734,7 +747,7 @@ function step(d){const rows=$('#list')._rows||[],i=navIndex();if(i<0)return;cons
 async function openRef(r){
  S.sel=r.ref;render();showViewer();
  $('#vRef').textContent=r.ref;$('#vHe').textContent=r.he;$('#vOpen').href=sUrl(r.ref);
- S.cur={r,d:{},set:markSet(r)};
+ S.cur={r,d:{},set:markSet(r),view:'passage',passHtml:''};$('#vSection').textContent='Show whole section';$('#vAbout').textContent='About this text';
  $('#vNote').value=noteOf(r.ref);syncViewerTags();syncNav();$('#vbody').scrollTop=0;
  const vb=$('#vbody');vb.innerHTML='<p class="muted">Loading passage…</p>';
  try{
@@ -742,25 +755,30 @@ async function openRef(r){
   if(S.cur.r!==r)return;S.cur.d=d;
   const vs=(d.versions||[]).filter(v=>flat(v.text));
   vb.innerHTML=vs.length?vs.map(v=>{const t=flat(v.text);const dir=v.direction||(v.language==='he'||HEB.test(t)?'rtl':'ltr');return`<div class="ver"><h3>${esc(v.versionTitle||'')}${v.language?' · '+esc(v.language):''}</h3><div dir="${dir}">${markText(t,S.cur.set)}</div></div>`}).join(''):'<p class="muted">No text returned for this reference.</p>';
+  S.cur.passHtml=vb.innerHTML;
  }catch(e){vb.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>'}
 }
 async function showSection(){
- const c=S.cur;if(!c)return;
+ const c=S.cur;if(!c)return;const btn=$('#vSection'),vb=$('#vbody');
+ if(c.view==='section'){vb.innerHTML=c.passHtml||'';c.view='passage';btn.textContent='Show whole section';$('#vAbout').textContent='About this text';vb.scrollTop=0;return}
  const sec=c.d.sectionRef||c.r.ref.replace(/[:.]\d+(-\d+)?$/,'');
  const n=+((c.r.ref.match(/(\d+)\s*$/)||[])[1]||0);
- const vb=$('#vbody');vb.innerHTML='<p class="muted">Loading '+esc(sec)+'…</p>';
+ vb.innerHTML='<p class="muted">Loading '+esc(sec)+'…</p>';
  try{
   const d=await api('/api/v3/texts/'+encodeURIComponent(sec)+'?version=primary&version=translation&return_format=text_only');
+  if(S.cur!==c)return;
   const vs=(d.versions||[]).filter(v=>Array.isArray(v.text)?v.text.length:v.text);
   vb.innerHTML='<p class="muted small">'+esc(sec)+'</p>'+vs.map(v=>{const segs=Array.isArray(v.text)?v.text:[v.text];const dir=v.direction||(v.language==='he'?'rtl':'ltr');
    return`<div class="ver"><h3>${esc(v.versionTitle||'')}${v.language?' · '+esc(v.language):''}</h3>`+segs.map((s,i)=>`<div class="seg${i+1===n?' here':''}" dir="${dir}"><b>${i+1}</b><span>${i+1===n?markText(flat(s),c.set):esc(flat(s).replace(/<[^>]*>/g,''))}</span></div>`).join('')+'</div>'}).join('');
+  c.view='section';btn.textContent='Show passage';$('#vAbout').textContent='About this text';
   const h=vb.querySelector('.seg.here');if(h)h.scrollIntoView({block:'center'});
  }catch(e){vb.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>'}
 }
 async function showAbout(){
  const c=S.cur;if(!c)return;
  const title=c.d.indexTitle||c.d.book||bookOf(c.r);
- const vb=$('#vbody');const box=document.createElement('dl');box.className='about';box.textContent='Loading…';vb.prepend(box);
+ const vb=$('#vbody');const old=vb.querySelector('.about');if(old){old.remove();$('#vAbout').textContent='About this text';return}
+ const box=document.createElement('dl');box.className='about';box.textContent='Loading…';vb.prepend(box);vb.scrollTop=0;$('#vAbout').textContent='Hide about';
  try{
   const d=await api('/api/v2/raw/index/'+encodeURIComponent(title.replace(/ /g,'_')));
   const rows=[['Title',d.title],['Hebrew title',d.heTitle],['Categories',(d.categories||[]).join(' › ')],['Composed',d.compDateString&&d.compDateString.en||(d.compDate||[]).join('–')],['Place',d.compPlace],['Authors',(d.authors||[]).map(a=>a.en||a).join(', ')],['About',d.enShortDesc||d.enDesc]].filter(x=>x[1]&&String(x[1]).trim());
@@ -773,7 +791,13 @@ function chips(){
  const el=$('#chips');
  el.innerHTML=S.filters.length?S.filters.map((f,i)=>`<span class="chip">${esc(f.split('/').join(' › '))}<button type="button" data-x="${i}" aria-label="Remove ${esc(f)}">×</button></span>`).join(''):'<span class="muted small">Searching the whole library.</span>';
 }
-function addFilter(p){if(!S.filters.includes(p)){S.filters.push(p);store.set('filters',S.filters);chips();if(S.q)search(0)}}
+function addFilter(p){if(!S.filters.includes(p)){S.filters=S.filters.filter(f=>!(p.startsWith(f+'/')||f.startsWith(p+'/')));S.filters.push(p);store.set('filters',S.filters);chips();if(S.q)search(0)}}
+function toggleFilter(p){if(S.filters.includes(p)){const parent=p.includes('/')?p.split('/').slice(0,-1).join('/'):'';S.filters=S.filters.filter(f=>f!==p);store.set('filters',S.filters);chips();if(S.q)search(0)}else addFilter(p)}
+function renderNarrow(){
+ const parts=S.filters.map((f,i)=>`<span class="nchip">${esc(f.split('/').join(' › '))}<button type="button" data-nx="${i}" aria-label="Remove ${esc(f)}">×</button></span>`);
+ if(S.cent!==null)parts.push(`<span class="nchip">${esc(S.cent==='u'?'Undated passages':centLabel(S.cent))}<button type="button" data-nc="1" aria-label="Remove century">×</button></span>`);
+ $('#narrow').innerHTML=parts.length?`<span class="nl">Showing only:</span>${parts.join('')}<button type="button" class="nclear" data-nall="1">Clear all</button>`:'';
+}
 async function loadToc(){
  if(S.toc)return S.toc;
  $('#cat').hidden=false;$('#cat').innerHTML='<p class="muted" style="padding:10px 12px;margin:0">Loading the catalog…</p>';
@@ -820,7 +844,13 @@ $('#tf').addEventListener('change',e=>{S.tf=e.target.value;S.cpage=0;render()});
 try{localStorage.removeItem('sfs.tags')}catch(e){}
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.classList.contains('zero'))return;const k=b.dataset.c==='u'?'u':+b.dataset.c;S.cent=S.cent===k?null:k;S.cpage=0;render();renderTimeline()});
 $('#tlBtn').addEventListener('click',lookupDates);
-$('#charts').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){S.more[m.dataset.more]=!S.more[m.dataset.more];renderDist();return}const b=e.target.closest('[data-path]');if(b)addFilter(b.dataset.path)});
+$('#charts').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){S.more[m.dataset.more]=!S.more[m.dataset.more];renderDist();return}const b=e.target.closest('[data-path]');if(b)toggleFilter(b.dataset.path)});
+$('#narrow').addEventListener('click',e=>{
+ const x=e.target.closest('[data-nx]'),c=e.target.closest('[data-nc]'),all=e.target.closest('[data-nall]');
+ if(x){S.filters.splice(+x.dataset.nx,1);store.set('filters',S.filters);chips();search(0)}
+ else if(c){S.cent=null;S.cpage=0;render();renderTimeline()}
+ else if(all){const had=S.filters.length;S.filters=[];S.cent=null;store.set('filters',S.filters);chips();if(had)search(0);else{render();renderTimeline()}}
+});
 $('#collectBtn').addEventListener('click',collect);
 $('#copyBtn').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(toTable('\t'));e.target.textContent='Copied'}catch(x){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy list',1600)});
 $('#csvBtn').addEventListener('click',()=>download('mareh-makom-'+slug()+'.csv','﻿'+toTable(','),'text/csv;charset=utf-8'));
