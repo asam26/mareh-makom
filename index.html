@@ -32,10 +32,14 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 <style>
 header{background:var(--band);color:#fff;padding-block:18px 26px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;line-height:1.25}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;line-height:1.1}
+.lname{display:flex;flex-direction:column;justify-content:center;height:52px;white-space:nowrap}
+.lname span:first-child{font-size:23px;letter-spacing:-.01em}
+.lname span[dir=rtl]{font:500 24px/1.05 var(--he);text-align:left}
+@media(max-width:420px){.lname span:first-child{font-size:20px}.lname span[dir=rtl]{font-size:21px}}
 .logo b{display:grid;place-items:center;width:52px;height:52px;border-radius:11px;background:#fff;color:var(--band);font:700 38px/1 var(--he);padding-bottom:3px}
 .topr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.badge{display:block;line-height:0;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.badge{display:block;line-height:0;border-radius:8px;background:#fff}
 .badge img{height:54px;width:auto;border-radius:8px}
 @media(max-width:520px){.badge img{height:42px}}
 .top .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
@@ -60,10 +64,10 @@ form.q .btn{min-height:52px;padding-inline:22px}
 <header>
  <div class="wrap">
   <div class="top">
-   <a class="logo" href="#"><b>מ</b><span>Mareh Makom <span dir="rtl" style="font-family:var(--he);font-weight:500">מראה מקום</span><br><span style="font-weight:400;font-size:14px;opacity:.8">powered by Sefaria</span></span></a>
-   <div class="topr"><button class="btn" id="projBtn" type="button">My projects</button><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge.png" onerror="this.onerror=null;this.src='https://files.readme.io/87c5652-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
+   <a class="logo" href="#"><b>מ</b><span class="lname"><span>Mareh Makom</span><span dir="rtl">מראה מקום</span></span></a>
+   <div class="topr"><button class="btn" id="projBtn" type="button">My projects</button><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
-  <h1>Search where a word surfaces across the Jewish library.</h1>
+  <h1>Explore a word or phrase across Jewish textual history.</h1>
   <p class="lede">Full-text search over every indexed version in Sefaria. See which corpora a term lives in, collect every hit for export, and read each passage in Hebrew and English.</p>
   <form class="q" id="qform" role="search">
    <input id="q" type="search" autocomplete="off" placeholder="Search a word or phrase — Hebrew, Aramaic or English" aria-label="Search the Sefaria library">
@@ -122,24 +126,37 @@ form.q .btn{min-height:52px;padding-inline:22px}
 </section>
 
 <style>
-main.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;padding-block:22px 48px}
-@media(max-width:899px){main.wrap{grid-template-columns:minmax(0,1fr)}}
-.rhead{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between}
-.rhead h2{margin:0;font-size:22px}
+main.wrap{padding-block:22px 48px}
+.sech{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between;border-bottom:3px solid var(--band);padding-bottom:10px;margin:0 0 14px}
+.sech h2{margin:0;font:700 clamp(24px,2.6vw,30px)/1.1 var(--he);color:var(--band)}
+:root[data-theme=dark] .sech h2{color:var(--ink)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sech h2{color:var(--ink)}}
+.over{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:end;justify-content:space-between}
 #count{font:700 clamp(30px,4vw,44px)/1 var(--he);color:var(--acc)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tools select{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
-#dist{margin:18px 0;display:grid;gap:6px}
-#dist h3{font-size:19px;margin:18px 0 6px;line-height:1.2}
-#dist h3:first-child{margin-top:4px}
-.more{justify-self:start;border:0;background:none;padding:6px 0;color:var(--band);font-weight:600;font-size:14px;text-decoration:underline;min-height:32px}
-.bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;border:0;background:none;padding:2px 0;text-align:start;min-height:32px;width:100%}
+#charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:16px 0 6px;align-items:start}
+.chart{border:1px solid var(--line);border-radius:14px;padding:14px 16px 10px;background:var(--bg);display:grid;gap:4px}
+.chart h3{font-size:19px;margin:0 0 6px;line-height:1.2}
+#chartNote{margin:0 0 16px}
+.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;border:0;background:none;padding:2px 0;text-align:start;min-height:32px;width:100%}
 .bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
 .bar i{display:block;height:14px;border-radius:4px;background:var(--band)}
 .bar:hover i{background:var(--acc)}
 .bar em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;font-size:14px;color:var(--mute)}
-#collectBox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 14px;border-radius:12px;background:var(--soft);margin-bottom:14px}
-#collectBox p{margin:0;flex:1 1 220px;font-size:14px}
+.more{justify-self:start;border:0;background:none;padding:6px 0;color:var(--band);font-weight:600;font-size:14px;text-decoration:underline;min-height:32px}
+#collectBox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 14px;border-radius:12px;background:var(--soft);margin-bottom:26px}
+#collectBox p{margin:0;flex:1 1 260px;font-size:14px}
+.tlhead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.tlhead .btn{min-height:36px;padding:4px 10px;font-size:13px}
+#tlMsg{font-size:13px;color:var(--mute);margin-bottom:4px}
+#tl{display:grid;gap:4px;max-height:292px;overflow:auto;padding-right:4px}
+#tl .bar.on i{background:var(--acc)}
+#tl .bar.zero em{opacity:.5}
+#tl .gap span{color:var(--mute);font-style:italic;grid-column:1/3}
+#tl .gap i{display:none}
+.cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px}
+@media(max-width:899px){.cols{grid-template-columns:minmax(0,1fr)}.vsec>.sech{display:none}}
 #list{list-style:none;margin:0;padding:0}
 #list li{border-top:1px solid var(--line)}
 #list .open{display:block;width:100%;text-align:start;border:0;background:none;padding:14px 4px 8px;min-height:44px}
@@ -167,14 +184,6 @@ li.t-rel{box-shadow:inset 3px 0 var(--band)}
 .kkey{font-weight:700;color:var(--acc);white-space:nowrap}
 .kwrow[dir=rtl]{font-family:var(--he);font-size:19px}
 .kref{grid-column:1/-1;font-size:12.5px;color:var(--mute);font-family:"Public Sans",system-ui,sans-serif;text-align:center}
-#tlBox{margin:6px 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
-#tlBox h3{font-size:19px;margin:0;line-height:1.2}
-.tlhead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:6px}
-#tlMsg{font-size:13px;color:var(--mute)}
-#tl{display:grid;gap:4px}
-#tl .bar.on i{background:var(--acc)}
-#tl .bar.zero em{opacity:.5}
-#tl .gap span{color:var(--mute);font-style:italic}
 .ref{font-weight:700;margin-right:8px}
 .heref{font-family:var(--he);color:var(--mute)}
 .path{display:block;font-size:13px;color:var(--mute);margin:2px 0 6px}
@@ -183,54 +192,10 @@ li.t-rel{box-shadow:inset 3px 0 var(--band)}
 .vers{display:block;font-size:13px;color:var(--mute);margin-top:6px}
 .pager{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:16px}
 .empty{padding:28px 0;color:var(--mute)}
-</style>
-<main class="wrap">
- <section aria-labelledby="rh">
-  <div class="rhead">
-   <div><h2 id="rh">Search results</h2><div id="count"></div><div class="muted small" id="countNote"></div></div>
-   <div class="tools">
-    <label class="small" for="rank">Ranked by</label>
-    <select id="rank">
-     <option value="score">Best match</option>
-     <option value="order">Library order</option>
-     <option value="date">Oldest work first</option>
-     <option value="dateRev">Newest work first</option>
-    </select>
-   </div>
-  </div>
-  <div id="dist"></div>
-  <div id="collectBox" hidden>
-   <p id="collectMsg"></p>
-   <button class="btn pri" id="collectBtn" type="button">Collect every hit</button>
-   <button class="btn" id="copyBtn" type="button">Copy list</button>
-   <button class="btn" id="csvBtn" type="button">Download CSV</button>
-  </div>
-  <div id="tlBox" hidden>
-   <div class="tlhead"><h3>When it appears, by century</h3><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div>
-   <div id="tlMsg"></div>
-   <div id="tl"></div>
-  </div>
-  <div class="vbar2" id="vbar2" hidden>
-   <div class="seg2" role="group" aria-label="Result layout"><button type="button" data-view="list">List</button><button type="button" data-view="kwic">Concordance</button></div>
-   <label class="small" for="tf">Show</label>
-   <select id="tf"><option value="all">All passages</option><option value="none">Untagged</option><option value="any">All tagged or noted</option><option value="rel">Relevant</option><option value="tan">Tangential</option><option value="irr">Irrelevant</option></select>
-   <button class="btn" id="methodBtn" type="button">Method note</button>
-   <button class="btn" id="taggedCsv" type="button">Download tagged CSV</button>
-   <div id="tagSum"></div>
-  </div>
-  <ol id="list"></ol>
-  <div class="pager">
-   <button class="btn" id="prev" type="button">← Previous page</button>
-   <span class="muted small" id="pageInfo"></span>
-   <button class="btn" id="next" type="button">Next page →</button>
-  </div>
- </section>
-
-<style>
-#viewer{position:sticky;top:12px;align-self:start;max-height:calc(100vh - 24px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+#viewer{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);box-shadow:0 1px 0 var(--line)}
 @media(max-width:899px){#viewer{position:fixed;inset:0;max-height:none;border-radius:0;border:0;z-index:30;display:none}#viewer.open{display:flex}}
 .vhead{padding:14px 16px;background:var(--soft);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:start;justify-content:space-between}
-.vhead h2{margin:0;font-size:20px}
+.vhead h3{margin:0;font-size:20px}
 .vhead .heref{font-size:18px}
 #vClose{display:none}
 @media(max-width:899px){#vClose{display:inline-block}}
@@ -248,29 +213,78 @@ li.t-rel{box-shadow:inset 3px 0 var(--band)}
 .about dt{font-weight:600;font-size:13px;color:var(--mute);margin-top:6px}
 .about dd{margin:0}
 .vempty{color:var(--mute);padding:40px 8px;text-align:center}
+.vempty b{display:block;font:700 64px/1 var(--he);color:var(--line);margin-bottom:12px}
 .vtag{padding:10px 16px;border-bottom:1px solid var(--line);display:grid;gap:6px}
 .tagbtns{display:flex;gap:6px;flex-wrap:wrap}
 #vNote{width:100%;min-height:52px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;resize:vertical}
-.vempty b{display:block;font:700 64px/1 var(--he);color:var(--line);margin-bottom:12px}
 </style>
- <aside id="viewer" aria-label="Passage viewer">
-  <div class="vhead">
-   <div><h2 id="vRef">Passage viewer</h2><div class="heref" id="vHe" dir="rtl"></div></div>
-   <button class="btn" id="vClose" type="button">Close</button>
+<main class="wrap">
+ <section aria-label="Search overview" id="overview">
+  <div class="over">
+   <div><div id="count"></div><div class="muted small" id="countNote"></div></div>
+   <div class="tools">
+    <label class="small" for="rank">Ranked by</label>
+    <select id="rank">
+     <option value="score">Best match</option>
+     <option value="order">Library order</option>
+     <option value="date">Oldest work first</option>
+     <option value="dateRev">Newest work first</option>
+    </select>
+   </div>
   </div>
-  <div class="vbar" id="vbar" hidden>
-   <button class="btn" id="vSection" type="button">Show whole section</button>
-   <button class="btn" id="vAbout" type="button">About this text</button>
-   <button class="btn" id="vCopy" type="button">Copy text</button>
-   <a class="btn" id="vOpen" href="https://www.sefaria.org" target="_blank" rel="noopener">Open on Sefaria ↗</a>
+  <div id="charts" hidden>
+   <div class="chart"><h3>Where it surfaces, by corpus</h3><div id="distC"></div></div>
+   <div class="chart"><h3>Busiest books</h3><div id="distB"></div></div>
+   <div class="chart" id="tlBox"><div class="tlhead"><h3>When it appears, by century</h3><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div id="tlMsg"></div><div id="tl"></div></div>
   </div>
-  <div class="vtag" id="vtag" hidden>
-   <div class="tagbtns"><button type="button" data-t="rel">Relevant</button><button type="button" data-t="tan">Tangential</button><button type="button" data-t="irr">Irrelevant</button></div>
-   <label for="vNote" class="small muted">Your note on this passage</label>
-   <textarea id="vNote" rows="2" placeholder="Why it matters, how it uses the term, follow-ups…"></textarea>
+  <p class="muted small" id="chartNote" hidden>Counts are hits across all versions. Click a corpus or book to limit the search to it; click a century to list only its passages.</p>
+  <div id="collectBox" hidden>
+   <p id="collectMsg"></p>
+   <button class="btn pri" id="collectBtn" type="button">Collect every hit</button>
+   <button class="btn" id="copyBtn" type="button">Copy list</button>
+   <button class="btn" id="csvBtn" type="button">Download CSV</button>
   </div>
-  <div id="vbody"><div class="vempty"><b>ספר</b>Choose a result to read it here, with your search words marked.</div></div>
- </aside>
+ </section>
+ <div class="cols">
+  <section aria-labelledby="rh">
+   <div class="sech"><h2 id="rh">Search results</h2></div>
+   <div class="vbar2" id="vbar2" hidden>
+    <div class="seg2" role="group" aria-label="Result layout"><button type="button" data-view="list">List</button><button type="button" data-view="kwic">Concordance</button></div>
+    <label class="small" for="tf">Show</label>
+    <select id="tf"><option value="all">All passages</option><option value="none">Untagged</option><option value="any">All tagged or noted</option><option value="rel">Relevant</option><option value="tan">Tangential</option><option value="irr">Irrelevant</option></select>
+    <button class="btn" id="methodBtn" type="button">Method note</button>
+    <button class="btn" id="taggedCsv" type="button">Download tagged CSV</button>
+    <div id="tagSum"></div>
+   </div>
+   <ol id="list"></ol>
+   <div class="pager">
+    <button class="btn" id="prev" type="button">← Previous page</button>
+    <span class="muted small" id="pageInfo"></span>
+    <button class="btn" id="next" type="button">Next page →</button>
+   </div>
+  </section>
+  <section class="vsec" aria-labelledby="vh">
+   <div class="sech"><h2 id="vh">Passage viewer</h2></div>
+   <aside id="viewer" aria-label="Passage viewer">
+    <div class="vhead">
+     <div><h3 id="vRef">No passage open</h3><div class="heref" id="vHe" dir="rtl"></div></div>
+     <button class="btn" id="vClose" type="button">Close</button>
+    </div>
+    <div class="vbar" id="vbar" hidden>
+     <button class="btn" id="vSection" type="button">Show whole section</button>
+     <button class="btn" id="vAbout" type="button">About this text</button>
+     <button class="btn" id="vCopy" type="button">Copy text</button>
+     <a class="btn" id="vOpen" href="https://www.sefaria.org" target="_blank" rel="noopener">Open on Sefaria ↗</a>
+    </div>
+    <div class="vtag" id="vtag" hidden>
+     <div class="tagbtns"><button type="button" data-t="rel">Relevant</button><button type="button" data-t="tan">Tangential</button><button type="button" data-t="irr">Irrelevant</button></div>
+     <label for="vNote" class="small muted">Your note on this passage</label>
+     <textarea id="vNote" rows="2" placeholder="Why it matters, how it uses the term, follow-ups…"></textarea>
+    </div>
+    <div id="vbody"><div class="vempty"><b>ספר</b>Choose a passage from the search results to read it here, with your search words marked.</div></div>
+   </aside>
+  </section>
+ </div>
 </main>
 
 <style>
@@ -437,7 +451,6 @@ async function lookupDates(){
  if(fail)$('#tlMsg').textContent+=` ${fail} date lookup${fail>1?'s':''} failed; click Look up dates to retry.`;
 }
 function renderTimeline(){
- const box=$('#tlBox');box.hidden=!S.q&&!S.collected;
  const btn=$('#tlBtn');if(!S.tlBusy){btn.hidden=!S.tlNeed.length;btn.textContent=`Look up dates for ${S.tlNeed.length} book${S.tlNeed.length===1?'':'s'}`}
  if(!S.tl){$('#tl').innerHTML='';return}
  const rows=(S.collected||S.rows).filter(langOk);
@@ -450,7 +463,7 @@ function renderTimeline(){
  for(let k=lo;k<=hi;k++){
   const n=counts.get(k)||0;
   if(!n){let e=k;while(e+1<=hi&&!counts.get(e+1))e++;
-   if(e-k>=2){out.push(`<div class="bar zero gap"><span>${esc(centLabel(k))} – ${esc(centLabel(e))}</span><i style="width:0"></i><em>0</em></div>`);k=e;continue}}
+   if(e-k>=2){out.push(`<div class="bar zero gap"><span>No hits: ${esc(centLabel(k))} – ${esc(centLabel(e))}</span><i></i><em>0</em></div>`);k=e;continue}}
   out.push(`<button class="bar${S.cent===k?' on':''}${n?'':' zero'}" type="button" data-c="${k}" title="Show only ${esc(centLabel(k))}"><span>${esc(centLabel(k))}</span><i style="width:${n?Math.max(1.5,n/max*100).toFixed(1):0}%"></i><em>${n.toLocaleString()}</em></button>`)}
  if(und)out.push(`<button class="bar${S.cent==='u'?' on':''}" type="button" data-c="u"><span>Undated</span><i style="width:${Math.max(1.5,und/max*100).toFixed(1)}%;background:var(--mute)"></i><em>${und.toLocaleString()}</em></button>`);
  $('#tl').innerHTML=out.join('');
@@ -487,15 +500,15 @@ function methodSummary(){
 }
 
 function renderDist(){
- const el=$('#dist');
- if(!S.buckets.length){el.innerHTML='';return}
+ if(!S.buckets.length){$('#distC').innerHTML='';$('#distB').innerHTML='';return}
  const top=new Map();S.buckets.forEach(b=>{const k=b.key.split('/')[0];top.set(k,(top.get(k)||0)+b.doc_count)});
  const allCats=[...top].sort((a,b)=>b[1]-a[1]);const m1=allCats[0][1];
  const allBooks=[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count);const m2=allBooks[0].doc_count;
  const cats=allCats.slice(0,S.more.c?18:7),books=allBooks.slice(0,S.more.b?18:7);
  const more=(k,all)=>all.length>7?`<button type="button" class="more" data-more="${k}">${S.more[k]?'Show fewer':`Show more (${Math.min(all.length,18)-7} more)`}</button>`:'';
  const bar=(key,label,n,m)=>`<button class="bar" type="button" data-path="${esc(key)}" title="Limit to ${esc(key)}"><span>${esc(label)}</span><i style="width:${Math.max(2,n/m*100).toFixed(1)}%"></i><em>${n.toLocaleString()}</em></button>`;
- el.innerHTML='<h3>Where it surfaces, by corpus</h3>'+cats.map(([k,n])=>bar(k,k,n,m1)).join('')+more('c',allCats)+'<h3>Busiest books</h3>'+books.map(b=>bar(b.key,b.key.split('/').pop(),b.doc_count,m2)).join('')+more('b',allBooks)+'<p class="muted small" style="margin:4px 0 0">Counts are hits across all versions. Click a bar to limit the search to it.</p>';
+ $('#distC').innerHTML=cats.map(([k,n])=>bar(k,k,n,m1)).join('')+more('c',allCats);
+ $('#distB').innerHTML=books.map(b=>bar(b.key,b.key.split('/').pop(),b.doc_count,m2)).join('')+more('b',allBooks);
 }
 function tagSummary(){
  const pr=curProj();
@@ -515,7 +528,7 @@ function render(){
  $('#countNote').textContent=S.q?(S.total>MAXR?'Pages show the first 10,000 hits. Collect every hit splits the search by corpus so none are left out.':'Each hit is one segment in one version; the list merges versions of the same passage.'):'';
  renderDist();
  const has=!!(S.q&&(S.total||S.collected));
- $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;$('#tlBox').hidden=!has;
+ $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;$('#charts').hidden=!has;$('#chartNote').hidden=!has;
  const col=S.collected;
  const ci=S.cinfo;
  $('#collectMsg').textContent=col?`${col.length.toLocaleString()} unique passages from ${(ci?ci.hits:col.length).toLocaleString()} hits${ci&&ci.hits<ci.expected?` (of ${ci.expected.toLocaleString()})`:''}, listed in library order. Copy or download the full list.`:S.total>MAXR?`Showing one page. Collecting all ${S.total.toLocaleString()} hits takes about ${estMin(S.total)} min and splits the search by corpus.`:`Showing one page. Collect every hit for a complete list of passages you can export.`;
@@ -790,7 +803,7 @@ $('#tf').addEventListener('change',e=>{S.tf=e.target.value;S.cpage=0;render()});
 try{localStorage.removeItem('sfs.tags')}catch(e){}
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c==='u'?'u':+b.dataset.c;S.cent=S.cent===k?null:k;S.cpage=0;render();renderTimeline()});
 $('#tlBtn').addEventListener('click',lookupDates);
-$('#dist').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){S.more[m.dataset.more]=!S.more[m.dataset.more];renderDist();return}const b=e.target.closest('[data-path]');if(b)addFilter(b.dataset.path)});
+$('#charts').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){S.more[m.dataset.more]=!S.more[m.dataset.more];renderDist();return}const b=e.target.closest('[data-path]');if(b)addFilter(b.dataset.path)});
 $('#collectBtn').addEventListener('click',collect);
 $('#copyBtn').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(toTable('\t'));e.target.textContent='Copied'}catch(x){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy list',1600)});
 $('#csvBtn').addEventListener('click',()=>download('mareh-makom-'+slug()+'.csv','﻿'+toTable(','),'text/csv;charset=utf-8'));
