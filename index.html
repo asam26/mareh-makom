@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1320);--ink:light-dark(#14171f,#e9ecf3);--mute:light-dark(#5b6272,#9aa3b8);--band:light-dark(#1d3a8a,#132658);--ui:light-dark(#1d3a8a,#93abf2);--soft:light-dark(#eef1f8,#161d30);--line:light-dark(#d9deea,#2a3350);--acc:#e5482f;--mark:light-dark(#ffe0d8,#5c2318);--he:"Frank Ruhl Libre","Times New Roman",serif}
+:root{color-scheme:light dark;--bg:light-dark(#fcfbf8,#110e0b);--ink:light-dark(#16120e,#eee8e0);--mute:light-dark(#6b6158,#a89d90);--band:light-dark(#3d2817,#2a1b10);--ui:light-dark(#2f5d3a,#8cc29a);--grn:light-dark(#2f5d3a,#3f7a4c);--soft:light-dark(#f2eee7,#1c1712);--line:light-dark(#e0d8cc,#3a3028);--acc:light-dark(#2958a3,#4a7fcf);--mark:light-dark(#d8e5f6,#1f3557);--he:"Frank Ruhl Libre","Times New Roman",serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
@@ -87,7 +87,7 @@ form.q .btn{min-height:52px;padding-inline:22px}
 .lpanel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:4px 18px}
 .lpanel li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.15)}
 .wbtn{border:0;background:none;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px;padding:2px 0;min-height:28px;cursor:pointer}
-.wbtn[aria-expanded=true]{color:#ffd9cf;text-decoration-color:currentColor}
+.wbtn[aria-expanded=true]{color:#c9dbf5;text-decoration-color:currentColor}
 .lpanel li.wl{grid-column:1/-1;display:block;border-bottom:0;background:rgba(0,0,0,.18);border-radius:10px;padding:10px 12px;margin:2px 0 8px;max-height:280px;overflow:auto}
 .wl h4{margin:0 0 6px;font-size:14px;color:#fff}
 .wl p{margin:0 0 6px;font-size:13px;line-height:1.5}
@@ -98,12 +98,12 @@ form.q .btn{min-height:52px;padding-inline:22px}
 <header>
  <div class="wrap">
   <div class="top">
-   <a class="logo" href="#" aria-label="Mareh Makom home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#fff"/><path d="M73 0Q73 72 77.5 124.0Q82 176 92.0 214.0Q102 252 118 283L147 340Q152 349 149.5 356.0Q147 363 137 364L92 370Q67 374 51.0 394.0Q35 414 35 454Q35 487 43.5 517.5Q52 548 62.0 570.0Q72 592 74 597H93V584Q93 567 100.0 560.5Q107 554 118 552L171 544Q193 541 204.5 529.0Q216 517 220.0 498.5Q224 480 224 457Q224 445 223.0 432.0Q222 419 220 410L221 409Q241 419 259.0 438.0Q277 457 290.5 487.5Q304 518 311 562H322Q334 562 352.5 554.0Q371 546 390.5 533.5Q410 521 424 508Q456 480 474.5 440.5Q493 401 501.0 356.5Q509 312 509 269Q509 230 504.0 180.0Q499 130 492.0 82.0Q485 34 480 0H207L237 184H464Q466 198 467.0 210.5Q468 223 468 232Q468 271 454.0 304.5Q440 338 409.5 359.0Q379 380 330 380Q289 380 260.5 365.5Q232 351 214.5 334.0Q197 317 189 308Q162 278 146.0 232.5Q130 187 123.0 128.5Q116 70 116 0Z" transform="translate(23.80,19.00) scale(0.11055,-0.11055) translate(-35,-597)" fill="#1d3a8a" stroke="#1d3a8a" stroke-width="80" stroke-linejoin="round"/><rect x="36" y="36" width="33.5" height="38" rx="4" fill="#1d3a8a"/><path d="M71 0Q71 74 75.5 127.0Q80 180 90.5 220.5Q101 261 119 298L148 358Q153 367 150.5 373.5Q148 380 138 381L88 389Q65 393 51.0 410.0Q37 427 37 465Q37 494 44.0 521.0Q51 548 59.5 568.5Q68 589 72 597H91V583Q91 567 98.0 560.0Q105 553 116 551L169 544Q191 541 202.0 528.0Q213 515 217.0 496.5Q221 478 221 458Q221 444 219.5 431.5Q218 419 216 410L217 408Q237 418 255.5 438.0Q274 458 288.0 488.0Q302 518 309 557H318Q327 557 345.0 550.5Q363 544 382.5 532.5Q402 521 417 507Q448 480 465.5 440.5Q483 401 491.0 356.5Q499 312 499 270Q499 230 494.0 180.0Q489 130 482.0 82.0Q475 34 470 0H197L226 161H453Q455 179 456.5 196.0Q458 213 458 226Q458 272 444.0 308.0Q430 344 400.5 365.0Q371 386 324 386Q285 386 257.5 373.5Q230 361 213.5 345.5Q197 330 188 319Q160 286 143.5 239.5Q127 193 120.5 133.5Q114 74 114 0Z" transform="translate(37.07,37.00) scale(0.06030,-0.06030) translate(-37,-597)" fill="#fff"/></svg><span class="lname"><span>Mareh Makom</span><span dir="rtl">מראה מקום</span></span></a>
+   <a class="logo" href="#" aria-label="Mareh Makom home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#fff"/><path d="M73 0Q73 72 77.5 124.0Q82 176 92.0 214.0Q102 252 118 283L147 340Q152 349 149.5 356.0Q147 363 137 364L92 370Q67 374 51.0 394.0Q35 414 35 454Q35 487 43.5 517.5Q52 548 62.0 570.0Q72 592 74 597H93V584Q93 567 100.0 560.5Q107 554 118 552L171 544Q193 541 204.5 529.0Q216 517 220.0 498.5Q224 480 224 457Q224 445 223.0 432.0Q222 419 220 410L221 409Q241 419 259.0 438.0Q277 457 290.5 487.5Q304 518 311 562H322Q334 562 352.5 554.0Q371 546 390.5 533.5Q410 521 424 508Q456 480 474.5 440.5Q493 401 501.0 356.5Q509 312 509 269Q509 230 504.0 180.0Q499 130 492.0 82.0Q485 34 480 0H207L237 184H464Q466 198 467.0 210.5Q468 223 468 232Q468 271 454.0 304.5Q440 338 409.5 359.0Q379 380 330 380Q289 380 260.5 365.5Q232 351 214.5 334.0Q197 317 189 308Q162 278 146.0 232.5Q130 187 123.0 128.5Q116 70 116 0Z" transform="translate(23.80,19.00) scale(0.11055,-0.11055) translate(-35,-597)" fill="#2958a3" stroke="#2958a3" stroke-width="80" stroke-linejoin="round"/><rect x="36" y="36" width="33.5" height="38" rx="4" fill="#2958a3"/><path d="M71 0Q71 74 75.5 127.0Q80 180 90.5 220.5Q101 261 119 298L148 358Q153 367 150.5 373.5Q148 380 138 381L88 389Q65 393 51.0 410.0Q37 427 37 465Q37 494 44.0 521.0Q51 548 59.5 568.5Q68 589 72 597H91V583Q91 567 98.0 560.0Q105 553 116 551L169 544Q191 541 202.0 528.0Q213 515 217.0 496.5Q221 478 221 458Q221 444 219.5 431.5Q218 419 216 410L217 408Q237 418 255.5 438.0Q274 458 288.0 488.0Q302 518 309 557H318Q327 557 345.0 550.5Q363 544 382.5 532.5Q402 521 417 507Q448 480 465.5 440.5Q483 401 491.0 356.5Q499 312 499 270Q499 230 494.0 180.0Q489 130 482.0 82.0Q475 34 470 0H197L226 161H453Q455 179 456.5 196.0Q458 213 458 226Q458 272 444.0 308.0Q430 344 400.5 365.0Q371 386 324 386Q285 386 257.5 373.5Q230 361 213.5 345.5Q197 330 188 319Q160 286 143.5 239.5Q127 193 120.5 133.5Q114 74 114 0Z" transform="translate(37.07,37.00) scale(0.06030,-0.06030) translate(-37,-597)" fill="#fff"/></svg><span class="lname"><span>Mareh Makom</span><span dir="rtl">מראה מקום</span></span></a>
    <div class="topmid"><button class="btn" id="projBtn" type="button">My projects</button></div>
    <div class="topr"><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
     <h1>Explore a word or phrase<br>across Jewish textual history</h1>
-  <p class="lede">Count and chart every result, narrow by corpus, book or century,<br>and export the full list or your own curated selection as a CSV.</p>
+  <p class="lede">Count and chart every result, narrow by corpus, book or century,<br>and export the full list or your own curated selection.</p>
   <form class="q" id="qform" role="search">
    <input id="q" type="search" autocomplete="off" placeholder="Search any word or phrase in 22 languages" aria-label="Search the Sefaria library">
    <button class="btn pri" type="submit">Search</button>
@@ -215,9 +215,9 @@ main.wrap{padding-block:22px 48px}
 #list .open:hover,#list li.on .open{background:var(--soft)}
 .tagrow{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:0 4px 12px}
 .tagrow button,.vtag button{min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:13px}
-button[data-t=rel][aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
-button[data-t=tan][aria-pressed=true]{background:light-dark(#fde7c4,#5a4218);border-color:#c98a1b}
-button[data-t=irr][aria-pressed=true]{background:light-dark(#e4e6eb,#2c3242);border-color:var(--mute);text-decoration:line-through}
+button[data-t=rel][aria-pressed=true]{background:var(--grn);border-color:var(--grn);color:#fff}
+button[data-t=tan][aria-pressed=true]{background:light-dark(#efe3cf,#4a3520);border-color:#9a6b35}
+button[data-t=irr][aria-pressed=true]{background:light-dark(#e7e4df,#2e2a26);border-color:var(--mute);text-decoration:line-through}
 .notep{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 li.t-irr .open{opacity:.55}
 li.t-rel{box-shadow:inset 3px 0 var(--ui)}
@@ -247,7 +247,7 @@ li.t-rel{box-shadow:inset 3px 0 var(--ui)}
 .empty.err .btn{margin-left:10px;min-height:38px;padding:4px 14px}
 #viewer{position:fixed;top:0;right:0;bottom:0;width:min(720px,100vw);z-index:40;display:flex;flex-direction:column;background:var(--bg);border-left:1px solid var(--line);box-shadow:-16px 0 48px rgba(0,0,0,.22);transform:translateX(102%);visibility:hidden;transition:transform .22s ease,visibility 0s .22s}
 #viewer.open{transform:none;visibility:visible;transition:transform .22s ease}
-#scrim{position:fixed;inset:0;background:rgba(10,15,30,.38);z-index:39}
+#scrim{position:fixed;inset:0;background:rgba(20,14,8,.38);z-index:39}
 #scrim[hidden]{display:none}
 .vtop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 16px;background:var(--band);color:#fff}
 .vlabel{font:700 19px/1.2 var(--he)}
@@ -259,6 +259,7 @@ body.lock{overflow:hidden}
 .vhead h3{margin:0;font-size:20px}
 .vhead .heref{font-size:18px}
 .vbar{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line)}
+.vbar a.btn{color:var(--ui)}
 .vbar .btn,.vbar a.btn{min-height:40px;padding:6px 12px;font-size:14px;text-decoration:none;display:inline-flex;align-items:center}
 #vbody{overflow:auto;padding:16px;flex:1}
 .ver{margin-bottom:22px}
@@ -352,7 +353,7 @@ body.lock{overflow:hidden}
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:14px;color:var(--mute)}
 .linkbtn{border:0;background:none;padding:0;color:inherit;text-decoration:underline;font-size:inherit;cursor:pointer;min-height:24px}
 dialog{border:0;border-radius:16px;padding:22px;max-width:min(520px,92vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(10,15,30,.55)}
+dialog::backdrop{background:rgba(20,14,8,.55)}
 dialog h2{margin:0 0 8px;font-size:20px}
 dialog label{display:block;font-weight:600;margin:14px 0 6px}
 dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px}
