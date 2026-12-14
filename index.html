@@ -196,8 +196,8 @@ main.wrap{padding-block:22px 48px}
 .tlhead h3{margin:0}
 .tlhead .btn{min-height:30px;padding:2px 10px;font-size:12.5px}
 #tlMsg{font-size:12.5px;color:var(--mute);margin:2px 0 6px;line-height:1.35}
-.ctl{display:flex;align-items:flex-end;gap:2px;height:118px;border-bottom:1px solid var(--line);margin-top:auto}
-.tc{flex:1 1 0;min-width:3px;height:100%;display:flex;align-items:flex-end;border:0;background:none;padding:0;cursor:pointer}
+.ctl{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:118px;border-bottom:1px solid var(--line);margin-top:auto}
+.tc{flex:1 1 0;min-width:3px;max-width:64px;height:100%;display:flex;align-items:flex-end;border:0;background:none;padding:0;cursor:pointer}
 .tc i{display:block;width:100%;background:var(--ui);border-radius:3px 3px 0 0}
 .tc.zero{cursor:default}
 .tc:not(.zero):hover i,.tc.on i{background:var(--acc)}
@@ -1158,7 +1158,11 @@ async function loadGroups(live){
  if(fails===main.length&&main.length)throw new Error('HTTP 500 from Sefaria');
  const rest=all.slice(8);
  if(rest.length){const sum=new Map();out.forEach(g=>g.years.forEach(b=>sum.set(b.key,(sum.get(b.key)||0)+b.doc_count)));const yrs=S.years.map(b=>({key:b.key,doc_count:Math.max(0,b.doc_count-(sum.get(b.key)||0))})).filter(b=>b.doc_count>0);out.push({name:'Other',total:rest.reduce((a,b)=>a+b[1],0),years:yrs,first:null,other:rest.map(x=>x[0])})}
- out.sort((a,b)=>(a.name==='Other')-(b.name==='Other')||b.total-a.total);return out;
+ out.sort((a,b)=>(a.name==='Other')-(b.name==='Other')||b.total-a.total);
+ const more=all.slice(8,30);let j=0;
+ const w2=async()=>{while(j<more.length&&live()){const[name,total]=more[j++];try{const f=S.filters.length?S.filters.filter(x=>x.split('/')[0]===name):[name];const b=body(0,1,f.length?f:[name],'date');b.aggs=[];const d=parse(await api('/api/search-wrapper',b));const first=d.rows[0]&&validYear(d.rows[0].date)!=null?dedupe([d.rows[0]])[0]:null;if(first)out.push({name,total,years:[],first,firstOnly:true})}catch(e){if(e instanceof TypeError)throw e}}};
+ await Promise.all([w2(),w2(),w2()]);
+ return out;
 }
 async function loadBooks(live){
  const books=[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count).slice(0,60);
@@ -1172,11 +1176,14 @@ async function loadSample(live){
  if(S.collected){const a=[...S.collected];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,1500)}
  const map=new Map();
  if(S.total<=1000){for(let s=0;s<S.total&&live();s+=250){const d=parse(await api('/api/search-wrapper',body(s,250,undefined,true)));d.rows.forEach(r=>merge(map,r))}return[...map.values()]}
- const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.total}];const lim=j=>Math.min(j.c,MAXR),tot=jobs.reduce((a,j)=>a+lim(j),0),SZ=125,used=new Set();
- for(let k=0,tries=0;k<8&&tries<30&&live();tries++){let r=Math.random()*tot,j=jobs[0];for(const x of jobs){if(r<lim(x)){j=x;break}r-=lim(x)}const st=Math.floor(Math.random()*Math.max(1,lim(j)-SZ));const id=jobs.indexOf(j)+':'+Math.floor(st/SZ);if(used.has(id))continue;used.add(id);const d=parse(await api('/api/search-wrapper',body(st,SZ,j.f,true)));d.rows.forEach(x=>merge(map,x));k++;await sleep(150)}
+ const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.total}];const lim=j=>Math.min(j.c,MAXR),tot=jobs.reduce((a,j)=>a+lim(j),0),SZ=25,N=36,used=new Set(),picks=[];
+ for(let tries=0;picks.length<N&&tries<N*4;tries++){let r=Math.random()*tot,j=jobs[0];for(const x of jobs){if(r<lim(x)){j=x;break}r-=lim(x)}const st=Math.floor(Math.random()*Math.max(1,lim(j)-SZ));const id=jobs.indexOf(j)+':'+Math.floor(st/SZ);if(used.has(id))continue;used.add(id);picks.push([j,st])}
+ let i=0,fails=0;const w=async()=>{while(i<picks.length&&live()){const[j,st]=picks[i++];try{const d=parse(await api('/api/search-wrapper',body(st,SZ,j.f,true)));d.rows.forEach(x=>merge(map,x))}catch(e){if(e instanceof TypeError)throw e;fails++}await sleep(60)}};
+ await Promise.all([w(),w(),w()]);
+ if(!map.size&&fails)throw new Error('HTTP 500 from Sefaria');
  return[...map.values()];
 }
-const STOP_HE=new Set('של את על אל לא כי הוא היא הם הן זה זו זאת אשר מה או גם כל עם מן אם אין יש לו לה לך לי לנו להם בו בה בהם כן כך אבל רק עוד היה היו יהיה הזה הזאת האלה אלא שם כמו כדי אחר אחד ולא וכל ועל ואת ואם וכי והוא שהוא שלא דהא הכא היכי מאי הא לא דלא ליה להו נמי אי ואי הוה דף עמוד וגו׳ וגו'.split(' '));
+const STOP_HE=new Set('של את על אל לא כי הוא היא הם הן זה זו זאת אשר מה או גם כל עם מן אם אין יש לו לה לך לי לנו להם בו בה בהם כן כך אבל רק עוד היה היו יהיה הזה הזאת האלה אלא שם כמו כדי אחר אחד ולא וכל ועל ואת ואם וכי והוא שהוא שלא דהא הכא היכי מאי הא לא דלא ליה להו נמי אי ואי הוה דף עמוד וגו׳ וגו וכן וכו אפילו בזה הרב בספר ספר עיין שנאמר דכתיב כתב כתוב אמר אמרו אומר תנן תניא דתניא היכי והא ואי רבי זהו ידי יתברך גבי דאי הכי להא ליכא איכא אית'.split(' '));
 const STOP_EN=new Set('the a an and or of to in on at for with by from as is are was were be been it its this that these those his her their he she they them we you i not but so if then than which who whom what when where there here all any some no shall will would should may might can could unto upon into out up down over said say says one also our your my me us him had has have do does did thy thee thou ye'.split(' '));
 function toks(frag){
  const s=String(frag||'').replace(/<b>/gi,'\u0001').replace(/<\/b>/gi,'\u0002').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;|&#39;|&apos;|["״׳'’]/g,'').replace(/[֑-ֽֿ-ׇ]/g,'').replace(/־/g,' ');
@@ -1185,7 +1192,7 @@ function toks(frag){
 }
 function analyze(rows){
  const heb=HEB.test(S.q),STOP=heb?STOP_HE:STOP_EN;
- const ok=w=>w.length>1&&!STOP.has(w)&&!/^\d+$/.test(w);
+ const ok=w=>w.length>(heb?2:1)&&!STOP.has(w)&&!/^\d+$/.test(w);
  const nw=w=>heb&&w.length>3&&w[0]==='ו'?w.slice(1):w;
  const inc=(m,k)=>m.set(k,(m.get(k)||0)+1);
  const forms=new Map(),phr=new Map(),near=new Map(),byEra=ERAS.map(()=>({n:0,phr:new Map(),near:new Map()}));let n=0;
@@ -1211,11 +1218,11 @@ function drawRel(){
  if(!P.length){$(box).innerHTML='<p class="muted small">No dated results to chart.</p>';return}
  const MIN=150,rate=k=>(base.get(k)||0)>=MIN?(word.get(k)||0)/base.get(k)*1000:null;
  const vals=P.map(rate),mx=Math.max(...vals.filter(v=>v!=null),0)||1;
- const W=uw(box),H=210,m=8,bh=H-36,bw=(W-2*m)/P.length;let out='<defs><pattern id="relHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="hbg"/><line x1="0" y1="0" x2="0" y2="6" class="hln"/></pattern></defs>',thin=0;
- P.forEach((k,i)=>{const v=vals[i],x=m+i*bw,w=Math.max(1,bw-2);const wn=word.get(k)||0,bn=base.get(k)||0;
+ const W=uw(box),H=210,m=8,bh=H-36,bw=Math.min((W-2*m)/P.length,64),x0=(W-bw*P.length)/2;let out='<defs><pattern id="relHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="hbg"/><line x1="0" y1="0" x2="0" y2="6" class="hln"/></pattern></defs>',thin=0;
+ P.forEach((k,i)=>{const v=vals[i],x=x0+i*bw,w=Math.max(1,bw-2);const wn=word.get(k)||0,bn=base.get(k)||0;
   if(v==null){if(wn){thin++;out+=`<rect class="thin" x="${x.toFixed(1)}" y="${(bh*0.6).toFixed(1)}" width="${w.toFixed(1)}" height="${(bh*0.4).toFixed(1)}" fill="url(#relHatch)"><title>${esc(perTitle(k))}: ${wn.toLocaleString()} results, but too little surviving text to compare</title></rect>`}return}
   const h=Math.max(1,v/mx*(bh-14));out+=`<rect x="${x.toFixed(1)}" y="${(bh-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"${v===mx?' class="pk"':''}><title>${esc(perTitle(k))}: ${wn.toLocaleString()} results in ${bn.toLocaleString()} passages containing “${esc(U.base.w)}” · ${v>=10?Math.round(v):v.toFixed(1)} per 1,000</title></rect>`});
- const lab=(i,a)=>`<text x="${(m+i*bw+bw/2).toFixed(1)}" y="${H-12}" text-anchor="${a}">${esc(perLabel(P[i]))}</text>`;
+ const lab=(i,a)=>`<text x="${(x0+i*bw+bw/2).toFixed(1)}" y="${H-12}" text-anchor="${a}">${esc(perLabel(P[i]))}</text>`;
  out+=lab(0,'start');if(P.length>2)out+=lab(Math.floor(P.length/2),'middle');if(P.length>1)out+=lab(P.length-1,'end');
  const pk=P[vals.indexOf(mx)];
  $(box).innerHTML=`<svg class="usvg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Results per 1,000 passages, by ${U.tg}">${out}</svg>`;
@@ -1352,19 +1359,21 @@ function renderUse(){
 const slugTitle=s=>String(s).split('-').map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(' ');
 U.tt=store.get('topicT',{})||{};
 async function loadThemes(live){
- const rows=U.sampleRows||[];if(!rows.length)return null;
- const refs=new Set(rows.map(r=>r.ref)),bySec=new Map();rows.forEach(r=>{const s=secOf(r.ref);bySec.set(s,(bySec.get(s)||0)+1)});
- const secs=[...bySec].sort((a,b)=>b[1]-a[1]).slice(0,50).map(x=>x[0]);
- const covered=new Set(secs),inSecs=rows.filter(r=>covered.has(secOf(r.ref)));refs.clear();inSecs.forEach(r=>refs.add(r.ref));
+ const samp=U.sampleRows||[],top=U.topRows||[];if(!samp.length&&!top.length)return null;
+ const secsOf=rows=>{const m=new Map();rows.forEach(r=>{const s=secOf(r.ref);m.set(s,(m.get(s)||0)+1)});return[...m].sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
+ const topSecs=secsOf(top).slice(0,20),tset=new Set(topSecs),sampSecs=secsOf(samp).filter(s=>!tset.has(s)).slice(0,30),secs=[...topSecs,...sampSecs];
+ const covered=new Set(secs),seen=new Map();[...top,...samp].forEach(r=>{if(covered.has(secOf(r.ref))&&!seen.has(r.ref))seen.set(r.ref,r)});const inSecs=[...seen.values()],refs=new Set(seen.keys());
+ const nTop=top.filter(r=>tset.has(secOf(r.ref))).length;
  const tagged=new Map(),cnt=new Map();let i=0;
  const w=async()=>{while(i<secs.length&&live()){const sec=secs[i++];let d;try{d=await api('/api/ref-topic-links/'+encodeURI(sec.replace(/:/g,'.').replace(/ /g,'_').replace(/[?#]/g,''))+'?interface_lang=english')}catch(e){if(e instanceof TypeError)throw e;continue}
   (Array.isArray(d)?d:[]).forEach(l=>{if(l.linkType!=='about'||l.is_sheet||!l.topic)return;const ex=Array.isArray(l.anchorRefExpanded)&&l.anchorRefExpanded.length?l.anchorRefExpanded:[l.anchorRef];ex.forEach(a=>{if(!refs.has(a))return;let t=tagged.get(a);if(!t)tagged.set(a,t=new Set());t.add(l.topic)})})}};
- await Promise.all([w(),w()]);
+ await Promise.all([w(),w(),w()]);
  tagged.forEach(ts=>ts.forEach(t=>cnt.set(t,(cnt.get(t)||0)+1)));
- const top=[...cnt].sort((a,b)=>b[1]-a[1]).slice(0,15);
- for(const[t]of top){if(!live())break;if(U.tt[t])continue;try{const d=await api('/api/topics/'+encodeURIComponent(t)+'?with_links=0&annotate_links=0&with_refs=0');const en=d.primaryTitle&&d.primaryTitle.en||(d.en)||slugTitle(t),he=d.primaryTitle&&d.primaryTitle.he||d.he||'';U.tt[t]={en,he}}catch(e){U.tt[t]={en:slugTitle(t),he:''}}}
+ const topT=[...cnt].sort((a,b)=>b[1]-a[1]).slice(0,15);
+ const need=topT.filter(([t])=>!U.tt[t]).map(x=>x[0]);let k=0;const w3=async()=>{while(k<need.length&&live()){const t=need[k++];try{const d=await api('/api/topics/'+encodeURIComponent(t)+'?with_links=0&annotate_links=0&with_refs=0');const en=d.primaryTitle&&d.primaryTitle.en||(d.en)||slugTitle(t),he=d.primaryTitle&&d.primaryTitle.he||d.he||'';U.tt[t]={en,he}}catch(e){U.tt[t]={en:slugTitle(t),he:''}}}};
+ await Promise.all([w3(),w3(),w3()]);
  store.set('topicT',U.tt);
- return{top,tagged:tagged.size,n:inSecs.length};
+ return{top:topT,tagged:tagged.size,n:inSecs.length,nTop};
 }
 function drawThemes(){
  const box='#themes';if(U.err.themes){$(box).innerHTML=uErr('themes');return}
@@ -1372,13 +1381,14 @@ function drawThemes(){
  const T=U.themes;if(!T.top.length){$(box).innerHTML='<p class="muted small">None of the sampled passages carries a Sefaria topic tag.</p>';$('#themeNote').textContent='';return}
  const mx=T.top[0][1];
  $(box).innerHTML=cap('themes',T.top.map(([t,c])=>{const x=U.tt[t]||{en:slugTitle(t)};return`<a class="ubar tbar" href="https://www.sefaria.org/topics/${encodeURIComponent(t)}" target="_blank" rel="noopener" title="${c} tagged passages · open the topic on Sefaria"><span>${esc(x.en)}${x.he?` <small dir="rtl">${esc(x.he)}</small>`:''}</span><i style="width:${Math.max(3,c/mx*100).toFixed(1)}%"></i><em>${c}</em></a>`}));
- $('#themeNote').textContent=`Topics that Sefaria’s curators have tagged on these passages: ${T.tagged.toLocaleString()} of ${T.n.toLocaleString()} sampled passages (${Math.round(T.tagged/Math.max(1,T.n)*100)}%) carry at least one tag${T.tagged/Math.max(1,T.n)<.5?'; most passages are untagged':''}. Click a topic to open it on Sefaria.`;
+ $('#themeNote').textContent=`Topics Sefaria’s curators have tagged on ${T.n.toLocaleString()} passages: ${T.nTop?`the ${T.nTop.toLocaleString()} best-known ones that use the word, plus ${(T.n-T.nTop).toLocaleString()} sampled at random`:'a random sample'}. ${T.tagged.toLocaleString()} (${Math.round(T.tagged/Math.max(1,T.n)*100)}%) carry at least one tag; curators tag famous passages far more often, so this leans toward them. Click a topic to open it on Sefaria.`;
 }
 async function loadTaught(live){
- const b=body(0,60);b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04;delete b.aggs;delete b.sort_reverse;
- const d=parse(await api('/api/search-wrapper',b));const top=dedupe(d.rows).slice(0,15),out=[];let i=0;
+ const b=body(0,100);b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04;delete b.aggs;delete b.sort_reverse;
+ const d=parse(await api('/api/search-wrapper',b));const heb=HEB.test(S.q),own=r=>heb?(r.fam?r.fam==='hebrew':r.lang!=='en'):(r.fam?r.fam==='english':r.lang==='en');
+ const ranked=dedupe(d.rows.filter(own));U.topRows=ranked.slice(0,40);const top=ranked.slice(0,15),out=[];let i=0;
  const w=async()=>{while(i<top.length&&live()){const r=top[i++];try{const s=await api('/api/sheets/ref/'+encodeURI(r.ref.replace(/:/g,'.').replace(/ /g,'_').replace(/[?#]/g,'')));out.push({r,n:Array.isArray(s)?s.length:Array.isArray(s.sheets)?s.sheets.length:0})}catch(e){if(e instanceof TypeError)throw e}}};
- await Promise.all([w(),w()]);
+ await Promise.all([w(),w(),w()]);
  return out.filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
 }
 function drawTaught(){
@@ -1393,7 +1403,7 @@ function drawTaught(){
 let umapP=null;
 const loadUmap=()=>umapP||(umapP=new Promise((ok,no)=>{if(window.UMAP)return ok();const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/umap-js@1.4.0/lib/umap-js.min.js';sc.onload=()=>ok();sc.onerror=()=>{umapP=null;no(new Error('Could not load the clustering library'))};document.head.append(sc)}));
 function ctxWords(r,heb,STOP){
- const t=toks(r.frag),out=[];const ok=w=>w.length>1&&!STOP.has(w)&&!/^\d+$/.test(w);
+ const t=toks(r.frag),out=[];const ok=w=>w.length>(heb?2:1)&&!STOP.has(w)&&!/^\d+$/.test(w);
  for(let i=0;i<t.length;i++){if(!t[i].hit)continue;for(let k=Math.max(0,i-6);k<=Math.min(t.length-1,i+6);k++){if(t[k].hit||!ok(t[k].w))continue;let w=t[k].w;if(heb&&w.length>3&&w[0]==='ו')w=w.slice(1);out.push(w)}}
  return out;
 }
@@ -1482,7 +1492,7 @@ async function runUse(){
  const key=useKey();if(U.key===key){renderUse();return}
  U.key=key;OPEN.clear();U.mapSel=-1;const tok=++U.tok;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={};
  renderUse();
- await Promise.all([(async()=>{await useStep('base',tok);await useStep('groups',tok);await useStep('sample',tok);useStep('clusters',tok);await useStep('themes',tok);await useStep('taught',tok);if(S.buckets.length===1)await useStep('heat',tok)})(),useStep('books',tok)]);
+ await Promise.all([(async()=>{await useStep('base',tok);await useStep('groups',tok);const taughtP=useStep('taught',tok);await useStep('sample',tok);useStep('clusters',tok);await taughtP;await useStep('themes',tok);if(S.buckets.length===1)await useStep('heat',tok)})(),useStep('books',tok)]);
 }
 
 /* ---------- connections & visual search ---------- */
