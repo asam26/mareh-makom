@@ -273,6 +273,44 @@ body.lock{overflow:hidden}
 .seg b{color:var(--mute);font-size:13px;font-weight:500}
 .seg.here{background:var(--soft);border-radius:8px}
 .about{font-size:15px;padding:12px 14px;border-radius:10px;background:var(--soft)}
+#lkBox{background:var(--soft);border-radius:14px;padding:14px;margin:0 0 16px}
+:root{--k0:light-dark(#8a5a3b,#c99a78);--k1:light-dark(#5f6e34,#aab879);--k2:light-dark(#2d6342,#8fc5a0);--k3:light-dark(#b0533a,#e3917a);--k4:light-dark(#4f6a8c,#97afcf);--k5:light-dark(#74507a,#bf9ac5);--k6:light-dark(#3c7f7a,#82c2bd);--k7:light-dark(#a87a22,#dbb466);--k8:light-dark(#5e7f8c,#9dbbc6);--k9:light-dark(#9a5c74,#d49ab0);--k10:light-dark(#8c8276,#8c8276)}
+.crow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.crow:has(#lkBtn[hidden]) #lkMsg:empty{display:none}
+#lkOut{display:grid;gap:12px;margin-top:10px}
+.copts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;margin:0 0 6px}
+.copts label{display:inline-flex;gap:6px;align-items:center;min-height:32px}
+#lkSum{font-weight:600;margin-right:auto}
+#lkGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:899px){#lkGrid{grid-template-columns:1fr}}
+.cnote{font-size:12.5px;color:var(--mute);margin:0 0 6px;line-height:1.4}
+.arcs,.flow{display:block;width:100%}
+.arcs path{fill:none;stroke-width:1.3;opacity:.5}
+.arcs .base{stroke:var(--line);stroke-width:1}
+.arcs circle{stroke:var(--card);stroke-width:1;cursor:pointer}
+.arcs circle:focus-visible{outline:none;stroke:var(--act);stroke-width:3}
+.arcs text{font-size:11.5px;fill:var(--mute)}
+.arcs text.hub{fill:var(--ink);font-weight:600}
+.arcs.hl path{opacity:.07}.arcs.hl path.on{opacity:.95;stroke-width:2.2}.arcs.hl circle{opacity:.3}.arcs.hl circle.on{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mute);margin-top:6px}
+.legend i,.cdot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cite{display:grid;grid-template-columns:10px minmax(0,13em) minmax(0,1fr) 3em;gap:8px;align-items:center;border:0;background:none;padding:0;text-align:start;min-height:26px;width:100%}
+.cite .cdot{margin:0}
+@media(max-width:600px){.cite{grid-template-columns:10px minmax(0,1fr) 28% 2.5em}}
+.cite .cref{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.cite i{display:block;height:9px;border-radius:3px;background:var(--ui)}
+.cite:hover .cref{text-decoration:underline}
+.cite em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute)}
+.flow path{fill:none;opacity:.42}.flow path:hover{opacity:.85}
+.flow text{font-size:12px;fill:var(--ink)}
+#vCite{padding:12px 16px 14px;border-bottom:1px solid var(--line);background:var(--soft);font-size:14px;max-height:45vh;overflow:auto}
+#vCite p{margin:0 0 8px}
+#vCite h4{margin:10px 0 4px;font-size:14px}
+#vCite ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+#vCite a,.cl{color:var(--ui);font-weight:600}
+.cl{border:0;background:none;padding:0;text-decoration:underline;cursor:pointer;font-size:14px;text-align:start}
+#vCite .acc{color:var(--mute);font-size:13px}
+.inres{color:var(--act);font-size:12px}
 #vElse{padding:12px 16px 14px;border-bottom:1px solid var(--line);background:var(--soft);font-size:14px}
 #vElse p{margin:0 0 8px}
 #vElse ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -311,6 +349,18 @@ body.lock{overflow:hidden}
     <div class="chart" id="tlBox"><div class="tlhead"><h3>When it appears, by century</h3><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div id="tlMsg"></div><div id="tl"></div></div>
    </div>
   </div>
+  <div id="lkBox" hidden>
+   <div class="nhead"><b>How these passages cite one another</b><span class="muted small" id="lkIntro"></span></div>
+   <div class="crow"><button class="btn pri" id="lkBtn" type="button">Find connections</button><span id="lkMsg" class="small muted" aria-live="polite"></span></div>
+   <div id="lkOut" hidden>
+    <div class="copts"><span id="lkSum"></span><label>Show <select id="lkUnit"><option value="passage">Passages</option><option value="book">Books</option></select></label><label><input type="checkbox" id="lkAuto"> Include quotations found by software</label><button class="btn" id="lkCsv" type="button">Download connections (CSV)</button></div>
+    <div class="chart"><h3>Citations across time</h3><p class="cnote" id="arcNote"></p><div id="arc"></div><div id="arcLegend" class="legend"></div><p class="cnote" style="margin:6px 0 0">Counts reflect the links Sefaria has recorded, which are fuller for some works (Tanakh, Talmud, major commentaries) than others. Treat a missing arc as “not recorded”, not “never cited”.</p></div>
+    <div id="lkGrid">
+     <div class="chart"><div class="tlhead"><h3 id="citedH">Most-cited passages</h3><select id="citeScope" aria-label="Count citations from"><option value="in">Cited by these results</option><option value="all">Cited anywhere in Sefaria</option></select></div><p class="cnote" id="citedNote">Click a passage to open it.</p><div id="cited"></div></div>
+     <div class="chart"><h3>How citations flow between corpora</h3><p class="cnote">Left, the corpus being cited; right, the corpus citing it. Band width is the number of connections.</p><div id="flow"></div></div>
+    </div>
+   </div>
+  </div>
   <div id="collectBox" hidden>
    <p id="collectMsg"></p>
    <button class="btn pri" id="collectBtn" type="button">Collect every result</button>
@@ -346,8 +396,10 @@ body.lock{overflow:hidden}
    <button class="btn" id="vAbout" type="button">About this text</button>
    <button class="btn" id="vCopy" type="button">Copy text</button>
    <a class="btn" id="vOpen" href="https://www.sefaria.org" target="_blank" rel="noopener">Open on Sefaria ↗</a>
+   <button class="btn" id="vCiteBtn" type="button" aria-expanded="false" aria-controls="vCite">Who cites this?</button>
    <button class="btn" id="vElseBtn" type="button" aria-expanded="false" aria-controls="vElse">Check elsewhere</button>
   </div>
+  <div id="vCite" hidden></div>
   <div id="vElse" hidden></div>
   <div class="vtag" id="vtag">
    <div class="tagbtns"><button type="button" data-t="rel">Relevant</button><button type="button" data-t="tan">Tangential</button><button type="button" data-t="irr">Irrelevant</button></div>
@@ -649,6 +701,7 @@ function render(){
  $('#copyBtn').innerHTML=`Copy ${esc(what.charAt(0).toLowerCase()+what.slice(1))}<small>${ps} · paste into a spreadsheet${hint}</small>`;
  const pageOnly=lb.kind==='page';$('#tfNone').textContent=pageOnly?'Untagged (this page)':'Untagged';
  S.pageIdx=page;S.pageCount=pages;S.clientPaged=!!(col||tagView||cv);
+ renderConn();
 }
 
 function planJobs(){
@@ -810,6 +863,7 @@ function methodNote(){
  else t+=S.total>MAXR?'; Sefaria returns at most 10,000 of them per query.':'.';
  const pl=n=>n===1?'1 passage was':n+' passages were';
  if(tagged)t+=` On review, ${pl(c.rel)} judged relevant, ${c.tan} tangential and ${c.irr} irrelevant.`;
+ if(C.res&&C.key===connKey(connRows()))t+=` Citations among these passages were taken from Sefaria’s links between texts (citations, quotations, commentary and parallel passages, ${S.lkAuto?'including':'excluding'} quotations detected by software); ${C.res.edges.length.toLocaleString()} connections were found`+(C.res.missing?`, with ${C.res.missing.toLocaleString()} chapters not looked up`:'')+'.';
  t+=` Texts are Sefaria’s digital versions, most of them based on printed editions; quotations were not checked against manuscripts or critical editions. The exported CSV gives the text versions for each passage.`;
  t+=` Search link: ${link}`;
  return t;
@@ -849,7 +903,7 @@ async function openRef(r){
  $('#vRef').textContent=r.ref;$('#vHe').textContent=r.he;$('#vOpen').href=sUrl(r.ref);
  S.cur={r,d:{},set:markSet(r),view:'passage',passHtml:''};$('#vSection').textContent='Show whole section';$('#vAbout').textContent='About this text';
  $('#vNote').value=noteOf(r.ref);syncViewerTags();syncNav();$('#vbody').scrollTop=0;
- if(!$('#vElse').hidden)renderElse();prefetchHeTitle(r);
+ if(!$('#vElse').hidden)renderElse();prefetchHeTitle(r);if(!$('#vCite').hidden)renderCite();
  const vb=$('#vbody');vb.innerHTML='<p class="muted">Loading passage…</p>';
  try{
   const d=await api('/api/v3/texts/'+encodeURIComponent(r.ref)+'?'+verQuery(r)+'&return_format=text_only');
@@ -876,6 +930,213 @@ async function showSection(){
   const h=vb.querySelector('.seg.here');if(h)h.scrollIntoView({block:'center'});
  }catch(e){vb.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>'}
 }
+/* ---------- connections ---------- */
+const LINKT={'':'citation',quotation:'quotation',reference:'reference','mesorat hashas':'parallel passage',commentary:'commentary',targum:'targum',summary:'retelling',quotation_auto:'quotation found by software',quotation_auto_tanakh:'quotation found by software'};
+const AUTO=new Set(['quotation_auto','quotation_auto_tanakh']);
+const COMMC=new Set(['Commentary','Quoting Commentary','Targum']);
+const C={cache:new Map(),busy:false,stop:false,key:'',res:null,ran:false,citeMore:false,scope:'in'};
+S.lkAuto=!!store.get('lkAuto',false);
+const linkOk=t=>(t in LINKT)&&(!AUTO.has(t)||S.lkAuto);
+const secOf=ref=>{ref=String(ref);return ref.includes(':')?ref.replace(/:[^:]*$/,''):ref};
+const corpusOf=r=>String(r.path||'').split('/')[0]||'Other';
+const firstYear=d=>validYear(Array.isArray(d)?d[0]:d);
+const yLabel=y=>y==null?'undated':y<0?(-y)+' BCE':y+' CE';
+function expandRef(o){const m=String(o).match(/^(.*?)(\d+)-(\d+)$/);if(!m||!m[1]||/[\s-]$/.test(m[1]))return[o];const a=+m[2],b=+m[3];if(!(b>=a)||b-a>40)return[o];const out=[];for(let i=a;i<=b;i++)out.push(m[1]+i);return out}
+async function getSec(sec){
+ if(C.cache.has(sec))return C.cache.get(sec);
+ const d=await api('/api/links/'+encodeURI(sec.replace(/:/g,'.').replace(/ /g,'_').replace(/[?#]/g,''))+'?with_text=0');
+ const L=(Array.isArray(d)?d:[]).filter(x=>x&&typeof x.ref==='string'&&(x.type||'') in LINKT).map(x=>{const a=Array.isArray(x.anchorRefExpanded)&&x.anchorRefExpanded.length?x.anchorRefExpanded:[x.anchorRef];return{a:a.length>40?[]:a.map(String),o:x.ref,t:x.type||'',c:x.category||'',d:firstYear(x.compDate)}}).filter(x=>x.a.length);
+ C.cache.set(sec,L);return L;
+}
+function otherCites(ya,l){
+ if(ya!=null&&l.d!=null&&ya!==l.d)return l.d>ya;
+ if(COMMC.has(l.c))return true;
+ if(l.t==='commentary'||l.t==='targum')return false;
+ return null;
+}
+const connRows=()=>visible(listBase().rows);
+function connKey(rows){const s=rows.map(r=>r.ref).join('\u0001')+'|'+S.lkAuto;let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return rows.length+':'+h}
+function computeConn(rows){
+ const byRef=new Map(rows.map(r=>[r.ref,r]));
+ const edges=new Map(),allCite=new Map();
+ const secs=[...new Set(rows.map(r=>secOf(r.ref)))];
+ for(const sec of secs){
+  const L=C.cache.get(sec);if(!L)continue;
+  for(const l of L){
+   if(!linkOk(l.t))continue;
+   for(const a of l.a){
+    const A=byRef.get(a);if(!A)continue;
+    const ya=rowYear(A),oc=otherCites(ya,l);
+    if(oc){let s=allCite.get(a);if(!s)allCite.set(a,s=new Set());s.add(l.o)}
+    for(const o of expandRef(l.o)){
+     const B=byRef.get(o);if(!B||B===A)continue;
+     const yb=rowYear(B)??l.d;
+     let bc=ya!=null&&yb!=null&&ya!==yb?yb>ya:oc;
+     if(bc==null)bc=A.ref<B.ref;
+     const src=bc?A:B,cit=bc?B:A,k=src.ref+'\u0001'+cit.ref;
+     const e=edges.get(k);if(e)e.t.add(l.t);else edges.set(k,{s:src,c:cit,t:new Set([l.t])});
+    }
+   }
+  }
+ }
+ for(const[k,e]of[...edges]){const rk=e.c.ref+'\u0001'+e.s.ref;const r=edges.get(rk);if(r&&k>rk){e.t.forEach(t=>r.t.add(t));edges.delete(k)}}
+ const indeg=new Map(),deg=new Map();
+ for(const e of edges.values()){indeg.set(e.s.ref,(indeg.get(e.s.ref)||0)+1);deg.set(e.s.ref,(deg.get(e.s.ref)||0)+1);deg.set(e.c.ref,(deg.get(e.c.ref)||0)+1)}
+ return{rows,edges:[...edges.values()],indeg,deg,allCite,secs:secs.length,missing:secs.filter(s=>!C.cache.has(s)).length};
+}
+const KPREF=['Tanakh','Mishnah','Talmud','Midrash','Halakhah','Kabbalah','Chasidut','Jewish Thought'];
+function corpusColors(names){
+ const m=new Map(),used=new Set();
+ names.forEach(n=>{const i=KPREF.indexOf(n);if(i>=0){m.set(n,i);used.add(i)}});
+ let f=0;names.forEach(n=>{if(m.has(n))return;while(f<10&&used.has(f))f++;if(f<10){m.set(n,f);used.add(f)}else m.set(n,10)});
+ return n=>`var(--k${m.has(n)?m.get(n):10})`;
+}
+const estConn=n=>n<=30?'a few seconds':n<=150?'under a minute':`about ${Math.max(1,Math.round(n*0.4/60))} min`;
+function renderConn(){
+ const box=$('#lkBox');const has=!!(S.q&&(S.total||S.collected))&&!S.err;
+ box.hidden=!has;if(!has||C.busy)return;
+ const rows=connRows(),lb=listBase();
+ const miss=[...new Set(rows.map(r=>secOf(r.ref)))].filter(s=>!C.cache.has(s)).length;
+ const key=connKey(rows);
+ const scope={collected:'all collected results',century:'every passage from '+(S.cent==='u'?'undated works':S.cent!==null?centLabel(S.cent):''),tagged:'the passages shown',page:'this page of results'}[lb.kind];
+ $('#lkIntro').textContent=`See which of the ${rows.length.toLocaleString()} passages below (${scope}) quote, cite or comment on one another, using Sefaria’s links between texts.`+(lb.kind==='page'?' Collect every result to map them all.':'');
+ if(key!==C.key&&C.ran&&rows.length&&!miss){C.res=computeConn(rows);C.key=key;$('#lkOut').hidden=false;requestAnimationFrame(drawConn)}
+ const fresh=key===C.key&&!!C.res;
+ $('#lkOut').hidden=!fresh;
+ const need=!fresh||C.res.missing>0;
+ $('#lkBtn').hidden=!need;$('#lkBtn').disabled=!rows.length;
+ $('#lkBtn').textContent=fresh?'Look up the rest':C.res?'Update connections':'Find connections';
+ $('#lkMsg').textContent=!rows.length?'No passages to connect.':need?`Looks up ${miss.toLocaleString()} chapter${miss===1?'':'s'} of links, ${estConn(miss)}.`:'';
+}
+async function runConn(){
+ if(C.busy){C.stop=true;$('#lkBtn').textContent='Stopping…';return}
+ const rows=connRows();if(!rows.length)return;
+ const secs=[...new Set(rows.map(r=>secOf(r.ref)))].filter(s=>!C.cache.has(s));
+ C.busy=true;C.stop=false;C.ran=true;$('#lkBtn').textContent='Stop';
+ let done=0,fail=0,net=false,i=0;
+ const msg=()=>{$('#lkMsg').textContent=`Looking up links: ${done.toLocaleString()} of ${secs.length.toLocaleString()} chapters…`};msg();
+ const worker=async()=>{while(i<secs.length&&!C.stop&&!net){const s=secs[i++];try{await getSec(s)}catch(e){if(e instanceof TypeError)net=true;else fail++}done++;msg();if(i<secs.length)await sleep(120)}};
+ await Promise.all([worker(),worker(),worker()]);
+ C.busy=false;const stopped=C.stop;C.stop=false;
+ const rows2=connRows();C.res=computeConn(rows2);C.key=connKey(rows2);
+ renderConn();drawConn();
+ const notes=[];
+ if(stopped)notes.push('Stopped early: connections cover the chapters looked up so far.');
+ if(fail)notes.push(`${fail} chapter${fail>1?'s':''} could not be looked up.`);
+ if(net)notes.push(netErr(new TypeError('network')));
+ if(notes.length)$('#lkMsg').textContent=notes.join(' ');
+}
+function bookView(R){
+ const bk=new Map(),of=r=>{const k=bookOf(r);let b=bk.get(k);if(!b){b={ref:k,he:'',path:r.path,date:rowYear(r),book:true,n:0};bk.set(k,b)}else{const y=rowYear(r);if(y!=null&&(b.date==null||y<b.date))b.date=y}b.n++;return b};
+ R.rows.forEach(of);
+ const em=new Map();
+ for(const e of R.edges){const a=bk.get(bookOf(e.s)),b=bk.get(bookOf(e.c));if(!a||!b||a===b)continue;const k=a.ref+'\u0001'+b.ref;const x=em.get(k);if(x){x.w++;e.t.forEach(t=>x.t.add(t))}else em.set(k,{s:a,c:b,w:1,t:new Set(e.t)})}
+ const indeg=new Map(),deg=new Map(),allCite=new Map();
+ for(const e of em.values()){indeg.set(e.s.ref,(indeg.get(e.s.ref)||0)+e.w);deg.set(e.s.ref,(deg.get(e.s.ref)||0)+e.w);deg.set(e.c.ref,(deg.get(e.c.ref)||0)+e.w)}
+ R.rows.forEach(r=>{const s=R.allCite.get(r.ref);if(!s)return;const k=bookOf(r);let t=allCite.get(k);if(!t)allCite.set(k,t=new Set());s.forEach(o=>t.add(o))});
+ return{rows:[...bk.values()],edges:[...em.values()],indeg,deg,allCite,missing:R.missing,books:true};
+}
+function drawConn(){
+ const R0=C.res;if(!R0||$('#lkOut').hidden)return;
+ const R=C.unit==='book'?bookView(R0):R0;C.view=R;
+ const corpora=new Map();R.edges.forEach(e=>[e.s,e.c].forEach(r=>{const k=corpusOf(r);corpora.set(k,(corpora.get(k)||0)+1)}));
+ const col=corpusColors([...corpora].sort((a,b)=>b[1]-a[1]).map(x=>x[0]));C.col=col;
+ const n=R0.edges.length;
+ $('#lkSum').textContent=n?`${n.toLocaleString()} connection${n===1?'':'s'} among ${R0.deg.size.toLocaleString()} of these passages`+(R.missing?` (${R.missing.toLocaleString()} chapter${R.missing===1?'':'s'} not looked up yet)`:''):'No links between these passages in Sefaria’s database'+(S.lkAuto?'':'. Try including quotations found by software');
+ $('#arcLegend').innerHTML=[...corpora].sort((a,b)=>b[1]-a[1]).map(([k])=>`<span><i style="background:${col(k)}"></i>${esc(k)}</span>`).join('');
+ drawArcs(R,col);drawCited(R,col);drawFlow(R,col);
+}
+function drawArcs(R,col){
+ const box=$('#arc'),W=Math.max(300,Math.round(box.clientWidth||700)),H=W<600?250:300,base=H-46,m=16;
+ let nodes=R.rows.filter(r=>R.deg.has(r.ref));const CAP=W<600?120:260;let note='';
+ if(nodes.length>CAP){nodes=[...nodes].sort((a,b)=>R.deg.get(b.ref)-R.deg.get(a.ref)).slice(0,CAP);note=` Showing the ${CAP} most connected of ${R.deg.size.toLocaleString()} connected passages.`}
+ const unit=R.books?'book':'passage';$('#arcNote').textContent=nodes.length?`${R.books?'Books':'Passages'} are placed from earliest to latest. Each arc joins a ${unit} to a later one that quotes, cites or comments on it${R.books?'; thicker arcs mean more connections':''}. Bigger dots are cited more often. Point at a dot to trace its links; click to ${R.books?'narrow the results to that book':'open the passage'}.`+note:'';
+ if(!nodes.length){box.innerHTML='';return}
+ nodes.sort((a,b)=>(rowYear(a)??1e9)-(rowYear(b)??1e9)||a.ref.localeCompare(b.ref));
+ const pos=new Map(),step=nodes.length>1?(W-2*m)/(nodes.length-1):0;
+ nodes.forEach((r,i)=>pos.set(r.ref,nodes.length>1?m+i*step:W/2));
+ const maxIn=Math.max(1,...nodes.map(r=>R.indeg.get(r.ref)||0));
+ const rmax=Math.max(4,Math.min(9.5,step*0.7)),rad=r=>2.5+(rmax-2.5)*Math.sqrt((R.indeg.get(r.ref)||0)/maxIn);
+ let out=`<line class="base" x1="${m}" x2="${W-m}" y1="${base}" y2="${base}"/>`;
+ for(const e of R.edges){const x1=pos.get(e.s.ref),x2=pos.get(e.c.ref);if(x1==null||x2==null)continue;
+  const a=Math.min(x1,x2),b=Math.max(x1,x2),h=Math.max(8,(b-a)/(W-2*m)*(base-16)),k=(base-h*4/3).toFixed(1);
+  out+=`<path d="M${a.toFixed(1)} ${base}C${a.toFixed(1)} ${k} ${b.toFixed(1)} ${k} ${b.toFixed(1)} ${base}" stroke="${col(corpusOf(e.s))}"${e.w>1?` style="stroke-width:${(1.3+1.6*Math.log2(e.w)).toFixed(1)}px"`:''} data-s="${esc(e.s.ref)}" data-c="${esc(e.c.ref)}"><title>${esc(e.c.ref)} → ${esc(e.s.ref)}${e.w>1?' · '+e.w+' connections':''} (${esc([...new Set([...e.t].map(t=>LINKT[t]))].join(', '))})</title></path>`}
+ for(const r of nodes){const n=R.indeg.get(r.ref)||0;
+  out+=`<circle cx="${pos.get(r.ref).toFixed(1)}" cy="${base}" r="${rad(r).toFixed(1)}" fill="${col(corpusOf(r))}" data-ref="${esc(r.ref)}" tabindex="0" role="button" aria-label="${esc(r.ref)}, ${esc(yLabel(rowYear(r)))}, cited by ${n}"><title>${esc(r.ref)} · ${esc(yLabel(rowYear(r)))} · cited ${n} time${n===1?'':'s'} by ${R.books?'passages in other books':'other passages'} here</title></circle>`}
+ let last=-1e9,prev;
+ for(const r of nodes){const y=rowYear(r),ck=y==null?'u':centKey(y);if(ck===prev)continue;prev=ck;const x=pos.get(r.ref);if(x-last<74)continue;last=x;
+  const t=y==null?'Undated':centLabel(ck).replace(' CE','');out+=`<text x="${Math.min(Math.max(x,m+30),W-m-30).toFixed(1)}" y="${base+19}" text-anchor="middle">${esc(t)}</text>`}
+ const hubs=[...nodes].filter(r=>(R.indeg.get(r.ref)||0)>=2).sort((a,b)=>R.indeg.get(b.ref)-R.indeg.get(a.ref)).slice(0,8);const placed=[];
+ for(const r of hubs){const x=pos.get(r.ref),w=r.ref.length*6.6;const cx=Math.min(Math.max(x,m+w/2),W-m-w/2);if(placed.some(p=>Math.abs(p.x-cx)<(p.w+w)/2+10))continue;placed.push({x:cx,w});out+=`<text class="hub" x="${cx.toFixed(1)}" y="${base+37}" text-anchor="middle">${esc(r.ref)}</text>`}
+ box.innerHTML=`<svg class="arcs" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Citation arcs between passages over time">${out}</svg>`;
+}
+function hlArc(ref){
+ const svg=$('#arc svg');if(!svg)return;
+ svg.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));
+ if(ref==null){svg.classList.remove('hl');return}
+ const near=new Set([ref]);svg.querySelectorAll('path[data-s]').forEach(p=>{if(p.dataset.s===ref||p.dataset.c===ref){p.classList.add('on');near.add(p.dataset.s);near.add(p.dataset.c)}});
+ svg.querySelectorAll('circle').forEach(c=>{if(near.has(c.dataset.ref))c.classList.add('on')});svg.classList.add('hl');
+}
+function drawCited(R,col){
+ const all=C.scope==='all';
+ const list=R.rows.map(r=>({r,n:all?(R.allCite.get(r.ref)||{size:0}).size:(R.indeg.get(r.ref)||0)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||((rowYear(a.r)??1e9)-(rowYear(b.r)??1e9)));
+ const top=list.slice(0,C.citeMore?30:10),mx=top.length?top[0].n:1;
+ $('#citedH').textContent=R.books?'Most-cited books':'Most-cited passages';$('#citedNote').textContent=R.books?'Click a book to narrow the results to it.':'Click a passage to open it.';
+ $('#cited').innerHTML=top.length?top.map(x=>`<button type="button" class="cite" data-ref="${esc(x.r.ref)}" title="${esc(x.r.ref)} · ${esc(yLabel(rowYear(x.r)))} · cited by ${x.n}"><span class="cdot" style="background:${col(corpusOf(x.r))}"></span><span class="cref">${esc(x.r.ref)}</span><i style="width:${Math.max(3,x.n/mx*100).toFixed(1)}%"></i><em>${x.n.toLocaleString()}</em></button>`).join('')+(list.length>10?`<button type="button" class="more" id="citeMore">${C.citeMore?'Show fewer':`Show more (${Math.min(list.length,30)-10} more)`}</button>`:''):`<p class="muted small">None of these ${R.books?'books':'passages'} is cited by ${all?'other texts in Sefaria’s links':R.books?'another book in these results':'another passage in these results'}.</p>`;
+}
+function drawFlow(R,col){
+ const box=$('#flow');
+ if(!R.edges.length){box.innerHTML='<p class="muted small">No connections to chart yet.</p>';return}
+ const tally=f=>{const m=new Map();R.edges.forEach(e=>{const k=f(e);m.set(k,(m.get(k)||0)+(e.w||1))});return m};
+ const grp=m=>{const a=[...m].sort((x,y)=>y[1]-x[1]);const keep=new Set((a.length>7?a.slice(0,6):a).map(x=>x[0]));return k=>keep.has(k)?k:'Other'};
+ const gL=grp(tally(e=>corpusOf(e.s))),gR=grp(tally(e=>corpusOf(e.c)));
+ const pairs=new Map(),L=new Map(),Rt=new Map();
+ R.edges.forEach(e=>{const a=gL(corpusOf(e.s)),b=gR(corpusOf(e.c)),w=e.w||1;pairs.set(a+'\u0001'+b,(pairs.get(a+'\u0001'+b)||0)+w);L.set(a,(L.get(a)||0)+w);Rt.set(b,(Rt.get(b)||0)+w)});
+ const ord=m=>[...m].sort((x,y)=>(x[0]==='Other')-(y[0]==='Other')||y[1]-x[1]);
+ const Lk=ord(L),Rk=ord(Rt),tot=[...L.values()].reduce((a,b)=>a+b,0);
+ const W=Math.max(280,Math.round(box.clientWidth||420)),lw=Math.min(130,Math.round(W*0.32)),bw=9,x1=lw,x2=W-lw,gap=8,minH=18;
+ const n=Math.max(Lk.length,Rk.length),s=Math.max(0.5,(Math.max(160,n*34)-gap*(n-1))/tot);
+ const lay=arr=>{let y=6;const m=new Map();arr.forEach(([k,c])=>{const h=Math.max(2,c*s);m.set(k,{y,h,off:0});y+=Math.max(h,minH)+gap});return{m,end:y}};
+ const LL=lay(Lk),RL=lay(Rk),H=Math.ceil(Math.max(LL.end,RL.end))+4;
+ const ps=[...pairs].map(([k,c])=>{const[a,b]=k.split('\u0001');return{a,b,c}}).sort((p,q)=>Lk.findIndex(x=>x[0]===p.a)-Lk.findIndex(x=>x[0]===q.a)||Rk.findIndex(x=>x[0]===p.b)-Rk.findIndex(x=>x[0]===q.b));
+ const rOff=new Map();let out='';
+ const rOrder=[...ps].sort((p,q)=>Rk.findIndex(x=>x[0]===p.b)-Rk.findIndex(x=>x[0]===q.b)||Lk.findIndex(x=>x[0]===p.a)-Lk.findIndex(x=>x[0]===q.a));
+ rOrder.forEach(p=>{const r=RL.m.get(p.b);p.ry=r.y+r.off+p.c*s/2;r.off+=p.c*s});
+ ps.forEach(p=>{const l=LL.m.get(p.a);const ly=l.y+l.off+p.c*s/2;l.off+=p.c*s;const mx=(x1+bw+x2)/2;
+  out+=`<path d="M${x1+bw} ${ly.toFixed(1)}C${mx} ${ly.toFixed(1)} ${mx} ${p.ry.toFixed(1)} ${x2} ${p.ry.toFixed(1)}" stroke="${col(p.a)}" stroke-width="${Math.max(1,p.c*s).toFixed(1)}"><title>${esc(p.b)} citing ${esc(p.a)}: ${p.c.toLocaleString()}</title></path>`});
+ Lk.forEach(([k,c])=>{const b=LL.m.get(k);out+=`<rect x="${x1}" y="${b.y.toFixed(1)}" width="${bw}" height="${b.h.toFixed(1)}" fill="${col(k)}"><title>${esc(k)}: cited ${c.toLocaleString()} times</title></rect><text x="${x1-6}" y="${(b.y+b.h/2).toFixed(1)}" text-anchor="end" dominant-baseline="central">${esc(k)}</text>`});
+ Rk.forEach(([k,c])=>{const b=RL.m.get(k);out+=`<rect x="${x2}" y="${b.y.toFixed(1)}" width="${bw}" height="${b.h.toFixed(1)}" fill="${col(k)}"><title>${esc(k)}: cites ${c.toLocaleString()} times</title></rect><text x="${x2+bw+6}" y="${(b.y+b.h/2).toFixed(1)}" dominant-baseline="central">${esc(k)}</text>`});
+ box.innerHTML=`<svg class="flow" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Citations between corpora">${out}</svg>`;
+}
+function lkCsv(){
+ const R=C.res;if(!R)return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const head=['Cited passage','Cited (Hebrew)','Cited corpus','Cited year','Citing passage','Citing (Hebrew)','Citing corpus','Citing year','Link type'];
+ const rows=R.edges.map(e=>[e.s.ref,e.s.he,corpusOf(e.s),rowYear(e.s)??'',e.c.ref,e.c.he,corpusOf(e.c),rowYear(e.c)??'',[...e.t].map(t=>LINKT[t]).join('; ')]);
+ download(slug()+'-connections.csv','﻿'+[head,...rows].map(a=>a.map(q).join(',')).join('\n'),'text/csv;charset=utf-8');
+}
+function findAnyRow(ref){const all=[...(S.collected||[]),...(S.centRows||[]),...(S.rows||[])];const cp=curProj();return all.find(r=>r.ref===ref)||(cp&&cp.rows[ref])||null}
+async function renderCite(){
+ const c=S.cur,box=$('#vCite');if(!c||box.hidden)return;const r=c.r;
+ if(!c.cite){box.innerHTML='<p class="muted">Looking up links…</p>';
+  try{const L=await getSec(secOf(r.ref));c.cite=L.filter(l=>l.a.includes(r.ref))}catch(e){if(S.cur===c)box.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>';return}
+  if(S.cur!==c||box.hidden)return}
+ const only=!!C.citeOnly,ya=rowYear(r),seen=new Set(),g={later:[],earlier:[],other:[]};
+ const byO=new Map();for(const l of c.cite){if(!linkOk(l.t))continue;const x=byO.get(l.o);if(x){x.ts.add(l.t);continue}byO.set(l.o,{...l,ts:new Set([l.t])})}
+ for(const l of byO.values()){
+  const row=expandRef(l.o).map(findAnyRow).find(Boolean)||null;if(only&&!row)continue;
+  const oc=otherCites(ya,l);g[oc===true?'later':oc===false?'earlier':'other'].push({l,row})}
+ Object.values(g).forEach(a=>a.sort((x,y)=>(x.l.d??1e9)-(y.l.d??1e9)||x.l.o.localeCompare(y.l.o)));
+ const item=({l,row})=>`<li>${row?`<button type="button" class="cl" data-r="${esc(row.ref)}">${esc(l.o)}</button> <b class="inres">in your results</b>`:`<a href="${esc(sUrl(l.o))}" target="_blank" rel="noopener">${esc(l.o)} ↗</a>`} <span class="acc">· ${esc(l.d!=null?yLabel(l.d):'undated')} · ${esc([...new Set([...l.ts].map(t=>LINKT[t]))].join(', '))}${l.c?' · '+esc(l.c):''}</span></li>`;
+ const sec=(h,a)=>a.length?`<h4>${h} (${a.length.toLocaleString()})</h4><ol>${a.slice(0,150).map(item).join('')}</ol>${a.length>150?`<p class="small muted">${(a.length-150).toLocaleString()} more on <a href="${esc(sUrl(r.ref))}" target="_blank" rel="noopener">Sefaria</a>.</p>`:''}`:'';
+ const body=sec('Later texts that cite it',g.later)+sec('Earlier texts it cites',g.earlier)+sec('Other links',g.other);
+ box.innerHTML=`<p>Texts linked to ${esc(r.ref)} in Sefaria’s database, by date.</p><div class="copts"><label><input type="checkbox" id="vCiteOnly"${only?' checked':''}> Only texts in your results</label><label><input type="checkbox" id="vCiteAuto"${S.lkAuto?' checked':''}> Include quotations found by software</label></div>`+(body||`<p class="muted">${only?'None of the linked texts is in your results.':'No links recorded for this passage.'}</p>`);
+}
+function toggleCite(force){
+ const box=$('#vCite'),btn=$('#vCiteBtn');const open=force!==undefined?force:box.hidden;
+ box.hidden=!open;btn.setAttribute('aria-expanded',open);btn.textContent=open?'Hide citations':'Who cites this?';
+ if(open)renderCite();
+}
+function setConnAuto(v){S.lkAuto=!!v;store.set('lkAuto',S.lkAuto);$('#lkAuto').checked=S.lkAuto;C.key='';renderConn();if(!$('#vCite').hidden)renderCite()}
 const ELSE=[
  {n:'Ma’agarim',u:'https://maagarim.hebrew-academy.org.il/Pages/PMain.aspx',w:'Every attestation of a word in Hebrew from antiquity on, by root and form',a:'free',c:'term'},
  {n:'Hachi Garsinan',u:'https://bavli.genizah.org/',w:'Manuscript and Genizah variants of this Talmud page, side by side',a:'free registration',c:'he',on:p=>/^Talmud\/Bavli/.test(p)},
@@ -1032,6 +1293,24 @@ document.addEventListener('keydown',e=>{if(!$('#viewer').classList.contains('ope
 $('#vSection').addEventListener('click',showSection);
 $('#vAbout').addEventListener('click',showAbout);
 $('#vElseBtn').addEventListener('click',()=>toggleElse());
+$('#vCiteBtn').addEventListener('click',()=>toggleCite());
+$('#vCite').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const row=findAnyRow(b.dataset.r);if(row)openRef(row)});
+$('#vCite').addEventListener('change',e=>{if(e.target.id==='vCiteOnly'){C.citeOnly=e.target.checked;renderCite()}else if(e.target.id==='vCiteAuto')setConnAuto(e.target.checked)});
+$('#lkBtn').addEventListener('click',runConn);
+$('#lkAuto').checked=S.lkAuto;
+$('#lkAuto').addEventListener('change',e=>setConnAuto(e.target.checked));
+$('#lkCsv').addEventListener('click',lkCsv);
+$('#citeScope').addEventListener('change',e=>{C.scope=e.target.value;if(C.view)drawCited(C.view,C.col)});
+$('#lkUnit').addEventListener('change',e=>{C.unit=e.target.value;drawConn()});
+const connPick=ref=>{const R=C.view;if(R&&R.books){const b=R.rows.find(x=>x.ref===ref);if(b&&b.path)toggleFilter(b.path);return}const row=findAnyRow(ref);if(row)openRef(row)};
+$('#cited').addEventListener('click',e=>{if(e.target.id==='citeMore'){C.citeMore=!C.citeMore;drawCited(C.view,C.col);return}const b=e.target.closest('[data-ref]');if(b)connPick(b.dataset.ref)});
+$('#arc').addEventListener('mouseover',e=>{const c=e.target.closest('circle');hlArc(c?c.dataset.ref:null)});
+$('#arc').addEventListener('mouseleave',()=>hlArc(null));
+$('#arc').addEventListener('focusin',e=>{const c=e.target.closest('circle');if(c)hlArc(c.dataset.ref)});
+$('#arc').addEventListener('focusout',()=>hlArc(null));
+$('#arc').addEventListener('click',e=>{const c=e.target.closest('circle');if(c)connPick(c.dataset.ref)});
+$('#arc').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('circle')){e.preventDefault();connPick(e.target.dataset.ref)}});
+{let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(C.view&&!$('#lkOut').hidden){drawArcs(C.view,C.col);drawFlow(C.view,C.col)}},200)})}
 $('#vElse').addEventListener('click',e=>{const a=e.target.closest('a[data-else]');if(!a||!S.cur)return;const x=ELSE[+a.dataset.else];const t=elseCopy(x.c,S.cur.r);const m=$('#vElseMsg');
  if(!t){m.textContent='';return}
  try{navigator.clipboard.writeText(t).then(()=>{m.textContent=`Copied “${t}”. Paste it into the search box on ${x.n}.`},()=>{m.textContent=`Search ${x.n} for “${t}”.`})}catch(err){m.textContent=`Search ${x.n} for “${t}”.`}});
