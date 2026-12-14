@@ -326,9 +326,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const HEB=/[֐-׿]/;
 const DEF='https://www.sefaria.org';
 const MAXR=10000;
+const PART=9500;
+const CPAGE=250;
 const TAGS={rel:'Relevant',tan:'Tangential',irr:'Irrelevant'};
 const store={get(k,d){try{const v=localStorage.getItem('sfs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sfs.'+k,JSON.stringify(v))}catch(e){}}};
-const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:store.get('lang','all'),rank:store.get('rank','score'),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
+const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:store.get('lang','all'),rank:store.get('rank','score'),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:null,capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
 
 const norm=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/[֑-ׇ]/g,'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
 const fragHtml=f=>esc(String(f||'').replace(/<(?!\/?b>)[^>]*>/g,'')).replace(/&lt;b&gt;/g,'<mark>').replace(/&lt;\/b&gt;/g,'</mark>');
@@ -360,21 +362,24 @@ function settings(){
  else if(S.mode==='custom'){field=(S.match==='lemma'&&heb)?'naive_lemmatizer':'exact';slop=S.flow==='near'?Math.max(1,+S.slop||10):0}
  return{field,slop};
 }
-function body(start,size){
+function body(start,size,filters,stable){
  const{field,slop}=settings();
- const b={query:S.q,type:'text',field,slop,start,size,filters:S.filters,filter_fields:S.filters.map(()=>'path'),aggs:['path'],source_proj:['ref','heRef','path','version','lang','comp_date','categories']};
- if(S.rank==='score'){b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04}
+ const fl=filters||S.filters;
+ const b={query:S.q,type:'text',field,slop,start,size,filters:fl,filter_fields:fl.map(()=>'path'),aggs:['path'],source_proj:['ref','heRef','path','version','lang','comp_date','categories']};
+ if(stable){b.sort_method='sort';b.sort_fields=['order'];delete b.aggs}
+ else if(S.rank==='score'){b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04}
  else{b.sort_method='sort';b.sort_fields=S.rank==='order'?['order']:['comp_date','order'];b.sort_reverse=S.rank==='dateRev'}
  return b;
 }
 function parse(d){
  const h=d.hits||{};
  const total=typeof h.total==='number'?h.total:(h.total&&h.total.value)||0;
+ const capped=(h.total&&h.total.relation==='gte')||total>=MAXR;
  const rows=(h.hits||[]).map(x=>{const s=x._source||{};const hl=x.highlight||{};const arr=hl.naive_lemmatizer||hl.exact||Object.values(hl)[0]||[];
   const idm=String(x._id||'').match(/^(.*?) \((.*)\[(\w+)\]\)$/);
   return{ref:s.ref||(idm?idm[1]:x._id),he:s.heRef||'',path:s.path||(s.categories||[]).join('/'),ver:s.version||(idm?idm[2].trim():''),lang:s.lang||(idm?idm[3]:''),date:s.comp_date,frag:arr.join(' … ')}});
  const buckets=(d.aggregations&&d.aggregations.path&&d.aggregations.path.buckets)||[];
- return{total,rows,buckets};
+ return{total,rows,buckets,capped};
 }
 function merge(map,r){
  const k=r.ref;const v={ver:r.ver,lang:r.lang};
@@ -456,7 +461,8 @@ async function search(page=0){
  status('Searching…');
  try{
   const d=parse(await api('/api/search-wrapper',body(page*S.size,S.size)));
-  S.total=d.total;S.rows=dedupe(d.rows);if(page===0||d.buckets.length)S.buckets=d.buckets;
+  S.rows=dedupe(d.rows);if(page===0||d.buckets.length)S.buckets=d.buckets;
+  if(page===0){const sum=S.buckets.reduce((a,b)=>a+b.doc_count,0);S.capped=d.capped;S.total=d.capped?Math.max(d.total,sum):d.total;S.cinfo=null}
   status(modeText());render();autoTimeline();
  }catch(e){status(netErr(e));S.rows=[];S.total=0;S.buckets=[];render()}
 }
@@ -497,12 +503,13 @@ function kwic(r){
 }
 function render(){
  $('#count').textContent=S.q?S.total.toLocaleString()+' hits':'';
- $('#countNote').textContent=S.q?(S.total>MAXR?'Sefaria returns up to 10,000 hits per query; narrow the corpus to see the rest.':'Each hit is one segment in one version; the list merges versions of the same passage.'):'';
+ $('#countNote').textContent=S.q?(S.total>MAXR?'Pages show the first 10,000 hits. Collect every hit splits the search by corpus so none are left out.':'Each hit is one segment in one version; the list merges versions of the same passage.'):'';
  renderDist();
  const has=!!(S.q&&(S.total||S.collected));
  $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;$('#tlBox').hidden=!has;
  const col=S.collected;
- $('#collectMsg').textContent=col?`Collected ${col.length.toLocaleString()} unique passages from ${Math.min(S.total,MAXR).toLocaleString()} hits. Copy or download the full list.`:`Showing one page. Collect every hit for a complete list of passages you can export.`;
+ const ci=S.cinfo;
+ $('#collectMsg').textContent=col?`${col.length.toLocaleString()} unique passages from ${(ci?ci.hits:col.length).toLocaleString()} hits${ci&&ci.hits<ci.expected?` (of ${ci.expected.toLocaleString()})`:''}, listed in library order. Copy or download the full list.`:S.total>MAXR?`Showing one page. Collecting all ${S.total.toLocaleString()} hits takes about ${estMin(S.total)} min and splits the search by corpus.`:`Showing one page. Collect every hit for a complete list of passages you can export.`;
  $('#collectBtn').textContent=S.busy?'Stop':'Collect every hit';
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
  $('#tf').value=S.tf;
@@ -524,20 +531,58 @@ function render(){
  $('#taggedCsv').disabled=!(pr&&Object.keys(pr.rows).length);
 }
 
+function planJobs(){
+ const bk=S.buckets;if(!bk.length)return null;
+ const inP=(k,p)=>p===''||k===p||k.startsWith(p+'/');
+ const cnt=p=>bk.reduce((a,b)=>a+(inP(b.key,p)?b.doc_count:0),0);
+ const nodes=[];
+ const split=p=>{
+  const c=cnt(p);if(!c)return;
+  if(c<=PART){nodes.push({p,c});return}
+  const d=p===''?0:p.split('/').length;
+  const kids=new Map();let own=0;
+  for(const b of bk){if(!inP(b.key,p))continue;const segs=b.key.split('/');if(segs.length<=d){own+=b.doc_count;continue}const k=segs.slice(0,d+1).join('/');kids.set(k,(kids.get(k)||0)+b.doc_count)}
+  if(!kids.size||(kids.size===1&&[...kids.keys()][0]===p)){nodes.push({p,c,over:c>MAXR});return}
+  if(own)nodes.push({p:p,c:own,exact:true});
+  for(const k of kids.keys())split(k);
+ };
+ (S.filters.length?S.filters:['']).forEach(split);
+ nodes.sort((x,y)=>y.c-x.c);
+ const jobs=[];
+ for(const n of nodes){
+  if(n.c>PART||n.p===''){jobs.push({f:n.p?[n.p]:[],c:n.c,over:n.over});continue}
+  const j=jobs.find(j=>!j.over&&j.f.length&&j.c+n.c<=PART&&j.f.length<40);
+  if(j){j.f.push(n.p);j.c+=n.c}else jobs.push({f:[n.p],c:n.c});
+ }
+ return jobs;
+}
+const estMin=n=>Math.max(1,Math.round(Math.ceil(n/CPAGE)*1.1/60));
 async function collect(){
  if(S.busy){S.stop=true;return}
+ const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR,over:true}]):[{f:S.filters,c:S.total}];
  S.busy=true;S.stop=false;render();
- const map=new Map();const max=Math.min(S.total,MAXR);let start=0;
+ const map=new Map(),seen=new Set();let got=0,failed=null,short=0,over=0;
  try{
-  while(start<max&&!S.stop){
-   status(`Collecting… ${start.toLocaleString()} of ${max.toLocaleString()} hits`);
-   const d=parse(await api('/api/search-wrapper',body(start,100)));
-   if(!d.rows.length)break;d.rows.forEach(r=>merge(map,r));start+=100;
-   if(start<max)await sleep(400);
+  for(let n=0;n<jobs.length&&!S.stop;n++){
+   const job=jobs[n],lim=Math.min(job.c,MAXR);let start=0,jobGot=0;
+   if(job.c>MAXR)over+=job.c-MAXR;
+   while(start<lim&&!S.stop){
+    status(jobs.length>1?`Collecting part ${n+1} of ${jobs.length}… ${seen.size.toLocaleString()} of ${S.total.toLocaleString()} hits so far`:`Collecting… ${seen.size.toLocaleString()} of ${Math.min(S.total,MAXR).toLocaleString()} hits`);
+    const d=parse(await api('/api/search-wrapper',body(start,CPAGE,job.f,true)));
+    if(!d.rows.length)break;
+    d.rows.forEach(r=>{merge(map,r);seen.add(r.ref+'\u0001'+r.ver)});jobGot+=d.rows.length;start+=CPAGE;
+    if(start<lim||n<jobs.length-1)await sleep(400);
+   }
+   if(jobGot<lim&&!S.stop)short+=lim-jobGot;
   }
-  S.collected=[...map.values()];S.cpage=0;
-  status(S.stop?`Stopped at ${start.toLocaleString()} hits.`:`Collected all ${Math.min(start,max).toLocaleString()} hits.`);
- }catch(e){status(netErr(e));if(map.size){S.collected=[...map.values()];S.cpage=0}}
+ }catch(e){failed=netErr(e)}
+ got=seen.size;
+ if(map.size){S.collected=[...map.values()];S.cpage=0}
+ S.cinfo={parts:jobs.length,hits:got,expected:S.total,over,stopped:S.stop,failed:!!failed};
+ const pct=S.total?Math.min(100,got/S.total*100):100;
+ status(failed?failed+` Kept the ${got.toLocaleString()} hits collected before the error.`:
+  S.stop?`Stopped at ${got.toLocaleString()} of ${S.total.toLocaleString()} hits.`:
+  `Collected ${got.toLocaleString()} of ${S.total.toLocaleString()} hits (${pct>=99.95?'100':pct.toFixed(1)}%)${jobs.length>1?` in ${jobs.length} parts, split by corpus to pass Sefaria’s 10,000-hit limit`:''}.`+(over?` ${over.toLocaleString()} hits in a single book over 10,000 could not be reached.`:''));
  S.busy=false;S.stop=false;
  render();autoTimeline();
 }
@@ -634,7 +679,9 @@ function methodNote(){
  const pr=curProj();const c=pr?projCounts(pr):{rel:0,tan:0,irr:0};
  const tagged=c.rel+c.tan+c.irr;
  let t=`Sources were located with Mareh Makom (${site}), which queries the Sefaria library through its public API, on ${S.searchedAt||today()}. The search for "${S.q}" ran ${corpus}, ${methodSummary()}.${lang} It returned ${S.total.toLocaleString()} hits across all text versions`;
- t+=S.collected?`, merged into ${S.collected.length.toLocaleString()} unique passages${S.total>MAXR?' (Sefaria returns at most 10,000 hits per query)':''}.`:'.';
+ const ci=S.cinfo;
+ if(S.collected&&ci){t+=`; ${ci.hits.toLocaleString()} were collected`+(ci.parts>1?`, in ${ci.parts} queries split by corpus to stay under Sefaria’s 10,000-hit limit per query`:'')+`, and merged into ${S.collected.length.toLocaleString()} unique passages.`;if(ci.hits<ci.expected)t+=` ${(ci.expected-ci.hits).toLocaleString()} hits were not collected${ci.stopped?' because collection was stopped early':ci.failed?' because of a connection error':ci.over?' because a single book exceeded the limit':''}.`}
+ else t+=S.total>MAXR?'; Sefaria returns at most 10,000 of them per query.':'.';
  const pl=n=>n===1?'1 passage was':n+' passages were';
  if(tagged)t+=` On review, ${pl(c.rel)} judged relevant, ${c.tan} tangential and ${c.irr} irrelevant.`;
  t+=` Search link: ${link}`;
