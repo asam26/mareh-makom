@@ -75,7 +75,7 @@ form.q .btn.vis:hover{filter:brightness(1.12)}
 @media(max-width:560px){form.q .btn{flex:1 1 40%}}
 .modes{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .modes button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff}
-.modes button[aria-pressed=true]{background:#fff;color:var(--band);border-color:#fff;font-weight:600}
+.modes button[aria-expanded=true]{background:#fff;color:var(--band);border-color:#fff;font-weight:600}
 .modes .hint{color:rgba(255,255,255,.75);font-size:14px;margin-left:6px}
 #opts{margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
 #opts[hidden]{display:none}
@@ -115,9 +115,7 @@ form.q .btn.vis:hover{filter:brightness(1.12)}
    <button class="btn vis" type="button" id="goVis">Visual Search</button>
   </form>
   <div class="modes" role="group" aria-label="Search mode">
-   <button type="button" data-mode="exact">Exact</button>
-   <button type="button" data-mode="tolerant">Tolerant</button>
-   <button type="button" data-mode="custom">Search options</button>
+   <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Search options</button>
    <span class="hint" id="modeHint"></span>
   </div>
   <div id="opts" hidden>
@@ -132,7 +130,7 @@ form.q .btn.vis:hover{filter:brightness(1.12)}
    </fieldset>
   </div>
   <details class="langs" id="langs">
-   <summary>Learn more about the 22 supported languages here</summary>
+   <summary>Learn more about supported languages here</summary>
    <div class="lpanel">
     <p>A search in any language returns passages only in the works Sefaria has translated into it. Prefixes, vowels and spelling variants are handled for Hebrew only; other languages match the word as typed, ignoring accents.</p>
     <ul id="langList"><li><span>Hebrew & Aramaic</span><button type="button" class="wbtn" data-lc="he" data-ln="Hebrew & Aramaic" aria-expanded="false" title="Show the works">6,677 works</button></li><li><span>English</span><button type="button" class="wbtn" data-lc="en" data-ln="English" aria-expanded="false" title="Show the works">460+ works</button></li><li><span>German</span><button type="button" class="wbtn" data-lc="de" data-ln="German" aria-expanded="false" title="Show the works">225 works</button></li><li><span>French</span><button type="button" class="wbtn" data-lc="fr" data-ln="French" aria-expanded="false" title="Show the works">186 works</button></li><li><span>Portuguese</span><button type="button" class="wbtn" data-lc="pt" data-ln="Portuguese" aria-expanded="false" title="Show the works">154 works</button></li><li><span>Spanish</span><button type="button" class="wbtn" data-lc="es" data-ln="Spanish" aria-expanded="false" title="Show the works">62 works</button></li><li><span>Yiddish</span><button type="button" class="wbtn" data-lc="yi" data-ln="Yiddish" aria-expanded="false" title="Show the works">40 works</button></li><li><span>Esperanto</span><button type="button" class="wbtn" data-lc="eo" data-ln="Esperanto" aria-expanded="false" title="Show the works">39 works</button></li><li><span>Polish</span><button type="button" class="wbtn" data-lc="pl" data-ln="Polish" aria-expanded="false" title="Show the works">34 works</button></li><li><span>Russian</span><button type="button" class="wbtn" data-lc="ru" data-ln="Russian" aria-expanded="false" title="Show the works">16 works</button></li><li><span>Persian</span><button type="button" class="wbtn" data-lc="fa" data-ln="Persian" aria-expanded="false" title="Show the works">11 works</button></li><li><span>Italian</span><button type="button" class="wbtn" data-lc="it" data-ln="Italian" aria-expanded="false" title="Show the works">8 works</button></li><li><span>Turkish</span><button type="button" class="wbtn" data-lc="tr" data-ln="Turkish" aria-expanded="false" title="Show the works">8 works</button></li><li><span>Finnish</span><button type="button" class="wbtn" data-lc="fi" data-ln="Finnish" aria-expanded="false" title="Show the works">5 works</button></li><li><span>Arabic</span><button type="button" class="wbtn" data-lc="ar" data-ln="Arabic" aria-expanded="false" title="Show the works">3 works</button></li><li><span>Hungarian</span><button type="button" class="wbtn" data-lc="hu" data-ln="Hungarian" aria-expanded="false" title="Show the works">2 works</button></li><li><span>Judeo-Arabic</span><button type="button" class="wbtn" data-lc="jrb" data-ln="Judeo-Arabic" aria-expanded="false" title="Show the works">2 works</button></li><li><span>Catalan</span><button type="button" class="wbtn" data-lc="ca" data-ln="Catalan" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Czech</span><button type="button" class="wbtn" data-lc="cs" data-ln="Czech" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Korean</span><button type="button" class="wbtn" data-lc="ko" data-ln="Korean" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Ladino</span><button type="button" class="wbtn" data-lc="lad" data-ln="Ladino" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Judeo-Italian</span><button type="button" class="wbtn" data-lc="itk" data-ln="Judeo-Italian" aria-expanded="false" title="Show the works">1 work</button></li></ul>
@@ -296,7 +294,19 @@ body.lock{overflow:hidden}
 .mapsvg circle{fill:var(--act);fill-opacity:.55;stroke:var(--card);stroke-width:1.5}
 .mapsvg{max-width:860px;margin:0 auto}
 .mapsvg text{font-size:21px;fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
-.mlab{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap}.mlab input{width:160px}
+.erabtns{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}
+.erabtns button{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px;color:inherit}
+.erabtns button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff;font-weight:600}
+.maprow{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.maprow:has(#mapInfo:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(240px,320px)}
+@media(max-width:899px){.maprow:has(#mapInfo:not([hidden])){grid-template-columns:minmax(0,1fr)}}
+#mapInfo{background:var(--soft);border-radius:12px;padding:10px 12px}
+#mapInfo .ubar{grid-template-columns:minmax(0,1fr) 30% 3.4em}
+.mih{display:flex;justify-content:space-between;gap:8px;align-items:start}.mih b{font-size:16px}
+.mx{border:0;background:none;font-size:22px;line-height:1;min-width:32px;min-height:32px;color:var(--mute);cursor:pointer}
+.mapsvg circle{cursor:pointer}.mapsvg text{pointer-events:none}.mapsvg circle.on{stroke:var(--ink);stroke-width:2.5}.mapsvg circle:focus-visible{outline:none;stroke:var(--ink);stroke-width:3}
+.bars.cap>:nth-child(n+8){display:none}
+.more7{display:block;margin-top:4px}
 .firsts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .firsts li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:8px;font-size:14px}
 .firsts .cdot{margin-top:5px}
@@ -332,7 +342,10 @@ a.ubar{text-decoration:none;color:inherit}a.ubar:hover span{text-decoration:unde
 .msrow a{flex:0 0 auto;width:120px;font-size:12px;color:var(--mute);text-decoration:none}
 .msrow img{display:block;width:120px;height:150px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:var(--soft)}
 .msrow span{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#charts.vis{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
+@media(min-width:900px){#charts.vis{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"tl first" "rel first" "tm tm"}
+#charts.vis #tlBox{grid-area:tl}#charts.vis #relCard{grid-area:rel}#charts.vis #tmBox{grid-area:tm}
+#charts.vis #firstCard{grid-area:first;contain:size;display:flex;flex-direction:column;overflow:hidden}#charts.vis #first{flex:1 1 auto;min-height:0;overflow:auto;padding-inline-end:4px}}
+@media(max-width:899px){#charts.vis{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tl" "rel" "first" "tm";overflow:visible;margin-inline:0;padding-inline:0}#charts.vis .chart{flex:none}#charts.vis #tlBox{grid-area:tl}#charts.vis #relCard{grid-area:rel}#charts.vis #firstCard{grid-area:first}#charts.vis #tmBox{grid-area:tm}}
 #tm{position:relative;width:100%}
 .tmg{position:absolute;background:color-mix(in srgb,var(--c) 18%,var(--card));border:1px solid var(--card);overflow:hidden}
 .tmg.on{outline:3px solid var(--ink);outline-offset:-3px}
@@ -483,27 +496,27 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="chart" id="dcC"><h3>Where it surfaces, by corpus</h3><div id="distC"></div></div>
     <div class="chart" id="dcB"><h3>Where it surfaces, by book</h3><div id="distB"></div></div>
     <div class="chart" id="tlBox"><div class="tlhead"><h3 id="tlH">When it appears, by century</h3><span class="seg2 sm tgSeg" role="group" aria-label="Group time by"><button type="button" data-tg="century">Century</button><button type="button" data-tg="era">Era</button></span><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div id="tlMsg"></div><div id="tl"></div></div>
+    <div class="chart" id="relCard"><div class="cardh"><h3>Usage relative to how much text survives</h3></div><p class="cnote" id="relNote"></p><div id="rel"></div></div>
+    <div class="chart" id="firstCard"><div class="cardh"><h3>Earliest appearance in each corpus</h3></div><div id="first"></div></div>
    </div>
   </div>
   <div id="useBox" hidden>
    <div class="lkhead"><b>How the word is used</b><span class="seg2 sm tgSeg" role="group" aria-label="Group time by"><button type="button" data-tg="century">By century</button><button type="button" data-tg="era">By era</button></span></div>
    <div id="useGrid">
-    <div class="chart" id="relCard"><div class="cardh"><h3>Usage relative to how much text survives</h3></div><p class="cnote" id="relNote"></p><div id="rel"></div></div>
-    <div class="chart" id="firstCard"><div class="cardh"><h3>Earliest appearance in each corpus</h3></div><div id="first"></div></div>
-    <div class="chart wide" id="streamCard"><div class="cardh"><h3>How usage moves between corpora</h3><span class="seg2 sm" role="group" aria-label="Show"><button type="button" data-st="n">Counts</button><button type="button" data-st="p">Share</button></span></div><div id="stream"></div><div class="legend" id="stLegend"></div></div>
+    <div class="chart wide" id="streamCard"><div class="cardh"><h3>How usage moves between corpora</h3><span class="seg2 sm" role="group" aria-label="Show"><button type="button" data-st="n">Counts</button><button type="button" data-st="p">Share</button></span></div><p class="cnote">Each colored band is a corpus, and its thickness is how many results come from that corpus in each century (or era). <b>Counts</b> shows when the word was used most; <b>Share</b> stretches every period to 100%, showing which corpora carry the word as it moves through history. Point at a band for its total and peak.</p><div id="stream"></div><div class="legend" id="stLegend"></div></div>
     <div class="chart wide" id="booksCard"><div class="cardh"><h3>When the books that use it were written</h3></div><p class="cnote" id="booksNote"></p><div id="books"></div></div>
     <div class="chart wide" id="heatCard" hidden><div class="cardh"><h3 id="heatH">Where in the book it appears</h3></div><p class="cnote" id="heatNote"></p><div id="heat"></div></div>
-    <div class="chart" id="phraseCard"><div class="cardh"><h3>Common phrases</h3></div><p class="cnote" id="phraseNote"></p><div id="phrases"></div></div>
+    <div class="chart" id="phraseCard"><div class="cardh"><h3>Common phrases</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-pv="list">List</button><button type="button" data-pv="cloud">Cloud</button></span></div><p class="cnote" id="phraseNote"></p><div id="phrases"></div></div>
     <div class="chart" id="nearCard"><div class="cardh"><h3>Words nearby</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-nv="list">List</button><button type="button" data-nv="cloud">Cloud</button></span></div><p class="cnote">Words within five of the match, most frequent first. Click one to search for both.</p><div id="near"></div></div>
     <div class="chart" id="formsCard" hidden><div class="cardh"><h3>Word forms matched</h3></div><p class="cnote">Which spellings and prefixed forms the search found, as a share of passages in the sample.</p><div id="forms"></div></div>
     <div class="chart" id="themeCard"><div class="cardh"><h3>Themes Sefaria has tagged</h3></div><p class="cnote" id="themeNote"></p><div id="themes"></div></div>
     <div class="chart" id="taughtCard"><div class="cardh"><h3>Most taught today</h3></div><p class="cnote">Passages Sefaria ranks as most popular, with how many public source sheets quote each: a sign of what teachers use now. Click one to open it.</p><div id="taught"></div></div>
     <div class="chart wide" id="clusterCard"><div class="cardh"><h3>Usage clusters</h3><span class="seg2 sm" role="group" aria-label="Color by"><button type="button" data-cc="corpus">By corpus</button><button type="button" data-cc="era">By era</button></span></div><p class="cnote" id="clNote"></p><div id="clusters"></div><div class="legend" id="clLegend"></div></div>
-    <div class="chart wide" id="mapCard"><div class="cardh"><h3>Where it was written</h3><label class="small mlab">Period <input type="range" id="mapEra" min="0" max="8" step="1" value="0" aria-describedby="mapEraL"> <span id="mapEraL">All periods</span></label></div><p class="cnote" id="mapNote"></p><div id="map"></div></div>
+    <div class="chart wide" id="mapCard"><div class="cardh"><h3>Where it was written</h3></div><div class="erabtns" id="mapEras" role="group" aria-label="Period"></div><p class="cnote" id="mapNote"></p><div class="maprow"><div id="map"></div><aside id="mapInfo" hidden aria-live="polite"></aside></div></div>
    </div>
   </div>
   <div id="lkBox" hidden>
-   <div class="lkhead"><b>How these passages cite one another</b><span class="lklinks"><button type="button" class="nclear" id="lkText">Show these results as text</button></span></div>
+   <div class="lkhead"><b>How these passages cite one another</b></div>
    <p id="lkScope"></p>
    <details class="howto"><summary>How to read this</summary><div>
     <p><b>Citations across time.</b> Passages, or whole books, sit on a line from earliest to latest. Each arc joins one to a later one that quotes, cites or comments on it, and bigger dots are cited more often. Point at a dot to trace its links, click it for details, and drag across the line to zoom to a period.</p>
@@ -795,8 +808,7 @@ async function search(page=0,fromInput=false){
 }
 function shareHash(){
  const p=new URLSearchParams({q:S.q});
- if(S.mode!=='tolerant')p.set('mode',S.mode);
- if(S.mode==='custom'){p.set('match',S.match);p.set('flow',S.flow);if(S.flow==='near')p.set('within',S.slop)}
+ if(!(S.match==='lemma'&&S.flow==='near'&&+S.slop===10)){p.set('mode','custom');p.set('match',S.match);p.set('flow',S.flow);if(S.flow==='near')p.set('within',S.slop)}
  if(S.filters.length)p.set('in',S.filters.join('|'));
  if(S.rank!=='date')p.set('sort',S.rank);
  if(S.vis)p.set('view','visual');
@@ -867,7 +879,7 @@ function render(){
  if(S.err){list.innerHTML=`<li class="empty err">${esc(S.err.msg)}<button type="button" class="btn" id="retryBtn">Try again</button></li>`}
  else if(!S.q){list.innerHTML='<li class="empty">Enter a word or phrase to search the library.</li>'}
  else if(!rows.length&&S.cent!==null&&!col&&!tagView&&!S.centRows&&S.years.length){list.innerHTML='<li class="empty">Loading every passage from '+esc(S.cent==='u'?'undated works':centLabel(S.cent))+'…</li>'}
- else if(!rows.length){list.innerHTML='<li class="empty">'+(tagView?'Nothing tagged here yet. Tag passages with the buttons under each result.':S.tf!=='all'||S.cent!==null?'No passages here match the current tag or century filter.':'No passages on this page match. Try Tolerant mode, a different spelling, or a wider corpus.')+'</li>'}
+ else if(!rows.length){list.innerHTML='<li class="empty">'+(tagView?'Nothing tagged here yet. Tag passages with the buttons under each result.':S.tf!=='all'||S.cent!==null?'No passages here match the current tag or century filter.':'No passages on this page match. Try Search options to ignore vowels and prefixes, a different spelling, or a wider corpus.')+'</li>'}
  else if(S.view==='kwic')list.innerHTML=rows.map((r,i)=>{const k=kwic(r);const d=dirOf(r.frag);const t=tagOf(r.ref);
   return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${esc(r.ref)}${famTag(r)}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button></li>`}).join('');
  else list.innerHTML=rows.map((r,i)=>{const p=r.path.split('/');p.pop();const fd=dirOf(r.frag);const t=tagOf(r.ref);const n=noteOf(r.ref);
@@ -1122,7 +1134,7 @@ const MAPP={W:1000,H:781,s:954.929658551372,tx:166.66666666666666,ty:1192.860519
 const mproj=(la,lo)=>[MAPP.tx+MAPP.s*lo*Math.PI/180,MAPP.ty-MAPP.s*Math.log(Math.tan(Math.PI/4+la*Math.PI/360))];
 const normPl=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
 function geocode(p){if(!p)return null;for(const seg of String(p).split(/[,;/]/)){const n=normPl(seg).trim();if(!n)continue;for(const g of GAZ)if(n.includes(g[0]))return g}return null}
-const U={key:'',tok:0,tg:store.get('tg','century')==='era'?'era':'century',st:'n',nv:'list',mapEra:0,binfo:store.get('binfo',{})||{},bases:{}};
+const U={key:'',tok:0,tg:store.get('tg','century')==='era'?'era':'century',st:'n',nv:'list',pv:'list',mapEra:0,mapSel:-1,binfo:store.get('binfo',{})||{},bases:{}};
 const useKey=()=>JSON.stringify([S.q,S.mode,S.match,S.flow,S.slop,S.filters]);
 const perKey=y=>U.tg==='era'?(y==null?null:eraIdx(y)):(y==null?null:centKey(y));
 const perLabel=k=>U.tg==='era'?ERAS[k].n:centLabel(k).replace(' CE','');
@@ -1265,35 +1277,43 @@ function drawBooks(){
 function drawMap(){
  const box='#map';if(U.err.books){$(box).innerHTML=uErr('books');return}
  if(!U.books){load(box,'Looking up where each book was written…');$('#mapNote').textContent='';return}
- const sel=U.mapEra-1;$('#mapEraL').textContent=sel<0?'All periods':`${ERAS[sel].n} (${ERAS[sel].r})`;
+ const sel=U.mapEra-1;
+ const has=new Set();(U.books||[]).forEach(b=>{const x=U.binfo[b.key.split('/').pop()];if(x&&x.p&&x.d&&x.d.length){const i=eraIdx(Math.min(...x.d));if(i>=0)has.add(i)}});
+ $('#mapEras').innerHTML=`<button type="button" data-me="0" aria-pressed="${sel<0}">All periods</button>`+ERAS.map((E,i)=>has.has(i)||i===sel?`<button type="button" data-me="${i+1}" aria-pressed="${i===sel}" title="${esc(E.r)}">${esc(E.n)}</button>`:'').join('');
  const pts=new Map(),unk=new Map(),away=new Map();let noplace=0,tot=0,shown=0;const nice=x=>x.split(/[,;/]/)[0].replace(/^(Middle-Age|Talmudic|Ancient|Ottoman)\s+/,'').trim();
  (U.books||[]).forEach(b=>{const t=b.key.split('/').pop(),x=U.binfo[t];if(!x)return;const yr=x.d&&x.d.length?Math.min(...x.d):null;if(sel>=0&&eraIdx(yr)!==sel)return;tot+=b.doc_count;
   if(!x.p){noplace++;return}const g=geocode(x.p);if(!g){unk.set(x.p,(unk.get(x.p)||0)+b.doc_count);return}
-  const[px,py]=mproj(g[1],g[2]);if(px<0||px>MAPP.W||py<0||py>MAPP.H){const nm=nice(x.p);away.set(nm,(away.get(nm)||0)+b.doc_count);return}const k=Math.round(px/14)+':'+Math.round(py/14);let p=pts.get(k);if(!p){p={x:px,y:py,n:0,names:new Set(),books:[]};pts.set(k,p)}p.n+=b.doc_count;p.names.add(nice(x.p));p.books.push(t);shown+=b.doc_count});
- const P=[...pts.values()].sort((a,b)=>b.n-a.n),mx=P.length?P[0].n:1;
+  const[px,py]=mproj(g[1],g[2]);if(px<0||px>MAPP.W||py<0||py>MAPP.H){const nm=nice(x.p);away.set(nm,(away.get(nm)||0)+b.doc_count);return}const k=Math.round(px/14)+':'+Math.round(py/14);let p=pts.get(k);if(!p){p={x:px,y:py,n:0,names:new Set(),books:[]};pts.set(k,p)}p.n+=b.doc_count;p.names.add(nice(x.p));p.books.push({t,path:b.key,n:b.doc_count,yr});shown+=b.doc_count});
+ const P=[...pts.values()].sort((a,b)=>b.n-a.n),mx=P.length?P[0].n:1;U.mapPts=P;if(U.mapSel>=P.length)U.mapSel=-1;
  let out=`<path class="land" d="${LAND}"/>`;
- [...P].reverse().forEach(p=>{const r=3+14*Math.sqrt(p.n/mx);out+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}"><title>${esc([...p.names].slice(0,3).join(' · '))}: ${p.n.toLocaleString()} results · ${esc(p.books.slice(0,6).join(', '))}${p.books.length>6?'…':''}</title></circle>`});
+ P.map((p,i)=>[p,i]).reverse().forEach(([p,i])=>{const r=3+14*Math.sqrt(p.n/mx);out+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" data-mi="${i}" tabindex="0" role="button"${i===U.mapSel?' class="on"':''} aria-label="${esc([...p.names].slice(0,3).join(', '))}: ${p.books.length} books, ${p.n.toLocaleString()} results"><title>${esc([...p.names].slice(0,3).join(' · '))}: ${p.books.length} book${p.books.length===1?'':'s'}, ${p.n.toLocaleString()} results · click for details</title></circle>`});
  const placed=[];P.slice(0,8).forEach(p=>{const name=[...p.names][0];const w=name.length*12+8;const ly=p.y-8-3-14*Math.sqrt(p.n/mx);if(placed.some(q=>Math.abs(q.x-p.x)<(q.w+w)/2&&Math.abs(q.y-ly)<26))return;p.ly=ly;placed.push({x:p.x,y:ly,w});out+=`<text x="${Math.min(Math.max(p.x,w/2),MAPP.W-w/2).toFixed(1)}" y="${Math.max(24,ly).toFixed(1)}" text-anchor="middle">${esc(name)}</text>`});
- $(box).innerHTML=`<svg class="usvg mapsvg" viewBox="0 0 ${MAPP.W} ${MAPP.H}" width="100%" role="img" aria-label="Where the books that use the word were written">${out}</svg>`;
+ $(box).innerHTML=`<svg class="usvg mapsvg" viewBox="0 0 ${MAPP.W} ${MAPP.H}" width="100%" aria-label="Where the books that use the word were written">${out}</svg>`;
+ const inf=$('#mapInfo'),sp=P[U.mapSel];inf.hidden=!sp;
+ if(sp){const bs=[...sp.books].sort((a,b)=>b.n-a.n),bm=bs[0].n;
+  inf.innerHTML=`<div class="mih"><b>${esc([...sp.names].slice(0,3).join(' · '))}</b><button type="button" class="mx" data-mclose aria-label="Close">×</button></div><p class="small">${bs.length} of the books with the most results ${bs.length===1?'was':'were'} written here${sel>=0?' in this period':''}, with ${sp.n.toLocaleString()} results between them.</p><h4 class="uh">Books with the most results</h4>`+cap('mapb'+U.mapSel+':'+U.mapEra,bs.map(b=>`<button type="button" class="ubar" data-mbook="${esc(b.path)}" title="${esc(b.t)}${b.yr!=null?' · '+esc(yLabel(b.yr)):''} · click to narrow to this book"><span>${esc(b.t)}</span><i style="width:${Math.max(3,b.n/bm*100).toFixed(1)}%"></i><em>${b.n.toLocaleString()}</em></button>`))+`<p class="small muted" style="margin:8px 0 0">Click a book to narrow the search to it.</p>`}
  const u=[...unk.keys()].slice(0,4),aw=[...away].sort((a,b)=>b[1]-a[1]).slice(0,5);
- $('#mapNote').textContent=tot?`Places of composition recorded by Sefaria for the books with the most results${sel>=0?' from this period':''}. Dot size is the number of results.${noplace?` ${Math.round(noplace/(noplace+P.reduce((a,p)=>a+p.books.length,0)+unk.size)*100)}% of these books have no recorded place.`:''}${aw.length?` Outside this map: ${aw.map(([k,v])=>`${k} (${v.toLocaleString()})`).join(', ')}.`:''}${u.length?` Not placed on the map: ${u.join('; ')}.`:''}`:'No books from this period among those with the most results.';
+ $('#mapNote').textContent=tot?`Places of composition recorded by Sefaria for the books with the most results${sel>=0?' from this period':''}. Dot size is the number of results; click a dot to see the books written there.${noplace?` ${Math.round(noplace/(noplace+P.reduce((a,p)=>a+p.books.length,0)+unk.size)*100)}% of these books have no recorded place.`:''}${aw.length?` Outside this map: ${aw.map(([k,v])=>`${k} (${v.toLocaleString()})`).join(', ')}.`:''}${u.length?` Not placed on the map: ${u.join('; ')}.`:''}`:'No books from this period among those with the most results.';
 }
-function wordList(m,max,cls){const a=[...m].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,max);if(!a.length)return'<p class="muted small">Not enough examples in the sample.</p>';const mx=a[0][1];return a.map(([w,c])=>`<button type="button" class="ubar ${cls}" data-w="${esc(w)}" title="${c} passages in the sample · search for this"><span dir="auto">${esc(w)}</span><i style="width:${Math.max(3,c/mx*100).toFixed(1)}%"></i><em>${c}</em></button>`).join('')}
+const OPEN=new Set();
+function cap(key,items){if(items.length<=7)return items.join('');const o=OPEN.has(key);return`<div class="bars${o?'':' cap'}">${items.join('')}</div><button type="button" class="more more7" data-more7="${esc(key)}" aria-expanded="${o}">${o?'Show fewer':`Show all ${items.length}`}</button>`}
+function wordList(m,max,cls){const a=[...m].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,max);if(!a.length)return'<p class="muted small">Not enough examples in the sample.</p>';const mx=a[0][1];return cap(cls,a.map(([w,c])=>`<button type="button" class="ubar ${cls}" data-w="${esc(w)}" title="${c} passages in the sample · search for this"><span dir="auto">${esc(w)}</span><i style="width:${Math.max(3,c/mx*100).toFixed(1)}%"></i><em>${c}</em></button>`))}
+function cloudHtml(m,max,lo,hi){const a=[...m].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,max);if(!a.length)return'<p class="muted small">Not enough examples in the sample.</p>';const mx=a[0][1];const sh=[...a].sort((x,y)=>x[0].localeCompare(y[0]));
+ return`<div class="cloud" dir="auto">${sh.map(([w,c])=>`<button type="button" class="cw" data-w="${esc(w)}" style="font-size:${(lo+(hi-lo)*Math.sqrt(c/mx)).toFixed(0)}px;opacity:${(0.55+0.45*c/mx).toFixed(2)}" title="${c} passages · search for this">${esc(w)}</button>`).join(' ')}</div>`}
 function byPeriod(key,max){const rows=U.an.byEra.map((E,i)=>({E,i})).filter(x=>x.E.n>=15);if(rows.length<2)return'';return`<h4 class="uh">By period</h4><div class="bper">${rows.map(({E,i})=>{const a=[...E[key]].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,max);return`<div><b title="${esc(ERAS[i].r)} · ${E.n} passages in the sample">${esc(ERAS[i].n)}</b><span>${a.length?a.map(([w,c])=>`<button type="button" class="chipw" data-w="${esc(w)}" dir="auto">${esc(w)} <em>${c}</em></button>`).join(''):'<span class="muted small">no repeats</span>'}</span></div>`}).join('')}</div>`}
 function drawWords(){
  for(const id of ['#phrases','#near','#forms']){if(U.err.sample){$(id).innerHTML=uErr('sample')}else if(!U.an)load(id,'Reading a sample of passages…')}
  $('#formsCard').hidden=settings().field==='exact'||(U.an&&U.an.forms.size<2);
  if(!U.an||U.err.sample)return;
  const A=U.an;$('#phraseNote').textContent=`From ${A.n.toLocaleString()} passages${S.collected||S.total<=1000?'':' sampled across the results'}. Click one to search for it.`;
- $('#phrases').innerHTML=wordList(A.phr,10,'ph')+byPeriod('phr',4);
- if(U.nv==='cloud'){const a=[...A.near].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,45);const mx=a.length?a[0][1]:1;const sh=[...a].sort((x,y)=>x[0].localeCompare(y[0]));
-  $('#near').innerHTML=a.length?`<div class="cloud" dir="auto">${sh.map(([w,c])=>`<button type="button" class="cw" data-w="${esc(w)}" style="font-size:${(13+19*Math.sqrt(c/mx)).toFixed(0)}px;opacity:${(0.55+0.45*c/mx).toFixed(2)}" title="${c} passages">${esc(w)}</button>`).join(' ')}</div>`:'<p class="muted small">Not enough examples in the sample.</p>'}
- else $('#near').innerHTML=wordList(A.near,10,'nw')+byPeriod('near',6);
- if(!$('#formsCard').hidden){const a=[...A.forms].sort((x,y)=>y[1]-x[1]).slice(0,12),tot=[...A.forms.values()].reduce((x,y)=>x+y,0)||1;$('#forms').innerHTML=a.map(([w,c])=>`<div class="ubar"><span dir="auto">${esc(w)}</span><i style="width:${Math.max(3,c/a[0][1]*100).toFixed(1)}%"></i><em>${Math.round(c/tot*100)}%</em></div>`).join('')}
+ $('#phrases').innerHTML=U.pv==='cloud'?cloudHtml(A.phr,35,13,26):wordList(A.phr,20,'ph')+byPeriod('phr',4);
+ if(U.nv==='cloud')$('#near').innerHTML=cloudHtml(A.near,45,13,32);
+ else $('#near').innerHTML=wordList(A.near,20,'nw')+byPeriod('near',6);
+ if(!$('#formsCard').hidden){const a=[...A.forms].sort((x,y)=>y[1]-x[1]).slice(0,20),tot=[...A.forms.values()].reduce((x,y)=>x+y,0)||1;$('#forms').innerHTML=cap('forms',a.map(([w,c])=>`<div class="ubar"><span dir="auto">${esc(w)}</span><i style="width:${Math.max(3,c/a[0][1]*100).toFixed(1)}%"></i><em>${Math.round(c/tot*100)}%</em></div>`))}
 }
 function drawTreemap(){
  const box=$('#tm');if(!box||!S.buckets.length){if(box)box.innerHTML='';return}
- const W=Math.max(260,Math.round(box.clientWidth||600)),H=W<600?300:360;
+ const W=Math.max(260,Math.round(box.clientWidth||600)),H=W<600?300:W>1000?420:360;
  const groups=topGroups(),col=corpusColors(groups.map(g=>g[0]));
  const gl=squarify(groups.map(([k,v])=>({k,v})),0,0,W,H);let out='';
  gl.forEach(g=>{const kids=S.buckets.filter(b=>b.key.split('/')[0]===g.k).sort((a,b)=>b.doc_count-a.doc_count);const head=g.h>40&&g.w>70?20:0;
@@ -1322,8 +1342,7 @@ function renderEraTl(){
 function syncTg(){document.querySelectorAll('[data-tg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tg===U.tg));$('#tlH').textContent=S.vis&&U.tg==='era'?'When it appears, by era':'When it appears, by century'}
 function renderUse(){
  const box=$('#useBox');const on=!!(S.vis&&S.q&&S.total&&!S.err);box.hidden=!on;if(!on)return;
- syncTg();document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===U.st));document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));
- $('#mapEra').value=U.mapEra;
+ syncTg();document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===U.st));document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));
  drawRel();drawStream();drawFirst();drawBooks();drawMap();drawWords();drawThemes();drawTaught();drawClusters();drawHeat();
  document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===(U.cc||'corpus')));
 }
@@ -1350,7 +1369,7 @@ function drawThemes(){
  if(!U.themes){load(box,U.sampleRows?'Looking up Sefaria’s topic tags…':'Waiting for the sample of passages…');$('#themeNote').textContent='';return}
  const T=U.themes;if(!T.top.length){$(box).innerHTML='<p class="muted small">None of the sampled passages carries a Sefaria topic tag.</p>';$('#themeNote').textContent='';return}
  const mx=T.top[0][1];
- $(box).innerHTML=T.top.map(([t,c])=>{const x=U.tt[t]||{en:slugTitle(t)};return`<a class="ubar tbar" href="https://www.sefaria.org/topics/${encodeURIComponent(t)}" target="_blank" rel="noopener" title="${c} tagged passages · open the topic on Sefaria"><span>${esc(x.en)}${x.he?` <small dir="rtl">${esc(x.he)}</small>`:''}</span><i style="width:${Math.max(3,c/mx*100).toFixed(1)}%"></i><em>${c}</em></a>`}).join('');
+ $(box).innerHTML=cap('themes',T.top.map(([t,c])=>{const x=U.tt[t]||{en:slugTitle(t)};return`<a class="ubar tbar" href="https://www.sefaria.org/topics/${encodeURIComponent(t)}" target="_blank" rel="noopener" title="${c} tagged passages · open the topic on Sefaria"><span>${esc(x.en)}${x.he?` <small dir="rtl">${esc(x.he)}</small>`:''}</span><i style="width:${Math.max(3,c/mx*100).toFixed(1)}%"></i><em>${c}</em></a>`}));
  $('#themeNote').textContent=`Topics that Sefaria’s curators have tagged on these passages: ${T.tagged.toLocaleString()} of ${T.n.toLocaleString()} sampled passages (${Math.round(T.tagged/Math.max(1,T.n)*100)}%) carry at least one tag${T.tagged/Math.max(1,T.n)<.5?'; most passages are untagged':''}. Click a topic to open it on Sefaria.`;
 }
 async function loadTaught(live){
@@ -1366,7 +1385,7 @@ function drawTaught(){
  const T=U.taught;U.taughtRows=T.map(x=>x.r);
  if(!T.length){$(box).innerHTML='<p class="muted small">No public source sheets quote these passages.</p>';return}
  const mx=T[0].n;
- $(box).innerHTML=T.map((x,i)=>`<button type="button" class="ubar" data-ti="${i}" title="${x.n} public source sheets quote ${esc(x.r.ref)} · open the passage"><span>${esc(x.r.ref)}</span><i style="width:${Math.max(3,x.n/mx*100).toFixed(1)}%"></i><em>${x.n.toLocaleString()}</em></button>`).join('');
+ $(box).innerHTML=cap('taught',T.map((x,i)=>`<button type="button" class="ubar" data-ti="${i}" title="${x.n} public source sheets quote ${esc(x.r.ref)} · open the passage"><span>${esc(x.r.ref)}</span><i style="width:${Math.max(3,x.n/mx*100).toFixed(1)}%"></i><em>${x.n.toLocaleString()}</em></button>`));
 }
 /* usage clusters */
 let umapP=null;
@@ -1459,7 +1478,7 @@ async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;
 async function runUse(){
  if(!S.vis||!S.q||S.err||!S.total){renderUse();return}
  const key=useKey();if(U.key===key){renderUse();return}
- U.key=key;const tok=++U.tok;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={};
+ U.key=key;OPEN.clear();U.mapSel=-1;const tok=++U.tok;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={};
  renderUse();
  await Promise.all([(async()=>{await useStep('base',tok);await useStep('groups',tok);await useStep('sample',tok);useStep('clusters',tok);await useStep('themes',tok);await useStep('taught',tok);if(S.buckets.length===1)await useStep('heat',tok)})(),useStep('books',tok)]);
 }
@@ -1774,8 +1793,8 @@ function drawCited(R){
  const all=C.scope==='all';
  $('#citedH').textContent=R.books?'Most-cited books':'Most-cited passages';
  const list=R.rows.map(r=>({r,n:all?(R.allCite.get(r.ref)||{size:0}).size:(R.indeg.get(r.ref)||0)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||((rowYear(a.r)??1e9)-(rowYear(b.r)??1e9)));
- const top=list.slice(0,C.citeMore?30:10),mx=top.length?top[0].n:1;
- $('#cited').innerHTML=top.length?top.map(x=>`<button type="button" class="cite${x.r.ref===C.sel?' on':''}" data-ref="${esc(x.r.ref)}" title="${esc(x.r.ref)} · ${esc(yLabel(rowYear(x.r)))} · cited ${x.n} times"><span class="cdot" style="background:${C.col(corpusOf(x.r))}"></span><span class="cref">${esc(x.r.ref)}</span><i style="width:${Math.max(3,x.n/mx*100).toFixed(1)}%"></i><em>${x.n.toLocaleString()}</em></button>`).join('')+(list.length>10?`<button type="button" class="more" id="citeMore">${C.citeMore?'Show fewer':`Show more (${Math.min(list.length,30)-10} more)`}</button>`:''):`<p class="muted small">None of these ${R.books?'books':'passages'} is cited ${all?'in Sefaria’s links':'by another '+(R.books?'book':'passage')+' here'}.</p>`;
+ const top=list.slice(0,C.citeMore?30:7),mx=top.length?top[0].n:1;
+ $('#cited').innerHTML=top.length?top.map(x=>`<button type="button" class="cite${x.r.ref===C.sel?' on':''}" data-ref="${esc(x.r.ref)}" title="${esc(x.r.ref)} · ${esc(yLabel(rowYear(x.r)))} · cited ${x.n} times"><span class="cdot" style="background:${C.col(corpusOf(x.r))}"></span><span class="cref">${esc(x.r.ref)}</span><i style="width:${Math.max(3,x.n/mx*100).toFixed(1)}%"></i><em>${x.n.toLocaleString()}</em></button>`).join('')+(list.length>7?`<button type="button" class="more" id="citeMore">${C.citeMore?'Show fewer':`Show more (${Math.min(list.length,30)-7} more)`}</button>`:''):`<p class="muted small">None of these ${R.books?'books':'passages'} is cited ${all?'in Sefaria’s links':'by another '+(R.books?'book':'passage')+' here'}.</p>`;
 }
 function drawFlow(E){
  const box=$('#flow');
@@ -2005,20 +2024,20 @@ async function showCat(){
 }
 
 /* ---------- wiring ---------- */
-function setMode(m){S.mode=m;store.set('mode',m);document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));$('#opts').hidden=m!=='custom';
- $('#modeHint').textContent=m==='exact'?'Words exactly as written':m==='tolerant'?'Maximum recall · any order, nearby':'Your settings below'}
+function setMode(m){if(m==='exact'){S.match='exact';S.flow='order'}else if(m==='tolerant'){S.match='lemma';S.flow='near';S.slop=10}
+ if(m!=='custom'){store.set('match',S.match);store.set('flow',S.flow);store.set('slop',S.slop)}S.mode='custom';store.set('mode','custom');syncOpts()}
+function modeHint(){$('#modeHint').textContent=(S.match==='lemma'?'Ignoring vowels and prefixes':'Exact as written')+' · '+(S.flow==='near'?'nearby, within '+S.slop+' words':'as a phrase')}
 function syncOpts(){
  [['match','match'],['flow','flow']].forEach(([n,k])=>document.querySelectorAll(`input[name=${n}]`).forEach(x=>{x.checked=x.value===S[k]}));
- $('#slop').value=S.slop;$('#rank').value=S.rank;
+ $('#slop').value=S.slop;$('#rank').value=S.rank;modeHint();
 }
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{setMode(b.dataset.mode);if(S.q||$('#q').value.trim())search(0,true)}));
+$('#optBtn').addEventListener('click',()=>{const o=$('#opts');o.hidden=!o.hidden;$('#optBtn').setAttribute('aria-expanded',String(!o.hidden))});
 $('#qform').addEventListener('submit',e=>{e.preventDefault();S.vis=false;search(0,true)});
 $('#goVis').addEventListener('click',()=>{const typed=!!$('#q').value.trim();if(!typed&&!S.q){$('#q').focus();return}S.vis=true;S.tf='all';C.note='';search(0,typed)});
-$('#lkText').addEventListener('click',()=>{S.vis=false;try{history.replaceState(null,'',shareHash())}catch(e){}render()});
 $('#q').addEventListener('input',e=>{e.target.dir=HEB.test(e.target.value)?'rtl':'ltr'});
-const radios=(name,key)=>{document.querySelectorAll(`input[name=${name}]`).forEach(x=>{x.addEventListener('change',()=>{S[key]=x.value;store.set(key,x.value);if(S.q)search(0,true)})})};
+const radios=(name,key)=>{document.querySelectorAll(`input[name=${name}]`).forEach(x=>{x.addEventListener('change',()=>{S[key]=x.value;store.set(key,x.value);modeHint();if(S.q)search(0,true)})})};
 radios('match','match');radios('flow','flow');syncOpts();
-$('#slop').addEventListener('change',e=>{S.slop=Math.min(30,Math.max(1,+e.target.value||10));store.set('slop',S.slop);if(S.q&&S.mode==='custom')search(0,true)});
+$('#slop').addEventListener('change',e=>{S.slop=Math.min(30,Math.max(1,+e.target.value||10));store.set('slop',S.slop);modeHint();if(S.q&&S.flow==='near')search(0,true)});
 $('#rank').addEventListener('change',e=>{S.rank=e.target.value;store.set('rank2',S.rank);if(S.q)search(0)});
 const clientPaged=()=>S.collected||(S.cent!==null&&S.centRows)||['any','rel','tan','irr'].includes(S.tf);
 $('#prev').addEventListener('click',()=>{if(clientPaged()){S.cpage--;render()}else search(S.page-1);$('#rh').scrollIntoView()});
@@ -2106,19 +2125,26 @@ $('#vSection').addEventListener('click',showSection);
 $('#vAbout').addEventListener('click',showAbout);
 $('#vElseBtn').addEventListener('click',()=>toggleElse());
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tg]');if(!t)return;U.tg=t.dataset.tg;store.set('tg',U.tg);syncTg();renderTimeline();drawRel();drawStream()});
-$('#useBox').addEventListener('click',e=>{
+function useClick(e){
  const rt=e.target.closest('[data-retry]');if(rt){const k=rt.dataset.retry;({base:()=>U.base=null,groups:()=>U.groups=null,books:()=>U.books=null,sample:()=>U.an=null,themes:()=>U.themes=null,taught:()=>U.taught=null,clusters:()=>U.clusters=null,heat:()=>U.heat=null})[k]();delete U.err[k];USTEPS[k][2]();useStep(k,U.tok);return}
  const cc=e.target.closest('[data-cc]');if(cc){U.cc=cc.dataset.cc;document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===U.cc));drawClusters();return}
  const ti=e.target.closest('[data-ti]');if(ti){const r=U.taughtRows&&U.taughtRows[+ti.dataset.ti];if(r)openRef(r);return}
  const ci=e.target.closest('[data-ci]');if(ci){const r=U.clRows&&U.clRows[+ci.dataset.ci];if(r)openRef(r);return}
  const hi=e.target.closest('[data-hi]');if(hi){const r=U.heatFirst&&U.heatFirst[+hi.dataset.hi];if(r)openRef(r);return}
  const st=e.target.closest('[data-st]');if(st){U.st=st.dataset.st;renderUse();return}
+ const pv=e.target.closest('[data-pv]');if(pv){U.pv=pv.dataset.pv;document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));drawWords();return}
  const nv=e.target.closest('[data-nv]');if(nv){U.nv=nv.dataset.nv;document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));drawWords();return}
+ const me=e.target.closest('[data-me]');if(me){U.mapEra=+me.dataset.me;U.mapSel=-1;drawMap();return}
+ const mi=e.target.closest('[data-mi]');if(mi){U.mapSel=U.mapSel===+mi.dataset.mi?-1:+mi.dataset.mi;drawMap();return}
+ if(e.target.closest('[data-mclose]')){U.mapSel=-1;drawMap();return}
+ const mb=e.target.closest('[data-mbook]');if(mb){toggleFilter(mb.dataset.mbook);return}
  const fi=e.target.closest('[data-fi]');if(fi){const r=U.firstRows&&U.firstRows[+fi.dataset.fi];if(r)openRef(r);return}
  const bk=e.target.closest('.bk[data-path]');if(bk){toggleFilter(bk.dataset.path);return}
  const w=e.target.closest('[data-w]');if(w){const ph=!!w.closest('#phrases');$('#q').value=ph?w.dataset.w:S.q+' '+w.dataset.w;$('#q').dir=dirOf($('#q').value);setMode(ph?'exact':'tolerant');search(0,true);window.scrollTo({top:0,behavior:'smooth'})}
-});
-$('#mapEra').addEventListener('input',e=>{U.mapEra=+e.target.value;drawMap()});
+}
+$('#useBox').addEventListener('click',useClick);$('#charts').addEventListener('click',useClick);
+$('#map').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-mi]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-more7]');if(!b)return;const k=b.dataset.more7,o=!OPEN.has(k);o?OPEN.add(k):OPEN.delete(k);const l=b.previousElementSibling;l.classList.toggle('cap',!o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'Show fewer':`Show all ${l.children.length}`});
 $('#vCiteBtn').addEventListener('click',()=>toggleCite());
 $('#vCite').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const row=findAnyRow(b.dataset.r);if(row)openRef(row)});
 $('#vCite').addEventListener('change',e=>{if(e.target.id==='vCiteOnly'){C.citeOnly=e.target.checked;renderCite()}else if(e.target.id==='vCiteAuto')setGroup('auto',e.target.checked)});
