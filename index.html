@@ -287,7 +287,7 @@ body.lock{overflow:hidden}
 .usvg{display:block;width:100%;height:auto}
 .usvg text{font-size:11.5px;fill:var(--mute)}
 #rel rect{fill:var(--ui)}#rel rect.pk{fill:var(--act)}#rel rect.thin{fill:url(#relHatch);stroke:var(--mute);stroke-width:.8}#rel .hbg{fill:var(--card)}#rel .hln{stroke:var(--mute);stroke-width:2}
-.stream path{stroke:var(--card);stroke-width:.6;fill-opacity:.92;cursor:pointer}.stream path:hover,.stream path.on{fill-opacity:1;stroke:var(--ink);stroke-width:1.2}.stinfo{margin:0 0 6px;font-size:14px;min-height:1.5em;color:var(--mute)}.stinfo b{color:var(--ink)}
+.stream path{stroke:var(--card);stroke-width:.6;fill-opacity:.92;cursor:pointer}.stream path:hover,.stream path.on{fill-opacity:1;stroke:var(--ink);stroke-width:1.2}.ttip{position:fixed;z-index:60;max-width:min(320px,90vw);background:var(--ink);color:var(--card);font-size:13.5px;line-height:1.4;padding:7px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}.stinfo{margin:0 0 6px;font-size:14px;min-height:1.5em;color:var(--mute)}.stinfo b{color:var(--ink)}
 .books text{font-size:11px;fill:var(--ink)}.books text.lane{fill:var(--mute);font-weight:700}.books text.tl{fill:var(--mute)}.books .tick{stroke:var(--line)}.books .lsep{stroke:var(--line);stroke-dasharray:2 3}
 .books .bk{cursor:pointer}.books .bk:hover rect{stroke:var(--ink);stroke-width:1}
 .mapsvg .land{fill:var(--line)}
@@ -519,7 +519,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <div class="lkhead"><b>How these passages cite one another</b></div>
    <p id="lkScope"></p>
    <details class="howto"><summary>How to read this</summary><div>
-    <p><b>Citations across time.</b> Passages, or whole books, sit on a line from earliest to latest. Each arc joins one to a later one that quotes, cites or comments on it, and bigger dots are cited more often. Point at a dot to trace its links, click it for details, and drag across the line to zoom to a period.</p>
+    <p><b>Citations across time.</b> Passages, or whole books, sit on a line from earliest to latest. Each arc joins one to a later one that quotes, cites or comments on it, and bigger dots are cited more often. Point at a dot to trace its links, click or tap it for details, and drag across the line to zoom to a period.</p>
     <p><b>Most cited.</b> Ranked by how often each is cited, either by the other passages here or anywhere in Sefaria. Click one to see it on the timeline.</p>
     <p><b>Flow between corpora.</b> The corpus being cited is on the left and the corpus citing it on the right; band width is the number of connections. Click a band to show only those arcs.</p>
     <p><b>Found by software.</b> Most links in Sefaria were entered by editors or come from printed reference works. “Found by software” links are quotations Sefaria’s software detected automatically by matching wording between texts. They add many connections, especially quotations of Tanakh, but some are false matches of common phrases, so they’re off by default.</p>
@@ -1219,7 +1219,7 @@ function drawRel(){
  out+=lab(0,'start');if(P.length>2)out+=lab(Math.floor(P.length/2),'middle');if(P.length>1)out+=lab(P.length-1,'end');
  const pk=P[vals.indexOf(mx)];
  $(box).innerHTML=`<svg class="usvg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Results per 1,000 passages, by ${U.tg}">${out}</svg>`;
- $('#relNote').textContent=`Results per 1,000 passages that contain “${U.base.w}”, a stand-in for how much ${U.base.w==='the'?'English':'Hebrew and Aramaic'} text survives from each ${U.tg==='era'?'era':'century'}. Peak: ${perTitle(pk)}.${thin?` Hatched bars (${thin}) mark periods with too little surviving text to compare fairly; point at one for its raw count.`:''}`;
+ $('#relNote').textContent=`Results per 1,000 passages that contain “${U.base.w}”, a stand-in for how much ${U.base.w==='the'?'English':'Hebrew and Aramaic'} text survives from each ${U.tg==='era'?'era':'century'}. Peak: ${perTitle(pk)}.${thin?` Hatched bars (${thin}) mark periods with too little surviving text to compare fairly; point at or tap one for its raw count.`:''}`;
 }
 function drawStream(){
  const box='#stream';if(U.err.groups){$(box).innerHTML=uErr('groups');return}
@@ -1282,8 +1282,8 @@ function drawMap(){
  const sel=U.mapEra-1;
  const has=new Set();(U.books||[]).forEach(b=>{const x=U.binfo[b.key.split('/').pop()];if(x&&x.p&&x.d&&x.d.length){const i=eraIdx(Math.min(...x.d));if(i>=0)has.add(i)}});
  $('#mapEras').innerHTML=`<button type="button" data-me="0" aria-pressed="${sel<0}">All periods</button>`+ERAS.map((E,i)=>has.has(i)||i===sel?`<button type="button" data-me="${i+1}" aria-pressed="${i===sel}" title="${esc(E.r)}">${esc(E.n)}</button>`:'').join('');
- const pts=new Map(),unk=new Map(),away=new Map();let noplace=0,tot=0,shown=0;const nice=x=>x.split(/[,;/]/)[0].replace(/^(Middle-Age|Talmudic|Ancient|Ottoman)\s+/,'').trim();
- (U.books||[]).forEach(b=>{const t=b.key.split('/').pop(),x=U.binfo[t];if(!x)return;const yr=x.d&&x.d.length?Math.min(...x.d):null;if(sel>=0&&eraIdx(yr)!==sel)return;tot+=b.doc_count;
+ const pts=new Map(),unk=new Map(),away=new Map();let noplace=0,nbk=0,tot=0,shown=0;const nice=x=>x.split(/[,;/]/)[0].replace(/^(Middle-Age|Talmudic|Ancient|Ottoman)\s+/,'').trim();
+ (U.books||[]).forEach(b=>{const t=b.key.split('/').pop(),x=U.binfo[t];if(!x)return;const yr=x.d&&x.d.length?Math.min(...x.d):null;if(sel>=0&&eraIdx(yr)!==sel)return;tot+=b.doc_count;nbk++;
   if(!x.p){noplace++;return}const g=geocode(x.p);if(!g){unk.set(x.p,(unk.get(x.p)||0)+b.doc_count);return}
   const[px,py]=mproj(g[1],g[2]);if(px<0||px>MAPP.W||py<0||py>MAPP.H){const nm=nice(x.p);away.set(nm,(away.get(nm)||0)+b.doc_count);return}const k=Math.round(px/14)+':'+Math.round(py/14);let p=pts.get(k);if(!p){p={x:px,y:py,n:0,names:new Set(),books:[]};pts.set(k,p)}p.n+=b.doc_count;p.names.add(nice(x.p));p.books.push({t,path:b.key,n:b.doc_count,yr});shown+=b.doc_count});
  const P=[...pts.values()].sort((a,b)=>b.n-a.n),mx=P.length?P[0].n:1;U.mapPts=P;if(U.mapSel>=P.length)U.mapSel=-1;
@@ -1295,7 +1295,7 @@ function drawMap(){
  if(sp){const bs=[...sp.books].sort((a,b)=>b.n-a.n),bm=bs[0].n;
   inf.innerHTML=`<div class="mih"><b>${esc([...sp.names].slice(0,3).join(' · '))}</b><button type="button" class="mx" data-mclose aria-label="Close">×</button></div><p class="small">${bs.length} of the books with the most results ${bs.length===1?'was':'were'} written here${sel>=0?' in this period':''}, with ${sp.n.toLocaleString()} results between them.</p><h4 class="uh">Books with the most results</h4>`+cap('mapb'+U.mapSel+':'+U.mapEra,bs.map(b=>`<button type="button" class="ubar" data-mbook="${esc(b.path)}" title="${esc(b.t)}${b.yr!=null?' · '+esc(yLabel(b.yr)):''} · click to narrow to this book"><span>${esc(b.t)}</span><i style="width:${Math.max(3,b.n/bm*100).toFixed(1)}%"></i><em>${b.n.toLocaleString()}</em></button>`))+`<p class="small muted" style="margin:8px 0 0">Click a book to narrow the search to it.</p>`}
  const u=[...unk.keys()].slice(0,4),aw=[...away].sort((a,b)=>b[1]-a[1]).slice(0,5);
- $('#mapNote').textContent=tot?`Places of composition recorded by Sefaria for the books with the most results${sel>=0?' from this period':''}. Dot size is the number of results; click a dot to see the books written there.${noplace?` ${Math.round(noplace/(noplace+P.reduce((a,p)=>a+p.books.length,0)+unk.size)*100)}% of these books have no recorded place.`:''}${aw.length?` Outside this map: ${aw.map(([k,v])=>`${k} (${v.toLocaleString()})`).join(', ')}.`:''}${u.length?` Not placed on the map: ${u.join('; ')}.`:''}`:'No books from this period among those with the most results.';
+ $('#mapNote').textContent=tot?`Places of composition recorded by Sefaria for the books with the most results${sel>=0?' from this period':''}. Dot size is the number of results; click a dot to see the books written there.${noplace?` ${noplace} of these ${nbk} books (${Math.round(noplace/nbk*100)}%) have no recorded place.`:''}${aw.length?` Outside this map: ${aw.map(([k,v])=>`${k} (${v.toLocaleString()})`).join(', ')}.`:''}${u.length?` Not placed on the map: ${u.join('; ')}.`:''}`:'No books from this period among those with the most results.';
 }
 const OPEN=new Set();
 function cap(key,items){if(items.length<=7)return items.join('');const o=OPEN.has(key);return`<div class="bars${o?'':' cap'}">${items.join('')}</div><button type="button" class="more more7" data-more7="${esc(key)}" aria-expanded="${o}">${o?'Show fewer':`Show all ${items.length}`}</button>`}
@@ -1571,11 +1571,13 @@ function bookView(R){
  return degs({rows:[...bk.values()],edges:[...em.values()],allCite,missing:R.missing,books:true,flowEdges:R.flowEdges});
 }
 const KPREF=['Tanakh','Mishnah','Talmud','Midrash','Halakhah','Kabbalah','Chasidut','Jewish Thought'];
+function assignPal(names,m,used){names.forEach(n=>{if(m.has(n)||n==='Other')return;const i=KPREF.indexOf(n);if(i>=0&&!used.has(i)){m.set(n,i);used.add(i)}});
+ let f=0;names.forEach(n=>{if(m.has(n)||n==='Other')return;while(f<10&&used.has(f))f++;if(f<10){m.set(n,f);used.add(f)}else m.set(n,10)})}
+let PAL={key:null,m:new Map()};
 function corpusColors(names){
- const m=new Map(),used=new Set();
- names.forEach(n=>{const i=KPREF.indexOf(n);if(i>=0){m.set(n,i);used.add(i)}});
- let f=0;names.forEach(n=>{if(m.has(n))return;while(f<10&&used.has(f))f++;if(f<10){m.set(n,f);used.add(f)}else m.set(n,10)});
- return n=>`var(--k${m.has(n)?m.get(n):10})`;
+ if(PAL.key!==S.buckets){const m=new Map();assignPal(topGroups().map(g=>g[0]),m,new Set());PAL={key:S.buckets,m}}
+ const m=new Map(PAL.m),used=new Set(PAL.m.values());assignPal(names,m,used);
+ return n=>`var(--k${n==='Other'?10:m.has(n)?m.get(n):10})`;
 }
 C.col=()=> 'var(--k10)';
 /* estimates and the run */
@@ -1622,7 +1624,7 @@ function renderConn(){
  $('#charts').hidden=!S.vis;$('#npick').hidden=!!S.vis;if(!S.vis)renderPick();
  $('#charts').classList.toggle('vis',!!S.vis);$('#tmBox').hidden=!S.vis;$('#dcC').hidden=$('#dcB').hidden=!!S.vis;if(S.vis&&S.buckets.length)requestAnimationFrame(drawTreemap);syncTg();renderUse();
  $('#nT').textContent=S.vis?'Where and when it appears':'Narrow these results';
- $('#nH').textContent=S.vis?'Click any bar or column, or find a book, to narrow the results. Click it again to undo.':'Find a book, or choose a corpus, book or century, to show only those passages below. Remove a choice with its ×.';
+ $('#nH').textContent=S.vis?'Click a block or a century column, or find a book, to narrow the results. Click it again to undo.':'Find a book, or choose a corpus, book or century, to show only those passages below. Remove a choice with its ×.';
  if(S.vis){['#collectBox','#vbar2','#rankBox'].forEach(x=>{$(x).hidden=true});$('#countNote').textContent=''}
  $('#list').hidden=!!S.vis;document.querySelector('.pager').hidden=!!S.vis;
  if(!vis)return;
@@ -2154,6 +2156,15 @@ function stInfo(e){const pth=e.target.closest&&e.target.closest('[data-sg]');if(
  $('#stInfo').innerHTML=`<b>${esc(g.name)}</b>: ${g.total.toLocaleString()} results in all, peaking in the ${esc(perTitle(P[pk]))}. In the ${esc(perTitle(P[i]))}: ${here.toLocaleString()} (${tot?Math.round(here/tot*100):0}% of that period).`}
 $('#stream').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')stInfo(e)});
 $('#stream').addEventListener('click',stInfo);
+{const tip=document.createElement('div');tip.className='ttip';tip.hidden=true;tip.setAttribute('role','status');document.body.append(tip);let tm=0;
+ const hide=()=>{tip.hidden=true};
+ document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')return;const t=e.target;if(!t.closest||!t.closest('#charts,#useBox,#lkOut')||t.closest('#stream'))return hide();
+  let el=t.closest('svg *');while(el&&el.tagName!=='svg'&&!(el.firstElementChild&&el.firstElementChild.tagName==='title')&&!el.querySelector(':scope>title'))el=el.parentElement;
+  const ti=el&&el.tagName!=='svg'&&el.querySelector(':scope>title');if(!ti)return hide();
+  tip.textContent=ti.textContent;tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX-w/2))+'px';tip.style.top=(e.clientY-h-14<8?e.clientY+18:e.clientY-h-14)+'px';
+  clearTimeout(tm);tm=setTimeout(hide,4500)});
+ addEventListener('scroll',hide,{passive:true});}
 $('#vCiteBtn').addEventListener('click',()=>toggleCite());
 $('#vCite').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const row=findAnyRow(b.dataset.r);if(row)openRef(row)});
 $('#vCite').addEventListener('change',e=>{if(e.target.id==='vCiteOnly'){C.citeOnly=e.target.checked;renderCite()}else if(e.target.id==='vCiteAuto')setGroup('auto',e.target.checked)});
