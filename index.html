@@ -4,7 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mareh Makom · powered by Sefaria</title>
-<meta name="description" content="Mareh Makom: full-text search across the Jewish library, powered by the public Sefaria API. Independent project, not affiliated with Sefaria.">
+<meta name="description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, narrow by corpus, book or century, and export the full list or your own curated selection as a CSV.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mareh Makom">
+<meta property="og:url" content="https://asam26.github.io/mareh-makom/">
+<meta property="og:title" content="Mareh Makom · מראה מקום">
+<meta property="og:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, narrow by corpus, book or century, and export the full list or your own curated selection as a CSV.">
+<meta property="og:image" content="https://asam26.github.io/mareh-makom/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mareh Makom: explore a word or phrase across Jewish textual history">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mareh Makom · מראה מקום">
+<meta name="twitter:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, narrow by corpus, book or century, and export the full list or your own curated selection as a CSV.">
+<meta name="twitter:image" content="https://asam26.github.io/mareh-makom/preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,9 +45,9 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 
 <style>
 header{background:var(--band);color:#fff;padding-block:18px 26px}
-.top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;margin-bottom:30px}
-.topmid{justify-self:center}
-@media(max-width:560px){.top{grid-template-columns:auto auto;justify-content:space-between}.topmid{grid-column:1/-1;grid-row:2;justify-self:start}}
+.top{display:grid;grid-template-columns:auto 3fr auto 1fr auto;align-items:center;gap:12px;margin-bottom:30px}
+.top>.logo{grid-column:1}.topmid{grid-column:3}.top>.topr{grid-column:5}
+@media(max-width:560px){.top{grid-template-columns:auto auto;justify-content:space-between}.top>.logo{grid-column:1}.top>.topr{grid-column:2}.topmid{grid-column:1/-1;grid-row:2;justify-self:start}}
 .topmid #projBtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:42px;padding:8px 16px}
 .logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;line-height:1.1}
 .lname{display:flex;flex-direction:column;justify-content:center;height:52px;white-space:nowrap}
@@ -253,6 +267,8 @@ body.lock{overflow:hidden}
 #vbody{overflow:auto;padding:16px;flex:1}
 .ver{margin-bottom:22px}
 .ver h3{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 6px}
+.ver.matched{border-left:3px solid var(--acc);padding-left:12px}
+.mtag{color:var(--acc);font-weight:700}
 .ver div[dir=rtl]{font-size:22px;line-height:1.75}
 .ver div[dir=ltr]{font-size:17px;line-height:1.65;max-width:68ch}
 .seg{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
@@ -454,7 +470,7 @@ function parse(d){
 }
 function merge(map,r){
  const k=r.ref;const v={ver:r.ver,lang:r.lang,fam:r.fam};const main=f=>!f||f==='hebrew'||f==='english';
- if(map.has(k)){const m=map.get(k);if(!m.vers.some(x=>x.ver===v.ver))m.vers.push(v);if((!main(m.fam)&&main(r.fam))||(!HEB.test(m.frag)&&HEB.test(r.frag)&&main(r.fam))){m.frag=r.frag;m.fam=r.fam}if(m.date==null&&r.date!=null)m.date=r.date}
+ if(map.has(k)){const m=map.get(k);if(!m.vers.some(x=>x.ver===v.ver))m.vers.push(v);if((!main(m.fam)&&main(r.fam))||(!HEB.test(m.frag)&&HEB.test(r.frag)&&main(r.fam))){m.frag=r.frag;m.fam=r.fam;m.ver=r.ver}if(m.date==null&&r.date!=null)m.date=r.date}
  else map.set(k,{...r,vers:[v]});
 }
 const dedupe=rows=>{const m=new Map();rows.forEach(r=>merge(m,r));return[...m.values()]};
@@ -526,7 +542,7 @@ async function search(page=0){
  S.q=$('#q').value.trim();if(!S.q)return;
  S.page=page;S.collected=null;S.stop=true;
  if(page===0){S.tl=null;S.cent=null;S.more={c:false,b:false};S.searchedAt=today();loadProject()}
- try{history.replaceState(null,'','#'+new URLSearchParams({q:S.q}))}catch(e){}
+ try{history.replaceState(null,'',shareHash())}catch(e){}
  status('Searching…');
  try{
   const d=parse(await api('/api/search-wrapper',body(page*S.size,S.size)));
@@ -534,6 +550,22 @@ async function search(page=0){
   if(page===0){S.years=d.years||[];const sum=S.buckets.reduce((a,b)=>a+b.doc_count,0);S.capped=d.capped;S.total=d.capped?Math.max(d.total,sum):d.total;S.cinfo=null}
   status('');render();autoTimeline();
  }catch(e){status(netErr(e));S.rows=[];S.total=0;S.buckets=[];render()}
+}
+function shareHash(){
+ const p=new URLSearchParams({q:S.q});
+ if(S.mode!=='tolerant')p.set('mode',S.mode);
+ if(S.mode==='custom'){p.set('match',S.match);p.set('flow',S.flow);if(S.flow==='near')p.set('within',S.slop)}
+ if(S.filters.length)p.set('in',S.filters.join('|'));
+ if(S.rank!=='date')p.set('sort',S.rank);
+ return '#'+p;
+}
+function applyHash(h){
+ const p=new URLSearchParams(h);const q=p.get('q')||'';if(!q)return '';
+ const mode=p.get('mode');S.mode=['exact','tolerant','custom'].includes(mode)?mode:'tolerant';store.set('mode',S.mode);
+ if(S.mode==='custom'){const m=p.get('match'),f=p.get('flow'),w=+p.get('within');if(m==='exact'||m==='lemma'){S.match=m;store.set('match',m)}if(f==='order'||f==='near'){S.flow=f;store.set('flow',f)}if(w>=1&&w<=30){S.slop=w;store.set('slop',w)}}
+ const inn=p.get('in');S.filters=inn?inn.split('|').filter(Boolean).slice(0,40):[];store.set('filters',S.filters);
+ const so=p.get('sort');S.rank=['date','dateRev','score'].includes(so)?so:'date';store.set('rank2',S.rank);
+ return q;
 }
 function modeText(){
  const heb=HEB.test(S.q);
@@ -687,7 +719,7 @@ function ensureProject(){
  if(!p){p=S.projects[S.pid]={id:S.pid,query:S.q,settings:{mode:S.mode,match:S.match,flow:S.flow,slop:S.slop,rank:S.rank,filters:[...S.filters]},created:new Date().toISOString(),updated:'',searchedAt:S.searchedAt,total:S.total,tags:{},rows:{}};S.tags=p.tags}
  return p;
 }
-const slim=r=>({ref:r.ref,he:r.he,path:r.path,date:r.date,frag:r.frag,vers:r.vers});
+const slim=r=>({ref:r.ref,he:r.he,path:r.path,date:r.date,frag:r.frag,ver:r.ver,fam:r.fam,vers:r.vers});
 function findRow(ref){return(S.collected||[]).find(r=>r.ref===ref)||S.rows.find(r=>r.ref===ref)||(curProj()&&curProj().rows[ref])||(S.cur&&S.cur.r.ref===ref?S.cur.r:null)}
 function touch(p,ref){
  const t=p.tags[ref];
@@ -749,7 +781,7 @@ function syncViewerTags(){
 /* ---------- method note & projects ---------- */
 function methodNote(){
  const site=location.origin+location.pathname;
- const link=site+'#'+new URLSearchParams({q:S.q});
+ const link=site+shareHash();
  const corpus=S.filters.length?'limited to '+S.filters.map(f=>f.split('/').join(' › ')).join('; '):'across the whole Sefaria library';
  const lang=S.lang==='all'?'':` Only ${S.lang==='he'?'Hebrew and Aramaic':'English'} versions were counted.`;
  const pr=curProj();const c=pr?projCounts(pr):{rel:0,tan:0,irr:0};
@@ -767,6 +799,20 @@ function methodNote(){
 const flat=t=>Array.isArray(t)?t.flat(Infinity).filter(x=>x!=null&&x!=='').join(' '):String(t||'');
 function markSet(r){const s=new Set();String(r.frag||'').replace(/<b>(.*?)<\/b>/g,(m,w)=>{w.split(/\s+/).forEach(x=>{const n=norm(x);if(n)s.add(n)});return m});S.q.split(/\s+/).forEach(x=>{const n=norm(x);if(n)s.add(n)});return s}
 function markText(t,set){return String(t).replace(/<[^>]*>/g,'').split(/(\s+)/).map(tok=>{const n=norm(tok);const hit=n&&(set.has(n)||(HEB.test(n)&&n.length>2&&(set.has(n.slice(1))||set.has(n.slice(2)))));return hit?'<mark>'+esc(tok)+'</mark>':esc(tok)}).join('')}
+function verQuery(r){
+ const q=['version=primary','version=translation'];
+ if(r&&r.ver){const fam=r.fam||(r.lang==='he'?'hebrew':'english');q.push('version='+encodeURIComponent(fam+'|'+r.ver))}
+ return q.join('&');
+}
+function verBlocks(d,r,render){
+ const seen=new Set(),vs=[];
+ for(const v of d.versions||[]){const k=(v.versionTitle||'')+'|'+(v.languageFamilyName||v.language||'');if(seen.has(k))continue;seen.add(k);vs.push(v)}
+ const isM=v=>r&&r.ver&&v.versionTitle===r.ver;
+ const he=vs.filter(v=>(v.languageFamilyName||v.language)==='hebrew'||v.language==='he');
+ const rest=vs.filter(v=>!he.includes(v)).sort((a,b)=>isM(b)-isM(a));
+ return[...he,...rest].map(v=>render(v,isM(v)&&!((v.languageFamilyName||'')==='hebrew'&&he.length===1&&rest.length===0)));
+}
+const famName=v=>{const f=v.languageFamilyName||'';return FAMS[f]||(f?f[0].toUpperCase()+f.slice(1):(v.language==='he'?'Hebrew':'English'))};
 function showViewer(){const v=$('#viewer');if(!v.classList.contains('open')){S.lastFocus=document.activeElement}v.classList.add('open');v.setAttribute('aria-hidden','false');$('#scrim').hidden=false;document.body.classList.add('lock')}
 function closeViewer(){const v=$('#viewer');if(!v.classList.contains('open'))return;v.classList.remove('open');v.setAttribute('aria-hidden','true');$('#scrim').hidden=true;document.body.classList.remove('lock');try{S.lastFocus&&S.lastFocus.focus({preventScroll:true})}catch(e){}}
 function navIndex(){const rows=$('#list')._rows||[];return S.cur?rows.findIndex(r=>r.ref===S.cur.r.ref):-1}
@@ -779,10 +825,11 @@ async function openRef(r){
  $('#vNote').value=noteOf(r.ref);syncViewerTags();syncNav();$('#vbody').scrollTop=0;
  const vb=$('#vbody');vb.innerHTML='<p class="muted">Loading passage…</p>';
  try{
-  const d=await api('/api/v3/texts/'+encodeURIComponent(r.ref)+'?version=primary&version=translation&return_format=text_only');
+  const d=await api('/api/v3/texts/'+encodeURIComponent(r.ref)+'?'+verQuery(r)+'&return_format=text_only');
   if(S.cur.r!==r)return;S.cur.d=d;
-  const vs=(d.versions||[]).filter(v=>flat(v.text));
-  vb.innerHTML=vs.length?vs.map(v=>{const t=flat(v.text);const dir=v.direction||(v.language==='he'||HEB.test(t)?'rtl':'ltr');return`<div class="ver"><h3>${esc(v.versionTitle||'')}${v.language?' · '+esc(v.language):''}</h3><div dir="${dir}">${markText(t,S.cur.set)}</div></div>`}).join(''):'<p class="muted">No text returned for this reference.</p>';
+  d.versions=(d.versions||[]).filter(v=>flat(v.text));
+  const out=verBlocks(d,r,(v,m)=>{const t=flat(v.text);const dir=v.direction||(v.language==='he'||HEB.test(t)?'rtl':'ltr');return`<div class="ver${m?' matched':''}"><h3>${esc(v.versionTitle||'')} · ${esc(famName(v))}${m?' <span class="mtag">matched your search</span>':''}</h3><div dir="${dir}">${markText(t,S.cur.set)}</div></div>`});
+  vb.innerHTML=out.length?out.join(''):'<p class="muted">No text returned for this reference.</p>';
   S.cur.passHtml=vb.innerHTML;
  }catch(e){vb.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>'}
 }
@@ -793,11 +840,11 @@ async function showSection(){
  const n=+((c.r.ref.match(/(\d+)\s*$/)||[])[1]||0);
  vb.innerHTML='<p class="muted">Loading '+esc(sec)+'…</p>';
  try{
-  const d=await api('/api/v3/texts/'+encodeURIComponent(sec)+'?version=primary&version=translation&return_format=text_only');
+  const d=await api('/api/v3/texts/'+encodeURIComponent(sec)+'?'+verQuery(c.r)+'&return_format=text_only');
   if(S.cur!==c)return;
-  const vs=(d.versions||[]).filter(v=>Array.isArray(v.text)?v.text.length:v.text);
-  vb.innerHTML='<p class="muted small">'+esc(sec)+'</p>'+vs.map(v=>{const segs=Array.isArray(v.text)?v.text:[v.text];const dir=v.direction||(v.language==='he'?'rtl':'ltr');
-   return`<div class="ver"><h3>${esc(v.versionTitle||'')}${v.language?' · '+esc(v.language):''}</h3>`+segs.map((s,i)=>`<div class="seg${i+1===n?' here':''}" dir="${dir}"><b>${i+1}</b><span>${i+1===n?markText(flat(s),c.set):esc(flat(s).replace(/<[^>]*>/g,''))}</span></div>`).join('')+'</div>'}).join('');
+  d.versions=(d.versions||[]).filter(v=>Array.isArray(v.text)?v.text.length:v.text);
+  vb.innerHTML='<p class="muted small">'+esc(sec)+'</p>'+verBlocks(d,c.r,(v,m)=>{const segs=Array.isArray(v.text)?v.text:[v.text];const dir=v.direction||(v.language==='he'?'rtl':'ltr');
+   return`<div class="ver${m?' matched':''}"><h3>${esc(v.versionTitle||'')} · ${esc(famName(v))}${m?' <span class="mtag">matched your search</span>':''}</h3>`+segs.map((s,i)=>`<div class="seg${i+1===n?' here':''}" dir="${dir}"><b>${i+1}</b><span>${i+1===n?markText(flat(s),c.set):esc(flat(s).replace(/<[^>]*>/g,''))}</span></div>`).join('')+'</div>'}).join('');
   c.view='section';btn.textContent='Show passage';$('#vAbout').textContent='About this text';
   const h=vb.querySelector('.seg.here');if(h)h.scrollIntoView({block:'center'});
  }catch(e){vb.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>'}
@@ -940,7 +987,8 @@ $('#langList').addEventListener('click',async e=>{
 });
 setMode(S.mode);chips();
 const phMQ=window.matchMedia?window.matchMedia('(max-width:480px)'):null;const setPh=()=>{$('#q').placeholder=phMQ&&phMQ.matches?'Search in 22 languages':'Search any word or phrase in 22 languages'};setPh();if(phMQ&&phMQ.addEventListener)phMQ.addEventListener('change',setPh);
-let start='';try{start=new URLSearchParams(location.hash.slice(1)).get('q')||''}catch(e){}
+let start='';try{start=applyHash(location.hash.slice(1))}catch(e){}
+setMode(S.mode);syncOpts();chips();
 $('#q').value=start;$('#q').dir=HEB.test(start)?'rtl':'ltr';
 render();if(start)search(0);
 }
