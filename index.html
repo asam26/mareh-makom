@@ -280,34 +280,95 @@ body.lock{overflow:hidden}
 .about{font-size:15px;padding:12px 14px;border-radius:10px;background:var(--soft)}
 #lkBox{background:var(--soft);border-radius:14px;padding:14px;margin:0 0 16px}
 :root{--k0:light-dark(#8a5a3b,#c99a78);--k1:light-dark(#5f6e34,#aab879);--k2:light-dark(#2d6342,#8fc5a0);--k3:light-dark(#b0533a,#e3917a);--k4:light-dark(#4f6a8c,#97afcf);--k5:light-dark(#74507a,#bf9ac5);--k6:light-dark(#3c7f7a,#82c2bd);--k7:light-dark(#a87a22,#dbb466);--k8:light-dark(#5e7f8c,#9dbbc6);--k9:light-dark(#9a5c74,#d49ab0);--k10:light-dark(#8c8276,#8c8276)}
+.lkhead{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
+.lkhead b{font-size:17px}
+.lklinks{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}
+#lkScope{margin:2px 0 6px;font-size:14px;color:var(--mute)}
+#lkScope:empty{display:none}
+.howto{font-size:14px;margin:0 0 8px}
+.howto summary{cursor:pointer;color:var(--ui);font-weight:600;min-height:32px;display:inline-flex;align-items:center}
+.howto>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:4px;line-height:1.5}
+.howto p{margin:0 0 6px}
 .crow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.crow:has(#lkBtn[hidden]) #lkMsg:empty{display:none}
-#lkOut{display:grid;gap:12px;margin-top:10px}
-.copts{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;margin:0 0 6px}
+.crow:has(#lkBtn[hidden]):has(#lkSample[hidden]) #lkMsg:empty{display:none}
+#lkMsg{flex:1 1 300px}
+#lkOut{display:grid;gap:12px;margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"top top" "stats stats" "arc arc" "cited flow"}
+#lkTop{grid-area:top}#lkStats{grid-area:stats}#arcCard{grid-area:arc}#citedCard{grid-area:cited}#flowCard{grid-area:flow}
+@media(max-width:899px){#lkOut{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "stats" "arc" "cited" "flow"}}
+@media(max-width:600px){#lkOut{grid-template-areas:"top" "stats" "cited" "arc" "flow"}}
+.copts{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:14px}
 .copts label{display:inline-flex;gap:6px;align-items:center;min-height:32px}
-#lkSum{font-weight:600;margin-right:auto}
-#lkGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(max-width:899px){#lkGrid{grid-template-columns:1fr}}
+.ltypes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-right:auto}
+.ltypes .lt{min-height:32px;padding:3px 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13px}
+.ltypes .lt[aria-pressed=true]{background:var(--ui);border-color:var(--ui);color:var(--card);font-weight:600}
+.ltypes .lt em{font-style:normal;opacity:.75;margin-left:5px;font-variant-numeric:tabular-nums}
+#lkExp .menu{left:auto;right:0}
+#lkFilt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+#lkFilt:empty{display:none}
+#lkStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+@media(max-width:600px){#lkStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat b{font-size:18px}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:start;min-width:0;font:inherit;color:inherit}
+button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
+.stat small{display:block;color:var(--mute);font-size:12.5px;line-height:1.3}
+.stat b{display:block;font:700 21px/1.25 var(--he);color:var(--act);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat span{display:block;font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cardh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:4px}
+.cardh h3{margin:0}
 .cnote{font-size:12.5px;color:var(--mute);margin:0 0 6px;line-height:1.4}
+.cnote:empty{display:none}
+#arcRow{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+#arcRow.sel{grid-template-columns:minmax(0,1fr) 330px}
+@media(max-width:999px){#arcRow.sel{grid-template-columns:minmax(0,1fr)}}
+#lkSide{border-left:1px solid var(--line);padding-left:14px;font-size:14px;max-height:520px;overflow:auto}
+@media(max-width:999px){#lkSide{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px;max-height:none}}
+#lkSide h4{margin:0;font-size:16px}
+#lkSide .shead{display:flex;justify-content:space-between;gap:8px;align-items:start}
+#lkSide .x{border:0;background:none;font-size:22px;line-height:1;min-width:34px;min-height:34px;color:var(--mute)}
+#lkSide .meta{color:var(--mute);font-size:13px;margin:4px 0 8px}
+#lkSide .snip{background:var(--soft);border-radius:8px;padding:8px 10px;margin:0 0 8px;font-size:15px}
+#lkSide .snip[dir=rtl]{font-family:var(--he);font-size:17px}
+#lkSide h5{margin:12px 0 4px;font-size:13px;color:var(--mute)}
+#lkSide ol{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+#lkSide .acc{color:var(--mute);font-size:12.5px}
+#lkSide a{color:var(--ui);font-weight:600}
+.sbtns{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.sbtns .btn{min-height:34px;padding:4px 10px;font-size:13px}
+.trace ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px dashed var(--line)}
+.trace>ul{padding-left:0;border-left:0}
+.trace li{margin:4px 0}
 .arcs,.flow{display:block;width:100%}
+.arcs{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .arcs path{fill:none;stroke-width:1.3;opacity:.5}
 .arcs .base{stroke:var(--line);stroke-width:1}
 .arcs circle{stroke:var(--card);stroke-width:1;cursor:pointer}
 .arcs circle:focus-visible{outline:none;stroke:var(--act);stroke-width:3}
+.arcs circle.sel{stroke:var(--ink);stroke-width:2.5}
 .arcs text{font-size:11.5px;fill:var(--mute)}
 .arcs text.hub{fill:var(--ink);font-weight:600}
+.arcs .hit{cursor:crosshair}
+.arcs .brush{fill:var(--act);fill-opacity:.12;stroke:var(--act);stroke-width:1}
 .arcs.hl path{opacity:.07}.arcs.hl path.on{opacity:.95;stroke-width:2.2}.arcs.hl circle{opacity:.3}.arcs.hl circle.on{opacity:1}
-.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mute);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:2px 6px;font-size:12.5px;color:var(--mute);margin-top:6px}
+.legend button{border:0;background:none;padding:2px 6px;min-height:30px;color:inherit;font-size:12.5px;border-radius:6px}
+.legend button:hover{background:var(--soft)}
+.legend button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
 .legend i,.cdot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.cite{display:grid;grid-template-columns:10px minmax(0,13em) minmax(0,1fr) 3em;gap:8px;align-items:center;border:0;background:none;padding:0;text-align:start;min-height:26px;width:100%}
+.cite{display:grid;grid-template-columns:10px minmax(0,13em) minmax(0,1fr) 3em;gap:8px;align-items:center;border:0;background:none;padding:0;text-align:start;min-height:28px;width:100%;border-radius:6px}
 .cite .cdot{margin:0}
 @media(max-width:600px){.cite{grid-template-columns:10px minmax(0,1fr) 28% 2.5em}}
 .cite .cref{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
 .cite i{display:block;height:9px;border-radius:3px;background:var(--ui)}
 .cite:hover .cref{text-decoration:underline}
+.cite.on{background:var(--soft)}.cite.on .cref{font-weight:700}
 .cite em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute)}
-.flow path{fill:none;opacity:.42}.flow path:hover{opacity:.85}
+.flow path{fill:none;opacity:.42;cursor:pointer}.flow path:hover{opacity:.85}
+.flow.pair path{opacity:.1}.flow.pair path.on{opacity:.9}
 .flow text{font-size:12px;fill:var(--ink)}
+#runBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:35;display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;width:max-content;max-width:min(680px,94vw);padding:10px 14px;border-radius:12px;background:var(--band);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px}
+#runBar .btn{min-height:34px;padding:4px 12px;font-size:13px;background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+#runMsg{flex:1 1 220px}
+#mapList{display:grid;border-top:1px solid var(--line);margin-bottom:6px}
+.mh{font-size:16px;margin:16px 0 6px}
 #vCite{padding:12px 16px 14px;border-bottom:1px solid var(--line);background:var(--soft);font-size:14px;max-height:45vh;overflow:auto}
 #vCite p{margin:0 0 8px}
 #vCite h4{margin:10px 0 4px;font-size:14px}
@@ -344,15 +405,33 @@ body.lock{overflow:hidden}
   </div>
   <div class="over"><div id="count"></div><div class="muted small" id="countNote"></div></div>
   <div id="lkBox" hidden>
-   <div class="nhead"><b>How these passages cite one another</b><span class="muted small" id="lkIntro"></span><button type="button" class="nclear" id="lkText">Show these results as text</button></div>
-   <div class="crow"><button class="btn pri" id="lkBtn" type="button">Start</button><span id="lkMsg" class="small muted" aria-live="polite"></span></div>
+   <div class="lkhead"><b>How these passages cite one another</b><span class="lklinks"><button type="button" class="nclear" id="lkNarrow" hidden>Change narrowing</button><button type="button" class="nclear" id="lkText">Show these results as text</button></span></div>
+   <p id="lkScope"></p>
+   <details class="howto"><summary>How to read this</summary><div>
+    <p><b>Citations across time.</b> Passages, or whole books, sit on a line from earliest to latest. Each arc joins one to a later one that quotes, cites or comments on it, and bigger dots are cited more often. Point at a dot to trace its links, click it for details, and drag across the line to zoom to a period.</p>
+    <p><b>Most cited.</b> Ranked by how often each is cited, either by the other passages here or anywhere in Sefaria. Click one to see it on the timeline.</p>
+    <p><b>Flow between corpora.</b> The corpus being cited is on the left and the corpus citing it on the right; band width is the number of connections. Click a band to show only those arcs.</p>
+    <p><b>Filters.</b> Click a link type above the charts, or a corpus in the legend, to show or hide it. Active filters appear as chips you can remove.</p>
+    <p><b>Coverage.</b> Everything here comes from the links Sefaria has recorded, which are fuller for some works (Tanakh, Talmud, major commentaries) than others. A missing arc means “not recorded”, not “never cited”.</p>
+   </div></details>
+   <div class="crow"><button class="btn pri" id="lkBtn" type="button">Start</button><button class="btn" id="lkSample" type="button" hidden>Map a random sample</button><span id="lkMsg" class="small muted" aria-live="polite"></span></div>
    <div id="lkOut" hidden>
-    <div class="copts"><span id="lkSum"></span><label>Show <select id="lkUnit"><option value="passage">Passages</option><option value="book">Books</option></select></label><label><input type="checkbox" id="lkAuto"> Include quotations found by software</label><button class="btn" id="lkCsv" type="button">Download connections (CSV)</button></div>
-    <div class="chart"><h3>Citations across time</h3><p class="cnote" id="arcNote"></p><div id="arc"></div><div id="arcLegend" class="legend"></div><p class="cnote" style="margin:6px 0 0">Counts reflect the links Sefaria has recorded, which are fuller for some works (Tanakh, Talmud, major commentaries) than others. Treat a missing arc as “not recorded”, not “never cited”.</p></div>
-    <div id="lkGrid">
-     <div class="chart"><div class="tlhead"><h3 id="citedH">Most-cited passages</h3><select id="citeScope" aria-label="Count citations from"><option value="in">Cited by these results</option><option value="all">Cited anywhere in Sefaria</option></select></div><p class="cnote" id="citedNote">Click a passage to open it.</p><div id="cited"></div></div>
-     <div class="chart"><h3>How citations flow between corpora</h3><p class="cnote">Left, the corpus being cited; right, the corpus citing it. Band width is the number of connections.</p><div id="flow"></div></div>
+    <div id="lkTop">
+     <div class="copts"><span class="ltypes" id="lkTypes" role="group" aria-label="Link types to include"></span><label>Show <select id="lkUnit"><option value="passage">Passages</option><option value="book">Books</option></select></label><details class="exp" id="lkExp"><summary class="btn">Export ▾</summary><div class="menu">
+      <button type="button" data-x="arcpng">Timeline as an image (PNG)</button>
+      <button type="button" data-x="arcsvg">Timeline as SVG<small>Sharp at any size, for papers and slides</small></button>
+      <button type="button" data-x="flowpng">Flow chart as an image (PNG)</button>
+      <button type="button" data-x="flowsvg">Flow chart as SVG</button>
+      <button type="button" data-x="csv">Connections as CSV<small>One row per citation, as filtered</small></button>
+      <button type="button" data-x="graphml">Network for Gephi (GraphML)</button>
+      <button type="button" data-x="note">Method note for this map</button>
+     </div></details></div>
+     <div id="lkFilt"></div>
     </div>
+    <div id="lkStats"></div>
+    <div class="chart" id="arcCard"><div class="cardh"><h3>Citations across time</h3></div><p class="cnote" id="arcNote"></p><div id="arcRow"><div id="arc"></div><aside id="lkSide" hidden></aside></div><div id="arcLegend" class="legend" role="group" aria-label="Corpora: click to show or hide"></div></div>
+    <div class="chart" id="citedCard"><div class="cardh"><h3 id="citedH">Most-cited passages</h3><select id="citeScope" aria-label="Count citations from"><option value="in">Cited by these results</option><option value="all">Cited anywhere in Sefaria</option></select></div><div id="cited"></div></div>
+    <div class="chart" id="flowCard"><div class="cardh"><h3>How citations flow between corpora</h3></div><div id="flow"></div></div>
    </div>
   </div>
   <div id="narrowBox" hidden>
@@ -390,6 +469,7 @@ body.lock{overflow:hidden}
    <button class="btn" id="next" type="button">Next page →</button>
   </div>
  </section>
+ <div id="runBar" hidden role="status"><span id="runMsg"></span><button class="btn" id="runView" type="button">View map</button><button class="btn" id="runStop" type="button">Stop</button></div>
  <div id="scrim" hidden></div>
  <aside id="viewer" role="dialog" aria-modal="true" aria-label="Passage viewer" aria-hidden="true">
   <div class="vtop"><span class="vlabel">Passage viewer</span><div class="vnav"><button class="btn" id="vPrev" type="button">← Previous</button><button class="btn" id="vNext" type="button">Next →</button><button class="btn" id="vClose" type="button">Close</button></div></div>
@@ -442,6 +522,8 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <p class="muted small" style="margin-top:0">Every search you tag or annotate is saved here automatically. Open one to re-run its search with your tags and notes, or download its tagged passages as a CSV file.</p>
   <p class="small" style="margin-top:0;padding:10px 12px;border-radius:10px;background:var(--soft)"><b>How long are projects kept?</b> They live in this browser only, until you clear its browsing data (cache, cookies and site data). They don’t follow you to another browser or device. Use <b>Back up all</b> to save a copy you can restore anywhere.</p>
   <div id="projList"></div>
+  <h3 class="mh">Saved visual maps</h3>
+  <div id="mapList"></div>
   <div class="drow" style="flex-wrap:wrap;justify-content:space-between">
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="backupBtn" type="button">Back up all</button><button class="btn" id="restoreBtn" type="button">Restore backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
    <button class="btn pri" value="close" type="submit">Close</button>
@@ -605,7 +687,7 @@ async function search(page=0,fromInput=false){
  if(fromInput||!S.q)S.q=$('#q').value.trim();if(!S.q)return;
  const req=++S.req;S.err=null;
  S.page=page;S.collected=null;S.stop=true;
- if(page===0){S.tl=null;S.cent=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();loadProject()}
+ if(page===0){S.tl=null;S.cent=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.win=null;C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null}
  try{history.replaceState(null,'',shareHash())}catch(e){}
  status('Searching…');$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
  try{
@@ -748,7 +830,7 @@ async function collect(){
    const job=jobs[n],lim=Math.min(job.c,MAXR);let start=0,jobGot=0;
    if(job.c>MAXR)over+=job.c-MAXR;
    while(start<lim&&!S.stop){
-    {const m=jobs.length>1?`Collecting part ${n+1} of ${jobs.length}… ${seen.size.toLocaleString()} of ${S.total.toLocaleString()} results so far`:`Collecting… ${seen.size.toLocaleString()} of ${Math.min(S.total,MAXR).toLocaleString()} results`;status(m);$('#collectMsg').textContent=m;if(C.pipe)$('#lkMsg').textContent=C.step+m}
+    {const m=jobs.length>1?`Collecting part ${n+1} of ${jobs.length}… ${seen.size.toLocaleString()} of ${S.total.toLocaleString()} results so far`:`Collecting… ${seen.size.toLocaleString()} of ${Math.min(S.total,MAXR).toLocaleString()} results`;status(m);$('#collectMsg').textContent=m;if(C.pipe)progress(C.step+m)}
     const d=parse(await api('/api/search-wrapper',body(start,CPAGE,job.f,true)));
     if(!d.rows.length)break;
     d.rows.forEach(r=>{merge(map,r);seen.add(r.ref+'\u0001'+r.ver)});jobGot+=d.rows.length;start+=CPAGE;
@@ -871,7 +953,6 @@ function methodNote(){
  else t+=S.total>MAXR?'; Sefaria returns at most 10,000 of them per query.':'.';
  const pl=n=>n===1?'1 passage was':n+' passages were';
  if(tagged)t+=` On review, ${pl(c.rel)} judged relevant, ${c.tan} tangential and ${c.irr} irrelevant.`;
- if(C.res&&C.key===connKey(connRows()))t+=` Citations among these passages were taken from Sefaria’s links between texts (citations, quotations, commentary and parallel passages, ${S.lkAuto?'including':'excluding'} quotations detected by software); ${C.res.edges.length.toLocaleString()} connections were found`+(C.res.missing?`, with ${C.res.missing.toLocaleString()} chapters not looked up`:'')+'.';
  t+=` Texts are Sefaria’s digital versions, most of them based on printed editions; quotations were not checked against manuscripts or critical editions. The exported CSV gives the text versions for each passage.`;
  t+=` Search link: ${link}`;
  return t;
@@ -938,44 +1019,55 @@ async function showSection(){
   const h=vb.querySelector('.seg.here');if(h)h.scrollIntoView({block:'center'});
  }catch(e){vb.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>'}
 }
-/* ---------- connections ---------- */
+/* ---------- connections & visual search ---------- */
 const LINKT={'':'citation',quotation:'quotation',reference:'reference','mesorat hashas':'parallel passage',commentary:'commentary',targum:'targum',summary:'retelling',quotation_auto:'quotation found by software',quotation_auto_tanakh:'quotation found by software'};
-const AUTO=new Set(['quotation_auto','quotation_auto_tanakh']);
+const LGRP=[{k:'cite',n:'Citations',t:['','reference','summary']},{k:'quote',n:'Quotations',t:['quotation']},{k:'comm',n:'Commentary',t:['commentary','targum']},{k:'par',n:'Parallel passages',t:['mesorat hashas']},{k:'auto',n:'Found by software',t:['quotation_auto','quotation_auto_tanakh']}];
+const GOF={};LGRP.forEach(g=>g.t.forEach(t=>{GOF[t]=g.k}));
 const COMMC=new Set(['Commentary','Quoting Commentary','Targum']);
-const C={cache:new Map(),busy:false,stop:false,key:'',res:null,ran:false,citeMore:false,scope:'in'};
-S.lkAuto=!!store.get('lkAuto',false);
-const linkOk=t=>(t in LINKT)&&(!AUTO.has(t)||S.lkAuto);
+const C={cache:new Map(),busy:false,stop:false,pipe:false,step:'',note:'',key:'',res:null,citeMore:false,scope:'in',unit:null,hide:new Set(),pair:null,win:null,sel:null,sample:null,showNarrow:false,ready:false,traceTok:0};
+S.lg=new Set((store.get('lg',['cite','quote','comm','par'])||[]).filter(k=>LGRP.some(g=>g.k===k)));
+const linkOk=t=>(t in LINKT)&&S.lg.has(GOF[t]);
 const secOf=ref=>{ref=String(ref);return ref.includes(':')?ref.replace(/:[^:]*$/,''):ref};
 const corpusOf=r=>String(r.path||'').split('/')[0]||'Other';
 const firstYear=d=>validYear(Array.isArray(d)?d[0]:d);
 const yLabel=y=>y==null?'undated':y<0?(-y)+' BCE':y+' CE';
 function expandRef(o){const m=String(o).match(/^(.*?)(\d+)-(\d+)$/);if(!m||!m[1]||/[\s-]$/.test(m[1]))return[o];const a=+m[2],b=+m[3];if(!(b>=a)||b-a>40)return[o];const out=[];for(let i=a;i<=b;i++)out.push(m[1]+i);return out}
+/* browser database: link cache and saved maps */
+const IDB={p:null,
+ open(){if(!this.p)this.p=new Promise(ok=>{try{const r=indexedDB.open('mareh-makom',1);r.onupgradeneeded=()=>{const d=r.result;['links','maps'].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n)})};r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null);r.onblocked=()=>ok(null)}catch(e){ok(null)}});return this.p},
+ async get(st,k){const d=await this.open();if(!d)return undefined;return new Promise(ok=>{try{const q=d.transaction(st).objectStore(st).get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(undefined)}catch(e){ok(undefined)}})},
+ async getMany(st,keys){const out=new Map(),d=await this.open();if(!d||!keys.length)return out;return new Promise(ok=>{try{const tx=d.transaction(st),os=tx.objectStore(st);keys.forEach(k=>{const q=os.get(k);q.onsuccess=()=>{if(q.result!==undefined)out.set(k,q.result)}});tx.oncomplete=()=>ok(out);tx.onerror=()=>ok(out);tx.onabort=()=>ok(out)}catch(e){ok(out)}})},
+ async put(st,k,v){const d=await this.open();if(!d)return false;return new Promise(ok=>{try{const tx=d.transaction(st,'readwrite');tx.objectStore(st).put(v,k);tx.oncomplete=()=>ok(true);tx.onerror=()=>ok(false);tx.onabort=()=>ok(false)}catch(e){ok(false)}})},
+ async del(st,k){const d=await this.open();if(!d)return;return new Promise(ok=>{try{const tx=d.transaction(st,'readwrite');tx.objectStore(st).delete(k);tx.oncomplete=()=>ok();tx.onerror=()=>ok()}catch(e){ok()}})},
+ async all(st){const d=await this.open();if(!d)return[];return new Promise(ok=>{try{const q=d.transaction(st).objectStore(st).getAll();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])}catch(e){ok([])}})}
+};
+const LTTL=30*864e5;
 async function getSec(sec){
  if(C.cache.has(sec))return C.cache.get(sec);
+ const hit=await IDB.get('links',sec);if(hit&&Date.now()-hit.at<LTTL){C.cache.set(sec,hit.L);return hit.L}
  const d=await api('/api/links/'+encodeURI(sec.replace(/:/g,'.').replace(/ /g,'_').replace(/[?#]/g,''))+'?with_text=0');
  const L=(Array.isArray(d)?d:[]).filter(x=>x&&typeof x.ref==='string'&&(x.type||'') in LINKT).map(x=>{const a=Array.isArray(x.anchorRefExpanded)&&x.anchorRefExpanded.length?x.anchorRefExpanded:[x.anchorRef];return{a:a.length>40?[]:a.map(String),o:x.ref,t:x.type||'',c:x.category||'',d:firstYear(x.compDate)}}).filter(x=>x.a.length);
- C.cache.set(sec,L);return L;
+ C.cache.set(sec,L);IDB.put('links',sec,{at:Date.now(),L});return L;
 }
+async function warmCache(secs){const need=secs.filter(s=>!C.cache.has(s));if(!need.length)return;const got=await IDB.getMany('links',need);got.forEach((v,k)=>{if(v&&Date.now()-v.at<LTTL)C.cache.set(k,v.L)})}
 function otherCites(ya,l){
  if(ya!=null&&l.d!=null&&ya!==l.d)return l.d>ya;
  if(COMMC.has(l.c))return true;
  if(l.t==='commentary'||l.t==='targum')return false;
  return null;
 }
-const connRows=()=>visible(listBase().rows);
-function connKey(rows){const s=rows.map(r=>r.ref).join('\u0001')+'|'+S.lkAuto;let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return rows.length+':'+h}
+const connRows=()=>visible(S.vis&&C.sample&&!S.collected?C.sample:listBase().rows);
+function connKey(rows){const s=rows.map(r=>r.ref).join('\u0001');let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return rows.length+':'+h}
 function computeConn(rows){
- const byRef=new Map(rows.map(r=>[r.ref,r]));
- const edges=new Map(),allCite=new Map();
+ const byRef=new Map(rows.map(r=>[r.ref,r])),edges=new Map(),allCite=new Map();
  const secs=[...new Set(rows.map(r=>secOf(r.ref)))];
  for(const sec of secs){
   const L=C.cache.get(sec);if(!L)continue;
   for(const l of L){
-   if(!linkOk(l.t))continue;
    for(const a of l.a){
     const A=byRef.get(a);if(!A)continue;
     const ya=rowYear(A),oc=otherCites(ya,l);
-    if(oc){let s=allCite.get(a);if(!s)allCite.set(a,s=new Set());s.add(l.o)}
+    if(oc){let m=allCite.get(a);if(!m)allCite.set(a,m=new Map());let ts=m.get(l.o);if(!ts)m.set(l.o,ts=new Set());ts.add(l.t)}
     for(const o of expandRef(l.o)){
      const B=byRef.get(o);if(!B||B===A)continue;
      const yb=rowYear(B)??l.d;
@@ -988,9 +1080,29 @@ function computeConn(rows){
   }
  }
  for(const[k,e]of[...edges]){const rk=e.c.ref+'\u0001'+e.s.ref;const r=edges.get(rk);if(r&&k>rk){e.t.forEach(t=>r.t.add(t));edges.delete(k)}}
- const indeg=new Map(),deg=new Map();
- for(const e of edges.values()){indeg.set(e.s.ref,(indeg.get(e.s.ref)||0)+1);deg.set(e.s.ref,(deg.get(e.s.ref)||0)+1);deg.set(e.c.ref,(deg.get(e.c.ref)||0)+1)}
- return{rows,edges:[...edges.values()],indeg,deg,allCite,secs:secs.length,missing:secs.filter(s=>!C.cache.has(s)).length};
+ const E=[...edges.values()];
+ const counts={};LGRP.forEach(g=>{counts[g.k]=E.filter(e=>[...e.t].some(t=>GOF[t]===g.k)).length});
+ return{rows,edges:E,allCite,counts,secs:secs.length,missing:secs.filter(s=>!C.cache.has(s)).length};
+}
+function degs(R){const indeg=new Map(),deg=new Map();for(const e of R.edges){const w=e.w||1;indeg.set(e.s.ref,(indeg.get(e.s.ref)||0)+w);deg.set(e.s.ref,(deg.get(e.s.ref)||0)+w);deg.set(e.c.ref,(deg.get(e.c.ref)||0)+w)}R.indeg=indeg;R.deg=deg;return R}
+const inWin=y=>y!=null&&y>=C.win[0]&&y<=C.win[1];
+function viewPass(){
+ const F=C.res;const ok=e=>[...e.t].some(t=>S.lg.has(GOF[t]));
+ let E=F.edges.filter(ok);
+ if(C.hide.size)E=E.filter(e=>!C.hide.has(corpusOf(e.s))&&!C.hide.has(corpusOf(e.c)));
+ if(C.win)E=E.filter(e=>inWin(rowYear(e.s))&&inWin(rowYear(e.c)));
+ const flowEdges=E;
+ if(C.pair)E=E.filter(e=>corpusOf(e.s)===C.pair[0]&&corpusOf(e.c)===C.pair[1]);
+ const allCite=new Map();F.allCite.forEach((m,ref)=>{const n=new Set();m.forEach((ts,o)=>{if([...ts].some(t=>S.lg.has(GOF[t])))n.add(o)});if(n.size)allCite.set(ref,n)});
+ return degs({rows:F.rows,edges:E,allCite,missing:F.missing,flowEdges});
+}
+function bookView(R){
+ const bk=new Map(),of=r=>{const k=bookOf(r);let b=bk.get(k);if(!b){b={ref:k,he:'',path:r.path,date:rowYear(r),book:true,n:0};bk.set(k,b)}else{const y=rowYear(r);if(y!=null&&(b.date==null||y<b.date))b.date=y}b.n++;return b};
+ R.rows.forEach(of);
+ const em=new Map();
+ for(const e of R.edges){const a=bk.get(bookOf(e.s)),b=bk.get(bookOf(e.c));if(!a||!b||a===b)continue;const k=a.ref+'\u0001'+b.ref;const x=em.get(k);if(x){x.w++;e.t.forEach(t=>x.t.add(t))}else em.set(k,{s:a,c:b,w:1,t:new Set(e.t)})}
+ const allCite=new Map();R.rows.forEach(r=>{const s=R.allCite.get(r.ref);if(!s)return;const k=bookOf(r);let t=allCite.get(k);if(!t)allCite.set(k,t=new Set());s.forEach(o=>t.add(o))});
+ return degs({rows:[...bk.values()],edges:[...em.values()],allCite,missing:R.missing,books:true,flowEdges:R.flowEdges});
 }
 const KPREF=['Tanakh','Mishnah','Talmud','Midrash','Halakhah','Kabbalah','Chasidut','Jewish Thought'];
 function corpusColors(names){
@@ -999,179 +1111,364 @@ function corpusColors(names){
  let f=0;names.forEach(n=>{if(m.has(n))return;while(f<10&&used.has(f))f++;if(f<10){m.set(n,f);used.add(f)}else m.set(n,10)});
  return n=>`var(--k${m.has(n)?m.get(n):10})`;
 }
-const estConn=n=>n<=30?'a few seconds':n<=150?'under a minute':`about ${Math.max(1,Math.round(n*0.4/60))} min`;
+C.col=()=> 'var(--k10)';
+/* estimates and the run */
+const fmtDur=s=>s<40?'under a minute':s<90?'about a minute':s<5400?`about ${Math.round(s/60)} minutes`:`about ${(s/3600).toFixed(1)} hours`;
+const VAUTO=180,SAMPLE_N=20,SAMPLE_SZ=50;
 function visSecs(){
- const n=S.total,need=!(S.collected||n<=S.size);
+ const n=S.total,need=!(S.collected||C.sample||n<=S.size);
  const cs=need?Math.ceil(n/CPAGE)*1.1+2:0;
  let ch;if(!need){const rows=connRows();ch=[...new Set(rows.map(r=>secOf(r.ref)))].filter(x=>!C.cache.has(x)).length}else ch=Math.max(1,Math.round(n*0.75*0.4));
  return{cs,ls:ch*0.45,ch,need};
 }
-const fmtDur=s=>s<40?'under a minute':s<90?'about a minute':s<5400?`about ${Math.round(s/60)} minutes`:`about ${(s/3600).toFixed(1)} hours`;
-const VAUTO=180;
+const sampleSecs=()=>SAMPLE_N*1.4+Math.round(Math.min(S.total,SAMPLE_N*SAMPLE_SZ)*0.75*0.4)*0.45;
 function visMsg(){
  const e=visSecs(),t=e.cs+e.ls,n=S.total.toLocaleString();
- let m=e.need?`Visual search maps how all ${n} results cite one another. Step 1 collects every result (${fmtDur(e.cs)}); step 2 looks up Sefaria’s links for roughly ${e.ch.toLocaleString()} chapters (${fmtDur(e.ls)}). Estimated time: ${fmtDur(t)}.`:`Looks up Sefaria’s links for ${e.ch.toLocaleString()} chapter${e.ch===1?'':'s'}. Estimated time: ${fmtDur(t)}.`;
- if(t>VAUTO)m+=' Narrowing by corpus, book or century below makes it much faster.';
+ let m=e.need?`Visual Search maps how all ${n} results cite one another. Step 1 collects every result (${fmtDur(e.cs)}); step 2 looks up Sefaria’s links for roughly ${e.ch.toLocaleString()} chapters (${fmtDur(e.ls)}). Estimated time: ${fmtDur(t)}.`:`Looks up Sefaria’s links for ${e.ch.toLocaleString()} chapter${e.ch===1?'':'s'}. Estimated time: ${fmtDur(t)}.`;
+ if(t>VAUTO)m+=` That is a long run: narrow by corpus, book or century below to make it faster, or map a random sample of ${(SAMPLE_N*SAMPLE_SZ).toLocaleString()} results first.`;
  return m;
+}
+function progress(m){$('#lkMsg').textContent=m;$('#runMsg').textContent=m}
+function syncRunBar(){
+ const b=$('#runBar');const show=(C.pipe||C.ready)&&!S.vis;b.hidden=!show;if(!show)return;
+ $('#runStop').hidden=!C.pipe;$('#runView').textContent=C.pipe?'View progress':'View map';
+ if(!C.pipe)$('#runMsg').innerHTML=`Your visual map for “<bdi>${esc(S.q)}</bdi>” is ready.`;
 }
 function renderConn(){
  const box=$('#lkBox');const has=!!(S.q&&(S.total||S.collected))&&!S.err;const vis=has&&!!S.vis;
- box.hidden=!vis;
+ box.hidden=!vis;syncRunBar();
  $('#rh').textContent=S.vis&&S.q?'Visual search results':'Search results';
- if(S.vis){['#collectBox','#vbar2','#rankBox'].forEach(x=>$(x).hidden=true);$('#countNote').textContent=''}
+ if(S.vis){['#collectBox','#vbar2','#rankBox'].forEach(x=>{$(x).hidden=true});$('#countNote').textContent=''}
  $('#list').hidden=!!S.vis;document.querySelector('.pager').hidden=!!S.vis;
- if(!vis||C.busy||C.pipe)return;
- const full=!!S.collected||S.total<=S.size;
- if(!full){$('#lkOut').hidden=true;$('#lkBtn').hidden=false;$('#lkBtn').disabled=false;const t=visSecs();$('#lkBtn').textContent=t.cs+t.ls>VAUTO?`Start anyway (${fmtDur(t.cs+t.ls)})`:'Start';$('#lkMsg').textContent=C.note||visMsg();$('#lkIntro').textContent='';return}
+ if(!vis){document.querySelector('.over').hidden=false;return}
+ if(C.busy||C.pipe){$('#lkBtn').hidden=false;$('#lkSample').hidden=true;$('#lkOut').hidden=true;$('#lkNarrow').hidden=true;return}
+ const full=!!S.collected||!!C.sample||S.total<=S.size;
+ const t=visSecs(),long=t.cs+t.ls>VAUTO;
+ if(!full){
+  $('#lkOut').hidden=true;$('#lkNarrow').hidden=true;document.querySelector('.over').hidden=false;
+  $('#lkBtn').hidden=false;$('#lkBtn').disabled=false;$('#lkBtn').textContent=long?`Start anyway (${fmtDur(t.cs+t.ls)})`:'Start';
+  $('#lkSample').hidden=!long||S.total<=SAMPLE_N*SAMPLE_SZ*2;$('#lkSample').textContent=`Map a random sample (${fmtDur(sampleSecs())})`;
+  $('#lkMsg').textContent=C.note||visMsg();$('#lkScope').innerHTML='';return;
+ }
+ $('#lkSample').hidden=true;
  const rows=connRows();
  const miss=[...new Set(rows.map(r=>secOf(r.ref)))].filter(x=>!C.cache.has(x)).length;
  const key=connKey(rows);
- const scope=S.cent!==null?' from '+(S.cent==='u'?'undated works':centLabel(S.cent)):'';
- $('#lkIntro').textContent=`How the ${rows.length.toLocaleString()} passages${scope} in these results quote, cite or comment on one another, from Sefaria’s links between texts.`;
- if(key!==C.key&&rows.length&&!miss){C.res=computeConn(rows);C.key=key;$('#lkOut').hidden=false;requestAnimationFrame(drawConn)}
+ if(key!==C.key&&rows.length&&!miss){C.res=computeConn(rows);C.key=key;C.sel=null}
  const fresh=key===C.key&&!!C.res;
  $('#lkOut').hidden=!fresh;
+ document.querySelector('.over').hidden=fresh;
  const need=!fresh||C.res.missing>0;
  $('#lkBtn').hidden=!need;$('#lkBtn').disabled=!rows.length;
- $('#lkBtn').textContent=fresh?'Look up the rest':'Start';
+ $('#lkBtn').textContent=fresh?'Look up the rest':long?`Start anyway (${fmtDur(t.cs+t.ls)})`:'Start';
  $('#lkMsg').textContent=!rows.length?'No passages to connect.':need?(C.note||visMsg()):'';
+ $('#lkNarrow').hidden=!fresh;$('#lkNarrow').textContent=C.showNarrow?'Hide narrowing':'Change narrowing';
+ if(fresh&&!C.showNarrow)$('#narrowBox').hidden=true;
+ const where=S.filters.length?'narrowed to '+S.filters.map(f=>f.split('/').pop()).join(', '):'the whole library';
+ const cent=S.cent!==null?' · '+(S.cent==='u'?'undated works':centLabel(S.cent)):'';
+ $('#lkScope').innerHTML=fresh?`“<bdi>${esc(S.q)}</bdi>” · ${C.sample&&!S.collected?`random sample of ${rows.length.toLocaleString()} passages from ${S.total.toLocaleString()} results`:`${rows.length.toLocaleString()} passages`} · ${esc(where)}${esc(cent)}`:'';
+ if(fresh&&C.drawn!==C.key+'|'+innerWidth)requestAnimationFrame(drawConn);
 }
 function visPlan(){
  if(!S.vis||!S.q||S.err)return;
  C.note='';renderConn();
- const full=!!S.collected||S.total<=S.size;
+ const full=!!S.collected||!!C.sample||S.total<=S.size;
  if(full&&C.res&&C.key===connKey(connRows())&&!C.res.missing)return;
  const t=visSecs();if(t.cs+t.ls<=VAUTO)runVis();
 }
 async function runVis(){
  if(C.pipe){S.stop=true;C.stop=true;$('#lkBtn').textContent='Stopping…';return}
- C.pipe=true;C.note='';$('#lkOut').hidden=true;$('#lkBtn').hidden=false;$('#lkBtn').disabled=false;$('#lkBtn').textContent='Stop';
- let two=false;
+ C.pipe=true;C.note='';C.ready=false;$('#lkOut').hidden=true;$('#lkSample').hidden=true;$('#lkBtn').hidden=false;$('#lkBtn').disabled=false;$('#lkBtn').textContent='Stop';syncRunBar();
+ let two=false,ok=true;
  try{
-  if(!(S.collected||S.total<=S.size)){
-   two=true;C.step='Step 1 of 2 · ';$('#lkMsg').textContent=C.step+'Collecting every result…';
+  if(!(S.collected||C.sample||S.total<=S.size)){
+   two=true;C.step='Step 1 of 2 · ';progress(C.step+'Collecting every result…');
    await collect();
-   if(!S.collected||(S.cinfo&&S.cinfo.stopped)){C.note=S.collected?`Stopped after collecting ${S.collected.length.toLocaleString()} passages. Start again to map them, or narrow the search first.`:'Stopped before any results were collected.';return}
+   if(!S.collected||(S.cinfo&&S.cinfo.stopped)){ok=false;C.note=S.collected?`Stopped after collecting ${S.collected.length.toLocaleString()} passages. Start again to map them, or narrow the search first.`:'Stopped before any results were collected.';return}
   }
   C.step=two?'Step 2 of 2 · ':'';
-  await runConn();
- }finally{C.pipe=false;C.step='';renderConn()}
- if(C.res&&C.res.deg.size>260&&C.unit!=='book'){C.unit='book';$('#lkUnit').value='book'}
- drawConn();
+  ok=await runConn();
+ }finally{C.pipe=false;C.step='';C.stop=false;S.stop=false;renderConn()}
+ if(ok)afterRun();
+}
+async function runSample(){
+ if(C.pipe)return;
+ C.pipe=true;C.note='';C.ready=false;$('#lkOut').hidden=true;$('#lkSample').hidden=true;$('#lkBtn').hidden=false;$('#lkBtn').textContent='Stop';syncRunBar();
+ let ok=false;
+ try{
+  const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.total}];
+  const lim=j=>Math.min(j.c,MAXR),tot=jobs.reduce((a,j)=>a+lim(j),0);
+  const map=new Map(),used=new Set();C.step='Step 1 of 2 · ';
+  for(let i=0,tries=0;i<SAMPLE_N&&tries<SAMPLE_N*4&&!C.stop;tries++){
+   let r=Math.random()*tot,j=jobs[0];for(const x of jobs){if(r<lim(x)){j=x;break}r-=lim(x)}
+   const start=Math.floor(Math.random()*Math.max(1,lim(j)-SAMPLE_SZ));const k=jobs.indexOf(j)+':'+Math.floor(start/SAMPLE_SZ);if(used.has(k))continue;used.add(k);
+   progress(C.step+`Drawing a random sample… ${i+1} of ${SAMPLE_N} draws`);
+   const d=parse(await api('/api/search-wrapper',body(start,SAMPLE_SZ,j.f,true)));d.rows.forEach(x=>merge(map,x));i++;
+   await sleep(300);
+  }
+  if(C.stop){C.note='Stopped while drawing the sample.';return}
+  C.sample=[...map.values()];C.step='Step 2 of 2 · ';
+  ok=await runConn();
+ }catch(e){C.note=netErr(e)}
+ finally{C.pipe=false;C.step='';C.stop=false;renderConn()}
+ if(ok)afterRun();
 }
 async function runConn(){
- if(C.busy){C.stop=true;$('#lkBtn').textContent='Stopping…';return}
- const rows=connRows();if(!rows.length)return;
- const secs=[...new Set(rows.map(r=>secOf(r.ref)))].filter(s=>!C.cache.has(s));
- C.busy=true;C.stop=false;C.ran=true;$('#lkBtn').textContent='Stop';
+ const rows=connRows();if(!rows.length)return false;
+ const all=[...new Set(rows.map(r=>secOf(r.ref)))];
+ C.busy=true;C.stop=false;C.note='';progress((C.step||'')+'Checking links saved in this browser…');
+ await warmCache(all);
+ const secs=all.filter(s=>!C.cache.has(s));
  let done=0,fail=0,net=false,i=0;
- C.note='';const msg=()=>{$('#lkMsg').textContent=`${C.step||''}Looking up Sefaria’s links: ${done.toLocaleString()} of ${secs.length.toLocaleString()} chapters…`};msg();
+ const msg=()=>progress(`${C.step||''}Looking up Sefaria’s links: ${done.toLocaleString()} of ${secs.length.toLocaleString()} chapters…`);if(secs.length)msg();
  const worker=async()=>{while(i<secs.length&&!C.stop&&!net){const s=secs[i++];try{await getSec(s)}catch(e){if(e instanceof TypeError)net=true;else fail++}done++;msg();if(i<secs.length)await sleep(120)}};
  await Promise.all([worker(),worker(),worker()]);
- C.busy=false;const stopped=C.stop;C.stop=false;
- const rows2=connRows();C.res=computeConn(rows2);C.key=connKey(rows2);
- renderConn();drawConn();
+ C.busy=false;const stopped=C.stop;
+ const rows2=connRows();C.res=computeConn(rows2);C.key=connKey(rows2);C.sel=null;C.drawn='';
  const notes=[];
- if(stopped)notes.push('Stopped early: connections cover the chapters looked up so far.');
+ if(stopped)notes.push('Stopped early: the map covers the chapters looked up so far.');
  if(fail)notes.push(`${fail} chapter${fail>1?'s':''} could not be looked up.`);
  if(net)notes.push(netErr(new TypeError('network')));
- C.note=notes.join(' ');if(C.note)$('#lkMsg').textContent=C.note;
+ C.note=notes.join(' ');
+ return true;
 }
-function bookView(R){
- const bk=new Map(),of=r=>{const k=bookOf(r);let b=bk.get(k);if(!b){b={ref:k,he:'',path:r.path,date:rowYear(r),book:true,n:0};bk.set(k,b)}else{const y=rowYear(r);if(y!=null&&(b.date==null||y<b.date))b.date=y}b.n++;return b};
- R.rows.forEach(of);
- const em=new Map();
- for(const e of R.edges){const a=bk.get(bookOf(e.s)),b=bk.get(bookOf(e.c));if(!a||!b||a===b)continue;const k=a.ref+'\u0001'+b.ref;const x=em.get(k);if(x){x.w++;e.t.forEach(t=>x.t.add(t))}else em.set(k,{s:a,c:b,w:1,t:new Set(e.t)})}
- const indeg=new Map(),deg=new Map(),allCite=new Map();
- for(const e of em.values()){indeg.set(e.s.ref,(indeg.get(e.s.ref)||0)+e.w);deg.set(e.s.ref,(deg.get(e.s.ref)||0)+e.w);deg.set(e.c.ref,(deg.get(e.c.ref)||0)+e.w)}
- R.rows.forEach(r=>{const s=R.allCite.get(r.ref);if(!s)return;const k=bookOf(r);let t=allCite.get(k);if(!t)allCite.set(k,t=new Set());s.forEach(o=>t.add(o))});
- return{rows:[...bk.values()],edges:[...em.values()],indeg,deg,allCite,missing:R.missing,books:true};
+function afterRun(){
+ C.ready=!S.vis;syncRunBar();
+ renderConn();drawConn();saveMap();
 }
+/* drawing */
 function drawConn(){
- const R0=C.res;if(!R0||$('#lkOut').hidden)return;
- const R=C.unit==='book'?bookView(R0):R0;C.view=R;
- const corpora=new Map();R.edges.forEach(e=>[e.s,e.c].forEach(r=>{const k=corpusOf(r);corpora.set(k,(corpora.get(k)||0)+1)}));
- const col=corpusColors([...corpora].sort((a,b)=>b[1]-a[1]).map(x=>x[0]));C.col=col;
- const n=R0.edges.length;
- $('#lkSum').textContent=n?`${n.toLocaleString()} connection${n===1?'':'s'} among ${R0.deg.size.toLocaleString()} of these passages`+(R.missing?` (${R.missing.toLocaleString()} chapter${R.missing===1?'':'s'} not looked up yet)`:''):'No links between these passages in Sefaria’s database'+(S.lkAuto?'':'. Try including quotations found by software');
- $('#arcLegend').innerHTML=[...corpora].sort((a,b)=>b[1]-a[1]).map(([k])=>`<span><i style="background:${col(k)}"></i>${esc(k)}</span>`).join('');
- drawArcs(R,col);drawCited(R,col);drawFlow(R,col);
+ if(!C.res||$('#lkOut').hidden)return;
+ const F=C.res;
+ if(C.colKey!==C.key){const cnt=new Map();F.edges.forEach(e=>[e.s,e.c].forEach(r=>{const k=corpusOf(r);cnt.set(k,(cnt.get(k)||0)+1)}));C.corp=[...cnt].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);C.col=corpusColors(C.corp);C.colKey=C.key}
+ const Rp=viewPass();C.vp=Rp;
+ const unit=C.unit||(innerWidth<600||Rp.deg.size>260?'book':'passage');$('#lkUnit').value=unit;
+ const R=unit==='book'?bookView(Rp):Rp;C.view=R;
+ if(C.sel&&!R.rows.some(r=>r.ref===C.sel))C.sel=null;
+ drawTypes();drawFilt();drawStats(Rp);drawLegend();drawArcs(R);drawCited(R);drawFlow(Rp.flowEdges);drawSide();
+ C.drawn=C.key+'|'+innerWidth;
 }
-function drawArcs(R,col){
- const box=$('#arc'),W=Math.max(300,Math.round(box.clientWidth||700)),H=W<600?250:300,base=H-46,m=16;
+function drawTypes(){
+ const cn=C.res.counts;
+ $('#lkTypes').innerHTML=LGRP.map(g=>`<button type="button" class="lt" data-lg="${g.k}" aria-pressed="${S.lg.has(g.k)}" title="${S.lg.has(g.k)?'Hide':'Show'} ${esc(g.n.toLowerCase())}">${esc(g.n)}<em>${(cn[g.k]||0).toLocaleString()}</em></button>`).join('');
+}
+function drawFilt(){
+ const p=[];
+ C.hide.forEach(k=>p.push(`<span class="nchip">Hiding ${esc(k)}<button type="button" data-fx="h" data-k="${esc(k)}" aria-label="Show ${esc(k)} again">×</button></span>`));
+ if(C.pair)p.push(`<span class="nchip">Only ${esc(C.pair[1])} citing ${esc(C.pair[0])}<button type="button" data-fx="p" aria-label="Show all corpora">×</button></span>`);
+ if(C.win)p.push(`<span class="nchip">${esc(yLabel(C.win[0]))} to ${esc(yLabel(C.win[1]))}<button type="button" data-fx="w" aria-label="Zoom out">×</button></span>`);
+ $('#lkFilt').innerHTML=p.length?'<span class="small muted">Showing:</span>'+p.join('')+'<button type="button" class="nclear" data-fx="all">Clear all</button>':'';
+}
+function drawStats(Rp){
+ const n=Rp.rows.length,E=Rp.edges,conn=Rp.deg.size;
+ const top=[...Rp.indeg].sort((a,b)=>b[1]-a[1])[0];
+ const pairs=new Map();E.forEach(e=>{const k=corpusOf(e.s)+'\u0001'+corpusOf(e.c);pairs.set(k,(pairs.get(k)||0)+1)});const tp=[...pairs].sort((a,b)=>b[1]-a[1])[0];
+ const cents=new Map();E.forEach(e=>{const y=rowYear(e.c);if(y==null)return;const k=centKey(y);cents.set(k,(cents.get(k)||0)+1)});const tc=[...cents].sort((a,b)=>b[1]-a[1])[0];
+ const st=(l,v,s,a='')=>`<${a?'button type="button" '+a:'div'} class="stat"><small>${esc(l)}</small><b title="${esc(v)}">${esc(v)}</b><span>${esc(s)}</span></${a?'button':'div'}>`;
+ const out=[st('Passages mapped',n.toLocaleString(),C.sample&&!S.collected?'random sample':'all results'+(S.cent!==null?' from '+(S.cent==='u'?'undated works':centLabel(S.cent)):'')),
+  st('Connections',E.length.toLocaleString(),n?`${Math.round(conn/n*100)}% of passages connected`:'')];
+ if(top)out.push(st('Most cited',top[0],`cited ${top[1]} time${top[1]===1?'':'s'} here`,`data-sel="${esc(top[0])}"`));
+ if(tp){const[a,b]=tp[0].split('\u0001');out.push(st('Busiest path',`${a} → ${b}`,`${b} citing ${a} · ${tp[1]}`,`data-pa="${esc(a)}" data-pb="${esc(b)}"`))}
+ if(tc)out.push(st('Peak century of citing',centLabel(tc[0]).replace(' CE',''),`${tc[1]} citation${tc[1]===1?'':'s'} made`));
+ $('#lkStats').innerHTML=out.join('');
+}
+function drawLegend(){
+ $('#arcLegend').innerHTML=(C.corp||[]).map(k=>`<button type="button" data-corp="${esc(k)}" aria-pressed="${!C.hide.has(k)}" title="${C.hide.has(k)?'Show':'Hide'} ${esc(k)}"><i style="background:${C.col(k)}"></i>${esc(k)}</button>`).join('');
+}
+function drawArcs(R){
+ const box=$('#arc'),W=Math.max(300,Math.round(box.clientWidth||700)),H=W<600?280:400,base=H-46,m=16;
  let nodes=R.rows.filter(r=>R.deg.has(r.ref));const CAP=W<600?120:260;let note='';
- if(nodes.length>CAP){nodes=[...nodes].sort((a,b)=>R.deg.get(b.ref)-R.deg.get(a.ref)).slice(0,CAP);note=` Showing the ${CAP} most connected of ${R.deg.size.toLocaleString()} connected passages.`}
- const unit=R.books?'book':'passage';$('#arcNote').textContent=nodes.length?`${R.books?'Books':'Passages'} are placed from earliest to latest. Each arc joins a ${unit} to a later one that quotes, cites or comments on it${R.books?'; thicker arcs mean more connections':''}. Bigger dots are cited more often. Point at a dot to trace its links; click to ${R.books?'narrow the results to that book':'open the passage'}.`+note:'';
+ if(nodes.length>CAP){nodes=[...nodes].sort((a,b)=>R.deg.get(b.ref)-R.deg.get(a.ref)).slice(0,CAP);note=`Showing the ${CAP} most connected of ${R.deg.size.toLocaleString()} connected ${R.books?'books':'passages'}. Switch to books, or drag across the timeline to zoom in.`}
+ $('#arcNote').textContent=nodes.length?note:'No connections match the current filters.';
+ C.pos=[];
  if(!nodes.length){box.innerHTML='';return}
  nodes.sort((a,b)=>(rowYear(a)??1e9)-(rowYear(b)??1e9)||a.ref.localeCompare(b.ref));
  const pos=new Map(),step=nodes.length>1?(W-2*m)/(nodes.length-1):0;
- nodes.forEach((r,i)=>pos.set(r.ref,nodes.length>1?m+i*step:W/2));
+ nodes.forEach((r,i)=>{const x=nodes.length>1?m+i*step:W/2;pos.set(r.ref,x);C.pos.push({ref:r.ref,x,y:rowYear(r)})});
  const maxIn=Math.max(1,...nodes.map(r=>R.indeg.get(r.ref)||0));
- const rmax=Math.max(4,Math.min(9.5,step*0.7)),rad=r=>2.5+(rmax-2.5)*Math.sqrt((R.indeg.get(r.ref)||0)/maxIn);
- let out=`<line class="base" x1="${m}" x2="${W-m}" y1="${base}" y2="${base}"/>`;
+ const rmax=Math.max(4,Math.min(10,step*0.7)),rad=r=>2.5+(rmax-2.5)*Math.sqrt((R.indeg.get(r.ref)||0)/maxIn);
+ let out=`<rect class="hit" x="0" y="0" width="${W}" height="${H}" fill="transparent"/><line class="base" x1="${m}" x2="${W-m}" y1="${base}" y2="${base}"/>`;
  for(const e of R.edges){const x1=pos.get(e.s.ref),x2=pos.get(e.c.ref);if(x1==null||x2==null)continue;
   const a=Math.min(x1,x2),b=Math.max(x1,x2),h=Math.max(8,(b-a)/(W-2*m)*(base-16)),k=(base-h*4/3).toFixed(1);
-  out+=`<path d="M${a.toFixed(1)} ${base}C${a.toFixed(1)} ${k} ${b.toFixed(1)} ${k} ${b.toFixed(1)} ${base}" stroke="${col(corpusOf(e.s))}"${e.w>1?` style="stroke-width:${(1.3+1.6*Math.log2(e.w)).toFixed(1)}px"`:''} data-s="${esc(e.s.ref)}" data-c="${esc(e.c.ref)}"><title>${esc(e.c.ref)} → ${esc(e.s.ref)}${e.w>1?' · '+e.w+' connections':''} (${esc([...new Set([...e.t].map(t=>LINKT[t]))].join(', '))})</title></path>`}
+  out+=`<path d="M${a.toFixed(1)} ${base}C${a.toFixed(1)} ${k} ${b.toFixed(1)} ${k} ${b.toFixed(1)} ${base}" stroke="${C.col(corpusOf(e.s))}"${e.w>1?` style="stroke-width:${(1.3+1.6*Math.log2(e.w)).toFixed(1)}px"`:''} data-s="${esc(e.s.ref)}" data-c="${esc(e.c.ref)}"><title>${esc(e.c.ref)} → ${esc(e.s.ref)}${e.w>1?' · '+e.w+' connections':''} (${esc([...new Set([...e.t].map(t=>LINKT[t]))].join(', '))})</title></path>`}
  for(const r of nodes){const n=R.indeg.get(r.ref)||0;
-  out+=`<circle cx="${pos.get(r.ref).toFixed(1)}" cy="${base}" r="${rad(r).toFixed(1)}" fill="${col(corpusOf(r))}" data-ref="${esc(r.ref)}" tabindex="0" role="button" aria-label="${esc(r.ref)}, ${esc(yLabel(rowYear(r)))}, cited by ${n}"><title>${esc(r.ref)} · ${esc(yLabel(rowYear(r)))} · cited ${n} time${n===1?'':'s'} by ${R.books?'passages in other books':'other passages'} here</title></circle>`}
+  out+=`<circle cx="${pos.get(r.ref).toFixed(1)}" cy="${base}" r="${rad(r).toFixed(1)}" fill="${C.col(corpusOf(r))}" data-ref="${esc(r.ref)}"${r.ref===C.sel?' class="sel"':''} tabindex="0" role="button" aria-label="${esc(r.ref)}, ${esc(yLabel(rowYear(r)))}, cited ${n} times"><title>${esc(r.ref)} · ${esc(yLabel(rowYear(r)))} · cited ${n} time${n===1?'':'s'} here</title></circle>`}
  let last=-1e9,prev;
  for(const r of nodes){const y=rowYear(r),ck=y==null?'u':centKey(y);if(ck===prev)continue;prev=ck;const x=pos.get(r.ref);if(x-last<74)continue;last=x;
   const t=y==null?'Undated':centLabel(ck).replace(' CE','');out+=`<text x="${Math.min(Math.max(x,m+30),W-m-30).toFixed(1)}" y="${base+19}" text-anchor="middle">${esc(t)}</text>`}
  const hubs=[...nodes].filter(r=>(R.indeg.get(r.ref)||0)>=2).sort((a,b)=>R.indeg.get(b.ref)-R.indeg.get(a.ref)).slice(0,8);const placed=[];
  for(const r of hubs){const x=pos.get(r.ref),w=r.ref.length*6.6;const cx=Math.min(Math.max(x,m+w/2),W-m-w/2);if(placed.some(p=>Math.abs(p.x-cx)<(p.w+w)/2+10))continue;placed.push({x:cx,w});out+=`<text class="hub" x="${cx.toFixed(1)}" y="${base+37}" text-anchor="middle">${esc(r.ref)}</text>`}
- box.innerHTML=`<svg class="arcs" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Citation arcs between passages over time">${out}</svg>`;
+ box.innerHTML=`<svg class="arcs" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Citation arcs over time. Drag across to zoom to a period.">${out}</svg>`;
+ C.arcW=W;
+ if(C.sel)hlArc(C.sel);
 }
 function hlArc(ref){
  const svg=$('#arc svg');if(!svg)return;
+ if(ref==null)ref=C.sel;
  svg.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));
  if(ref==null){svg.classList.remove('hl');return}
  const near=new Set([ref]);svg.querySelectorAll('path[data-s]').forEach(p=>{if(p.dataset.s===ref||p.dataset.c===ref){p.classList.add('on');near.add(p.dataset.s);near.add(p.dataset.c)}});
  svg.querySelectorAll('circle').forEach(c=>{if(near.has(c.dataset.ref))c.classList.add('on')});svg.classList.add('hl');
 }
-function drawCited(R,col){
+function drawCited(R){
  const all=C.scope==='all';
+ $('#citedH').textContent=R.books?'Most-cited books':'Most-cited passages';
  const list=R.rows.map(r=>({r,n:all?(R.allCite.get(r.ref)||{size:0}).size:(R.indeg.get(r.ref)||0)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||((rowYear(a.r)??1e9)-(rowYear(b.r)??1e9)));
  const top=list.slice(0,C.citeMore?30:10),mx=top.length?top[0].n:1;
- $('#citedH').textContent=R.books?'Most-cited books':'Most-cited passages';$('#citedNote').textContent=R.books?'Click a book to narrow the results to it.':'Click a passage to open it.';
- $('#cited').innerHTML=top.length?top.map(x=>`<button type="button" class="cite" data-ref="${esc(x.r.ref)}" title="${esc(x.r.ref)} · ${esc(yLabel(rowYear(x.r)))} · cited by ${x.n}"><span class="cdot" style="background:${col(corpusOf(x.r))}"></span><span class="cref">${esc(x.r.ref)}</span><i style="width:${Math.max(3,x.n/mx*100).toFixed(1)}%"></i><em>${x.n.toLocaleString()}</em></button>`).join('')+(list.length>10?`<button type="button" class="more" id="citeMore">${C.citeMore?'Show fewer':`Show more (${Math.min(list.length,30)-10} more)`}</button>`:''):`<p class="muted small">None of these ${R.books?'books':'passages'} is cited by ${all?'other texts in Sefaria’s links':R.books?'another book in these results':'another passage in these results'}.</p>`;
+ $('#cited').innerHTML=top.length?top.map(x=>`<button type="button" class="cite${x.r.ref===C.sel?' on':''}" data-ref="${esc(x.r.ref)}" title="${esc(x.r.ref)} · ${esc(yLabel(rowYear(x.r)))} · cited ${x.n} times"><span class="cdot" style="background:${C.col(corpusOf(x.r))}"></span><span class="cref">${esc(x.r.ref)}</span><i style="width:${Math.max(3,x.n/mx*100).toFixed(1)}%"></i><em>${x.n.toLocaleString()}</em></button>`).join('')+(list.length>10?`<button type="button" class="more" id="citeMore">${C.citeMore?'Show fewer':`Show more (${Math.min(list.length,30)-10} more)`}</button>`:''):`<p class="muted small">None of these ${R.books?'books':'passages'} is cited ${all?'in Sefaria’s links':'by another '+(R.books?'book':'passage')+' here'}.</p>`;
 }
-function drawFlow(R,col){
+function drawFlow(E){
  const box=$('#flow');
- if(!R.edges.length){box.innerHTML='<p class="muted small">No connections to chart yet.</p>';return}
- const tally=f=>{const m=new Map();R.edges.forEach(e=>{const k=f(e);m.set(k,(m.get(k)||0)+(e.w||1))});return m};
+ if(!E.length){box.innerHTML='<p class="muted small">No connections to chart with the current filters.</p>';return}
+ const tally=f=>{const m=new Map();E.forEach(e=>{const k=f(e);m.set(k,(m.get(k)||0)+1)});return m};
  const grp=m=>{const a=[...m].sort((x,y)=>y[1]-x[1]);const keep=new Set((a.length>7?a.slice(0,6):a).map(x=>x[0]));return k=>keep.has(k)?k:'Other'};
  const gL=grp(tally(e=>corpusOf(e.s))),gR=grp(tally(e=>corpusOf(e.c)));
  const pairs=new Map(),L=new Map(),Rt=new Map();
- R.edges.forEach(e=>{const a=gL(corpusOf(e.s)),b=gR(corpusOf(e.c)),w=e.w||1;pairs.set(a+'\u0001'+b,(pairs.get(a+'\u0001'+b)||0)+w);L.set(a,(L.get(a)||0)+w);Rt.set(b,(Rt.get(b)||0)+w)});
+ E.forEach(e=>{const a=gL(corpusOf(e.s)),b=gR(corpusOf(e.c));pairs.set(a+'\u0001'+b,(pairs.get(a+'\u0001'+b)||0)+1);L.set(a,(L.get(a)||0)+1);Rt.set(b,(Rt.get(b)||0)+1)});
  const ord=m=>[...m].sort((x,y)=>(x[0]==='Other')-(y[0]==='Other')||y[1]-x[1]);
- const Lk=ord(L),Rk=ord(Rt),tot=[...L.values()].reduce((a,b)=>a+b,0);
+ const Lk=ord(L),Rk=ord(Rt),tot=E.length;
  const W=Math.max(280,Math.round(box.clientWidth||420)),lw=Math.min(130,Math.round(W*0.32)),bw=9,x1=lw,x2=W-lw,gap=8,minH=18;
  const n=Math.max(Lk.length,Rk.length),s=Math.max(0.5,(Math.max(160,n*34)-gap*(n-1))/tot);
  const lay=arr=>{let y=6;const m=new Map();arr.forEach(([k,c])=>{const h=Math.max(2,c*s);m.set(k,{y,h,off:0});y+=Math.max(h,minH)+gap});return{m,end:y}};
  const LL=lay(Lk),RL=lay(Rk),H=Math.ceil(Math.max(LL.end,RL.end))+4;
- const ps=[...pairs].map(([k,c])=>{const[a,b]=k.split('\u0001');return{a,b,c}}).sort((p,q)=>Lk.findIndex(x=>x[0]===p.a)-Lk.findIndex(x=>x[0]===q.a)||Rk.findIndex(x=>x[0]===p.b)-Rk.findIndex(x=>x[0]===q.b));
- const rOff=new Map();let out='';
- const rOrder=[...ps].sort((p,q)=>Rk.findIndex(x=>x[0]===p.b)-Rk.findIndex(x=>x[0]===q.b)||Lk.findIndex(x=>x[0]===p.a)-Lk.findIndex(x=>x[0]===q.a));
- rOrder.forEach(p=>{const r=RL.m.get(p.b);p.ry=r.y+r.off+p.c*s/2;r.off+=p.c*s});
- ps.forEach(p=>{const l=LL.m.get(p.a);const ly=l.y+l.off+p.c*s/2;l.off+=p.c*s;const mx=(x1+bw+x2)/2;
-  out+=`<path d="M${x1+bw} ${ly.toFixed(1)}C${mx} ${ly.toFixed(1)} ${mx} ${p.ry.toFixed(1)} ${x2} ${p.ry.toFixed(1)}" stroke="${col(p.a)}" stroke-width="${Math.max(1,p.c*s).toFixed(1)}"><title>${esc(p.b)} citing ${esc(p.a)}: ${p.c.toLocaleString()}</title></path>`});
- Lk.forEach(([k,c])=>{const b=LL.m.get(k);out+=`<rect x="${x1}" y="${b.y.toFixed(1)}" width="${bw}" height="${b.h.toFixed(1)}" fill="${col(k)}"><title>${esc(k)}: cited ${c.toLocaleString()} times</title></rect><text x="${x1-6}" y="${(b.y+b.h/2).toFixed(1)}" text-anchor="end" dominant-baseline="central">${esc(k)}</text>`});
- Rk.forEach(([k,c])=>{const b=RL.m.get(k);out+=`<rect x="${x2}" y="${b.y.toFixed(1)}" width="${bw}" height="${b.h.toFixed(1)}" fill="${col(k)}"><title>${esc(k)}: cites ${c.toLocaleString()} times</title></rect><text x="${x2+bw+6}" y="${(b.y+b.h/2).toFixed(1)}" dominant-baseline="central">${esc(k)}</text>`});
- box.innerHTML=`<svg class="flow" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Citations between corpora">${out}</svg>`;
+ const li=k=>Lk.findIndex(x=>x[0]===k),ri=k=>Rk.findIndex(x=>x[0]===k);
+ const ps=[...pairs].map(([k,c])=>{const[a,b]=k.split('\u0001');return{a,b,c}}).sort((p,q)=>li(p.a)-li(q.a)||ri(p.b)-ri(q.b));
+ [...ps].sort((p,q)=>ri(p.b)-ri(q.b)||li(p.a)-li(q.a)).forEach(p=>{const r=RL.m.get(p.b);p.ry=r.y+r.off+p.c*s/2;r.off+=p.c*s});
+ let out='';
+ ps.forEach(p=>{const l=LL.m.get(p.a);const ly=l.y+l.off+p.c*s/2;l.off+=p.c*s;const mx=(x1+bw+x2)/2;const on=C.pair&&C.pair[0]===p.a&&C.pair[1]===p.b;
+  out+=`<path d="M${x1+bw} ${ly.toFixed(1)}C${mx} ${ly.toFixed(1)} ${mx} ${p.ry.toFixed(1)} ${x2} ${p.ry.toFixed(1)}" stroke="${C.col(p.a)}" stroke-width="${Math.max(1,p.c*s).toFixed(1)}" data-a="${esc(p.a)}" data-b="${esc(p.b)}"${on?' class="on"':''}><title>${esc(p.b)} citing ${esc(p.a)}: ${p.c.toLocaleString()}${p.a==='Other'||p.b==='Other'?'':' · click to show only these arcs'}</title></path>`});
+ Lk.forEach(([k,c])=>{const b=LL.m.get(k);out+=`<rect x="${x1}" y="${b.y.toFixed(1)}" width="${bw}" height="${b.h.toFixed(1)}" fill="${C.col(k)}"><title>${esc(k)}: cited ${c.toLocaleString()} times</title></rect><text x="${x1-6}" y="${(b.y+b.h/2).toFixed(1)}" text-anchor="end" dominant-baseline="central">${esc(k)}</text>`});
+ Rk.forEach(([k,c])=>{const b=RL.m.get(k);out+=`<rect x="${x2}" y="${b.y.toFixed(1)}" width="${bw}" height="${b.h.toFixed(1)}" fill="${C.col(k)}"><title>${esc(k)}: cites ${c.toLocaleString()} times</title></rect><text x="${x2+bw+6}" y="${(b.y+b.h/2).toFixed(1)}" dominant-baseline="central">${esc(k)}</text>`});
+ box.innerHTML=`<svg class="flow${C.pair?' pair':''}" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Citations between corpora. Click a band to show only those arcs.">${out}</svg>`;
+}
+function drawSide(){
+ const box=$('#lkSide'),row=$('#arcRow'),R=C.view;
+ const node=C.sel&&R?R.rows.find(r=>r.ref===C.sel):null;
+ if(!node){box.hidden=true;box.innerHTML='';row.classList.remove('sel');return}
+ row.classList.add('sel');box.hidden=false;
+ const byY=(a,b)=>(rowYear(a)??1e9)-(rowYear(b)??1e9);
+ const ins=R.edges.filter(e=>e.s.ref===node.ref).map(e=>e.c).sort(byY),outs=R.edges.filter(e=>e.c.ref===node.ref).map(e=>e.s).sort(byY);
+ const li=r=>`<li><button type="button" class="cl" data-sel="${esc(r.ref)}">${esc(r.ref)}</button> <span class="acc">· ${esc(yLabel(rowYear(r)))}</span></li>`;
+ const lst=(h,a)=>a.length?`<h5>${h} (${a.length})</h5><ol>${a.slice(0,30).map(li).join('')}</ol>${a.length>30?`<p class="small muted">and ${a.length-30} more</p>`:''}`:'';
+ let h=`<div class="shead"><div><h4>${esc(node.ref)}</h4>${node.he?`<div class="heref" dir="rtl">${esc(node.he)}</div>`:''}</div><button type="button" class="x" data-side="close" aria-label="Close details">×</button></div><p class="meta"><span class="cdot" style="background:${C.col(corpusOf(node))}"></span>${esc(String(node.path||'').split('/').join(' › '))} · ${esc(yLabel(rowYear(node)))}</p>`;
+ if(R.books){
+  h+=`<p class="small">${node.n.toLocaleString()} passage${node.n===1?'':'s'} in these results.</p><div class="sbtns"><button type="button" class="btn" data-side="narrow">Narrow the search to this book</button></div>`+lst('Cited here by',ins)+lst('Cites, here',outs);
+ }else{
+  h+=(node.frag?`<p class="snip" dir="${dirOf(node.frag)}">${fragHtml(node.frag)}</p>`:'')+`<div class="sbtns"><button type="button" class="btn" data-side="open">Open passage</button><button type="button" class="btn" data-side="trace">Trace back to the earliest source</button></div><div class="trace" id="lkTrace">${C.traceFor===node.ref?C.traceHtml||'':''}</div>`+lst('Cited here by',ins)+lst('Cites, here',outs);
+ }
+ box.innerHTML=h;
+}
+function selectNode(ref){
+ C.sel=C.sel===ref?null:ref;
+ drawArcs(C.view);drawCited(C.view);drawSide();
+ if(C.sel&&innerWidth<1000)$('#lkSide').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+async function traceBack(ref){
+ const tok=++C.traceTok;C.traceFor=ref;C.traceHtml='';
+ const box=()=>$('#lkTrace');if(box())box().innerHTML='<p class="muted small">Tracing earlier sources…</p>';
+ const start=findAnyRow(ref);const seen=new Set([ref]);let count=0;const MAXN=40,MAXD=4,MAXK=6;
+ const kids=async(r,y,d)=>{
+  if(d>=MAXD||count>=MAXN)return[];
+  let L;try{L=await getSec(secOf(r))}catch(e){return[]}
+  if(tok!==C.traceTok)return[];
+  const ex=new Set(expandRef(r)),by=new Map();
+  for(const l of L){if(!linkOk(l.t)||!l.a.some(a=>ex.has(a)))continue;if(otherCites(y,l)!==false)continue;if(seen.has(l.o)||by.has(l.o))continue;by.set(l.o,l)}
+  const arr=[...by.values()].sort((a,b)=>(a.d??1e9)-(b.d??1e9)).slice(0,MAXK),out=[];
+  for(const l of arr){if(count>=MAXN)break;seen.add(l.o);count++;out.push({o:l.o,d:l.d,c:l.c,t:l.t,k:[]})}
+  if(box()&&C.traceFor===ref)box().innerHTML=`<p class="muted small">Tracing earlier sources… ${count} found</p>`;
+  for(const n of out)n.k=await kids(n.o,n.d,d+1);
+  return out;
+ };
+ const tree=await kids(ref,start?rowYear(start):null,0);
+ if(tok!==C.traceTok)return;
+ const inR=new Set((C.vp?C.vp.rows:[]).map(r=>r.ref));
+ const li=n=>`<li><span class="cdot" style="background:${C.col(n.c)}"></span>${inR.has(n.o)?`<button type="button" class="cl" data-sel="${esc(n.o)}">${esc(n.o)}</button>`:`<a href="${esc(sUrl(n.o))}" target="_blank" rel="noopener">${esc(n.o)} ↗</a>`} <span class="acc">· ${esc(yLabel(n.d))} · ${esc(LINKT[n.t])}</span>${n.k.length?`<ul>${n.k.map(li).join('')}</ul>`:''}</li>`;
+ C.traceHtml=tree.length?`<h5>Earlier sources (${count}${count>=MAXN?'+':''}), each followed back to the oldest</h5><ul>${tree.map(li).join('')}</ul>`:'<p class="small muted">No earlier sources recorded for this passage with the current link types.</p>';
+ if(box()&&C.traceFor===ref)box().innerHTML=C.traceHtml;
+}
+/* saved maps */
+const slimRow=r=>({ref:r.ref,he:r.he,path:r.path,date:r.date,frag:r.frag,ver:r.ver,fam:r.fam,lang:r.lang,vers:r.vers});
+async function saveMap(){
+ if(!C.res||!S.q)return;
+ const sample=!!(C.sample&&!S.collected),src=sample?C.sample:(S.collected||S.rows);if(!src.length)return;
+ const id=projId(projKey())+(sample?':s':'');
+ await IDB.put('maps',id,{id,query:S.q,settings:{mode:S.mode,match:S.match,flow:S.flow,slop:S.slop,filters:[...S.filters]},sample,savedAt:new Date().toISOString(),searchedAt:S.searchedAt,total:S.total,buckets:S.buckets,years:S.years,rows:src.map(slimRow),conns:(C.vp||C.res).edges.length,passages:src.length});
+}
+async function renderMaps(){
+ const maps=(await IDB.all('maps')).sort((a,b)=>String(b.savedAt).localeCompare(String(a.savedAt)));
+ $('#mapList').innerHTML=maps.length?maps.map(m=>`<div class="pj"><div><b dir="${dirOf(m.query)}">${esc(m.query)}</b><small>${esc(new Date(m.savedAt).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}))} · ${Number(m.passages).toLocaleString()} passages${m.sample?' (random sample)':''} · ${Number(m.conns).toLocaleString()} connections${m.settings&&m.settings.filters&&m.settings.filters.length?' · limited to '+esc(m.settings.filters.map(x=>x.split('/').pop()).join(', ')):''}</small></div><div class="pjb"><button class="btn pri" type="button" data-mo="${esc(m.id)}">Open map</button><button class="btn" type="button" data-md="${esc(m.id)}">Delete</button></div></div>`).join(''):'<p class="muted small" style="margin:6px 0">No saved maps yet. Each finished Visual Search is saved here, so you can reopen it instantly.</p>';
+}
+async function openMap(id){
+ const m=await IDB.get('maps',id);if(!m)return;const st=m.settings||{};
+ ['mode','match','flow'].forEach(k=>{if(typeof st[k]==='string'){S[k]=st[k];store.set(k,S[k])}});
+ if(Number.isFinite(+st.slop)){S.slop=+st.slop;store.set('slop',S.slop)}
+ S.filters=Array.isArray(st.filters)?[...st.filters]:[];store.set('filters',S.filters);
+ $('#q').value=m.query;$('#q').dir=dirOf(m.query);setMode(S.mode);syncOpts();chips();$('#projDlg').close();
+ S.req++;S.q=m.query;S.err=null;S.page=0;S.vis=true;S.tf='all';S.cent=null;S.centRows=null;S.tl=null;S.more={c:false,b:false};
+ S.total=m.total;S.buckets=m.buckets||[];S.years=m.years||[];S.searchedAt=m.searchedAt||S.searchedAt;S.cinfo=null;
+ const rows=m.rows||[];S.rows=rows.slice(0,S.size);S.collected=m.sample?null:rows;C.sample=m.sample?rows:null;
+ C.res=null;C.key='';C.hide.clear();C.pair=null;C.win=null;C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.note='';
+ loadProject();try{history.replaceState(null,'',shareHash())}catch(e){}
+ render();autoTimeline();runVis();
+ $('#lkBox').scrollIntoView({block:'start'});
+}
+/* exports */
+function inlineSvg(svg,title){
+ const vb=svg.viewBox.baseVal,clone=svg.cloneNode(true),src=svg.querySelectorAll('*'),dst=clone.querySelectorAll('*');
+ const props=['fill','stroke','stroke-width','opacity','font-size','font-weight','font-family','dominant-baseline','text-anchor'];
+ src.forEach((el,i)=>{const cs=getComputedStyle(el);props.forEach(p=>dst[i].style.setProperty(p,cs.getPropertyValue(p)))});
+ clone.querySelectorAll('.brush,.hit').forEach(x=>x.remove());
+ const H=vb.height+28,ns='http://www.w3.org/2000/svg';
+ clone.setAttribute('xmlns',ns);clone.setAttribute('width',vb.width);clone.setAttribute('height',H);clone.setAttribute('viewBox',`0 0 ${vb.width} ${H}`);
+ const bg=document.createElementNS(ns,'rect');bg.setAttribute('width',vb.width);bg.setAttribute('height',H);bg.setAttribute('fill',getComputedStyle($('#arcCard')).backgroundColor);clone.insertBefore(bg,clone.firstChild);
+ const t=document.createElementNS(ns,'text');t.setAttribute('x',8);t.setAttribute('y',H-9);t.setAttribute('style',`font:12px ${getComputedStyle(document.body).fontFamily};fill:${getComputedStyle(document.body).color}`);t.textContent=title;clone.append(t);
+ return{str:new XMLSerializer().serializeToString(clone),w:vb.width,h:H};
+}
+function exportChart(which,fmt){
+ const svg=$(which==='arc'?'#arc svg':'#flow svg');if(!svg)return;
+ const hl=svg.classList.contains('hl');if(hl&&!C.sel)hlArc(null);
+ const title=`${which==='arc'?'Citations across time':'Citations between corpora'} · “${S.q}” · Mareh Makom, from Sefaria’s links · ${today()}`;
+ const{str,w,h}=inlineSvg(svg,title);const name=slug()+'-'+(which==='arc'?'timeline':'flow');
+ if(fmt==='svg'){download(name+'.svg',str,'image/svg+xml');return}
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),sc=2;c.width=w*sc;c.height=h*sc;const g=c.getContext('2d');g.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(str);
 }
 function lkCsv(){
- const R=C.res;if(!R)return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const head=['Cited passage','Cited (Hebrew)','Cited corpus','Cited year','Citing passage','Citing (Hebrew)','Citing corpus','Citing year','Link type'];
- const rows=R.edges.map(e=>[e.s.ref,e.s.he,corpusOf(e.s),rowYear(e.s)??'',e.c.ref,e.c.he,corpusOf(e.c),rowYear(e.c)??'',[...e.t].map(t=>LINKT[t]).join('; ')]);
+ const R=C.vp;if(!R)return;const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const head=['Cited passage','Cited (Hebrew)','Cited corpus','Cited year','Citing passage','Citing (Hebrew)','Citing corpus','Citing year','Link type','Cited passage: times cited here'];
+ const rows=R.edges.map(e=>[e.s.ref,e.s.he,corpusOf(e.s),rowYear(e.s)??'',e.c.ref,e.c.he,corpusOf(e.c),rowYear(e.c)??'',[...new Set([...e.t].map(t=>LINKT[t]))].join('; '),R.indeg.get(e.s.ref)||0]);
  download(slug()+'-connections.csv','﻿'+[head,...rows].map(a=>a.map(q).join(',')).join('\n'),'text/csv;charset=utf-8');
 }
-function findAnyRow(ref){const all=[...(S.collected||[]),...(S.centRows||[]),...(S.rows||[])];const cp=curProj();return all.find(r=>r.ref===ref)||(cp&&cp.rows[ref])||null}
+function graphml(){
+ const R=C.vp;if(!R)return;
+ const nodes=R.rows.filter(r=>R.deg.has(r.ref)),id=new Map(nodes.map((r,i)=>[r.ref,'n'+i]));
+ let g='<?xml version="1.0" encoding="UTF-8"?>\n<graphml xmlns="http://graphml.graphdrawing.org/xmlns">\n<key id="label" for="node" attr.name="label" attr.type="string"/>\n<key id="he" for="node" attr.name="hebrew" attr.type="string"/>\n<key id="corpus" for="node" attr.name="corpus" attr.type="string"/>\n<key id="path" for="node" attr.name="path" attr.type="string"/>\n<key id="year" for="node" attr.name="year" attr.type="int"/>\n<key id="cited" for="node" attr.name="cited_here" attr.type="int"/>\n<key id="type" for="edge" attr.name="link_type" attr.type="string"/>\n<graph id="G" edgedefault="directed">\n';
+ nodes.forEach(r=>{const y=rowYear(r);g+=`<node id="${id.get(r.ref)}"><data key="label">${esc(r.ref)}</data><data key="he">${esc(r.he||'')}</data><data key="corpus">${esc(corpusOf(r))}</data><data key="path">${esc(r.path||'')}</data>${y!=null?`<data key="year">${y}</data>`:''}<data key="cited">${R.indeg.get(r.ref)||0}</data></node>\n`});
+ R.edges.forEach((e,i)=>{g+=`<edge id="e${i}" source="${id.get(e.c.ref)}" target="${id.get(e.s.ref)}"><data key="type">${esc([...new Set([...e.t].map(t=>LINKT[t]))].join('; '))}</data></edge>\n`});
+ g+='</graph>\n</graphml>\n';
+ download(slug()+'-network.graphml',g,'application/xml');
+}
+function visNote(){
+ const R=C.vp;if(!R)return methodNote();
+ const site=location.origin+location.pathname;
+ const corpus=S.filters.length?'limited to '+S.filters.map(f=>f.split('/').join(' › ')).join('; '):'across the whole Sefaria library';
+ const groups=LGRP.filter(g=>S.lg.has(g.k)).map(g=>g.n.toLowerCase()).join(', ')||'none';
+ const sample=!!(C.sample&&!S.collected),n=R.rows.length;
+ let t=`Citation connections were mapped with Mareh Makom (${site}), which queries the Sefaria library through its public API, on ${today()}. The search for "${S.q}" ran ${corpus}, ${methodSummary()}, and returned ${S.total.toLocaleString()} results; ${sample?`a random sample of ${n.toLocaleString()} passages was drawn from them`:`all were collected and merged into ${n.toLocaleString()} unique passages`}${S.cent!==null?`, limited to passages from ${S.cent==='u'?'undated works':centLabel(S.cent)}`:''}. Links between these passages were taken from Sefaria’s database of links between texts (link types included: ${groups}). ${R.edges.length.toLocaleString()} connections were found, involving ${R.deg.size.toLocaleString()} of the ${n.toLocaleString()} passages (${n?Math.round(R.deg.size/n*100):0}%).`;
+ const f=[];C.hide.forEach(k=>f.push('excluding '+k));if(C.pair)f.push(`only ${C.pair[1]} citing ${C.pair[0]}`);if(C.win)f.push(`only ${yLabel(C.win[0])} to ${yLabel(C.win[1])}`);
+ if(f.length)t+=` These figures reflect view filters: ${f.join('; ')}.`;
+ if(C.res&&C.res.missing)t+=` Links for ${C.res.missing.toLocaleString()} chapters were not looked up.`;
+ t+=` Sefaria’s links are fuller for some works than others, so a missing connection means “not recorded”, not “never cited”. Search link: ${site+shareHash()}`;
+ return t;
+}
+/* passage viewer: who cites this */
+function findAnyRow(ref){const all=[...(S.collected||[]),...(C.sample||[]),...(S.centRows||[]),...(S.rows||[])];const cp=curProj();return all.find(r=>r.ref===ref)||(cp&&cp.rows[ref])||null}
 async function renderCite(){
  const c=S.cur,box=$('#vCite');if(!c||box.hidden)return;const r=c.r;
  if(!c.cite){box.innerHTML='<p class="muted">Looking up links…</p>';
   try{const L=await getSec(secOf(r.ref));c.cite=L.filter(l=>l.a.includes(r.ref))}catch(e){if(S.cur===c)box.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>';return}
   if(S.cur!==c||box.hidden)return}
- const only=!!C.citeOnly,ya=rowYear(r),seen=new Set(),g={later:[],earlier:[],other:[]};
+ const only=!!C.citeOnly,ya=rowYear(r),g={later:[],earlier:[],other:[]};
  const byO=new Map();for(const l of c.cite){if(!linkOk(l.t))continue;const x=byO.get(l.o);if(x){x.ts.add(l.t);continue}byO.set(l.o,{...l,ts:new Set([l.t])})}
  for(const l of byO.values()){
   const row=expandRef(l.o).map(findAnyRow).find(Boolean)||null;if(only&&!row)continue;
@@ -1180,14 +1477,14 @@ async function renderCite(){
  const item=({l,row})=>`<li>${row?`<button type="button" class="cl" data-r="${esc(row.ref)}">${esc(l.o)}</button> <b class="inres">in your results</b>`:`<a href="${esc(sUrl(l.o))}" target="_blank" rel="noopener">${esc(l.o)} ↗</a>`} <span class="acc">· ${esc(l.d!=null?yLabel(l.d):'undated')} · ${esc([...new Set([...l.ts].map(t=>LINKT[t]))].join(', '))}${l.c?' · '+esc(l.c):''}</span></li>`;
  const sec=(h,a)=>a.length?`<h4>${h} (${a.length.toLocaleString()})</h4><ol>${a.slice(0,150).map(item).join('')}</ol>${a.length>150?`<p class="small muted">${(a.length-150).toLocaleString()} more on <a href="${esc(sUrl(r.ref))}" target="_blank" rel="noopener">Sefaria</a>.</p>`:''}`:'';
  const body=sec('Later texts that cite it',g.later)+sec('Earlier texts it cites',g.earlier)+sec('Other links',g.other);
- box.innerHTML=`<p>Texts linked to ${esc(r.ref)} in Sefaria’s database, by date.</p><div class="copts"><label><input type="checkbox" id="vCiteOnly"${only?' checked':''}> Only texts in your results</label><label><input type="checkbox" id="vCiteAuto"${S.lkAuto?' checked':''}> Include quotations found by software</label></div>`+(body||`<p class="muted">${only?'None of the linked texts is in your results.':'No links recorded for this passage.'}</p>`);
+ box.innerHTML=`<p>Texts linked to ${esc(r.ref)} in Sefaria’s database, by date.</p><div class="copts"><label><input type="checkbox" id="vCiteOnly"${only?' checked':''}> Only texts in your results</label><label><input type="checkbox" id="vCiteAuto"${S.lg.has('auto')?' checked':''}> Include quotations found by software</label></div>`+(body||`<p class="muted">${only?'None of the linked texts is in your results.':'No links recorded for this passage with the current link types.'}</p>`);
 }
 function toggleCite(force){
  const box=$('#vCite'),btn=$('#vCiteBtn');const open=force!==undefined?force:box.hidden;
  box.hidden=!open;btn.setAttribute('aria-expanded',open);btn.textContent=open?'Hide citations':'Who cites this?';
  if(open)renderCite();
 }
-function setConnAuto(v){S.lkAuto=!!v;store.set('lkAuto',S.lkAuto);$('#lkAuto').checked=S.lkAuto;C.key='';renderConn();if(!$('#vCite').hidden)renderCite()}
+function setGroup(k,on){if(on)S.lg.add(k);else S.lg.delete(k);store.set('lg',[...S.lg]);C.traceFor=null;if(C.res&&!$('#lkOut').hidden)drawConn();if(!$('#vCite').hidden)renderCite()}
 const ELSE=[
  {n:'Ma’agarim',u:'https://maagarim.hebrew-academy.org.il/Pages/PMain.aspx',w:'Every attestation of a word in Hebrew from antiquity on, by root and form',a:'free',c:'term'},
  {n:'Hachi Garsinan',u:'https://bavli.genizah.org/',w:'Manuscript and Genizah variants of this Talmud page, side by side',a:'free registration',c:'he',on:p=>/^Talmud\/Bavli/.test(p)},
@@ -1326,7 +1623,7 @@ $('#csvBtn').addEventListener('click',()=>{closeExp();download('mareh-makom-'+sl
 $('#methodBtn').addEventListener('click',()=>{$('#methodText').value=methodNote();$('#methodDlg').showModal()});
 $('#methodCopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#methodText').value);e.target.textContent='Copied'}catch(x){$('#methodText').select();e.target.textContent='Press Cmd+C'}setTimeout(()=>e.target.textContent='Copy note',1800)});
 $('#taggedCsv').addEventListener('click',()=>{closeExp();const p=curProj();if(p)download('mareh-makom-tagged-'+slug()+'.csv',projCsv(p),'text/csv;charset=utf-8')});
-$('#projBtn').addEventListener('click',()=>{$('#projMsg').textContent='';renderProjects();$('#projDlg').showModal()});
+$('#projBtn').addEventListener('click',()=>{$('#projMsg').textContent='';renderProjects();renderMaps();$('#projDlg').showModal()});
 $('#projList').addEventListener('click',e=>{
  const o=e.target.closest('[data-po]'),c=e.target.closest('[data-pc]'),d=e.target.closest('[data-pd]');
  if(o)openProj(o.dataset.po);
@@ -1348,22 +1645,40 @@ $('#vAbout').addEventListener('click',showAbout);
 $('#vElseBtn').addEventListener('click',()=>toggleElse());
 $('#vCiteBtn').addEventListener('click',()=>toggleCite());
 $('#vCite').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const row=findAnyRow(b.dataset.r);if(row)openRef(row)});
-$('#vCite').addEventListener('change',e=>{if(e.target.id==='vCiteOnly'){C.citeOnly=e.target.checked;renderCite()}else if(e.target.id==='vCiteAuto')setConnAuto(e.target.checked)});
+$('#vCite').addEventListener('change',e=>{if(e.target.id==='vCiteOnly'){C.citeOnly=e.target.checked;renderCite()}else if(e.target.id==='vCiteAuto')setGroup('auto',e.target.checked)});
 $('#lkBtn').addEventListener('click',runVis);
-$('#lkAuto').checked=S.lkAuto;
-$('#lkAuto').addEventListener('change',e=>setConnAuto(e.target.checked));
-$('#lkCsv').addEventListener('click',lkCsv);
-$('#citeScope').addEventListener('change',e=>{C.scope=e.target.value;if(C.view)drawCited(C.view,C.col)});
-$('#lkUnit').addEventListener('change',e=>{C.unit=e.target.value;drawConn()});
-const connPick=ref=>{const R=C.view;if(R&&R.books){const b=R.rows.find(x=>x.ref===ref);if(b&&b.path)toggleFilter(b.path);return}const row=findAnyRow(ref);if(row)openRef(row)};
-$('#cited').addEventListener('click',e=>{if(e.target.id==='citeMore'){C.citeMore=!C.citeMore;drawCited(C.view,C.col);return}const b=e.target.closest('[data-ref]');if(b)connPick(b.dataset.ref)});
-$('#arc').addEventListener('mouseover',e=>{const c=e.target.closest('circle');hlArc(c?c.dataset.ref:null)});
-$('#arc').addEventListener('mouseleave',()=>hlArc(null));
+$('#lkSample').addEventListener('click',runSample);
+$('#lkNarrow').addEventListener('click',()=>{C.showNarrow=!C.showNarrow;render();if(C.showNarrow)$('#narrowBox').scrollIntoView({block:'nearest',behavior:'smooth'})});
+$('#lkTypes').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b)setGroup(b.dataset.lg,!S.lg.has(b.dataset.lg))});
+$('#lkUnit').addEventListener('change',e=>{C.unit=e.target.value;C.sel=null;drawConn()});
+$('#citeScope').addEventListener('change',e=>{C.scope=e.target.value;if(C.view)drawCited(C.view)});
+$('#cited').addEventListener('click',e=>{if(e.target.id==='citeMore'){C.citeMore=!C.citeMore;drawCited(C.view);return}const b=e.target.closest('[data-ref]');if(b)selectNode(b.dataset.ref)});
+$('#arcLegend').addEventListener('click',e=>{const b=e.target.closest('[data-corp]');if(!b)return;const k=b.dataset.corp;if(C.hide.has(k))C.hide.delete(k);else C.hide.add(k);drawConn()});
+$('#lkFilt').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const f=b.dataset.fx;if(f==='h')C.hide.delete(b.dataset.k);else if(f==='p')C.pair=null;else if(f==='w')C.win=null;else{C.hide.clear();C.pair=null;C.win=null}drawConn()});
+$('#lkStats').addEventListener('click',e=>{const b=e.target.closest('button.stat');if(!b)return;if(b.dataset.sel)selectNode(b.dataset.sel);else if(b.dataset.pa){C.pair=[b.dataset.pa,b.dataset.pb];drawConn()}});
+$('#flow').addEventListener('click',e=>{const p=e.target.closest('path[data-a]');if(!p||p.dataset.a==='Other'||p.dataset.b==='Other')return;C.pair=C.pair&&C.pair[0]===p.dataset.a&&C.pair[1]===p.dataset.b?null:[p.dataset.a,p.dataset.b];drawConn()});
+$('#lkSide').addEventListener('click',e=>{const s=e.target.closest('[data-sel]');if(s){selectNode(s.dataset.sel);return}const b=e.target.closest('[data-side]');if(!b)return;const a=b.dataset.side;
+ if(a==='close'){C.sel=null;drawArcs(C.view);drawCited(C.view);drawSide()}
+ else if(a==='open'){const row=findAnyRow(C.sel);if(row)openRef(row)}
+ else if(a==='trace')traceBack(C.sel);
+ else if(a==='narrow'){const n=C.view.rows.find(r=>r.ref===C.sel);if(n&&n.path)toggleFilter(n.path)}});
+$('#lkExp').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;$('#lkExp').open=false;const x=b.dataset.x;
+ if(x==='arcpng')exportChart('arc','png');else if(x==='arcsvg')exportChart('arc','svg');else if(x==='flowpng')exportChart('flow','png');else if(x==='flowsvg')exportChart('flow','svg');
+ else if(x==='csv')lkCsv();else if(x==='graphml')graphml();else if(x==='note'){$('#methodText').value=visNote();$('#methodDlg').showModal()}});
+$('#arc').addEventListener('mouseover',e=>{const c=e.target.closest('circle');if(!C.drag)hlArc(c?c.dataset.ref:null)});
+$('#arc').addEventListener('mouseleave',()=>{if(!C.drag)hlArc(null)});
 $('#arc').addEventListener('focusin',e=>{const c=e.target.closest('circle');if(c)hlArc(c.dataset.ref)});
 $('#arc').addEventListener('focusout',()=>hlArc(null));
-$('#arc').addEventListener('click',e=>{const c=e.target.closest('circle');if(c)connPick(c.dataset.ref)});
-$('#arc').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('circle')){e.preventDefault();connPick(e.target.dataset.ref)}});
-{let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(C.view&&!$('#lkOut').hidden){drawArcs(C.view,C.col);drawFlow(C.view,C.col)}},200)})}
+$('#arc').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('circle')){e.preventDefault();selectNode(e.target.dataset.ref)}});
+{const sx=e=>{const svg=$('#arc svg');const r=svg.getBoundingClientRect();return(e.clientX-r.left)*(C.arcW||r.width)/r.width};
+ $('#arc').addEventListener('pointerdown',e=>{const svg=$('#arc svg');if(!svg||e.button!==0)return;const c=e.target.closest('circle');C.drag={x0:sx(e),moved:false,c:c?c.dataset.ref:null,id:e.pointerId};});
+ $('#arc').addEventListener('pointermove',e=>{const d=C.drag;if(!d)return;const x=sx(e);if(!d.moved&&Math.abs(x-d.x0)<8)return;d.moved=true;const svg=$('#arc svg');if(!svg)return;try{svg.setPointerCapture(d.id)}catch(err){}let r=svg.querySelector('.brush');if(!r){r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','brush');r.setAttribute('y',0);r.setAttribute('height',svg.viewBox.baseVal.height-30);svg.append(r)}r.setAttribute('x',Math.min(d.x0,x));r.setAttribute('width',Math.abs(x-d.x0))});
+ const end=e=>{const d=C.drag;C.drag=null;if(!d)return;if(!d.moved){if(d.c)selectNode(d.c);return}const x=sx(e),a=Math.min(d.x0,x),b=Math.max(d.x0,x);const ys=(C.pos||[]).filter(p=>p.x>=a&&p.x<=b&&p.y!=null).map(p=>p.y);const br=$('#arc .brush');if(br)br.remove();if(ys.length<2)return;C.win=[Math.min(...ys),Math.max(...ys)];C.sel=null;drawConn()};
+ $('#arc').addEventListener('pointerup',end);$('#arc').addEventListener('pointercancel',()=>{C.drag=null;const br=$('#arc .brush');if(br)br.remove()});}
+$('#runView').addEventListener('click',()=>{S.vis=true;C.ready=false;try{history.replaceState(null,'',shareHash())}catch(e){}render();$('#lkBox').scrollIntoView({block:'start',behavior:'smooth'})});
+$('#runStop').addEventListener('click',()=>{if(C.pipe){S.stop=true;C.stop=true;$('#runMsg').textContent='Stopping…'}});
+$('#mapList').addEventListener('click',async e=>{const o=e.target.closest('[data-mo]'),d=e.target.closest('[data-md]');if(o)openMap(o.dataset.mo);else if(d){await IDB.del('maps',d.dataset.md);renderMaps()}});
+{let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(C.view&&!$('#lkOut').hidden){drawArcs(C.view);drawFlow(C.vp.flowEdges)}},200)})}
 $('#vElse').addEventListener('click',e=>{const a=e.target.closest('a[data-else]');if(!a||!S.cur)return;const x=ELSE[+a.dataset.else];const t=elseCopy(x.c,S.cur.r);const m=$('#vElseMsg');
  if(!t){m.textContent='';return}
  try{navigator.clipboard.writeText(t).then(()=>{m.textContent=`Copied “${t}”. Paste it into the search box on ${x.n}.`},()=>{m.textContent=`Search ${x.n} for “${t}”.`})}catch(err){m.textContent=`Search ${x.n} for “${t}”.`}});
