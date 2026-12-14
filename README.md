@@ -9,19 +9,26 @@ Explore a word or phrase across Jewish textual history. Mareh Makom is a single-
 ## Features
 
 - **Search modes:** Exact, Tolerant (ignores vowels and prefixes, allows spelling variants, words nearby in any order) and custom settings for matching and word distance
-- **22 languages:** the full library in its original Hebrew and Aramaic, plus Sefaria's translations in 21 languages, with a list of the works covered in each
+- **22 languages:** the full library in its original Hebrew and Aramaic, plus Sefaria's translations in 21 languages, with a clickable list of the works covered in each
 - **Every result, counted:** the true total even past Sefaria's 10,000-result limit per query
-- **Narrow by clicking:** charts of where a term surfaces by corpus and by book, and when it appears by century; click any bar or column to narrow the results
+- **Narrow by clicking:** charts of where a term surfaces by corpus and by book, and when it appears by century; click any bar or column to narrow the results, including every passage from a chosen century
 - **Collect every result:** large searches are split by corpus automatically so nothing is left out
 - **Cards and concordance views:** browse passages as cards, or scan usage with the matched word aligned in a center column
-- **Passage viewer:** Hebrew and translation side by side with search words marked, the whole section, details about the work, and links to Sefaria
+- **Passage viewer:** the original beside its translation, including the translation your search matched in, with search words highlighted; the whole section, details about the work, links to Sefaria, and Previous/Next through all results
 - **Curate as you read:** tag passages relevant, tangential or irrelevant and add notes; tagged searches save automatically under My projects
 - **Export:** all results or only your tagged passages as CSV, or copy them into a spreadsheet
-- **Method note:** a citation-ready paragraph recording the search terms, settings, corpus limits, date and result counts
+- **Method note and shareable links:** a citation-ready paragraph recording the search terms, settings, corpus limits, date and result counts, and links that reopen exactly the same search
 
 ## How it works
 
-No build step and no server: `index.html` is the whole site, and every search goes straight from the visitor's browser to Sefaria. Settings and projects are saved only in each visitor's browser, until they clear its browsing data; use **Back up all** under My projects to keep a copy.
+No build step and no server: every search goes straight from the visitor's browser to Sefaria. Settings and projects are saved only in each visitor's browser, until they clear its browsing data; use **Back up all** under My projects to keep a copy.
+
+| File | Purpose |
+|---|---|
+| `index.html` | The whole site |
+| `favicon.svg` | Browser-tab icon |
+| `preview.png` | Image shown when the link is shared |
+| `sefaria-badge-white.png` | Sefaria's "Powered by Sefaria" badge |
 
 ## About
 
