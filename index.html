@@ -616,7 +616,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 .pj.cur{background:var(--soft)}
 .pjempty{padding:24px 4px;color:var(--mute)}
 </style>
-<footer><div class="wrap"><button type="button" id="connBtn" class="linkbtn">Connection settings</button> · Mareh Makom is an independent research tool, not affiliated with or endorsed by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.</div></footer>
+<footer><div class="wrap"><button type="button" id="connBtn" class="linkbtn">Connection settings</button> · Mareh Makom is an independent research tool, not affiliated with or endorsed by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button></div></footer>
 
 <dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
  <form method="dialog">
@@ -675,15 +675,19 @@ const status=t=>{$('#status').textContent=t};
 const sleep=ms=>new Promise(ok=>setTimeout(ok,ms));
 const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 
+/* Sefaria API key: limited to marehmakom.org in Sefaria's Developer Settings, so it is safe in page code. Sent only to Sefaria over https. */
+const SEFARIA_KEY='sfr_cTyPwkv8fcjsZYa6RyENHOWGgqoUGMR0';let keyOff=false;
+const keyed=(u,h={})=>{try{const x=new URL(u);if(SEFARIA_KEY&&!keyOff&&x.protocol==='https:'&&/^(www\.)?sefaria\.org$/.test(x.hostname))h['x-api-key']=SEFARIA_KEY}catch(e){}return h};
 async function api(path,body){
  const u=url(path);
  let r;
  const deep=body&&(+body.start||0)+(+body.size||0)>MAXR;
  for(let i=0;;i++){
   if(body){
-   r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
-   if(!r.ok&&r.status>=400&&r.status<500&&r.status!==429)r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json;charset=utf-8'},body:JSON.stringify(body)});
-  }else r=await fetch(u);
+   r=await fetch(u,{method:'POST',headers:keyed(u,{'Content-Type':'text/plain;charset=utf-8'}),body:JSON.stringify(body)});
+   if(!r.ok&&r.status>=400&&r.status<500&&r.status!==429)r=await fetch(u,{method:'POST',headers:keyed(u,{'Content-Type':'application/json;charset=utf-8'}),body:JSON.stringify(body)});
+  }else r=await fetch(u,{headers:keyed(u)});
+  if((r.status===401||r.status===403)&&SEFARIA_KEY&&!keyOff&&keyed(u)['x-api-key']){keyOff=true;i--;continue}
   if(r.ok||deep||i>=2||!(r.status>=500||r.status===429))break;
   await sleep(i?3000:1200);
  }
@@ -795,6 +799,7 @@ function renderTimeline(){
 async function search(page=0,fromInput=false){
  if(fromInput||!S.q)S.q=$('#q').value.trim();if(!S.q)return;
  const req=++S.req;S.err=null;
+ if(page===0)trSearch();
  S.page=page;S.collected=null;S.stop=true;
  if(page===0){S.tl=null;S.cent=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.win=null;C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;U.tok++;U.key='';U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={}}
  try{history.replaceState(null,'',shareHash())}catch(e){}
@@ -986,7 +991,7 @@ function saveProjects(){try{localStorage.setItem('sfs.projects',JSON.stringify(S
 function ensureProject(){
  if(!S.pid)loadProject();
  let p=S.projects[S.pid];
- if(!p){p=S.projects[S.pid]={id:S.pid,query:S.q,settings:{mode:S.mode,match:S.match,flow:S.flow,slop:S.slop,rank:S.rank,filters:[...S.filters]},created:new Date().toISOString(),updated:'',searchedAt:S.searchedAt,total:S.total,tags:{},rows:{}};S.tags=p.tags}
+ if(!p){p=S.projects[S.pid]={id:S.pid,query:S.q,settings:{mode:S.mode,match:S.match,flow:S.flow,slop:S.slop,rank:S.rank,filters:[...S.filters]},created:new Date().toISOString(),updated:'',searchedAt:S.searchedAt,total:S.total,tags:{},rows:{}};S.tags=p.tags;track('project-create')}
  return p;
 }
 const slim=r=>({ref:r.ref,he:r.he,path:r.path,date:r.date,frag:r.frag,ver:r.ver,fam:r.fam,vers:r.vers});
@@ -1096,6 +1101,7 @@ async function step(d){
  const nr=$('#list')._rows||[];const t=d>0?nr[0]:nr[nr.length-1];if(t)openRef(t);else syncNav();
 }
 async function openRef(r){
+ track('passage-open',{corpus:corpusOf(r)});
  S.sel=r.ref;render();showViewer();
  $('#vRef').textContent=r.ref;$('#vHe').textContent=r.he;$('#vOpen').href=sUrl(r.ref);
  S.cur={r,d:{},set:markSet(r),view:'passage',passHtml:''};$('#vSection').textContent='Show whole section';$('#vAbout').textContent='About this text';
@@ -2126,7 +2132,29 @@ document.addEventListener('click',e=>{const m=e.target.closest('[data-cxm]');if(
  const b=e.target.closest('[data-cx]');if(b){const d=b.closest('details');if(d)d.open=false;const id=b.dataset.card;if(b.dataset.cx==='csv')cardCsv(id);else cardImage(id,b.dataset.cx);return}
  document.querySelectorAll('details.cexp[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
 
+/* ---------- anonymous usage counts (Umami, no cookies) ---------- */
+const UMAMI={id:'e3309b73-1b75-4065-a1d1-46c5024966a0',src:'https://cloud.umami.is/script.js',host:'marehmakom.org'};
+const TR={lastSearch:'',cards:new Map(),sent:new Set()};
+const trOff=()=>{try{return localStorage.getItem('umami.disabled')==='1'}catch(e){return false}};
+function track(name,data){try{if(!trOff()&&window.umami&&typeof umami.track==='function')umami.track(name,data)}catch(e){}}
+(function loadUmami(){if(!UMAMI.id||location.hostname!==UMAMI.host||trOff())return;const s=document.createElement('script');s.defer=true;s.src=UMAMI.src;s.dataset.websiteId=UMAMI.id;s.dataset.domains=UMAMI.host;s.dataset.excludeHash='true';s.dataset.excludeSearch='true';s.dataset.doNotTrack='true';document.head.append(s)})();
+function trSearch(){const key=S.q+'|'+(S.vis?'visual':'textual');if(key===TR.lastSearch)return;trFlush();TR.lastSearch=key;TR.sent.clear();
+ track('search',{mode:S.vis?'visual':'textual',query:S.q.slice(0,60),language:HEB.test(S.q)?'hebrew':/[a-z]/i.test(S.q)?'latin':'other'})}
+const TR_CARDS={tlBox:'when-it-appears',relCard:'relative-usage',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
+function trFlush(){const now=performance.now();TR.cards.forEach((c,id)=>{if(c.since!=null){c.ms+=now-c.since;c.since=document.visibilityState==='visible'&&c.on?now:null}
+  if(c.ms>=5000&&!TR.sent.has(id)){TR.sent.add(id);track('chart-view',{chart:TR_CARDS[id],seconds:Math.round(c.ms/1000)})}c.ms=0})}
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const now=performance.now();es.forEach(e=>{const id=e.target.id,c=TR.cards.get(id)||{ms:0,since:null,on:false};c.on=e.isIntersecting&&e.intersectionRatio>=0.5;
+  if(c.on&&c.since==null&&document.visibilityState==='visible')c.since=now;if(!c.on&&c.since!=null){c.ms+=now-c.since;c.since=null}TR.cards.set(id,c)})},{threshold:[0,0.5]});
+ Object.keys(TR_CARDS).forEach(id=>{const el=$('#'+id);if(el)io.observe(el)})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')trFlush();else{const now=performance.now();TR.cards.forEach(c=>{if(c.on&&c.since==null)c.since=now})}});
+addEventListener('pagehide',trFlush);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(b){track('export',{chart:(CEXP[b.dataset.card]||{}).name||b.dataset.card,format:b.dataset.cx,colors:b.dataset.cx==='csv'?'':store.get('cxMode','light')});return}
+ const x=e.target.closest('#lkExp [data-x]');if(x){track('export',{chart:'connections',format:x.dataset.x});return}
+ const t=e.target.closest('#csvBtn,#taggedCsv,#copyBtn,#methodBtn');if(t)track('export',{chart:'results',format:{csvBtn:'csv',taggedCsv:'tagged-csv',copyBtn:'copy',methodBtn:'method-note'}[t.id]})},true);
+function trOptUI(){const b=$('#trOpt');if(!b)return;const off=trOff();b.textContent=off?'Count my visits again':'Don’t count my visits';b.setAttribute('aria-pressed',String(off))}
+
 /* ---------- wiring ---------- */
+trOptUI();$('#trOpt').addEventListener('click',()=>{try{if(trOff())localStorage.removeItem('umami.disabled');else localStorage.setItem('umami.disabled','1')}catch(e){}trOptUI()});
 function setMode(m){if(m==='exact'){S.match='exact';S.flow='order'}else if(m==='tolerant'){S.match='lemma';S.flow='near';S.slop=10}
  if(m!=='custom'){store.set('match',S.match);store.set('flow',S.flow);store.set('slop',S.slop)}S.mode='custom';store.set('mode','custom');syncOpts()}
 function modeHint(){if(!$('#modeHint'))return;$('#modeHint').textContent=(S.match==='lemma'?'Ignoring vowels and prefixes':'Exact as written')+' · '+(S.flow==='near'?'nearby, within '+S.slop+' words':'as a phrase')}
@@ -2267,8 +2295,8 @@ $('#stream').addEventListener('click',stInfo);
 $('#vCiteBtn').addEventListener('click',()=>toggleCite());
 $('#vCite').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const row=findAnyRow(b.dataset.r);if(row)openRef(row)});
 $('#vCite').addEventListener('change',e=>{if(e.target.id==='vCiteOnly'){C.citeOnly=e.target.checked;renderCite()}else if(e.target.id==='vCiteAuto')setGroup('auto',e.target.checked)});
-$('#lkBtn').addEventListener('click',runVis);
-$('#lkSample').addEventListener('click',runSample);
+$('#lkBtn').addEventListener('click',()=>{track('connections',{kind:'full'});runVis()});
+$('#lkSample').addEventListener('click',()=>{track('connections',{kind:'sample'});runSample()});
 $('#lkTypes').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b)setGroup(b.dataset.lg,!S.lg.has(b.dataset.lg))});
 $('#lkUnit').addEventListener('change',e=>{C.unit=e.target.value;C.sel=null;drawConn()});
 $('#citeScope').addEventListener('change',e=>{C.scope=e.target.value;if(C.view)drawCited(C.view)});
@@ -2314,7 +2342,7 @@ $('#conn').addEventListener('close',()=>{if($('#conn').returnValue==='save'){S.b
 const wcache={};
 async function worksFor(code){
  if(wcache[code])return wcache[code];
- const j=await fetch(DEF+'/api/texts/translations/'+encodeURIComponent(code)).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+ const tu=DEF+'/api/texts/translations/'+encodeURIComponent(code);const j=await fetch(tu,{headers:keyed(tu)}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
  const groups=new Map(),seen=new Set();
  const walk=(x,top)=>{if(Array.isArray(x))x.forEach(y=>walk(y,top));else if(x&&typeof x==='object'){if(typeof x.title==='string'){if(!seen.has(x.title)){seen.add(x.title);if(!groups.has(top))groups.set(top,[]);groups.get(top).push({t:x.title,u:typeof x.url==='string'&&x.url.startsWith('/')?x.url:'/'+encodeURI(x.title.replace(/ /g,'_'))})}}else for(const[k,v]of Object.entries(x))if(v&&typeof v==='object')walk(v,top||k)}};
  walk(j,null);

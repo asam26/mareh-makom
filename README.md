@@ -29,9 +29,14 @@ Explore a word or phrase across Jewish textual history. Mareh Makom is a single-
 
 No build step and no server: every search goes straight from the visitor's browser to Sefaria. The only other file loaded is the small open-source UMAP library (umap-js, from the jsDelivr CDN), and only when the usage-clusters chart is drawn. Settings and projects are saved only in each visitor's browser, until they clear its browsing data; use **Back up all** under My projects to keep a copy.
 
+**Sefaria API key.** Requests carry the site's Sefaria API key in the `x-api-key` header. The key is limited to marehmakom.org in Sefaria's Developer Settings, so it is safe in the page code; Sefaria refuses it from any other address. If Sefaria ever refuses the key, the site carries on without it.
+
+**Usage counts.** On marehmakom.org the site counts visits and feature use with [Umami](https://umami.is): no cookies and nothing that identifies a visitor. It records searches (mode and search term), which charts stay on screen for five seconds or more and for how long, exports, connection maps, opened passages and new projects. The footer's **Don’t count my visits** switch turns counting off in that browser.
+
 | File | Purpose |
 |---|---|
 | `index.html` | The whole site |
+| `CNAME` | Tells GitHub Pages to serve the site at marehmakom.org (do not delete) |
 | `favicon.svg` | Browser-tab icon |
 | `apple-touch-icon.png` | Icon used when the site is saved to a phone's home screen |
 | `preview.png` | Image shown when the link is shared |
