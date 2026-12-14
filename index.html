@@ -33,7 +33,11 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 header{background:var(--band);color:#fff;padding-block:18px 26px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 .logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:600;line-height:1.25}
-.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:#fff;color:var(--band);font:700 24px/1 var(--he)}
+.logo b{display:grid;place-items:center;width:52px;height:52px;border-radius:11px;background:#fff;color:var(--band);font:700 38px/1 var(--he);padding-bottom:3px}
+.topr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.badge{display:block;line-height:0;border-radius:8px;box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+.badge img{height:54px;width:auto;border-radius:8px}
+@media(max-width:520px){.badge img{height:42px}}
 .top .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 h1{font:700 clamp(30px,4.4vw,48px)/1.05 var(--he);margin:0 0 6px}
 .lede{margin:0 0 18px;color:rgba(255,255,255,.82);max-width:68ch}
@@ -57,7 +61,7 @@ form.q .btn{min-height:52px;padding-inline:22px}
  <div class="wrap">
   <div class="top">
    <a class="logo" href="#"><b>מ</b><span>Mareh Makom <span dir="rtl" style="font-family:var(--he);font-weight:500">מראה מקום</span><br><span style="font-weight:400;font-size:14px;opacity:.8">powered by Sefaria</span></span></a>
-   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="projBtn" type="button">My projects</button><button class="btn" id="connBtn" type="button">Connection</button></div>
+   <div class="topr"><button class="btn" id="projBtn" type="button">My projects</button><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge.png" onerror="this.onerror=null;this.src='https://files.readme.io/87c5652-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
   <h1>Search where a word surfaces across the Jewish library.</h1>
   <p class="lede">Full-text search over every indexed version in Sefaria. See which corpora a term lives in, collect every hit for export, and read each passage in Hebrew and English.</p>
@@ -126,7 +130,9 @@ main.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tools select{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
 #dist{margin:18px 0;display:grid;gap:6px}
-#dist h3{font-size:15px;margin:10px 0 2px}
+#dist h3{font-size:19px;margin:18px 0 6px;line-height:1.2}
+#dist h3:first-child{margin-top:4px}
+.more{justify-self:start;border:0;background:none;padding:6px 0;color:var(--band);font-weight:600;font-size:14px;text-decoration:underline;min-height:32px}
 .bar{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.5em;gap:10px;align-items:center;border:0;background:none;padding:2px 0;text-align:start;min-height:32px;width:100%}
 .bar span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
 .bar i{display:block;height:14px;border-radius:4px;background:var(--band)}
@@ -162,7 +168,7 @@ li.t-rel{box-shadow:inset 3px 0 var(--band)}
 .kwrow[dir=rtl]{font-family:var(--he);font-size:19px}
 .kref{grid-column:1/-1;font-size:12.5px;color:var(--mute);font-family:"Public Sans",system-ui,sans-serif;text-align:center}
 #tlBox{margin:6px 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px}
-#tlBox h3{font-size:15px;margin:0}
+#tlBox h3{font-size:19px;margin:0;line-height:1.2}
 .tlhead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:6px}
 #tlMsg{font-size:13px;color:var(--mute)}
 #tl{display:grid;gap:4px}
@@ -269,6 +275,7 @@ li.t-rel{box-shadow:inset 3px 0 var(--band)}
 
 <style>
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:14px;color:var(--mute)}
+.linkbtn{border:0;background:none;padding:0;color:inherit;text-decoration:underline;font-size:inherit;cursor:pointer;min-height:24px}
 dialog{border:0;border-radius:16px;padding:22px;max-width:min(520px,92vw);background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(10,15,30,.55)}
 dialog h2{margin:0 0 8px;font-size:20px}
@@ -285,12 +292,12 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 .pj.cur{background:var(--soft)}
 .pjempty{padding:24px 4px;color:var(--mute)}
 </style>
-<footer><div class="wrap">Mareh Makom is an independent research tool, not affiliated with or endorsed by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.</div></footer>
+<footer><div class="wrap"><button type="button" id="connBtn" class="linkbtn">Connection settings</button> · Mareh Makom is an independent research tool, not affiliated with or endorsed by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.</div></footer>
 
 <dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
  <form method="dialog">
   <h2>My projects</h2>
-  <p class="muted small" style="margin-top:0">Every search you tag or annotate is saved here automatically, in this browser. Open one to re-run its search with your tags and notes.</p>
+  <p class="muted small" style="margin-top:0">Every search you tag or annotate is saved here automatically, in this browser. Open one to re-run its search with your tags and notes, or download its tagged passages as a CSV file.</p>
   <div id="projList"></div>
   <div class="drow" style="flex-wrap:wrap;justify-content:space-between">
    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="backupBtn" type="button">Back up all</button><button class="btn" id="restoreBtn" type="button">Restore backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden></div>
@@ -330,7 +337,7 @@ const PART=9500;
 const CPAGE=250;
 const TAGS={rel:'Relevant',tan:'Tangential',irr:'Irrelevant'};
 const store={get(k,d){try{const v=localStorage.getItem('sfs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sfs.'+k,JSON.stringify(v))}catch(e){}}};
-const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:store.get('lang','all'),rank:store.get('rank','score'),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:null,capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
+const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:store.get('lang','all'),rank:store.get('rank','score'),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:null,more:{c:false,b:false},capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
 
 const norm=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/[֑-ׇ]/g,'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
 const fragHtml=f=>esc(String(f||'').replace(/<(?!\/?b>)[^>]*>/g,'')).replace(/&lt;b&gt;/g,'<mark>').replace(/&lt;\/b&gt;/g,'</mark>');
@@ -456,7 +463,7 @@ function renderTimeline(){
 async function search(page=0){
  S.q=$('#q').value.trim();if(!S.q)return;
  S.page=page;S.collected=null;S.stop=true;
- if(page===0){S.tl=null;S.cent=null;S.searchedAt=today();loadProject()}
+ if(page===0){S.tl=null;S.cent=null;S.more={c:false,b:false};S.searchedAt=today();loadProject()}
  try{history.replaceState(null,'','#'+new URLSearchParams({q:S.q}))}catch(e){}
  status('Searching…');
  try{
@@ -483,16 +490,18 @@ function renderDist(){
  const el=$('#dist');
  if(!S.buckets.length){el.innerHTML='';return}
  const top=new Map();S.buckets.forEach(b=>{const k=b.key.split('/')[0];top.set(k,(top.get(k)||0)+b.doc_count)});
- const cats=[...top].sort((a,b)=>b[1]-a[1]);const m1=cats[0][1];
- const books=[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count).slice(0,8);const m2=books[0].doc_count;
+ const allCats=[...top].sort((a,b)=>b[1]-a[1]);const m1=allCats[0][1];
+ const allBooks=[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count);const m2=allBooks[0].doc_count;
+ const cats=allCats.slice(0,S.more.c?18:7),books=allBooks.slice(0,S.more.b?18:7);
+ const more=(k,all)=>all.length>7?`<button type="button" class="more" data-more="${k}">${S.more[k]?'Show fewer':`Show more (${Math.min(all.length,18)-7} more)`}</button>`:'';
  const bar=(key,label,n,m)=>`<button class="bar" type="button" data-path="${esc(key)}" title="Limit to ${esc(key)}"><span>${esc(label)}</span><i style="width:${Math.max(2,n/m*100).toFixed(1)}%"></i><em>${n.toLocaleString()}</em></button>`;
- el.innerHTML='<h3>Where it surfaces, by corpus</h3>'+cats.map(([k,n])=>bar(k,k,n,m1)).join('')+'<h3>Busiest books</h3>'+books.map(b=>bar(b.key,b.key.split('/').pop(),b.doc_count,m2)).join('')+'<p class="muted small" style="margin:4px 0 0">Counts are hits across all versions. Click a bar to limit the search to it.</p>';
+ el.innerHTML='<h3>Where it surfaces, by corpus</h3>'+cats.map(([k,n])=>bar(k,k,n,m1)).join('')+more('c',allCats)+'<h3>Busiest books</h3>'+books.map(b=>bar(b.key,b.key.split('/').pop(),b.doc_count,m2)).join('')+more('b',allBooks)+'<p class="muted small" style="margin:4px 0 0">Counts are hits across all versions. Click a bar to limit the search to it.</p>';
 }
 function tagSummary(){
  const pr=curProj();
- if(!pr||!Object.keys(pr.rows).length){$('#tagSum').textContent='Tag passages as you read them. Tagged searches save automatically under My projects, in this browser.';return}
+ if(!pr||!Object.keys(pr.rows).length){$('#tagSum').textContent='Tag passages as you read them. Tagged searches save automatically under My projects, in this browser, and can be downloaded as CSV files.';return}
  const c=projCounts(pr);
- $('#tagSum').textContent=`This project: ${c.rel} relevant · ${c.tan} tangential · ${c.irr} irrelevant · ${c.notes} with notes. Saved automatically under My projects.`;
+ $('#tagSum').textContent=`This project: ${c.rel} relevant · ${c.tan} tangential · ${c.irr} irrelevant · ${c.notes} with notes. Saved automatically under My projects; download them anytime with Download tagged CSV.`;
 }
 function kwic(r){
  const f=String(r.frag||'').replace(/<(?!\/?b>)[^>]*>/g,'');
@@ -781,7 +790,7 @@ $('#tf').addEventListener('change',e=>{S.tf=e.target.value;S.cpage=0;render()});
 try{localStorage.removeItem('sfs.tags')}catch(e){}
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const k=b.dataset.c==='u'?'u':+b.dataset.c;S.cent=S.cent===k?null:k;S.cpage=0;render();renderTimeline()});
 $('#tlBtn').addEventListener('click',lookupDates);
-$('#dist').addEventListener('click',e=>{const b=e.target.closest('[data-path]');if(b)addFilter(b.dataset.path)});
+$('#dist').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){S.more[m.dataset.more]=!S.more[m.dataset.more];renderDist();return}const b=e.target.closest('[data-path]');if(b)addFilter(b.dataset.path)});
 $('#collectBtn').addEventListener('click',collect);
 $('#copyBtn').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(toTable('\t'));e.target.textContent='Copied'}catch(x){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy list',1600)});
 $('#csvBtn').addEventListener('click',()=>download('mareh-makom-'+slug()+'.csv','﻿'+toTable(','),'text/csv;charset=utf-8'));
