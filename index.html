@@ -286,8 +286,8 @@ body.lock{overflow:hidden}
 .seg2.sm button{min-height:32px;padding:3px 10px;font-size:13px}
 .usvg{display:block;width:100%;height:auto}
 .usvg text{font-size:11.5px;fill:var(--mute)}
-#rel rect{fill:var(--ui)}#rel rect.pk{fill:var(--act)}#rel rect.thin{fill:var(--line)}
-.stream path{stroke:var(--card);stroke-width:.6;fill-opacity:.92}.stream path:hover{fill-opacity:1;stroke:var(--ink)}
+#rel rect{fill:var(--ui)}#rel rect.pk{fill:var(--act)}#rel rect.thin{fill:url(#relHatch);stroke:var(--mute);stroke-width:.8}#rel .hbg{fill:var(--card)}#rel .hln{stroke:var(--mute);stroke-width:2}
+.stream path{stroke:var(--card);stroke-width:.6;fill-opacity:.92;cursor:pointer}.stream path:hover,.stream path.on{fill-opacity:1;stroke:var(--ink);stroke-width:1.2}.stinfo{margin:0 0 6px;font-size:14px;min-height:1.5em;color:var(--mute)}.stinfo b{color:var(--ink)}
 .books text{font-size:11px;fill:var(--ink)}.books text.lane{fill:var(--mute);font-weight:700}.books text.tl{fill:var(--mute)}.books .tick{stroke:var(--line)}.books .lsep{stroke:var(--line);stroke-dasharray:2 3}
 .books .bk{cursor:pointer}.books .bk:hover rect{stroke:var(--ink);stroke-width:1}
 .mapsvg .land{fill:var(--line)}
@@ -503,7 +503,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
   <div id="useBox" hidden>
    <div class="lkhead"><b>How the word is used</b><span class="seg2 sm tgSeg" role="group" aria-label="Group time by"><button type="button" data-tg="century">By century</button><button type="button" data-tg="era">By era</button></span></div>
    <div id="useGrid">
-    <div class="chart wide" id="streamCard"><div class="cardh"><h3>How usage moves between corpora</h3><span class="seg2 sm" role="group" aria-label="Show"><button type="button" data-st="n">Counts</button><button type="button" data-st="p">Share</button></span></div><p class="cnote">Each colored band is a corpus, and its thickness is how many results come from that corpus in each century (or era). <b>Counts</b> shows when the word was used most; <b>Share</b> stretches every period to 100%, showing which corpora carry the word as it moves through history. Point at a band for its total and peak.</p><div id="stream"></div><div class="legend" id="stLegend"></div></div>
+    <div class="chart wide" id="streamCard"><div class="cardh"><h3>How usage moves between corpora</h3><span class="seg2 sm" role="group" aria-label="Show"><button type="button" data-st="n">Counts</button><button type="button" data-st="p">Share</button></span></div><p class="cnote">Each colored band is a corpus, and its thickness is how many results come from that corpus in each century (or era). <b>Counts</b> shows when the word was used most; <b>Share</b> stretches every period to 100%, showing which corpora carry the word as it moves through history. Point at or tap a band for its total and peak.</p><div id="stream"></div><div class="legend" id="stLegend"></div></div>
     <div class="chart wide" id="booksCard"><div class="cardh"><h3>When the books that use it were written</h3></div><p class="cnote" id="booksNote"></p><div id="books"></div></div>
     <div class="chart wide" id="heatCard" hidden><div class="cardh"><h3 id="heatH">Where in the book it appears</h3></div><p class="cnote" id="heatNote"></p><div id="heat"></div></div>
     <div class="chart" id="phraseCard"><div class="cardh"><h3>Common phrases</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-pv="list">List</button><button type="button" data-pv="cloud">Cloud</button></span></div><p class="cnote" id="phraseNote"></p><div id="phrases"></div></div>
@@ -522,6 +522,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <p><b>Citations across time.</b> Passages, or whole books, sit on a line from earliest to latest. Each arc joins one to a later one that quotes, cites or comments on it, and bigger dots are cited more often. Point at a dot to trace its links, click it for details, and drag across the line to zoom to a period.</p>
     <p><b>Most cited.</b> Ranked by how often each is cited, either by the other passages here or anywhere in Sefaria. Click one to see it on the timeline.</p>
     <p><b>Flow between corpora.</b> The corpus being cited is on the left and the corpus citing it on the right; band width is the number of connections. Click a band to show only those arcs.</p>
+    <p><b>Found by software.</b> Most links in Sefaria were entered by editors or come from printed reference works. “Found by software” links are quotations Sefaria’s software detected automatically by matching wording between texts. They add many connections, especially quotations of Tanakh, but some are false matches of common phrases, so they’re off by default.</p>
     <p><b>Filters.</b> Click a link type above the charts, or a corpus in the legend, to show or hide it. Active filters appear as chips you can remove.</p>
     <p><b>Coverage.</b> Everything here comes from the links Sefaria has recorded, which are fuller for some works (Tanakh, Talmud, major commentaries) than others. A missing arc means “not recorded”, not “never cited”.</p>
    </div></details>
@@ -1210,15 +1211,15 @@ function drawRel(){
  if(!P.length){$(box).innerHTML='<p class="muted small">No dated results to chart.</p>';return}
  const MIN=150,rate=k=>(base.get(k)||0)>=MIN?(word.get(k)||0)/base.get(k)*1000:null;
  const vals=P.map(rate),mx=Math.max(...vals.filter(v=>v!=null),0)||1;
- const W=uw(box),H=210,m=8,bh=H-36,bw=(W-2*m)/P.length;let out='';
+ const W=uw(box),H=210,m=8,bh=H-36,bw=(W-2*m)/P.length;let out='<defs><pattern id="relHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="hbg"/><line x1="0" y1="0" x2="0" y2="6" class="hln"/></pattern></defs>',thin=0;
  P.forEach((k,i)=>{const v=vals[i],x=m+i*bw,w=Math.max(1,bw-2);const wn=word.get(k)||0,bn=base.get(k)||0;
-  if(v==null){if(wn)out+=`<rect class="thin" x="${x.toFixed(1)}" y="${(bh-8).toFixed(1)}" width="${w.toFixed(1)}" height="8"><title>${esc(perTitle(k))}: ${wn.toLocaleString()} results, but too little surviving text to compare</title></rect>`;return}
+  if(v==null){if(wn){thin++;out+=`<rect class="thin" x="${x.toFixed(1)}" y="${(bh*0.6).toFixed(1)}" width="${w.toFixed(1)}" height="${(bh*0.4).toFixed(1)}" fill="url(#relHatch)"><title>${esc(perTitle(k))}: ${wn.toLocaleString()} results, but too little surviving text to compare</title></rect>`}return}
   const h=Math.max(1,v/mx*(bh-14));out+=`<rect x="${x.toFixed(1)}" y="${(bh-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"${v===mx?' class="pk"':''}><title>${esc(perTitle(k))}: ${wn.toLocaleString()} results in ${bn.toLocaleString()} passages containing “${esc(U.base.w)}” · ${v>=10?Math.round(v):v.toFixed(1)} per 1,000</title></rect>`});
  const lab=(i,a)=>`<text x="${(m+i*bw+bw/2).toFixed(1)}" y="${H-12}" text-anchor="${a}">${esc(perLabel(P[i]))}</text>`;
  out+=lab(0,'start');if(P.length>2)out+=lab(Math.floor(P.length/2),'middle');if(P.length>1)out+=lab(P.length-1,'end');
  const pk=P[vals.indexOf(mx)];
  $(box).innerHTML=`<svg class="usvg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Results per 1,000 passages, by ${U.tg}">${out}</svg>`;
- $('#relNote').textContent=`Results per 1,000 passages that contain “${U.base.w}”, a stand-in for how much ${U.base.w==='the'?'English':'Hebrew and Aramaic'} text survives from each ${U.tg==='era'?'era':'century'}. Peak: ${perTitle(pk)}. Hatched bars have too little surviving text to compare.`;
+ $('#relNote').textContent=`Results per 1,000 passages that contain “${U.base.w}”, a stand-in for how much ${U.base.w==='the'?'English':'Hebrew and Aramaic'} text survives from each ${U.tg==='era'?'era':'century'}. Peak: ${perTitle(pk)}.${thin?` Hatched bars (${thin}) mark periods with too little surviving text to compare fairly; point at one for its raw count.`:''}`;
 }
 function drawStream(){
  const box='#stream';if(U.err.groups){$(box).innerHTML=uErr('groups');return}
@@ -1237,10 +1238,11 @@ function drawStream(){
   if(P.length===1){top.unshift([m,top[0][1]]);top[1][0]=W-m;bot.unshift([m,bot[0][1]]);bot[1][0]=W-m}
   const pkI=P.reduce((b,k,i)=>(g.m.get(k)||0)>(g.m.get(P[b])||0)?i:b,0);
   const d=curve(top)+curve([...bot].reverse()).replace(/^M/,'L')+'Z';
-  out+=`<path d="${d}" fill="${col(g.name)}"><title>${esc(g.name)}${g.other?' ('+esc(g.other.slice(0,6).join(', '))+(g.other.length>6?'…':'')+')':''}: ${g.total.toLocaleString()} results · peak ${esc(perTitle(P[pkI]))}</title></path>`});
+  out+=`<path d="${d}" fill="${col(g.name)}" data-sg="${G.indexOf(g)}"><title>${esc(g.name)}${g.other?' ('+esc(g.other.slice(0,6).join(', '))+(g.other.length>6?'…':'')+')':''}: ${g.total.toLocaleString()} results · peak ${esc(perTitle(P[pkI]))}</title></path>`});
  const lab=(i,a)=>`<text x="${X(i).toFixed(1)}" y="${H-10}" text-anchor="${a}">${esc(perLabel(P[i]))}</text>`;
  out+=lab(0,'start');if(P.length>2)out+=lab(Math.floor(P.length/2),'middle');if(P.length>1)out+=lab(P.length-1,'end');
- $(box).innerHTML=`<svg class="usvg stream" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Results by corpus over time">${out}</svg>`;
+U.stG=G;U.stP=P;U.stX=X;U.stW=W;
+ $(box).innerHTML=`<p class="stinfo" id="stInfo" aria-live="polite">Point at or tap a band for details.</p><svg class="usvg stream" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Results by corpus over time">${out}</svg>`;
  $('#stLegend').innerHTML=G.map(g=>`<span><i style="background:${col(g.name)}"></i>${esc(g.name)}</span>`).join('');
 }
 function drawFirst(){
@@ -1729,7 +1731,7 @@ function drawConn(){
 }
 function drawTypes(){
  const cn=C.res.counts;
- $('#lkTypes').innerHTML=LGRP.map(g=>`<button type="button" class="lt" data-lg="${g.k}" aria-pressed="${S.lg.has(g.k)}" title="${S.lg.has(g.k)?'Hide':'Show'} ${esc(g.n.toLowerCase())}">${esc(g.n)}<em>${(cn[g.k]||0).toLocaleString()}</em></button>`).join('');
+ $('#lkTypes').innerHTML=LGRP.map(g=>`<button type="button" class="lt" data-lg="${g.k}" aria-pressed="${S.lg.has(g.k)}" title="${S.lg.has(g.k)?'Hide':'Show'} ${esc(g.n.toLowerCase())}${g.k==='auto'?': quotations Sefaria’s software matched automatically by comparing wording, not added by an editor. More of them, but some are false matches of stock phrases':''}">${esc(g.n)}<em>${(cn[g.k]||0).toLocaleString()}</em></button>`).join('');
 }
 function drawFilt(){
  const p=[];
@@ -2145,6 +2147,13 @@ function useClick(e){
 $('#useBox').addEventListener('click',useClick);$('#charts').addEventListener('click',useClick);
 $('#map').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-mi]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-more7]');if(!b)return;const k=b.dataset.more7,o=!OPEN.has(k);o?OPEN.add(k):OPEN.delete(k);const l=b.previousElementSibling;l.classList.toggle('cap',!o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'Show fewer':`Show all ${l.children.length}`});
+function stInfo(e){const pth=e.target.closest&&e.target.closest('[data-sg]');if(!pth||!U.stG)return;const g=U.stG[+pth.dataset.sg],P=U.stP;if(!g)return;
+ const svg=pth.ownerSVGElement,r=svg.getBoundingClientRect(),vx=(e.clientX-r.left)/r.width*U.stW;let i=0,bd=1e9;P.forEach((k,j)=>{const d=Math.abs(U.stX(j)-vx);if(d<bd){bd=d;i=j}});
+ const pk=P.reduce((b,k,j)=>(g.m.get(k)||0)>(g.m.get(P[b])||0)?j:b,0),here=g.m.get(P[i])||0,tot=U.stG.reduce((a,x)=>a+(x.m.get(P[i])||0),0);
+ svg.querySelectorAll('path.on').forEach(x=>x.classList.remove('on'));pth.classList.add('on');
+ $('#stInfo').innerHTML=`<b>${esc(g.name)}</b>: ${g.total.toLocaleString()} results in all, peaking in the ${esc(perTitle(P[pk]))}. In the ${esc(perTitle(P[i]))}: ${here.toLocaleString()} (${tot?Math.round(here/tot*100):0}% of that period).`}
+$('#stream').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')stInfo(e)});
+$('#stream').addEventListener('click',stInfo);
 $('#vCiteBtn').addEventListener('click',()=>toggleCite());
 $('#vCite').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b)return;const row=findAnyRow(b.dataset.r);if(row)openRef(row)});
 $('#vCite').addEventListener('change',e=>{if(e.target.id==='vCiteOnly'){C.citeOnly=e.target.checked;renderCite()}else if(e.target.id==='vCiteAuto')setGroup('auto',e.target.checked)});
