@@ -63,6 +63,16 @@ form.q .btn{min-height:52px;padding-inline:22px}
 #opts label{display:flex;gap:8px;align-items:center;min-height:32px}
 #opts input[type=number]{width:72px;min-height:36px;padding:4px 8px;border-radius:8px;border:0;color:#14171f;background:#fff}
 #status{margin:12px 0 0;color:rgba(255,255,255,.85);font-size:14px;min-height:1.4em}
+.langs{margin-top:14px}
+.langs summary{cursor:pointer;color:#fff;font-size:15px;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center;gap:6px}
+.langs summary::marker{color:rgba(255,255,255,.7)}
+.lpanel{margin-top:10px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.1);font-size:14px;color:rgba(255,255,255,.9)}
+.lpanel p{margin:0 0 10px;max-width:80ch}
+.lpanel ul{list-style:none;margin:0 0 10px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:4px 18px}
+.lpanel li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.lpanel li:first-child{grid-column:1/-1;font-weight:600}
+.lpanel li b{font-weight:600;color:#fff;white-space:nowrap}
+.lpanel .lnote{font-size:12.5px;color:rgba(255,255,255,.75);margin:0}
 </style>
 <header>
  <div class="wrap">
@@ -74,7 +84,7 @@ form.q .btn{min-height:52px;padding-inline:22px}
   <h1>Explore a word or phrase<br>across Jewish textual history</h1>
   <p class="lede">Full-text search over every indexed version in Sefaria. See where and when a term appears, collect every result for export, and read each passage in Hebrew and English.</p>
   <form class="q" id="qform" role="search">
-   <input id="q" type="search" autocomplete="off" placeholder="Search a word or phrase — Hebrew, Aramaic or English" aria-label="Search the Sefaria library">
+   <input id="q" type="search" autocomplete="off" placeholder="Search any word or phrase in 22 languages" aria-label="Search the Sefaria library">
    <button class="btn pri" type="submit">Search</button>
   </form>
   <div class="modes" role="group" aria-label="Search mode">
@@ -94,6 +104,14 @@ form.q .btn{min-height:52px;padding-inline:22px}
     <label>Within <input type="number" id="slop" min="1" max="30" value="10"> words</label>
    </fieldset>
   </div>
+  <details class="langs" id="langs">
+   <summary>Languages supported: Hebrew and Aramaic, plus translations in 21 languages</summary>
+   <div class="lpanel">
+    <p>The full library is searchable in its original Hebrew and Aramaic. A search in another language finds passages only in the works Sefaria has translated into it, so coverage varies widely.</p>
+    <ul><li><span>Hebrew & Aramaic</span><b>Full library</b></li><li><span>English</span><b>460+ works</b></li><li><span>German</span><b>225 works</b></li><li><span>French</span><b>186 works</b></li><li><span>Portuguese</span><b>154 works</b></li><li><span>Spanish</span><b>62 works</b></li><li><span>Yiddish</span><b>40 works</b></li><li><span>Esperanto</span><b>39 works</b></li><li><span>Polish</span><b>34 works</b></li><li><span>Russian</span><b>16 works</b></li><li><span>Persian</span><b>11 works</b></li><li><span>Italian</span><b>8 works</b></li><li><span>Turkish</span><b>8 works</b></li><li><span>Finnish</span><b>5 works</b></li><li><span>Arabic</span><b>3 works</b></li><li><span>Hungarian</span><b>2 works</b></li><li><span>Judeo-Arabic</span><b>2 works</b></li><li><span>Catalan</span><b>1 work</b></li><li><span>Czech</span><b>1 work</b></li><li><span>Korean</span><b>1 work</b></li><li><span>Ladino</span><b>1 work</b></li><li><span>Judeo-Italian</span><b>1 work</b></li></ul>
+    <p class="lnote">Works with a translation, from Sefaria’s translation catalog, December 2026. Some languages, English especially, also have community translations not counted here. Prefixes, vowels and spelling variants are handled for Hebrew only; other languages match the word as typed, ignoring accents.</p>
+   </div>
+  </details>
   <p id="status" aria-live="polite"></p>
  </div>
 </header>
@@ -887,6 +905,7 @@ $('#resetBase').addEventListener('click',()=>{$('#base').value=DEF});
 $('#conn').addEventListener('close',()=>{if($('#conn').returnValue==='save'){S.base=($('#base').value.trim()||DEF).replace(/\/+$/,'');store.set('base',S.base);S.toc=null;if(S.q)search(0)}});
 
 setMode(S.mode);chips();
+const phMQ=window.matchMedia?window.matchMedia('(max-width:480px)'):null;const setPh=()=>{$('#q').placeholder=phMQ&&phMQ.matches?'Search in 22 languages':'Search any word or phrase in 22 languages'};setPh();if(phMQ&&phMQ.addEventListener)phMQ.addEventListener('change',setPh);
 let start='';try{start=new URLSearchParams(location.hash.slice(1)).get('q')||''}catch(e){}
 $('#q').value=start;$('#q').dir=HEB.test(start)?'rtl':'ltr';
 render();if(start)search(0);
