@@ -181,6 +181,9 @@ main.wrap{padding-block:22px 48px}
 #count{font:700 clamp(30px,4vw,44px)/1 var(--he);color:var(--act)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tools select{min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.npick{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}
+.npick label{display:inline-flex;gap:6px;align-items:center;min-height:40px;font-weight:600}
+.npick select{max-width:min(260px,70vw);font:inherit;font-weight:400;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:4px 10px}
 #charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;align-items:stretch}
 @media(max-width:899px){#charts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;margin-inline:-14px;padding-inline:14px;scroll-padding-inline:14px}#charts .chart{flex:0 0 84%;scroll-snap-align:start}}
 .chart{border:1px solid var(--line);border-radius:12px;padding:10px 14px 8px;background:var(--card);display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -404,8 +407,20 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    </div>
   </div>
   <div class="over"><div id="count"></div><div class="muted small" id="countNote"></div></div>
+  <div id="narrowBox" hidden>
+   <div class="nhead"><b id="nT">Narrow these results</b><span class="muted small" id="nH"></span></div>
+   <div class="findrow"><input id="cfilter" type="search" placeholder="Find a book or category to narrow to, e.g. Mishneh Torah, Midrash, Zohar" aria-label="Find a book or category"><button class="btn" id="catBtn" type="button">Browse catalog</button></div>
+   <div id="cat" hidden></div>
+   <div id="narrow" aria-live="polite"></div>
+   <div class="npick" id="npick"><label>Corpus <select id="pkC" aria-label="Narrow to a corpus"></select></label><label>Book <select id="pkB" aria-label="Narrow to a book"></select></label><label>Century <select id="pkT" aria-label="Narrow to a century"></select></label></div>
+   <div id="charts">
+    <div class="chart"><h3>Where it surfaces, by corpus</h3><div id="distC"></div></div>
+    <div class="chart"><h3>Where it surfaces, by book</h3><div id="distB"></div></div>
+    <div class="chart" id="tlBox"><div class="tlhead"><h3>When it appears, by century</h3><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div id="tlMsg"></div><div id="tl"></div></div>
+   </div>
+  </div>
   <div id="lkBox" hidden>
-   <div class="lkhead"><b>How these passages cite one another</b><span class="lklinks"><button type="button" class="nclear" id="lkNarrow" hidden>Change narrowing</button><button type="button" class="nclear" id="lkText">Show these results as text</button></span></div>
+   <div class="lkhead"><b>How these passages cite one another</b><span class="lklinks"><button type="button" class="nclear" id="lkText">Show these results as text</button></span></div>
    <p id="lkScope"></p>
    <details class="howto"><summary>How to read this</summary><div>
     <p><b>Citations across time.</b> Passages, or whole books, sit on a line from earliest to latest. Each arc joins one to a later one that quotes, cites or comments on it, and bigger dots are cited more often. Point at a dot to trace its links, click it for details, and drag across the line to zoom to a period.</p>
@@ -432,17 +447,6 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="chart" id="arcCard"><div class="cardh"><h3>Citations across time</h3></div><p class="cnote" id="arcNote"></p><div id="arcRow"><div id="arc"></div><aside id="lkSide" hidden></aside></div><div id="arcLegend" class="legend" role="group" aria-label="Corpora: click to show or hide"></div></div>
     <div class="chart" id="citedCard"><div class="cardh"><h3 id="citedH">Most-cited passages</h3><select id="citeScope" aria-label="Count citations from"><option value="in">Cited by these results</option><option value="all">Cited anywhere in Sefaria</option></select></div><div id="cited"></div></div>
     <div class="chart" id="flowCard"><div class="cardh"><h3>How citations flow between corpora</h3></div><div id="flow"></div></div>
-   </div>
-  </div>
-  <div id="narrowBox" hidden>
-   <div class="nhead"><b>Narrow these results</b><span class="muted small">Find a book, or click any bar or column, to show only those passages below. Click it again to undo.</span></div>
-   <div class="findrow"><input id="cfilter" type="search" placeholder="Find a book or category to narrow to, e.g. Mishneh Torah, Midrash, Zohar" aria-label="Find a book or category"><button class="btn" id="catBtn" type="button">Browse catalog</button></div>
-   <div id="cat" hidden></div>
-   <div id="narrow" aria-live="polite"></div>
-   <div id="charts">
-    <div class="chart"><h3>Where it surfaces, by corpus</h3><div id="distC"></div></div>
-    <div class="chart"><h3>Where it surfaces, by book</h3><div id="distB"></div></div>
-    <div class="chart" id="tlBox"><div class="tlhead"><h3>When it appears, by century</h3><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div id="tlMsg"></div><div id="tl"></div></div>
    </div>
   </div>
   <div id="collectBox" hidden>
@@ -1124,8 +1128,8 @@ function visSecs(){
 const sampleSecs=()=>SAMPLE_N*1.4+Math.round(Math.min(S.total,SAMPLE_N*SAMPLE_SZ)*0.7)*0.18;
 function visMsg(){
  const e=visSecs(),t=e.cs+e.ls,n=S.total.toLocaleString();
- let m=e.need?`Visual Search maps how all ${n} results cite one another. Step 1 collects every result (${fmtDur(e.cs)}); step 2 looks up Sefaria’s links for roughly ${e.ch.toLocaleString()} chapters (${fmtDur(e.ls)}). Estimated time: ${fmtDur(t)}.`:`Looks up Sefaria’s links for ${e.ch.toLocaleString()} chapter${e.ch===1?'':'s'}. Estimated time: ${fmtDur(t)}.`;
- if(t>VAUTO)m+=` That is a long run: narrow by corpus, book or century below to make it faster, or map a random sample of ${(SAMPLE_N*SAMPLE_SZ).toLocaleString()} results first.`;
+ let m=e.need?`Map how these ${n} results quote, cite and comment on one another. This collects every result (${fmtDur(e.cs)}), then looks up Sefaria’s links for roughly ${e.ch.toLocaleString()} chapters (${fmtDur(e.ls)}): ${fmtDur(t)} in all.`:`Map how these passages quote, cite and comment on one another, using Sefaria’s links for ${e.ch.toLocaleString()} chapter${e.ch===1?'':'s'}: ${fmtDur(t)}.`;
+ if(t>VAUTO)m+=` That is a long run: narrow by corpus, book or century above to make it faster, or map a random sample of ${(SAMPLE_N*SAMPLE_SZ).toLocaleString()} results first.`;
  return m;
 }
 function progress(m){$('#lkMsg').textContent=m;$('#runMsg').textContent=m}
@@ -1134,19 +1138,37 @@ function syncRunBar(){
  $('#runStop').hidden=!C.pipe;$('#runView').textContent=C.pipe?'View progress':'View map';
  if(!C.pipe)$('#runMsg').innerHTML=`Your visual map for “<bdi>${esc(S.q)}</bdi>” is ready.`;
 }
+function centCounts(){
+ const useAgg=!S.collected&&S.years.length,counts=new Map();let und=0;
+ if(useAgg)S.years.forEach(b=>{const k=centKey(validYear(b.key));if(k==='u')und+=b.doc_count;else counts.set(k,(counts.get(k)||0)+b.doc_count)});
+ else (S.collected||S.rows||[]).forEach(r=>{const k=centKey(rowYear(r));if(k==='u')und++;else counts.set(k,(counts.get(k)||0)+1)});
+ return{counts,und,unit:useAgg?'results':'passages'};
+}
+function renderPick(){
+ if(!S.buckets.length){['#pkC','#pkB','#pkT'].forEach(x=>{$(x).innerHTML=''});return}
+ const top=new Map();S.buckets.forEach(b=>{const k=b.key.split('/')[0];top.set(k,(top.get(k)||0)+b.doc_count)});
+ const opt=(v,l,n,on)=>`<option value="${esc(v)}">${on?'✓ ':''}${esc(l)} (${n.toLocaleString()})</option>`;
+ $('#pkC').innerHTML='<option value="">Choose a corpus</option>'+[...top].sort((a,b)=>b[1]-a[1]).map(([k,n])=>opt(k,k,n,S.filters.includes(k))).join('');
+ $('#pkB').innerHTML='<option value="">Choose a book</option>'+[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count).slice(0,60).map(b=>opt(b.key,b.key.split('/').pop(),b.doc_count,S.filters.includes(b.key))).join('');
+ const{counts,und}=centCounts();
+ $('#pkT').innerHTML='<option value="">Choose a century</option>'+[...counts].sort((a,b)=>a[0]-b[0]).map(([k,n])=>opt(k,centLabel(k),n,S.cent===k)).join('')+(und?opt('u','Undated',und,S.cent==='u'):'');
+}
 function renderConn(){
  const box=$('#lkBox');const has=!!(S.q&&(S.total||S.collected))&&!S.err;const vis=has&&!!S.vis;
  box.hidden=!vis;syncRunBar();
  $('#rh').textContent=S.vis&&S.q?'Visual search results':'Search results';
+ $('#charts').hidden=!S.vis;$('#npick').hidden=!!S.vis;if(!S.vis)renderPick();
+ $('#nT').textContent=S.vis?'Where and when it appears':'Narrow these results';
+ $('#nH').textContent=S.vis?'Click any bar or column, or find a book, to narrow the results. Click it again to undo.':'Find a book, or choose a corpus, book or century, to show only those passages below. Remove a choice with its ×.';
  if(S.vis){['#collectBox','#vbar2','#rankBox'].forEach(x=>{$(x).hidden=true});$('#countNote').textContent=''}
  $('#list').hidden=!!S.vis;document.querySelector('.pager').hidden=!!S.vis;
- if(!vis){document.querySelector('.over').hidden=false;return}
- if(C.busy||C.pipe){$('#lkBtn').hidden=false;$('#lkSample').hidden=true;$('#lkOut').hidden=true;$('#lkNarrow').hidden=true;return}
+ if(!vis)return;
+ if(C.busy||C.pipe){$('#lkBtn').hidden=false;$('#lkSample').hidden=true;$('#lkOut').hidden=true;return}
  const full=!!S.collected||!!C.sample||S.total<=S.size;
  const t=visSecs(),long=t.cs+t.ls>VAUTO;
  if(!full){
-  $('#lkOut').hidden=true;$('#lkNarrow').hidden=true;document.querySelector('.over').hidden=false;
-  $('#lkBtn').hidden=false;$('#lkBtn').disabled=false;$('#lkBtn').textContent=long?`Start anyway (${fmtDur(t.cs+t.ls)})`:'Start';
+  $('#lkOut').hidden=true;
+  $('#lkBtn').hidden=false;$('#lkBtn').disabled=false;$('#lkBtn').textContent=`Map connections (${fmtDur(t.cs+t.ls)})`;
   $('#lkSample').hidden=!long||S.total<=SAMPLE_N*SAMPLE_SZ*2;$('#lkSample').textContent=`Map a random sample (${fmtDur(sampleSecs())})`;
   $('#lkMsg').textContent=C.note||visMsg();$('#lkScope').innerHTML='';return;
  }
@@ -1157,13 +1179,10 @@ function renderConn(){
  if(key!==C.key&&rows.length&&!miss){C.res=computeConn(rows);C.key=key;C.sel=null}
  const fresh=key===C.key&&!!C.res;
  $('#lkOut').hidden=!fresh;
- document.querySelector('.over').hidden=fresh;
  const need=!fresh||C.res.missing>0;
  $('#lkBtn').hidden=!need;$('#lkBtn').disabled=!rows.length;
- $('#lkBtn').textContent=fresh?'Look up the rest':long?`Start anyway (${fmtDur(t.cs+t.ls)})`:'Start';
+ $('#lkBtn').textContent=fresh?'Look up the rest':`Map connections (${fmtDur(t.cs+t.ls)})`;
  $('#lkMsg').textContent=!rows.length?'No passages to connect.':need?(C.note||visMsg()):'';
- $('#lkNarrow').hidden=!fresh;$('#lkNarrow').textContent=C.showNarrow?'Hide narrowing':'Change narrowing';
- if(fresh&&!C.showNarrow)$('#narrowBox').hidden=true;
  const where=S.filters.length?'narrowed to '+S.filters.map(f=>f.split('/').pop()).join(', '):'the whole library';
  const cent=S.cent!==null?' · '+(S.cent==='u'?'undated works':centLabel(S.cent)):'';
  $('#lkScope').innerHTML=fresh?`“<bdi>${esc(S.q)}</bdi>” · ${C.sample&&!S.collected?`random sample of ${rows.length.toLocaleString()} passages from ${S.total.toLocaleString()} results`:`${rows.length.toLocaleString()} passages`} · ${esc(where)}${esc(cent)}`:'';
@@ -1174,8 +1193,7 @@ function visPlan(){
  C.note='';renderConn();
  const full=!!S.collected||!!C.sample||S.total<=S.size;
  if(full&&C.res&&C.key===connKey(connRows())&&!C.res.missing)return;
- const t=visSecs();if(t.cs+t.ls<=VAUTO)runVis();
-}
+ }
 async function runVis(){
  if(C.pipe){S.stop=true;C.stop=true;$('#lkBtn').textContent='Stopping…';return}
  C.pipe=true;C.note='';C.ready=false;$('#lkOut').hidden=true;$('#lkSample').hidden=true;$('#lkBtn').hidden=false;$('#lkBtn').disabled=false;$('#lkBtn').textContent='Stop';syncRunBar();
@@ -1606,7 +1624,9 @@ async function loadCentury(k){
  if(token!==S.centBusy)return;
  $('#list').classList.remove('loading');render();renderTimeline();
 }
-$('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.classList.contains('zero'))return;const k=b.dataset.c==='u'?'u':+b.dataset.c;S.cent=S.cent===k?null:k;S.cpage=0;S.centRows=null;S.centBusy++;render();renderTimeline();if(S.cent!==null&&!S.collected&&S.years.length)loadCentury(S.cent)});
+function setCent(k){S.cent=S.cent===k?null:k;S.cpage=0;S.centRows=null;S.centBusy++;render();renderTimeline();if(S.cent!==null&&!S.collected&&S.years.length)loadCentury(S.cent)}
+$('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.classList.contains('zero'))return;setCent(b.dataset.c==='u'?'u':+b.dataset.c)});
+$('#npick').addEventListener('change',e=>{const v=e.target.value;if(!v)return;if(e.target.id==='pkT')setCent(v==='u'?'u':+v);else toggleFilter(v);e.target.value=''});
 $('#tlBtn').addEventListener('click',lookupDates);
 $('#charts').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){S.more[m.dataset.more]=!S.more[m.dataset.more];renderDist();return}const b=e.target.closest('[data-path]');if(b)toggleFilter(b.dataset.path)});
 $('#narrow').addEventListener('click',e=>{
@@ -1648,7 +1668,6 @@ $('#vCite').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if
 $('#vCite').addEventListener('change',e=>{if(e.target.id==='vCiteOnly'){C.citeOnly=e.target.checked;renderCite()}else if(e.target.id==='vCiteAuto')setGroup('auto',e.target.checked)});
 $('#lkBtn').addEventListener('click',runVis);
 $('#lkSample').addEventListener('click',runSample);
-$('#lkNarrow').addEventListener('click',()=>{C.showNarrow=!C.showNarrow;render();if(C.showNarrow)$('#narrowBox').scrollIntoView({block:'nearest',behavior:'smooth'})});
 $('#lkTypes').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b)setGroup(b.dataset.lg,!S.lg.has(b.dataset.lg))});
 $('#lkUnit').addEventListener('change',e=>{C.unit=e.target.value;C.sel=null;drawConn()});
 $('#citeScope').addEventListener('change',e=>{C.scope=e.target.value;if(C.view)drawCited(C.view)});
