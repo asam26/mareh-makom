@@ -132,6 +132,7 @@ main.wrap{padding-block:22px 48px}
 .chart .bar.on span:first-child{font-weight:700;color:var(--acc)}
 .chart .bar.on i{background:var(--acc)}
 .vbar2 .hint{margin-left:auto}
+.ftag{color:var(--acc);font-weight:600}
 .exp{position:relative}
 .exp summary{list-style:none;display:inline-flex;align-items:center;cursor:pointer;min-height:40px;padding:6px 12px;font-size:14px}
 .exp summary::-webkit-details-marker{display:none}
@@ -376,7 +377,7 @@ const PART=9500;
 const CPAGE=250;
 const TAGS={rel:'Relevant',tan:'Tangential',irr:'Irrelevant'};
 const store={get(k,d){try{const v=localStorage.getItem('sfs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sfs.'+k,JSON.stringify(v))}catch(e){}}};
-const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:'all',rank:(r=>r==='order'?'score':r)(store.get('rank','score')),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:null,more:{c:false,b:false},capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
+const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:'all',rank:(r=>r==='order'?'score':r)(store.get('rank','score')),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:null,years:[],more:{c:false,b:false},capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
 
 const norm=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/[֑-ׇ]/g,'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
 const fragHtml=f=>esc(String(f||'').replace(/<(?!\/?b>)[^>]*>/g,'')).replace(/&lt;b&gt;/g,'<mark>').replace(/&lt;\/b&gt;/g,'</mark>');
@@ -411,7 +412,7 @@ function settings(){
 function body(start,size,filters,stable){
  const{field,slop}=settings();
  const fl=filters||S.filters;
- const b={query:S.q,type:'text',field,slop,start,size,filters:fl,filter_fields:fl.map(()=>'path'),aggs:['path'],source_proj:['ref','heRef','path','version','lang','comp_date','categories']};
+ const b={query:S.q,type:'text',field,slop,start,size,filters:fl,filter_fields:fl.map(()=>'path'),aggs:['path','comp_date'],source_proj:['ref','heRef','path','version','lang','comp_date','categories','languageFamilyName']};
  if(stable){b.sort_method='sort';b.sort_fields=['order'];delete b.aggs}
  else if(S.rank==='score'){b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04}
  else{b.sort_method='sort';b.sort_fields=S.rank==='order'?['order']:['comp_date','order'];b.sort_reverse=S.rank==='dateRev'}
@@ -423,13 +424,13 @@ function parse(d){
  const capped=(h.total&&h.total.relation==='gte')||total>=MAXR;
  const rows=(h.hits||[]).map(x=>{const s=x._source||{};const hl=x.highlight||{};const arr=hl.naive_lemmatizer||hl.exact||Object.values(hl)[0]||[];
   const idm=String(x._id||'').match(/^(.*?) \((.*)\[(\w+)\]\)$/);
-  return{ref:s.ref||(idm?idm[1]:x._id),he:s.heRef||'',path:s.path||(s.categories||[]).join('/'),ver:s.version||(idm?idm[2].trim():''),lang:s.lang||(idm?idm[3]:''),date:s.comp_date,frag:arr.join(' … ')}});
- const buckets=(d.aggregations&&d.aggregations.path&&d.aggregations.path.buckets)||[];
- return{total,rows,buckets,capped};
+  return{ref:s.ref||(idm?idm[1]:x._id),he:s.heRef||'',path:s.path||(s.categories||[]).join('/'),ver:s.version||(idm?idm[2].trim():''),lang:s.lang||(idm?idm[3]:''),fam:s.languageFamilyName||'',date:s.comp_date,frag:arr.join(' … ')}});
+ const ag=d.aggregations||{};const buckets=(ag.path&&ag.path.buckets)||[];const years=(ag.comp_date&&ag.comp_date.buckets)||[];
+ return{total,rows,buckets,years,capped};
 }
 function merge(map,r){
- const k=r.ref;const v={ver:r.ver,lang:r.lang};
- if(map.has(k)){const m=map.get(k);if(!m.vers.some(x=>x.ver===v.ver))m.vers.push(v);if(!HEB.test(m.frag)&&HEB.test(r.frag)&&S.lang!=='en')m.frag=r.frag;if(m.date==null&&r.date!=null)m.date=r.date}
+ const k=r.ref;const v={ver:r.ver,lang:r.lang,fam:r.fam};const main=f=>!f||f==='hebrew'||f==='english';
+ if(map.has(k)){const m=map.get(k);if(!m.vers.some(x=>x.ver===v.ver))m.vers.push(v);if((!main(m.fam)&&main(r.fam))||(!HEB.test(m.frag)&&HEB.test(r.frag)&&main(r.fam))){m.frag=r.frag;m.fam=r.fam}if(m.date==null&&r.date!=null)m.date=r.date}
  else map.set(k,{...r,vers:[v]});
 }
 const dedupe=rows=>{const m=new Map();rows.forEach(r=>merge(m,r));return[...m.values()]};
@@ -452,7 +453,7 @@ function undatedBooks(){
  return[...new Set(rows.filter(r=>validYear(r.date)===null).map(bookOf))].filter(t=>!(t in S.dates));
 }
 function autoTimeline(){
- S.tl=true;S.tlNeed=undatedBooks();
+ S.tl=true;S.tlNeed=S.collected?undatedBooks():[];
  renderTimeline();
  if(S.tlNeed.length&&S.tlNeed.length<=25)lookupDates();
 }
@@ -479,19 +480,22 @@ function centShort(k){return k>=0?ord(k+1)+' c.':ord(-k)+' c. BCE'}
 function renderTimeline(){
  const btn=$('#tlBtn');if(!S.tlBusy){btn.hidden=!S.tlNeed.length;btn.textContent=`Date ${S.tlNeed.length} more book${S.tlNeed.length===1?'':'s'}`}
  if(!S.tl){$('#tl').innerHTML='';return}
+ const useAgg=!S.collected&&S.years.length;
  const rows=(S.collected||S.rows).filter(langOk);
  const counts=new Map();let und=0;
- rows.forEach(r=>{const k=centKey(rowYear(r));if(k==='u')und++;else counts.set(k,(counts.get(k)||0)+1)});
+ if(useAgg)S.years.forEach(b=>{const k=centKey(validYear(b.key));if(k==='u')und+=b.doc_count;else counts.set(k,(counts.get(k)||0)+b.doc_count)});
+ else rows.forEach(r=>{const k=centKey(rowYear(r));if(k==='u')und++;else counts.set(k,(counts.get(k)||0)+1)});
+ const unit=useAgg?'result':'passage';
  const keys=[...counts.keys()];
  if(!keys.length){$('#tl').innerHTML='';if(!S.tlBusy)$('#tlMsg').textContent=S.tlNeed.length?'These passages have no dates yet. Look up their books to chart them.':'No composition dates found for these passages.';return}
  const lo=Math.min(...keys),hi=Math.max(...keys),max=Math.max(...counts.values());
  const cols=[];
- for(let k=lo;k<=hi;k++){const n=counts.get(k)||0;cols.push(`<button class="tc${n?'':' zero'}${S.cent===k?' on':''}" type="button" data-c="${k}" title="${esc(centLabel(k))}: ${n.toLocaleString()} passage${n===1?'':'s'}" aria-label="${esc(centLabel(k))}: ${n.toLocaleString()}"${n?'':' tabindex="-1"'}><i style="height:${n?Math.max(3,n/max*100).toFixed(1):0}%"></i></button>`)}
+ for(let k=lo;k<=hi;k++){const n=counts.get(k)||0;cols.push(`<button class="tc${n?'':' zero'}${S.cent===k?' on':''}" type="button" data-c="${k}" title="${esc(centLabel(k))}: ${n.toLocaleString()} ${unit}${n===1?'':'s'}" aria-label="${esc(centLabel(k))}: ${n.toLocaleString()}"${n?'':' tabindex="-1"'}><i style="height:${n?Math.max(3,n/max*100).toFixed(1):0}%"></i></button>`)}
  const mid=Math.round((lo+hi)/2);
  $('#tl').innerHTML=`<div class="ctl">${cols.join('')}</div><div class="tlax"><span>${esc(centShort(lo))}</span>${hi-lo>3?`<span>${esc(centShort(mid))}</span>`:''}<span>${esc(centShort(hi))}</span></div>`+(und?`<button type="button" class="und${S.cent==='u'?' on':''}" data-c="u">Undated: ${und.toLocaleString()}</button>`:'');
  if(S.tlBusy)return;
- const dated=rows.length-und;
- $('#tlMsg').textContent=(S.collected?'':'This page only. ')+(S.cent!==null?`Showing ${S.cent==='u'?'undated passages':centLabel(S.cent)} only; click again to clear.`:`${dated.toLocaleString()} of ${rows.length.toLocaleString()} passages dated. Click a column to filter.`);
+ const tot=useAgg?[...counts.values()].reduce((a,b)=>a+b,0)+und:rows.length,dated=tot-und;
+ $('#tlMsg').textContent=S.cent!==null?(useAgg?`Listing this page’s passages from ${S.cent==='u'?'undated works':centLabel(S.cent)}. Collect every result to list them all.`:`Showing ${S.cent==='u'?'undated passages':centLabel(S.cent)} only; click again to clear.`):`${dated.toLocaleString()} of ${tot.toLocaleString()} ${unit}s dated by their book. Click a column to filter.`;
 }
 /* ---------- search ---------- */
 async function search(page=0){
@@ -503,7 +507,7 @@ async function search(page=0){
  try{
   const d=parse(await api('/api/search-wrapper',body(page*S.size,S.size)));
   S.rows=dedupe(d.rows);if(page===0||d.buckets.length)S.buckets=d.buckets;
-  if(page===0){const sum=S.buckets.reduce((a,b)=>a+b.doc_count,0);S.capped=d.capped;S.total=d.capped?Math.max(d.total,sum):d.total;S.cinfo=null}
+  if(page===0){S.years=d.years||[];const sum=S.buckets.reduce((a,b)=>a+b.doc_count,0);S.capped=d.capped;S.total=d.capped?Math.max(d.total,sum):d.total;S.cinfo=null}
   status('');render();autoTimeline();
  }catch(e){status(netErr(e));S.rows=[];S.total=0;S.buckets=[];render()}
 }
@@ -537,6 +541,8 @@ function tagSummary(){
  const c=projCounts(pr);
  $('#tagSum').textContent=`Tagged: ${c.rel} relevant · ${c.tan} tangential · ${c.irr} irrelevant · ${c.notes} notes — saved under My projects`;
 }
+const FAMS={spanish:'Spanish',portuguese:'Portuguese',italian:'Italian',french:'French',german:'German',russian:'Russian',esperanto:'Esperanto',arabic:'Arabic',yiddish:'Yiddish',ladino:'Ladino',polish:'Polish',hungarian:'Hungarian',ukrainian:'Ukrainian',chinese:'Chinese',finnish:'Finnish',persian:'Persian'};
+function famTag(r){const f=r.fam;if(!f||f==='hebrew'||f==='english')return '';return ` · <span class="ftag">matched in a ${esc(FAMS[f]||f[0].toUpperCase()+f.slice(1))} translation</span>`}
 function kwic(r){
  const f=String(r.frag||'').replace(/<(?!\/?b>)[^>]*>/g,'');
  const a=f.indexOf('<b>'),z=f.lastIndexOf('</b>');
@@ -565,9 +571,9 @@ function render(){
  if(!S.q){list.innerHTML='<li class="empty">Enter a word or phrase to search the library.</li>'}
  else if(!rows.length){list.innerHTML='<li class="empty">'+(tagView?'Nothing tagged here yet. Tag passages with the buttons under each result.':S.tf!=='all'||S.cent!==null?'No passages here match the current tag or century filter.':'No passages on this page match. Try Tolerant mode, a different spelling, or a wider corpus.')+'</li>'}
  else if(S.view==='kwic')list.innerHTML=rows.map((r,i)=>{const k=kwic(r);const d=dirOf(r.frag);const t=tagOf(r.ref);
-  return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${esc(r.ref)}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button></li>`}).join('');
+  return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${esc(r.ref)}${famTag(r)}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button></li>`}).join('');
  else list.innerHTML=rows.map((r,i)=>{const p=r.path.split('/');p.pop();const fd=dirOf(r.frag);const t=tagOf(r.ref);const n=noteOf(r.ref);
-  return `<li class="${S.sel===r.ref?'on':''}${t?' t-'+t:''}"><button type="button" class="open" data-i="${i}"><span class="ref">${esc(r.ref)}</span><span class="heref" dir="rtl">${esc(r.he)}</span><span class="path">${esc(p.join(' › '))}</span><span class="frag" dir="${fd}">${fragHtml(r.frag)}</span></button><div class="tagrow">${Object.entries(TAGS).map(([k,l])=>`<button type="button" data-t="${k}" data-i="${i}" aria-pressed="${t===k}">${l}</button>`).join('')}${n?`<span class="notep">Note: ${esc(n)}</span>`:''}</div></li>`}).join('');
+  return `<li class="${S.sel===r.ref?'on':''}${t?' t-'+t:''}"><button type="button" class="open" data-i="${i}"><span class="ref">${esc(r.ref)}</span><span class="heref" dir="rtl">${esc(r.he)}</span><span class="path">${esc(p.join(' › '))}${famTag(r)}</span><span class="frag" dir="${fd}">${fragHtml(r.frag)}</span></button><div class="tagrow">${Object.entries(TAGS).map(([k,l])=>`<button type="button" data-t="${k}" data-i="${i}" aria-pressed="${t===k}">${l}</button>`).join('')}${n?`<span class="notep">Note: ${esc(n)}</span>`:''}</div></li>`}).join('');
  list._rows=rows;
  $('#pageInfo').textContent=S.q?`Page ${page+1} of ${pages.toLocaleString()}`:'';
  $('#prev').disabled=!S.q||page<=0;$('#next').disabled=!S.q||page>=pages-1;
