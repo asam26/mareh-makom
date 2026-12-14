@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f5f0e6,#14110e);--card:light-dark(#fcfaf5,#1d1915);--ink:light-dark(#1b1815,#eee7dc);--mute:light-dark(#6a5f53,#a99d8f);--band:light-dark(#3a2819,#2b1d12);--ui:light-dark(#2d6342,#8fc5a0);--grn:light-dark(#2d6342,#3f7a4c);--soft:light-dark(#efe4d2,#26201a);--line:light-dark(#e2d8c6,#3a3129);--acc:light-dark(#2b5a9c,#3d6db3);--acch:light-dark(#224a82,#4a7bc2);--act:light-dark(#2b5a9c,#86ace3);--mark:light-dark(#d9e5f5,#1f3557);--he:"Frank Ruhl Libre","Times New Roman",serif}
+:root{color-scheme:light dark;--bg:light-dark(#f3ecdf,#1a1714);--card:light-dark(#fbf7ef,#24201b);--ink:light-dark(#2b2420,#efe7da);--mute:light-dark(#6b6056,#ada294);--band:light-dark(#26344f,#202a3e);--ui:light-dark(#2d5c9e,#8fb0e6);--grn:light-dark(#5a7426,#4e6a1e);--vis:light-dark(#a8452c,#e3866a);--visfg:light-dark(#fff,#1a1714);--soft:light-dark(#ece3d2,#2b261f);--line:light-dark(#ded3c0,#3a332b);--acc:light-dark(#2d5c9e,#3f6cb0);--acch:light-dark(#244b82,#4d7bc0);--act:light-dark(#a8452c,#e3866a);--mark:light-dark(#f2d58e,#5c4718);--ochre:#e3b44c;--he:"Frank Ruhl Libre","Times New Roman",serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{margin:0}
@@ -54,7 +54,7 @@ header{background:var(--band);color:#fff;padding-block:18px 26px}
 .logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;line-height:1.1}
 .lname{display:flex;flex-direction:column;justify-content:center;height:52px;white-space:nowrap}
 .lname span:first-child{font-size:23px;letter-spacing:-.01em}
-.lname span[dir=rtl]{font:500 24px/1.05 var(--he);text-align:left}
+.lname span[dir=rtl]{font:500 24px/1.05 var(--he);text-align:left;color:var(--ochre)}
 @media(max-width:420px){.lname span:first-child{font-size:20px}.lname span[dir=rtl]{font-size:21px}}
 .logo .mark{width:56px;height:56px;flex:none;display:block}
 .lname{height:56px!important}
@@ -67,10 +67,10 @@ h1{font:700 clamp(30px,4.4vw,48px)/1.05 var(--he);margin:0 0 6px}
 .lede{margin:18px 0 30px;color:rgba(255,255,255,.82);max-width:72ch}
 @media(max-width:640px){.lede br{display:none}}
 form.q{display:flex;gap:8px;flex-wrap:wrap}
-form.q input{flex:1 1 320px;min-height:52px;padding:10px 16px;border-radius:12px;border:0;background:#fcfaf5;color:#1b1815;font-size:19px;color-scheme:light}
+form.q input{flex:1 1 320px;min-height:52px;padding:10px 16px;border-radius:12px;border:0;background:#fbf7ef;color:#2b2420;font-size:19px;color-scheme:light}
 form.q input:lang(he),form.q input[dir=rtl]{font-family:var(--he);font-size:21px}
 form.q .btn{min-height:52px;padding-inline:22px}
-form.q .btn.vis{background:var(--grn);border-color:var(--grn);color:#fff;font-weight:600}
+form.q .btn.vis{background:var(--vis);border-color:var(--vis);color:var(--visfg);font-weight:600}
 form.q .btn.vis:hover{filter:brightness(1.12)}
 @media(max-width:560px){form.q .btn{flex:1 1 40%}}
 .modes{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
@@ -103,12 +103,12 @@ form.q .btn.vis:hover{filter:brightness(1.12)}
 <header>
  <div class="wrap">
   <div class="top">
-   <a class="logo" href="#" aria-label="Mareh Makom home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#fff"/><path d="M73 0Q73 72 77.5 124.0Q82 176 92.0 214.0Q102 252 118 283L147 340Q152 349 149.5 356.0Q147 363 137 364L92 370Q67 374 51.0 394.0Q35 414 35 454Q35 487 43.5 517.5Q52 548 62.0 570.0Q72 592 74 597H93V584Q93 567 100.0 560.5Q107 554 118 552L171 544Q193 541 204.5 529.0Q216 517 220.0 498.5Q224 480 224 457Q224 445 223.0 432.0Q222 419 220 410L221 409Q241 419 259.0 438.0Q277 457 290.5 487.5Q304 518 311 562H322Q334 562 352.5 554.0Q371 546 390.5 533.5Q410 521 424 508Q456 480 474.5 440.5Q493 401 501.0 356.5Q509 312 509 269Q509 230 504.0 180.0Q499 130 492.0 82.0Q485 34 480 0H207L237 184H464Q466 198 467.0 210.5Q468 223 468 232Q468 271 454.0 304.5Q440 338 409.5 359.0Q379 380 330 380Q289 380 260.5 365.5Q232 351 214.5 334.0Q197 317 189 308Q162 278 146.0 232.5Q130 187 123.0 128.5Q116 70 116 0Z" transform="translate(23.80,19.00) scale(0.11055,-0.11055) translate(-35,-597)" fill="#2b5a9c" stroke="#2b5a9c" stroke-width="80" stroke-linejoin="round"/><rect x="36" y="36" width="33.5" height="38" rx="4" fill="#2b5a9c"/><path d="M71 0Q71 74 75.5 127.0Q80 180 90.5 220.5Q101 261 119 298L148 358Q153 367 150.5 373.5Q148 380 138 381L88 389Q65 393 51.0 410.0Q37 427 37 465Q37 494 44.0 521.0Q51 548 59.5 568.5Q68 589 72 597H91V583Q91 567 98.0 560.0Q105 553 116 551L169 544Q191 541 202.0 528.0Q213 515 217.0 496.5Q221 478 221 458Q221 444 219.5 431.5Q218 419 216 410L217 408Q237 418 255.5 438.0Q274 458 288.0 488.0Q302 518 309 557H318Q327 557 345.0 550.5Q363 544 382.5 532.5Q402 521 417 507Q448 480 465.5 440.5Q483 401 491.0 356.5Q499 312 499 270Q499 230 494.0 180.0Q489 130 482.0 82.0Q475 34 470 0H197L226 161H453Q455 179 456.5 196.0Q458 213 458 226Q458 272 444.0 308.0Q430 344 400.5 365.0Q371 386 324 386Q285 386 257.5 373.5Q230 361 213.5 345.5Q197 330 188 319Q160 286 143.5 239.5Q127 193 120.5 133.5Q114 74 114 0Z" transform="translate(37.07,37.00) scale(0.06030,-0.06030) translate(-37,-597)" fill="#fff"/></svg><span class="lname"><span>Mareh Makom</span><span dir="rtl">מראה מקום</span></span></a>
+   <a class="logo" href="#" aria-label="Mareh Makom home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#fff"/><path d="M73 0Q73 72 77.5 124.0Q82 176 92.0 214.0Q102 252 118 283L147 340Q152 349 149.5 356.0Q147 363 137 364L92 370Q67 374 51.0 394.0Q35 414 35 454Q35 487 43.5 517.5Q52 548 62.0 570.0Q72 592 74 597H93V584Q93 567 100.0 560.5Q107 554 118 552L171 544Q193 541 204.5 529.0Q216 517 220.0 498.5Q224 480 224 457Q224 445 223.0 432.0Q222 419 220 410L221 409Q241 419 259.0 438.0Q277 457 290.5 487.5Q304 518 311 562H322Q334 562 352.5 554.0Q371 546 390.5 533.5Q410 521 424 508Q456 480 474.5 440.5Q493 401 501.0 356.5Q509 312 509 269Q509 230 504.0 180.0Q499 130 492.0 82.0Q485 34 480 0H207L237 184H464Q466 198 467.0 210.5Q468 223 468 232Q468 271 454.0 304.5Q440 338 409.5 359.0Q379 380 330 380Q289 380 260.5 365.5Q232 351 214.5 334.0Q197 317 189 308Q162 278 146.0 232.5Q130 187 123.0 128.5Q116 70 116 0Z" transform="translate(23.80,19.00) scale(0.11055,-0.11055) translate(-35,-597)" fill="#2d5c9e" stroke="#2d5c9e" stroke-width="80" stroke-linejoin="round"/><rect x="36" y="36" width="33.5" height="38" rx="4" fill="#2d5c9e"/><path d="M71 0Q71 74 75.5 127.0Q80 180 90.5 220.5Q101 261 119 298L148 358Q153 367 150.5 373.5Q148 380 138 381L88 389Q65 393 51.0 410.0Q37 427 37 465Q37 494 44.0 521.0Q51 548 59.5 568.5Q68 589 72 597H91V583Q91 567 98.0 560.0Q105 553 116 551L169 544Q191 541 202.0 528.0Q213 515 217.0 496.5Q221 478 221 458Q221 444 219.5 431.5Q218 419 216 410L217 408Q237 418 255.5 438.0Q274 458 288.0 488.0Q302 518 309 557H318Q327 557 345.0 550.5Q363 544 382.5 532.5Q402 521 417 507Q448 480 465.5 440.5Q483 401 491.0 356.5Q499 312 499 270Q499 230 494.0 180.0Q489 130 482.0 82.0Q475 34 470 0H197L226 161H453Q455 179 456.5 196.0Q458 213 458 226Q458 272 444.0 308.0Q430 344 400.5 365.0Q371 386 324 386Q285 386 257.5 373.5Q230 361 213.5 345.5Q197 330 188 319Q160 286 143.5 239.5Q127 193 120.5 133.5Q114 74 114 0Z" transform="translate(37.07,37.00) scale(0.06030,-0.06030) translate(-37,-597)" fill="#fff"/></svg><span class="lname"><span>Mareh Makom</span><span dir="rtl">מראה מקום</span></span></a>
    <div class="topmid"><button class="btn" id="projBtn" type="button">My projects</button></div>
    <div class="topr"><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
     <h1>Explore a word or phrase<br>across Jewish textual history</h1>
-  <p class="lede">Count and chart every result, narrow by corpus, book or century,<br>and export the full list or your own curated selection.</p>
+  <p class="lede">Count and chart every result, narrow it down by corpus, book or century,<br>and export exactly what you need.</p>
   <form class="q" id="qform" role="search">
    <input id="q" type="search" autocomplete="off" placeholder="Search any word or phrase in 22 languages" aria-label="Search the Sefaria library">
    <button class="btn pri" type="submit" id="goText">Textual Search</button>
@@ -116,7 +116,6 @@ form.q .btn.vis:hover{filter:brightness(1.12)}
   </form>
   <div class="modes" role="group" aria-label="Search mode">
    <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Search options</button>
-   <span class="hint" id="modeHint"></span>
   </div>
   <div id="opts" hidden>
    <fieldset><legend>Matching</legend>
@@ -360,7 +359,7 @@ a.ubar{text-decoration:none;color:inherit}a.ubar:hover span{text-decoration:unde
 .ctl.era .tc{cursor:default}
 .eralab{display:flex;gap:2px;margin-top:4px}.eralab span{flex:1 1 0;min-width:0;font-size:10.5px;color:var(--mute);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lkBox{background:var(--soft);border-radius:14px;padding:14px;margin:0 0 16px}
-:root{--k0:light-dark(#8a5a3b,#c99a78);--k1:light-dark(#5f6e34,#aab879);--k2:light-dark(#2d6342,#8fc5a0);--k3:light-dark(#b0533a,#e3917a);--k4:light-dark(#4f6a8c,#97afcf);--k5:light-dark(#74507a,#bf9ac5);--k6:light-dark(#3c7f7a,#82c2bd);--k7:light-dark(#a87a22,#dbb466);--k8:light-dark(#5e7f8c,#9dbbc6);--k9:light-dark(#9a5c74,#d49ab0);--k10:light-dark(#8c8276,#8c8276)}
+:root{--k0:light-dark(#2d5c9e,#5b86c8);--k1:light-dark(#b04a30,#d9694c);--k2:light-dark(#3a8fc0,#4fa2d0);--k3:light-dark(#a87a12,#c4952a);--k4:light-dark(#23896b,#3ba585);--k5:light-dark(#9c5a26,#c07e45);--k6:light-dark(#82396f,#b0679c);--k7:light-dark(#6e7f1e,#93a43c);--k8:light-dark(#5e6e80,#9aaabb);--k9:light-dark(#b5677a,#d99aa8);--k10:light-dark(#8c8276,#8c8276)}
 .lkhead{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;justify-content:space-between}
 .lkhead b{font-size:17px}
 .lklinks{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}
@@ -2040,7 +2039,7 @@ async function showCat(){
 /* ---------- wiring ---------- */
 function setMode(m){if(m==='exact'){S.match='exact';S.flow='order'}else if(m==='tolerant'){S.match='lemma';S.flow='near';S.slop=10}
  if(m!=='custom'){store.set('match',S.match);store.set('flow',S.flow);store.set('slop',S.slop)}S.mode='custom';store.set('mode','custom');syncOpts()}
-function modeHint(){$('#modeHint').textContent=(S.match==='lemma'?'Ignoring vowels and prefixes':'Exact as written')+' · '+(S.flow==='near'?'nearby, within '+S.slop+' words':'as a phrase')}
+function modeHint(){if(!$('#modeHint'))return;$('#modeHint').textContent=(S.match==='lemma'?'Ignoring vowels and prefixes':'Exact as written')+' · '+(S.flow==='near'?'nearby, within '+S.slop+' words':'as a phrase')}
 function syncOpts(){
  [['match','match'],['flow','flow']].forEach(([n,k])=>document.querySelectorAll(`input[name=${n}]`).forEach(x=>{x.checked=x.value===S[k]}));
  $('#slop').value=S.slop;$('#rank').value=S.rank;modeHint();
