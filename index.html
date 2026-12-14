@@ -644,15 +644,21 @@ const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long
 async function api(path,body){
  const u=url(path);
  let r;
- if(body){
-  r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
-  if(!r.ok&&r.status>=400&&r.status<500)r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json;charset=utf-8'},body:JSON.stringify(body)});
- }else r=await fetch(u);
+ const deep=body&&(+body.start||0)+(+body.size||0)>MAXR;
+ for(let i=0;;i++){
+  if(body){
+   r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+   if(!r.ok&&r.status>=400&&r.status<500&&r.status!==429)r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json;charset=utf-8'},body:JSON.stringify(body)});
+  }else r=await fetch(u);
+  if(r.ok||deep||i>=2||!(r.status>=500||r.status===429))break;
+  await sleep(i?3000:1200);
+ }
  if(!r.ok)throw new Error('HTTP '+r.status+' from '+u);
  return r.json();
 }
 function netErr(e){
  if(e instanceof TypeError)return 'Could not reach '+S.base+'. If your browser blocks requests from a file opened on disk, host this page (GitHub Pages, Netlify) or set a proxy under Connection.';
+ if(/HTTP (5\d\d|429)/.test(e.message))return 'Sefaria’s server didn’t respond ('+e.message.match(/HTTP \d+/)[0]+'), even after retrying. This is usually temporary.';
  return 'Search failed: '+e.message;
 }
 
@@ -1115,8 +1121,9 @@ function topGroups(){const top=new Map();S.buckets.forEach(b=>{const k=b.key.spl
 async function loadGroups(live){
  const all=topGroups(),main=all.slice(0,8),out=[];let i=0;
  const one=async([name,total])=>{const f=S.filters.length?S.filters.filter(x=>x.split('/')[0]===name):[name];const b=body(0,1,f.length?f:[name],'date');b.aggs=['comp_date'];const d=parse(await api('/api/search-wrapper',b));const first=d.rows[0]&&validYear(d.rows[0].date)!=null?dedupe([d.rows[0]])[0]:null;return{name,total,years:d.years,first}};
- const w=async()=>{while(i<main.length&&live()){const g=main[i++];try{out.push(await one(g))}catch(e){out.push({name:g[0],total:g[1],years:[],first:null,err:true})}}};
- await Promise.all([w(),w(),w()]);
+ let fails=0;const w=async()=>{while(i<main.length&&live()){const g=main[i++];try{out.push(await one(g))}catch(e){fails++;out.push({name:g[0],total:g[1],years:[],first:null,err:true})}}};
+ await Promise.all([w(),w()]);
+ if(fails===main.length&&main.length)throw new Error('HTTP 500 from Sefaria');
  const rest=all.slice(8);
  if(rest.length){const sum=new Map();out.forEach(g=>g.years.forEach(b=>sum.set(b.key,(sum.get(b.key)||0)+b.doc_count)));const yrs=S.years.map(b=>({key:b.key,doc_count:Math.max(0,b.doc_count-(sum.get(b.key)||0))})).filter(b=>b.doc_count>0);out.push({name:'Other',total:rest.reduce((a,b)=>a+b[1],0),years:yrs,first:null,other:rest.map(x=>x[0])})}
  out.sort((a,b)=>(a.name==='Other')-(b.name==='Other')||b.total-a.total);return out;
@@ -1165,7 +1172,7 @@ function analyze(rows){
 const uw=id=>Math.max(280,Math.round($(id).clientWidth||600));
 const load=(id,msg)=>{$(id).innerHTML=`<p class="muted small">${esc(msg||'Loading…')}</p>`};
 function drawRel(){
- const box='#rel';if(U.err.base){$(box).innerHTML=`<p class="muted small">${esc(U.err.base)}</p>`;return}
+ const box='#rel';if(U.err.base){$(box).innerHTML=uErr('base');return}
  if(!baseWord()){$('#relNote').textContent='';$(box).innerHTML='<p class="muted small">Available for searches in Hebrew, Aramaic or English.</p>';return}
  if(!U.base){load(box);return}
  const word=fromYears(S.years),base=fromYears(U.base.years),P=perRange([...word.keys()]);
@@ -1183,7 +1190,7 @@ function drawRel(){
  $('#relNote').textContent=`Results per 1,000 passages that contain “${U.base.w}”, a stand-in for how much ${U.base.w==='the'?'English':'Hebrew and Aramaic'} text survives from each ${U.tg==='era'?'era':'century'}. Peak: ${perTitle(pk)}. Hatched bars have too little surviving text to compare.`;
 }
 function drawStream(){
- const box='#stream';if(U.err.groups){$(box).innerHTML=`<p class="muted small">${esc(U.err.groups)}</p>`;return}
+ const box='#stream';if(U.err.groups){$(box).innerHTML=uErr('groups');return}
  if(!U.groups){load(box);$('#stLegend').innerHTML='';return}
  const G=U.groups.map(g=>({...g,m:fromYears(g.years)})).filter(g=>g.m.size);
  const P=perRange([].concat(...G.map(g=>[...g.m.keys()])));
@@ -1206,7 +1213,7 @@ function drawStream(){
  $('#stLegend').innerHTML=G.map(g=>`<span><i style="background:${col(g.name)}"></i>${esc(g.name)}</span>`).join('');
 }
 function drawFirst(){
- const box='#first';if(U.err.groups){$(box).innerHTML=`<p class="muted small">${esc(U.err.groups)}</p>`;return}
+ const box='#first';if(U.err.groups){$(box).innerHTML=uErr('groups');return}
  if(!U.groups){load(box);return}
  const G=U.groups.filter(g=>g.first).sort((a,b)=>rowYear(a.first)-rowYear(b.first));
  const col=corpusColors(U.groups.map(g=>g.name));U.firstRows=G.map(g=>g.first);
@@ -1218,7 +1225,7 @@ function bookItems(){
  return{items,nodate};
 }
 function drawBooks(){
- const box='#books';if(U.err.books){$(box).innerHTML=`<p class="muted small">${esc(U.err.books)}</p>`;return}
+ const box='#books';if(U.err.books){$(box).innerHTML=uErr('books');return}
  if(!U.books){load(box,'Looking up when each book was written…');$('#booksNote').textContent='';return}
  const{items,nodate}=bookItems();if(!items.length){$(box).innerHTML='<p class="muted small">No composition dates recorded for these books.</p>';return}
  const corp=[...new Set(items.sort((a,b)=>b.n-a.n).map(i=>i.corp))];const col=corpusColors(topGroups().map(g=>g[0]));
@@ -1237,7 +1244,7 @@ function drawBooks(){
  $('#booksNote').textContent=`The ${items.length} books with the most results, each drawn across the years Sefaria gives for its composition; darker bars have more results. Together they hold ${Math.round(cov)}% of all results.${nodate?` ${nodate} more have no recorded date.`:''} Click a book to narrow to it.`;
 }
 function drawMap(){
- const box='#map';if(U.err.books){$(box).innerHTML=`<p class="muted small">${esc(U.err.books)}</p>`;return}
+ const box='#map';if(U.err.books){$(box).innerHTML=uErr('books');return}
  if(!U.books){load(box,'Looking up where each book was written…');$('#mapNote').textContent='';return}
  const sel=U.mapEra-1;$('#mapEraL').textContent=sel<0?'All periods':`${ERAS[sel].n} (${ERAS[sel].r})`;
  const pts=new Map(),unk=new Map(),away=new Map();let noplace=0,tot=0,shown=0;const nice=x=>x.split(/[,;/]/)[0].replace(/^(Middle-Age|Talmudic|Ancient|Ottoman)\s+/,'').trim();
@@ -1255,7 +1262,7 @@ function drawMap(){
 function wordList(m,max,cls){const a=[...m].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,max);if(!a.length)return'<p class="muted small">Not enough examples in the sample.</p>';const mx=a[0][1];return a.map(([w,c])=>`<button type="button" class="ubar ${cls}" data-w="${esc(w)}" title="${c} passages in the sample · search for this"><span dir="auto">${esc(w)}</span><i style="width:${Math.max(3,c/mx*100).toFixed(1)}%"></i><em>${c}</em></button>`).join('')}
 function byPeriod(key,max){const rows=U.an.byEra.map((E,i)=>({E,i})).filter(x=>x.E.n>=15);if(rows.length<2)return'';return`<h4 class="uh">By period</h4><div class="bper">${rows.map(({E,i})=>{const a=[...E[key]].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,max);return`<div><b title="${esc(ERAS[i].r)} · ${E.n} passages in the sample">${esc(ERAS[i].n)}</b><span>${a.length?a.map(([w,c])=>`<button type="button" class="chipw" data-w="${esc(w)}" dir="auto">${esc(w)} <em>${c}</em></button>`).join(''):'<span class="muted small">no repeats</span>'}</span></div>`}).join('')}</div>`}
 function drawWords(){
- for(const id of ['#phrases','#near','#forms']){if(U.err.sample){$(id).innerHTML=`<p class="muted small">${esc(U.err.sample)}</p>`}else if(!U.an)load(id,'Reading a sample of passages…')}
+ for(const id of ['#phrases','#near','#forms']){if(U.err.sample){$(id).innerHTML=uErr('sample')}else if(!U.an)load(id,'Reading a sample of passages…')}
  $('#formsCard').hidden=settings().field==='exact'||(U.an&&U.an.forms.size<2);
  if(!U.an||U.err.sample)return;
  const A=U.an;$('#phraseNote').textContent=`From ${A.n.toLocaleString()} passages${S.collected||S.total<=1000?'':' sampled across the results'}. Click one to search for it.`;
@@ -1300,17 +1307,15 @@ function renderUse(){
  $('#mapEra').value=U.mapEra;
  drawRel();drawStream();drawFirst();drawBooks();drawMap();drawWords();
 }
+const uErr=k=>`<p class="muted small">${esc(U.err[k])} <button type="button" class="nclear" data-retry="${k}">Try again</button></p>`;
+const USTEPS={base:[()=>loadBase(),v=>{U.base=v},()=>drawRel()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.an=analyze(v)},()=>drawWords()]};
+async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=netErr(e)}if(live())draw()}
 async function runUse(){
  if(!S.vis||!S.q||S.err||!S.total){renderUse();return}
  const key=useKey();if(U.key===key){renderUse();return}
- U.key=key;const tok=++U.tok,live=()=>tok===U.tok;U.base=null;U.groups=null;U.books=null;U.an=null;U.err={};
+ U.key=key;const tok=++U.tok;U.base=null;U.groups=null;U.books=null;U.an=null;U.err={};
  renderUse();
- const step=async(fn,set,err,draw)=>{try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[err]=netErr(e)}if(live())draw()};
- await Promise.all([
-  step(()=>loadBase(),v=>{U.base=v},'base',drawRel),
-  step(loadGroups,v=>{U.groups=v},'groups',()=>{drawStream();drawFirst()}),
-  (async()=>{await step(loadBooks,()=>{},'books',()=>{drawBooks();drawMap()});await step(loadSample,v=>{U.an=analyze(v)},'sample',drawWords)})()
- ]);
+ await Promise.all([(async()=>{await useStep('base',tok);await useStep('groups',tok);await useStep('sample',tok)})(),useStep('books',tok)]);
 }
 
 /* ---------- connections & visual search ---------- */
@@ -1956,6 +1961,7 @@ $('#vAbout').addEventListener('click',showAbout);
 $('#vElseBtn').addEventListener('click',()=>toggleElse());
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tg]');if(!t)return;U.tg=t.dataset.tg;store.set('tg',U.tg);syncTg();renderTimeline();drawRel();drawStream()});
 $('#useBox').addEventListener('click',e=>{
+ const rt=e.target.closest('[data-retry]');if(rt){const k=rt.dataset.retry;({base:()=>U.base=null,groups:()=>U.groups=null,books:()=>U.books=null,sample:()=>U.an=null})[k]();delete U.err[k];USTEPS[k][2]();useStep(k,U.tok);return}
  const st=e.target.closest('[data-st]');if(st){U.st=st.dataset.st;renderUse();return}
  const nv=e.target.closest('[data-nv]');if(nv){U.nv=nv.dataset.nv;document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));drawWords();return}
  const fi=e.target.closest('[data-fi]');if(fi){const r=U.firstRows&&U.firstRows[+fi.dataset.fi];if(r)openRef(r);return}
