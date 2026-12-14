@@ -172,7 +172,7 @@ main.wrap{padding-block:22px 48px}
 .exp{position:relative}
 .exp summary{list-style:none;display:inline-flex;align-items:center;cursor:pointer;min-height:40px;padding:6px 12px;font-size:14px}
 .exp summary::-webkit-details-marker{display:none}
-.cexp{margin-inline-start:auto}.cexp summary{min-height:32px;padding:3px 10px;font-size:13px}.exp.cexp .menu{left:auto;right:0;min-width:240px}.exp .menu{position:absolute;z-index:20;top:calc(100% + 6px);left:0;min-width:280px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:6px;display:grid}
+.cexp{margin-inline-start:auto}.cxmode{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px 8px;border-bottom:1px solid var(--line);margin-bottom:4px;font-size:13px;color:var(--mute)}.exp .menu .cxmode button{min-height:30px;padding:3px 12px;border-radius:0;width:auto;font-size:13px}.cexp summary{min-height:32px;padding:3px 10px;font-size:13px}.exp.cexp .menu{left:auto;right:0;min-width:240px}.exp .menu{position:absolute;z-index:20;top:calc(100% + 6px);left:0;min-width:280px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:6px;display:grid}
 .exp .menu button{text-align:start;border:0;background:none;padding:10px 12px;border-radius:8px;min-height:44px;font-size:15px}
 .exp .menu button:hover{background:var(--soft)}
 .exp .menu button:disabled{opacity:.45;cursor:default;background:none}
@@ -2088,26 +2088,28 @@ function domToSvg(root,ox,oy){let out='';const ns='http://www.w3.org/2000/svg';
     out+=`<text x="${((rtl?r.right:r.left)-ox).toFixed(1)}" y="${y.toFixed(1)}"${rtl?' direction="rtl" unicode-bidi="embed"':''} style="${st}">${xe(w)}</text>`})}};
  walk(root);return out}
 async function cardImage(id,fmt){const cfg=CEXP[id],card=$('#'+id);if(!cfg||!card)return;
+ const mode=store.get('cxMode','light')==='dark'?'dark':'light',root=document.documentElement,prevScheme=root.style.colorScheme;
  card.querySelectorAll('.bars.cap').forEach(b=>{b.classList.remove('cap');b.dataset.recap='1'});
- const els=cfg.body.map(s=>card.querySelector(s)||$(s)).filter(e=>e&&e.getBoundingClientRect().width);
- if(!els.length){card.querySelectorAll('[data-recap]').forEach(b=>{b.classList.add('cap');delete b.dataset.recap});return}
- const rs=els.map(e=>{const r=e.getBoundingClientRect();return{l:r.left,t:r.top,r:r.right,b:Math.max(r.bottom,r.top+e.scrollHeight)}});
- const ox=Math.min(...rs.map(r=>r.l)),oy=Math.min(...rs.map(r=>r.t)),cw=Math.max(...rs.map(r=>r.r))-ox,ch=Math.max(...rs.map(r=>r.b))-oy;
- const sc=els.map(e=>{const s=e.scrollTop;e.scrollTop=0;return s});
- let body='';els.forEach(e=>{body+=domToSvg(e,ox,oy)});els.forEach((e,i)=>{e.scrollTop=sc[i]});
- card.querySelectorAll('[data-recap]').forEach(b=>{b.classList.add('cap');delete b.dataset.recap});
- const W=Math.max(520,Math.ceil(cw)+40),pad=20,cs=getComputedStyle(card),bodyCs=getComputedStyle(document.body);
+ root.style.colorScheme=mode;let snap=null;
+ try{const els=cfg.body.map(s=>card.querySelector(s)||$(s)).filter(e=>e&&e.getBoundingClientRect().width);
+  if(els.length){const rs=els.map(e=>{const r=e.getBoundingClientRect();return{l:r.left,t:r.top,r:r.right,b:Math.max(r.bottom,r.top+e.scrollHeight)}});
+   const ox=Math.min(...rs.map(r=>r.l)),oy=Math.min(...rs.map(r=>r.t)),cw=Math.max(...rs.map(r=>r.r))-ox,ch=Math.max(...rs.map(r=>r.b))-oy;
+   const sc=els.map(e=>{const v=e.scrollTop;e.scrollTop=0;return v});let body='';els.forEach(e=>{body+=domToSvg(e,ox,oy)});els.forEach((e,i)=>{e.scrollTop=sc[i]});
+   const ccs=getComputedStyle(card),nEl=card.querySelector('.cnote');
+   snap={body,cw,ch,bg:ccs.backgroundColor,ink:ccs.color,mute:getComputedStyle(nEl||card).color,ff:getComputedStyle(document.body).fontFamily}}}
+ finally{root.style.colorScheme=prevScheme;card.querySelectorAll('[data-recap]').forEach(b=>{b.classList.add('cap');delete b.dataset.recap})}
+ if(!snap)return;const{body,cw,ch,bg,ink,mute}=snap,ff=xe(snap.ff);
+ const W=Math.max(520,Math.ceil(cw)+40),pad=20;
  const title=(card.querySelector('h3')||{}).textContent||'',note=((card.querySelector('.cnote')||{}).textContent||'').split(/(?<=[.!?])\s+/).filter(x=>!/\b(click|tap|point at)\b/i.test(x)).join(' '),per=Math.floor((W-2*pad)/6.9);
  const noteL=note?wrapText(note,per):[],cite=citeLines().flatMap(l=>wrapText(l,per+8));
  const top=pad+24+noteL.length*17+(noteL.length?8:4),H=Math.ceil(top+ch+16+cite.length*16+pad);
- const ff=xe(bodyCs.fontFamily),ink=cs.color,mute=getComputedStyle(card.querySelector('.cnote')||card).color;
  let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
  const fonts=await embedFonts();if(fonts)svg+=`<defs><style>${fonts}</style></defs>`;
- svg+=`<rect width="${W}" height="${H}" fill="${cs.backgroundColor}"/><text x="${pad}" y="${pad+16}" style="font-family:${ff};font-size:18px;font-weight:700;fill:${ink}">${xe(title)}</text>`;
+ svg+=`<rect width="${W}" height="${H}" fill="${bg}"/><text x="${pad}" y="${pad+16}" style="font-family:${ff};font-size:18px;font-weight:700;fill:${ink}">${xe(title)}</text>`;
  noteL.forEach((l,i)=>{svg+=`<text x="${pad}" y="${pad+40+i*17}" style="font-family:${ff};font-size:12.5px;fill:${mute}">${xe(l)}</text>`});
  svg+=`<g transform="translate(${pad},${top})">${body}</g>`;
  cite.forEach((l,i)=>{svg+=`<text x="${pad}" y="${top+ch+22+i*16}" style="font-family:${ff};font-size:11.5px;fill:${mute}">${xe(l)}</text>`});
- svg+='</svg>';const name=slug()+'-'+cfg.name;
+ svg+='</svg>';const name=slug()+'-'+cfg.name+(mode==='dark'?'-dark':'');
  if(fmt==='svg'){download(name+'.svg',svg,'image/svg+xml');return}
  const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),k=2;c.width=W*k;c.height=H*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};
  img.onerror=()=>alertMsg('Couldn’t make the image in this browser. Try the SVG instead.');
@@ -2118,9 +2120,10 @@ function cardCsv(id){const cfg=CEXP[id];if(!cfg)return;const rows=cfg.csv();if(!
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download(slug()+'-'+cfg.name+'.csv','﻿'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv')}
 function addCardExports(){Object.keys(CEXP).forEach(id=>{const card=$('#'+id);if(!card||card.querySelector('.cexp'))return;
  let h=card.querySelector('.cardh,.tlhead');if(!h){const h3=card.querySelector('h3');h=document.createElement('div');h.className='cardh';h3.replaceWith(h);h.append(h3)}
- h.insertAdjacentHTML('beforeend',`<details class="exp cexp"><summary class="btn sm" aria-label="Export this chart">Export ▾</summary><div class="menu"><button type="button" data-cx="png" data-card="${id}">Image (PNG)<small>For slides and documents</small></button><button type="button" data-cx="svg" data-card="${id}">SVG<small>Sharp at any size, for papers</small></button><button type="button" data-cx="csv" data-card="${id}">Data (CSV)<small>The numbers behind this chart</small></button></div></details>`)})}
+ h.insertAdjacentHTML('beforeend',`<details class="exp cexp"><summary class="btn sm" aria-label="Export this chart">Export ▾</summary><div class="menu"><div class="cxmode" role="group" aria-label="Image colors"><span>Image colors</span><span class="seg2 sm"><button type="button" data-cxm="light" aria-pressed="${store.get('cxMode','light')!=='dark'}">Light</button><button type="button" data-cxm="dark" aria-pressed="${store.get('cxMode','light')==='dark'}">Dark</button></span></div><button type="button" data-cx="png" data-card="${id}">Image (PNG)<small>For slides and documents</small></button><button type="button" data-cx="svg" data-card="${id}">SVG<small>Sharp at any size, for papers</small></button><button type="button" data-cx="csv" data-card="${id}">Data (CSV)<small>The numbers behind this chart</small></button></div></details>`)})}
 addCardExports();
-document.addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(b){const d=b.closest('details');if(d)d.open=false;const id=b.dataset.card;if(b.dataset.cx==='csv')cardCsv(id);else cardImage(id,b.dataset.cx);return}
+document.addEventListener('click',e=>{const m=e.target.closest('[data-cxm]');if(m){store.set('cxMode',m.dataset.cxm);document.querySelectorAll('[data-cxm]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cxm===m.dataset.cxm));return}
+ const b=e.target.closest('[data-cx]');if(b){const d=b.closest('details');if(d)d.open=false;const id=b.dataset.card;if(b.dataset.cx==='csv')cardCsv(id);else cardImage(id,b.dataset.cx);return}
  document.querySelectorAll('details.cexp[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
 
 /* ---------- wiring ---------- */
