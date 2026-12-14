@@ -14,10 +14,10 @@ Explore a word or phrase across Jewish textual history. Mareh Makom is a single-
 - **Narrow by clicking:** charts of where a term surfaces by corpus and by book, and when it appears by century; click any bar or column to narrow the results, including every passage from a chosen century
 - **Collect every result:** large searches are split by corpus automatically so nothing is left out
 - **Cards and concordance views:** browse passages as cards, or scan usage with the matched word aligned in a center column
-- **Passage viewer:** the original beside its translation, including the translation your search matched in, with search words highlighted; the whole section, details about the work, links to Sefaria, and Previous/Next through all results
+- **Passage viewer:** the original beside its translation, including the translation your search matched in, with search words highlighted; the whole section, details about the work, links to Sefaria, Previous/Next through all results, and links for checking the wording and variants in specialist databases (Ma’agarim, Hachi Garsinan, the Lieberman Institute, Dicta, HebrewBooks, Otzar HaHochma, Bar-Ilan Responsa)
 - **Curate as you read:** tag passages relevant, tangential or irrelevant and add notes; tagged searches save automatically under My projects
 - **Export:** all results or only your tagged passages as CSV, or copy them into a spreadsheet
-- **Method note and shareable links:** a citation-ready paragraph recording the search terms, settings, corpus limits, date and result counts, and links that reopen exactly the same search
+- **Method note and shareable links:** a citation-ready paragraph recording the search terms, settings, corpus limits, date, result counts and the kind of text editions searched, and links that reopen exactly the same search
 
 ## How it works
 

@@ -273,6 +273,12 @@ body.lock{overflow:hidden}
 .seg b{color:var(--mute);font-size:13px;font-weight:500}
 .seg.here{background:var(--soft);border-radius:8px}
 .about{font-size:15px;padding:12px 14px;border-radius:10px;background:var(--soft)}
+#vElse{padding:12px 16px 14px;border-bottom:1px solid var(--line);background:var(--soft);font-size:14px}
+#vElse p{margin:0 0 8px}
+#vElse ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+#vElse a{color:var(--ui);font-weight:600}
+#vElse .acc{color:var(--mute);font-size:13px}
+#vElseMsg{margin:8px 0 0;color:var(--act);font-weight:600;min-height:1em}
 .about dt{font-weight:600;font-size:13px;color:var(--mute);margin-top:6px}
 .about dd{margin:0}
 .vempty{color:var(--mute);padding:40px 8px;text-align:center}
@@ -340,7 +346,9 @@ body.lock{overflow:hidden}
    <button class="btn" id="vAbout" type="button">About this text</button>
    <button class="btn" id="vCopy" type="button">Copy text</button>
    <a class="btn" id="vOpen" href="https://www.sefaria.org" target="_blank" rel="noopener">Open on Sefaria ↗</a>
+   <button class="btn" id="vElseBtn" type="button" aria-expanded="false" aria-controls="vElse">Check elsewhere</button>
   </div>
+  <div id="vElse" hidden></div>
   <div class="vtag" id="vtag">
    <div class="tagbtns"><button type="button" data-t="rel">Relevant</button><button type="button" data-t="tan">Tangential</button><button type="button" data-t="irr">Irrelevant</button></div>
    <label for="vNote" class="small muted">Your note on this passage</label>
@@ -802,6 +810,7 @@ function methodNote(){
  else t+=S.total>MAXR?'; Sefaria returns at most 10,000 of them per query.':'.';
  const pl=n=>n===1?'1 passage was':n+' passages were';
  if(tagged)t+=` On review, ${pl(c.rel)} judged relevant, ${c.tan} tangential and ${c.irr} irrelevant.`;
+ t+=` Texts are Sefaria’s digital versions, most of them based on printed editions; quotations were not checked against manuscripts or critical editions. The exported CSV gives the text versions for each passage.`;
  t+=` Search link: ${link}`;
  return t;
 }
@@ -840,6 +849,7 @@ async function openRef(r){
  $('#vRef').textContent=r.ref;$('#vHe').textContent=r.he;$('#vOpen').href=sUrl(r.ref);
  S.cur={r,d:{},set:markSet(r),view:'passage',passHtml:''};$('#vSection').textContent='Show whole section';$('#vAbout').textContent='About this text';
  $('#vNote').value=noteOf(r.ref);syncViewerTags();syncNav();$('#vbody').scrollTop=0;
+ if(!$('#vElse').hidden)renderElse();prefetchHeTitle(r);
  const vb=$('#vbody');vb.innerHTML='<p class="muted">Loading passage…</p>';
  try{
   const d=await api('/api/v3/texts/'+encodeURIComponent(r.ref)+'?'+verQuery(r)+'&return_format=text_only');
@@ -865,6 +875,28 @@ async function showSection(){
   c.view='section';btn.textContent='Show passage';$('#vAbout').textContent='About this text';
   const h=vb.querySelector('.seg.here');if(h)h.scrollIntoView({block:'center'});
  }catch(e){vb.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>'}
+}
+const ELSE=[
+ {n:'Ma’agarim',u:'https://maagarim.hebrew-academy.org.il/Pages/PMain.aspx',w:'Every attestation of a word in Hebrew from antiquity on, by root and form',a:'free',c:'term'},
+ {n:'Hachi Garsinan',u:'https://bavli.genizah.org/',w:'Manuscript and Genizah variants of this Talmud page, side by side',a:'free registration',c:'he',on:p=>/^Talmud\/Bavli/.test(p)},
+ {n:'Lieberman Institute databanks',u:'https://www.lieberman-institute.com/',w:'Variant readings for the Talmud and Tannaitic literature',a:'free',c:'he',on:p=>/^(Talmud\/Bavli|Mishnah|Tosefta|Midrash\/Halakhic Midrash)/.test(p)},
+ {n:'Dicta',u:'https://dicta.org.il/',w:'Search Tanakh and Talmud by how words are written and pronounced today',a:'free',c:'term',on:p=>/^(Tanakh|Talmud)/.test(p)},
+ {n:'HebrewBooks',u:'https://hebrewbooks.org/',w:'Page scans of printed editions, to check wording and pagination',a:'free',c:'title'},
+ {n:'Otzar HaHochma',u:'https://www.otzar.org/',w:'Page scans of over 100,000 printed Judaica books',a:'subscription',c:'title'},
+ {n:'Bar-Ilan Responsa Project',u:'https://www.responsa.co.il/',w:'Proofread texts of responsa, codes, Talmud and commentaries',a:'subscription',c:'he',on:p=>/^(Responsa|Halakhah|Talmud)/.test(p)}
+];
+const heTitles={};
+async function prefetchHeTitle(r){const b=bookOf(r);if(b in heTitles)return;heTitles[b]='';try{const d=await api('/api/v2/raw/index/'+encodeURIComponent(b.replace(/ /g,'_')));heTitles[b]=d.heTitle||''}catch(e){}}
+function elseCopy(c,r){if(c==='term')return S.q.trim();if(c==='title')return heTitles[bookOf(r)]||bookOf(r);return r.he||r.ref}
+function renderElse(){
+ const c=S.cur;if(!c)return;const r=c.r,p=String(r.path||'');
+ const items=ELSE.filter(x=>!x.on||x.on(p));
+ $('#vElse').innerHTML='<p>Sefaria’s texts mostly follow standard printed editions. Before quoting, confirm the wording and check variants in a specialist database. Each link opens the site and copies what to paste into its search.</p><ul>'+items.map((x,i)=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener" data-else="${ELSE.indexOf(x)}">${esc(x.n)} ↗</a> <span class="acc">· ${esc(x.a)}</span><br>${esc(x.w)}</li>`).join('')+'</ul><p id="vElseMsg" aria-live="polite"></p>';
+}
+function toggleElse(force){
+ const box=$('#vElse'),btn=$('#vElseBtn');const open=force!==undefined?force:box.hidden;
+ box.hidden=!open;btn.setAttribute('aria-expanded',open);btn.textContent=open?'Hide links':'Check elsewhere';
+ if(open)renderElse();
 }
 async function showAbout(){
  const c=S.cur;if(!c)return;
@@ -999,6 +1031,10 @@ document.addEventListener('keydown',e=>{if(!$('#viewer').classList.contains('ope
  if(e.key==='Escape')closeViewer();else if(!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)}});
 $('#vSection').addEventListener('click',showSection);
 $('#vAbout').addEventListener('click',showAbout);
+$('#vElseBtn').addEventListener('click',()=>toggleElse());
+$('#vElse').addEventListener('click',e=>{const a=e.target.closest('a[data-else]');if(!a||!S.cur)return;const x=ELSE[+a.dataset.else];const t=elseCopy(x.c,S.cur.r);const m=$('#vElseMsg');
+ if(!t){m.textContent='';return}
+ try{navigator.clipboard.writeText(t).then(()=>{m.textContent=`Copied “${t}”. Paste it into the search box on ${x.n}.`},()=>{m.textContent=`Search ${x.n} for “${t}”.`})}catch(err){m.textContent=`Search ${x.n} for “${t}”.`}});
 $('#vCopy').addEventListener('click',async e=>{const t=$('#vbody').innerText;try{await navigator.clipboard.writeText(($('#vRef').textContent+'\n\n'+t).trim());e.target.textContent='Copied'}catch(x){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy text',1600)});
 $('#catBtn').addEventListener('click',()=>{const c=$('#cat');if(!c.hidden&&S.toc){c.hidden=true;$('#catBtn').textContent='Browse catalog';return}$('#catBtn').textContent='Hide catalog';showCat()});
 let ct;$('#cfilter').addEventListener('input',()=>{clearTimeout(ct);ct=setTimeout(()=>{$('#catBtn').textContent='Hide catalog';showCat()},200)});
