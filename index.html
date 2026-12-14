@@ -31,9 +31,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 
 <style>
 header{background:var(--band);color:#fff;padding-block:18px 26px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:0}
-.projrow{margin:26px 0 19px}
-.projrow .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:42px;padding:8px 16px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.topr #projBtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:42px;padding:8px 16px}
 .logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;line-height:1.1}
 .lname{display:flex;flex-direction:column;justify-content:center;height:52px;white-space:nowrap}
 .lname span:first-child{font-size:23px;letter-spacing:-.01em}
@@ -47,7 +46,8 @@ header{background:var(--band);color:#fff;padding-block:18px 26px}
 @media(max-width:520px){.badge img{height:42px}}
 .top .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 h1{font:700 clamp(30px,4.4vw,48px)/1.05 var(--he);margin:0 0 6px}
-.lede{margin:0 0 18px;color:rgba(255,255,255,.82);max-width:68ch}
+.lede{margin:18px 0 30px;color:rgba(255,255,255,.82);max-width:72ch}
+@media(max-width:640px){.lede br{display:none}}
 form.q{display:flex;gap:8px;flex-wrap:wrap}
 form.q input{flex:1 1 320px;min-height:52px;padding:10px 16px;border-radius:12px;border:0;background:#fff;color:#14171f;font-size:19px}
 form.q input:lang(he),form.q input[dir=rtl]{font-family:var(--he);font-size:21px}
@@ -83,11 +83,10 @@ form.q .btn{min-height:52px;padding-inline:22px}
  <div class="wrap">
   <div class="top">
    <a class="logo" href="#" aria-label="Mareh Makom home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#fff"/><path d="M73 0Q73 72 77.5 124.0Q82 176 92.0 214.0Q102 252 118 283L147 340Q152 349 149.5 356.0Q147 363 137 364L92 370Q67 374 51.0 394.0Q35 414 35 454Q35 487 43.5 517.5Q52 548 62.0 570.0Q72 592 74 597H93V584Q93 567 100.0 560.5Q107 554 118 552L171 544Q193 541 204.5 529.0Q216 517 220.0 498.5Q224 480 224 457Q224 445 223.0 432.0Q222 419 220 410L221 409Q241 419 259.0 438.0Q277 457 290.5 487.5Q304 518 311 562H322Q334 562 352.5 554.0Q371 546 390.5 533.5Q410 521 424 508Q456 480 474.5 440.5Q493 401 501.0 356.5Q509 312 509 269Q509 230 504.0 180.0Q499 130 492.0 82.0Q485 34 480 0H207L237 184H464Q466 198 467.0 210.5Q468 223 468 232Q468 271 454.0 304.5Q440 338 409.5 359.0Q379 380 330 380Q289 380 260.5 365.5Q232 351 214.5 334.0Q197 317 189 308Q162 278 146.0 232.5Q130 187 123.0 128.5Q116 70 116 0Z" transform="translate(23.80,19.00) scale(0.11055,-0.11055) translate(-35,-597)" fill="#1d3a8a" stroke="#1d3a8a" stroke-width="80" stroke-linejoin="round"/><rect x="36" y="36" width="33.5" height="38" rx="4" fill="#1d3a8a"/><path d="M71 0Q71 74 75.5 127.0Q80 180 90.5 220.5Q101 261 119 298L148 358Q153 367 150.5 373.5Q148 380 138 381L88 389Q65 393 51.0 410.0Q37 427 37 465Q37 494 44.0 521.0Q51 548 59.5 568.5Q68 589 72 597H91V583Q91 567 98.0 560.0Q105 553 116 551L169 544Q191 541 202.0 528.0Q213 515 217.0 496.5Q221 478 221 458Q221 444 219.5 431.5Q218 419 216 410L217 408Q237 418 255.5 438.0Q274 458 288.0 488.0Q302 518 309 557H318Q327 557 345.0 550.5Q363 544 382.5 532.5Q402 521 417 507Q448 480 465.5 440.5Q483 401 491.0 356.5Q499 312 499 270Q499 230 494.0 180.0Q489 130 482.0 82.0Q475 34 470 0H197L226 161H453Q455 179 456.5 196.0Q458 213 458 226Q458 272 444.0 308.0Q430 344 400.5 365.0Q371 386 324 386Q285 386 257.5 373.5Q230 361 213.5 345.5Q197 330 188 319Q160 286 143.5 239.5Q127 193 120.5 133.5Q114 74 114 0Z" transform="translate(37.07,37.00) scale(0.06030,-0.06030) translate(-37,-597)" fill="#fff"/></svg><span class="lname"><span>Mareh Makom</span><span dir="rtl">מראה מקום</span></span></a>
-   <div class="topr"><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
+   <div class="topr"><button class="btn" id="projBtn" type="button">My projects</button><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
-  <div class="projrow"><button class="btn" id="projBtn" type="button">My projects</button></div>
-  <h1>Explore a word or phrase<br>across Jewish textual history</h1>
-  <p class="lede">Count and chart every result, narrow by corpus, book or century, and export the full list or your own curated selection as a CSV.</p>
+    <h1>Explore a word or phrase<br>across Jewish textual history</h1>
+  <p class="lede">Count and chart every result, narrow by corpus, book or century,<br>and export the full list or your own curated selection as a CSV.</p>
   <form class="q" id="qform" role="search">
    <input id="q" type="search" autocomplete="off" placeholder="Search any word or phrase in 22 languages" aria-label="Search the Sefaria library">
    <button class="btn pri" type="submit">Search</button>
@@ -271,9 +270,9 @@ body.lock{overflow:hidden}
    <div class="tools" id="rankBox">
     <label class="small" for="rank">Ranked by</label>
     <select id="rank">
-     <option value="score">Best match</option>
      <option value="date">Oldest first</option>
      <option value="dateRev">Newest first</option>
+     <option value="score">Best match</option>
     </select>
    </div>
   </div>
@@ -399,7 +398,7 @@ const PART=9500;
 const CPAGE=250;
 const TAGS={rel:'Relevant',tan:'Tangential',irr:'Irrelevant'};
 const store={get(k,d){try{const v=localStorage.getItem('sfs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sfs.'+k,JSON.stringify(v))}catch(e){}}};
-const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:'all',rank:(r=>r==='order'?'score':r)(store.get('rank','score')),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:null,years:[],more:{c:false,b:false},capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
+const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),lang:'all',rank:(r=>r==='order'?'date':r)(store.get('rank2','date')),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:null,years:[],more:{c:false,b:false},capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
 
 const norm=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/[֑-ׇ]/g,'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
 const fragHtml=f=>esc(String(f||'').replace(/<(?!\/?b>)[^>]*>/g,'')).replace(/&lt;b&gt;/g,'<mark>').replace(/&lt;\/b&gt;/g,'</mark>');
@@ -711,7 +710,7 @@ function renderProjects(){
 }
 function openProj(id){
  const p=S.projects[id];if(!p)return;const st=p.settings||{};
- ['mode','match','flow','rank'].forEach(k=>{if(typeof st[k]==='string'){S[k]=st[k];store.set(k,st[k])}});
+ ['mode','match','flow','rank'].forEach(k=>{if(typeof st[k]==='string'){S[k]=k==='rank'&&st[k]==='order'?'date':st[k];store.set(k==='rank'?'rank2':k,S[k])}});
  if(Number.isFinite(+st.slop)){S.slop=+st.slop;store.set('slop',S.slop)}
  S.filters=Array.isArray(st.filters)?[...st.filters]:[];store.set('filters',S.filters);
  $('#q').value=p.query;$('#q').dir=dirOf(p.query);
@@ -851,7 +850,7 @@ const radios=(name,key)=>{document.querySelectorAll(`input[name=${name}]`).forEa
 radios('match','match');radios('flow','flow');syncOpts();
 try{localStorage.removeItem('sfs.lang')}catch(e){}
 $('#slop').addEventListener('change',e=>{S.slop=Math.min(30,Math.max(1,+e.target.value||10));store.set('slop',S.slop);if(S.q&&S.mode==='custom')search(0)});
-$('#rank').addEventListener('change',e=>{S.rank=e.target.value;store.set('rank',S.rank);if(S.q)search(0)});
+$('#rank').addEventListener('change',e=>{S.rank=e.target.value;store.set('rank2',S.rank);if(S.q)search(0)});
 const clientPaged=()=>S.collected||['any','rel','tan','irr'].includes(S.tf);
 $('#prev').addEventListener('click',()=>{if(clientPaged()){S.cpage--;render()}else search(S.page-1);$('#rh').scrollIntoView()});
 $('#next').addEventListener('click',()=>{if(clientPaged()){S.cpage++;render()}else search(S.page+1);$('#rh').scrollIntoView()});
