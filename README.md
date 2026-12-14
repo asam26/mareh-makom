@@ -4,7 +4,7 @@
 
 Explore a word or phrase across Jewish textual history. Mareh Makom is a single-page research tool built on the public [Sefaria API](https://developers.sefaria.org): count and chart every result, narrow it down by corpus, book or century, and export exactly what you need.
 
-**Live site:** https://asam26.github.io/mareh-makom/
+**Live site:** https://marehmakom.org/
 
 ## Features
 
@@ -17,7 +17,7 @@ Explore a word or phrase across Jewish textual history. Mareh Makom is a single-
 - **How the word is used (Visual Search):** usage relative to how much text survives from each period (measured against a very common word); how usage moves between corpora over time; the earliest appearance in each corpus; a timeline of when the books that use it were written; common phrases and nearby words, overall and by era, as a list or a word cloud; the word forms the search matched; a map of where the books were written, with a button for each period and dots you can click to see the books written there; the themes Sefaria’s curators have tagged on these passages; the passages most taught today, counted by public source sheets; usage clusters that group passages by the words around the match; and, when the search is limited to one book, a chapter-by-chapter (or page-by-page) map of where in the book it appears. Ranked lists show the top seven, with a button to show the rest
 - **Visual Search results:** a summary of key findings (passages mapped, connections, most-cited passage, busiest path between corpora, peak century of citing); an arc timeline of citations across time (drag to zoom to a period, click a dot for details); the most-cited passages or books; and a flow chart of which corpora cite which. Filter by link type (citations, quotations, commentary, parallel passages, quotations found by software), hide corpora from the legend, or click a band to see one path. A side panel shows each passage with who cites it and can trace it back to its earliest source
 - **Saved maps:** links already looked up are kept in the browser, so repeat and narrowed searches are fast, and each finished map is saved under My projects to reopen instantly
-- **Visual exports:** each chart as PNG or SVG, the connections as CSV, the network as GraphML for Gephi, and a method note written for the map
+- **Visual exports:** every chart has its own Export menu: an image (PNG or SVG) captioned with the search, its settings, the date and its source, ready to cite, and the data behind it as CSV. The connection map also exports as CSV, as a GraphML network for Gephi, and with a method note
 - **Collect every result:** large searches are split by corpus automatically so nothing is left out
 - **Cards and concordance views:** browse passages as cards, or scan usage with the matched word aligned in a center column
 - **Passage viewer:** the original beside its translation, including the translation your search matched in, with search words highlighted; the whole section, manuscript images when Sefaria has them, details about the work, links to Sefaria, Previous/Next through all results, every text that cites the passage or that it cites, and links for checking the wording and variants in specialist databases (Ma’agarim, Hachi Garsinan, the Lieberman Institute, Dicta, HebrewBooks, Otzar HaHochma, Bar-Ilan Responsa)

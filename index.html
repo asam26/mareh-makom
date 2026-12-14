@@ -10,17 +10,17 @@
 <meta name="theme-color" content="#26344f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mareh Makom">
-<meta property="og:url" content="https://asam26.github.io/mareh-makom/">
+<meta property="og:url" content="https://marehmakom.org/">
 <meta property="og:title" content="Mareh Makom · מראה מקום">
 <meta property="og:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, narrow it down by corpus, book or century, and export exactly what you need.">
-<meta property="og:image" content="https://asam26.github.io/mareh-makom/preview.png">
+<meta property="og:image" content="https://marehmakom.org/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mareh Makom: explore a word or phrase across Jewish textual history">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mareh Makom · מראה מקום">
 <meta name="twitter:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, narrow it down by corpus, book or century, and export exactly what you need.">
-<meta name="twitter:image" content="https://asam26.github.io/mareh-makom/preview.png">
+<meta name="twitter:image" content="https://marehmakom.org/preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -172,7 +172,7 @@ main.wrap{padding-block:22px 48px}
 .exp{position:relative}
 .exp summary{list-style:none;display:inline-flex;align-items:center;cursor:pointer;min-height:40px;padding:6px 12px;font-size:14px}
 .exp summary::-webkit-details-marker{display:none}
-.exp .menu{position:absolute;z-index:20;top:calc(100% + 6px);left:0;min-width:280px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:6px;display:grid}
+.cexp{margin-inline-start:auto}.cexp summary{min-height:32px;padding:3px 10px;font-size:13px}.exp.cexp .menu{left:auto;right:0;min-width:240px}.exp .menu{position:absolute;z-index:20;top:calc(100% + 6px);left:0;min-width:280px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16);padding:6px;display:grid}
 .exp .menu button{text-align:start;border:0;background:none;padding:10px 12px;border-radius:8px;min-height:44px;font-size:15px}
 .exp .menu button:hover{background:var(--soft)}
 .exp .menu button:disabled{opacity:.45;cursor:default;background:none}
@@ -1218,7 +1218,7 @@ function drawRel(){
  const word=fromYears(S.years),base=fromYears(U.base.years),P=perRange([...word.keys()]);
  if(!P.length){$(box).innerHTML='<p class="muted small">No dated results to chart.</p>';return}
  const MIN=150,rate=k=>(base.get(k)||0)>=MIN?(word.get(k)||0)/base.get(k)*1000:null;
- const vals=P.map(rate),mx=Math.max(...vals.filter(v=>v!=null),0)||1;
+ const vals=P.map(rate),mx=Math.max(...vals.filter(v=>v!=null),0)||1;U.relRows=P.map((k,i)=>[perTitle(k),word.get(k)||0,base.get(k)||0,vals[i]==null?'':+vals[i].toFixed(2),vals[i]==null&&(word.get(k)||0)?'yes':'']);
  const W=uw(box),H=210,m=8,bh=H-36,bw=Math.min((W-2*m)/P.length,64),x0=(W-bw*P.length)/2;let out='<defs><pattern id="relHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="hbg"/><line x1="0" y1="0" x2="0" y2="6" class="hln"/></pattern></defs>',thin=0;
  P.forEach((k,i)=>{const v=vals[i],x=x0+i*bw,w=Math.max(1,bw-2);const wn=word.get(k)||0,bn=base.get(k)||0;
   if(v==null){if(wn){thin++;out+=`<rect class="thin" x="${x.toFixed(1)}" y="${(bh*0.6).toFixed(1)}" width="${w.toFixed(1)}" height="${(bh*0.4).toFixed(1)}" fill="url(#relHatch)"><title>${esc(perTitle(k))}: ${wn.toLocaleString()} results, but too little surviving text to compare</title></rect>`}return}
@@ -1808,7 +1808,7 @@ function drawCited(R){
  const all=C.scope==='all';
  $('#citedH').textContent=R.books?'Most-cited books':'Most-cited passages';
  const list=R.rows.map(r=>({r,n:all?(R.allCite.get(r.ref)||{size:0}).size:(R.indeg.get(r.ref)||0)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||((rowYear(a.r)??1e9)-(rowYear(b.r)??1e9)));
- const top=list.slice(0,C.citeMore?30:7),mx=top.length?top[0].n:1;
+ C.citedList=list;C.view=R;const top=list.slice(0,C.citeMore?30:7),mx=top.length?top[0].n:1;
  $('#cited').innerHTML=top.length?top.map(x=>`<button type="button" class="cite${x.r.ref===C.sel?' on':''}" data-ref="${esc(x.r.ref)}" title="${esc(x.r.ref)} · ${esc(yLabel(rowYear(x.r)))} · cited ${x.n} times"><span class="cdot" style="background:${C.col(corpusOf(x.r))}"></span><span class="cref">${esc(x.r.ref)}</span><i style="width:${Math.max(3,x.n/mx*100).toFixed(1)}%"></i><em>${x.n.toLocaleString()}</em></button>`).join('')+(list.length>7?`<button type="button" class="more" id="citeMore">${C.citeMore?'Show fewer':`Show more (${Math.min(list.length,30)-7} more)`}</button>`:''):`<p class="muted small">None of these ${R.books?'books':'passages'} is cited ${all?'in Sefaria’s links':'by another '+(R.books?'book':'passage')+' here'}.</p>`;
 }
 function drawFlow(E){
@@ -2037,6 +2037,91 @@ async function showCat(){
  const el=$('#cat');el.hidden=false;
  el.innerHTML=items.length?items.map(x=>`<button type="button" data-p="${esc(x.p)}"><span>${x.cat?'<b>'+esc(x.t)+'</b>':esc(x.t)} <span dir="rtl" class="heref">${esc(x.he)}</span></span><small>${esc(x.p.split('/').slice(0,-1).join(' › ')||'Category')}</small></button>`).join(''):'<p class="muted" style="padding:10px 12px;margin:0">No book or category by that name.</p>';
 }
+
+/* per-card exports: image (PNG/SVG) snapshot with citation, and CSV of the data */
+const CEXP={
+ tlBox:{name:'when-it-appears',body:['#tl'],csv:()=>{const rows=[...document.querySelectorAll('#tl .tc')].map(b=>{const m=(b.getAttribute('title')||'').match(/^(.*): ([\d,]+)/);return m?[m[1],+m[2].replace(/,/g,'')]:null}).filter(Boolean);return[[U.tg==='era'&&S.vis?'Era':'Century','Results'],...rows]}},
+ relCard:{name:'relative-usage',body:['#rel'],csv:()=>U.relRows?[['Period','Results',`Passages containing “${U.base.w}”`,'Results per 1,000','Too little text to compare'],...U.relRows]:null},
+ firstCard:{name:'earliest-appearance',body:['#first'],csv:()=>U.groups?[['Corpus','Year','Passage','Hebrew reference','Text'],...U.groups.filter(g=>g.first).sort((a,b)=>rowYear(a.first)-rowYear(b.first)).map(g=>[g.name,rowYear(g.first),g.first.ref,g.first.he,plain(g.first.frag)])]:null},
+ tmBox:{name:'corpus-and-book',body:['#tm'],csv:()=>[['Corpus','Category path','Book','Results'],...[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count).map(b=>[b.key.split('/')[0],b.key,b.key.split('/').pop(),b.doc_count])]},
+ streamCard:{name:'usage-by-corpus',body:['#stream svg','#stLegend'],csv:()=>{if(!U.stG)return null;const P=U.stP;return[['Period',...U.stG.map(g=>g.name)],...P.map(k=>[perTitle(k),...U.stG.map(g=>g.m.get(k)||0)])]}},
+ booksCard:{name:'book-timeline',body:['#books'],csv:()=>{if(!U.books)return null;const{items}=bookItems();return[['Book','Category path','Corpus','Composed from','Composed to','Place','Results'],...items.map(i=>[i.t,i.path,i.corp,i.a,i.z,i.p||'',i.n])]}},
+ heatCard:{name:'chapter-map',body:['#heat'],csv:()=>{const H=U.heat;if(!H||H.none)return null;return[[H.tal?'Daf':'Chapter','Passages'],...H.ch.map((len,i)=>len?[H.tal?`${Math.floor(i/2)+1}${i%2?'b':'a'}`:i+1,H.cnt[i]]:null).filter(Boolean)]}},
+ phraseCard:{name:'common-phrases',body:['#phrases'],csv:()=>anCsv('phr','Phrase')},
+ nearCard:{name:'words-nearby',body:['#near'],csv:()=>anCsv('near','Word')},
+ formsCard:{name:'word-forms',body:['#forms'],csv:()=>U.an?[['Form','Passages in sample'],...[...U.an.forms].sort((a,b)=>b[1]-a[1])]:null},
+ themeCard:{name:'themes',body:['#themes'],csv:()=>U.themes&&U.themes.top?[['Topic','Hebrew','Sefaria topic page','Tagged passages'],...U.themes.top.map(([t,c])=>[(U.tt[t]||{}).en||t,(U.tt[t]||{}).he||'','https://www.sefaria.org/topics/'+t,c])]:null},
+ taughtCard:{name:'most-taught',body:['#taught'],csv:()=>U.taught?[['Passage','Hebrew reference','Public source sheets','Link'],...U.taught.map(x=>[x.r.ref,x.r.he,x.n,sUrl(x.r.ref)])]:null},
+ clusterCard:{name:'usage-clusters',body:['#clusters svg','#clLegend'],csv:()=>{const K=U.clusters;if(!K||!K.pts)return null;return[['Passage','Corpus','Year','Era','Cluster','Cluster words','x','y'],...K.pts.map(p=>{const y=rowYear(p.r),e=eraIdx(y);return[p.r.ref,corpusOf(p.r),y??'',e>=0?ERAS[e].n:'',p.c+1,(K.labels[p.c]||{words:[]}).words.join(' '),p.x.toFixed(3),p.y.toFixed(3)]})]}},
+ mapCard:{name:'places-of-composition',body:['#map svg'],csv:()=>{if(!U.books)return null;return[['Book','Category path','Place (as Sefaria records it)','Latitude','Longitude','Composed','Results'],...U.books.map(b=>{const t=b.key.split('/').pop(),x=U.binfo[t]||{},g=x.p?geocode(x.p):null;return[t,b.key,x.p||'',g?g[1]:'',g?g[2]:'',x.d&&x.d.length?Math.min(...x.d):'',b.doc_count]})]}},
+ citedCard:{name:'most-cited',body:['#cited'],csv:()=>C.citedList?[[C.view&&C.view.books?'Book':'Passage','Year','Times cited'],...C.citedList.map(x=>[x.r.ref,rowYear(x.r)??'',x.n])]:null}
+};
+function anCsv(key,lab){const A=U.an;if(!A)return null;const rows=[[lab,'Period','Passages in sample']];[...A[key]].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).forEach(([w,c])=>rows.push([w,'All periods',c]));A.byEra.forEach((E,i)=>{if(E.n<15)return;[...E[key]].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,25).forEach(([w,c])=>rows.push([w,ERAS[i].n,c]))});return rows}
+function settingsText(){const s=settings();return(s.field==='naive_lemmatizer'?'ignoring vowels and prefixes':'exact as written')+', '+(s.slop?`words within ${s.slop} of each other`:'as a phrase')}
+function citeLines(){const where=S.filters.length?'within '+S.filters.map(f=>f.split('/').join(' › ')).join('; '):'across the whole Sefaria library';
+ return[`Search “${S.q}” ${where}, ${settingsText()} · ${S.total.toLocaleString()} results`,`Mareh Makom · ${location.origin+location.pathname} · Data: Sefaria (sefaria.org) · ${today()}`]}
+function wrapText(t,max){const out=[];let line='';String(t).split(/\s+/).forEach(w=>{if((line+' '+w).trim().length>max&&line){out.push(line);line=w}else line=(line+' '+w).trim()});if(line)out.push(line);return out}
+let fontCss=null;
+function embedFonts(){return fontCss||(fontCss=(async()=>{try{const link=[...document.querySelectorAll('link[rel=stylesheet]')].find(l=>l.href.includes('fonts.googleapis'));if(!link)return'';
+ const css=await fetch(link.href).then(r=>r.text());const parts=css.split(/(?=\/\* [\w-]+ \*\/\s*@font-face)/).filter(p=>/^\/\* (latin|hebrew) \*\//.test(p.trim()));
+ let out='';for(const p of parts){const m=p.match(/url\((https:[^)]+)\)/);if(!m)continue;const buf=await fetch(m[1]).then(r=>r.arrayBuffer());let bin='';const u8=new Uint8Array(buf);for(let i=0;i<u8.length;i+=8192)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));out+=p.replace(/\/\*[^*]*\*\//,'').replace(m[1],'data:font/woff2;base64,'+btoa(bin))}
+ return out}catch(e){return''}})())}
+const xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const clear=c=>!c||c==='transparent'||/rgba\([^)]*,\s*0\)$/.test(c);
+function inlineClone(svg){const clone=svg.cloneNode(true),src=svg.querySelectorAll('*'),dst=clone.querySelectorAll('*');
+ const props=['fill','stroke','stroke-width','opacity','fill-opacity','stroke-opacity','font-size','font-weight','font-family','dominant-baseline','text-anchor','paint-order','stroke-linejoin','stroke-dasharray'];
+ src.forEach((el,i)=>{const cs=getComputedStyle(el);props.forEach(p=>dst[i].style.setProperty(p,cs.getPropertyValue(p)))});clone.querySelectorAll('.brush,.hit,title').forEach(x=>x.remove());clone.removeAttribute('class');return clone}
+function domToSvg(root,ox,oy){let out='';const ns='http://www.w3.org/2000/svg';
+ const box=(r)=>({x:r.left-ox,y:r.top-oy,w:r.width,h:r.height});
+ const walk=n=>{if(n.nodeType===1){const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||n.matches('details.cexp,.more7,[data-retry]'))return;
+   if(n.tagName.toLowerCase()==='svg'){const r=box(n.getBoundingClientRect());if(!r.w||!r.h)return;const c=inlineClone(n);const vb=n.viewBox&&n.viewBox.baseVal;c.setAttribute('x',r.x);c.setAttribute('y',r.y);c.setAttribute('width',r.w);c.setAttribute('height',r.h);if(vb&&vb.width)c.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.width} ${vb.height}`);c.setAttribute('preserveAspectRatio','xMidYMid meet');out+=new XMLSerializer().serializeToString(c).replace(/ xmlns="[^"]*"/,'');return}
+   const r=box(n.getBoundingClientRect());const op=+cs.opacity;
+   if(r.w>0&&r.h>0){const bg=cs.backgroundColor,rad=parseFloat(cs.borderTopLeftRadius)||0,bw=parseFloat(cs.borderTopWidth)||0,bc=cs.borderTopColor;
+    const fill=clear(bg)?'none':bg,stroke=bw&&cs.borderTopStyle!=='none'&&!clear(bc)&&parseFloat(cs.borderLeftWidth)===bw?bc:'none';
+    if(fill!=='none'||stroke!=='none')out+=`<rect x="${r.x.toFixed(1)}" y="${r.y.toFixed(1)}" width="${r.w.toFixed(1)}" height="${r.h.toFixed(1)}" rx="${Math.min(rad,r.h/2,r.w/2).toFixed(1)}" fill="${fill}"${stroke!=='none'?` stroke="${stroke}" stroke-width="${bw}"`:''}${op<1?` opacity="${op}"`:''}/>`}
+   n.childNodes.forEach(walk)}
+  else if(n.nodeType===3&&n.textContent.trim()){const p=n.parentElement,cs=getComputedStyle(p);if(cs.display==='none')return;
+   const words=[];const re=/\S+/g;let m;const rg=document.createRange();while((m=re.exec(n.textContent))){rg.setStart(n,m.index);rg.setEnd(n,m.index+m[0].length);const rr=rg.getBoundingClientRect();if(rr.width)words.push({w:m[0],r:rr})}
+   const pr=p.getBoundingClientRect(),ell=cs.textOverflow==='ellipsis'&&p.scrollWidth>p.clientWidth+1,fs=parseFloat(cs.fontSize),st=`font-family:${xe(cs.fontFamily)};font-size:${fs}px;font-weight:${cs.fontWeight};fill:${cs.color}`;
+   let cut=false;words.forEach((o,k)=>{if(cut)return;let w=o.w,r=o.r;if(ell&&r.right>pr.left+p.clientWidth+1){if(r.left>=pr.left+p.clientWidth-fs*.6){cut=true;return}w=w.slice(0,Math.max(1,Math.floor(w.length*(pr.left+p.clientWidth-r.left)/r.width)-1))+'…';cut=true}
+    const rtl=/[\u0590-\u05FF]/.test(w)&&!/[A-Za-z]/.test(w),y=r.top-oy+r.height*0.5+fs*0.35;
+    out+=`<text x="${((rtl?r.right:r.left)-ox).toFixed(1)}" y="${y.toFixed(1)}"${rtl?' direction="rtl" unicode-bidi="embed"':''} style="${st}">${xe(w)}</text>`})}};
+ walk(root);return out}
+async function cardImage(id,fmt){const cfg=CEXP[id],card=$('#'+id);if(!cfg||!card)return;
+ card.querySelectorAll('.bars.cap').forEach(b=>{b.classList.remove('cap');b.dataset.recap='1'});
+ const els=cfg.body.map(s=>card.querySelector(s)||$(s)).filter(e=>e&&e.getBoundingClientRect().width);
+ if(!els.length){card.querySelectorAll('[data-recap]').forEach(b=>{b.classList.add('cap');delete b.dataset.recap});return}
+ const rs=els.map(e=>{const r=e.getBoundingClientRect();return{l:r.left,t:r.top,r:r.right,b:Math.max(r.bottom,r.top+e.scrollHeight)}});
+ const ox=Math.min(...rs.map(r=>r.l)),oy=Math.min(...rs.map(r=>r.t)),cw=Math.max(...rs.map(r=>r.r))-ox,ch=Math.max(...rs.map(r=>r.b))-oy;
+ const sc=els.map(e=>{const s=e.scrollTop;e.scrollTop=0;return s});
+ let body='';els.forEach(e=>{body+=domToSvg(e,ox,oy)});els.forEach((e,i)=>{e.scrollTop=sc[i]});
+ card.querySelectorAll('[data-recap]').forEach(b=>{b.classList.add('cap');delete b.dataset.recap});
+ const W=Math.max(520,Math.ceil(cw)+40),pad=20,cs=getComputedStyle(card),bodyCs=getComputedStyle(document.body);
+ const title=(card.querySelector('h3')||{}).textContent||'',note=((card.querySelector('.cnote')||{}).textContent||'').split(/(?<=[.!?])\s+/).filter(x=>!/\b(click|tap|point at)\b/i.test(x)).join(' '),per=Math.floor((W-2*pad)/6.9);
+ const noteL=note?wrapText(note,per):[],cite=citeLines().flatMap(l=>wrapText(l,per+8));
+ const top=pad+24+noteL.length*17+(noteL.length?8:4),H=Math.ceil(top+ch+16+cite.length*16+pad);
+ const ff=xe(bodyCs.fontFamily),ink=cs.color,mute=getComputedStyle(card.querySelector('.cnote')||card).color;
+ let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
+ const fonts=await embedFonts();if(fonts)svg+=`<defs><style>${fonts}</style></defs>`;
+ svg+=`<rect width="${W}" height="${H}" fill="${cs.backgroundColor}"/><text x="${pad}" y="${pad+16}" style="font-family:${ff};font-size:18px;font-weight:700;fill:${ink}">${xe(title)}</text>`;
+ noteL.forEach((l,i)=>{svg+=`<text x="${pad}" y="${pad+40+i*17}" style="font-family:${ff};font-size:12.5px;fill:${mute}">${xe(l)}</text>`});
+ svg+=`<g transform="translate(${pad},${top})">${body}</g>`;
+ cite.forEach((l,i)=>{svg+=`<text x="${pad}" y="${top+ch+22+i*16}" style="font-family:${ff};font-size:11.5px;fill:${mute}">${xe(l)}</text>`});
+ svg+='</svg>';const name=slug()+'-'+cfg.name;
+ if(fmt==='svg'){download(name+'.svg',svg,'image/svg+xml');return}
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),k=2;c.width=W*k;c.height=H*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};
+ img.onerror=()=>alertMsg('Couldn’t make the image in this browser. Try the SVG instead.');
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+}
+function alertMsg(t){const s=$('#status');if(s)s.textContent=t}
+function cardCsv(id){const cfg=CEXP[id];if(!cfg)return;const rows=cfg.csv();if(!rows||rows.length<2){alertMsg('This chart has no data to export yet.');return}
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download(slug()+'-'+cfg.name+'.csv','﻿'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv')}
+function addCardExports(){Object.keys(CEXP).forEach(id=>{const card=$('#'+id);if(!card||card.querySelector('.cexp'))return;
+ let h=card.querySelector('.cardh,.tlhead');if(!h){const h3=card.querySelector('h3');h=document.createElement('div');h.className='cardh';h3.replaceWith(h);h.append(h3)}
+ h.insertAdjacentHTML('beforeend',`<details class="exp cexp"><summary class="btn sm" aria-label="Export this chart">Export ▾</summary><div class="menu"><button type="button" data-cx="png" data-card="${id}">Image (PNG)<small>For slides and documents</small></button><button type="button" data-cx="svg" data-card="${id}">SVG<small>Sharp at any size, for papers</small></button><button type="button" data-cx="csv" data-card="${id}">Data (CSV)<small>The numbers behind this chart</small></button></div></details>`)})}
+addCardExports();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cx]');if(b){const d=b.closest('details');if(d)d.open=false;const id=b.dataset.card;if(b.dataset.cx==='csv')cardCsv(id);else cardImage(id,b.dataset.cx);return}
+ document.querySelectorAll('details.cexp[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
 
 /* ---------- wiring ---------- */
 function setMode(m){if(m==='exact'){S.match='exact';S.flow='order'}else if(m==='tolerant'){S.match='lemma';S.flow='near';S.slop=10}
