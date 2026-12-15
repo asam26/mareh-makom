@@ -9,6 +9,7 @@ Explore a word or phrase across Jewish textual history. Mareh Makom is a single-
 ## Features
 
 - **Search options:** by default a search ignores vowels and prefixes, allows spelling variants and finds the words nearby in any order; Search options (below the search box) switch to exact matching, an exact phrase, or a different word distance
+- **Combining words:** put a phrase in quotes to find it exactly, join words with AND to find them anywhere in the same passage, or with NEAR/5 (any number) to find them within that many words of each other. Searches with AND or NEAR also list the books that use every word, even when the words never meet in one passage, with each word's count; click a book to narrow to it. Search options explains each with examples you can tap
 - **22 languages:** the full library in its original Hebrew and Aramaic, plus Sefaria's translations in 21 languages, with a clickable list of the works covered in each
 - **Every result, counted:** the true total even past Sefaria's 10,000-result limit per query
 - **Narrow the results:** find a book, choose a corpus, book or century from menus, or (in See patterns) click any block or column of the charts; a century loads every passage from that century
