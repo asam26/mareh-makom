@@ -2,7 +2,7 @@
 
 *powered by Sefaria*
 
-Explore a word or phrase across Jewish textual history. Mareh Makom is a single-page research tool built on the public [Sefaria API](https://developers.sefaria.org): count and chart every result, narrow them by corpus, book or century, and tag, annotate and export what you need.
+Explore a word or phrase across Jewish textual history. Mareh Makom is a single-page research tool built on the public [Sefaria API](https://developers.sefaria.org): count, chart and map every result, narrow them by corpus, book or century, and tag, annotate and export what you need.
 
 **Live site:** https://marehmakom.org/
 
@@ -44,6 +44,7 @@ No build step and no server: every search goes straight from the visitor's brows
 | `apple-touch-icon.png` | Icon used when the site is saved to a phone's home screen |
 | `preview.png` | Image shown when the link is shared |
 | `sefaria-badge-white.png` | Sefaria's "Powered by Sefaria" badge |
+| `fonts/` | Frank Ruhl Libre (Latin, Latin Extended, Hebrew) and Public Sans (Latin, Latin Extended) as WOFF2, with their Open Font License files |
 | `data/catalog.json` | Composition dates and places for every book in Sefaria's library (6,606), built from the `schemas/` folder of Sefaria's export, so the book and map cards need no lookups |
 | `data/gematria/` | Word counts for the gematria card: `meta.json` (source, date, thresholds, totals and which file holds each value) and one folder per counting system and form, split by value |
 
@@ -51,7 +52,7 @@ No build step and no server: every search goes straight from the visitor's brows
 
 The code is released under the MIT License (see `LICENSE`), © 2026 Seven Species LLC. The license covers the code only: the name Mareh Makom™ and the מ logo are not licensed for reuse.
 
-Texts, translations and search results come from Sefaria, and each passage keeps the license of its version. The site also uses [umap-js](https://github.com/PAIR-code/umap-js) (MIT) for usage clusters, book dates and places from the same export (its catalog of all 6,606 books, December 2026), word counts for the gematria card prepared once from Sefaria's bulk export ([Sefaria-Export](https://github.com/Sefaria/Sefaria-Export), December 2026: the Hebrew text of all 6,220 books, words used at least three times, up to 300 per value), map outlines from [world-atlas](https://github.com/topojson/world-atlas) (ISC, from Natural Earth's public-domain data), and the fonts Frank Ruhl Libre and Public Sans (SIL Open Font License).
+Texts, translations and search results come from Sefaria, and each passage keeps the license of its version. The site also uses [umap-js](https://github.com/PAIR-code/umap-js) (MIT) for usage clusters, book dates and places from the same export (its catalog of all 6,606 books, December 2026), word counts for the gematria card prepared once from Sefaria's bulk export ([Sefaria-Export](https://github.com/Sefaria/Sefaria-Export), December 2026: the Hebrew text of all 6,220 books, words used at least three times, up to 300 per value), map outlines from [world-atlas](https://github.com/topojson/world-atlas) (ISC, from Natural Earth's public-domain data), and the fonts Frank Ruhl Libre and Public Sans (SIL Open Font License; served from the site’s `fonts/` folder, with their licenses).
 
 ## About
 

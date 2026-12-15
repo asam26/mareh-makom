@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mareh Makom · powered by Sefaria</title>
-<meta name="description" content="Explore a word or phrase across Jewish textual history. Count and chart every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
+<meta name="description" content="Explore a word or phrase across Jewish textual history. Count, chart and map every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#26344f">
@@ -12,19 +12,24 @@
 <meta property="og:site_name" content="Mareh Makom">
 <meta property="og:url" content="https://marehmakom.org/">
 <meta property="og:title" content="Mareh Makom · מראה מקום">
-<meta property="og:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
+<meta property="og:description" content="Explore a word or phrase across Jewish textual history. Count, chart and map every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
 <meta property="og:image" content="https://marehmakom.org/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mareh Makom: explore a word or phrase across Jewish textual history">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mareh Makom · מראה מקום">
-<meta name="twitter:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
+<meta name="twitter:description" content="Explore a word or phrase across Jewish textual history. Count, chart and map every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
 <meta name="twitter:image" content="https://marehmakom.org/preview.png">
 <link rel="preconnect" href="https://www.sefaria.org" crossorigin>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="fontFaces">
+/* hebrew */ @font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/frank-ruhl-libre-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+/* latin-ext */ @font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/frank-ruhl-libre-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+/* latin */ @font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/frank-ruhl-libre-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* latin-ext */ @font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/public-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+/* latin */ @font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/public-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f3ecdf,#1a1714);--card:light-dark(#fbf7ef,#24201b);--ink:light-dark(#2b2420,#efe7da);--mute:light-dark(#6b6056,#ada294);--band:light-dark(#26344f,#202a3e);--ui:light-dark(#2d5c9e,#8fb0e6);--grn:light-dark(#5a7426,#4e6a1e);--vis:light-dark(#a8452c,#e3866a);--visfg:light-dark(#fff,#1a1714);--soft:light-dark(#ece3d2,#2b261f);--line:light-dark(#ded3c0,#3a332b);--acc:light-dark(#2d5c9e,#3f6cb0);--acch:light-dark(#244b82,#4d7bc0);--act:light-dark(#a8452c,#e3866a);--mark:light-dark(#f2d58e,#5c4718);--ochre:#e3b44c;--he:"Frank Ruhl Libre","Times New Roman",serif}
 *{box-sizing:border-box;min-width:0}
@@ -165,7 +170,7 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
    <div class="topr"><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
     <h1>Explore a word or phrase<br>across Jewish textual history</h1>
-  <p class="lede">Count and chart every result.<br>Narrow them by corpus, book or century.<br>Tag, annotate and export what you need.</p>
+  <p class="lede">Count, chart and map every result.<br>Narrow them by corpus, book or century.<br>Tag, annotate and export what you need.</p>
   <form class="q" id="qform" role="search">
    <input id="q" type="search" autocomplete="off" placeholder="Search any word or phrase in 22 languages" aria-label="Search the Sefaria library">
    <button class="btn pri" type="submit" id="goText">Find passages</button>
@@ -915,10 +920,10 @@ async function lookupDates(){
   try{const d=await api('/api/v2/raw/index/'+encodeURIComponent(t.replace(/ /g,'_')));
    const c=Array.isArray(d.compDate)?d.compDate:[d.compDate];S.dates[t]=validYear(c.find(x=>validYear(x)!==null))}
   catch(e){if(e instanceof TypeError){fail++;break}if(/HTTP 404/.test(e.message))S.dates[t]=null;else fail++}
-  if(i%25===0)store.set('dates2',S.dates);
+  if(i%25===0)saveDates();
   await sleep(150);
  }
- store.set('dates2',S.dates);
+ saveDates();
  S.tlBusy=false;S.tlStop=false;S.tlNeed=undatedBooks();
  renderTimeline();
  if(fail)$('#tlMsg').textContent+=` ${fail} date lookup${fail>1?'s':''} failed; click Look up dates to retry.`;
@@ -1205,7 +1210,7 @@ async function restoreAll(file){
    const ex=S.projects[id];if(!ex||String(clean.updated)>String(ex.updated)){S.projects[id]=clean;n++}
   }
   if(b.dates&&typeof b.dates==='object')for(const[k,v]of Object.entries(b.dates)){if(!(k in S.dates))S.dates[k]=validYear(v)}
-  store.set('dates2',S.dates);saveProjects();if(S.pid&&S.projects[S.pid])S.tags=S.projects[S.pid].tags;
+  saveDates();saveProjects();if(S.pid&&S.projects[S.pid])S.tags=S.projects[S.pid].tags;
   renderProjects();render();$('#projMsg').textContent=`Restored ${n} project${n===1?'':'s'}.`;
  }catch(e){$('#projMsg').textContent='Could not restore that file: '+e.message}
 }
@@ -1343,11 +1348,15 @@ async function loadBooks(live){
  await Promise.all([w(),w(),w()]);saveBinfo();
  U.books=books;
 }
+/* every result, fetched once per search and shared by the sample and the chapter strip (small searches only) */
+function allRows(live){if(U.all&&U.all.tok===U.tok)return U.all.p;const tok=U.tok;
+ const p=(async()=>{const map=new Map();for(let s=0;s<S.total;s+=250){if(!live())throw new Error('stale');const d=parse(await api('/api/search-wrapper',body(s,250,undefined,true)));d.rows.forEach(r=>merge(map,r))}return[...map.values()]})();
+ U.all={tok,p};p.catch(()=>{if(U.all&&U.all.p===p)U.all=null});return p}
 async function loadSample(live){
  await frRestore();if(frFull())return FR.rows.slice();
  if(S.collected){const a=[...S.collected];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,1500)}
  const map=new Map();
- if(S.total<=1000){for(let s=0;s<S.total&&live();s+=250){const d=parse(await api('/api/search-wrapper',body(s,250,undefined,true)));d.rows.forEach(r=>merge(map,r))}return[...map.values()]}
+ if(S.total<=1000)return(await allRows(live)).slice();
  const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.total}];const lim=j=>Math.min(j.c,MAXR),tot=jobs.reduce((a,j)=>a+lim(j),0),SZ=25,N=36,used=new Set(),picks=[];
  for(let tries=0;picks.length<N&&tries<N*4;tries++){let r=Math.random()*tot,j=jobs[0];for(const x of jobs){if(r<lim(x)){j=x;break}r-=lim(x)}const st=Math.floor(Math.random()*Math.max(1,lim(j)-SZ));const id=jobs.indexOf(j)+':'+Math.floor(st/SZ);if(used.has(id))continue;used.add(id);picks.push([j,st])}
  let i=0,fails=0;const w=async()=>{while(i<picks.length&&live()){const[j,st]=picks[i++];try{const d=parse(await api('/api/search-wrapper',body(st,SZ,j.f,true)));d.rows.forEach(x=>merge(map,x))}catch(e){if(e instanceof TypeError)throw e;fails++}await sleep(60)}};
@@ -1693,7 +1702,7 @@ async function loadHeat(live){
  if(S.buckets.length!==1)return null;
  const key=S.buckets[0].key,title=key.split('/').pop();
  await frRestore();let rows=frFull()?FR.rows:S.collected;let partial=false;
- if(!rows){if(S.total<=2000){const map=new Map();for(let s=0;s<S.total&&live();s+=250){const d=parse(await api('/api/search-wrapper',body(s,250,undefined,true)));d.rows.forEach(r=>merge(map,r))}rows=[...map.values()]}else{rows=U.sampleRows||[];partial=true}}
+ if(!rows){if(S.total<=2000)rows=await allRows(live);else{rows=U.sampleRows||[];partial=true}}
  const shape=await api('/api/shape/'+encodeURIComponent(title.replace(/ /g,'_')));const sh=Array.isArray(shape)?shape[0]:shape;
  const ch=sh&&Array.isArray(sh.chapters)&&sh.chapters.every(x=>typeof x==='number')?sh.chapters:null;if(!ch)return{none:true,title};
  const tal=/^\d+[ab]$/.test(String(rows.map(r=>secOf(r.ref).split(' ').pop()).find(Boolean)||''));
@@ -1737,7 +1746,8 @@ async function runUse(){
 const CAT={p:null,b:null};
 function loadCat(){return CAT.p||(CAT.p=fetch('data/catalog.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>(CAT.b=j&&j.books||{})).catch(()=>{CAT.p=null;return null}))}
 function catInfo(t){const x=CAT.b&&CAT.b[t];if(!x)return null;return{d:(x[0]||[]).map(validYear).filter(v=>v!=null),p:x[1]||'',at:Date.now(),cat:1}}
-function saveBinfo(){const o={};Object.entries(U.binfo).forEach(([k,v])=>{if(v&&!v.cat)o[k]=v});store.set('binfo',o)}
+function saveBinfo(){const e=Object.entries(U.binfo).filter(([,v])=>v&&!v.cat&&Date.now()-v.at<30*864e5).sort((a,b)=>b[1].at-a[1].at).slice(0,1500);store.set('binfo',Object.fromEntries(e))}
+function saveDates(){const e=Object.entries(S.dates);if(e.length>4000)S.dates=Object.fromEntries(e.slice(-4000));store.set('dates2',S.dates)}
 /* theme tags per chapter, kept 30 days */
 const TC=store.get('topicL',{})||{};let tcDirty=0;
 function tcGet(s){const x=TC[s];return x&&Date.now()-x[0]<30*864e5?x[1]:null}
@@ -2408,9 +2418,9 @@ function citeLines(){const where=S.filters.length?'within '+S.filters.map(f=>f.s
  return[`Search “${S.q}” ${where}, ${settingsText()} · ${S.total.toLocaleString()} results`,`Mareh Makom · ${location.origin+location.pathname} · Data: Sefaria (sefaria.org) · ${today()}`]}
 function wrapText(t,max){const out=[];let line='';String(t).split(/\s+/).forEach(w=>{if((line+' '+w).trim().length>max&&line){out.push(line);line=w}else line=(line+' '+w).trim()});if(line)out.push(line);return out}
 let fontCss=null;
-function embedFonts(){return fontCss||(fontCss=(async()=>{try{const link=[...document.querySelectorAll('link[rel=stylesheet]')].find(l=>l.href.includes('fonts.googleapis'));if(!link)return'';
- const css=await fetch(link.href).then(r=>r.text());const parts=css.split(/(?=\/\* [\w-]+ \*\/\s*@font-face)/).filter(p=>/^\/\* (latin|hebrew) \*\//.test(p.trim()));
- let out='';for(const p of parts){const m=p.match(/url\((https:[^)]+)\)/);if(!m)continue;const buf=await fetch(m[1]).then(r=>r.arrayBuffer());let bin='';const u8=new Uint8Array(buf);for(let i=0;i<u8.length;i+=8192)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));out+=p.replace(/\/\*[^*]*\*\//,'').replace(m[1],'data:font/woff2;base64,'+btoa(bin))}
+function embedFonts(){return fontCss||(fontCss=(async()=>{try{const el=$('#fontFaces');if(!el)return'';
+ const css=el.textContent;const parts=css.split(/(?=\/\* [\w-]+ \*\/\s*@font-face)/).filter(p=>/^\/\* (latin|hebrew) \*\//.test(p.trim()));
+ let out='';for(const p of parts){const m=p.match(/url\(([^)]+)\)/);if(!m)continue;const buf=await fetch(new URL(m[1],location.href)).then(r=>r.arrayBuffer());let bin='';const u8=new Uint8Array(buf);for(let i=0;i<u8.length;i+=8192)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));out+=p.replace(/\/\*[^*]*\*\//,'').replace(m[1],'data:font/woff2;base64,'+btoa(bin))}
  return out}catch(e){return''}})())}
 const xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const clear=c=>!c||c==='transparent'||/rgba\([^)]*,\s*0\)$/.test(c);
