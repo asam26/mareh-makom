@@ -53,4 +53,4 @@ Texts, translations and search results come from Sefaria, and each passage keeps
 
 ## About
 
-An independent project, not affiliated with or endorsed by Sefaria. Each text keeps the license of its version on Sefaria.
+Powered by Sefaria and [listed in the Powered by Sefaria gallery](https://powered-by.sefaria.org/projects/219-mahre-makom). An independent project, not run by Sefaria. Each text keeps the license of its version on Sefaria.

@@ -21,6 +21,7 @@
 <meta name="twitter:title" content="Mareh Makom · מראה מקום">
 <meta name="twitter:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, and narrow it down by corpus, book or century.">
 <meta name="twitter:image" content="https://marehmakom.org/preview.png">
+<link rel="preconnect" href="https://www.sefaria.org" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -74,6 +75,13 @@ form.q input:lang(he),form.q input[dir=rtl]{font-family:var(--he);font-size:21px
 form.q .btn{min-height:52px;padding-inline:22px}
 form.q .btn.vis{background:var(--vis);border-color:var(--vis);color:var(--visfg);font-weight:600}
 form.q .btn.vis:hover{filter:brightness(1.12)}
+sup.tm{font-size:.62em;vertical-align:super;line-height:0;margin-left:.08em}
+form.q .btn.busy{position:relative;overflow:hidden;cursor:progress;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.28) 50%,transparent 80%);transform:translateX(-100%);animation:bsweep 1.2s ease-in-out infinite}
+.bspin{width:15px;height:15px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;flex:none;animation:bspin .8s linear infinite}
+@keyframes bspin{to{transform:rotate(360deg)}}
+@keyframes bsweep{to{transform:translateX(100%)}}
+@media(prefers-reduced-motion:reduce){form.q .btn.busy::after{animation:none;background:rgba(255,255,255,.18)}.bspin{animation-duration:2.4s}}
 @media(max-width:560px){form.q .btn{flex:1 1 40%}}
 .modes{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
 .modes button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff}
@@ -691,7 +699,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 .pj.cur{background:var(--soft)}
 .pjempty{padding:24px 4px;color:var(--mute)}
 </style>
-<footer><div class="wrap"><button type="button" id="connBtn" class="linkbtn">Connection settings</button> · Mareh Makom is an independent research tool, not affiliated with or endorsed by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button><br>© 2026 Seven Species LLC. Mareh Makom™ is a project of Seven Species.</div></footer>
+<footer><div class="wrap"><button type="button" id="connBtn" class="linkbtn">Connection settings</button> · Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
 
 <dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
  <form method="dialog">
@@ -923,23 +931,27 @@ function renderTimeline(){
  $('#tlMsg').textContent=S.cent!==null?(useAgg?(S.centRows?`Showing all ${S.centRows.length.toLocaleString()} passages from ${S.cent==='u'?'undated works':centLabel(S.cent)}. Click the column again to clear.`:`Loading every passage from ${S.cent==='u'?'undated works':centLabel(S.cent)}…`):`Showing ${S.cent==='u'?'undated passages':centLabel(S.cent)} only; click again to clear.`):`${dated.toLocaleString()} of ${tot.toLocaleString()} ${unit}s dated by their book. Click a column to filter.`;
 }
 /* ---------- search ---------- */
+/* while a search loads, the button that started it reads Loading… (keeps its width so nothing jumps) */
+function busy(on){['#goText','#goVis'].forEach(id=>{const b=$(id);if(!b)return;const me=on&&(id==='#goVis')===!!S.vis;
+ if(me&&!b.classList.contains('busy')){b.dataset.label=b.textContent;b.style.minWidth=b.offsetWidth+'px';b.classList.add('busy');b.setAttribute('aria-busy','true');b.innerHTML='<span class="bspin" aria-hidden="true"></span>Loading…'}
+ else if(!me&&b.classList.contains('busy')){b.classList.remove('busy');b.removeAttribute('aria-busy');b.textContent=b.dataset.label;b.style.minWidth=''}})}
 async function search(page=0,fromInput=false){
  if(fromInput||!S.q)S.q=$('#q').value.trim();if(!S.q)return;
  const req=++S.req;S.err=null;
  if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
  if(page===0){trSearch();loadSB()}
  S.page=page;S.collected=null;S.stop=true;
- if(page===0){S.tl=null;S.cent=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.win=null;C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;U.tok++;U.key='';U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={}}
+ if(page===0){S.tl=null;S.cent=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.win=null;C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={}}}
  try{history.replaceState(null,'',shareHash())}catch(e){}
- status('Searching…');$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
+ busy(page===0);$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
  try{
   const d=parse(await api('/api/search-wrapper',body(page*S.size,S.size)));
   if(req!==S.req)return;
   S.rows=dedupe(d.rows);if(page===0||d.buckets.length)S.buckets=d.buckets;
   if(page===0){S.years=d.years||[];const sum=S.buckets.reduce((a,b)=>a+b.doc_count,0);S.capped=d.capped;S.total=d.capped?Math.max(d.total,sum):d.total;S.cinfo=null}
-  status('');$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();autoTimeline();
+  busy(false);$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();autoTimeline();
   if(S.vis&&page===0){visPlan();runUse()}
- }catch(e){if(req!==S.req)return;status('');S.err={msg:netErr(e),retry:()=>search(page)};$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render()}
+ }catch(e){if(req!==S.req)return;busy(false);S.err={msg:netErr(e),retry:()=>search(page)};$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render()}
 }
 function shareHash(){
  const p=new URLSearchParams({q:S.q});
@@ -2566,7 +2578,7 @@ $('#arc').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.ta
 $('#runView').addEventListener('click',()=>{S.vis=true;C.ready=false;try{history.replaceState(null,'',shareHash())}catch(e){}render();runUse();$('#lkBox').scrollIntoView({block:'start',behavior:'smooth'})});
 $('#runStop').addEventListener('click',()=>{if(C.pipe){S.stop=true;C.stop=true;$('#runMsg').textContent='Stopping…'}});
 $('#mapList').addEventListener('click',async e=>{const o=e.target.closest('[data-mo]'),d=e.target.closest('[data-md]');if(o)openMap(o.dataset.mo);else if(d){await IDB.del('maps',d.dataset.md);renderMaps()}});
-{let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(C.view&&!$('#lkOut').hidden){drawArcs(C.view);drawFlow(C.vp.flowEdges)}if(S.vis&&!$('#useBox').hidden){drawTreemap();drawRel();drawStream();drawBooks();drawClusters()}},200)})}
+{let t,lastW=innerWidth;window.addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(t);t=setTimeout(()=>{if(C.view&&!$('#lkOut').hidden){drawArcs(C.view);drawFlow(C.vp.flowEdges)}if(S.vis&&!$('#useBox').hidden){drawTreemap();drawRel();drawStream();drawBooks();drawClusters()}},200)})}
 $('#vElse').addEventListener('click',e=>{const a=e.target.closest('a[data-else]');if(!a||!S.cur)return;const x=ELSE[+a.dataset.else];const t=elseCopy(x.c,S.cur.r);const m=$('#vElseMsg');
  if(!t){m.textContent='';return}
  try{navigator.clipboard.writeText(t).then(()=>{m.textContent=`Copied “${t}”. Paste it into the search box on ${x.n}.`},()=>{m.textContent=`Search ${x.n} for “${t}”.`})}catch(err){m.textContent=`Search ${x.n} for “${t}”.`}});
