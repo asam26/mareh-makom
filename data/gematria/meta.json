@@ -1,0 +1,494 @@
+{
+ "source": "Sefaria's bulk export (github.com/Sefaria/Sefaria-Export), Hebrew merged text of every book",
+ "export_generated": "2026-12-02T06:04:40Z",
+ "prepared": "2026-12-15",
+ "files": {
+  "listed": 6220,
+  "counted": 6220,
+  "failed": []
+ },
+ "thresholds": {
+  "min_count": 3,
+  "top_per_value": 300,
+  "prefix_letters": "והבכלמש",
+  "max_prefix": 3,
+  "min_rest_letters": 2,
+  "rest_ratio": 2
+ },
+ "totals": {
+  "tokens": 240407364,
+  "forms_written": 1190009,
+  "forms_noprefix": 574986,
+  "forms_merged": 623019,
+  "megabytes_read": 2576
+ },
+ "tokenizing": "HTML tags removed; nikkud and cantillation (U+0591-U+05C7) removed; maqaf as a space; split on anything that is not a Hebrew letter; tokens with geresh, gershayim or quote marks dropped; single letters dropped.",
+ "methods": {
+  "standard": "final letters count as their regular forms",
+  "gadol": "final letters 500-900",
+  "katan": "each letter with zeros dropped"
+ },
+ "datasets": {
+  "standard-written": {
+   "forms": 582416,
+   "values": 1690,
+   "files": [
+    {
+     "from": 2,
+     "to": 69,
+     "file": "standard-written/2-69.json"
+    },
+    {
+     "from": 70,
+     "to": 122,
+     "file": "standard-written/70-122.json"
+    },
+    {
+     "from": 123,
+     "to": 173,
+     "file": "standard-written/123-173.json"
+    },
+    {
+     "from": 174,
+     "to": 223,
+     "file": "standard-written/174-223.json"
+    },
+    {
+     "from": 224,
+     "to": 273,
+     "file": "standard-written/224-273.json"
+    },
+    {
+     "from": 274,
+     "to": 324,
+     "file": "standard-written/274-324.json"
+    },
+    {
+     "from": 325,
+     "to": 374,
+     "file": "standard-written/325-374.json"
+    },
+    {
+     "from": 375,
+     "to": 424,
+     "file": "standard-written/375-424.json"
+    },
+    {
+     "from": 425,
+     "to": 474,
+     "file": "standard-written/425-474.json"
+    },
+    {
+     "from": 475,
+     "to": 523,
+     "file": "standard-written/475-523.json"
+    },
+    {
+     "from": 524,
+     "to": 571,
+     "file": "standard-written/524-571.json"
+    },
+    {
+     "from": 572,
+     "to": 619,
+     "file": "standard-written/572-619.json"
+    },
+    {
+     "from": 620,
+     "to": 667,
+     "file": "standard-written/620-667.json"
+    },
+    {
+     "from": 668,
+     "to": 716,
+     "file": "standard-written/668-716.json"
+    },
+    {
+     "from": 717,
+     "to": 765,
+     "file": "standard-written/717-765.json"
+    },
+    {
+     "from": 766,
+     "to": 816,
+     "file": "standard-written/766-816.json"
+    },
+    {
+     "from": 817,
+     "to": 873,
+     "file": "standard-written/817-873.json"
+    },
+    {
+     "from": 874,
+     "to": 945,
+     "file": "standard-written/874-945.json"
+    },
+    {
+     "from": 946,
+     "to": 1055,
+     "file": "standard-written/946-1055.json"
+    },
+    {
+     "from": 1056,
+     "to": 1369,
+     "file": "standard-written/1056-1369.json"
+    },
+    {
+     "from": 1370,
+     "to": 1931,
+     "file": "standard-written/1370-1931.json"
+    }
+   ]
+  },
+  "gadol-written": {
+   "forms": 582416,
+   "values": 2054,
+   "files": [
+    {
+     "from": 2,
+     "to": 69,
+     "file": "gadol-written/2-69.json"
+    },
+    {
+     "from": 70,
+     "to": 122,
+     "file": "gadol-written/70-122.json"
+    },
+    {
+     "from": 123,
+     "to": 174,
+     "file": "gadol-written/123-174.json"
+    },
+    {
+     "from": 175,
+     "to": 226,
+     "file": "gadol-written/175-226.json"
+    },
+    {
+     "from": 227,
+     "to": 277,
+     "file": "gadol-written/227-277.json"
+    },
+    {
+     "from": 278,
+     "to": 329,
+     "file": "gadol-written/278-329.json"
+    },
+    {
+     "from": 330,
+     "to": 380,
+     "file": "gadol-written/330-380.json"
+    },
+    {
+     "from": 381,
+     "to": 431,
+     "file": "gadol-written/381-431.json"
+    },
+    {
+     "from": 432,
+     "to": 481,
+     "file": "gadol-written/432-481.json"
+    },
+    {
+     "from": 482,
+     "to": 531,
+     "file": "gadol-written/482-531.json"
+    },
+    {
+     "from": 532,
+     "to": 580,
+     "file": "gadol-written/532-580.json"
+    },
+    {
+     "from": 581,
+     "to": 630,
+     "file": "gadol-written/581-630.json"
+    },
+    {
+     "from": 631,
+     "to": 679,
+     "file": "gadol-written/631-679.json"
+    },
+    {
+     "from": 680,
+     "to": 728,
+     "file": "gadol-written/680-728.json"
+    },
+    {
+     "from": 729,
+     "to": 777,
+     "file": "gadol-written/729-777.json"
+    },
+    {
+     "from": 778,
+     "to": 826,
+     "file": "gadol-written/778-826.json"
+    },
+    {
+     "from": 827,
+     "to": 874,
+     "file": "gadol-written/827-874.json"
+    },
+    {
+     "from": 875,
+     "to": 924,
+     "file": "gadol-written/875-924.json"
+    },
+    {
+     "from": 925,
+     "to": 974,
+     "file": "gadol-written/925-974.json"
+    },
+    {
+     "from": 975,
+     "to": 1026,
+     "file": "gadol-written/975-1026.json"
+    },
+    {
+     "from": 1027,
+     "to": 1081,
+     "file": "gadol-written/1027-1081.json"
+    },
+    {
+     "from": 1082,
+     "to": 1140,
+     "file": "gadol-written/1082-1140.json"
+    },
+    {
+     "from": 1141,
+     "to": 1213,
+     "file": "gadol-written/1141-1213.json"
+    },
+    {
+     "from": 1214,
+     "to": 1315,
+     "file": "gadol-written/1214-1315.json"
+    },
+    {
+     "from": 1316,
+     "to": 1486,
+     "file": "gadol-written/1316-1486.json"
+    },
+    {
+     "from": 1487,
+     "to": 2600,
+     "file": "gadol-written/1487-2600.json"
+    }
+   ]
+  },
+  "katan-written": {
+   "forms": 582416,
+   "values": 74,
+   "files": [
+    {
+     "from": 2,
+     "to": 50,
+     "file": "katan-written/2-50.json"
+    },
+    {
+     "from": 51,
+     "to": 93,
+     "file": "katan-written/51-93.json"
+    }
+   ]
+  },
+  "standard-noprefix": {
+   "forms": 276496,
+   "values": 1572,
+   "files": [
+    {
+     "from": 2,
+     "to": 81,
+     "file": "standard-noprefix/2-81.json"
+    },
+    {
+     "from": 82,
+     "to": 134,
+     "file": "standard-noprefix/82-134.json"
+    },
+    {
+     "from": 135,
+     "to": 185,
+     "file": "standard-noprefix/135-185.json"
+    },
+    {
+     "from": 186,
+     "to": 237,
+     "file": "standard-noprefix/186-237.json"
+    },
+    {
+     "from": 238,
+     "to": 289,
+     "file": "standard-noprefix/238-289.json"
+    },
+    {
+     "from": 290,
+     "to": 341,
+     "file": "standard-noprefix/290-341.json"
+    },
+    {
+     "from": 342,
+     "to": 396,
+     "file": "standard-noprefix/342-396.json"
+    },
+    {
+     "from": 397,
+     "to": 450,
+     "file": "standard-noprefix/397-450.json"
+    },
+    {
+     "from": 451,
+     "to": 500,
+     "file": "standard-noprefix/451-500.json"
+    },
+    {
+     "from": 501,
+     "to": 551,
+     "file": "standard-noprefix/501-551.json"
+    },
+    {
+     "from": 552,
+     "to": 612,
+     "file": "standard-noprefix/552-612.json"
+    },
+    {
+     "from": 613,
+     "to": 681,
+     "file": "standard-noprefix/613-681.json"
+    },
+    {
+     "from": 682,
+     "to": 765,
+     "file": "standard-noprefix/682-765.json"
+    },
+    {
+     "from": 766,
+     "to": 880,
+     "file": "standard-noprefix/766-880.json"
+    },
+    {
+     "from": 881,
+     "to": 1163,
+     "file": "standard-noprefix/881-1163.json"
+    },
+    {
+     "from": 1164,
+     "to": 1931,
+     "file": "standard-noprefix/1164-1931.json"
+    }
+   ]
+  },
+  "gadol-noprefix": {
+   "forms": 276496,
+   "values": 1950,
+   "files": [
+    {
+     "from": 2,
+     "to": 84,
+     "file": "gadol-noprefix/2-84.json"
+    },
+    {
+     "from": 85,
+     "to": 138,
+     "file": "gadol-noprefix/85-138.json"
+    },
+    {
+     "from": 139,
+     "to": 199,
+     "file": "gadol-noprefix/139-199.json"
+    },
+    {
+     "from": 200,
+     "to": 264,
+     "file": "gadol-noprefix/200-264.json"
+    },
+    {
+     "from": 265,
+     "to": 327,
+     "file": "gadol-noprefix/265-327.json"
+    },
+    {
+     "from": 328,
+     "to": 403,
+     "file": "gadol-noprefix/328-403.json"
+    },
+    {
+     "from": 404,
+     "to": 465,
+     "file": "gadol-noprefix/404-465.json"
+    },
+    {
+     "from": 466,
+     "to": 520,
+     "file": "gadol-noprefix/466-520.json"
+    },
+    {
+     "from": 521,
+     "to": 583,
+     "file": "gadol-noprefix/521-583.json"
+    },
+    {
+     "from": 584,
+     "to": 654,
+     "file": "gadol-noprefix/584-654.json"
+    },
+    {
+     "from": 655,
+     "to": 719,
+     "file": "gadol-noprefix/655-719.json"
+    },
+    {
+     "from": 720,
+     "to": 780,
+     "file": "gadol-noprefix/720-780.json"
+    },
+    {
+     "from": 781,
+     "to": 845,
+     "file": "gadol-noprefix/781-845.json"
+    },
+    {
+     "from": 846,
+     "to": 921,
+     "file": "gadol-noprefix/846-921.json"
+    },
+    {
+     "from": 922,
+     "to": 1015,
+     "file": "gadol-noprefix/922-1015.json"
+    },
+    {
+     "from": 1016,
+     "to": 1129,
+     "file": "gadol-noprefix/1016-1129.json"
+    },
+    {
+     "from": 1130,
+     "to": 1320,
+     "file": "gadol-noprefix/1130-1320.json"
+    },
+    {
+     "from": 1321,
+     "to": 2308,
+     "file": "gadol-noprefix/1321-2308.json"
+    }
+   ]
+  },
+  "katan-noprefix": {
+   "forms": 276496,
+   "values": 73,
+   "files": [
+    {
+     "from": 2,
+     "to": 70,
+     "file": "katan-noprefix/2-70.json"
+    },
+    {
+     "from": 71,
+     "to": 93,
+     "file": "katan-noprefix/71-93.json"
+    }
+   ]
+  }
+ }
+}

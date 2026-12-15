@@ -326,6 +326,20 @@ button.ubar{cursor:pointer}button.ubar:hover span{text-decoration:underline}
 .chipw{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 9px;font-size:13px;min-height:28px}
 .chipw em{font-style:normal;color:var(--mute);margin-inline-start:3px}
 .cloud{text-align:center;line-height:1.3;padding:6px 0}
+.gtog{display:flex;flex-wrap:wrap;gap:6px 8px;margin:2px 0 8px}
+.gvals{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:4px 0 2px;direction:rtl}
+.gvals .gw{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--line);border-radius:10px;padding:3px 10px;background:var(--soft)}
+.gvals .gw b{font-family:var(--he);font-size:20px;font-weight:700}
+.gvals .gw em,.gvals .gt em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--act);font-weight:700}
+.gvals .gop{color:var(--mute)}
+.gvals .gt{display:inline-flex;align-items:baseline;gap:6px;padding:3px 10px;border-radius:10px;border:1px solid var(--act);font-size:14px}
+.gvals .gt em{font-size:18px}
+.ubar.me span{background:var(--mark);border-radius:3px;padding:0 3px;font-weight:700}
+.cw.me{background:var(--mark);border-radius:6px;color:var(--ink)!important}
+.gform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 8px}
+.gform p{flex:1 1 100%;margin:0;font-size:14px}
+.gform input{flex:0 1 220px;min-height:40px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-family:var(--he);font-size:19px}
+.gform .btn{min-height:40px}
 .cw{border:0;background:none;color:var(--ui);font-family:var(--he);padding:2px 5px;font-weight:700}
 .cw:nth-child(3n){color:var(--act)}.cw:nth-child(3n+1){color:var(--ink)}
 .tbar small{color:var(--mute);margin-inline-start:6px;font-family:var(--he)}
@@ -509,6 +523,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="chart wide" id="heatCard" hidden><div class="cardh"><h3 id="heatH">Where in the book it appears</h3></div><p class="cnote" id="heatNote"></p><div id="heat"></div></div>
     <div class="chart" id="phraseCard"><div class="cardh"><h3>Common phrases</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-pv="list">List</button><button type="button" data-pv="cloud">Cloud</button></span></div><p class="cnote" id="phraseNote"></p><div id="phrases"></div></div>
     <div class="chart" id="nearCard"><div class="cardh"><h3>Words nearby</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-nv="list">List</button><button type="button" data-nv="cloud">Cloud</button></span></div><p class="cnote">Words within five of the match, most frequent first. Click one to search for both.</p><div id="near"></div></div>
+    <div class="chart wide" id="gemCard"><div class="cardh"><h3>Gematria</h3></div><div class="gtog"><span class="seg2 sm" role="group" aria-label="Counting system"><button type="button" data-gm="standard">Standard</button><button type="button" data-gm="gadol">Gadol</button><button type="button" data-gm="katan">Katan</button></span><span class="seg2 sm" role="group" aria-label="Forms"><button type="button" data-gf="written">As written</button><button type="button" data-gf="noprefix">Without prefixes</button></span><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-gv="list">List</button><button type="button" data-gv="cloud">Cloud</button></span></div><p class="cnote" id="gemNote">Gematria adds up the number value of each Hebrew letter. <b>Standard</b> counts final letters like regular ones, <b>Gadol</b> gives them 500 to 900, and <b>Katan</b> drops the zeros (ש is 3). The word list covers Sefaria's whole Hebrew library, counted from its bulk export with vowels ignored. Left out: single letters, abbreviations and numbers written with ׳ or ״, words seen fewer than three times, and anything past the 300 most used for each value. <b>Without prefixes</b> folds forms like <bdi>ובשלום</bdi> into <bdi>שלום</bdi> when the shorter word is at least twice as common. Click a word to search for it.</p><div id="gemAsk"></div><div id="gemVals"></div><div id="gem"></div></div>
     <div class="chart" id="formsCard" hidden><div class="cardh"><h3>Word forms matched</h3></div><p class="cnote">Which spellings and prefixed forms the search found, as a share of passages in the sample.</p><div id="forms"></div></div>
     <div class="chart" id="themeCard"><div class="cardh"><h3>Themes Sefaria has tagged</h3></div><p class="cnote" id="themeNote"></p><div id="themes"></div></div>
     <div class="chart" id="taughtCard"><div class="cardh"><h3>Most taught today</h3></div><p class="cnote">Passages Sefaria ranks as most popular, with how many public source sheets quote each: a sign of what teachers use now. Click one to open it.</p><div id="taught"></div></div>
@@ -1314,8 +1329,8 @@ function drawMap(){
 const OPEN=new Set();
 function cap(key,items){if(items.length<=7)return items.join('');const o=OPEN.has(key);return`<div class="bars${o?'':' cap'}">${items.join('')}</div><button type="button" class="more more7" data-more7="${esc(key)}" aria-expanded="${o}">${o?'Show fewer':`Show all ${items.length}`}</button>`}
 function wordList(m,max,cls){const a=[...m].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,max);if(!a.length)return'<p class="muted small">Not enough examples in the sample.</p>';const mx=a[0][1];return cap(cls,a.map(([w,c])=>`<button type="button" class="ubar ${cls}" data-w="${esc(w)}" title="${c} passages in the sample · search for this"><span dir="auto">${esc(w)}</span><i style="width:${Math.max(3,c/mx*100).toFixed(1)}%"></i><em>${c}</em></button>`))}
-function cloudHtml(m,max,lo,hi){const a=[...m].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,max);if(!a.length)return'<p class="muted small">Not enough examples in the sample.</p>';const mx=a[0][1];const sh=[...a].sort((x,y)=>x[0].localeCompare(y[0]));
- return`<div class="cloud" dir="auto">${sh.map(([w,c])=>`<button type="button" class="cw" data-w="${esc(w)}" style="font-size:${(lo+(hi-lo)*Math.sqrt(c/mx)).toFixed(0)}px;opacity:${(0.55+0.45*c/mx).toFixed(2)}" title="${c} passages · search for this">${esc(w)}</button>`).join(' ')}</div>`}
+function cloudHtml(m,max,lo,hi,o={}){const at=o.attr||'w',unit=o.unit||'passages';const a=[...m].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,max);if(!a.length)return'<p class="muted small">Not enough examples in the sample.</p>';const mx=a[0][1];const sh=[...a].sort((x,y)=>x[0].localeCompare(y[0]));
+ return`<div class="cloud" dir="auto">${sh.map(([w,c])=>`<button type="button" class="cw${w===o.mark?' me':''}" data-${at}="${esc(w)}" style="font-size:${(lo+(hi-lo)*Math.sqrt(c/mx)).toFixed(0)}px;opacity:${w===o.mark?1:(0.55+0.45*c/mx).toFixed(2)}" title="${c.toLocaleString()} ${unit} · search for this">${esc(w)}</button>`).join(' ')}</div>`}
 function byPeriod(key,max){const rows=U.an.byEra.map((E,i)=>({E,i})).filter(x=>x.E.n>=15);if(rows.length<2)return'';return`<h4 class="uh">By period</h4><div class="bper">${rows.map(({E,i})=>{const a=[...E[key]].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,max);return`<div><b title="${esc(ERAS[i].r)} · ${E.n} passages in the sample">${esc(ERAS[i].n)}</b><span>${a.length?a.map(([w,c])=>`<button type="button" class="chipw" data-w="${esc(w)}" dir="auto">${esc(w)} <em>${c}</em></button>`).join(''):'<span class="muted small">no repeats</span>'}</span></div>`}).join('')}</div>`}
 function drawWords(){
  for(const id of ['#phrases','#near','#forms']){if(U.err.sample){$(id).innerHTML=uErr('sample')}else if(!U.an)load(id,'Reading a sample of passages…')}
@@ -1326,6 +1341,37 @@ function drawWords(){
  if(U.nv==='cloud')$('#near').innerHTML=cloudHtml(A.near,45,13,32);
  else $('#near').innerHTML=wordList(A.near,20,'nw')+byPeriod('near',6);
  if(!$('#formsCard').hidden){const a=[...A.forms].sort((x,y)=>y[1]-x[1]).slice(0,20),tot=[...A.forms.values()].reduce((x,y)=>x+y,0)||1;$('#forms').innerHTML=cap('forms',a.map(([w,c])=>`<div class="ubar"><span dir="auto">${esc(w)}</span><i style="width:${Math.max(3,c/a[0][1]*100).toFixed(1)}%"></i><em>${Math.round(c/tot*100)}%</em></div>`))}
+}
+/* gematria: values from the letters; word lists from data/gematria (prepared from Sefaria's bulk export) */
+const GEM={meta:null,files:new Map(),tok:0,cur:null,q:null,m:'standard',f:'written',v:'list',typed:''};
+const GSYS={standard:'Standard',gadol:'Gadol',katan:'Katan'},GFORM={written:'As written',noprefix:'Without prefixes'};
+const GLET=Object.fromEntries([...'אבגדהוזחטיכלמנסעפצקרשת'].map((c,i)=>[c,[1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100,200,300,400][i]]));
+const GFIN={'ך':['כ',500],'ם':['מ',600],'ן':['נ',700],'ף':['פ',800],'ץ':['צ',900]};
+const gKat=v=>{while(v%10===0)v/=10;return v};
+function gemVal(w,m){let s=0;for(const ch of w){const f=GFIN[ch];const b=f?GLET[f[0]]:GLET[ch];if(!b)continue;s+=f&&m==='gadol'?f[1]:m==='katan'?gKat(b):b}return s}
+function gemWords(q){return String(q||'').normalize('NFC').replace(/[־׀׃׆]/g,' ').replace(/[֑-ׇ]/g,'').split(/[^א-ת]+/).filter(Boolean)}
+function gemJson(path){if(!GEM.files.has(path))GEM.files.set(path,fetch('data/gematria/'+path).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(e=>{GEM.files.delete(path);throw e}));return GEM.files.get(path)}
+async function gemList(m,f,v){const meta=await gemJson('meta.json');GEM.meta=meta;const ds=meta.datasets[m+'-'+f];const fi=ds&&ds.files.find(x=>v>=x.from&&v<=x.to);if(!fi)return[];const d=await gemJson(fi.file);return d[v]||[]}
+function syncGem(){[['gm','m'],['gf','f'],['gv','v']].forEach(([a,k])=>document.querySelectorAll(`[data-${a}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[a]===GEM[k])))}
+function drawGem(){
+ if(!$('#gemCard'))return;syncGem();
+ if(GEM.q!==S.q){GEM.q=S.q;GEM.typed=''}
+ const heb=gemWords(S.q).length>0,ask=$('#gemAsk');
+ if(heb)ask.innerHTML='';
+ else if(!$('#gemIn'))ask.innerHTML=`<form class="gform" id="gemForm"><p>Gematria counts Hebrew letters, and this search has none. Type a Hebrew word to see its value and the words that share it.</p><input id="gemIn" dir="rtl" lang="he" autocomplete="off" spellcheck="false" aria-label="Hebrew word" placeholder="שלום" value="${esc(GEM.typed)}"><button type="submit" class="btn sm">Show</button></form>`;
+ const words=gemWords(heb?S.q:GEM.typed),m=GEM.m,f=GEM.f;
+ if(!words.length){$('#gemVals').innerHTML='';$('#gem').innerHTML='';GEM.cur=null;return}
+ const vals=words.map(w=>gemVal(w,m)),v=vals.reduce((a,b)=>a+b,0),one=words.length===1?words[0]:null;
+ $('#gemVals').innerHTML=`<div class="gvals" aria-label="Gematria values">${words.map((w,i)=>`${i?'<span class="gop">+</span>':''}<span class="gw"><b>${esc(w)}</b><em>${vals[i].toLocaleString()}</em></span>`).join('')}${one?'':`<span class="gop">=</span><span class="gt" dir="ltr">Total <em>${v.toLocaleString()}</em></span>`}</div>`;
+ const tok=++GEM.tok,head=`<h4 class="uh">${one?'Words':'Single words'} worth ${v.toLocaleString()} (${GSYS[m]}, ${GFORM[f].toLowerCase()})${GEM.v==='cloud'?', larger when used more':', most used first'}</h4>`;
+ load('#gem','Loading the word list…');
+ gemList(m,f,v).then(arr=>{if(tok!==GEM.tok)return;GEM.cur={m,f,v,arr};
+  if(!arr.length){$('#gem').innerHTML=head+`<p class="muted small">No word in the library adds up to ${v.toLocaleString()}, among words used at least three times.</p>`;return}
+  const pos=one?arr.findIndex(x=>x[0]===one):-1,mx=arr[0][1];
+  const where=one?`<p class="small muted" style="margin:2px 0 6px">${pos>=0?`Your search, <span dir="rtl">${esc(one)}</span>, is number ${pos+1} of ${arr.length}${arr.length>=300?' listed':''}.`:`Your search, <span dir="rtl">${esc(one)}</span>, isn't among the ${arr.length} listed${f==='noprefix'?', perhaps because its prefixes were folded into a shorter word':''}.`}</p>`:'';
+  const body=GEM.v==='cloud'?cloudHtml(new Map(arr),60,14,34,{attr:'gw',unit:'times in the library',mark:one}):cap('gem:'+m+f+v,arr.map(([w,c])=>`<button type="button" class="ubar${w===one?' me':''}" data-gw="${esc(w)}" title="${c.toLocaleString()} times in Sefaria's library · search for this"><span dir="rtl">${esc(w)}</span><i style="width:${Math.max(3,c/mx*100).toFixed(1)}%"></i><em>${c.toLocaleString()}</em></button>`));
+  $('#gem').innerHTML=head+where+body})
+ .catch(()=>{if(tok!==GEM.tok)return;GEM.cur=null;$('#gem').innerHTML=`<p class="muted small">The word list isn’t available right now, so only the values are shown. <button type="button" class="nclear" data-gretry>Try again</button></p>`});
 }
 function drawTreemap(){
  const box=$('#tm');if(!box||!S.buckets.length){if(box)box.innerHTML='';return}
@@ -1359,7 +1405,7 @@ function syncTg(){document.querySelectorAll('[data-tg]').forEach(b=>b.setAttribu
 function renderUse(){
  const box=$('#useBox');const on=!!(S.vis&&S.q&&S.total&&!S.err);box.hidden=!on;if(!on)return;
  syncTg();document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===U.st));document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));
- drawRel();drawStream();drawFirst();drawBooks();drawMap();drawWords();drawThemes();drawTaught();drawClusters();drawHeat();
+ drawRel();drawStream();drawFirst();drawBooks();drawMap();drawWords();drawGem();drawThemes();drawTaught();drawClusters();drawHeat();
  document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===(U.cc||'corpus')));
 }
 /* themes, taught today, usage clusters, chapter heat strip */
@@ -2065,6 +2111,7 @@ const CEXP={
  heatCard:{name:'chapter-map',body:['#heat'],csv:()=>{const H=U.heat;if(!H||H.none)return null;return[[H.tal?'Daf':'Chapter','Passages'],...H.ch.map((len,i)=>len?[H.tal?`${Math.floor(i/2)+1}${i%2?'b':'a'}`:i+1,H.cnt[i]]:null).filter(Boolean)]}},
  phraseCard:{name:'common-phrases',body:['#phrases'],csv:()=>anCsv('phr','Phrase')},
  nearCard:{name:'words-nearby',body:['#near'],csv:()=>anCsv('near','Word')},
+ gemCard:{name:'gematria',body:['#gemVals','#gem'],csv:()=>{const g=GEM.cur;return g&&g.arr.length?[['Word','Count','Value','Counting system','Forms'],...g.arr.map(([w,c])=>[w,c,g.v,GSYS[g.m],GFORM[g.f]])]:null}},
  formsCard:{name:'word-forms',body:['#forms'],csv:()=>U.an?[['Form','Passages in sample'],...[...U.an.forms].sort((a,b)=>b[1]-a[1])]:null},
  themeCard:{name:'themes',body:['#themes'],csv:()=>U.themes&&U.themes.top?[['Topic','Hebrew','Sefaria topic page','Tagged passages'],...U.themes.top.map(([t,c])=>[(U.tt[t]||{}).en||t,(U.tt[t]||{}).he||'','https://www.sefaria.org/topics/'+t,c])]:null},
  taughtCard:{name:'most-taught',body:['#taught'],csv:()=>U.taught?[['Passage','Hebrew reference','Public source sheets','Link'],...U.taught.map(x=>[x.r.ref,x.r.he,x.n,sUrl(x.r.ref)])]:null},
@@ -2152,7 +2199,7 @@ function trDrain(){try{while(trQ.length&&window.umami&&typeof umami.track==='fun
 (function loadUmami(){if(!UMAMI.id||location.hostname!==UMAMI.host||trOff())return;trOn=true;const s=document.createElement('script');s.defer=true;s.onload=()=>setTimeout(trDrain,300);s.src=UMAMI.src;s.dataset.websiteId=UMAMI.id;s.dataset.domains=UMAMI.host;s.dataset.excludeHash='true';s.dataset.excludeSearch='true';s.dataset.doNotTrack='true';document.head.append(s)})();
 function trSearch(){const key=S.q+'|'+(S.vis?'visual':'textual');if(key===TR.lastSearch)return;trFlush();TR.lastSearch=key;TR.sent.clear();
  track('search',{mode:S.vis?'visual':'textual',query:S.q.slice(0,60),language:HEB.test(S.q)?'hebrew':/[a-z]/i.test(S.q)?'latin':'other'})}
-const TR_CARDS={tlBox:'when-it-appears',relCard:'relative-usage',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
+const TR_CARDS={tlBox:'when-it-appears',relCard:'relative-usage',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
 function trFlush(){const now=performance.now();TR.cards.forEach((c,id)=>{if(c.since!=null){c.ms+=now-c.since;c.since=document.visibilityState==='visible'&&c.on?now:null}
   if(c.ms>=5000&&!TR.sent.has(id)){TR.sent.add(id);track('chart-view',{chart:TR_CARDS[id],seconds:Math.round(c.ms/1000)})}c.ms=0})}
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const now=performance.now();es.forEach(e=>{const id=e.target.id,c=TR.cards.get(id)||{ms:0,since:null,on:false};c.on=e.isIntersecting&&e.intersectionRatio>=0.5;
@@ -2176,6 +2223,7 @@ function syncOpts(){
 }
 $('#optBtn').addEventListener('click',()=>{const o=$('#opts');o.hidden=!o.hidden;$('#optBtn').setAttribute('aria-expanded',String(!o.hidden))});
 $('#qform').addEventListener('submit',e=>{e.preventDefault();S.vis=false;search(0,true)});
+document.addEventListener('submit',e=>{if(e.target.id!=='gemForm')return;e.preventDefault();GEM.typed=$('#gemIn').value.trim();drawGem()});
 $('#goVis').addEventListener('click',()=>{const typed=!!$('#q').value.trim();if(!typed&&!S.q){$('#q').focus();return}S.vis=true;S.tf='all';C.note='';search(0,typed)});
 $('#q').addEventListener('input',e=>{e.target.dir=HEB.test(e.target.value)?'rtl':'ltr'});
 const radios=(name,key)=>{document.querySelectorAll(`input[name=${name}]`).forEach(x=>{x.addEventListener('change',()=>{S[key]=x.value;store.set(key,x.value);modeHint();if(S.q)search(0,true)})})};
@@ -2277,6 +2325,9 @@ function useClick(e){
  const hi=e.target.closest('[data-hi]');if(hi){const r=U.heatFirst&&U.heatFirst[+hi.dataset.hi];if(r)openRef(r);return}
  const st=e.target.closest('[data-st]');if(st){U.st=st.dataset.st;renderUse();return}
  const pv=e.target.closest('[data-pv]');if(pv){U.pv=pv.dataset.pv;document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));drawWords();return}
+  const gs=e.target.closest('[data-gm],[data-gf],[data-gv]');if(gs){const d=gs.dataset;if(d.gm)GEM.m=d.gm;if(d.gf)GEM.f=d.gf;if(d.gv)GEM.v=d.gv;drawGem();return}
+ if(e.target.closest('[data-gretry]')){drawGem();return}
+ const gw=e.target.closest('[data-gw]');if(gw){$('#q').value=gw.dataset.gw;$('#q').dir=dirOf($('#q').value);search(0,true);window.scrollTo({top:0,behavior:'smooth'});return}
  const nv=e.target.closest('[data-nv]');if(nv){U.nv=nv.dataset.nv;document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));drawWords();return}
  const me=e.target.closest('[data-me]');if(me){U.mapEra=+me.dataset.me;U.mapSel=-1;drawMap();return}
  const mi=e.target.closest('[data-mi]');if(mi){U.mapSel=U.mapSel===+mi.dataset.mi?-1:+mi.dataset.mi;drawMap();return}

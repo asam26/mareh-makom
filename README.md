@@ -15,6 +15,7 @@ Explore a word or phrase across Jewish textual history. Mareh Makom is a single-
 - **Find passages and See patterns:** Find passages lists and exports the passages, with menus to narrow by corpus, book or century. See patterns charts the results right away and offers to map how the passages cite one another, with a time estimate first
 - **Where and when it appears (See patterns):** a treemap of corpora and their books, and a column chart by century or by traditional era (Biblical, Second Temple, Tannaim, Amoraim, Geonim, Rishonim, Acharonim, Modern); click to narrow
 - **How the word is used (See patterns):** usage relative to how much text survives from each period (measured against a very common word); how usage moves between corpora over time; the earliest appearance in each corpus; a timeline of when the books that use it were written; common phrases and nearby words, overall and by era, as a list or a word cloud; the word forms the search matched; a map of where the books were written, with a button for each period and dots you can click to see the books written there; the themes Sefaria’s curators have tagged on these passages; the passages most taught today, counted by public source sheets; usage clusters that group passages by the words around the match; and, when the search is limited to one book, a chapter-by-chapter (or page-by-page) map of where in the book it appears. Ranked lists show the top seven, with a button to show the rest
+- **Gematria (See patterns):** the value of each Hebrew word in the search and the total for a phrase, in Standard, Gadol or Katan counting, with every word in Sefaria's Hebrew library that has the same value, ranked by how often it's used (as written or without prefixes, as a list or a word cloud); click a word to search for it. For searches without Hebrew letters, a small box takes a Hebrew word instead
 - **How the passages cite one another (See patterns):** a summary of key findings (passages mapped, connections, most-cited passage, busiest path between corpora, peak century of citing); an arc timeline of citations across time (drag to zoom to a period, click a dot for details); the most-cited passages or books; and a flow chart of which corpora cite which. Filter by link type (citations, quotations, commentary, parallel passages, quotations found by software), hide corpora from the legend, or click a band to see one path. A side panel shows each passage with who cites it and can trace it back to its earliest source
 - **Saved maps:** links already looked up are kept in the browser, so repeat and narrowed searches are fast, and each finished map is saved under My projects to reopen instantly
 - **Visual exports:** every chart has its own Export menu: an image (PNG or SVG, in light or dark colors) captioned with the search, its settings, the date and its source, ready to cite, and the data behind it as CSV. The connection map also exports as CSV, as a GraphML network for Gephi, and with a method note
@@ -27,7 +28,7 @@ Explore a word or phrase across Jewish textual history. Mareh Makom is a single-
 
 ## How it works
 
-No build step and no server: every search goes straight from the visitor's browser to Sefaria. The only other file loaded is the small open-source UMAP library (umap-js, from the jsDelivr CDN), and only when the usage-clusters chart is drawn. Settings and projects are saved only in each visitor's browser, until they clear its browsing data; use **Back up all** under My projects to keep a copy.
+No build step and no server: every search goes straight from the visitor's browser to Sefaria. The only other file loaded is the small open-source UMAP library (umap-js, from the jsDelivr CDN), and only when the usage-clusters chart is drawn. The gematria card reads small word-count files from the site's own `data/gematria/` folder, fetched only when needed. Settings and projects are saved only in each visitor's browser, until they clear its browsing data; use **Back up all** under My projects to keep a copy.
 
 **Sefaria API key.** Requests carry the site's Sefaria API key in the `x-api-key` header. The key is limited to marehmakom.org in Sefaria's Developer Settings, so it is safe in the page code; Sefaria refuses it from any other address. If Sefaria ever refuses the key, the site carries on without it.
 
@@ -41,12 +42,13 @@ No build step and no server: every search goes straight from the visitor's brows
 | `apple-touch-icon.png` | Icon used when the site is saved to a phone's home screen |
 | `preview.png` | Image shown when the link is shared |
 | `sefaria-badge-white.png` | Sefaria's "Powered by Sefaria" badge |
+| `data/gematria/` | Word counts for the gematria card: `meta.json` (source, date, thresholds, totals and which file holds each value) and one folder per counting system and form, split by value |
 
 ## License, name and credits
 
 The code is released under the MIT License (see `LICENSE`), © 2026 Seven Species LLC. The license covers the code only: the name Mareh Makom™ and the מ logo are not licensed for reuse.
 
-Texts, translations and search results come from Sefaria, and each passage keeps the license of its version. The site also uses [umap-js](https://github.com/PAIR-code/umap-js) (MIT) for usage clusters, map outlines from [world-atlas](https://github.com/topojson/world-atlas) (ISC, from Natural Earth's public-domain data), and the fonts Frank Ruhl Libre and Public Sans (SIL Open Font License).
+Texts, translations and search results come from Sefaria, and each passage keeps the license of its version. The site also uses [umap-js](https://github.com/PAIR-code/umap-js) (MIT) for usage clusters, word counts for the gematria card prepared once from Sefaria's bulk export ([Sefaria-Export](https://github.com/Sefaria/Sefaria-Export), December 2026: the Hebrew text of all 6,220 books, words used at least three times, up to 300 per value), map outlines from [world-atlas](https://github.com/topojson/world-atlas) (ISC, from Natural Earth's public-domain data), and the fonts Frank Ruhl Libre and Public Sans (SIL Open Font License).
 
 ## About
 
