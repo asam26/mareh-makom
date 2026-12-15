@@ -198,10 +198,13 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
      <div><dt><button type="button" class="qex" data-qex="&quot;עושה חסד&quot;">"עושה חסד"</button></dt><dd><b>Quotes</b> find the exact phrase, word for word and in this order.</dd></div>
      <div><dt><button type="button" class="qex" data-qex="חסד AND אמת">חסד AND אמת</button></dt><dd><b>AND</b> finds passages that have both words, anywhere in the passage.</dd></div>
      <div><dt><button type="button" class="qex" data-qex="חסד NEAR/5 אמת">חסד NEAR/5 אמת</button></dt><dd><b>NEAR/5</b> finds the words within 5 words of each other, in any order. Use any number up to 50.</dd></div>
+     <div><dt><button type="button" class="qex" data-qex="חסד OR רחמים">חסד OR רחמים</button></dt><dd><b>OR</b> finds passages that have either word, or both. Up to three words.</dd></div>
+     <div><dt><button type="button" class="qex" data-qex="חסד NOT אמת">חסד NOT אמת</button></dt><dd><b>NOT</b> finds passages with the first word that don’t have the second anywhere in the passage.</dd></div>
     </dl>
     <h4>Good to know</h4>
     <ul class="advn">
-     <li>Write AND and NEAR in capitals, with one word on each side, up to four words. Use AND or NEAR in a search, not both. A phrase in quotes works on its own.</li>
+     <li>Write AND, OR, NOT and NEAR in capitals, with a single word on each side. Use one kind in a search. AND and NEAR take up to four words, OR up to three, and NOT leaves out one word. A phrase in quotes works on its own.</li>
+     <li><b>OR and NOT counts are exact.</b> Sefaria counts each word, and Mareh Makom combines them: OR adds the words and takes away the passages that have both, and NOT takes the passages with both away from the first word.</li>
      <li>A <b>passage</b> is one Sefaria segment: a verse, a mishnah, a single comment or a few lines of Talmud. “The same passage” means that segment.</li>
      <li>Every word follows the Word forms setting. With prefixes and variants on, חסד also finds בחסד and החסד, so counts run much higher: <bdi dir="rtl">חסד AND אמת</bdi> gives about 12,600 results that way and 2,471 exact.</li>
      <li><b>Results</b> count each edition of a passage separately; the list below merges them into one passage.</li>
@@ -811,26 +814,97 @@ function parseQ(raw){
  for(let i=0;i<toks.length;i++){let t=toks[i];
   if(t.length>1&&t[0]==='"'){let j=i,parts=[t];while(!/[^\s"]"$/.test(parts[parts.length-1])&&!(parts.length>1&&parts[parts.length-1]==='"')&&j+1<toks.length)parts.push(toks[++j]);
    const txt=parts.join(' ');if(/"$/.test(txt)&&txt.length>2){items.push({w:txt.slice(1,-1).trim(),quoted:true});i=j;continue}t=t.slice(1)}
-  if(t==='AND')items.push({op:'and'});else{const m=t.match(/^NEAR(?:\/(\d+))?$/);if(m)items.push({op:'near',n:m[1]?+m[1]:10});else items.push({w:t.replace(/^"|"$/g,'')})}}
+  if(t==='AND')items.push({op:'and'});else if(t==='OR')items.push({op:'or'});else if(t==='NOT')items.push({op:'not'});else{const m=t.match(/^NEAR(?:\/(\d+))?$/);if(m)items.push({op:'near',n:m[1]?+m[1]:10});else items.push({w:t.replace(/^"|"$/g,'')})}}
  const ops=items.filter(x=>x.op);
  if(!ops.length){const ws=items.map(x=>x.w).filter(Boolean);if(items.length===1&&items[0].quoted)return{kind:'phrase',text:items[0].w,terms:[items[0].w]};return{kind:'plain',text:ws.join(' '),terms:ws}}
  const terms=[];let cur=[],bad='';
  items.forEach(x=>{if(x.op){terms.push(cur);cur=[]}else cur.push(x)});terms.push(cur);
- const kinds=new Set(ops.map(o=>o.op));
- if(kinds.size>1)bad='Use either AND or NEAR in one search, not both.';
- else if(terms.some(t=>!t.length))bad=`Put a word on each side of ${ops[0].op==='and'?'AND':'NEAR'}.`;
- else if(terms.some(t=>t.length>1||/\s/.test(t[0].w)))bad=`Put a single word on each side of ${ops[0].op==='and'?'AND':'NEAR'}. A phrase in quotes works on its own.`;
+ const kinds=new Set(ops.map(o=>o.op)),OPN={and:'AND',near:'NEAR',or:'OR',not:'NOT'},opn=OPN[ops[0].op];
+ if(kinds.size>1)bad='Use one kind in a search: AND, OR, NOT or NEAR.';
+ else if(terms.some(t=>!t.length))bad=`Put a word on each side of ${opn}.`;
+ else if(terms.some(t=>t.length>1||/\s/.test(t[0].w)))bad=`Put a single word on each side of ${opn}. A phrase in quotes works on its own.`;
+ else if(ops[0].op==='or'&&terms.length>3)bad='Combine up to three words with OR.';
+ else if(ops[0].op==='not'&&terms.length>2)bad='NOT leaves out one word: put one word before NOT and one after.';
  else if(terms.length>4)bad='Combine up to four words at a time.';
  const ws=terms.map(t=>t[0]&&t[0].w).filter(Boolean),kind=[...kinds][0];
  const n=kind==='near'?Math.min(50,Math.max(1,...ops.map(o=>o.n))):WIDE;
  return{kind,text:ws.join(' '),terms:ws,n,bad,mixedN:kind==='near'&&new Set(ops.map(o=>o.n)).size>1};
 }
+/* OR and NOT: Sefaria has no Boolean search, so each word is searched on its own and with the others (same passage),
+   counts are combined exactly (OR adds the words and takes away the overlaps, NOT takes the overlap away from the first word),
+   and passage lists are merged (OR) or filtered (NOT) in the browser */
+const CB={q:'',s:{},x:{},c:{}};
+function subBody(b,ws){const o={...b,query:ws.join(' '),slop:ws.length>1?WIDE:0};delete o.combo;return o}
+function subsets(a){const out=[];for(let m=1;m<1<<a.length;m++)out.push(a.filter((_,i)=>m&1<<i));return out}
+const swTotal=d=>{const h=d.hits||{},t=typeof h.total==='number'?h.total:(h.total&&h.total.value)||0,ag=d.aggregations&&d.aggregations.path;return Math.max(t,ag?ag.buckets.reduce((a,x)=>a+x.doc_count,0):0)};
+function comboCount(b){
+ const P=b.combo,k=JSON.stringify([P.kind,P.terms,b.field,b.filters]);if(CB.c[k])return CB.c[k];
+ const sets=P.kind==='or'?subsets(P.terms):[[P.terms[0]],P.terms.slice(0,2)];
+ const sign=ws=>P.kind==='or'?(ws.length%2?1:-1):(ws.length===1?1:-1);
+ const p=Promise.all(sets.map(ws=>api('/api/search-wrapper',{...subBody(b,ws),start:0,size:0,aggs:['path','comp_date'],source_proj:['ref']}))).then(ds=>{
+  const path=new Map(),years=new Map();let total=0;const parts=[];
+  ds.forEach((d,i)=>{const sg=sign(sets[i]),n=swTotal(d);total+=sg*n;parts.push({w:sets[i],n});const ag=d.aggregations||{};
+   ((ag.path&&ag.path.buckets)||[]).forEach(x=>path.set(x.key,(path.get(x.key)||0)+sg*x.doc_count));
+   ((ag.comp_date&&ag.comp_date.buckets)||[]).forEach(x=>years.set(x.key,(years.get(x.key)||0)+sg*x.doc_count))});
+  const bk=m=>[...m].filter(x=>x[1]>0).map(([key,doc_count])=>({key,doc_count}));
+  return{total:Math.max(0,total),parts,aggs:{path:{buckets:bk(path).sort((a,b)=>b.doc_count-a.doc_count)},comp_date:{buckets:bk(years).sort((a,b)=>a.key-b.key)}}}});
+ CB.c[k]=p;p.catch(()=>{if(CB.c[k]===p)delete CB.c[k]});return p}
+/* NOT: the passages that have both words, to leave out of lists (up to Sefaria's 10,000) */
+function comboExcl(b){
+ const P=b.combo,k=JSON.stringify([P.terms,b.field,S.filters]);if(CB.x[k])return CB.x[k];
+ const base={...b,filters:S.filters,filter_fields:S.filters.map(()=>'path')};
+ const p=(async()=>{const c=await comboCount(base),both=(c.parts.find(x=>x.w.length===2)||{n:0}).n,lim=Math.min(both,MAXR),ids=new Set();let i=0;
+  const sb={...subBody(base,P.terms.slice(0,2)),size:CPAGE,aggs:[],source_proj:['ref'],sort_method:'sort',sort_fields:['order'],sort_reverse:false};
+  const starts=[];for(let s=0;s<lim;s+=CPAGE)starts.push(s);
+  const w=async()=>{while(i<starts.length){const st=starts[i++];const d=await api('/api/search-wrapper',{...sb,start:st,size:Math.min(CPAGE,lim-st)});((d.hits&&d.hits.hits)||[]).forEach(x=>ids.add(x._id))}};
+  await Promise.all([w(),w(),w()]);return{ids,partial:both>MAXR,both}})();
+ CB.x[k]=p;p.catch(()=>{if(CB.x[k]===p)delete CB.x[k]});return p}
+/* rows of a combined search, in the order asked for, from each word's own list */
+function comboStream(b){
+ const k=JSON.stringify([b.query,b.field,b.filters,b.sort_method,b.sort_fields,b.sort_reverse]);if(CB.s[k])return CB.s[k];
+ const P=b.combo,ws=P.kind==='or'?P.terms:[P.terms[0]];
+ return CB.s[k]={P,out:[],seen:new Set(),done:false,busy:null,date:(b.sort_fields||[])[0]==='comp_date',rev:!!b.sort_reverse,
+  subs:ws.map((w,i)=>({i,b:{...subBody(b,[w]),aggs:[]},off:0,buf:[],end:false})),excl:P.kind==='not'?comboExcl(b):null}}
+async function pullSub(x){if(x.end)return;if(x.off>=MAXR){x.end=true;return}const n=Math.min(CPAGE,MAXR-x.off);
+ const d=await api('/api/search-wrapper',{...x.b,start:x.off,size:n});const hs=(d.hits&&d.hits.hits)||[];hs.forEach((h,j)=>{h.__p=x.off+j});x.off+=n;x.buf.push(...hs);if(hs.length<n)x.end=true}
+const hitYear=h=>{const c=h._source&&h._source.comp_date;const y=Array.isArray(c)?c[0]:c;return typeof y==='number'?y:1e9};
+async function comboRows(b){
+ const st=comboStream(b),want=(+b.start||0)+(+b.size||0);
+ while(st.busy)await st.busy;
+ if(st.out.length<want&&!st.done)st.busy=(async()=>{try{const ex=st.excl?await st.excl:null;
+  while(st.out.length<want){await Promise.all(st.subs.filter(x=>!x.buf.length&&!x.end).map(pullSub));
+   const live=st.subs.filter(x=>x.buf.length);if(!live.length){st.done=true;break}
+   let best=live[0];for(const x of live){const a=x.buf[0],c=best.buf[0];const d=st.date?(st.rev?hitYear(c)-hitYear(a):hitYear(a)-hitYear(c)):0;if(d<0||(d===0&&a.__p<c.__p))best=x}
+   const h=best.buf.shift();if(st.seen.has(h._id))continue;st.seen.add(h._id);if(ex&&ex.ids.has(h._id))continue;st.out.push(h)}}finally{st.busy=null}})();
+ if(st.busy)await st.busy;
+ return st.out.slice(+b.start||0,want)}
+async function sw(b){
+ if(!b.combo){const o={...b};delete o.combo;return api('/api/search-wrapper',o)}
+ const[c,rows]=await Promise.all([comboCount(b),b.size?comboRows(b):[]]);
+ const ag={};(b.aggs||[]).forEach(a=>{if(c.aggs[a])ag[a]=c.aggs[a]});
+ return{hits:{total:{value:c.total,relation:'eq'},hits:rows},aggregations:ag,combo:c.parts}}
+/* random windows from each word's own list, weighted by its count; NOT leaves out passages with both */
+async function comboSample(live){
+ const P=QP(),b0=body(0,0,undefined,true),c=await comboCount(b0),ws=P.kind==='or'?P.terms:[P.terms[0]];
+ const tc=ws.map(w=>Math.min(MAXR,(c.parts.find(x=>x.w.length===1&&x.w[0]===w)||{n:0}).n)),tot=tc.reduce((a,x)=>a+x,0);if(!tot)return[];
+ const ex=P.kind==='not'?await comboExcl(b0):null,SZ=25,N=36,used=new Set(),picks=[],map=new Map(),seen=new Set();
+ for(let t=0;picks.length<N&&t<N*4;t++){let r=Math.random()*tot,j=0;while(j<tc.length-1&&r>=tc[j]){r-=tc[j];j++}const st=Math.floor(Math.random()*Math.max(1,tc[j]-SZ)),id=j+':'+Math.floor(st/SZ);if(used.has(id))continue;used.add(id);picks.push([j,st])}
+ let i=0,fails=0;const w=async()=>{while(i<picks.length&&live()){const[j,st]=picks[i++];try{const d=await api('/api/search-wrapper',{...subBody(b0,[ws[j]]),start:st,size:SZ,aggs:[]});
+   const hs=((d.hits&&d.hits.hits)||[]).filter(h=>!seen.has(h._id)&&!(ex&&ex.ids.has(h._id)));hs.forEach(h=>seen.add(h._id));parse({hits:{hits:hs}}).rows.forEach(x=>merge(map,x))}catch(e){if(e instanceof TypeError)throw e;fails++}await sleep(60)}};
+ await Promise.all([w(),w(),w()]);if(!map.size&&fails)throw new Error('HTTP 500 from Sefaria');return[...map.values()]}
+function comboNote(){
+ const P=QP(),parts=S.combo||[],q=w=>'“\u2068'+w+'\u2069”',n=x=>x.n.toLocaleString(),one=w=>parts.find(x=>x.w.length===1&&x.w[0]===w)||{n:0};
+ if(P.kind==='not'){const both=parts.find(x=>x.w.length===2)||{n:0};return`Passages with ${q(P.terms[0])} but not ${q(P.terms[1])}: ${n(one(P.terms[0]))} with \u2068${P.terms[0]}\u2069 − ${n(both)} with both.${both.n>MAXR?' The list can leave out only the first 10,000 passages that have both.':''}`}
+ let t=`Passages with ${P.terms.length>2?'any of ':''}${P.terms.map(q).join(' or ')}: `+P.terms.map(w=>`${n(one(w))} with \u2068${w}\u2069`).join(' + ');
+ parts.filter(x=>x.w.length===2).forEach(x=>{t+=` − ${n(x)} with ${P.terms.length>2?'\u2068'+x.w.join('\u2069 and \u2068')+'\u2069':'both'}`});
+ parts.filter(x=>x.w.length===3).forEach(x=>{t+=` + ${n(x)} with all three`});
+ return t+'. Each count comes from Sefaria.'}
 /* same-book view: each word searched on its own, then the books where every word turns up */
 async function loadSB(){
  if(!S.q||!multi()||QP().bad){S.sb=null;drawSB();return}
  const P=QP(),{field}=settings(),key=JSON.stringify([P.terms,field,S.filters]);if(S.sb&&S.sb.key===key&&!S.sb.err)return drawSB();
  const sb=S.sb={key,terms:P.terms,res:null,err:null};drawSB();
- try{const res=await Promise.all(P.terms.map(t=>api('/api/search-wrapper',{query:t,type:'text',field,slop:0,start:0,size:0,filters:S.filters,filter_fields:S.filters.map(()=>'path'),aggs:['path'],source_proj:['ref']}).then(parse)));
+ try{const res=await Promise.all(P.terms.map(t=>sw({query:t,type:'text',field,slop:0,start:0,size:0,filters:S.filters,filter_fields:S.filters.map(()=>'path'),aggs:['path'],source_proj:['ref']}).then(parse)));
   if(S.sb===sb)sb.res=res}catch(e){if(S.sb===sb)sb.err=netErr(e)}
  if(S.sb===sb)drawSB();
 }
@@ -853,6 +927,7 @@ function drawSB(){
 const listW=ts=>{const q=ts.map(t=>'\u2068“'+t+'”\u2069');return q.length<3?q.join(' and '):q.slice(0,-1).join(', ')+' and '+q[q.length-1]};
 const QP=()=>{if(S.qpFor!==S.q){S.qpFor=S.q;S.qp=parseQ(S.q)}return S.qp};
 const multi=()=>{const k=QP().kind;return k==='and'||k==='near'};
+const combo=()=>{const P=QP();return(P.kind==='or'||P.kind==='not')&&!P.bad};
 function settings(){
  const heb=HEB.test(S.q);let field='exact',slop=0;
  if(S.mode==='tolerant'){field=heb?'naive_lemmatizer':'exact';slop=10}
@@ -863,7 +938,7 @@ function settings(){
 function body(start,size,filters,stable){
  const{field,slop}=settings();
  const fl=filters||S.filters;
- const b={query:QP().text||S.q,type:'text',field,slop,start,size,filters:fl,filter_fields:fl.map(()=>'path'),aggs:['path','comp_date'],source_proj:['ref','heRef','path','version','lang','comp_date','categories','languageFamilyName']};
+ const b={query:QP().text||S.q,type:'text',field,slop,start,size,combo:combo()?QP():undefined,filters:fl,filter_fields:fl.map(()=>'path'),aggs:['path','comp_date'],source_proj:['ref','heRef','path','version','lang','comp_date','categories','languageFamilyName']};
  if(stable==='date'){b.sort_method='sort';b.sort_fields=['comp_date','order'];b.sort_reverse=false;if(size)delete b.aggs;else b.aggs=['comp_date']}
  else if(stable){b.sort_method='sort';b.sort_fields=['order'];delete b.aggs}
  else if(S.rank==='score'){b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04}
@@ -878,7 +953,7 @@ function parse(d){
   const idm=String(x._id||'').match(/^(.*?) \((.*)\[(\w+)\]\)$/);
   return{ref:s.ref||(idm?idm[1]:x._id),he:s.heRef||'',path:s.path||(s.categories||[]).join('/'),ver:s.version||(idm?idm[2].trim():''),lang:s.lang||(idm?idm[3]:''),fam:s.languageFamilyName||'',date:s.comp_date,frag:arr.join(' … ')}});
  const ag=d.aggregations||{};const buckets=(ag.path&&ag.path.buckets)||[];const years=(ag.comp_date&&ag.comp_date.buckets)||[];
- return{total,rows,buckets,years,capped};
+ return{total,rows,buckets,years,capped,combo:d.combo};
 }
 function merge(map,r){
  const k=r.ref;const v={ver:r.ver,lang:r.lang,fam:r.fam};const main=f=>!f||f==='hebrew'||f==='english';
@@ -960,14 +1035,15 @@ async function search(page=0,fromInput=false){
  const req=++S.req;S.err=null;
  if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
  if(page===0){trSearch();loadSB()}
- S.page=page;S.collected=null;S.stop=true;
+ S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
  if(page===0){S.tl=null;S.cent=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.win=null;C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={}}}
  try{history.replaceState(null,'',shareHash())}catch(e){}
  busy(page===0);$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
  try{
-  const d=parse(await api('/api/search-wrapper',body(page*S.size,S.size)));
+  const d=parse(await sw(body(page*S.size,S.size)));
   if(req!==S.req)return;
   S.rows=dedupe(d.rows);if(page===0||d.buckets.length)S.buckets=d.buckets;
+  if(page===0)S.combo=d.combo||null;
   if(page===0){S.years=d.years||[];const sum=S.buckets.reduce((a,b)=>a+b.doc_count,0);S.capped=d.capped;S.total=d.capped?Math.max(d.total,sum):d.total;S.cinfo=null}
   busy(false);$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();autoTimeline();
   if(S.vis&&page===0){visPlan();runUse()}
@@ -995,6 +1071,8 @@ function methodSummary(){
  const match=field==='naive_lemmatizer'?'ignoring vowels and prefixes and allowing spelling variants':'matching the words exactly as written';
  const P=QP();
  if(P.kind==='and')return`${match}, with ${listW(P.terms)} anywhere in the same passage (AND)`;
+ if(P.kind==='or')return`${match}, with ${P.terms.length>2?'any':'either'} of ${listW(P.terms).replace(/ and (?=[^ ]*$)/,' or ')} (OR); counts combine Sefaria’s counts for each word and for the passages that share them`;
+ if(P.kind==='not')return`${match}, with “${P.terms[0]}” but not “${P.terms[1]}” anywhere in the same passage (NOT); counts subtract the passages that have both`;
  if(P.kind==='near')return`${match}, with ${listW(P.terms)} within ${P.n} words of each other, in any order (NEAR/${P.n})`;
  const order=slop>=WIDE?'with the words anywhere in the same passage, in any order':slop?`with the words within ${slop} words of each other, in any order`:'as a phrase, in order';
  return P.terms.join(' ').split(/\s+/).length>1?`${match}, ${order}`:match;
@@ -1030,7 +1108,7 @@ function render(){
  document.body.classList.toggle('landing',!S.q);
  const cnt=$('#count');cnt.textContent=S.q?S.total.toLocaleString()+' results':'';
  if(S.q&&S.filters.length){const sm=document.createElement('small');sm.textContent='in '+S.filters.map(f=>f.split('/').pop()).join(', ');cnt.append(sm)}
- $('#countNote').textContent=S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Each result is one segment in one version; the list merges versions of the same passage.'):'';
+ $('#countNote').textContent=S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Each result is one segment in one version; the list merges versions of the same passage.'):'';
  renderDist();drawSB();
  const has=!!(S.q&&(S.total||S.collected));
  $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;$('#narrowBox').hidden=!(S.q&&(has||S.filters.length||S.cent!==null));renderNarrow();
@@ -1108,7 +1186,7 @@ async function collect(o={}){
    if(job.c>MAXR)over+=job.c-MAXR;
    while(start<lim&&!S.stop){
     {const m=jobs.length>1?`Collecting part ${n+1} of ${jobs.length}… ${seen.size.toLocaleString()} of ${S.total.toLocaleString()} results so far`:`Collecting… ${seen.size.toLocaleString()} of ${Math.min(S.total,MAXR).toLocaleString()} results`;if(!o.full){status(m);$('#collectMsg').textContent=m}if(C.pipe)progress(C.step+m)}
-    const d=parse(await api('/api/search-wrapper',body(start,CPAGE,job.f,true)));
+    const d=parse(await sw(body(start,CPAGE,job.f,true)));
     if(!d.rows.length)break;
     d.rows.forEach(r=>{merge(map,r);seen.add(r.ref+'\u0001'+r.ver)});jobGot+=d.rows.length;start+=CPAGE;if(o.prog)o.prog(seen.size);
     if(start<lim||n<jobs.length-1)await sleep(400);
@@ -1320,12 +1398,12 @@ async function loadBase(){
  const w=baseWord();if(!w)return null;const k=w+'|'+JSON.stringify(S.filters);
  if(U.bases[k])return U.bases[k];
  const b={query:w,type:'text',field:'exact',slop:0,start:0,size:0,filters:S.filters,filter_fields:S.filters.map(()=>'path'),aggs:['comp_date'],source_proj:['ref']};
- const d=parse(await api('/api/search-wrapper',b));const r={w,years:d.years};U.bases[k]=r;return r;
+ const d=parse(await sw(b));const r={w,years:d.years};U.bases[k]=r;return r;
 }
 function topGroups(){const top=new Map();S.buckets.forEach(b=>{const k=b.key.split('/')[0];top.set(k,(top.get(k)||0)+b.doc_count)});return[...top].sort((a,b)=>b[1]-a[1])}
 async function loadGroups(live){
  const all=topGroups(),main=all.slice(0,8),out=[];let i=0;
- const one=async([name,total])=>{const f=S.filters.length?S.filters.filter(x=>x.split('/')[0]===name):[name];const b=body(0,1,f.length?f:[name],'date');b.aggs=['comp_date'];const d=parse(await api('/api/search-wrapper',b));const first=d.rows[0]&&validYear(d.rows[0].date)!=null?dedupe([d.rows[0]])[0]:null;return{name,total,years:d.years,first}};
+ const one=async([name,total])=>{const f=S.filters.length?S.filters.filter(x=>x.split('/')[0]===name):[name];const b=body(0,1,f.length?f:[name],'date');b.aggs=['comp_date'];const d=parse(await sw(b));const first=d.rows[0]&&validYear(d.rows[0].date)!=null?dedupe([d.rows[0]])[0]:null;return{name,total,years:d.years,first}};
  let fails=0;const w=async()=>{while(i<main.length&&live()){const g=main[i++];try{out.push(await one(g))}catch(e){fails++;out.push({name:g[0],total:g[1],years:[],first:null,err:true})}}};
  await Promise.all([w(),w()]);
  if(fails===main.length&&main.length)throw new Error('HTTP 500 from Sefaria');
@@ -1333,7 +1411,7 @@ async function loadGroups(live){
  if(rest.length){const sum=new Map();out.forEach(g=>g.years.forEach(b=>sum.set(b.key,(sum.get(b.key)||0)+b.doc_count)));const yrs=S.years.map(b=>({key:b.key,doc_count:Math.max(0,b.doc_count-(sum.get(b.key)||0))})).filter(b=>b.doc_count>0);out.push({name:'Other',total:rest.reduce((a,b)=>a+b[1],0),years:yrs,first:null,other:rest.map(x=>x[0])})}
  out.sort((a,b)=>(a.name==='Other')-(b.name==='Other')||b.total-a.total);
  const more=all.slice(8,30);let j=0;
- const w2=async()=>{while(j<more.length&&live()){const[name,total]=more[j++];try{const f=S.filters.length?S.filters.filter(x=>x.split('/')[0]===name):[name];const b=body(0,1,f.length?f:[name],'date');b.aggs=[];const d=parse(await api('/api/search-wrapper',b));const first=d.rows[0]&&validYear(d.rows[0].date)!=null?dedupe([d.rows[0]])[0]:null;if(first)out.push({name,total,years:[],first,firstOnly:true})}catch(e){if(e instanceof TypeError)throw e}}};
+ const w2=async()=>{while(j<more.length&&live()){const[name,total]=more[j++];try{const f=S.filters.length?S.filters.filter(x=>x.split('/')[0]===name):[name];const b=body(0,1,f.length?f:[name],'date');b.aggs=[];const d=parse(await sw(b));const first=d.rows[0]&&validYear(d.rows[0].date)!=null?dedupe([d.rows[0]])[0]:null;if(first)out.push({name,total,years:[],first,firstOnly:true})}catch(e){if(e instanceof TypeError)throw e}}};
  await Promise.all([w2(),w2(),w2()]);
  return out;
 }
@@ -1350,16 +1428,17 @@ async function loadBooks(live){
 }
 /* every result, fetched once per search and shared by the sample and the chapter strip (small searches only) */
 function allRows(live){if(U.all&&U.all.tok===U.tok)return U.all.p;const tok=U.tok;
- const p=(async()=>{const map=new Map();for(let s=0;s<S.total;s+=250){if(!live())throw new Error('stale');const d=parse(await api('/api/search-wrapper',body(s,250,undefined,true)));d.rows.forEach(r=>merge(map,r))}return[...map.values()]})();
+ const p=(async()=>{const map=new Map();for(let s=0;s<S.total;s+=250){if(!live())throw new Error('stale');const d=parse(await sw(body(s,250,undefined,true)));d.rows.forEach(r=>merge(map,r))}return[...map.values()]})();
  U.all={tok,p};p.catch(()=>{if(U.all&&U.all.p===p)U.all=null});return p}
 async function loadSample(live){
  await frRestore();if(frFull())return FR.rows.slice();
  if(S.collected){const a=[...S.collected];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,1500)}
  const map=new Map();
  if(S.total<=1000)return(await allRows(live)).slice();
+ if(combo())return comboSample(live);
  const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.total}];const lim=j=>Math.min(j.c,MAXR),tot=jobs.reduce((a,j)=>a+lim(j),0),SZ=25,N=36,used=new Set(),picks=[];
  for(let tries=0;picks.length<N&&tries<N*4;tries++){let r=Math.random()*tot,j=jobs[0];for(const x of jobs){if(r<lim(x)){j=x;break}r-=lim(x)}const st=Math.floor(Math.random()*Math.max(1,lim(j)-SZ));const id=jobs.indexOf(j)+':'+Math.floor(st/SZ);if(used.has(id))continue;used.add(id);picks.push([j,st])}
- let i=0,fails=0;const w=async()=>{while(i<picks.length&&live()){const[j,st]=picks[i++];try{const d=parse(await api('/api/search-wrapper',body(st,SZ,j.f,true)));d.rows.forEach(x=>merge(map,x))}catch(e){if(e instanceof TypeError)throw e;fails++}await sleep(60)}};
+ let i=0,fails=0;const w=async()=>{while(i<picks.length&&live()){const[j,st]=picks[i++];try{const d=parse(await sw(body(st,SZ,j.f,true)));d.rows.forEach(x=>merge(map,x))}catch(e){if(e instanceof TypeError)throw e;fails++}await sleep(60)}};
  await Promise.all([w(),w(),w()]);
  if(!map.size&&fails)throw new Error('HTTP 500 from Sefaria');
  return[...map.values()];
@@ -1622,7 +1701,7 @@ const SHEET_TTL=30*864e5,SHEETN=store.get('sheetN',{})||{};
 function saveSheetN(){const e=Object.entries(SHEETN).filter(([,x])=>x&&Date.now()-x.at<SHEET_TTL).sort((a,b)=>b[1].at-a[1].at).slice(0,3000);Object.keys(SHEETN).forEach(k=>delete SHEETN[k]);e.forEach(([k,v])=>SHEETN[k]=v);store.set('sheetN',SHEETN)}
 async function loadTaught(live){
  const b=body(0,100);b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04;delete b.aggs;delete b.sort_reverse;
- const d=parse(await api('/api/search-wrapper',b));const heb=HEB.test(S.q),own=r=>heb?(r.fam?r.fam==='hebrew':r.lang!=='en'):(r.fam?r.fam==='english':r.lang==='en');
+ const d=parse(await sw(b));const heb=HEB.test(S.q),own=r=>heb?(r.fam?r.fam==='hebrew':r.lang!=='en'):(r.fam?r.fam==='english':r.lang==='en');
  const ranked=dedupe(d.rows.filter(own));U.topRows=ranked.slice(0,40);const top=ranked.slice(0,15),out=[];
  const fresh=x=>x&&Date.now()-x.at<SHEET_TTL,need=top.filter(r=>{const x=SHEETN[r.ref];if(fresh(x)){out.push({r,n:x.n});return false}return true});let i=0;
  const w=async()=>{while(i<need.length&&live()){const r=need[i++];try{const s=await api('/api/sheets/ref/'+encodeURI(r.ref.replace(/:/g,'.').replace(/ /g,'_').replace(/[?#]/g,'')));const n=Array.isArray(s)?s.length:Array.isArray(s.sheets)?s.sheets.length:0;out.push({r,n});SHEETN[r.ref]={n,at:Date.now()}}catch(e){if(e instanceof TypeError)throw e}}};
@@ -1763,7 +1842,7 @@ const FR_CARDS=['phraseCard','nearCard','formsCard','heatCard','clusterCard'],AL
 const frFull=()=>!!FR.key&&FR.key===U.key&&!!FR.rows;
 const durShort=s=>s<55?`about ${Math.max(5,Math.round(s/5)*5)} s`:`about ${Math.round(s/60)} min`;
 const andList=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
-function frPlan(){const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.total}];let req=0,reach=0;jobs.forEach(j=>{const l=Math.min(j.c,MAXR);req+=Math.ceil(l/CPAGE);reach+=l});return{req,reach,secs:req*(LAT.v+0.45)}}
+function frPlan(){const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.total}];let req=0,reach=0;jobs.forEach(j=>{const l=Math.min(j.c,MAXR);req+=Math.ceil(l/CPAGE);reach+=l});if(combo())req=Math.ceil(req*(QP().kind==='or'?QP().terms.length:1.5));return{req,reach,secs:req*(LAT.v+0.45)}}
 function frSet(rows,at){FR.key=U.key;FR.rows=rows;FR.n=rows.length;FR.at=at}
 function frRestore(){const key=U.key;if(frFull())return Promise.resolve();
  if(S.collected&&S.cinfo&&!S.cinfo.stopped&&!S.cinfo.failed&&S.cinfo.hits>=S.cinfo.expected*0.995){frSet(S.collected,Date.now());return Promise.resolve()}
@@ -2051,7 +2130,7 @@ async function runSample(){
    let r=Math.random()*tot,j=jobs[0];for(const x of jobs){if(r<lim(x)){j=x;break}r-=lim(x)}
    const start=Math.floor(Math.random()*Math.max(1,lim(j)-SAMPLE_SZ));const k=jobs.indexOf(j)+':'+Math.floor(start/SAMPLE_SZ);if(used.has(k))continue;used.add(k);
    progress(C.step+`Drawing a random sample… ${i+1} of ${SAMPLE_N} draws`);
-   const d=parse(await api('/api/search-wrapper',body(start,SAMPLE_SZ,j.f,true)));d.rows.forEach(x=>merge(map,x));i++;
+   const d=parse(await sw(body(start,SAMPLE_SZ,j.f,true)));d.rows.forEach(x=>merge(map,x));i++;
    await sleep(300);
   }
   if(C.stop){C.note='Stopped while drawing the sample.';return}
@@ -2518,7 +2597,7 @@ function trOptUI(){const b=$('#trOpt');if(!b)return;const off=trOff();b.textCont
 
 /* ---------- wiring ---------- */
 trOptUI();$('#trOpt').addEventListener('click',()=>{try{if(trOff())localStorage.removeItem('umami.disabled');else localStorage.setItem('umami.disabled','1')}catch(e){}trOptUI()});
-function addWord(w){const P=QP();if(multi()&&!P.bad)return P.terms.length>=4?S.q:S.q+(P.kind==='and'?' AND ':` NEAR/${P.n} `)+w;return(P.kind==='phrase'?P.text:S.q)+' '+w}
+function addWord(w){const P=QP();if(combo())return P.kind==='or'?(P.terms.length>=3?S.q:S.q+' OR '+w):P.terms[0]+' AND '+w;if(multi()&&!P.bad)return P.terms.length>=4?S.q:S.q+(P.kind==='and'?' AND ':` NEAR/${P.n} `)+w;return(P.kind==='phrase'?P.text:S.q)+' '+w}
 function setMode(m){if(m==='exact'){S.match='exact';S.flow='order'}else if(m==='tolerant'){S.match='lemma';S.flow='near';S.slop=10}
  if(m!=='custom'){store.set('match',S.match);store.set('flow',S.flow);store.set('slop',S.slop)}S.mode='custom';store.set('mode','custom');syncOpts()}
 function modeHint(){if(!$('#modeHint'))return;$('#modeHint').textContent=(S.match==='lemma'?'Ignoring vowels and prefixes':'Exact as written')+' · '+(S.flow==='near'?'nearby, within '+S.slop+' words':'as a phrase')}
@@ -2565,7 +2644,7 @@ async function loadCentury(k){
   for(const job of jobs){
    if(token!==S.centBusy)return;
    let years=job.years;
-   if(!years){const d=await api('/api/search-wrapper',body(0,0,job.f,'date'));years=(d.aggregations&&d.aggregations.comp_date&&d.aggregations.comp_date.buckets)||[];await sleep(150)}
+   if(!years){const d=await sw(body(0,0,job.f,'date'));years=(d.aggregations&&d.aggregations.comp_date&&d.aggregations.comp_date.buckets)||[];await sleep(150)}
    const hit=years.filter(b=>inC(b.key));if(!hit.length)continue;
    const minK=Math.min(...hit.map(b=>b.key));
    const off=years.filter(b=>b.key<minK).reduce((a,b)=>a+b.doc_count,0);
@@ -2574,7 +2653,7 @@ async function loadCentury(k){
    while(start<end){
     if(token!==S.centBusy)return;
     $('#tlMsg').textContent=`Loading every passage from ${k==='u'?'undated works':centLabel(k)}… ${got.toLocaleString()} of ${want.toLocaleString()} results`;
-    const d=parse(await api('/api/search-wrapper',body(start,Math.min(CPAGE,end-start),job.f,'date')));
+    const d=parse(await sw(body(start,Math.min(CPAGE,end-start),job.f,'date')));
     if(!d.rows.length)break;
     d.rows.forEach(r=>{if(inC(r.date))merge(map,r)});got+=d.rows.length;start+=CPAGE;
     if(start<end)await sleep(300);
