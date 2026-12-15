@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mareh Makom · powered by Sefaria</title>
-<meta name="description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, narrow it down by corpus, book or century, and export exactly what you need.">
+<meta name="description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, and narrow it down by corpus, book or century.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#26344f">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="Mareh Makom">
 <meta property="og:url" content="https://marehmakom.org/">
 <meta property="og:title" content="Mareh Makom · מראה מקום">
-<meta property="og:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, narrow it down by corpus, book or century, and export exactly what you need.">
+<meta property="og:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, and narrow it down by corpus, book or century.">
 <meta property="og:image" content="https://marehmakom.org/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mareh Makom: explore a word or phrase across Jewish textual history">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mareh Makom · מראה מקום">
-<meta name="twitter:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, narrow it down by corpus, book or century, and export exactly what you need.">
+<meta name="twitter:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, and narrow it down by corpus, book or century.">
 <meta name="twitter:image" content="https://marehmakom.org/preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,8 +48,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 <body>
 
 <style>
-header{background:var(--band);color:#fff;padding-block:18px 26px}
-.top{display:grid;grid-template-columns:auto 3fr auto 1fr auto;align-items:center;gap:12px;margin-bottom:30px}
+header{background:var(--band);color:#fff;padding-block:18px 36px}
+.top{display:grid;grid-template-columns:auto 3fr auto 1fr auto;align-items:center;gap:12px;margin-bottom:38px}
 .top>.logo{grid-column:1}.topmid{grid-column:3}.top>.topr{grid-column:5}
 @media(max-width:560px){.top{grid-template-columns:auto auto;justify-content:space-between}.top>.logo{grid-column:1}.top>.topr{grid-column:2}.topmid{grid-column:1/-1;grid-row:2;justify-self:start}}
 .topmid #projBtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:42px;padding:8px 16px}
@@ -65,8 +65,8 @@ header{background:var(--band);color:#fff;padding-block:18px 26px}
 .badge img{height:54px;width:auto;border-radius:8px}
 @media(max-width:520px){.badge img{height:42px}}
 .top .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
-h1{font:700 clamp(30px,4.4vw,48px)/1.05 var(--he);margin:0 0 6px}
-.lede{margin:18px 0 30px;color:rgba(255,255,255,.82);max-width:72ch}
+h1{font:700 clamp(30px,4.4vw,48px)/1.08 var(--he);margin:12px 0 6px}
+.lede{margin:22px 0 40px;color:rgba(255,255,255,.86);max-width:60ch;font-size:clamp(18px,1.2vw + 12px,23px);line-height:1.55}
 @media(max-width:640px){.lede br{display:none}}
 form.q{display:flex;gap:8px;flex-wrap:wrap}
 form.q input{flex:1 1 320px;min-height:52px;padding:10px 16px;border-radius:12px;border:0;background:#fbf7ef;color:#2b2420;font-size:19px;color-scheme:light}
@@ -110,11 +110,11 @@ form.q .btn.vis:hover{filter:brightness(1.12)}
    <div class="topr"><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
     <h1>Explore a word or phrase<br>across Jewish textual history</h1>
-  <p class="lede">Count and chart every result, narrow it down by corpus, book or century,<br>and export exactly what you need.</p>
+  <p class="lede">Count and chart every result, <br>and narrow it down by corpus, book or century.</p>
   <form class="q" id="qform" role="search">
    <input id="q" type="search" autocomplete="off" placeholder="Search any word or phrase in 22 languages" aria-label="Search the Sefaria library">
-   <button class="btn pri" type="submit" id="goText">Textual Search</button>
-   <button class="btn vis" type="button" id="goVis">Visual Search</button>
+   <button class="btn pri" type="submit" id="goText">Find passages</button>
+   <button class="btn vis" type="button" id="goVis">See patterns</button>
   </form>
   <div class="modes" role="group" aria-label="Search mode">
    <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Search options</button>
@@ -475,7 +475,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 </style>
 <main class="wrap">
  <section aria-labelledby="rh" class="results">
-  <div class="sech"><h2 id="rh">Search results</h2>
+  <div class="sech"><h2 id="rh">Passages</h2>
    <div class="tools" id="rankBox">
     <label class="small" for="rank">Ranked by</label>
     <select id="rank">
@@ -1637,7 +1637,7 @@ function renderPick(){
 function renderConn(){
  const box=$('#lkBox');const has=!!(S.q&&(S.total||S.collected))&&!S.err;const vis=has&&!!S.vis;
  box.hidden=!vis;syncRunBar();
- $('#rh').textContent=S.vis&&S.q?'Visual search results':'Search results';
+ $('#rh').textContent=S.vis&&S.q?'Patterns':'Passages';
  $('#charts').hidden=!S.vis;$('#npick').hidden=!!S.vis;if(!S.vis)renderPick();
  $('#charts').classList.toggle('vis',!!S.vis);$('#tmBox').hidden=!S.vis;$('#dcC').hidden=$('#dcB').hidden=!!S.vis;if(S.vis&&S.buckets.length)requestAnimationFrame(drawTreemap);syncTg();renderUse();
  $('#nT').textContent=S.vis?'Where and when it appears':'Narrow these results';
@@ -1896,7 +1896,7 @@ async function saveMap(){
 }
 async function renderMaps(){
  const maps=(await IDB.all('maps')).sort((a,b)=>String(b.savedAt).localeCompare(String(a.savedAt)));
- $('#mapList').innerHTML=maps.length?maps.map(m=>`<div class="pj"><div><b dir="${dirOf(m.query)}">${esc(m.query)}</b><small>${esc(new Date(m.savedAt).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}))} · ${Number(m.passages).toLocaleString()} passages${m.sample?' (random sample)':''} · ${Number(m.conns).toLocaleString()} connections${m.settings&&m.settings.filters&&m.settings.filters.length?' · limited to '+esc(m.settings.filters.map(x=>x.split('/').pop()).join(', ')):''}</small></div><div class="pjb"><button class="btn pri" type="button" data-mo="${esc(m.id)}">Open map</button><button class="btn" type="button" data-md="${esc(m.id)}">Delete</button></div></div>`).join(''):'<p class="muted small" style="margin:6px 0">No saved maps yet. Each finished Visual Search is saved here, so you can reopen it instantly.</p>';
+ $('#mapList').innerHTML=maps.length?maps.map(m=>`<div class="pj"><div><b dir="${dirOf(m.query)}">${esc(m.query)}</b><small>${esc(new Date(m.savedAt).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}))} · ${Number(m.passages).toLocaleString()} passages${m.sample?' (random sample)':''} · ${Number(m.conns).toLocaleString()} connections${m.settings&&m.settings.filters&&m.settings.filters.length?' · limited to '+esc(m.settings.filters.map(x=>x.split('/').pop()).join(', ')):''}</small></div><div class="pjb"><button class="btn pri" type="button" data-mo="${esc(m.id)}">Open map</button><button class="btn" type="button" data-md="${esc(m.id)}">Delete</button></div></div>`).join(''):'<p class="muted small" style="margin:6px 0">No saved maps yet. Each finished connection map is saved here, so you can reopen it instantly.</p>';
 }
 async function openMap(id){
  const m=await IDB.get('maps',id);if(!m)return;const st=m.settings||{};
