@@ -1363,6 +1363,7 @@ function drawGem(){
  if(!words.length){$('#gemVals').innerHTML='';$('#gem').innerHTML='';GEM.cur=null;return}
  const vals=words.map(w=>gemVal(w,m)),v=vals.reduce((a,b)=>a+b,0),one=words.length===1?words[0]:null;
  $('#gemVals').innerHTML=`<div class="gvals" aria-label="Gematria values">${words.map((w,i)=>`${i?'<span class="gop">+</span>':''}<span class="gw"><b>${esc(w)}</b><em>${vals[i].toLocaleString()}</em></span>`).join('')}${one?'':`<span class="gop">=</span><span class="gt" dir="ltr">Total <em>${v.toLocaleString()}</em></span>`}</div>`;
+ if(!LZ.seen.has('gemCard')){GEM.wait=true;GEM.tok++;load('#gem','Loading the word list…');return}GEM.wait=false;
  const tok=++GEM.tok,head=`<h4 class="uh">${one?'Words':'Single words'} worth ${v.toLocaleString()} (${GSYS[m]}, ${GFORM[f].toLowerCase()})${GEM.v==='cloud'?', larger when used more':', most used first'}</h4>`;
  load('#gem','Loading the word list…');
  gemList(m,f,v).then(arr=>{if(tok!==GEM.tok)return;GEM.cur={m,f,v,arr};
@@ -1553,9 +1554,25 @@ async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;
 async function runUse(){
  if(!S.vis||!S.q||S.err||!S.total){renderUse();return}
  const key=useKey();if(U.key===key){renderUse();return}
- U.key=key;OPEN.clear();U.mapSel=-1;const tok=++U.tok;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={};
- renderUse();
- await Promise.all([(async()=>{await useStep('base',tok);await useStep('groups',tok);const taughtP=useStep('taught',tok);await useStep('sample',tok);useStep('clusters',tok);await taughtP;await useStep('themes',tok);if(S.buckets.length===1)await useStep('heat',tok)})(),useStep('books',tok)]);
+ U.key=key;OPEN.clear();U.mapSel=-1;U.tok++;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={};
+ LZ.seen.clear();renderUse();lzWatch();
+}
+/* load each card's data only when the card nears the screen and stays there briefly (not while scrolling past), two steps at a time */
+const LAZY={relCard:['base'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],clusterCard:['clusters'],gemCard:[]};
+const UDEPS={clusters:()=>['sample'],themes:()=>['sample','taught'],heat:()=>!S.collected&&S.total>2000?['sample']:[]};
+const LZ={seen:new Set(),run:{},tok:-1,act:0,q:[],io:null,t:{}};
+const uSlot=()=>new Promise(ok=>{if(LZ.act<2){LZ.act++;ok()}else LZ.q.push(ok)});
+const uFree=()=>{const n=LZ.q.shift();if(n)n();else LZ.act--};
+function need(k,tok){
+ if(tok!==U.tok)return Promise.resolve();if(LZ.tok!==tok){LZ.tok=tok;LZ.run={}}
+ if(!LZ.run[k])LZ.run[k]=(async()=>{await Promise.all((UDEPS[k]?UDEPS[k]():[]).map(x=>need(x,tok)));if(tok!==U.tok)return;await uSlot();try{if(tok===U.tok)await useStep(k,tok)}finally{uFree()}})();
+ return LZ.run[k];
+}
+function lzSee(id){if(LZ.seen.has(id)||!S.vis)return;LZ.seen.add(id);if(id==='gemCard'){if(GEM.wait)drawGem();return}(LAZY[id]||[]).forEach(k=>need(k,U.tok))}
+function lzWatch(){
+ if(!('IntersectionObserver' in window)){Object.keys(LAZY).forEach(lzSee);return}
+ if(!LZ.io)LZ.io=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;clearTimeout(LZ.t[id]);if(e.isIntersecting)LZ.t[id]=setTimeout(()=>lzSee(id),400)}),{rootMargin:'100% 0px'});
+ LZ.io.disconnect();Object.values(LZ.t).forEach(clearTimeout);LZ.t={};Object.keys(LAZY).forEach(id=>{const el=$('#'+id);if(el)LZ.io.observe(el)});
 }
 
 /* ---------- connections & visual search ---------- */
