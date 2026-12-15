@@ -79,18 +79,41 @@ form.q .btn.vis:hover{filter:brightness(1.12)}
 .modes button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff}
 .modes button[aria-expanded=true]{background:#fff;color:var(--band);border-color:#fff;font-weight:600}
 .modes .hint{color:rgba(255,255,255,.75);font-size:14px;margin-left:6px}
-#opts{margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+#opts{margin-top:14px;padding:6px 16px 16px;border-radius:12px;background:rgba(255,255,255,.1)}
 #opts[hidden]{display:none}
-#opts fieldset{border:0;margin:0;padding:0}
-#opts legend{font-weight:600;margin-bottom:4px}
-#opts label{display:flex;gap:8px;align-items:center;min-height:32px}
-#opts .combo{min-width:0}
-#opts .combo p{margin:0 0 6px;font-size:14px;line-height:1.45}
-#opts .combo ul{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:6px;font-size:14px}
-#opts .combo li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.advl{list-style:none;margin:0;padding:0}
+.advl li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.advk{font-weight:600;padding-top:7px}
+.advv{display:flex;flex-wrap:wrap;gap:2px 22px}
+#opts label{display:flex;gap:8px;align-items:center;min-height:36px}
+#opts label small{opacity:.75}
+.advhelp{padding-top:12px;font-size:14px;line-height:1.45}
+.advhelp h4{margin:6px 0 6px;font-size:15px}
+.advhelp p{margin:0 0 8px}
+.advx{margin:0 0 12px;display:grid;gap:8px}
+.advx div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 16px;align-items:center}
+.advx dt,.advx dd{margin:0}
+.advx .qex{min-width:10em}
+.advn{margin:0;padding-inline-start:18px;display:grid;gap:5px}
+@media(max-width:640px){.advl li,.advx div{grid-template-columns:minmax(0,1fr)}.advk{padding-top:0}.advv{flex-direction:column}.advx .qex{min-width:0}}
 .qex{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:4px 10px;min-height:36px;font:500 15px/1.2 var(--he);cursor:pointer;unicode-bidi:plaintext}
 .qex:hover{background:rgba(255,255,255,.22)}
 #sbCard{margin:0 0 16px}
+.uload{position:relative;display:flex;gap:12px;align-items:center;padding:16px 14px 18px;margin:6px 0;border-radius:10px;background:var(--soft);overflow:hidden;min-height:72px}
+.uload b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+.uload small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.uspin{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:3px solid color-mix(in srgb,var(--act) 25%,transparent);border-top-color:var(--act);animation:uspin .9s linear infinite}
+.uprog{position:absolute;left:0;bottom:0;height:3px;width:35%;background:var(--act);border-radius:3px;animation:uprog 1.6s ease-in-out infinite}
+@keyframes uspin{to{transform:rotate(360deg)}}
+@keyframes uprog{0%{left:-35%}100%{left:100%}}
+@media(prefers-reduced-motion:reduce){.uspin,.uprog{animation:none}.uprog{width:100%;opacity:.4}}
+.cfold{border:1px solid var(--line);background:none;color:var(--ui);border-radius:8px;min-height:32px;padding:3px 10px;font-size:13px;font-weight:600;cursor:pointer;margin-inline-start:auto}
+.cexp+.cfold,.cexp~.cfold{margin-inline-start:0}
+.cfold:hover{background:var(--soft)}
+.chart.folded{align-self:start;border-style:dashed;background:transparent;padding-bottom:10px}
+.chart.folded>:not(.cardh):not(.tlhead){display:none!important}
+.chart.folded .cardh>:not(h3):not(.cfold),.chart.folded .tlhead>:not(h3):not(.cfold){display:none!important}
+.chart.folded h3{color:var(--mute);margin:0}
 #sbCard .sbr{grid-template-columns:minmax(0,11em) minmax(0,1fr) auto}
 #sbCard .sbr em{white-space:nowrap}
 #sbCard .sbr em b{font-weight:600;font-family:var(--he);color:var(--ink)}
@@ -127,27 +150,37 @@ form.q .btn.vis:hover{filter:brightness(1.12)}
    <button class="btn vis" type="button" id="goVis">See patterns</button>
   </form>
   <div class="modes" role="group" aria-label="Search mode">
-   <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Search options</button>
+   <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Advanced search</button>
   </div>
   <div id="opts" hidden>
-   <fieldset><legend>Matching</legend>
-    <label><input type="radio" name="match" value="exact" id="mExact"> Exact as written</label>
-    <label><input type="radio" name="match" value="lemma" id="mLemma"> Ignore vowels, prefixes and spelling variants (Hebrew)</label>
-   </fieldset>
-   <fieldset><legend>Word order</legend>
-    <label><input type="radio" name="flow" value="order" id="fOrder"> As a phrase, in order</label>
-    <label><input type="radio" name="flow" value="near" id="fNear"> Nearby, any order</label>
-    <label>Within <input type="number" id="slop" min="1" max="30" value="10"> words</label>
-   </fieldset>
-   <fieldset class="combo"><legend>Combining words</legend>
-    <p>Type these into the search box. Tap an example to try it.</p>
-    <ul>
-     <li><button type="button" class="qex" data-qex="חסד AND אמת">חסד AND אמת</button> both words in the same passage, anywhere in it</li>
-     <li><button type="button" class="qex" data-qex="חסד NEAR/5 אמת">חסד NEAR/5 אמת</button> within 5 words of each other, in any order</li>
-     <li><button type="button" class="qex" data-qex="&quot;עושה חסד&quot;">"עושה חסד"</button> the exact phrase, in this order</li>
+   <ul class="advl">
+    <li><span class="advk" id="advM">Word forms</span><div class="advv" role="radiogroup" aria-labelledby="advM">
+     <label><input type="radio" name="match" value="exact" id="mExact"> Exact as written</label>
+     <label><input type="radio" name="match" value="lemma" id="mLemma"> <span>Also prefixes, vowels and spelling variants <small>(Hebrew)</small></span></label>
+    </div></li>
+    <li><span class="advk" id="advF">Where the words fall</span><div class="advv" role="radiogroup" aria-labelledby="advF">
+     <label><input type="radio" name="flow" value="order" id="fOrder"> Side by side, as a phrase</label>
+     <label><input type="radio" name="flow" value="near" id="fNear"> Within <input type="number" id="slop" min="1" max="30" value="10" aria-label="Number of words"> words, in any order</label>
+     <label><input type="radio" name="flow" value="any" id="fAny"> Anywhere in the same passage</label>
+    </div></li>
+   </ul>
+   <div class="advhelp">
+    <h4>Combining words in the search box</h4>
+    <p>You can also type these into the search box. They replace the “Where the words fall” setting for that search. Tap an example to try it.</p>
+    <dl class="advx">
+     <div><dt><button type="button" class="qex" data-qex="&quot;עושה חסד&quot;">"עושה חסד"</button></dt><dd><b>Quotes</b> find the exact phrase, word for word and in this order.</dd></div>
+     <div><dt><button type="button" class="qex" data-qex="חסד AND אמת">חסד AND אמת</button></dt><dd><b>AND</b> finds passages that have both words, anywhere in the passage.</dd></div>
+     <div><dt><button type="button" class="qex" data-qex="חסד NEAR/5 אמת">חסד NEAR/5 אמת</button></dt><dd><b>NEAR/5</b> finds the words within 5 words of each other, in any order. Use any number up to 50.</dd></div>
+    </dl>
+    <h4>Good to know</h4>
+    <ul class="advn">
+     <li>Write AND and NEAR in capitals, with one word on each side, up to four words. Use AND or NEAR in a search, not both. A phrase in quotes works on its own.</li>
+     <li>A <b>passage</b> is one Sefaria segment: a verse, a mishnah, a single comment or a few lines of Talmud. “The same passage” means that segment.</li>
+     <li>Every word follows the Word forms setting. With prefixes and variants on, חסד also finds בחסד and החסד, so counts run much higher: <bdi dir="rtl">חסד AND אמת</bdi> gives about 12,600 results that way and 2,471 exact.</li>
+     <li><b>Results</b> count each edition of a passage separately; the list below merges them into one passage.</li>
+     <li>Searches with AND or NEAR also list the books that use every word, even when the words never meet in one passage.</li>
     </ul>
-    <p class="small">Write AND and NEAR in capitals, with one word on each side. Searches with AND or NEAR also show which books use every word, even when the words never meet in one passage.</p>
-   </fieldset>
+   </div>
   </div>
   <details class="langs" id="langs">
    <summary>Learn more about supported languages here</summary>
@@ -713,8 +746,9 @@ const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long
 /* Sefaria API key: limited to marehmakom.org in Sefaria's Developer Settings, so it is safe in page code. Sent only to Sefaria over https. */
 const SEFARIA_KEY='sfr_cTyPwkv8fcjsZYa6RyENHOWGgqoUGMR0';let keyOff=false;
 const keyed=(u,h={})=>{try{const x=new URL(u);if(SEFARIA_KEY&&!keyOff&&x.protocol==='https:'&&/^(www\.)?sefaria\.org$/.test(x.hostname))h['x-api-key']=SEFARIA_KEY}catch(e){}return h};
+const LAT={v:0.8};
 async function api(path,body){
- const u=url(path);
+ const u=url(path),t0=performance.now();
  let r;
  const deep=body&&(+body.start||0)+(+body.size||0)>MAXR;
  for(let i=0;;i++){
@@ -727,6 +761,7 @@ async function api(path,body){
   await sleep(i?3000:1200);
  }
  if(!r.ok)throw new Error('HTTP '+r.status+' from '+u);
+ LAT.v=LAT.v*0.8+Math.min(6,(performance.now()-t0)/1000)*0.2;
  return r.json();
 }
 function netErr(e){
@@ -787,7 +822,7 @@ const multi=()=>{const k=QP().kind;return k==='and'||k==='near'};
 function settings(){
  const heb=HEB.test(S.q);let field='exact',slop=0;
  if(S.mode==='tolerant'){field=heb?'naive_lemmatizer':'exact';slop=10}
- else if(S.mode==='custom'){field=(S.match==='lemma'&&heb)?'naive_lemmatizer':'exact';slop=S.flow==='near'?Math.max(1,+S.slop||10):0}
+ else if(S.mode==='custom'){field=(S.match==='lemma'&&heb)?'naive_lemmatizer':'exact';slop=S.flow==='near'?Math.max(1,+S.slop||10):S.flow==='any'?WIDE:0}
  const P=QP();if(P.kind==='phrase')slop=0;else if(multi())slop=P.n;
  return{field,slop};
 }
@@ -884,7 +919,7 @@ function renderTimeline(){
 async function search(page=0,fromInput=false){
  if(fromInput||!S.q)S.q=$('#q').value.trim();if(!S.q)return;
  const req=++S.req;S.err=null;
- if(QP().bad){status(QP().bad+' See Search options for examples.');return}
+ if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
  if(page===0){trSearch();loadSB()}
  S.page=page;S.collected=null;S.stop=true;
  if(page===0){S.tl=null;S.cent=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.win=null;C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;U.tok++;U.key='';U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={}}
@@ -910,7 +945,7 @@ function shareHash(){
 function applyHash(h){
  const p=new URLSearchParams(h);const q=p.get('q')||'';if(!q)return '';
  const mode=p.get('mode');S.mode=['exact','tolerant','custom'].includes(mode)?mode:'tolerant';store.set('mode',S.mode);
- if(S.mode==='custom'){const m=p.get('match'),f=p.get('flow'),w=+p.get('within');if(m==='exact'||m==='lemma'){S.match=m;store.set('match',m)}if(f==='order'||f==='near'){S.flow=f;store.set('flow',f)}if(w>=1&&w<=30){S.slop=w;store.set('slop',w)}}
+ if(S.mode==='custom'){const m=p.get('match'),f=p.get('flow'),w=+p.get('within');if(m==='exact'||m==='lemma'){S.match=m;store.set('match',m)}if(f==='order'||f==='near'||f==='any'){S.flow=f;store.set('flow',f)}if(w>=1&&w<=30){S.slop=w;store.set('slop',w)}}
  const inn=p.get('in');S.filters=inn?inn.split('|').filter(Boolean).slice(0,40):[];store.set('filters',S.filters);
  const so=p.get('sort');S.rank=['date','dateRev','score'].includes(so)?so:'date';store.set('rank2',S.rank);
  S.vis=p.get('view')==='visual';
@@ -922,7 +957,7 @@ function methodSummary(){
  const P=QP();
  if(P.kind==='and')return`${match}, with ${listW(P.terms)} anywhere in the same passage (AND)`;
  if(P.kind==='near')return`${match}, with ${listW(P.terms)} within ${P.n} words of each other, in any order (NEAR/${P.n})`;
- const order=slop?`with the words within ${slop} words of each other, in any order`:'as a phrase, in order';
+ const order=slop>=WIDE?'with the words anywhere in the same passage, in any order':slop?`with the words within ${slop} words of each other, in any order`:'as a phrase, in order';
  return P.terms.join(' ').split(/\s+/).length>1?`${match}, ${order}`:match;
 }
 
@@ -975,7 +1010,7 @@ function render(){
  if(S.err){list.innerHTML=`<li class="empty err">${esc(S.err.msg)}<button type="button" class="btn" id="retryBtn">Try again</button></li>`}
  else if(!S.q){list.innerHTML='<li class="empty">Enter a word or phrase to search the library.</li>'}
  else if(!rows.length&&S.cent!==null&&!col&&!tagView&&!S.centRows&&S.years.length){list.innerHTML='<li class="empty">Loading every passage from '+esc(S.cent==='u'?'undated works':centLabel(S.cent))+'…</li>'}
- else if(!rows.length){list.innerHTML='<li class="empty">'+(tagView?'Nothing tagged here yet. Tag passages with the buttons under each result.':S.tf!=='all'||S.cent!==null?'No passages here match the current tag or century filter.':'No passages on this page match. Try Search options to ignore vowels and prefixes, a different spelling, or a wider corpus.')+'</li>'}
+ else if(!rows.length){list.innerHTML='<li class="empty">'+(tagView?'Nothing tagged here yet. Tag passages with the buttons under each result.':S.tf!=='all'||S.cent!==null?'No passages here match the current tag or century filter.':'No passages on this page match. Try Advanced search to ignore vowels and prefixes, a different spelling, or a wider corpus.')+'</li>'}
  else if(S.view==='kwic')list.innerHTML=rows.map((r,i)=>{const k=kwic(r);const d=dirOf(r.frag);const t=tagOf(r.ref);
   return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${esc(r.ref)}${famTag(r)}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button></li>`}).join('');
  else list.innerHTML=rows.map((r,i)=>{const p=r.path.split('/');p.pop();const fd=dirOf(r.frag);const t=tagOf(r.ref);const n=noteOf(r.ref);
@@ -1305,7 +1340,27 @@ function analyze(rows){
 }
 /* drawing */
 const uw=id=>Math.max(280,Math.round($(id).clientWidth||600));
-const load=(id,msg)=>{$(id).innerHTML=`<p class="muted small">${esc(msg||'Loading…')}</p>`};
+/* loading state: what is loading and about how long it will take, from the requests each step makes and how fast Sefaria has been answering */
+const BOXSTEP={'#rel':'base','#stream':'groups','#first':'groups','#books':'books','#map':'books','#phrases':'sample','#near':'sample','#forms':'sample','#themes':'themes','#taught':'taught','#clusters':'clusters','#heat':'heat','#gem':'gem','#sb':'sb'};
+function stepSecs(k,seen=new Set()){
+ if(seen.has(k))return 0;seen.add(k);const a=LAT.v,R=n=>Math.ceil(n)*a,dep=x=>stepSecs(x,seen);
+ const done={sample:!!U.an,taught:!!U.taught}; const D=x=>done[x]?0:dep(x);
+ switch(k){
+  case'base':return R(1);
+  case'groups':{const n=topGroups().length;return R(Math.min(8,n)/2)+R(Math.max(0,Math.min(30,n)-8)/3)}
+  case'books':{const ts=[...new Set([...S.buckets].sort((x,y)=>y.doc_count-x.doc_count).slice(0,60).map(b=>b.key.split('/').pop()))];return R(ts.filter(t=>{const x=U.binfo[t];return!x||Date.now()-x.at>30*864e5}).length/3)}
+  case'sample':return S.collected?0:S.total<=1000?R(S.total/250):R(12)+1;
+  case'taught':return R(1)+R(5);
+  case'themes':return D('sample')+D('taught')+R(17)+R(5);
+  case'clusters':return D('sample')+4;
+  case'heat':return(!S.collected&&S.total>2000?D('sample'):0)+(S.collected?0:S.total<=2000?R(S.total/250):0)+R(1);
+  case'sb':return R(1);
+  default:return R(1);
+ }
+}
+const aboutSecs=s=>s<4?'A few seconds':s<55?`About ${Math.max(5,Math.round(s/5)*5)} seconds`:`About ${Math.max(1,Math.round(s/60))} minute${Math.round(s/60)>1?'s':''}`;
+const load=(id,msg)=>{const k=BOXSTEP[id];let sub='';if(k){const s=stepSecs(k);const queued=k!=='sb'&&k!=='gem'&&S.vis&&!(LZ.tok===U.tok&&LZ.run[k]);sub=queued?`Starts when you scroll here · ${aboutSecs(s).toLowerCase()}`:aboutSecs(s)}
+ $(id).innerHTML=`<div class="uload" role="status"><span class="uspin" aria-hidden="true"></span><div><b>${esc(msg||'Loading…')}</b>${sub?`<small>${esc(sub)}</small>`:''}</div><i class="uprog" aria-hidden="true"></i></div>`};
 function drawRel(){
  const box='#rel';if(U.err.base){$(box).innerHTML=uErr('base');return}
  if(!baseWord()){$('#relNote').textContent='';$(box).innerHTML='<p class="muted small">Available for searches in Hebrew, Aramaic or English.</p>';return}
@@ -1631,18 +1686,18 @@ async function runUse(){
  U.key=key;OPEN.clear();U.mapSel=-1;U.tok++;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={};
  LZ.seen.clear();renderUse();lzWatch();
 }
-/* load each card's data only when the card nears the screen and stays there briefly (not while scrolling past), two steps at a time */
+/* load each card's data only when the card nears the screen and stays there briefly (not while scrolling past), three steps at a time */
 const LAZY={relCard:['base'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],clusterCard:['clusters'],gemCard:[]};
 const UDEPS={clusters:()=>['sample'],themes:()=>['sample','taught'],heat:()=>!S.collected&&S.total>2000?['sample']:[]};
 const LZ={seen:new Set(),run:{},tok:-1,act:0,q:[],io:null,t:{}};
-const uSlot=()=>new Promise(ok=>{if(LZ.act<2){LZ.act++;ok()}else LZ.q.push(ok)});
+const uSlot=()=>new Promise(ok=>{if(LZ.act<3){LZ.act++;ok()}else LZ.q.push(ok)});
 const uFree=()=>{const n=LZ.q.shift();if(n)n();else LZ.act--};
 function need(k,tok){
  if(tok!==U.tok)return Promise.resolve();if(LZ.tok!==tok){LZ.tok=tok;LZ.run={}}
- if(!LZ.run[k])LZ.run[k]=(async()=>{await Promise.all((UDEPS[k]?UDEPS[k]():[]).map(x=>need(x,tok)));if(tok!==U.tok)return;await uSlot();try{if(tok===U.tok)await useStep(k,tok)}finally{uFree()}})();
+ if(!LZ.run[k])LZ.run[k]=(async()=>{await Promise.all((UDEPS[k]?UDEPS[k]():[]).map(x=>need(x,tok)));if(tok!==U.tok)return;await uSlot();try{if(tok===U.tok){USTEPS[k][2]();await useStep(k,tok)}}finally{uFree()}})();
  return LZ.run[k];
 }
-function lzSee(id){if(LZ.seen.has(id)||!S.vis)return;LZ.seen.add(id);if(id==='gemCard'){if(GEM.wait)drawGem();return}(LAZY[id]||[]).forEach(k=>need(k,U.tok))}
+function lzSee(id){if(LZ.seen.has(id)||!S.vis||FOLD.has(id))return;LZ.seen.add(id);if(id==='gemCard'){if(GEM.wait)drawGem();return}(LAZY[id]||[]).forEach(k=>need(k,U.tok))}
 function lzWatch(){
  if(!('IntersectionObserver' in window)){Object.keys(LAZY).forEach(lzSee);return}
  if(!LZ.io)LZ.io=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;clearTimeout(LZ.t[id]);if(e.isIntersecting)LZ.t[id]=setTimeout(()=>lzSee(id),400)}),{rootMargin:'100% 0px'});
@@ -2212,7 +2267,7 @@ const CEXP={
  citedCard:{name:'most-cited',body:['#cited'],csv:()=>C.citedList?[[C.view&&C.view.books?'Book':'Passage','Year','Times cited'],...C.citedList.map(x=>[x.r.ref,rowYear(x.r)??'',x.n])]:null}
 };
 function anCsv(key,lab){const A=U.an;if(!A)return null;const rows=[[lab,'Period','Passages in sample']];[...A[key]].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).forEach(([w,c])=>rows.push([w,'All periods',c]));A.byEra.forEach((E,i)=>{if(E.n<15)return;[...E[key]].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,25).forEach(([w,c])=>rows.push([w,ERAS[i].n,c]))});return rows}
-function settingsText(){const s=settings();return(s.field==='naive_lemmatizer'?'ignoring vowels and prefixes':'exact as written')+', '+(QP().kind==='and'?'every word in the same passage':s.slop?`words within ${s.slop} of each other`:'as a phrase')}
+function settingsText(){const s=settings();return(s.field==='naive_lemmatizer'?'ignoring vowels and prefixes':'exact as written')+', '+(QP().kind==='and'||s.slop>=WIDE?'every word in the same passage':s.slop?`words within ${s.slop} of each other`:'as a phrase')}
 function citeLines(){const where=S.filters.length?'within '+S.filters.map(f=>f.split('/').join(' › ')).join('; '):'across the whole Sefaria library';
  return[`Search “${S.q}” ${where}, ${settingsText()} · ${S.total.toLocaleString()} results`,`Mareh Makom · ${location.origin+location.pathname} · Data: Sefaria (sefaria.org) · ${today()}`]}
 function wrapText(t,max){const out=[];let line='';String(t).split(/\s+/).forEach(w=>{if((line+' '+w).trim().length>max&&line){out.push(line);line=w}else line=(line+' '+w).trim()});if(line)out.push(line);return out}
@@ -2228,7 +2283,7 @@ function inlineClone(svg){const clone=svg.cloneNode(true),src=svg.querySelectorA
  src.forEach((el,i)=>{const cs=getComputedStyle(el);props.forEach(p=>dst[i].style.setProperty(p,cs.getPropertyValue(p)))});clone.querySelectorAll('.brush,.hit,title').forEach(x=>x.remove());clone.removeAttribute('class');return clone}
 function domToSvg(root,ox,oy){let out='';const ns='http://www.w3.org/2000/svg';
  const box=(r)=>({x:r.left-ox,y:r.top-oy,w:r.width,h:r.height});
- const walk=n=>{if(n.nodeType===1){const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||n.matches('details.cexp,.more7,[data-retry]'))return;
+ const walk=n=>{if(n.nodeType===1){const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||n.matches('details.cexp,.more7,[data-retry],.cfold'))return;
    if(n.tagName.toLowerCase()==='svg'){const r=box(n.getBoundingClientRect());if(!r.w||!r.h)return;const c=inlineClone(n);const vb=n.viewBox&&n.viewBox.baseVal;c.setAttribute('x',r.x);c.setAttribute('y',r.y);c.setAttribute('width',r.w);c.setAttribute('height',r.h);if(vb&&vb.width)c.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.width} ${vb.height}`);c.setAttribute('preserveAspectRatio','xMidYMid meet');out+=new XMLSerializer().serializeToString(c).replace(/ xmlns="[^"]*"/,'');return}
    const r=box(n.getBoundingClientRect());const op=+cs.opacity;
    if(r.w>0&&r.h>0){const bg=cs.backgroundColor,rad=parseFloat(cs.borderTopLeftRadius)||0,bw=parseFloat(cs.borderTopWidth)||0,bc=cs.borderTopColor;
@@ -2277,6 +2332,17 @@ function addCardExports(){Object.keys(CEXP).forEach(id=>{const card=$('#'+id);if
  let h=card.querySelector('.cardh,.tlhead');if(!h){const h3=card.querySelector('h3');h=document.createElement('div');h.className='cardh';h3.replaceWith(h);h.append(h3)}
  h.insertAdjacentHTML('beforeend',`<details class="exp cexp"><summary class="btn sm" aria-label="Export this chart">Export ▾</summary><div class="menu"><div class="cxmode" role="group" aria-label="Image colors"><span>Image colors</span><span class="seg2 sm"><button type="button" data-cxm="light" aria-pressed="${store.get('cxMode','light')!=='dark'}">Light</button><button type="button" data-cxm="dark" aria-pressed="${store.get('cxMode','light')==='dark'}">Dark</button></span></div><button type="button" data-cx="png" data-card="${id}">Image (PNG)<small>For slides and documents</small></button><button type="button" data-cx="svg" data-card="${id}">SVG<small>Sharp at any size, for papers</small></button><button type="button" data-cx="csv" data-card="${id}">Data (CSV)<small>The numbers behind this chart</small></button></div></details>`)})}
 addCardExports();
+/* hide or show any chart; the choice is kept in this browser */
+const FOLD=new Set(store.get('fold',[])||[]);
+function foldCards(){return[...document.querySelectorAll('#charts>.chart[id],#useGrid>.chart[id],#lkBox .chart[id],#sbCard')]}
+function addFolds(){foldCards().forEach(card=>{if(card.querySelector('.cfold'))return;
+ let h=card.querySelector('.cardh,.tlhead');if(!h){const h3=card.querySelector('h3');if(!h3)return;h=document.createElement('div');h.className='cardh';h3.replaceWith(h);h.append(h3)}
+ h.insertAdjacentHTML('beforeend',`<button type="button" class="cfold" data-fold="${card.id}"></button>`);syncFold(card)})}
+function syncFold(card){const f=FOLD.has(card.id),b=card.querySelector('.cfold');card.classList.toggle('folded',f);if(b){b.textContent=f?'Show':'Hide';b.setAttribute('aria-expanded',String(!f));const t=(card.querySelector('h3')||{}).textContent||'this chart';b.setAttribute('aria-label',(f?'Show ':'Hide ')+t)}}
+addFolds();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;const id=b.dataset.fold,card=$('#'+id);
+ if(FOLD.has(id))FOLD.delete(id);else FOLD.add(id);store.set('fold',[...FOLD]);syncFold(card);track('chart-fold',{chart:TR_CARDS[id]||id,hidden:FOLD.has(id)});
+ if(!FOLD.has(id)){lzSee(id);if(S.vis&&!$('#useBox').hidden){drawTreemap();renderUse()}if(C.view&&!$('#lkOut').hidden){C.drawn='';drawConn()}}});
 document.addEventListener('click',e=>{const m=e.target.closest('[data-cxm]');if(m){store.set('cxMode',m.dataset.cxm);document.querySelectorAll('[data-cxm]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cxm===m.dataset.cxm));return}
  const b=e.target.closest('[data-cx]');if(b){const d=b.closest('details');if(d)d.open=false;const id=b.dataset.card;if(b.dataset.cx==='csv')cardCsv(id);else cardImage(id,b.dataset.cx);return}
  document.querySelectorAll('details.cexp[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
