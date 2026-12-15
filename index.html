@@ -45,7 +45,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="landing">
 
 <style>
 header{background:var(--band);color:#fff;padding-block:18px 36px}
@@ -143,7 +143,7 @@ form.q .btn.vis:hover{filter:brightness(1.12)}
    <div class="topr"><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
     <h1>Explore a word or phrase<br>across Jewish textual history</h1>
-  <p class="lede">Count and chart every result, <br>and narrow it down by corpus, book or century.</p>
+  <p class="lede">Count and chart every result, and <br>narrow it down by corpus, book or century.</p>
   <form class="q" id="qform" role="search">
    <input id="q" type="search" autocomplete="off" placeholder="Search any word or phrase in 22 languages" aria-label="Search the Sefaria library">
    <button class="btn pri" type="submit" id="goText">Find passages</button>
@@ -667,6 +667,13 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 
 <style>
 footer{border-top:1px solid var(--line);padding-block:18px;font-size:14px;color:var(--mute)}
+/* before the first search: only the indigo band and the footer, no empty Passages section */
+body.landing{background:var(--band);display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+body.landing header{flex:1 0 auto}
+body.landing main.wrap{display:none}
+body.landing footer{border-top-color:rgba(255,255,255,.16);color:rgba(255,255,255,.72)}
+@media(min-width:900px){body.landing header{padding-block:28px 80px}body.landing h1{margin-top:clamp(56px,9vh,110px);margin-bottom:28px}body.landing .lede{margin:0 0 56px}body.landing form.q{gap:12px}body.landing .modes{margin-top:22px}body.landing .langs{margin-top:26px}}
+#charts.vis #firstCard.folded{contain:none}
 .linkbtn{border:0;background:none;padding:0;color:inherit;text-decoration:underline;font-size:inherit;cursor:pointer;min-height:24px}
 dialog{border:0;border-radius:16px;padding:22px;max-width:min(520px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(20,14,8,.55)}
@@ -988,6 +995,7 @@ function kwic(r){
  return{pre:pre.length>70?'…'+pre.slice(-70):pre,key:key.length>60?key.slice(0,60)+'…':key,post:post.length>70?post.slice(0,70)+'…':post};
 }
 function render(){
+ document.body.classList.toggle('landing',!S.q);
  const cnt=$('#count');cnt.textContent=S.q?S.total.toLocaleString()+' results':'';
  if(S.q&&S.filters.length){const sm=document.createElement('small');sm.textContent='in '+S.filters.map(f=>f.split('/').pop()).join(', ');cnt.append(sm)}
  $('#countNote').textContent=S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Each result is one segment in one version; the list merges versions of the same passage.'):'';
