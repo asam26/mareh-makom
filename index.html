@@ -114,6 +114,26 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
 .advv{display:flex;flex-wrap:wrap;gap:2px 22px}
 #opts label{display:flex;gap:8px;align-items:center;min-height:36px}
 #opts label small{opacity:.75}
+.modes #scopeBtn b{font-weight:600}
+.modes .sx{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:4px 6px 4px 14px;border-radius:999px;background:#fff;color:var(--band);font-weight:600;font-size:15px}
+.modes .sx button{min-height:0;width:28px;height:28px;padding:0;border:0;border-radius:999px;background:rgba(0,0,0,.08);color:inherit;font-size:16px;line-height:1}
+#rg{max-width:680px;margin-top:14px;padding:14px 16px 16px;border-radius:12px;background:rgba(255,255,255,.1)}
+#rg[hidden],#scopeNote[hidden]{display:none}
+#rgIn{width:100%;min-height:46px;padding:8px 14px;border-radius:10px;border:0;background:#fbf7ef;color:#2b2420;font-size:17px;box-sizing:border-box;color-scheme:light}
+#rgList{list-style:none;margin:8px 0 0;padding:0;border-radius:10px;overflow:hidden;background:#fbf7ef}
+#rgList:empty{display:none}
+#rgList li{border-top:1px solid #e6dccb}#rgList li:first-child{border-top:0}
+#rgList button{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%;min-height:44px;padding:9px 14px;border:0;background:transparent;color:#2b2420;text-align:left;font:inherit;cursor:pointer}
+#rgList button:hover,#rgList li.act button{background:#efe4d0}
+#rgList b{font-weight:600}#rgList .he1{font-family:var(--he);font-size:18px}#rgList .x{color:#7a6a5c}
+#rgList small{color:#7a6a5c;font-size:13px;text-align:right;flex:none;max-width:45%}
+#rg h5{margin:14px 0 6px;font-size:14px;font-weight:600;opacity:.85}
+#rg .qk{display:flex;flex-wrap:wrap;gap:6px}
+#rg .qk button{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-size:14px}
+#rg .qk button:hover{background:rgba(255,255,255,.12)}
+#rg p{margin:8px 0 0;font-size:14px;opacity:.85}
+.qnote{margin:10px 0 0;font-size:15px;color:#fff;opacity:.92}
+.qnote button{border:0;padding:0;background:none;color:#fff;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .advhelp{padding-top:12px;font-size:14px;line-height:1.45}
 .advhelp h4{margin:6px 0 6px;font-size:15px}
 .advhelp p{margin:0 0 8px}
@@ -176,8 +196,17 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
    <button class="btn pri" type="submit" id="goText">Find passages</button>
    <button class="btn vis" type="button" id="goVis">See patterns</button>
   </form>
-  <div class="modes" role="group" aria-label="Search mode">
+  <div class="modes" role="group" aria-label="Search options">
+   <span id="scopeChips" style="display:contents"></span><button type="button" id="scopeBtn" aria-expanded="false" aria-controls="rg">Search in: <b>whole library</b> ▾</button>
    <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Advanced search</button>
+  </div>
+  <p class="qnote" id="scopeNote" hidden aria-live="polite"></p>
+  <div id="rg" hidden>
+   <input id="rgIn" dir="auto" type="search" autocomplete="off" spellcheck="false" placeholder="A book, a section or a century" aria-label="Search in a book, a section or a century" aria-controls="rgList">
+   <ul id="rgList" role="listbox" aria-label="Matches"></ul>
+   <h5>Or pick a corpus</h5>
+   <div class="qk"><button type="button" data-rgp="Tanakh">Tanakh</button><button type="button" data-rgp="Mishnah">Mishnah</button><button type="button" data-rgp="Talmud">Talmud</button><button type="button" data-rgp="Midrash">Midrash</button><button type="button" data-rgp="Halakhah">Halakhah</button><button type="button" data-rgp="Kabbalah">Kabbalah</button><button type="button" data-rgp="Chasidut">Chasidut</button></div>
+   <p id="rgHelp">Type a book, a section such as Talmud or Rashi, or a century such as 12th century. Hebrew titles work too.</p>
   </div>
   <div id="opts" hidden>
    <ul class="advl">
@@ -200,6 +229,7 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
      <div><dt><button type="button" class="qex" data-qex="חסד NEAR/5 אמת">חסד NEAR/5 אמת</button></dt><dd><b>NEAR/5</b> finds the words within 5 words of each other, in any order. Use any number up to 50.</dd></div>
      <div><dt><button type="button" class="qex" data-qex="חסד OR רחמים">חסד OR רחמים</button></dt><dd><b>OR</b> finds passages that have either word, or both. Up to three words.</dd></div>
      <div><dt><button type="button" class="qex" data-qex="חסד NOT אמת">חסד NOT אמת</button></dt><dd><b>NOT</b> finds passages with the first word that don’t have the second anywhere in the passage.</dd></div>
+     <div><dt><button type="button" class="qex" data-qex="חסד IN Talmud">חסד IN Talmud</button></dt><dd><b>IN</b> searches only one book, a section such as Talmud or Rashi, or a century, such as <bdi>IN 12th century</bdi>. It works with everything above, and shows up as a chip under the search box.</dd></div>
     </dl>
     <h4>Good to know</h4>
     <ul class="advn">
@@ -769,7 +799,7 @@ const PART=9500;
 const CPAGE=250;
 const TAGS={rel:'Relevant',tan:'Tangential',irr:'Irrelevant'};
 const store={get(k,d){try{const v=localStorage.getItem('sfs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sfs.'+k,JSON.stringify(v))}catch(e){}}};
-const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),rank:(r=>r==='order'?'date':r)(store.get('rank2','date')),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:null,req:0,err:null,centRows:null,centBusy:0,years:[],more:{c:false,b:false},capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
+const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),rank:(r=>r==='order'?'date':r)(store.get('rank2','date')),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:(c=>c==='u'||Number.isInteger(c)&&c>=-35&&c<=21?c:null)(store.get('cent',null)),req:0,err:null,centRows:null,centBusy:0,years:[],more:{c:false,b:false},capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
 
 const norm=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/[֑-ׇ]/g,'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
 const fragHtml=f=>esc(String(f||'').replace(/<(?!\/?b>)[^>]*>/g,'')).replace(/&lt;b&gt;/g,'<mark>').replace(/&lt;\/b&gt;/g,'</mark>');
@@ -1032,11 +1062,12 @@ function busy(on){['#goText','#goVis'].forEach(id=>{const b=$(id);if(!b)return;c
  else if(!me&&b.classList.contains('busy')){b.classList.remove('busy');b.removeAttribute('aria-busy');b.textContent=b.dataset.label;b.style.minWidth=''}})}
 async function search(page=0,fromInput=false){
  if(fromInput||!S.q)S.q=$('#q').value.trim();if(!S.q)return;
+ if(inSplit(S.q)){const r=await scopeFromQ(S.q);if(!r)return;S.q=r}else if(fromInput)scopeMsg('');
  const req=++S.req;S.err=null;
  if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
  if(page===0){trSearch();loadSB()}
  S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
- if(page===0){S.tl=null;S.cent=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.win=null;C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={}}}
+ if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.win=null;C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={}}}
  try{history.replaceState(null,'',shareHash())}catch(e){}
  busy(page===0);$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
  try{
@@ -1046,6 +1077,7 @@ async function search(page=0,fromInput=false){
   if(page===0)S.combo=d.combo||null;
   if(page===0){S.years=d.years||[];const sum=S.buckets.reduce((a,b)=>a+b.doc_count,0);S.capped=d.capped;S.total=d.capped?Math.max(d.total,sum):d.total;S.cinfo=null}
   busy(false);$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();autoTimeline();
+  if(page===0&&S.cent!==null&&S.years.length&&!S.collected)loadCentury(S.cent);
   if(S.vis&&page===0){visPlan();runUse()}
  }catch(e){if(req!==S.req)return;busy(false);S.err={msg:netErr(e),retry:()=>search(page)};$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render()}
 }
@@ -1053,6 +1085,7 @@ function shareHash(){
  const p=new URLSearchParams({q:S.q});
  if(!(S.match==='lemma'&&S.flow==='near'&&+S.slop===10)){p.set('mode','custom');p.set('match',S.match);p.set('flow',S.flow);if(S.flow==='near')p.set('within',S.slop)}
  if(S.filters.length)p.set('in',S.filters.join('|'));
+ if(S.cent!==null)p.set('c',S.cent);
  if(S.rank!=='date')p.set('sort',S.rank);
  if(S.vis)p.set('view','visual');
  return '#'+p;
@@ -1062,6 +1095,7 @@ function applyHash(h){
  const mode=p.get('mode');S.mode=['exact','tolerant','custom'].includes(mode)?mode:'tolerant';store.set('mode',S.mode);
  if(S.mode==='custom'){const m=p.get('match'),f=p.get('flow'),w=+p.get('within');if(m==='exact'||m==='lemma'){S.match=m;store.set('match',m)}if(f==='order'||f==='near'||f==='any'){S.flow=f;store.set('flow',f)}if(w>=1&&w<=30){S.slop=w;store.set('slop',w)}}
  const inn=p.get('in');S.filters=inn?inn.split('|').filter(Boolean).slice(0,40):[];store.set('filters',S.filters);
+ const cc=p.get('c');S.cent=cc==='u'?'u':cc!==null&&/^-?\d{1,2}$/.test(cc)&&+cc>=-35&&+cc<=21?+cc:null;
  const so=p.get('sort');S.rank=['date','dateRev','score'].includes(so)?so:'date';store.set('rank2',S.rank);
  S.vis=p.get('view')==='visual';
  return q;
@@ -2446,6 +2480,62 @@ async function showAbout(){
  }catch(e){box.textContent='No catalogue details found for '+title+'.'}
 }
 
+/* ---------- search in a book, section or century ---------- */
+const PL={p:null,items:null};
+const nrm=t=>String(t||'').normalize('NFD').replace(/[̀-֑ͯ-ׇ]/g,'').toLowerCase().replace(/[’'"`״׳‘“”.,;:()\-–_/]+/g,' ').replace(/\s+/g,' ').trim();
+function loadPlaces(){return PL.p||(PL.p=fetch('data/places.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{const cats=j.cats||[],it=[];
+ const ctx=p=>{const a=p.split('/');return a.slice(Math.max(0,a.length-2)).join(' › ')};
+ cats.forEach(([p,he,n])=>{const a=p.split('/'),t=a.pop();it.push({k:p,t,he:he||'',c:a.length?ctx(a.join('/')):'Corpus',n:+n||0,cat:1,a:nrm(t),b:nrm(he)})});
+ (j.books||[]).forEach(([t,he,ci])=>{const c=cats[ci];if(!c)return;it.push({k:c[0]+'/'+t,t,he:he||'',c:ctx(c[0]),n:0,cat:0,a:nrm(t),b:nrm(he)})});
+ return PL.items=it}).catch(()=>{PL.p=null;return null}))}
+function centOpts(q){q=nrm(q).replace(/\b(the|ce|c e)\b/g,' ').replace(/\s+/g,' ').trim();const out=[],add=k=>{if(k>=-35&&k<=20&&!out.includes(k))out.push(k)};let m;
+ if((m=q.match(/^(\d{1,2})\s*(?:st|nd|rd|th)?(?:\s*(?:century|cent|c))?(\s*bce?)?$/))){const n=+m[1];if(n>0){if(m[2])add(-n);else{add(n-1);if(/^\d{1,2}$/.test(q)&&n<=20)add(n)}}}
+ else if((m=q.match(/^(\d{1,2})00\s*s?(\s*bce?)?$/))){const n=+m[1];add(m[2]?-(n+1):n)}
+ return out.map(k=>({k,cent:1,t:centLabel(k).replace(/ c\. CE$/,' century').replace(/ c\. BCE$/,' century BCE'),x:k>=0?`(${k*100}s)`:'',c:'Century'}))}
+function scoreIt(it,q){let best=0;for(const s of[it.a,it.b]){if(!s)continue;const v=s===q?100:s.startsWith(q)?80:(' '+s).includes(' '+q)?60:q.length>2&&s.includes(q)?40:0;if(v>best)best=v}return best}
+function placeMatches(raw,max=7){const q=nrm(raw);if(!q)return[];const cents=centOpts(raw);if(!PL.items||q.length<2&&!HEB.test(q))return cents.slice(0,max);
+ const hits=[];for(const it of PL.items){const v=scoreIt(it,q);if(v)hits.push([v,it])}
+ hits.sort((x,y)=>y[0]-x[0]||y[1].cat-x[1].cat||y[1].n-x[1].n||x[1].t.length-y[1].t.length||x[1].k.split('/').length-y[1].k.split('/').length);
+ return[...cents,...hits.map(h=>Object.assign({sc:h[0]},h[1]))].slice(0,max)}
+function lev(a,b){if(Math.abs(a.length-b.length)>3)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
+function nearest(raw){const q=nrm(raw);let best=null,bd=Math.max(2,Math.floor(q.length/4))+1;for(const it of PL.items||[]){for(const s of[it.a,it.b]){if(!s)continue;const d=lev(q,s);if(d<bd){bd=d;best=it}}}return best}
+const inSplit=q=>{const m=String(q).match(/^(.*?)\s+IN\s+(.+)$/);return m&&m[1].trim()?{q:m[1].trim(),w:m[2].trim()}:null};
+function setScope(it,run=true,only=false){
+ if(it.cent){S.cent=it.k;S.cpage=0;S.centRows=null;S.centBusy++;render();renderTimeline();if(run&&S.q&&S.years.length&&!S.collected)loadCentury(S.cent);track('scope-century');return}
+ track('scope-place',{cat:it.cat?1:0});
+ if(only){S.filters=[it.k];store.set('filters',S.filters);chips()}else if(run)addFilter(it.k);else if(!S.filters.includes(it.k)){S.filters=S.filters.filter(f=>!(it.k.startsWith(f+'/')||f.startsWith(it.k+'/')));S.filters.push(it.k);store.set('filters',S.filters);chips()}}
+function scopeMsg(html){const n=$('#scopeNote');n.innerHTML=html||'';n.hidden=!html}
+async function scopeFromQ(q){const sp=inSplit(q);const cents=centOpts(sp.w);
+ let it=cents.length&&/^\d/.test(sp.w)?cents[0]:null;
+ if(!it){scopeMsg('Looking up “'+esc(sp.w)+'”…');await loadPlaces();if(!PL.items){scopeMsg('The list of books didn’t load. Check your connection and try again.');return null}
+  const m=placeMatches(sp.w,1)[0];if(m&&(m.cent||m.sc>=80))it=m;
+  else{const n=nearest(sp.w);scopeMsg('No book or section is called “'+esc(sp.w)+'”.'+(n?' Did you mean <button type="button" id="scopeFix" data-k="'+esc(n.k)+'">'+esc(n.t)+'</button>?':' Tap Search in to look one up.'));
+   if(n)PL.fix={q:sp.q,it:n};return null}}
+ scopeMsg('');$('#q').value=sp.q;$('#q').dir=HEB.test(sp.q)?'rtl':'ltr';setScope(it,false,true);return sp.q}
+function rScope(){const box=$('#scopeChips');if(!box)return;
+ const ch=S.filters.map((f,i)=>`<span class="sx">In: ${esc(f.split('/').pop())}<button type="button" data-nx="${i}" aria-label="Stop searching only in ${esc(f.split('/').pop())}" title="${esc(f.split('/').join(' › '))}">×</button></span>`);
+ if(S.cent!==null)ch.push(`<span class="sx">${esc(S.cent==='u'?'Undated works':centLabel(S.cent).replace(/ c\. CE$/,' century').replace(/ c\. BCE$/,' century BCE'))}<button type="button" data-nc="1" aria-label="Remove the century">×</button></span>`);
+ box.innerHTML=ch.join('');const b=$('#scopeBtn');b.innerHTML=ch.length?'+ Add':'Search in: <b>whole library</b> ▾';b.setAttribute('aria-label',ch.length?'Add a book, section or century':'Search in the whole library. Choose a book, section or century')}
+function rgList(){const v=$('#rgIn').value,ms=placeMatches(v),he=HEB.test(v);PL.ms=ms;PL.act=0;
+ $('#rgList').innerHTML=ms.map((m,i)=>`<li role="option" id="rgo${i}" aria-selected="${i===0}"${i===0?' class="act"':''}><button type="button" tabindex="-1" data-rgi="${i}"${he?' dir="rtl" style="text-align:right"':''}><span>${he&&m.he?`<b dir="rtl" lang="he" class="he1">${esc(m.he)}</b> <bdi class="x" dir="ltr">${esc(m.t)}</bdi>`:`<b>${esc(m.t)}</b>`}${m.x?` <span class="x">${esc(m.x)}</span>`:''}${m.cat&&m.n>1?` <span class="x">(${m.n.toLocaleString()} books)</span>`:''}</span><small><bdi dir="ltr">${esc(m.c)}</bdi></small></button></li>`).join('');
+ $('#rgIn').setAttribute('aria-activedescendant',ms.length?'rgo0':'');
+ $('#rgHelp').textContent=v.trim()&&!ms.length?(PL.items?'Nothing matches “'+v.trim()+'”. Try a shorter name, or the Hebrew title.':'Loading the list of books…'):'Type a book, a section such as Talmud or Rashi, or a century such as 12th century. Hebrew titles work too.'}
+function rgPick(m){if(!m)return;rgClose();$('#rgIn').value='';setScope(m,true)}
+function rgClose(){$('#rg').hidden=true;$('#scopeBtn').setAttribute('aria-expanded','false')}
+$('#scopeBtn').addEventListener('click',()=>{const o=$('#rg');o.hidden=!o.hidden;$('#scopeBtn').setAttribute('aria-expanded',String(!o.hidden));if(!o.hidden){scopeMsg('');$('#rgIn').focus();loadPlaces().then(()=>{if(!$('#rg').hidden)rgList()})}});
+$('#scopeBtn').addEventListener('pointerenter',()=>loadPlaces(),{once:true});
+$('#rgIn').addEventListener('input',rgList);
+$('#rgIn').addEventListener('keydown',e=>{const n=(PL.ms||[]).length;
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){if(!n)return;e.preventDefault();PL.act=(PL.act+(e.key==='ArrowDown'?1:n-1))%n;document.querySelectorAll('#rgList li').forEach((li,i)=>{li.classList.toggle('act',i===PL.act);li.setAttribute('aria-selected',String(i===PL.act))});$('#rgIn').setAttribute('aria-activedescendant','rgo'+PL.act)}
+ else if(e.key==='Enter'){e.preventDefault();if(n)rgPick(PL.ms[PL.act||0])}
+ else if(e.key==='Escape'){rgClose();$('#scopeBtn').focus()}});
+$('#rg').addEventListener('click',e=>{const b=e.target.closest('[data-rgi]');if(b){rgPick(PL.ms[+b.dataset.rgi]);return}
+ const q=e.target.closest('[data-rgp]');if(q){rgPick({k:q.dataset.rgp,t:q.dataset.rgp,cat:1})}});
+$('#scopeChips').addEventListener('click',e=>{const x=e.target.closest('[data-nx]'),c=e.target.closest('[data-nc]');
+ if(x){const f=S.filters[+x.dataset.nx];if(f)toggleFilter(f)}
+ else if(c){S.cent=null;S.centRows=null;S.centBusy++;S.cpage=0;$('#list').classList.remove('loading');render();renderTimeline()}});
+rScope();
+$('#scopeNote').addEventListener('click',e=>{if(e.target.id==='scopeFix'&&PL.fix){const f=PL.fix;PL.fix=null;scopeMsg('');$('#q').value=f.q;$('#q').dir=HEB.test(f.q)?'rtl':'ltr';setScope(f.it,false,true);search(0,true)}});
 /* ---------- corpus ---------- */
 function chips(){renderNarrow()}
 function addFilter(p){if(!S.filters.includes(p)){S.filters=S.filters.filter(f=>!(p.startsWith(f+'/')||f.startsWith(p+'/')));S.filters.push(p);store.set('filters',S.filters);chips();if(S.q)search(0)}}
@@ -2453,6 +2543,7 @@ function toggleFilter(p){if(S.filters.includes(p)){const parent=p.includes('/')?
 function renderNarrow(){
  const parts=S.filters.map((f,i)=>`<span class="nchip">${esc(f.split('/').join(' › '))}<button type="button" data-nx="${i}" aria-label="Remove ${esc(f)}">×</button></span>`);
  if(S.cent!==null)parts.push(`<span class="nchip">${esc(S.cent==='u'?'Undated passages':centLabel(S.cent))}<button type="button" data-nc="1" aria-label="Remove century">×</button></span>`);
+ store.set('cent',S.cent);rScope();
  $('#narrow').innerHTML=parts.length?`<span class="nl">Showing only:</span>${parts.join('')}<button type="button" class="nclear" data-nall="1">Clear all</button>`:'';
 }
 async function loadToc(){

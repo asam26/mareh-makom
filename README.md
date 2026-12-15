@@ -10,6 +10,7 @@ Explore a word or phrase across Jewish textual history. Mareh Makom is a single-
 
 - **Advanced search:** by default a search ignores vowels and prefixes, allows spelling variants and finds the words nearby in any order; Advanced search (below the search box) switches to exact matching, an exact phrase, a different word distance, or anywhere in the same passage, and explains how to combine words and what counts as a passage
 - **Combining words:** put a phrase in quotes to find it exactly, join words with AND to find them anywhere in the same passage, with NEAR/5 (any number) to find them within that many words of each other, with OR (up to three words) to find any of them, or with NOT to leave out passages that also have a second word. Sefaria has no Boolean search, so OR and NOT counts are worked out exactly from Sefaria's counts for each word and for the passages that share them, and the lists are merged or filtered in the browser. Searches with AND or NEAR also list the books that use every word, even when the words never meet in one passage, with each word's count; click a book to narrow to it. Advanced search explains each with examples you can tap
+- **Search in a book, section or century:** the Search in button next to Advanced search looks up any book or section of the library (English or Hebrew titles) or a century, and shows seven matches. Typing `IN` works too, as in `חסד IN Talmud` or `חסד IN 12th century`, and suggests the closest name when one is misspelled. Books and sections are limited by Sefaria itself; a century goes by each book's date, like the century timeline, so undated books drop out. The choices show as chips by the search box and stay until removed
 - **22 languages:** the full library in its original Hebrew and Aramaic, plus Sefaria's translations in 21 languages, with a clickable list of the works covered in each
 - **Every result, counted:** the true total even past Sefaria's 10,000-result limit per query
 - **Narrow the results:** find a book, choose a corpus, book or century from menus, or (in See patterns) click any block or column of the charts; a century loads every passage from that century
@@ -45,6 +46,7 @@ No build step and no server: every search goes straight from the visitor's brows
 | `preview.png` | Image shown when the link is shared |
 | `sefaria-badge-white.png` | Sefaria's "Powered by Sefaria" badge |
 | `fonts/` | Frank Ruhl Libre (Latin, Latin Extended, Hebrew) and Public Sans (Latin, Latin Extended) as WOFF2, with their Open Font License files |
+| `data/places.json` | Every book and section of Sefaria's library (6,606 books, 1,263 sections) with Hebrew titles, built from the same `schemas/` folder, for Search in |
 | `data/catalog.json` | Composition dates and places for every book in Sefaria's library (6,606), built from the `schemas/` folder of Sefaria's export, so the book and map cards need no lookups |
 | `data/gematria/` | Word counts for the gematria card: `meta.json` (source, date, thresholds, totals and which file holds each value) and one folder per counting system and form, split by value |
 
