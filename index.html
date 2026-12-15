@@ -330,7 +330,7 @@ button.ubar{cursor:pointer}button.ubar:hover span{text-decoration:underline}
 .cw:nth-child(3n){color:var(--act)}.cw:nth-child(3n+1){color:var(--ink)}
 .tbar small{color:var(--mute);margin-inline-start:6px;font-family:var(--he)}
 a.ubar{text-decoration:none;color:inherit}a.ubar:hover span{text-decoration:underline}
-.clsvg circle{stroke:var(--card);stroke-width:.8;cursor:pointer;fill-opacity:.85}.clsvg circle:hover{stroke:var(--ink);stroke-width:1.5}
+.clsvg circle{stroke:var(--card);stroke-width:.6;cursor:pointer;fill-opacity:.72}.clsvg circle.dim{fill-opacity:.12;stroke-opacity:.3}.lgb{display:inline-flex;align-items:center;gap:0;min-height:30px;padding:2px 9px;border:1px solid transparent;border-radius:999px;background:none;color:inherit;font:inherit;cursor:pointer}.lgb small{margin-inline-start:5px;opacity:.75}.lgb:hover{border-color:var(--line)}.lgb[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600}#clLegend .lgb{text-decoration:none!important;opacity:1!important}#clLegend:has(.lgb[aria-pressed=true]) .lgb[aria-pressed=false]{opacity:.55!important}.clsvg circle:hover{stroke:var(--ink);stroke-width:1.5}
 .clsvg text{font-size:13px;fill:var(--ink);font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
 .heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(20px,1fr));gap:3px}
 .hc{aspect-ratio:1;border:1px solid var(--line);border-radius:3px;background:var(--card);padding:0;position:relative;cursor:pointer;min-width:0}
@@ -616,7 +616,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 .pj.cur{background:var(--soft)}
 .pjempty{padding:24px 4px;color:var(--mute)}
 </style>
-<footer><div class="wrap"><button type="button" id="connBtn" class="linkbtn">Connection settings</button> · Mareh Makom is an independent research tool, not affiliated with or endorsed by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button></div></footer>
+<footer><div class="wrap"><button type="button" id="connBtn" class="linkbtn">Connection settings</button> · Mareh Makom is an independent research tool, not affiliated with or endorsed by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button><br>© 2026 Seven Species LLC. Mareh Makom™ is a project of Seven Species.</div></footer>
 
 <dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
  <form method="dialog">
@@ -1443,18 +1443,28 @@ function drawClusters(){
  const K=U.clusters;if(K.few){$(box).innerHTML=`<p class="muted small">Not enough passages with surrounding words to cluster (${K.n}). Try a broader search.</p>`;$('#clLegend').innerHTML='';return}
  const W=uw(box),H=W<600?320:420,m=14;const xs=K.pts.map(p=>p.x),ys=K.pts.map(p=>p.y);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
  const X=x=>m+(x-x0)/((x1-x0)||1)*(W-2*m),Y=y=>m+(y-y0)/((y1-y0)||1)*(H-2*m);
- const byEra=U.cc==='era',groups=topGroups().map(g=>g[0]),col=corpusColors(groups);
- const ecol=i=>i<0?'var(--k10)':`var(--k${[0,1,2,3,4,5,6,7][i]})`;
+ const byEra=U.cc==='era',col=corpusColors(topGroups().map(g=>g[0]));
+ const gOf=p=>{if(byEra){const e=eraIdx(rowYear(p.r));return e<0?'Undated':ERAS[e].n}return corpusOf(p.r)};
+ const cnt=new Map();K.pts.forEach(p=>{const g=gOf(p);cnt.set(g,(cnt.get(g)||0)+1)});
+ let keys=[...cnt].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);if(byEra)keys=[...ERAS.map(e=>e.n),'Undated'].filter(k=>cnt.has(k));
+ const TOP=byEra?keys.filter(k=>k!=='Undated'):keys.filter(k=>k!=='Other').slice(0,7),topSet=new Set(TOP),slot=new Map(),used=new Set();
+ if(byEra)TOP.forEach(k=>{const i=ERAS.findIndex(e=>e.n===k);slot.set(k,i);used.add(i)});
+ else{TOP.forEach(k=>{const m=String(col(k)).match(/--k(\d+)/),i=m?+m[1]:10;if(i<10&&!used.has(i)){slot.set(k,i);used.add(i)}});
+  let f=0;TOP.forEach(k=>{if(slot.has(k))return;while(used.has(f))f++;slot.set(k,f);used.add(f)})}
+ const grp=p=>{const g=gOf(p);return topSet.has(g)?g:(byEra?'Undated':'Other')},gcol=g=>slot.has(g)?`var(--k${slot.get(g)})`:'var(--k10)';
+ const legend=[...TOP,...[byEra?'Undated':'Other'].filter(o=>K.pts.some(p=>grp(p)===o))],gN=new Map();K.pts.forEach(p=>{const g=grp(p);gN.set(g,(gN.get(g)||0)+1)});
+ if(U.clSel&&!legend.includes(U.clSel))U.clSel=null;const sel=U.clSel;
  U.clRows=K.pts.map(p=>p.r);
- let out='';K.pts.forEach((p,i)=>{const e=eraIdx(rowYear(p.r));out+=`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="3.6" fill="${byEra?ecol(e):col(corpusOf(p.r))}" data-ci="${i}"><title>${esc(p.r.ref)} · ${esc(yLabel(rowYear(p.r)))} · ${esc(String(p.r.frag||'').replace(/<[^>]+>/g,'').slice(0,90))}</title></circle>`});
+ const order=K.pts.map((p,i)=>i);if(sel)order.sort((a,b)=>(grp(K.pts[a])===sel)-(grp(K.pts[b])===sel));
+ let out='';order.forEach(i=>{const p=K.pts[i],g=grp(p),dim=sel&&g!==sel;out+=`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${sel&&!dim?3.8:3.2}" fill="${gcol(g)}"${dim?' class="dim"':''} data-ci="${i}"><title>${esc(p.r.ref)} · ${esc(yLabel(rowYear(p.r)))} · ${esc(String(p.r.frag||'').replace(/<[^>]+>/g,'').slice(0,90))}</title></circle>`});
  const placed=[];K.labels.forEach((l,c)=>{if(!l.words.length||l.n<8)return;
   let best=null,bd=1e18;K.pts.forEach(p=>{if(p.c!==c)return;const d=(p.x-K.cent[c][0])**2+(p.y-K.cent[c][1])**2;if(d<bd){bd=d;best=p}});if(!best)return;
   const txt=l.words.join(' · '),tw=txt.length*7.2+8;let cx=Math.min(Math.max(X(best.x),tw/2+4),W-tw/2-4),cy=Y(best.y)-10;if(cy<16)cy=Y(best.y)+22;
   for(let t=0;t<12&&placed.some(q=>Math.abs(q.x-cx)<(q.w+tw)/2&&Math.abs(q.y-cy)<17);t++)cy+=cy<H/2?18:-18;
   cy=Math.min(Math.max(cy,16),H-6);placed.push({x:cx,y:cy,w:tw});out+=`<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle">${esc(txt)}</text>`});
  $(box).innerHTML=`<svg class="usvg clsvg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Passages arranged by the words around the match">${out}</svg>`;
- $('#clLegend').innerHTML=byEra?ERAS.map((e,i)=>`<span><i style="background:${ecol(i)}"></i>${esc(e.n)}</span>`).join(''):[...new Set(K.pts.map(p=>corpusOf(p.r)))].map(k=>`<span><i style="background:${col(k)}"></i>${esc(k)}</span>`).join('');
- $('#clNote').textContent=`${K.n.toLocaleString()} sampled passages, placed so that passages with similar words around the match sit near each other (word counts reduced to two dimensions with UMAP). The labels name each group’s most distinctive nearby words. Positions are approximate, and long or repetitive passages can skew them. Click a dot to open the passage.`;
+ $('#clLegend').innerHTML=legend.map(g=>`<button type="button" class="lgb" data-clk="${esc(g)}" aria-pressed="${g===sel}" title="${g===sel?'Show all':'Highlight '+esc(g)}"><i style="background:${gcol(g)}"></i>${esc(g)} <small>${gN.get(g)||0}</small></button>`).join('');
+ $('#clNote').textContent=`${K.n.toLocaleString()} sampled passages, placed so that passages with similar words around the match sit near each other (word counts reduced to two dimensions with UMAP). The labels name each group’s most distinctive nearby words; tap a name in the legend to highlight its passages. Positions are approximate, and long or repetitive passages can skew them. Click a dot to open the passage.`;
 }
 /* chapter heat strip for a single book */
 async function loadHeat(live){
@@ -2260,7 +2270,8 @@ $('#vElseBtn').addEventListener('click',()=>toggleElse());
 document.addEventListener('click',e=>{const t=e.target.closest('[data-tg]');if(!t)return;U.tg=t.dataset.tg;store.set('tg',U.tg);syncTg();renderTimeline();drawRel();drawStream()});
 function useClick(e){
  const rt=e.target.closest('[data-retry]');if(rt){const k=rt.dataset.retry;({base:()=>U.base=null,groups:()=>U.groups=null,books:()=>U.books=null,sample:()=>U.an=null,themes:()=>U.themes=null,taught:()=>U.taught=null,clusters:()=>U.clusters=null,heat:()=>U.heat=null})[k]();delete U.err[k];USTEPS[k][2]();useStep(k,U.tok);return}
- const cc=e.target.closest('[data-cc]');if(cc){U.cc=cc.dataset.cc;document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===U.cc));drawClusters();return}
+ const clk=e.target.closest('[data-clk]');if(clk){U.clSel=U.clSel===clk.dataset.clk?null:clk.dataset.clk;drawClusters();return}
+ const cc=e.target.closest('[data-cc]');if(cc){U.cc=cc.dataset.cc;U.clSel=null;document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===U.cc));drawClusters();return}
  const ti=e.target.closest('[data-ti]');if(ti){const r=U.taughtRows&&U.taughtRows[+ti.dataset.ti];if(r)openRef(r);return}
  const ci=e.target.closest('[data-ci]');if(ci){const r=U.clRows&&U.clRows[+ci.dataset.ci];if(r)openRef(r);return}
  const hi=e.target.closest('[data-hi]');if(hi){const r=U.heatFirst&&U.heatFirst[+hi.dataset.hi];if(r)openRef(r);return}

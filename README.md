@@ -42,6 +42,12 @@ No build step and no server: every search goes straight from the visitor's brows
 | `preview.png` | Image shown when the link is shared |
 | `sefaria-badge-white.png` | Sefaria's "Powered by Sefaria" badge |
 
+## License, name and credits
+
+The code is released under the MIT License (see `LICENSE`), © 2026 Seven Species LLC. The license covers the code only: the name Mareh Makom™ and the מ logo are not licensed for reuse.
+
+Texts, translations and search results come from Sefaria, and each passage keeps the license of its version. The site also uses [umap-js](https://github.com/PAIR-code/umap-js) (MIT) for usage clusters, map outlines from [world-atlas](https://github.com/topojson/world-atlas) (ISC, from Natural Earth's public-domain data), and the fonts Frank Ruhl Libre and Public Sans (SIL Open Font License).
+
 ## About
 
 An independent project, not affiliated with or endorsed by Sefaria. Each text keeps the license of its version on Sefaria.
