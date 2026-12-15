@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mareh Makom · powered by Sefaria</title>
-<meta name="description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, and narrow it down by corpus, book or century.">
+<meta name="description" content="Explore a word or phrase across Jewish textual history. Count and chart every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#26344f">
@@ -12,14 +12,14 @@
 <meta property="og:site_name" content="Mareh Makom">
 <meta property="og:url" content="https://marehmakom.org/">
 <meta property="og:title" content="Mareh Makom · מראה מקום">
-<meta property="og:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, and narrow it down by corpus, book or century.">
+<meta property="og:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
 <meta property="og:image" content="https://marehmakom.org/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Mareh Makom: explore a word or phrase across Jewish textual history">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mareh Makom · מראה מקום">
-<meta name="twitter:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result, and narrow it down by corpus, book or century.">
+<meta name="twitter:description" content="Explore a word or phrase across Jewish textual history. Count and chart every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
 <meta name="twitter:image" content="https://marehmakom.org/preview.png">
 <link rel="preconnect" href="https://www.sefaria.org" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,13 +68,27 @@ header{background:var(--band);color:#fff;padding-block:18px 36px}
 .top .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 h1{font:700 clamp(30px,4.4vw,48px)/1.08 var(--he);margin:12px 0 6px}
 .lede{margin:22px 0 40px;color:rgba(255,255,255,.86);max-width:60ch;font-size:clamp(18px,1.2vw + 12px,23px);line-height:1.55}
-@media(max-width:640px){.lede br{display:none}}
 form.q{display:flex;gap:8px;flex-wrap:wrap}
 form.q input{flex:1 1 320px;min-height:52px;padding:10px 16px;border-radius:12px;border:0;background:#fbf7ef;color:#2b2420;font-size:19px;color-scheme:light}
 form.q input:lang(he),form.q input[dir=rtl]{font-family:var(--he);font-size:21px}
 form.q .btn{min-height:52px;padding-inline:22px}
 form.q .btn.vis{background:var(--vis);border-color:var(--vis);color:var(--visfg);font-weight:600}
 form.q .btn.vis:hover{filter:brightness(1.12)}
+.fullrun{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--mute)}
+.fullrun[hidden]{display:none}
+.fullrun .frinfo,.fullrun .frrun{flex:1 1 180px;line-height:1.4}
+.fullrun .btn{min-height:36px;padding:4px 12px;font-size:13.5px;border-color:var(--vis);color:var(--vis);font-weight:600;background:transparent}
+.fullrun .btn.go{background:var(--vis);color:var(--visfg)}
+.fullrun .btn.plain{border-color:var(--line);color:var(--ink);font-weight:400}
+.fullrun .btn:disabled{opacity:.45}
+.fullrun.ask{display:block;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink)}
+.fullrun.ask p{margin:0 0 8px;line-height:1.45}
+.fullrun.ask .frsub{font-size:12.5px;color:var(--mute)}
+.fullrun.ask .row{display:flex;gap:8px;flex-wrap:wrap}
+.fullrun .frbar{flex:1 1 100%;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
+.fullrun .frbar i{display:block;height:100%;background:var(--vis);border-radius:3px;transition:width .4s}
+.fullrun .tag{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--ink);font-weight:600;font-size:12.5px}
+.fullrun .tag.ok::before{content:"✓";color:var(--grn)}
 sup.tm{font-size:.62em;vertical-align:super;line-height:0;margin-left:.08em}
 form.q .btn.busy{position:relative;overflow:hidden;cursor:progress;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 20%,rgba(255,255,255,.28) 50%,transparent 80%);transform:translateX(-100%);animation:bsweep 1.2s ease-in-out infinite}
@@ -151,7 +165,7 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
    <div class="topr"><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
     <h1>Explore a word or phrase<br>across Jewish textual history</h1>
-  <p class="lede">Count and chart every result, and <br>narrow it down by corpus, book or century.</p>
+  <p class="lede">Count and chart every result.<br>Narrow them by corpus, book or century.<br>Tag, annotate and export what you need.</p>
   <form class="q" id="qform" role="search">
    <input id="q" type="search" autocomplete="off" placeholder="Search any word or phrase in 22 languages" aria-label="Search the Sefaria library">
    <button class="btn pri" type="submit" id="goText">Find passages</button>
@@ -699,7 +713,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 .pj.cur{background:var(--soft)}
 .pjempty{padding:24px 4px;color:var(--mute)}
 </style>
-<footer><div class="wrap"><button type="button" id="connBtn" class="linkbtn">Connection settings</button> · Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
+<footer><div class="wrap">Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
 
 <dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
  <form method="dialog">
@@ -897,6 +911,7 @@ async function lookupDates(){
  for(const t of need){
   if(S.tlStop)break;
   i++;$('#tlMsg').textContent=`Looking up composition dates for undated books: ${i} of ${need.length}…`;
+  if(i===1)await loadCat();{const c=catInfo(t);if(c){S.dates[t]=c.d.length?c.d[0]:null;continue}}
   try{const d=await api('/api/v2/raw/index/'+encodeURIComponent(t.replace(/ /g,'_')));
    const c=Array.isArray(d.compDate)?d.compDate:[d.compDate];S.dates[t]=validYear(c.find(x=>validYear(x)!==null))}
   catch(e){if(e instanceof TypeError){fail++;break}if(/HTTP 404/.test(e.message))S.dates[t]=null;else fail++}
@@ -1077,7 +1092,7 @@ function planJobs(){
  return jobs;
 }
 const estMin=n=>Math.max(1,Math.round(Math.ceil(n/CPAGE)*1.1/60));
-async function collect(){
+async function collect(o={}){
  if(S.busy){S.stop=true;return}
  const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR,over:true}]):[{f:S.filters,c:S.total}];
  S.busy=true;S.stop=false;render();
@@ -1087,24 +1102,26 @@ async function collect(){
    const job=jobs[n],lim=Math.min(job.c,MAXR);let start=0,jobGot=0;
    if(job.c>MAXR)over+=job.c-MAXR;
    while(start<lim&&!S.stop){
-    {const m=jobs.length>1?`Collecting part ${n+1} of ${jobs.length}… ${seen.size.toLocaleString()} of ${S.total.toLocaleString()} results so far`:`Collecting… ${seen.size.toLocaleString()} of ${Math.min(S.total,MAXR).toLocaleString()} results`;status(m);$('#collectMsg').textContent=m;if(C.pipe)progress(C.step+m)}
+    {const m=jobs.length>1?`Collecting part ${n+1} of ${jobs.length}… ${seen.size.toLocaleString()} of ${S.total.toLocaleString()} results so far`:`Collecting… ${seen.size.toLocaleString()} of ${Math.min(S.total,MAXR).toLocaleString()} results`;if(!o.full){status(m);$('#collectMsg').textContent=m}if(C.pipe)progress(C.step+m)}
     const d=parse(await api('/api/search-wrapper',body(start,CPAGE,job.f,true)));
     if(!d.rows.length)break;
-    d.rows.forEach(r=>{merge(map,r);seen.add(r.ref+'\u0001'+r.ver)});jobGot+=d.rows.length;start+=CPAGE;
+    d.rows.forEach(r=>{merge(map,r);seen.add(r.ref+'\u0001'+r.ver)});jobGot+=d.rows.length;start+=CPAGE;if(o.prog)o.prog(seen.size);
     if(start<lim||n<jobs.length-1)await sleep(400);
    }
    if(jobGot<lim&&!S.stop)short+=lim-jobGot;
   }
  }catch(e){failed=netErr(e)}
  got=seen.size;
+ if(o.full&&(S.stop||failed)){const st=S.stop;S.busy=false;S.stop=false;render();return{ok:false,failed:!!failed&&!st,got}}
  if(map.size){S.collected=[...map.values()];S.cpage=0}
  S.cinfo={parts:jobs.length,hits:got,expected:S.total,over,stopped:S.stop,failed:!!failed};
  const pct=S.total?Math.min(100,got/S.total*100):100;
- status(failed?failed+` Kept the ${got.toLocaleString()} results collected before the error.`:
+ if(!o.full)status(failed?failed+` Kept the ${got.toLocaleString()} results collected before the error.`:
   S.stop?`Stopped at ${got.toLocaleString()} of ${S.total.toLocaleString()} results.`:
   `Collected ${got.toLocaleString()} of ${S.total.toLocaleString()} results (${pct>=99.95?'100':pct.toFixed(1)}%)${jobs.length>1?` in ${jobs.length} parts, split by corpus to pass Sefaria’s 10,000-result limit`:''}.`+(over?` ${over.toLocaleString()} results in a single book over 10,000 could not be reached.`:''));
  S.busy=false;S.stop=false;
  render();autoTimeline();
+ return{ok:!failed,got};
 }
 function listBase(){
  const tagView=['any','rel','tan','irr'].includes(S.tf),pr=curProj();
@@ -1316,14 +1333,18 @@ async function loadGroups(live){
  return out;
 }
 async function loadBooks(live){
- const books=[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count).slice(0,60);
- const need=[...new Set(books.map(b=>b.key.split('/').pop()))].filter(t=>{const x=U.binfo[t];return!x||Date.now()-x.at>30*864e5});
+ await loadCat();
+ const sorted=[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count),books=U.allBooks?sorted:sorted.slice(0,60);
+ const titles=[...new Set(books.map(b=>b.key.split('/').pop()))];
+ titles.forEach(t=>{const c=catInfo(t);if(c){U.binfo[t]=c;if(c.d.length&&S.dates[t]==null)S.dates[t]=c.d[0]}});
+ const need=U.allBooks?[]:titles.filter(t=>{const x=U.binfo[t];return!x||(!x.cat&&Date.now()-x.at>30*864e5)});
  let i=0,n=0;
- const w=async()=>{while(i<need.length&&live()){const t=need[i++];try{const d=await api('/api/v2/raw/index/'+encodeURIComponent(t.replace(/ /g,'_')));const c=(Array.isArray(d.compDate)?d.compDate:[d.compDate]).map(validYear).filter(x=>x!=null);U.binfo[t]={d:c,p:d.compPlace||'',at:Date.now()};if(c.length&&S.dates[t]==null)S.dates[t]=c[0]}catch(e){if(e instanceof TypeError)throw e;U.binfo[t]={d:[],p:'',at:Date.now()}}if(++n%10===0)store.set('binfo',U.binfo)}};
- await Promise.all([w(),w(),w()]);store.set('binfo',U.binfo);
+ const w=async()=>{while(i<need.length&&live()){const t=need[i++];try{const d=await api('/api/v2/raw/index/'+encodeURIComponent(t.replace(/ /g,'_')));const c=(Array.isArray(d.compDate)?d.compDate:[d.compDate]).map(validYear).filter(x=>x!=null);U.binfo[t]={d:c,p:d.compPlace||'',at:Date.now()};if(c.length&&S.dates[t]==null)S.dates[t]=c[0]}catch(e){if(e instanceof TypeError)throw e;U.binfo[t]={d:[],p:'',at:Date.now()}}if(++n%10===0)saveBinfo()}};
+ await Promise.all([w(),w(),w()]);saveBinfo();
  U.books=books;
 }
 async function loadSample(live){
+ await frRestore();if(frFull())return FR.rows.slice();
  if(S.collected){const a=[...S.collected];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,1500)}
  const map=new Map();
  if(S.total<=1000){for(let s=0;s<S.total&&live();s+=250){const d=parse(await api('/api/search-wrapper',body(s,250,undefined,true)));d.rows.forEach(r=>merge(map,r))}return[...map.values()]}
@@ -1368,7 +1389,7 @@ function stepSecs(k,seen=new Set()){
  switch(k){
   case'base':return R(1);
   case'groups':{const n=topGroups().length;return R(Math.min(8,n)/2)+R(Math.max(0,Math.min(30,n)-8)/3)}
-  case'books':{const ts=[...new Set([...S.buckets].sort((x,y)=>y.doc_count-x.doc_count).slice(0,60).map(b=>b.key.split('/').pop()))];return R(ts.filter(t=>{const x=U.binfo[t];return!x||Date.now()-x.at>30*864e5}).length/3)}
+  case'books':{if(U.allBooks)return 1;const ts=[...new Set([...S.buckets].sort((x,y)=>y.doc_count-x.doc_count).slice(0,60).map(b=>b.key.split('/').pop()))];return R(ts.filter(t=>{const x=U.binfo[t];return!catInfo(t)&&(!x||Date.now()-x.at>30*864e5)}).length/3)}
   case'sample':return S.collected?0:S.total<=1000?R(S.total/250):R(12)+1;
   case'taught':return R(1)+R(5);
   case'themes':return D('sample')+D('taught')+R(17)+R(5);
@@ -1452,7 +1473,7 @@ function drawBooks(){
  const H=y+22;let ax='';ticks.forEach(t=>{const x=X(t);ax+=`<line class="tick" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="0" y2="${y}"/><text class="tl" x="${x.toFixed(1)}" y="${H-6}" text-anchor="middle">${t<0?(-t)+' BCE':t===0?'0':t}</text>`});
  $(box).innerHTML=`<svg class="usvg books" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="When the books that use the word were written">${ax}${lanes}${out}</svg>`;
  const cov=items.reduce((a,b)=>a+b.n,0)/Math.max(1,S.buckets.reduce((a,b)=>a+b.doc_count,0))*100;
- $('#booksNote').textContent=`The ${items.length} books with the most results, each drawn across the years Sefaria gives for its composition; darker bars have more results. Together they hold ${Math.round(cov)}% of all results.${nodate?` ${nodate} more have no recorded date.`:''} Click a book to narrow to it.`;
+ $('#booksNote').textContent=`${U.allBooks?`All ${items.length} dated books with results,`:`The ${items.length} books with the most results,`} each drawn across the years Sefaria gives for its composition; darker bars have more results. Together they hold ${Math.round(cov)}% of all results.${nodate?` ${nodate} more have no recorded date.`:''} Click a book to narrow to it.`;
 }
 function drawMap(){
  const box='#map';if(U.err.books){$(box).innerHTML=uErr('books');return}
@@ -1473,7 +1494,7 @@ function drawMap(){
  if(sp){const bs=[...sp.books].sort((a,b)=>b.n-a.n),bm=bs[0].n;
   inf.innerHTML=`<div class="mih"><b>${esc([...sp.names].slice(0,3).join(' · '))}</b><button type="button" class="mx" data-mclose aria-label="Close">×</button></div><p class="small">${bs.length} of the books with the most results ${bs.length===1?'was':'were'} written here${sel>=0?' in this period':''}, with ${sp.n.toLocaleString()} results between them.</p><h4 class="uh">Books with the most results</h4>`+cap('mapb'+U.mapSel+':'+U.mapEra,bs.map(b=>`<button type="button" class="ubar" data-mbook="${esc(b.path)}" title="${esc(b.t)}${b.yr!=null?' · '+esc(yLabel(b.yr)):''} · click to narrow to this book"><span>${esc(b.t)}</span><i style="width:${Math.max(3,b.n/bm*100).toFixed(1)}%"></i><em>${b.n.toLocaleString()}</em></button>`))+`<p class="small muted" style="margin:8px 0 0">Click a book to narrow the search to it.</p>`}
  const u=[...unk.keys()].slice(0,4),aw=[...away].sort((a,b)=>b[1]-a[1]).slice(0,5);
- $('#mapNote').textContent=tot?`Places of composition recorded by Sefaria for the books with the most results${sel>=0?' from this period':''}. Dot size is the number of results; click a dot to see the books written there.${noplace?` ${noplace} of these ${nbk} books (${Math.round(noplace/nbk*100)}%) have no recorded place.`:''}${aw.length?` Outside this map: ${aw.map(([k,v])=>`${k} (${v.toLocaleString()})`).join(', ')}.`:''}${u.length?` Not placed on the map: ${u.join('; ')}.`:''}`:'No books from this period among those with the most results.';
+ $('#mapNote').textContent=tot?`Places of composition recorded by Sefaria for ${U.allBooks?'every book with results':'the books with the most results'}${sel>=0?' from this period':''}. Dot size is the number of results; click a dot to see the books written there.${noplace?` ${noplace} of these ${nbk} books (${Math.round(noplace/nbk*100)}%) have no recorded place.`:''}${aw.length?` Outside this map: ${aw.map(([k,v])=>`${k} (${v.toLocaleString()})`).join(', ')}.`:''}${u.length?` Not placed on the map: ${u.join('; ')}.`:''}`:'No books from this period among those with the most results.';
 }
 const OPEN=new Set();
 function cap(key,items){if(items.length<=7)return items.join('');const o=OPEN.has(key);return`<div class="bars${o?'':' cap'}">${items.join('')}</div><button type="button" class="more more7" data-more7="${esc(key)}" aria-expanded="${o}">${o?'Show fewer':`Show all ${items.length}`}</button>`}
@@ -1485,7 +1506,7 @@ function drawWords(){
  for(const id of ['#phrases','#near','#forms']){if(U.err.sample){$(id).innerHTML=uErr('sample')}else if(!U.an)load(id,'Reading a sample of passages…')}
  $('#formsCard').hidden=settings().field==='exact'||(U.an&&U.an.forms.size<2);
  if(!U.an||U.err.sample)return;
- const A=U.an;$('#phraseNote').textContent=`From ${A.n.toLocaleString()} passages${S.collected||S.total<=1000?'':' sampled across the results'}. Click one to search for it.`;
+ const A=U.an;$('#phraseNote').textContent=`From ${A.n.toLocaleString()} passages${frFull()||S.collected||S.total<=1000?'':' sampled across the results'}. Click one to search for it.`;
  $('#phrases').innerHTML=U.pv==='cloud'?cloudHtml(A.phr,35,13,26):wordList(A.phr,20,'ph')+byPeriod('phr',4);
  if(U.nv==='cloud')$('#near').innerHTML=cloudHtml(A.near,45,13,32);
  else $('#near').innerHTML=wordList(A.near,20,'nw')+byPeriod('near',6);
@@ -1557,6 +1578,7 @@ function renderUse(){
  syncTg();document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===U.st));document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));
  drawRel();drawStream();drawFirst();drawBooks();drawMap();drawWords();drawGem();drawThemes();drawTaught();drawClusters();drawHeat();
  document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===(U.cc||'corpus')));
+ drawFR();
 }
 /* themes, taught today, usage clusters, chapter heat strip */
 const slugTitle=s=>String(s).split('-').map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(' ');
@@ -1568,9 +1590,9 @@ async function loadThemes(live){
  const covered=new Set(secs),seen=new Map();[...top,...samp].forEach(r=>{if(covered.has(secOf(r.ref))&&!seen.has(r.ref))seen.set(r.ref,r)});const inSecs=[...seen.values()],refs=new Set(seen.keys());
  const nTop=top.filter(r=>tset.has(secOf(r.ref))).length;
  const tagged=new Map(),cnt=new Map();let i=0;
- const w=async()=>{while(i<secs.length&&live()){const sec=secs[i++];let d;try{d=await api('/api/ref-topic-links/'+encodeURI(sec.replace(/:/g,'.').replace(/ /g,'_').replace(/[?#]/g,''))+'?interface_lang=english')}catch(e){if(e instanceof TypeError)throw e;continue}
-  (Array.isArray(d)?d:[]).forEach(l=>{if(l.linkType!=='about'||l.is_sheet||!l.topic)return;const ex=Array.isArray(l.anchorRefExpanded)&&l.anchorRefExpanded.length?l.anchorRefExpanded:[l.anchorRef];ex.forEach(a=>{if(!refs.has(a))return;let t=tagged.get(a);if(!t)tagged.set(a,t=new Set());t.add(l.topic)})})}};
- await Promise.all([w(),w(),w()]);
+ const w=async()=>{while(i<secs.length&&live()){const sec=secs[i++];let L;try{L=await secLinks(sec)}catch(e){if(e instanceof TypeError)throw e;continue}
+  L.forEach(([tp,ex])=>ex.forEach(a=>{if(!refs.has(a))return;let t=tagged.get(a);if(!t)tagged.set(a,t=new Set());t.add(tp)}))}};
+ await Promise.all([w(),w(),w()]);tcSave();
  tagged.forEach(ts=>ts.forEach(t=>cnt.set(t,(cnt.get(t)||0)+1)));
  const topT=[...cnt].sort((a,b)=>b[1]-a[1]).slice(0,15);
  const need=topT.filter(([t])=>!U.tt[t]).map(x=>x[0]);let k=0;const w3=async()=>{while(k<need.length&&live()){const t=need[k++];try{const d=await api('/api/topics/'+encodeURIComponent(t)+'?with_links=0&annotate_links=0&with_refs=0');const en=d.primaryTitle&&d.primaryTitle.en||(d.en)||slugTitle(t),he=d.primaryTitle&&d.primaryTitle.he||d.he||'';U.tt[t]={en,he}}catch(e){U.tt[t]={en:slugTitle(t),he:''}}}};
@@ -1584,7 +1606,7 @@ function drawThemes(){
  const T=U.themes;if(!T.top.length){$(box).innerHTML='<p class="muted small">None of the sampled passages carries a Sefaria topic tag.</p>';$('#themeNote').textContent='';return}
  const mx=T.top[0][1];
  $(box).innerHTML=cap('themes',T.top.map(([t,c])=>{const x=U.tt[t]||{en:slugTitle(t)};return`<a class="ubar tbar" href="https://www.sefaria.org/topics/${encodeURIComponent(t)}" target="_blank" rel="noopener" title="${c} tagged passages · open the topic on Sefaria"><span>${esc(x.en)}${x.he?` <small dir="rtl">${esc(x.he)}</small>`:''}</span><i style="width:${Math.max(3,c/mx*100).toFixed(1)}%"></i><em>${c}</em></a>`}));
- $('#themeNote').textContent=`Topics Sefaria’s curators have tagged on ${T.n.toLocaleString()} passages: ${T.nTop?`the ${T.nTop.toLocaleString()} best-known ones that use the word, plus ${(T.n-T.nTop).toLocaleString()} sampled at random`:'a random sample'}. ${T.tagged.toLocaleString()} (${Math.round(T.tagged/Math.max(1,T.n)*100)}%) carry at least one tag; curators tag famous passages far more often, so this leans toward them. Click a topic to open it on Sefaria.`;
+ $('#themeNote').textContent=T.full?`Topics Sefaria’s curators have tagged on all ${T.n.toLocaleString()} passages${T.full.of>T.full.secs?` in the ${T.full.secs.toLocaleString()} chapters with the most of them`:''}. ${T.tagged.toLocaleString()} (${Math.round(T.tagged/Math.max(1,T.n)*100)}%) carry at least one tag; curators tag famous passages far more often. Click a topic to open it on Sefaria.`:`Topics Sefaria’s curators have tagged on ${T.n.toLocaleString()} passages: ${T.nTop?`the ${T.nTop.toLocaleString()} best-known ones that use the word, plus ${(T.n-T.nTop).toLocaleString()} sampled at random`:'a random sample'}. ${T.tagged.toLocaleString()} (${Math.round(T.tagged/Math.max(1,T.n)*100)}%) carry at least one tag; curators tag famous passages far more often, so this leans toward them. Click a topic to open it on Sefaria.`;
 }
 /* source-sheet counts change slowly and Sefaria has no lighter way to count them, so each passage's count is kept in this browser for 30 days */
 const SHEET_TTL=30*864e5,SHEETN=store.get('sheetN',{})||{};
@@ -1615,7 +1637,7 @@ function ctxWords(r,heb,STOP){
  return out;
 }
 async function loadClusters(live){
- const rows=U.sampleRows||[];const heb=HEB.test(S.q),STOP=heb?STOP_HE:STOP_EN;
+ let rows=U.sampleRows||[];if(rows.length>CL_CAP){const st=rows.length/CL_CAP;rows=Array.from({length:CL_CAP},(_,i)=>rows[Math.floor(i*st)])}const heb=HEB.test(S.q),STOP=heb?STOP_HE:STOP_EN;
  const docs=rows.map(r=>({r,w:ctxWords(r,heb,STOP)})).filter(d=>d.w.length>=2);
  if(docs.length<40)return{few:true,n:docs.length};
  const df=new Map();docs.forEach(d=>new Set(d.w).forEach(w=>df.set(w,(df.get(w)||0)+1)));
@@ -1664,13 +1686,13 @@ function drawClusters(){
   cy=Math.min(Math.max(cy,16),H-6);placed.push({x:cx,y:cy,w:tw});out+=`<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle">${esc(txt)}</text>`});
  $(box).innerHTML=`<svg class="usvg clsvg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Passages arranged by the words around the match">${out}</svg>`;
  $('#clLegend').innerHTML=legend.map(g=>`<button type="button" class="lgb" data-clk="${esc(g)}" aria-pressed="${g===sel}" title="${g===sel?'Show all':'Highlight '+esc(g)}"><i style="background:${gcol(g)}"></i>${esc(g)} <small>${gN.get(g)||0}</small></button>`).join('');
- $('#clNote').textContent=`${K.n.toLocaleString()} sampled passages, placed so that passages with similar words around the match sit near each other (word counts reduced to two dimensions with UMAP). The labels name each group’s most distinctive nearby words; tap a name in the legend to highlight its passages. Positions are approximate, and long or repetitive passages can skew them. Click a dot to open the passage.`;
+ $('#clNote').textContent=`${K.n.toLocaleString()} ${frFull()?(FR.n>CL_CAP?`passages picked evenly from all ${FR.n.toLocaleString()}`:'passages, all of the results'):'sampled passages'}, placed so that passages with similar words around the match sit near each other (word counts reduced to two dimensions with UMAP). The labels name each group’s most distinctive nearby words; tap a name in the legend to highlight its passages. Positions are approximate, and long or repetitive passages can skew them. Click a dot to open the passage.`;
 }
 /* chapter heat strip for a single book */
 async function loadHeat(live){
  if(S.buckets.length!==1)return null;
  const key=S.buckets[0].key,title=key.split('/').pop();
- let rows=S.collected;let partial=false;
+ await frRestore();let rows=frFull()?FR.rows:S.collected;let partial=false;
  if(!rows){if(S.total<=2000){const map=new Map();for(let s=0;s<S.total&&live();s+=250){const d=parse(await api('/api/search-wrapper',body(s,250,undefined,true)));d.rows.forEach(r=>merge(map,r))}rows=[...map.values()]}else{rows=U.sampleRows||[];partial=true}}
  const shape=await api('/api/shape/'+encodeURIComponent(title.replace(/ /g,'_')));const sh=Array.isArray(shape)?shape[0]:shape;
  const ch=sh&&Array.isArray(sh.chapters)&&sh.chapters.every(x=>typeof x==='number')?sh.chapters:null;if(!ch)return{none:true,title};
@@ -1703,13 +1725,103 @@ async function loadMs(r){
 
 const uErr=k=>`<p class="muted small">${esc(U.err[k])} <button type="button" class="nclear" data-retry="${k}">Try again</button></p>`;
 const USTEPS={base:[()=>loadBase(),v=>{U.base=v},()=>drawRel()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
-async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=netErr(e)}if(live())draw()}
+async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=netErr(e)}if(live())draw();drawFR()}
 async function runUse(){
  if(!S.vis||!S.q||S.err||!S.total){renderUse();return}
  const key=useKey();if(U.key===key){renderUse();return}
- U.key=key;OPEN.clear();U.mapSel=-1;U.tok++;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={};
+ U.key=key;U.allBooks=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={};
  LZ.seen.clear();renderUse();lzWatch();
 }
+/* ---------- run a card on every result ---------- */
+/* book dates and places come from a catalog built from Sefaria's export (data/catalog.json), so no lookups are needed */
+const CAT={p:null,b:null};
+function loadCat(){return CAT.p||(CAT.p=fetch('data/catalog.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>(CAT.b=j&&j.books||{})).catch(()=>{CAT.p=null;return null}))}
+function catInfo(t){const x=CAT.b&&CAT.b[t];if(!x)return null;return{d:(x[0]||[]).map(validYear).filter(v=>v!=null),p:x[1]||'',at:Date.now(),cat:1}}
+function saveBinfo(){const o={};Object.entries(U.binfo).forEach(([k,v])=>{if(v&&!v.cat)o[k]=v});store.set('binfo',o)}
+/* theme tags per chapter, kept 30 days */
+const TC=store.get('topicL',{})||{};let tcDirty=0;
+function tcGet(s){const x=TC[s];return x&&Date.now()-x[0]<30*864e5?x[1]:null}
+async function secLinks(sec){const c=tcGet(sec);if(c)return c;
+ const d=await api('/api/ref-topic-links/'+encodeURI(sec.replace(/:/g,'.').replace(/ /g,'_').replace(/[?#]/g,''))+'?interface_lang=english');const m=new Map();
+ (Array.isArray(d)?d:[]).forEach(l=>{if(l.linkType!=='about'||l.is_sheet||!l.topic)return;const ex=Array.isArray(l.anchorRefExpanded)&&l.anchorRefExpanded.length?l.anchorRefExpanded:[l.anchorRef];let a=m.get(l.topic);if(!a)m.set(l.topic,a=new Set());ex.forEach(x=>x&&a.add(x))});
+ const out=[...m].map(([t,a])=>[t,[...a]]);TC[sec]=[Date.now(),out];tcDirty++;return out}
+function tcSave(){if(!tcDirty)return;tcDirty=0;const e=Object.entries(TC).filter(([,x])=>Date.now()-x[0]<30*864e5).sort((a,b)=>b[1][0]-a[1][0]).slice(0,4000);Object.keys(TC).forEach(k=>delete TC[k]);e.forEach(([k,v])=>TC[k]=v);store.set('topicL',TC)}
+/* the full run: collects every result once (gently, with a hard cap), then redraws the sample cards; kept in this browser 7 days */
+const FR={key:'',rows:null,n:0,at:0,ask:null,run:null,err:'',stopped:false,th:null,thErr:'',rp:{}};
+const FR_CAP=40000,TH_CAP=1500,CL_CAP=2500,FR_TTL=7*864e5;
+const FR_CARDS=['phraseCard','nearCard','formsCard','heatCard','clusterCard'],ALL_CARDS=['relCard','firstCard','streamCard'];
+const frFull=()=>!!FR.key&&FR.key===U.key&&!!FR.rows;
+const durShort=s=>s<55?`about ${Math.max(5,Math.round(s/5)*5)} s`:`about ${Math.round(s/60)} min`;
+const andList=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function frPlan(){const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.total}];let req=0,reach=0;jobs.forEach(j=>{const l=Math.min(j.c,MAXR);req+=Math.ceil(l/CPAGE);reach+=l});return{req,reach,secs:req*(LAT.v+0.45)}}
+function frSet(rows,at){FR.key=U.key;FR.rows=rows;FR.n=rows.length;FR.at=at}
+function frRestore(){const key=U.key;if(frFull())return Promise.resolve();
+ if(S.collected&&S.cinfo&&!S.cinfo.stopped&&!S.cinfo.failed&&S.cinfo.hits>=S.cinfo.expected*0.995){frSet(S.collected,Date.now());return Promise.resolve()}
+ return FR.rp[key]||(FR.rp[key]=IDB.get('full',key).then(v=>{if(v&&Date.now()-v.at<FR_TTL&&v.total===S.total&&U.key===key&&Array.isArray(v.rows)&&!frFull())frSet(v.rows,v.at)}).catch(()=>{}))}
+async function frPrune(){const all=await IDB.all('full');all.filter(v=>v&&v.key).sort((a,b)=>b.at-a.at).forEach((v,i)=>{if(i>=3||Date.now()-v.at>FR_TTL)IDB.del('full',v.key)})}
+async function frRun(){
+ if(S.busy||FR.run)return;const key=U.key,P=frPlan();FR.ask=null;FR.err='';FR.stopped=false;FR.run={got:0,req:P.req,done:0};drawFR();
+ let r;try{r=await collect({full:true,prog:g=>{if(FR.run){FR.run.got=g;FR.run.done++;drawFR()}}})}catch(e){r={ok:false,failed:true,got:0}}
+ FR.run=null;
+ if(!r||!r.ok||!S.collected){if(r&&r.failed)FR.err=`Sefaria stopped responding after ${(r.got||0).toLocaleString()} of ${S.total.toLocaleString()} results.`;else FR.stopped=true;drawFR();return}
+ if(U.key!==key){drawFR();return}
+ frSet(S.collected,Date.now());IDB.put('full',key,{key,at:FR.at,n:FR.n,total:S.total,rows:FR.rows}).then(frPrune);track('full-run',{results:S.total});
+ ['sample','clusters','heat'].forEach(k=>{delete LZ.run[k];delete U.err[k]});U.sampleRows=null;U.an=null;U.clusters=null;U.heat=null;renderUse();
+ const seen=id=>LZ.seen.has(id);if(['phraseCard','nearCard','formsCard','themeCard'].some(seen))need('sample',U.tok);if(seen('clusterCard'))need('clusters',U.tok);if(seen('heatCard'))need('heat',U.tok);
+}
+function thSecs(){if(FR.ts&&FR.ts.rows===FR.rows)return FR.ts.list;const m=new Map();(FR.rows||[]).forEach(r=>{const s=secOf(r.ref);m.set(s,(m.get(s)||0)+1)});const list=[...m].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);FR.ts={rows:FR.rows,list};return list}
+async function thRun(){
+ if(!frFull()||(FR.th&&FR.th.run))return;const key=U.key,rows=FR.rows,all=thSecs(),secs=all.slice(0,TH_CAP),refs=new Set(rows.map(r=>r.ref));
+ FR.thErr='';const th=FR.th={key,run:true,done:0,tot:secs.length,stop:false};drawFR();
+ const tagged=new Map();let i=0,fail=0;const live=()=>U.key===key&&!th.stop;
+ const w=async()=>{while(i<secs.length&&live()){const sec=secs[i++];let L=tcGet(sec);if(!L){try{L=await secLinks(sec)}catch(e){if(e instanceof TypeError||++fail>20){th.stop=true;FR.thErr='Sefaria stopped responding.'}continue}await sleep(100)}
+  th.done++;L.forEach(([t,ex])=>ex.forEach(a=>{if(!refs.has(a))return;let s=tagged.get(a);if(!s)tagged.set(a,s=new Set());s.add(t)}));if(th.done%5===0)drawFR()}};
+ await Promise.all([w(),w(),w()]);tcSave();th.run=false;
+ if(U.key!==key)return;
+ if(th.stop){if(!FR.thErr)FR.thErr='Stopped.';drawFR();return}
+ const cnt=new Map();tagged.forEach(ts=>ts.forEach(t=>cnt.set(t,(cnt.get(t)||0)+1)));const top=[...cnt].sort((a,b)=>b[1]-a[1]).slice(0,15);
+ const needT=top.filter(([t])=>!U.tt[t]).map(x=>x[0]);let k=0;const w3=async()=>{while(k<needT.length&&U.key===key){const t=needT[k++];try{const d=await api('/api/topics/'+encodeURIComponent(t)+'?with_links=0&annotate_links=0&with_refs=0');U.tt[t]={en:d.primaryTitle&&d.primaryTitle.en||d.en||slugTitle(t),he:d.primaryTitle&&d.primaryTitle.he||d.he||''}}catch(e){U.tt[t]={en:slugTitle(t),he:''}}}};
+ await Promise.all([w3(),w3(),w3()]);store.set('topicT',U.tt);if(U.key!==key)return;
+ const inS=new Set(secs);U.themes={top,tagged:tagged.size,n:rows.filter(r=>inS.has(secOf(r.ref))).length,nTop:0,full:{secs:secs.length,of:all.length}};drawThemes();drawFR();track('full-themes',{chapters:secs.length});
+}
+function frHtml(id){
+ const N=S.total.toLocaleString();
+ if(ALL_CARDS.includes(id))return`<span class="tag ok">Uses all ${N} results</span><span class="frinfo">Counted by Sefaria, nothing to run.</span>`;
+ if(id==='booksCard'||id==='mapCard'){const nb=new Set(S.buckets.map(b=>b.key.split('/').pop())).size;if(nb<=60)return`<span class="tag ok">Uses all ${nb.toLocaleString()} books</span>`;
+  return U.allBooks?`<span class="tag ok">All ${nb.toLocaleString()} books</span><span class="frinfo">From Sefaria’s library catalog.</span><button type="button" class="btn plain" data-fr="top">Top 60 only</button>`:`<span class="frinfo">The 60 books with the most results.</span><button type="button" class="btn" data-fr="books">Show all ${nb.toLocaleString()} books · instant</button>`}
+ if(id==='themeCard'){if(!frFull())return'';const th=FR.th&&FR.th.key===U.key?FR.th:null;
+  if(th&&th.run){const left=(th.tot-th.done)/3*(LAT.v+0.1);return`<div class="frbar"><i style="width:${(th.done/Math.max(1,th.tot)*100).toFixed(1)}%"></i></div><span class="frrun">Looking up ${th.done.toLocaleString()} of ${th.tot.toLocaleString()} chapters · ${durShort(left)} left</span><button type="button" class="btn plain" data-fr="thstop">Stop</button>`}
+  if(U.themes&&U.themes.full)return`<span class="tag ok">All ${U.themes.full.secs.toLocaleString()} chapters</span>${U.themes.full.of>U.themes.full.secs?`<span class="frinfo">The chapters with the most passages, of ${U.themes.full.of.toLocaleString()}.</span>`:''}`;
+  const all=thSecs(),n=Math.min(TH_CAP,all.length),todo=all.slice(0,TH_CAP).filter(s=>!tcGet(s)).length;
+  return`<span class="frinfo">${FR.thErr?esc(FR.thErr)+' ':''}All ${FR.n.toLocaleString()} passages are collected. Themes need one lookup per chapter: ${n.toLocaleString()} chapters${all.length>n?` (the ones with the most passages, of ${all.length.toLocaleString()})`:''}${todo<n?`, ${(n-todo).toLocaleString()} already saved`:''}, ${durShort(todo/3*(LAT.v+0.1))}.</span><button type="button" class="btn" data-fr="themes">${FR.thErr?'Try again':`Look up all ${n.toLocaleString()} chapters`}</button>`}
+ if(id==='heatCard'&&U.heat&&!U.heat.partial&&!frFull())return'';
+ if(FR.run){const R=FR.run,left=Math.max(0,R.req-R.done)*(LAT.v+0.45);return`<div class="frbar"><i style="width:${Math.min(100,R.got/Math.max(1,S.total)*100).toFixed(1)}%"></i></div><span class="frrun">Collecting ${R.got.toLocaleString()} of ${N} results · ${durShort(left)} left</span><button type="button" class="btn plain" data-fr="stop">Stop</button>`}
+ if(frFull()){const cl=id==='clusterCard'&&FR.n>CL_CAP,d=new Date(FR.at),td=new Date().toDateString()===d.toDateString();
+  return`<span class="tag ok">All ${FR.n.toLocaleString()} passages</span><span class="frinfo">${cl?`Clusters use ${CL_CAP.toLocaleString()} of them, picked evenly, to keep phones fast. `:''}Collected ${td?'today':d.toLocaleDateString(undefined,{day:'numeric',month:'short'})}.</span>`}
+ if(S.total<=1000)return`<span class="tag ok">Uses all ${N} passages</span>`;
+ if(S.total>FR_CAP)return`<span class="frinfo">Too many results to run on all ${N}. Narrow by corpus, book or century to run on every one.</span>`;
+ const P=frPlan();
+ if(FR.ask===id){const others=FR_CARDS.filter(c=>{const e=$('#'+c);return e&&!e.hidden&&!FOLD.has(c)}).map(c=>$('#'+c+' h3').textContent);
+  return`<p><b>Run on all ${N} results?</b> This collects every result from Sefaria: ${P.req.toLocaleString()} requests, ${durShort(P.secs)}. It runs gently so Sefaria isn’t overloaded, and you can stop at any time.${P.reach<S.total?` ${(S.total-P.reach).toLocaleString()} results in single books past Sefaria’s 10,000 limit can’t be reached.`:''}</p><p class="frsub">The same run updates ${andList([...others,'the Passages list'])}. It is kept in this browser for 7 days.</p><div class="row"><button type="button" class="btn go" data-fr="go">Run on all results</button><button type="button" class="btn plain" data-fr="cancel">Cancel</button></div>`}
+ const n=U.sampleRows?U.sampleRows.length:0;
+ const lead=FR.err?esc(FR.err)+' Still showing the sample.':FR.stopped?'Stopped. Still showing the sample.':n?`From a sample of ${n.toLocaleString()} of the ${N} passages.`:'Uses a sample of the passages.';
+ return`<span class="frinfo">${lead}</span><button type="button" class="btn" data-fr="ask" data-card="${id}"${S.busy?' disabled':''}>${FR.err||FR.stopped?'Try again':`Run on all ${N}`} · ${durShort(P.secs)}</button>`;
+}
+function drawFR(){
+ const on=S.vis&&S.q&&S.total&&!S.err;
+ [...ALL_CARDS,'booksCard','mapCard',...FR_CARDS,'themeCard'].forEach(id=>{const card=$('#'+id);if(!card)return;let el=card.querySelector(':scope>.fullrun');
+  if(!el){el=document.createElement('div');el.className='fullrun';el.setAttribute('aria-live','polite');card.append(el)}
+  const h=on?frHtml(id):'';el.hidden=!h;el.classList.toggle('ask',!!h&&FR.ask===id&&!FR.run);if(el._h!==h){el.innerHTML=h;el._h=h}});
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(!b)return;const a=b.dataset.fr;
+ if(a==='ask'){FR.ask=b.dataset.card;drawFR();const el=$('#'+FR.ask+'>.fullrun .go');if(el)el.focus({preventScroll:true})}
+ else if(a==='cancel'){FR.ask=null;drawFR()}
+ else if(a==='go')frRun();
+ else if(a==='stop'){if(FR.run)S.stop=true}
+ else if(a==='books'||a==='top'){U.allBooks=a==='books';U.books=null;delete LZ.run.books;delete U.err.books;drawBooks();drawMap();drawFR();need('books',U.tok);if(a==='books')track('full-books',{})}
+ else if(a==='themes')thRun();
+ else if(a==='thstop'){if(FR.th)FR.th.stop=true}
+});
 /* load each card's data only when the card nears the screen and stays there briefly (not while scrolling past), three steps at a time */
 const LAZY={relCard:['base'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],clusterCard:['clusters'],gemCard:[]};
 const UDEPS={clusters:()=>['sample'],themes:()=>['sample','taught'],heat:()=>!S.collected&&S.total>2000?['sample']:[]};
@@ -1743,7 +1855,7 @@ const yLabel=y=>y==null?'undated':y<0?(-y)+' BCE':y+' CE';
 function expandRef(o){const m=String(o).match(/^(.*?)(\d+)-(\d+)$/);if(!m||!m[1]||/[\s-]$/.test(m[1]))return[o];const a=+m[2],b=+m[3];if(!(b>=a)||b-a>40)return[o];const out=[];for(let i=a;i<=b;i++)out.push(m[1]+i);return out}
 /* browser database: link cache and saved maps */
 const IDB={p:null,
- open(){if(!this.p)this.p=new Promise(ok=>{try{const r=indexedDB.open('mareh-makom',1);r.onupgradeneeded=()=>{const d=r.result;['links','maps'].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n)})};r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null);r.onblocked=()=>ok(null)}catch(e){ok(null)}});return this.p},
+ open(){if(!this.p)this.p=new Promise(ok=>{try{const r=indexedDB.open('mareh-makom',2);r.onupgradeneeded=()=>{const d=r.result;['links','maps','full'].forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n)})};r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null);r.onblocked=()=>ok(null)}catch(e){ok(null)}});return this.p},
  async get(st,k){const d=await this.open();if(!d)return undefined;return new Promise(ok=>{try{const q=d.transaction(st).objectStore(st).get(k);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(undefined)}catch(e){ok(undefined)}})},
  async getMany(st,keys){const out=new Map(),d=await this.open();if(!d||!keys.length)return out;return new Promise(ok=>{try{const tx=d.transaction(st),os=tx.objectStore(st);keys.forEach(k=>{const q=os.get(k);q.onsuccess=()=>{if(q.result!==undefined)out.set(k,q.result)}});tx.oncomplete=()=>ok(out);tx.onerror=()=>ok(out);tx.onabort=()=>ok(out)}catch(e){ok(out)}})},
  async put(st,k,v){const d=await this.open();if(!d)return false;return new Promise(ok=>{try{const tx=d.transaction(st,'readwrite');tx.objectStore(st).put(v,k);tx.oncomplete=()=>ok(true);tx.onerror=()=>ok(false);tx.onabort=()=>ok(false)}catch(e){ok(false)}})},
