@@ -2872,9 +2872,25 @@ document.addEventListener('submit',async e=>{const f=e.target.closest('form.fb')
   if(where==='pop'){$('#fbH').textContent='Thank you!';$('#fbPop>p').hidden=true}
   f.outerHTML=fbThanks(where);
  }catch(x){btn.disabled=false;btn.textContent=lab;say('Couldn’t send it just now. Check your connection and try again.')}});
-function fbClose(){$('#fbPop').hidden=true;store.set('fbSeen',true)}
+function fbKeep(){const a=$('#fbAbout form.fb'),p=$('#fbPop form.fb');if(!a||!p)return;
+ if(p.message.value.trim()&&!a.message.value.trim())a.message.value=p.message.value;if(p.email.value.trim()&&!a.email.value.trim())a.email.value=p.email.value;
+ ['useful','use'].forEach(k=>{const on=p.querySelector(`[data-k="${k}"] [aria-pressed=true]`);if(on&&!a.querySelector(`[data-k="${k}"] [aria-pressed=true]`)){const t=[...a.querySelectorAll(`[data-k="${k}"] button`)].find(b=>b.textContent===on.textContent);if(t)t.setAttribute('aria-pressed','true')}})}
+function fbClose(){if($('#fbPop').hidden)return;fbKeep();$('#fbPop').hidden=true;store.set('fbSeen',true)}
 $('#fbPop').addEventListener('click',e=>{if(e.target.closest('.fbx,[data-fbno]')){fbClose();if(e.target.closest('[data-fbno]'))track('feedback-no')}});
-$('#fbPop').addEventListener('keydown',e=>{if(e.key==='Escape')fbClose()});
+/* click or tap outside, or Escape, closes any open window: dialogs, the feedback popup, the Search in picker and Export menus */
+let downOut=null;
+document.addEventListener('pointerdown',e=>{
+ const d=document.querySelector('dialog[open]');
+ downOut=d&&e.target===d&&!inRect(d,e)?d:null;
+ if(!$('#fbPop').hidden&&!e.target.closest('#fbPop')&&!document.querySelector('dialog[open]'))fbClose();
+ if(!$('#rg').hidden&&!e.target.closest('#rg,#scopeBtn'))rgClose();
+ document.querySelectorAll('details.exp[open]').forEach(x=>{if(!x.contains(e.target))x.open=false});
+},true);
+document.addEventListener('click',e=>{const d=downOut;downOut=null;if(d&&d.open&&e.target===d&&!inRect(d,e))d.close()});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape'||document.querySelector('dialog[open]'))return;
+ if(!$('#fbPop').hidden){fbClose();return}
+ const m=document.querySelector('details.exp[open]');if(m){m.open=false;const s=m.querySelector('summary');if(s)s.focus()}});
+function inRect(el,e){const r=el.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom}
 function fbMaybe(){if(store.get('fbSeen',false)||store.get('fbDone',false)||!$('#fbPop').hidden)return;
  if(FB.t<180||FB.n<2||document.querySelector('dialog[open]')||S.busy||document.querySelector('.btn.busy'))return;
  $('#fbPop').hidden=false;store.set('fbSeen',true);track('feedback-ask')}
