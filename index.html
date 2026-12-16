@@ -611,7 +611,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     </select>
    </div>
   </div>
-  <div class="over"><div id="count"></div><div class="muted small" id="countNote"></div></div>
+  <div class="over"><div id="count"></div><div class="muted small" id="countNote"></div><a href="#numbers" data-about="numbers" class="howlink" id="howLink" hidden>How these numbers work</a></div>
   <div id="narrowBox" hidden>
    <div class="nhead"><b id="nT">Narrow these results</b><span class="muted small" id="nH"></span></div>
    <div class="findrow"><input id="cfilter" type="search" placeholder="Find a book or category to narrow to, e.g. Mishneh Torah, Midrash, Zohar" aria-label="Find a book or category"><button class="btn" id="catBtn" type="button">Browse catalog</button></div>
@@ -750,8 +750,19 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 .pj .btn{min-height:40px;padding:6px 12px;font-size:14px}
 .pj.cur{background:var(--soft)}
 .pjempty{padding:24px 4px;color:var(--mute)}
+#aboutDlg{max-width:min(680px,94vw);width:100%;max-height:90vh;overflow:auto}
+#aboutDlg h2{margin-bottom:4px}
+#aboutDlg h2.sec{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+#aboutDlg h3{font-size:17px;margin:20px 0 6px;color:var(--acc)}
+#aboutDlg p{margin:0 0 8px;line-height:1.55}
+#aboutDlg a{color:inherit}
+#aboutDlg .eq{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:10px 14px;border-radius:10px;background:var(--soft);margin:6px 0 10px;font-size:15px}
+#aboutDlg .eq b{font-weight:600}
+#aboutDlg blockquote{margin:6px 0 10px;padding:10px 14px;border-left:3px solid var(--acc);background:var(--soft);border-radius:0 10px 10px 0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#aboutDlg .he{font-family:var(--he);font-size:1.1em}
+.howlink{display:inline-block;margin-top:2px;font-size:14px;color:var(--acc);text-decoration:underline}
 </style>
-<footer><div class="wrap">Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
+<footer><div class="wrap">Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting. <a href="#about" data-about="" style="color:inherit;font-weight:600">About</a><br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
 
 <dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
  <form method="dialog">
@@ -769,6 +780,41 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
  </form>
 </dialog>
 
+<dialog id="aboutDlg" aria-labelledby="aboutH">
+ <form method="dialog">
+  <h2 id="aboutH">About Mareh Makom</h2>
+  <p>Mareh Makom is a free, open-source tool for exploring a word or phrase across Jewish textual history. It counts, charts and maps every result in Sefaria’s library, lets you narrow them by corpus, book or century, and lets you tag, annotate and export what you need.</p>
+  <h3>Built on Sefaria</h3>
+  <p>Powered by Sefaria and <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" target="_blank" rel="noopener">listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" target="_blank" rel="noopener">Sefaria API</a>, and each passage keeps the license of its version.</p>
+  <h3>Free and open source</h3>
+  <p>No account and no fee. The code is public on <a href="https://github.com/asam26/mareh-makom" target="_blank" rel="noopener">GitHub</a> under the MIT License, so anyone can check how it works or build on it.</p>
+  <h3>Your privacy</h3>
+  <p>Searches go straight from your browser to Sefaria. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
+  <h2 class="sec" id="numbers" tabindex="-1">What the numbers mean</h2>
+  <p class="muted small">How the site counts, samples and dates what it finds, so you can rely on the results and cite them.</p>
+  <h3>What one result is</h3>
+  <p>A result is one passage in one version of a text: a verse, a mishnah, a single comment or a few lines of Talmud. When Sefaria has a passage in two editions, it counts twice. The passage list merges editions, so it can show fewer passages than the count.</p>
+  <h3>The counts are exact</h3>
+  <p>Every count comes from Sefaria’s own search, not an estimate. Sefaria hands over at most 10,000 results per search, so for bigger searches Mareh Makom adds up Sefaria’s count for each book to get the full total, and <b>Collect every result</b> gathers them corpus by corpus.</p>
+  <h3>OR and NOT</h3>
+  <p>Sefaria can’t search with OR or NOT, so the site asks for each word and for the passages that have both, then does the arithmetic:</p>
+  <div class="eq"><b>OR</b><span><bdi class="he" lang="he">חסד</bdi> + <bdi class="he" lang="he">רחמים</bdi> − passages with both</span><b>NOT</b><span><bdi class="he" lang="he">חסד</bdi> − passages with both</span></div>
+  <p>The line under the count always shows the numbers it used.</p>
+  <h3>Word forms change the counts</h3>
+  <p>With “prefixes and variants” on, <bdi class="he" lang="he">חסד</bdi> also finds <bdi class="he" lang="he">בחסד</bdi> and <bdi class="he" lang="he">החסד</bdi>. <bdi class="he" lang="he">חסד AND אמת</bdi> gives about 12,600 results that way and 2,471 with exact words. The method note records which setting you used.</p>
+  <h3>Which charts use a sample</h3>
+  <p>The count, the corpus and book charts and the century timeline always cover every result. Cards that read the passages themselves (common phrases, nearby words, word forms, the chapter strip and usage clusters) read a random sample of up to 900 passages, unless you choose <b>Run on all results</b>. Each card says which it used.</p>
+  <h3>Dates and places belong to books</h3>
+  <p>A passage is dated by its book’s date of composition in Sefaria’s catalog, not by the passage itself. A commentary gets its own author’s date, not the date of the text it explains. Books with no date show as Undated and drop out when you pick a century. Books with no place drop out of the map.</p>
+  <h3>The numbers can change</h3>
+  <p>Sefaria keeps adding texts and correcting its catalog, so the same search can give different numbers a few months later. Always note the date you searched.</p>
+  <h3>How to cite a result</h3>
+  <p><b>Method note</b>, next to Export, writes a ready paragraph with the search, its settings, the count, the date and a link that runs the search again. Chart downloads carry a shorter version underneath. It begins like this:</p>
+  <blockquote>Sources were located with Mareh Makom (https://marehmakom.org/), which queries the Sefaria library through its public API, on 16 December 2026. The search for “<bdi class="he" lang="he">חסד</bdi>” ran across the whole Sefaria library … It returned 2,471 results across all text versions … Search link: https://marehmakom.org/#q=…</blockquote>
+  <p class="muted small">Link to this page: marehmakom.org/#about · © 2026 Seven Species LLC</p>
+  <div class="drow"><button class="btn pri" value="close" type="submit">Close</button></div>
+ </form>
+</dialog>
 <dialog id="methodDlg">
  <form method="dialog">
   <h2>Method note</h2>
@@ -1142,6 +1188,7 @@ function render(){
  document.body.classList.toggle('landing',!S.q);
  const cnt=$('#count');cnt.textContent=S.q?S.total.toLocaleString()+' results':'';
  if(S.q&&S.filters.length){const sm=document.createElement('small');sm.textContent='in '+S.filters.map(f=>f.split('/').pop()).join(', ');cnt.append(sm)}
+ {const hl=$('#howLink');if(hl)hl.hidden=!(S.q&&S.total)}
  $('#countNote').textContent=S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Each result is one segment in one version; the list merges versions of the same passage.'):'';
  renderDist();drawSB();
  const has=!!(S.q&&(S.total||S.collected));
@@ -2772,6 +2819,9 @@ $('#copyBtn').addEventListener('click',async e=>{const b=e.currentTarget;try{awa
 const closeExp=()=>{$('#exp').open=false};
 document.addEventListener('click',e=>{if(!e.target.closest('#exp'))closeExp()});
 $('#csvBtn').addEventListener('click',()=>{closeExp();download('mareh-makom-'+slug()+'.csv','﻿'+toTable(','),'text/csv;charset=utf-8')});
+function openAbout(sec){const d=$('#aboutDlg');if(!d)return;if(!d.open)d.showModal();d.scrollTop=0;if(sec){const h=$('#'+sec);if(h){d.scrollTop=h.offsetTop-12;h.focus({preventScroll:true})}}track('about',{part:sec||'top'})}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-about]');if(!a)return;e.preventDefault();openAbout(a.dataset.about)});
+$('#aboutDlg').addEventListener('close',()=>{if(/^#(about|numbers)$/.test(location.hash))try{history.replaceState(null,'',location.pathname)}catch(e){}});
 $('#methodBtn').addEventListener('click',()=>{$('#methodText').value=methodNote();$('#methodDlg').showModal()});
 $('#methodCopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#methodText').value);e.target.textContent='Copied'}catch(x){$('#methodText').select();e.target.textContent='Press Cmd+C'}setTimeout(()=>e.target.textContent='Copy note',1800)});
 $('#taggedCsv').addEventListener('click',()=>{closeExp();const p=curProj();if(p)download('mareh-makom-tagged-'+slug()+'.csv',projCsv(p),'text/csv;charset=utf-8')});
@@ -2913,6 +2963,7 @@ $('#langList').addEventListener('click',async e=>{
 setMode(S.mode);chips();
 const phMQ=window.matchMedia?window.matchMedia('(max-width:480px)'):null;const setPh=()=>{$('#q').placeholder=phMQ&&phMQ.matches?'Search in 22 languages':'Search any word or phrase in 22 languages'};setPh();if(phMQ&&phMQ.addEventListener)phMQ.addEventListener('change',setPh);
 let start='';try{start=applyHash(location.hash.slice(1))}catch(e){}
+if(/^#(about|numbers)$/.test(location.hash))openAbout(location.hash==='#numbers'?'numbers':'');
 setMode(S.mode);syncOpts();chips();
 $('#q').value=start;$('#q').dir=HEB.test(start)?'rtl':'ltr';
 render();if(start)search(0,true);
