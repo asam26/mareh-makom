@@ -186,7 +186,7 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
  <div class="wrap">
   <div class="top">
    <a class="logo" href="#" aria-label="Mareh Makom home"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#fbf7ef"/><path d="M73 0Q73 72 77.5 124.0Q82 176 92.0 214.0Q102 252 118 283L147 340Q152 349 149.5 356.0Q147 363 137 364L92 370Q67 374 51.0 394.0Q35 414 35 454Q35 487 43.5 517.5Q52 548 62.0 570.0Q72 592 74 597H93V584Q93 567 100.0 560.5Q107 554 118 552L171 544Q193 541 204.5 529.0Q216 517 220.0 498.5Q224 480 224 457Q224 445 223.0 432.0Q222 419 220 410L221 409Q241 419 259.0 438.0Q277 457 290.5 487.5Q304 518 311 562H322Q334 562 352.5 554.0Q371 546 390.5 533.5Q410 521 424 508Q456 480 474.5 440.5Q493 401 501.0 356.5Q509 312 509 269Q509 230 504.0 180.0Q499 130 492.0 82.0Q485 34 480 0H207L237 184H464Q466 198 467.0 210.5Q468 223 468 232Q468 271 454.0 304.5Q440 338 409.5 359.0Q379 380 330 380Q289 380 260.5 365.5Q232 351 214.5 334.0Q197 317 189 308Q162 278 146.0 232.5Q130 187 123.0 128.5Q116 70 116 0Z" transform="translate(23.80,19.00) scale(0.11055,-0.11055) translate(-35,-597)" fill="#2d5c9e" stroke="#2d5c9e" stroke-width="80" stroke-linejoin="round"/><rect x="36" y="36" width="33.5" height="38" rx="4" fill="#2d5c9e"/><path d="M71 0Q71 74 75.5 127.0Q80 180 90.5 220.5Q101 261 119 298L148 358Q153 367 150.5 373.5Q148 380 138 381L88 389Q65 393 51.0 410.0Q37 427 37 465Q37 494 44.0 521.0Q51 548 59.5 568.5Q68 589 72 597H91V583Q91 567 98.0 560.0Q105 553 116 551L169 544Q191 541 202.0 528.0Q213 515 217.0 496.5Q221 478 221 458Q221 444 219.5 431.5Q218 419 216 410L217 408Q237 418 255.5 438.0Q274 458 288.0 488.0Q302 518 309 557H318Q327 557 345.0 550.5Q363 544 382.5 532.5Q402 521 417 507Q448 480 465.5 440.5Q483 401 491.0 356.5Q499 312 499 270Q499 230 494.0 180.0Q489 130 482.0 82.0Q475 34 470 0H197L226 161H453Q455 179 456.5 196.0Q458 213 458 226Q458 272 444.0 308.0Q430 344 400.5 365.0Q371 386 324 386Q285 386 257.5 373.5Q230 361 213.5 345.5Q197 330 188 319Q160 286 143.5 239.5Q127 193 120.5 133.5Q114 74 114 0Z" transform="translate(37.07,37.00) scale(0.06030,-0.06030) translate(-37,-597)" fill="#fbf7ef"/></svg><span class="lname"><span>Mareh Makom</span><span dir="rtl">מראה מקום</span></span></a>
-   <div class="topmid"><button class="btn" id="projBtn" type="button">My projects</button></div>
+   <div class="topmid"><button class="btn" id="projBtn" type="button">My searches</button></div>
    <div class="topr"><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
     <h1>Explore a word or phrase<br>across Jewish textual history</h1>
@@ -755,9 +755,9 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 
 <dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
  <form method="dialog">
-  <h2>My projects</h2>
+  <h2>My searches</h2>
   <p class="muted small" style="margin-top:0">Every search you tag or annotate is saved here automatically. Open one to re-run its search with your tags and notes, or download its tagged passages as a CSV file.</p>
-  <p class="small" style="margin-top:0;padding:10px 12px;border-radius:10px;background:var(--soft)"><b>How long are projects kept?</b> They live in this browser only, until you clear its browsing data (cache, cookies and site data). They don’t follow you to another browser or device. Use <b>Back up all</b> to save a copy you can restore anywhere.</p>
+  <p class="small" style="margin-top:0;padding:10px 12px;border-radius:10px;background:var(--soft)"><b>How long are saved searches kept?</b> They live in this browser only, until you clear its browsing data (cache, cookies and site data). They don’t follow you to another browser or device. Use <b>Back up all</b> to save a copy you can restore anywhere.</p>
   <div id="projList"></div>
   <h3 class="mh">Saved visual maps</h3>
   <div id="mapList"></div>
@@ -1127,7 +1127,7 @@ function tagSummary(){
  const pr=curProj();
  if(!pr||!Object.keys(pr.rows).length){$('#tagSum').textContent='';return}
  const c=projCounts(pr);
- $('#tagSum').textContent=`Tagged: ${c.rel} relevant · ${c.tan} tangential · ${c.irr} irrelevant · ${c.notes} notes — saved under My projects`;
+ $('#tagSum').textContent=`Tagged: ${c.rel} relevant · ${c.tan} tangential · ${c.irr} irrelevant · ${c.notes} notes — saved under My searches`;
 }
 const FAMS={spanish:'Spanish',portuguese:'Portuguese',italian:'Italian',french:'French',german:'German',russian:'Russian',esperanto:'Esperanto',arabic:'Arabic',yiddish:'Yiddish',ladino:'Ladino',polish:'Polish',hungarian:'Hungarian',ukrainian:'Ukrainian',chinese:'Chinese',finnish:'Finnish',persian:'Persian'};
 function famTag(r){const f=r.fam;if(!f||f==='hebrew'||f==='english')return '';return ` · <span class="ftag">matched in a ${esc(FAMS[f]||f[0].toUpperCase()+f.slice(1))} translation</span>`}
@@ -1265,7 +1265,7 @@ function projKey(){
 function projId(k){let h=0;for(let i=0;i<k.length;i++)h=(h*31+k.charCodeAt(i))|0;return 'p'+(h>>>0).toString(36)}
 const curProj=()=>S.pid?S.projects[S.pid]:null;
 function loadProject(){S.pid=projId(projKey());const p=S.projects[S.pid];S.tags=p?p.tags:{}}
-function saveProjects(){try{localStorage.setItem('sfs.projects',JSON.stringify(S.projects));return true}catch(e){status('Could not save to this browser’s storage (it may be full). Back up and delete old projects under My projects.');return false}}
+function saveProjects(){try{localStorage.setItem('sfs.projects',JSON.stringify(S.projects));return true}catch(e){status('Could not save to this browser’s storage (it may be full). Back up and delete old searches under My searches.');return false}}
 function ensureProject(){
  if(!S.pid)loadProject();
  let p=S.projects[S.pid];
@@ -1294,7 +1294,7 @@ function projCsv(p){
 function renderProjects(){
  const ps=Object.values(S.projects).sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));
  $('#projList').innerHTML=ps.length?ps.map(p=>{const c=projCounts(p);const f=(p.settings&&p.settings.filters)||[];const d=String(p.updated||p.created).slice(0,10);
-  return`<div class="pj${p.id===S.pid?' cur':''}"><div><b dir="${dirOf(p.query)}">${esc(p.query)}</b><small>${esc(d)} · ${c.rel} relevant · ${c.tan} tangential · ${c.irr} irrelevant · ${c.notes} notes${f.length?' · limited to '+esc(f.map(x=>x.split('/').pop()).join(', ')):''}</small></div><div class="pjb"><button class="btn pri" type="button" data-po="${esc(p.id)}">Open</button><button class="btn" type="button" data-pc="${esc(p.id)}">CSV</button><button class="btn" type="button" data-pd="${esc(p.id)}">Delete</button></div></div>`}).join(''):'<div class="pjempty">No projects yet. Tag or annotate a passage and its search is saved here.</div>';
+  return`<div class="pj${p.id===S.pid?' cur':''}"><div><b dir="${dirOf(p.query)}">${esc(p.query)}</b><small>${esc(d)} · ${c.rel} relevant · ${c.tan} tangential · ${c.irr} irrelevant · ${c.notes} notes${f.length?' · limited to '+esc(f.map(x=>x.split('/').pop()).join(', ')):''}</small></div><div class="pjb"><button class="btn pri" type="button" data-po="${esc(p.id)}">Open</button><button class="btn" type="button" data-pc="${esc(p.id)}">CSV</button><button class="btn" type="button" data-pd="${esc(p.id)}">Delete</button></div></div>`}).join(''):'<div class="pjempty">No saved searches yet. Tag or annotate a passage and its search is saved here.</div>';
 }
 function openProj(id){
  const p=S.projects[id];if(!p)return;const st=p.settings||{};
@@ -1323,7 +1323,7 @@ async function restoreAll(file){
   }
   if(b.dates&&typeof b.dates==='object')for(const[k,v]of Object.entries(b.dates)){if(!(k in S.dates))S.dates[k]=validYear(v)}
   saveDates();saveProjects();if(S.pid&&S.projects[S.pid])S.tags=S.projects[S.pid].tags;
-  renderProjects();render();$('#projMsg').textContent=`Restored ${n} project${n===1?'':'s'}.`;
+  renderProjects();render();$('#projMsg').textContent=`Restored ${n} saved search${n===1?'':'es'}.`;
  }catch(e){$('#projMsg').textContent='Could not restore that file: '+e.message}
 }
 function syncViewerTags(){
