@@ -59,6 +59,9 @@ header{background:var(--band);color:#fff;padding-block:18px 36px}
 .top>.logo{grid-column:1}.topmid{grid-column:3}.top>.topr{grid-column:5}
 @media(max-width:560px){.top{grid-template-columns:auto auto;justify-content:space-between}.top>.logo{grid-column:1}.top>.topr{grid-column:2}.topmid{grid-column:1/-1;grid-row:2;justify-self:start}}
 .topmid #projBtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:42px;padding:8px 16px}
+.topmid{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.topmid #supBtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:42px;padding:8px 16px;text-decoration:none}
+.topmid #supBtn:hover,.topmid #supBtn:focus-visible{border-color:#e9b44c}
 .logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;line-height:1.1}
 .lname{display:flex;flex-direction:column;justify-content:center;height:52px;white-space:nowrap}
 .lname span:first-child{font-size:23px;letter-spacing:-.01em}
@@ -145,6 +148,12 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
 @media(max-width:640px){.advl li,.advx div{grid-template-columns:minmax(0,1fr)}.advk{padding-top:0}.advv{flex-direction:column}.advx .qex{min-width:0}}
 .qex{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:4px 10px;min-height:36px;font:500 15px/1.2 var(--he);cursor:pointer;unicode-bidi:plaintext}
 .qex:hover{background:rgba(255,255,255,.22)}
+.exs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:12px}
+.exs>span{color:rgba(255,255,255,.78);font-size:14px;margin-inline-end:2px}
+.exs button{display:inline-flex;align-items:center;min-height:36px;padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font:500 15px/1.2 "Public Sans",system-ui,sans-serif;cursor:pointer}
+.exs button:hover{background:rgba(255,255,255,.2)}
+.exs button b{font-weight:500}.exs button b[lang=he]{font:500 17px/1.1 var(--he)}
+@media(max-width:560px){.exs button{padding:5px 10px}}
 #sbCard{margin:0 0 16px}
 .uload{position:relative;display:flex;gap:12px;align-items:center;padding:16px 14px 18px;margin:6px 0;border-radius:10px;background:var(--soft);overflow:hidden;min-height:72px}
 .uload b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
@@ -186,7 +195,7 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
  <div class="wrap">
   <div class="top">
    <a class="logo" href="#about" data-about="" aria-label="About Mareh Makom (beta)"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#fbf7ef"/><path d="M71 0Q71 74 75.5 127.0Q80 180 90.5 220.5Q101 261 119 298L148 358Q153 367 150.5 373.5Q148 380 138 381L88 389Q65 393 51.0 410.0Q37 427 37 465Q37 494 44.0 521.0Q51 548 59.5 568.5Q68 589 72 597H91V583Q91 567 98.0 560.0Q105 553 116 551L169 544Q191 541 202.0 528.0Q213 515 217.0 496.5Q221 478 221 458Q221 444 219.5 431.5Q218 419 216 410L217 408Q237 418 255.5 438.0Q274 458 288.0 488.0Q302 518 309 557H318Q327 557 345.0 550.5Q363 544 382.5 532.5Q402 521 417 507Q448 480 465.5 440.5Q483 401 491.0 356.5Q499 312 499 270Q499 230 494.0 180.0Q489 130 482.0 82.0Q475 34 470 0Z" transform="translate(19.508,10.598) scale(0.132,-0.132) translate(-37,-597)" fill="#2d5c9e"/><path d="M71 0Q71 74 75.5 127.0Q80 180 90.5 220.5Q101 261 119 298L148 358Q153 367 150.5 373.5Q148 380 138 381L88 389Q65 393 51.0 410.0Q37 427 37 465Q37 494 44.0 521.0Q51 548 59.5 568.5Q68 589 72 597H91V583Q91 567 98.0 560.0Q105 553 116 551L169 544Q191 541 202.0 528.0Q213 515 217.0 496.5Q221 478 221 458Q221 444 219.5 431.5Q218 419 216 410L217 408Q237 418 255.5 438.0Q274 458 288.0 488.0Q302 518 309 557H318Q327 557 345.0 550.5Q363 544 382.5 532.5Q402 521 417 507Q448 480 465.5 440.5Q483 401 491.0 356.5Q499 312 499 270Q499 230 494.0 180.0Q489 130 482.0 82.0Q475 34 470 0H197L226 161H453Q455 179 456.5 196.0Q458 213 458 226Q458 272 444.0 308.0Q430 344 400.5 365.0Q371 386 324 386Q285 386 257.5 373.5Q230 361 213.5 345.5Q197 330 188 319Q160 286 143.5 239.5Q127 193 120.5 133.5Q114 74 114 0Z" transform="translate(38.256,41.304) scale(0.07128,-0.07128) translate(-37,-597)" fill="#fbf7ef"/></svg><span class="lname"><span>Mareh Makom<span class="beta">Beta</span></span><span dir="rtl">מראה מקום</span></span></a>
-   <div class="topmid"><button class="btn" id="projBtn" type="button">My searches</button></div>
+   <div class="topmid"><button class="btn" id="projBtn" type="button">My searches</button><a class="btn" id="supBtn" href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="header">Support this project</a></div>
    <div class="topr"><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
     <h1>Explore a word or phrase<br>across Jewish textual history</h1>
@@ -196,6 +205,12 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
    <button class="btn pri" type="submit" id="goText">Find passages</button>
    <button class="btn vis" type="button" id="goVis">See patterns</button>
   </form>
+  <div class="exs" id="exs" role="group" aria-label="Example searches">
+   <span>Try an example:</span>
+   <button type="button" data-exq="קול דממה דקה"><b lang="he" dir="rtl">קול דממה דקה</b></button>
+   <button type="button" data-exq="Love your neighbor as yourself"><b>Love your neighbor as yourself</b></button>
+   <button type="button" data-exq="lumière"><b lang="fr">lumière</b></button>
+  </div>
   <div class="modes" role="group" aria-label="Search options">
    <span id="scopeChips" style="display:contents"></span><button type="button" id="scopeBtn" aria-expanded="false" aria-controls="rg">Search in: <b>whole library</b> ▾</button>
    <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Advanced search</button>
@@ -767,6 +782,9 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 #fbPop h3{margin:0 34px 4px 0;font-size:18px}
 #fbPop .fbx{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:999px;background:var(--soft);color:inherit;font-size:18px;line-height:1;cursor:pointer}
 @media(max-width:560px){#fbPop{left:0;right:0;bottom:0;width:100%;max-height:85vh;border-radius:16px 16px 0 0}}
+#supDlg{max-width:min(460px,94vw);width:100%}
+#supDlg p{margin:0 0 10px;line-height:1.55}
+#supGo{text-decoration:none}
 #aboutDlg{max-width:min(680px,94vw);width:100%;max-height:90vh;overflow:auto}
 #aboutDlg h2{margin-bottom:4px}
 #aboutDlg h2.sec{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
@@ -779,7 +797,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 #aboutDlg .he{font-family:var(--he);font-size:1.1em}
 .howlink{display:inline-block;margin-top:2px;font-size:14px;color:var(--acc);text-decoration:underline}
 </style>
-<footer><div class="wrap"><a href="#about" data-about="" style="color:inherit;font-weight:600">About</a> · Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
+<footer><div class="wrap"><a href="#about" data-about="" style="color:inherit;font-weight:600">About</a> · <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="footer" style="color:inherit;font-weight:600">Support this project</a> · Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
 
 <dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
  <form method="dialog">
@@ -797,6 +815,15 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
  </form>
 </dialog>
 
+<dialog id="supDlg" aria-labelledby="supH">
+ <div>
+  <h2 id="supH">Support this project</h2>
+  <p>Mareh Makom is free and open source, and it will stay that way.</p>
+  <p>All contributions go directly to help cover the technology costs of maintaining and building this site.</p>
+  <p class="muted small">Payments are handled securely by Stripe. Contributions go to Seven Species LLC, which runs the site, and aren’t tax-deductible.</p>
+  <div class="drow"><button class="btn" type="button" id="supNo">Not now</button><a class="btn pri" id="supGo" href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener">Continue to Stripe</a></div>
+ </div>
+</dialog>
 <dialog id="aboutDlg" aria-labelledby="aboutH">
  <div>
   <h2 id="aboutH">About Mareh Makom</h2>
@@ -805,6 +832,8 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <p>Powered by Sefaria and <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" target="_blank" rel="noopener">listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" target="_blank" rel="noopener">Sefaria API</a>, and each passage keeps the license of its version.</p>
   <h3>Free and open source</h3>
   <p>No account and no fee. The code is public on <a href="https://github.com/asam26/mareh-makom" target="_blank" rel="noopener">GitHub</a> under the MIT License, so anyone can check how it works or build on it.</p>
+  <h3 id="support" tabindex="-1">Support this project</h3>
+  <p>Mareh Makom is free and open source, and it will stay that way. If it helps your work, you can <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="about">contribute toward the technology costs of maintaining and building it</a>. Contributions go to Seven Species LLC, which runs the site, and aren’t tax-deductible.</p>
   <h3>Your privacy</h3>
   <p>Searches go straight from your browser to Sefaria. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
   <h2 class="sec" id="numbers" tabindex="-1">What the numbers mean</h2>
@@ -881,7 +910,20 @@ const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long
 const SEFARIA_KEY='sfr_cTyPwkv8fcjsZYa6RyENHOWGgqoUGMR0';let keyOff=false;
 const keyed=(u,h={})=>{try{const x=new URL(u);if(SEFARIA_KEY&&!keyOff&&x.protocol==='https:'&&/^(www\.)?sefaria\.org$/.test(x.hostname))h['x-api-key']=SEFARIA_KEY}catch(e){}return h};
 const LAT={v:0.8};
+/* example searches on the home screen: Sefaria's answers for them are saved in data/examples/ and replayed, so the first look is instant. Anything not saved (other settings, narrowing, a later page) goes to Sefaria as usual. EX.rec, set only by the recording script, collects answers for new packs. */
+const EXS={'קול דממה דקה':'kol-demamah-dakah','Love your neighbor as yourself':'love-your-neighbor','lumière':'lumiere'};
+const EX={p:new Map(),on:null,want:null,rec:null,part:new Set(),refs:new Set()};
+const exKey=(path,body)=>path+(body?' '+JSON.stringify(body):'');
+const exLive=()=>!!(EX.on&&EX.on.q===S.q&&S.base===DEF);
+function exPack(q){const slug=EXS[q];if(!slug||S.base!==DEF)return Promise.resolve(null);
+ if(!EX.p.has(slug))EX.p.set(slug,fetch('data/examples/'+slug+'.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(()=>{EX.p.delete(slug);return null}));return EX.p.get(slug)}
+const exNote=()=>{if(exLive())status('A saved example: Sefaria’s results as of '+new Date(EX.on.savedAt+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+', so it opens instantly.');else if($('#status').textContent.startsWith('A saved example'))status('')};
+async function exUse(q){const pk=await exPack(q);if(!pk||pk.q!==q){if(EX.on&&EX.on.q!==q)EX.on=null;return}EX.on=pk;(pk.refs||[]).forEach(r=>EX.refs.add(r));for(const[sec,L]of Object.entries(pk.links||{}))if(!C.cache.has(sec)){C.cache.set(sec,L);EX.part.add(sec)}}
+/* same draws every time for a saved example (so its saved answers match), random otherwise */
+function rand(tag){if(!exLive()&&!EX.rec)return Math.random;let a=2166136261;for(const ch of tag+'|'+S.q)a=Math.imul(a^ch.codePointAt(0),16777619);a>>>=0;
+ return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 async function api(path,body){
+ if(exLive()){const k=exKey(path,body);if(Object.prototype.hasOwnProperty.call(EX.on.api,k)){await sleep(0);return structuredClone(EX.on.api[k])}}
  const u=url(path),t0=performance.now();
  let r;
  const deep=body&&(+body.start||0)+(+body.size||0)>MAXR;
@@ -896,7 +938,8 @@ async function api(path,body){
  }
  if(!r.ok)throw new Error('HTTP '+r.status+' from '+u);
  LAT.v=LAT.v*0.8+Math.min(6,(performance.now()-t0)/1000)*0.2;
- return r.json();
+ const j=await r.json();if(EX.rec&&!/^\/api\/links\//.test(path))EX.rec[exKey(path,body)]=structuredClone(j);
+ return j;
 }
 function netErr(e){
  if(e instanceof TypeError)return 'Could not reach '+S.base+'. If your browser blocks requests from a file opened on disk, host this page (GitHub Pages, Netlify) or set a proxy under Connection.';
@@ -984,8 +1027,8 @@ async function sw(b){
 async function comboSample(live){
  const P=QP(),b0=body(0,0,undefined,true),c=await comboCount(b0),ws=P.kind==='or'?P.terms:[P.terms[0]];
  const tc=ws.map(w=>Math.min(MAXR,(c.parts.find(x=>x.w.length===1&&x.w[0]===w)||{n:0}).n)),tot=tc.reduce((a,x)=>a+x,0);if(!tot)return[];
- const ex=P.kind==='not'?await comboExcl(b0):null,SZ=25,N=36,used=new Set(),picks=[],map=new Map(),seen=new Set();
- for(let t=0;picks.length<N&&t<N*4;t++){let r=Math.random()*tot,j=0;while(j<tc.length-1&&r>=tc[j]){r-=tc[j];j++}const st=Math.floor(Math.random()*Math.max(1,tc[j]-SZ)),id=j+':'+Math.floor(st/SZ);if(used.has(id))continue;used.add(id);picks.push([j,st])}
+ const ex=P.kind==='not'?await comboExcl(b0):null,SZ=25,N=36,used=new Set(),picks=[],map=new Map(),seen=new Set(),R=rand('combo');
+ for(let t=0;picks.length<N&&t<N*4;t++){let r=R()*tot,j=0;while(j<tc.length-1&&r>=tc[j]){r-=tc[j];j++}const st=Math.floor(R()*Math.max(1,tc[j]-SZ)),id=j+':'+Math.floor(st/SZ);if(used.has(id))continue;used.add(id);picks.push([j,st])}
  let i=0,fails=0;const w=async()=>{while(i<picks.length&&live()){const[j,st]=picks[i++];try{const d=await api('/api/search-wrapper',{...subBody(b0,[ws[j]]),start:st,size:SZ,aggs:[]});
    const hs=((d.hits&&d.hits.hits)||[]).filter(h=>!seen.has(h._id)&&!(ex&&ex.ids.has(h._id)));hs.forEach(h=>seen.add(h._id));parse({hits:{hits:hs}}).rows.forEach(x=>merge(map,x))}catch(e){if(e instanceof TypeError)throw e;fails++}await sleep(60)}};
  await Promise.all([w(),w(),w()]);if(!map.size&&fails)throw new Error('HTTP 500 from Sefaria');return[...map.values()]}
@@ -1131,6 +1174,7 @@ async function search(page=0,fromInput=false){
  if(fromInput||!S.q)S.q=$('#q').value.trim();if(!S.q)return;
  if(inSplit(S.q)){const r=await scopeFromQ(S.q);if(!r)return;S.q=r}else if(fromInput)scopeMsg('');
  const req=++S.req;S.err=null;
+ if(page===0&&(EX.want===S.q||EX.on)){await exUse(EX.want===S.q||(EX.on&&EX.on.q===S.q)?S.q:'');if(req!==S.req)return}
  if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
  if(page===0){trSearch();loadSB();if(fromInput){FB.n++;store.set('fbN',FB.n)}}
  S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
@@ -1145,7 +1189,10 @@ async function search(page=0,fromInput=false){
   if(page===0){S.years=d.years||[];const sum=S.buckets.reduce((a,b)=>a+b.doc_count,0);S.capped=d.capped;S.total=d.capped?Math.max(d.total,sum):d.total;S.cinfo=null}
   busy(false);$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();autoTimeline();
   if(page===0&&S.cent!==null&&S.years.length&&!S.collected)loadCentury(S.cent);
-  if(S.vis&&page===0){visPlan();runUse()}
+  const exMap=page===0&&exLive()&&!S.filters.length&&S.cent===null&&!S.collected;
+  if(exMap&&EX.on.sample&&!C.sample)C.sample=EX.on.sample;
+  if(S.vis&&page===0){visPlan();runUse();if(exMap&&EX.on.full&&!C.pipe)runVis().then(exNote)}
+  if(page===0)exNote();
  }catch(e){if(req!==S.req)return;busy(false);S.err={msg:netErr(e),retry:()=>search(page)};$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render()}
 }
 function shareHash(){
@@ -1291,7 +1338,7 @@ async function collect(o={}){
     const d=parse(await sw(body(start,CPAGE,job.f,true)));
     if(!d.rows.length)break;
     d.rows.forEach(r=>{merge(map,r);seen.add(r.ref+'\u0001'+r.ver)});jobGot+=d.rows.length;start+=CPAGE;if(o.prog)o.prog(seen.size);
-    if(start<lim||n<jobs.length-1)await sleep(400);
+    if(start<lim||n<jobs.length-1)await sleep(exLive()?0:400);
    }
    if(jobGot<lim&&!S.stop)short+=lim-jobGot;
   }
@@ -1538,8 +1585,8 @@ async function loadSample(live){
  const map=new Map();
  if(S.total<=1000)return(await allRows(live)).slice();
  if(combo())return comboSample(live);
- const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.total}];const lim=j=>Math.min(j.c,MAXR),tot=jobs.reduce((a,j)=>a+lim(j),0),SZ=25,N=36,used=new Set(),picks=[];
- for(let tries=0;picks.length<N&&tries<N*4;tries++){let r=Math.random()*tot,j=jobs[0];for(const x of jobs){if(r<lim(x)){j=x;break}r-=lim(x)}const st=Math.floor(Math.random()*Math.max(1,lim(j)-SZ));const id=jobs.indexOf(j)+':'+Math.floor(st/SZ);if(used.has(id))continue;used.add(id);picks.push([j,st])}
+ const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.total}];const lim=j=>Math.min(j.c,MAXR),tot=jobs.reduce((a,j)=>a+lim(j),0),SZ=25,N=36,used=new Set(),picks=[],R=rand('sample');
+ for(let tries=0;picks.length<N&&tries<N*4;tries++){let r=R()*tot,j=jobs[0];for(const x of jobs){if(r<lim(x)){j=x;break}r-=lim(x)}const st=Math.floor(R()*Math.max(1,lim(j)-SZ));const id=jobs.indexOf(j)+':'+Math.floor(st/SZ);if(used.has(id))continue;used.add(id);picks.push([j,st])}
  let i=0,fails=0;const w=async()=>{while(i<picks.length&&live()){const[j,st]=picks[i++];try{const d=parse(await sw(body(st,SZ,j.f,true)));d.rows.forEach(x=>merge(map,x))}catch(e){if(e instanceof TypeError)throw e;fails++}await sleep(60)}};
  await Promise.all([w(),w(),w()]);
  if(!map.size&&fails)throw new Error('HTTP 500 from Sefaria');
@@ -2054,8 +2101,9 @@ const IDB={p:null,
  async all(st){const d=await this.open();if(!d)return[];return new Promise(ok=>{try{const q=d.transaction(st).objectStore(st).getAll();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])}catch(e){ok([])}})}
 };
 const LTTL=30*864e5;
-async function getSec(sec){
- if(C.cache.has(sec))return C.cache.get(sec);
+/* a saved example keeps only the links of its own results, so another passage in that chapter is looked up in full */
+async function getSec(sec,ref){
+ if(C.cache.has(sec)&&!(ref&&EX.part.has(sec)&&!EX.refs.has(ref)))return C.cache.get(sec);EX.part.delete(sec);
  const hit=await IDB.get('links',sec);if(hit&&Date.now()-hit.at<LTTL){C.cache.set(sec,hit.L);return hit.L}
  const d=await api('/api/links/'+encodeURI(sec.replace(/:/g,'.').replace(/ /g,'_').replace(/[?#]/g,''))+'?with_text=0');
  const L=(Array.isArray(d)?d:[]).filter(x=>x&&typeof x.ref==='string'&&(x.type||'') in LINKT).map(x=>{const a=Array.isArray(x.anchorRefExpanded)&&x.anchorRefExpanded.length?x.anchorRefExpanded:[x.anchorRef];return{a:a.length>40?[]:a.map(String),o:x.ref,t:x.type||'',c:x.category||'',d:firstYear(x.compDate)}}).filter(x=>x.a.length);
@@ -2227,10 +2275,10 @@ async function runSample(){
  try{
   const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.total}];
   const lim=j=>Math.min(j.c,MAXR),tot=jobs.reduce((a,j)=>a+lim(j),0);
-  const map=new Map(),used=new Set();C.step='Step 1 of 2 · ';
+  const map=new Map(),used=new Set(),R=rand('conn');C.step='Step 1 of 2 · ';
   for(let i=0,tries=0;i<SAMPLE_N&&tries<SAMPLE_N*4&&!C.stop;tries++){
-   let r=Math.random()*tot,j=jobs[0];for(const x of jobs){if(r<lim(x)){j=x;break}r-=lim(x)}
-   const start=Math.floor(Math.random()*Math.max(1,lim(j)-SAMPLE_SZ));const k=jobs.indexOf(j)+':'+Math.floor(start/SAMPLE_SZ);if(used.has(k))continue;used.add(k);
+   let r=R()*tot,j=jobs[0];for(const x of jobs){if(r<lim(x)){j=x;break}r-=lim(x)}
+   const start=Math.floor(R()*Math.max(1,lim(j)-SAMPLE_SZ));const k=jobs.indexOf(j)+':'+Math.floor(start/SAMPLE_SZ);if(used.has(k))continue;used.add(k);
    progress(C.step+`Drawing a random sample… ${i+1} of ${SAMPLE_N} draws`);
    const d=parse(await sw(body(start,SAMPLE_SZ,j.f,true)));d.rows.forEach(x=>merge(map,x));i++;
    await sleep(300);
@@ -2398,7 +2446,7 @@ async function traceBack(ref){
  const start=findAnyRow(ref);const seen=new Set([ref]);let count=0;const MAXN=40,MAXD=4,MAXK=6;
  const kids=async(r,y,d)=>{
   if(d>=MAXD||count>=MAXN)return[];
-  let L;try{L=await getSec(secOf(r))}catch(e){return[]}
+  let L;try{L=await getSec(secOf(r),r)}catch(e){return[]}
   if(tok!==C.traceTok)return[];
   const ex=new Set(expandRef(r)),by=new Map();
   for(const l of L){if(!linkOk(l.t)||!l.a.some(a=>ex.has(a)))continue;if(otherCites(y,l)!==false)continue;if(seen.has(l.o)||by.has(l.o))continue;by.set(l.o,l)}
@@ -2495,7 +2543,7 @@ function findAnyRow(ref){const all=[...(S.collected||[]),...(C.sample||[]),...(S
 async function renderCite(){
  const c=S.cur,box=$('#vCite');if(!c||box.hidden)return;const r=c.r;
  if(!c.cite){box.innerHTML='<p class="muted">Looking up links…</p>';
-  try{const L=await getSec(secOf(r.ref));c.cite=L.filter(l=>l.a.includes(r.ref))}catch(e){if(S.cur===c)box.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>';return}
+  try{const L=await getSec(secOf(r.ref),r.ref);c.cite=L.filter(l=>l.a.includes(r.ref))}catch(e){if(S.cur===c)box.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>';return}
   if(S.cur!==c||box.hidden)return}
  const only=!!C.citeOnly,ya=rowYear(r),g={later:[],earlier:[],other:[]};
  const byO=new Map();for(const l of c.cite){if(!linkOk(l.t))continue;const x=byO.get(l.o);if(x){x.ts.add(l.t);continue}byO.set(l.o,{...l,ts:new Set([l.t])})}
@@ -2772,6 +2820,11 @@ document.addEventListener('click',e=>{
 $('#optBtn').addEventListener('click',()=>{const o=$('#opts');o.hidden=!o.hidden;$('#optBtn').setAttribute('aria-expanded',String(!o.hidden))});
 $('#qform').addEventListener('submit',e=>{e.preventDefault();S.vis=false;search(0,true)});
 document.addEventListener('submit',e=>{if(e.target.id!=='gemForm')return;e.preventDefault();GEM.typed=$('#gemIn').value.trim();drawGem()});
+$('#exs').addEventListener('click',e=>{const b=e.target.closest('[data-exq]');if(!b)return;const q=b.dataset.exq;$('#q').value=q;$('#q').dir=dirOf(q);
+ if(S.filters.length||S.cent!==null){S.filters=[];store.set('filters',S.filters);S.cent=null;store.set('cent',null);rScope();chips()}
+ EX.want=q;track('example',{q});S.vis=true;S.tf='all';C.note='';search(0,true)});
+$('#exs').addEventListener('pointerover',e=>{const b=e.target.closest('[data-exq]');if(b)exPack(b.dataset.exq)});
+$('#exs').addEventListener('focusin',e=>{const b=e.target.closest('[data-exq]');if(b)exPack(b.dataset.exq)});
 $('#goVis').addEventListener('click',()=>{const typed=!!$('#q').value.trim();if(!typed&&!S.q){$('#q').focus();return}S.vis=true;S.tf='all';C.note='';search(0,typed)});
 $('#q').addEventListener('input',e=>{e.target.dir=HEB.test(e.target.value)?'rtl':'ltr'});
 const radios=(name,key)=>{document.querySelectorAll(`input[name=${name}]`).forEach(x=>{x.addEventListener('change',()=>{S[key]=x.value;store.set(key,x.value);modeHint();if(S.q)search(0,true)})})};
@@ -2899,6 +2952,9 @@ fbInit();
 function openAbout(sec){const d=$('#aboutDlg');if(!d)return;if(!d.open)d.showModal();d.scrollTop=0;if(sec){const h=$('#'+sec);if(h){d.scrollTop=h.offsetTop-12;h.focus({preventScroll:true})}}track('about',{part:sec||'top'})}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-about]');if(!a)return;e.preventDefault();openAbout(a.dataset.about)});
 $('#aboutClose').addEventListener('click',()=>$('#aboutDlg').close());
+let supFrom='';document.addEventListener('click',e=>{const a=e.target.closest('[data-support]');if(!a)return;e.preventDefault();supFrom=a.dataset.support;const d=$('#supDlg');if(!d.open)d.showModal();track('support',{from:supFrom})});
+$('#supNo').addEventListener('click',()=>$('#supDlg').close());
+$('#supGo').addEventListener('click',()=>{track('support-go',{from:supFrom});$('#supDlg').close()});
 $('#aboutDlg').addEventListener('close',()=>{if(/^#(about|numbers)$/.test(location.hash))try{history.replaceState(null,'',location.pathname)}catch(e){}});
 $('#methodBtn').addEventListener('click',()=>{$('#methodText').value=methodNote();$('#methodDlg').showModal()});
 $('#methodCopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#methodText').value);e.target.textContent='Copied'}catch(x){$('#methodText').select();e.target.textContent='Press Cmd+C'}setTimeout(()=>e.target.textContent='Copy note',1800)});
