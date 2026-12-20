@@ -283,6 +283,15 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
 main.wrap{padding-block:22px 48px}
 .sech{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between;border-bottom:3px solid var(--ui);padding-bottom:10px;margin:0 0 12px}
 .sech h2{margin:0;font:700 clamp(24px,2.6vw,30px)/1.1 var(--he);color:var(--ui)}
+.sech{border-bottom-color:var(--line)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rtabs{display:flex;gap:6px;margin-bottom:-13px}
+.rtabs button{border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);font:700 clamp(22px,2.4vw,28px)/1.1 var(--he);padding:6px 14px 10px;cursor:pointer;border-radius:8px 8px 0 0}
+.rtabs button:hover{color:var(--ink);background:var(--soft)}
+.rtabs button[aria-selected=true]{color:var(--ui);border-bottom-color:var(--ui);background:none}
+.rtabs button#tabV[aria-selected=true]{color:var(--vis);border-bottom-color:var(--vis)}
+.rtabs button:focus-visible{outline:2px solid var(--ui);outline-offset:-2px}
+@media(max-width:560px){.sech{border-bottom:0;padding-bottom:0}.sech .rtabs{flex:1 1 100%;order:-1;margin-bottom:0;border-bottom:3px solid var(--line)}.rtabs button{flex:1 1 0;text-align:center;padding-inline:6px;margin-bottom:-3px}}
 .over{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;margin:0 0 12px}
 #narrowBox{background:var(--soft);border-radius:14px;padding:14px;margin:0 0 16px}
 .nhead{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:10px}
@@ -490,6 +499,7 @@ a.ubar{text-decoration:none;color:inherit}a.ubar:hover span{text-decoration:unde
 #charts.vis #firstCard{grid-area:first;contain:size;display:flex;flex-direction:column;overflow:hidden}#charts.vis #first{flex:1 1 auto;min-height:0;overflow:auto;padding-inline-end:4px}}
 @media(max-width:899px){#charts.vis{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tl" "rel" "first" "tm";overflow:visible;margin-inline:0;padding-inline:0}#charts.vis .chart{flex:none}#charts.vis #tlBox{grid-area:tl}#charts.vis #relCard{grid-area:rel}#charts.vis #firstCard{grid-area:first}#charts.vis #tmBox{grid-area:tm}}
 #tm{position:relative;width:100%}
+.rtcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}.rtcols h4{margin:2px 0 4px;font-size:13px;font-weight:600;color:var(--mute)}.rtcols .bar{grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.2em}.rtcols .bar i{background:var(--c)}.rtcols .bar:hover i{background:var(--c);opacity:.75}.rtcols h4:not(:first-child){margin-top:10px}@media(max-width:599px){.rtcols{grid-template-columns:minmax(0,1fr)}.rtcols .bar{grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.2em}.rtcols>div+div{margin-top:8px}}
 .tmg{position:absolute;background:color-mix(in srgb,var(--c) 18%,var(--card));border:1px solid var(--card);overflow:hidden}
 .tmg.on{outline:3px solid var(--ink);outline-offset:-3px}
 .tmh{position:absolute;left:0;top:0;right:0;height:20px;border:0;background:none;text-align:start;padding:2px 6px;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -617,7 +627,8 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 </style>
 <main class="wrap">
  <section aria-labelledby="rh" class="results">
-  <div class="sech"><h2 id="rh">Passages</h2>
+  <div class="sech"><h2 id="rh" class="vh">Passages</h2>
+   <div class="rtabs" role="tablist" aria-label="Show results as"><button type="button" role="tab" id="tabP" aria-selected="true">Passages</button><button type="button" role="tab" id="tabV" aria-selected="false" tabindex="-1">Patterns</button></div>
    <div class="tools" id="rankBox">
     <label class="small" for="rank">Ranked by</label>
     <select id="rank">
@@ -635,7 +646,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <div id="narrow" aria-live="polite"></div>
    <div class="npick" id="npick"><label>Corpus <select id="pkC" aria-label="Narrow to a corpus"></select></label><label>Book <select id="pkB" aria-label="Narrow to a book"></select></label><label>Century <select id="pkT" aria-label="Narrow to a century"></select></label></div>
    <div id="charts">
-    <div class="chart" id="tmBox" hidden><h3>Where it surfaces, by corpus and book</h3><p class="cnote">Each block is a corpus, divided into its books and sized by results. Click one to narrow.</p><div id="tm"></div></div>
+    <div class="chart" id="tmBox" hidden><div class="cardh"><h3>Where it surfaces, by corpus and book</h3><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-rt="n">Results</button><button type="button" data-rt="r">Per 100,000 words</button></span></div><p class="cnote" id="tmNote">Each block is a corpus, divided into its books and sized by results. Click one to narrow.</p><div id="tm"></div><div id="tmRate" class="rtcols" hidden></div></div>
     <div class="chart" id="dcC"><h3>Where it surfaces, by corpus</h3><div id="distC"></div></div>
     <div class="chart" id="dcB"><h3>Where it surfaces, by book</h3><div id="distB"></div></div>
     <div class="chart" id="tlBox"><div class="tlhead"><h3 id="tlH">When it appears, by century</h3><span class="seg2 sm tgSeg" role="group" aria-label="Group time by"><button type="button" data-tg="century">Century</button><button type="button" data-tg="era">Era</button></span><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div id="tlMsg"></div><div id="tl"></div></div>
@@ -906,7 +917,7 @@ const PART=9500;
 const CPAGE=250;
 const TAGS={rel:'Relevant',tan:'Tangential',irr:'Irrelevant'};
 const store={get(k,d){try{const v=localStorage.getItem('sfs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sfs.'+k,JSON.stringify(v))}catch(e){}}};
-const S={base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),rank:(r=>r==='order'?'date':r)(store.get('rank2','date')),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:(c=>c==='u'||Number.isInteger(c)&&c>=-35&&c<=21?c:null)(store.get('cent',null)),req:0,err:null,centRows:null,centBusy:0,years:[],more:{c:false,b:false},capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
+const S={rt:store.get('rt','n'),base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),rank:(r=>r==='order'?'date':r)(store.get('rank2','date')),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:(c=>c==='u'||Number.isInteger(c)&&c>=-35&&c<=21?c:null)(store.get('cent',null)),req:0,err:null,centRows:null,centBusy:0,years:[],more:{c:false,b:false},capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
 
 const norm=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/[֑-ׇ]/g,'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
 const fragHtml=f=>esc(String(f||'').replace(/<(?!\/?b>)[^>]*>/g,'')).replace(/&lt;b&gt;/g,'<mark>').replace(/&lt;\/b&gt;/g,'</mark>');
@@ -914,7 +925,8 @@ const plain=f=>String(f||'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
 const dirOf=s=>HEB.test(s)?'rtl':'ltr';
 const url=p=>S.base.replace(/\/+$/,'')+p;
 const status=t=>{$('#status').textContent=t};
-const sleep=ms=>new Promise(ok=>setTimeout(ok,ms));
+const sleep=ms=>new Promise(ok=>setTimeout(ok,exOn()?0:ms));
+function exOn(){try{return exLive()}catch(e){return false}}
 const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
 
 /* Sefaria API key: limited to marehmakom.org in Sefaria's Developer Settings, so it is safe in page code. Sent only to Sefaria over https. */
@@ -1592,7 +1604,7 @@ function allRows(live){if(U.all&&U.all.tok===U.tok)return U.all.p;const tok=U.to
  U.all={tok,p};p.catch(()=>{if(U.all&&U.all.p===p)U.all=null});return p}
 async function loadSample(live){
  await frRestore();if(frFull())return FR.rows.slice();
- if(S.collected){const a=[...S.collected];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,1500)}
+ if(S.collected&&!exLive()){const a=[...S.collected];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,1500)}
  const map=new Map();
  if(S.total<=1000)return(await allRows(live)).slice();
  if(combo())return comboSample(live);
@@ -1792,7 +1804,28 @@ function drawGem(){
   $('#gem').innerHTML=head+where+body})
  .catch(()=>{if(tok!==GEM.tok)return;GEM.cur=null;$('#gem').innerHTML=`<p class="muted small">The word list isn’t available right now, so only the values are shown. <button type="button" class="nclear" data-gretry>Try again</button></p>`});
 }
+const WORDS={},RT_MIN=5000,TM_NOTE='Each block is a corpus, divided into its books and sized by results. Click one to narrow.';
+function loadWords(){return WORDS.p||(WORDS.p=fetch('data/words.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{WORDS.b=j.books||{};WORDS.c=j.cats||{};WORDS.err=0;return j}).catch(()=>{WORDS.p=null;WORDS.err=1;return null}))}
+function rateRows(){const li=HEB.test(S.q)?0:1,top=new Map();S.buckets.forEach(b=>{const k=b.key.split('/')[0];top.set(k,(top.get(k)||0)+b.doc_count)});
+ const per=(x,w)=>{x.w=w;x.v=w>=RT_MIN?x.n/w*100000:null;return x};
+ const cats=[...top].map(([k,n])=>per({key:k,label:k,n},((WORDS.c[k]||[])[li])||0));
+ const books=S.buckets.map(b=>{const t=b.key.split('/').pop();return per({key:b.key,label:t,corpus:b.key.split('/')[0],n:b.doc_count},((WORDS.b[t]||[])[li])||0)});
+ const by=(a,b)=>b.v-a.v;return{li,cats:cats.filter(x=>x.v!=null).sort(by),books:books.filter(x=>x.v!=null).sort(by),skip:books.filter(x=>x.v==null).length,all:books}}
+function rateFmt(v){return v>=10?Math.round(v).toLocaleString():v>=1?v.toFixed(1):v.toFixed(2)}
+function drawRate(){
+ const box=$('#tmRate'),note=$('#tmNote');
+ if(!WORDS.b){box.innerHTML=WORDS.err?'<p class="muted small">Couldn’t load the word counts. Switch back and try again in a moment.</p>':'<p class="muted small">Loading word counts…</p>';note.textContent='';if(!WORDS.err)loadWords().then(()=>{if(S.rt==='r')drawTreemap()});else WORDS.err=0;return}
+ const R=rateRows(),lang=R.li?'English':'Hebrew and Aramaic',col=corpusColors(topGroups().map(g=>g[0]));
+ const bar=(x,m)=>{const on=S.filters.includes(x.key);return `<button class="bar${on?' on':''}" type="button" data-path="${esc(x.key)}" aria-pressed="${on}" style="--c:${col(x.key.split('/')[0])}" title="${esc(`${x.label}: ${x.n.toLocaleString()} results in ${x.w.toLocaleString()} words · ${rateFmt(x.v)} per 100,000 words · ${on?'click to remove this narrowing':'click to show only these'}`)}"><span>${esc(x.label)}</span><i style="width:${Math.max(2,x.v/m*100).toFixed(1)}%"></i><em>${rateFmt(x.v)}</em></button>`};
+ const list=(k,h,arr)=>{const n=S.more[k]?arr.length:7;return `<div><h4>${h}</h4>${arr.length?arr.slice(0,n).map(x=>bar(x,arr[0].v)).join(''):'<p class="muted small">None long enough to compare.</p>'}${arr.length>7?`<button type="button" class="more" data-rmore="${k}">${S.more[k]?'Show fewer':`Show all ${arr.length.toLocaleString()}`}</button>`:''}</div>`};
+ box.innerHTML=list('rc','Corpora',R.cats)+list('rb','Books',R.books);
+ note.textContent=`Results for every 100,000 ${lang} words Sefaria has in each corpus or book, so long texts don’t come first just for being long.${R.skip?` ${R.skip.toLocaleString()} book${R.skip===1?' is':'s are'} left out for being under ${RT_MIN.toLocaleString()} words, where one or two results would look huge.`:''} Click one to narrow.`;
+}
 function drawTreemap(){
+ document.querySelectorAll('[data-rt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rt===S.rt));
+ const rt=S.rt==='r';$('#tm').hidden=rt;$('#tmRate').hidden=!rt;
+ if(rt){if(S.buckets.length)drawRate();else $('#tmRate').innerHTML='';return}
+ $('#tmNote').textContent=TM_NOTE;
  const box=$('#tm');if(!box||!S.buckets.length){if(box)box.innerHTML='';return}
  const W=Math.max(260,Math.round(box.clientWidth||600)),H=W<600?300:W>1000?420:360;
  const groups=topGroups(),col=corpusColors(groups.map(g=>g[0]));
@@ -1885,6 +1918,7 @@ function ctxWords(r,heb,STOP){
  return out;
 }
 async function loadClusters(live){
+ if(exLive()&&EX.on.clusters&&U.sampleRows){const by=new Map(U.sampleRows.map(r=>[r.ref,r])),c=EX.on.clusters;if(c.few)return c;const pts=c.pts.map(([ref,x,y,k])=>({r:by.get(ref),x,y,c:k}));if(pts.every(p=>p.r))return{pts,cent:c.cent,labels:c.labels,n:c.n}}
  let rows=U.sampleRows||[];if(rows.length>CL_CAP){const st=rows.length/CL_CAP;rows=Array.from({length:CL_CAP},(_,i)=>rows[Math.floor(i*st)])}const heb=HEB.test(S.q),STOP=heb?STOP_HE:STOP_EN;
  const docs=rows.map(r=>({r,w:ctxWords(r,heb,STOP)})).filter(d=>d.w.length>=2);
  if(docs.length<40)return{few:true,n:docs.length};
@@ -1979,6 +2013,7 @@ async function runUse(){
  const key=useKey();if(U.key===key){renderUse();return}
  U.key=key;U.allBooks=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={};
  LZ.seen.clear();renderUse();lzWatch();
+ if(exLive())Object.keys(LAZY).forEach(lzSee);
 }
 /* ---------- run a card on every result ---------- */
 /* book dates and places come from a catalog built from Sefaria's export (data/catalog.json), so no lookups are needed */
@@ -2226,6 +2261,7 @@ function renderConn(){
  const box=$('#lkBox');const has=!!(S.q&&(S.total||S.collected))&&!S.err;const vis=has&&!!S.vis;
  box.hidden=!vis;syncRunBar();
  $('#rh').textContent=S.vis&&S.q?'Patterns':'Passages';
+ [['#tabP',!S.vis],['#tabV',!!S.vis]].forEach(([id,on])=>{const t=$(id);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
  $('#charts').hidden=!S.vis;$('#npick').hidden=!!S.vis;if(!S.vis)renderPick();
  $('#charts').classList.toggle('vis',!!S.vis);$('#tmBox').hidden=!S.vis;$('#dcC').hidden=$('#dcB').hidden=!!S.vis;if(S.vis&&S.buckets.length)requestAnimationFrame(drawTreemap);syncTg();renderUse();
  $('#nT').textContent=S.vis?'Where and when it appears':'Narrow these results';
@@ -2695,7 +2731,7 @@ const CEXP={
  tlBox:{name:'when-it-appears',body:['#tl'],csv:()=>{const rows=[...document.querySelectorAll('#tl .tc')].map(b=>{const m=(b.getAttribute('title')||'').match(/^(.*): ([\d,]+)/);return m?[m[1],+m[2].replace(/,/g,'')]:null}).filter(Boolean);return[[U.tg==='era'&&S.vis?'Era':'Century','Results'],...rows]}},
  relCard:{name:'relative-usage',body:['#rel'],csv:()=>U.relRows?[['Period','Results',`Passages containing “${U.base.w}”`,'Results per 1,000','Too little text to compare'],...U.relRows]:null},
  firstCard:{name:'earliest-appearance',body:['#first'],csv:()=>U.groups?[['Corpus','Year','Passage','Hebrew reference','Text'],...U.groups.filter(g=>g.first).sort((a,b)=>rowYear(a.first)-rowYear(b.first)).map(g=>[g.name,rowYear(g.first),g.first.ref,g.first.he,plain(g.first.frag)])]:null},
- tmBox:{name:'corpus-and-book',body:['#tm'],csv:()=>[['Corpus','Category path','Book','Results'],...[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count).map(b=>[b.key.split('/')[0],b.key,b.key.split('/').pop(),b.doc_count])]},
+ tmBox:{name:'corpus-and-book',body:['#tm','#tmRate'],csv:()=>S.rt==='r'&&WORDS.b?(R=>[['Corpus','Category path','Book','Results',(R.li?'English':'Hebrew and Aramaic')+' words in Sefaria','Results per 100,000 words'],...R.all.sort((a,b)=>(b.v??-1)-(a.v??-1)).map(x=>[x.corpus,x.key,x.label,x.n,x.w||'',x.v==null?'':+x.v.toFixed(2)])])(rateRows()):[['Corpus','Category path','Book','Results'],...[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count).map(b=>[b.key.split('/')[0],b.key,b.key.split('/').pop(),b.doc_count])]},
  streamCard:{name:'usage-by-corpus',body:['#stream svg','#stLegend'],csv:()=>{if(!U.stG)return null;const P=U.stP;return[['Period',...U.stG.map(g=>g.name)],...P.map(k=>[perTitle(k),...U.stG.map(g=>g.m.get(k)||0)])]}},
  booksCard:{name:'book-timeline',body:['#books'],csv:()=>{if(!U.books)return null;const{items}=bookItems();return[['Book','Category path','Corpus','Composed from','Composed to','Place','Results'],...items.map(i=>[i.t,i.path,i.corp,i.a,i.z,i.p||'',i.n])]}},
  heatCard:{name:'chapter-map',body:['#heat'],csv:()=>{const H=U.heat;if(!H||H.none)return null;return[[H.tal?'Daf':'Chapter','Passages'],...H.ch.map((len,i)=>len?[H.tal?`${Math.floor(i/2)+1}${i%2?'b':'a'}`:i+1,H.cnt[i]]:null).filter(Boolean)]}},
@@ -2896,7 +2932,7 @@ function setCent(k){S.cent=S.cent===k?null:k;S.cpage=0;S.centRows=null;S.centBus
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.classList.contains('zero'))return;setCent(b.dataset.c==='u'?'u':+b.dataset.c)});
 $('#npick').addEventListener('change',e=>{const v=e.target.value;if(!v)return;if(e.target.id==='pkT')setCent(v==='u'?'u':+v);else toggleFilter(v);e.target.value=''});
 $('#tlBtn').addEventListener('click',lookupDates);
-$('#charts').addEventListener('click',e=>{const m=e.target.closest('[data-more]');if(m){S.more[m.dataset.more]=!S.more[m.dataset.more];renderDist();return}const b=e.target.closest('[data-path]');if(b)toggleFilter(b.dataset.path)});
+$('#charts').addEventListener('click',e=>{const rb=e.target.closest('[data-rt]');if(rb){S.rt=rb.dataset.rt;store.set('rt',S.rt);track('per-words',{on:S.rt==='r'?'yes':'no'});drawTreemap();return}const rm=e.target.closest('[data-rmore]');if(rm){S.more[rm.dataset.rmore]=!S.more[rm.dataset.rmore];drawRate();return}const m=e.target.closest('[data-more]');if(m){S.more[m.dataset.more]=!S.more[m.dataset.more];renderDist();return}const b=e.target.closest('[data-path]');if(b)toggleFilter(b.dataset.path)});
 $('#narrow').addEventListener('click',e=>{
  const x=e.target.closest('[data-nx]'),c=e.target.closest('[data-nc]'),all=e.target.closest('[data-nall]');
  if(x){S.filters.splice(+x.dataset.nx,1);store.set('filters',S.filters);chips();search(0)}
@@ -3071,6 +3107,15 @@ $('#arc').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.ta
  $('#arc').addEventListener('pointermove',e=>{const d=C.drag;if(!d)return;const x=sx(e);if(!d.moved&&Math.abs(x-d.x0)<8)return;d.moved=true;const svg=$('#arc svg');if(!svg)return;try{svg.setPointerCapture(d.id)}catch(err){}let r=svg.querySelector('.brush');if(!r){r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','brush');r.setAttribute('y',0);r.setAttribute('height',svg.viewBox.baseVal.height-30);svg.append(r)}r.setAttribute('x',Math.min(d.x0,x));r.setAttribute('width',Math.abs(x-d.x0))});
  const end=e=>{const d=C.drag;C.drag=null;if(!d)return;if(!d.moved){if(d.c)selectNode(d.c);return}const x=sx(e),a=Math.min(d.x0,x),b=Math.max(d.x0,x);const ys=(C.pos||[]).filter(p=>p.x>=a&&p.x<=b&&p.y!=null).map(p=>p.y);const br=$('#arc .brush');if(br)br.remove();if(ys.length<2)return;C.win=[Math.min(...ys),Math.max(...ys)];C.sel=null;drawConn()};
  $('#arc').addEventListener('pointerup',end);$('#arc').addEventListener('pointercancel',()=>{C.drag=null;const br=$('#arc .brush');if(br)br.remove()});}
+function setTab(vis){
+ if(!!S.vis===vis||!S.q)return;S.vis=vis;C.ready=false;if(vis){S.tf='all';C.note=''}
+ try{history.replaceState(null,'',shareHash())}catch(e){}
+ track('tab',{to:vis?'patterns':'passages'});render();if(vis){visPlan();runUse()}
+ const tb=document.querySelector('.rtabs');if(tb.getBoundingClientRect().top<0)tb.scrollIntoView({block:'start'});
+}
+$('#tabP').addEventListener('click',()=>setTab(false));
+$('#tabV').addEventListener('click',()=>setTab(true));
+document.querySelector('.rtabs').addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const v=!S.vis;setTab(v);$(v?'#tabV':'#tabP').focus()});
 $('#runView').addEventListener('click',()=>{S.vis=true;C.ready=false;try{history.replaceState(null,'',shareHash())}catch(e){}render();runUse();$('#lkBox').scrollIntoView({block:'start',behavior:'smooth'})});
 $('#runStop').addEventListener('click',()=>{if(C.pipe){S.stop=true;C.stop=true;$('#runMsg').textContent='Stopping…'}});
 $('#mapList').addEventListener('click',async e=>{const o=e.target.closest('[data-mo]'),d=e.target.closest('[data-md]');if(o)openMap(o.dataset.mo);else if(d){await IDB.del('maps',d.dataset.md);renderMaps()}});
