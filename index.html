@@ -209,6 +209,7 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
    <span>Try an example:</span>
    <button type="button" data-exq="קול דממה דקה"><b lang="he" dir="rtl">קול דממה דקה</b></button>
    <button type="button" data-exq="Love your neighbor as yourself"><b>Love your neighbor as yourself</b></button>
+   <button type="button" data-exq="שעטנז"><b lang="he" dir="rtl">שעטנז</b></button>
    <button type="button" data-exq="lumière"><b lang="fr">lumière</b></button>
   </div>
   <div class="modes" role="group" aria-label="Search options">
@@ -782,8 +783,13 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 #fbPop h3{margin:0 34px 4px 0;font-size:18px}
 #fbPop .fbx{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:999px;background:var(--soft);color:inherit;font-size:18px;line-height:1;cursor:pointer}
 @media(max-width:560px){#fbPop{left:0;right:0;bottom:0;width:100%;max-height:85vh;border-radius:16px 16px 0 0}}
-#supDlg{max-width:min(460px,94vw);width:100%}
+#supDlg{max-width:min(560px,94vw);width:100%;max-height:90vh;overflow:auto}
 #supDlg p{margin:0 0 10px;line-height:1.55}
+#supDlg h3{font-size:17px;margin:22px 0 8px;color:var(--acc)}
+.share{display:flex;flex-wrap:wrap;gap:6px}
+.share button,.share a{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+.share [hidden]{display:none}
+.share button:hover,.share a:hover{border-color:var(--acc)}
 #supGo{text-decoration:none}
 #aboutDlg{max-width:min(680px,94vw);width:100%;max-height:90vh;overflow:auto}
 #aboutDlg h2{margin-bottom:4px}
@@ -818,10 +824,15 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 <dialog id="supDlg" aria-labelledby="supH">
  <div>
   <h2 id="supH">Support this project</h2>
-  <p>Mareh Makom is free and open source, and it will stay that way.</p>
-  <p>All contributions go directly to help cover the technology costs of maintaining and building this site.</p>
+  <p>Mareh Makom is free and open source. The best way to support it is to tell us what you think and to share it with others.</p>
+  <h3>Tell us what you think</h3>
+  <div id="fbSup"></div>
+  <h3>Share Mareh Makom</h3>
+  <div class="share" id="shareRow"><button type="button" data-share="native" hidden>Share…</button><button type="button" data-share="copy">Copy link</button><a data-share="email" href="mailto:?subject=Mareh%20Makom&amp;body=Explore%20a%20word%20or%20phrase%20across%20Jewish%20textual%20history%3A%20https%3A%2F%2Fmarehmakom.org%2F">Email</a><a data-share="whatsapp" href="https://wa.me/?text=Explore%20a%20word%20or%20phrase%20across%20Jewish%20textual%20history%3A%20https%3A%2F%2Fmarehmakom.org%2F" target="_blank" rel="noopener">WhatsApp</a><a data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarehmakom.org%2F" target="_blank" rel="noopener">Facebook</a><a data-share="x" href="https://x.com/intent/post?text=Explore%20a%20word%20or%20phrase%20across%20Jewish%20textual%20history&amp;url=https%3A%2F%2Fmarehmakom.org%2F" target="_blank" rel="noopener">X</a></div>
+  <h3>Contribute</h3>
+  <p>Financial contributions are also greatly appreciated. All money is used directly to support the technology needed to maintain and build this site.</p>
   <p class="muted small">Payments are handled securely by Stripe. Contributions go to Seven Species LLC, which runs the site, and aren’t tax-deductible.</p>
-  <div class="drow"><button class="btn" type="button" id="supNo">Not now</button><a class="btn pri" id="supGo" href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener">Continue to Stripe</a></div>
+  <div class="drow"><button class="btn" type="button" id="supNo">Close</button><a class="btn pri" id="supGo" href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener">Contribute through Stripe</a></div>
  </div>
 </dialog>
 <dialog id="aboutDlg" aria-labelledby="aboutH">
@@ -833,7 +844,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <h3>Free and open source</h3>
   <p>No account and no fee. The code is public on <a href="https://github.com/asam26/mareh-makom" target="_blank" rel="noopener">GitHub</a> under the MIT License, so anyone can check how it works or build on it.</p>
   <h3 id="support" tabindex="-1">Support this project</h3>
-  <p>Mareh Makom is free and open source, and it will stay that way. If it helps your work, you can <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="about">contribute toward the technology costs of maintaining and building it</a>. Contributions go to Seven Species LLC, which runs the site, and aren’t tax-deductible.</p>
+  <p>The best way to support Mareh Makom is to <a href="#feedback" data-about="feedback">tell us what you think</a> and to share it with others. Financial contributions are also greatly appreciated. All money is used directly to support the technology needed to maintain and build this site. <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="about">Share or contribute</a>.</p>
   <h3>Your privacy</h3>
   <p>Searches go straight from your browser to Sefaria. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
   <h2 class="sec" id="numbers" tabindex="-1">What the numbers mean</h2>
@@ -911,7 +922,7 @@ const SEFARIA_KEY='sfr_cTyPwkv8fcjsZYa6RyENHOWGgqoUGMR0';let keyOff=false;
 const keyed=(u,h={})=>{try{const x=new URL(u);if(SEFARIA_KEY&&!keyOff&&x.protocol==='https:'&&/^(www\.)?sefaria\.org$/.test(x.hostname))h['x-api-key']=SEFARIA_KEY}catch(e){}return h};
 const LAT={v:0.8};
 /* example searches on the home screen: Sefaria's answers for them are saved in data/examples/ and replayed, so the first look is instant. Anything not saved (other settings, narrowing, a later page) goes to Sefaria as usual. EX.rec, set only by the recording script, collects answers for new packs. */
-const EXS={'קול דממה דקה':'kol-demamah-dakah','Love your neighbor as yourself':'love-your-neighbor','lumière':'lumiere'};
+const EXS={'קול דממה דקה':'kol-demamah-dakah','Love your neighbor as yourself':'love-your-neighbor','שעטנז':'shaatnez','lumière':'lumiere'};
 const EX={p:new Map(),on:null,want:null,rec:null,part:new Set(),refs:new Set()};
 const exKey=(path,body)=>path+(body?' '+JSON.stringify(body):'');
 const exLive=()=>!!(EX.on&&EX.on.q===S.q&&S.base===DEF);
@@ -2907,7 +2918,7 @@ function fbHtml(where){return`<form class="fb" data-fb="${where}" novalidate>
  <div class="drow">${where==='pop'?'<button class="btn" type="button" data-fbno="1">No thanks</button>':''}<button class="btn pri" type="submit">${where==='pop'?'Send':'Send feedback'}</button></div>
 </form>`}
 function fbThanks(where){return`<p class="small" style="margin:0">${where==='pop'?'':'<b>Thank you!</b> '}Your feedback is on its way.${where==='pop'?' You won’t be asked again, and the form stays at the bottom of the About page if you think of anything else.':''}</p>`}
-function fbInit(){$('#fbAbout').innerHTML=fbHtml('about');$('#fbPopBody').innerHTML=fbHtml('pop')}
+function fbInit(){$('#fbAbout').innerHTML=fbHtml('about');$('#fbSup').innerHTML=fbHtml('sup');$('#fbPopBody').innerHTML=fbHtml('pop')}
 document.addEventListener('click',e=>{const b=e.target.closest('.fb .opt button');if(!b)return;const g=b.parentElement,on=b.getAttribute('aria-pressed')!=='true';g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));if(on)b.setAttribute('aria-pressed','true')});
 document.addEventListener('submit',async e=>{const f=e.target.closest('form.fb');if(!f)return;e.preventDefault();
  const where=f.dataset.fb,pick=k=>{const b=f.querySelector(`[data-k="${k}"] [aria-pressed=true]`);return b?b.textContent:''};
@@ -2917,7 +2928,7 @@ document.addEventListener('submit',async e=>{const f=e.target.closest('form.fb')
  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('That email doesn’t look right. Leave it empty to stay anonymous.');return}
  if(f.botcheck.checked)return;
  say('');btn.disabled=true;const lab=btn.textContent;btn.textContent='Sending…';
- const data={access_key:FB_KEY,subject:'Mareh Makom feedback'+(useful?' · '+useful:''),from_name:'Mareh Makom feedback',useful:useful||'(not answered)',uses_it_for:use||'(not answered)',message:msg||'(no note)',sent_from:where==='pop'?'popup':'About page',botcheck:false};
+ const data={access_key:FB_KEY,subject:'Mareh Makom feedback'+(useful?' · '+useful:''),from_name:'Mareh Makom feedback',useful:useful||'(not answered)',uses_it_for:use||'(not answered)',message:msg||'(no note)',sent_from:{pop:'popup',sup:'Support window'}[where]||'About page',botcheck:false};
  if(email)data.email=email;
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
   if(!r.ok||j.success===false)throw new Error(j.message||('HTTP '+r.status));
@@ -2954,6 +2965,11 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-about]');i
 $('#aboutClose').addEventListener('click',()=>$('#aboutDlg').close());
 let supFrom='';document.addEventListener('click',e=>{const a=e.target.closest('[data-support]');if(!a)return;e.preventDefault();supFrom=a.dataset.support;const d=$('#supDlg');if(!d.open)d.showModal();track('support',{from:supFrom})});
 $('#supNo').addEventListener('click',()=>$('#supDlg').close());
+const SHARE_URL='https://marehmakom.org/',SHARE_TXT='Explore a word or phrase across Jewish textual history';
+if(navigator.share)$('#shareRow [data-share=native]').hidden=false;
+$('#shareRow').addEventListener('click',async e=>{const b=e.target.closest('[data-share]');if(!b)return;const via=b.dataset.share;track('share',{via});
+ if(via==='native'){e.preventDefault();try{await navigator.share({title:'Mareh Makom',text:SHARE_TXT,url:SHARE_URL})}catch(x){}}
+ else if(via==='copy'){e.preventDefault();try{await navigator.clipboard.writeText(SHARE_URL);b.textContent='Link copied'}catch(x){b.textContent=SHARE_URL}setTimeout(()=>{b.textContent='Copy link'},2500)}});
 $('#supGo').addEventListener('click',()=>{track('support-go',{from:supFrom});$('#supDlg').close()});
 $('#aboutDlg').addEventListener('close',()=>{if(/^#(about|numbers)$/.test(location.hash))try{history.replaceState(null,'',location.pathname)}catch(e){}});
 $('#methodBtn').addEventListener('click',()=>{$('#methodText').value=methodNote();$('#methodDlg').showModal()});
