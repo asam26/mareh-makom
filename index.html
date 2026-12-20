@@ -828,7 +828,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <h3>Tell us what you think</h3>
   <div id="fbSup"></div>
   <h3>Share Mareh Makom</h3>
-  <div class="share" id="shareRow"><button type="button" data-share="native" hidden>Share…</button><button type="button" data-share="copy">Copy link</button><a data-share="email" href="mailto:?subject=Mareh%20Makom&amp;body=Explore%20a%20word%20or%20phrase%20across%20Jewish%20textual%20history%3A%20https%3A%2F%2Fmarehmakom.org%2F">Email</a><a data-share="whatsapp" href="https://wa.me/?text=Explore%20a%20word%20or%20phrase%20across%20Jewish%20textual%20history%3A%20https%3A%2F%2Fmarehmakom.org%2F" target="_blank" rel="noopener">WhatsApp</a><a data-share="facebook" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fmarehmakom.org%2F" target="_blank" rel="noopener">Facebook</a><a data-share="x" href="https://x.com/intent/post?text=Explore%20a%20word%20or%20phrase%20across%20Jewish%20textual%20history&amp;url=https%3A%2F%2Fmarehmakom.org%2F" target="_blank" rel="noopener">X</a></div>
+  <div class="share" id="shareRow"><button type="button" data-share="native" hidden>Share…</button><button type="button" data-share="copy">Copy link</button><a data-share="email" href="mailto:?subject=Mareh%20Makom&amp;body=Explore%20a%20word%20or%20phrase%20across%20Jewish%20textual%20history%3A%20https%3A%2F%2Fmarehmakom.org%2F">Email</a><a data-share="whatsapp" href="https://wa.me/?text=Explore%20a%20word%20or%20phrase%20across%20Jewish%20textual%20history%3A%20https%3A%2F%2Fmarehmakom.org%2F" target="_blank" rel="noopener">WhatsApp</a></div>
   <h3>Contribute</h3>
   <p>Financial contributions are also greatly appreciated. All money is used directly to support the technology needed to maintain and build this site.</p>
   <p class="muted small">Payments are handled securely by Stripe. Contributions go to Seven Species LLC, which runs the site, and aren’t tax-deductible.</p>
@@ -2833,7 +2833,11 @@ $('#qform').addEventListener('submit',e=>{e.preventDefault();S.vis=false;search(
 document.addEventListener('submit',e=>{if(e.target.id!=='gemForm')return;e.preventDefault();GEM.typed=$('#gemIn').value.trim();drawGem()});
 $('#exs').addEventListener('click',e=>{const b=e.target.closest('[data-exq]');if(!b)return;const q=b.dataset.exq;$('#q').value=q;$('#q').dir=dirOf(q);
  if(S.filters.length||S.cent!==null){S.filters=[];store.set('filters',S.filters);S.cent=null;store.set('cent',null);rScope();chips()}
+ if(S.mode!=='tolerant'||S.rank!=='date'){setMode('tolerant');S.mode='tolerant';store.set('mode',S.mode);S.rank='date';store.set('rank2',S.rank);syncOpts()}
  EX.want=q;track('example',{q});S.vis=true;S.tf='all';C.note='';search(0,true)});
+/* examples were saved with the standard settings, which they switch back to (as a shared link does); their files load quietly once the home screen is idle, unless the visitor's browser asks to save data */
+(()=>{const go=()=>{if(!document.body.classList.contains('landing'))return;let i=0;const ks=Object.keys(EXS),next=()=>{if(i<ks.length)exPack(ks[i++]).then(()=>setTimeout(next,150))};next()};
+ if(navigator.connection&&navigator.connection.saveData)return;addEventListener('load',()=>setTimeout(()=>('requestIdleCallback'in window)?requestIdleCallback(go,{timeout:4000}):go(),1500),{once:true})})();
 $('#exs').addEventListener('pointerover',e=>{const b=e.target.closest('[data-exq]');if(b)exPack(b.dataset.exq)});
 $('#exs').addEventListener('focusin',e=>{const b=e.target.closest('[data-exq]');if(b)exPack(b.dataset.exq)});
 $('#goVis').addEventListener('click',()=>{const typed=!!$('#q').value.trim();if(!typed&&!S.q){$('#q').focus();return}S.vis=true;S.tf='all';C.note='';search(0,typed)});
@@ -2966,7 +2970,7 @@ $('#aboutClose').addEventListener('click',()=>$('#aboutDlg').close());
 let supFrom='';document.addEventListener('click',e=>{const a=e.target.closest('[data-support]');if(!a)return;e.preventDefault();supFrom=a.dataset.support;const d=$('#supDlg');if(!d.open)d.showModal();track('support',{from:supFrom})});
 $('#supNo').addEventListener('click',()=>$('#supDlg').close());
 const SHARE_URL='https://marehmakom.org/',SHARE_TXT='Explore a word or phrase across Jewish textual history';
-if(navigator.share)$('#shareRow [data-share=native]').hidden=false;
+if(navigator.share){const b=$('#shareRow [data-share=native]'),ua=navigator.userAgent;b.textContent=/iPhone|iPad|iPod|Macintosh/.test(ua)?'AirDrop & more':/Android/.test(ua)?'Quick Share & more':'Share…';b.hidden=false}
 $('#shareRow').addEventListener('click',async e=>{const b=e.target.closest('[data-share]');if(!b)return;const via=b.dataset.share;track('share',{via});
  if(via==='native'){e.preventDefault();try{await navigator.share({title:'Mareh Makom',text:SHARE_TXT,url:SHARE_URL})}catch(x){}}
  else if(via==='copy'){e.preventDefault();try{await navigator.clipboard.writeText(SHARE_URL);b.textContent='Link copied'}catch(x){b.textContent=SHARE_URL}setTimeout(()=>{b.textContent='Copy link'},2500)}});
