@@ -171,7 +171,19 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
 .cfold{border:1px solid var(--line);background:none;color:var(--ui);border-radius:8px;min-height:32px;padding:3px 10px;font-size:13px;font-weight:600;cursor:pointer;margin-inline-start:auto}
 .cexp+.cfold,.cexp~.cfold{margin-inline-start:0}
 .cfold:hover{background:var(--soft)}
-.chart.folded{align-self:start;border-style:dashed;background:transparent;padding-bottom:10px}
+.chart.folded{display:none!important}
+#hidBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px;font-size:14px}
+#hidBar[hidden]{display:none}
+#hidBar>b{font-size:13px;font-weight:600;color:var(--mute);margin-inline-end:2px}
+#hidBar .hchip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:32px;padding:3px 12px 3px 9px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+#hidBar .hchip::before{content:"+";font-weight:700;color:var(--ui)}
+#hidBar .hchip:hover{background:var(--soft)}
+#hidBar .hall{border:0;background:none;color:var(--ui);font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:32px;padding:3px 6px;text-decoration:underline;text-underline-offset:3px;margin-inline-start:auto}
+.chart.hflash{animation:hflash 1.6s ease-out}
+@keyframes hflash{0%,30%{box-shadow:0 0 0 3px var(--ui)}100%{box-shadow:0 0 0 3px transparent}}
+@media(prefers-reduced-motion:reduce){.chart.hflash{animation:none}}
+#useGrid .solo{grid-column:1/-1}
+@media(min-width:900px){#charts.vis:has(#firstCard.folded){grid-template-areas:"tl rel" "tm tm"}#charts.vis:has(#tlBox.folded){grid-template-areas:"rel first" "tm tm"}#charts.vis:has(#relCard.folded){grid-template-areas:"tl first" "tm tm"}#charts.vis:has(#tlBox.folded):has(#relCard.folded){grid-template-areas:"first first" "tm tm"}#charts.vis:has(#tlBox.folded):has(#firstCard.folded){grid-template-areas:"rel rel" "tm tm"}#charts.vis:has(#relCard.folded):has(#firstCard.folded){grid-template-areas:"tl tl" "tm tm"}#charts.vis:has(#tlBox.folded):has(#relCard.folded) #firstCard{contain:none;max-height:560px}#lkOut:has(#citedCard.folded){grid-template-areas:"top top" "stats stats" "arc arc" "flow flow"}#lkOut:has(#flowCard.folded){grid-template-areas:"top top" "stats stats" "arc arc" "cited cited"}}
 .chart.folded>:not(.cardh):not(.tlhead){display:none!important}
 .chart.folded .cardh>:not(h3):not(.cfold),.chart.folded .tlhead>:not(h3):not(.cfold){display:none!important}
 .chart.folded h3{color:var(--mute);margin:0}
@@ -506,6 +518,7 @@ a.ubar{text-decoration:none;color:inherit}a.ubar:hover span{text-decoration:unde
 #charts.vis #tlBox{grid-area:tl}#charts.vis #relCard{grid-area:rel}#charts.vis #tmBox{grid-area:tm}
 #charts.vis #firstCard{grid-area:first;contain:size;display:flex;flex-direction:column;overflow:hidden}#charts.vis #first{flex:1 1 auto;min-height:0;overflow:auto;padding-inline-end:4px}}
 @media(max-width:899px){#charts.vis{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tl" "rel" "first" "tm";overflow:visible;margin-inline:0;padding-inline:0}#charts.vis .chart{flex:none}#charts.vis #tlBox{grid-area:tl}#charts.vis #relCard{grid-area:rel}#charts.vis #firstCard{grid-area:first}#charts.vis #tmBox{grid-area:tm}}
+@media(max-width:899px){#charts.vis{grid-template-areas:none}#charts.vis>.chart{grid-area:auto!important}#charts.vis #tlBox{order:1}#charts.vis #relCard{order:2}#charts.vis #firstCard{order:3}#charts.vis #tmBox{order:4}}
 #tm{position:relative;width:100%}
 .sun .sa{stroke:var(--card);stroke-width:1;cursor:pointer}.sun .sa:hover{fill-opacity:1}.sun .sa.on{stroke:var(--ink);stroke-width:2}.sun .sl{font-size:11px;fill:#fff;pointer-events:none}.sun .sc{fill:var(--bg,#f3ecdf);stroke:var(--line);cursor:pointer}.sun .sct{font-size:13px;font-weight:600;fill:var(--ink);pointer-events:none}.sun .scn{font-size:12px;fill:var(--mute);pointer-events:none}#sun{max-width:520px;margin:0 auto}
 .flow .fzh{fill:transparent;cursor:pointer}.flow .fzh:hover{fill:var(--line);fill-opacity:.35}.flow text.fzt{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
@@ -653,6 +666,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
   </div>
   <div class="over"><div id="count"></div><div class="muted small" id="countNote"></div><a href="#numbers" data-about="numbers" class="howlink" id="howLink" hidden>How these numbers work</a></div>
   <div id="errBox" class="errbox" role="alert" hidden></div>
+  <div id="hidBar" role="group" aria-label="Hidden charts" hidden></div>
   <div id="narrowBox" hidden>
    <div class="nhead"><b id="nT">Narrow these results</b><span class="muted small" id="nH"></span></div>
    <div class="findrow"><input id="cfilter" type="search" placeholder="Find a book or category to narrow to, e.g. Mishneh Torah, Midrash, Zohar" aria-label="Find a book or category"><button class="btn" id="catBtn" type="button">Browse catalog</button></div>
@@ -3044,10 +3058,26 @@ function foldCards(){return[...document.querySelectorAll('#charts>.chart[id],#us
 function addFolds(){foldCards().forEach(card=>{if(card.querySelector('.cfold'))return;
  let h=card.querySelector('.cardh,.tlhead');if(!h){const h3=card.querySelector('h3');if(!h3)return;h=document.createElement('div');h.className='cardh';h3.replaceWith(h);h.append(h3)}
  h.insertAdjacentHTML('beforeend',`<button type="button" class="cfold" data-fold="${card.id}"></button>`);syncFold(card)})}
-function syncFold(card){const f=FOLD.has(card.id),b=card.querySelector('.cfold');card.classList.toggle('folded',f);if(b){b.textContent=f?'Show':'Hide';b.setAttribute('aria-expanded',String(!f));const t=(card.querySelector('h3')||{}).textContent||'this chart';b.setAttribute('aria-label',(f?'Show ':'Hide ')+t)}}
+function syncFold(card){queueHid();const f=FOLD.has(card.id),b=card.querySelector('.cfold');card.classList.toggle('folded',f);if(b){b.textContent=f?'Show':'Hide';b.setAttribute('aria-expanded',String(!f));const t=(card.querySelector('h3')||{}).textContent||'this chart';b.setAttribute('aria-label',(f?'Show ':'Hide ')+t)}}
+/* hidden charts leave the page and wait in a strip at the top; the grid closes up around them */
+let hidQ=0;function queueHid(){if(!hidQ)hidQ=requestAnimationFrame(()=>{hidQ=0;syncHid()})}
+function cardOut(el){return!el||el.hidden||!!(el.parentElement&&el.parentElement.closest('[hidden]'))}
+function syncHid(){const bar=$('#hidBar');if(!bar)return;
+ const g=$('#useGrid');if(g){let run=[];const end=()=>{if(run.length%2)run[run.length-1].classList.add('solo');run=[]};
+  [...g.children].forEach(c=>{c.classList.remove('solo');if(c.hidden||FOLD.has(c.id))return;if(c.classList.contains('wide'))end();else run.push(c)});end()}
+ const list=S.vis&&S.q?foldCards().filter(c=>FOLD.has(c.id)&&!cardOut(c)):[];
+ const html=list.length?`<b>Hidden charts</b>${list.map(c=>`<button type="button" class="hchip" data-unhide="${c.id}" aria-label="Show ${esc((c.querySelector('h3')||{}).textContent||'chart')}">${esc((c.querySelector('h3')||{}).textContent||'Chart')}</button>`).join('')}${list.length>1?'<button type="button" class="hall" data-unhide="*">Show all</button>':''}`:'';
+ if(bar.innerHTML!==html)bar.innerHTML=html;if(bar.hidden!==!list.length)bar.hidden=!list.length}
+function unfold(id){FOLD.delete(id);store.set('fold',[...FOLD]);const card=$('#'+id);if(card)syncFold(card);lzSee(id);return card}
+function afterUnfold(){if(S.vis&&!$('#useBox').hidden){drawTreemap();renderUse()}if(C.view&&!$('#lkOut').hidden){C.drawn='';drawConn()}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-unhide]');if(!b)return;const id=b.dataset.unhide;
+ if(id==='*'){[...FOLD].forEach(unfold);afterUnfold();track('chart-fold',{chart:'all',hidden:false});return}
+ const card=unfold(id);afterUnfold();track('chart-fold',{chart:TR_CARDS[id]||id,hidden:false});
+ if(card){requestAnimationFrame(()=>{card.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});card.classList.remove('hflash');void card.offsetWidth;card.classList.add('hflash');const f=card.querySelector('.cfold');if(f)f.focus({preventScroll:true})})}});
+{const mo=new MutationObserver(queueHid),root=$('#hidBar').closest('section')||document.body;mo.observe(root,{subtree:true,attributes:true,attributeFilter:['hidden']});const ch=$('#charts');if(ch)new MutationObserver(queueHid).observe(ch,{attributes:true,attributeFilter:['class']})}
 addFolds();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;const id=b.dataset.fold,card=$('#'+id);
- if(FOLD.has(id))FOLD.delete(id);else FOLD.add(id);store.set('fold',[...FOLD]);syncFold(card);track('chart-fold',{chart:TR_CARDS[id]||id,hidden:FOLD.has(id)});
+ if(FOLD.has(id))FOLD.delete(id);else FOLD.add(id);store.set('fold',[...FOLD]);syncFold(card);track('chart-fold',{chart:TR_CARDS[id]||id,hidden:FOLD.has(id)});if(FOLD.has(id)){syncHid();const hb=$('#hidBar [data-unhide="'+id+'"]');if(hb)hb.focus({preventScroll:true})}
  if(!FOLD.has(id)){lzSee(id);if(S.vis&&!$('#useBox').hidden){drawTreemap();renderUse()}if(C.view&&!$('#lkOut').hidden){C.drawn='';drawConn()}}});
 document.addEventListener('click',e=>{const m=e.target.closest('[data-cxm]');if(m){store.set('cxMode',m.dataset.cxm);document.querySelectorAll('[data-cxm]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cxm===m.dataset.cxm));return}
  const b=e.target.closest('[data-cx]');if(b){const d=b.closest('details');if(d)d.open=false;const id=b.dataset.card;if(b.dataset.cx==='csv')cardCsv(id);else cardImage(id,b.dataset.cx);return}
