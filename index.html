@@ -225,7 +225,7 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
   <div class="exs" id="exs" role="group" aria-label="Example searches">
    <span>Try an example:</span>
    <button type="button" data-exq="קול דממה דקה"><b lang="he" dir="rtl">קול דממה דקה</b></button>
-   <button type="button" data-exq="Pomegranate"><b>Pomegranate</b></button>
+   <button type="button" data-exq="pomegranate"><b>pomegranate</b></button>
    <button type="button" data-exq="שעטנז"><b lang="he" dir="rtl">שעטנז</b></button>
    <button type="button" data-exq="lumière"><b lang="fr">lumière</b></button>
   </div>
@@ -983,7 +983,7 @@ const SEFARIA_KEY='sfr_cTyPwkv8fcjsZYa6RyENHOWGgqoUGMR0';let keyOff=false;
 const keyed=(u,h={})=>{try{const x=new URL(u);if(SEFARIA_KEY&&!keyOff&&x.protocol==='https:'&&/^(www\.)?sefaria\.org$/.test(x.hostname))h['x-api-key']=SEFARIA_KEY}catch(e){}return h};
 const LAT={v:0.8};
 /* example searches on the home screen: Sefaria's answers for them are saved in data/examples/ and replayed, so the first look is instant. Anything not saved (other settings, narrowing, a later page) goes to Sefaria as usual. EX.rec, set only by the recording script, collects answers for new packs. */
-const EXS={'קול דממה דקה':'kol-demamah-dakah','Pomegranate':'pomegranate','שעטנז':'shaatnez','lumière':'lumiere'};
+const EXS={'קול דממה דקה':'kol-demamah-dakah','pomegranate':'pomegranate','שעטנז':'shaatnez','lumière':'lumiere'};
 const EX={p:new Map(),on:null,want:null,rec:null,part:new Set(),refs:new Set()};
 const exKey=(path,body)=>path+(body?' '+JSON.stringify(body):'');
 const exLive=()=>!!(EX.on&&EX.on.q===S.q&&S.base===DEF);
