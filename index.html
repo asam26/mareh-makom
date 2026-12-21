@@ -606,7 +606,19 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 .arcs text{font-size:11.5px;fill:var(--mute)}
 .arcs text.hub{fill:var(--ink);font-weight:600}
 .arcs .hit{cursor:crosshair}
-.arcs .brush{fill:var(--act);fill-opacity:.12;stroke:var(--act);stroke-width:1}
+.arcs .brush,.clsvg .brush{fill:var(--act);fill-opacity:.12;stroke:var(--act);stroke-width:1}
+.arcs circle.ctx{opacity:.55}.arcs .zsep{stroke:var(--line);stroke-dasharray:3 3}.arcs text.zside{font-style:italic}
+.arcs .lens{fill:var(--act);fill-opacity:.06;stroke:var(--act);stroke-opacity:.45;stroke-dasharray:3 3;pointer-events:none}
+.arcs .lensLab,.clsvg .lensLab{font-size:12px;fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:4px;pointer-events:none}
+.clsvg .lens{fill:var(--act);fill-opacity:.05;stroke:var(--act);stroke-opacity:.55;stroke-width:1.2;pointer-events:none}
+.clsvg{touch-action:pan-y;user-select:none;-webkit-user-select:none}.clsvg text.far{opacity:.12}
+.zbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:2px 0 6px;font-size:13px;color:var(--mute);min-height:30px}
+.zbar b{color:var(--ink);font-weight:600}
+.zbar .zb{min-height:30px;padding:2px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}
+.zbar .zb:hover{border-color:var(--act)}
+.lensT{min-height:30px;padding:2px 11px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--mute);font:inherit;font-size:12.5px;cursor:pointer}
+.lensT[aria-pressed=true]{color:var(--ink);border-color:var(--act)}
+@media (hover:none),(pointer:coarse){.lensT{display:none}}
 .arcs.hl path{opacity:.07}.arcs.hl path.on{opacity:.95;stroke-width:2.2}.arcs.hl circle{opacity:.3}.arcs.hl circle.on{opacity:1}
 .legend{display:flex;flex-wrap:wrap;gap:2px 6px;font-size:12.5px;color:var(--mute);margin-top:6px}
 .legend button{border:0;background:none;padding:2px 6px;min-height:30px;color:inherit;font-size:12.5px;border-radius:6px}
@@ -696,7 +708,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="chart" id="formsCard" hidden><div class="cardh"><h3>Word forms matched</h3></div><p class="cnote">Which spellings and prefixed forms the search found, as a share of passages in the sample.</p><div id="forms"></div></div>
     <div class="chart" id="themeCard"><div class="cardh"><h3>Themes Sefaria has tagged</h3></div><p class="cnote" id="themeNote"></p><div id="themes"></div></div>
     <div class="chart" id="taughtCard"><div class="cardh"><h3>Most taught today</h3></div><p class="cnote">Passages Sefaria ranks as most popular, with how many public source sheets quote each: a sign of what teachers use now. Counts are kept in this browser for up to 30 days. Click one to open it.</p><div id="taught"></div></div>
-    <div class="chart wide" id="clusterCard"><div class="cardh"><h3>Usage clusters</h3><span class="seg2 sm" role="group" aria-label="Color by"><button type="button" data-cc="corpus">By corpus</button><button type="button" data-cc="era">By era</button></span></div><p class="cnote" id="clNote"></p><div id="clusters"></div><div class="legend" id="clLegend"></div></div>
+    <div class="chart wide" id="clusterCard"><div class="cardh"><h3>Usage clusters</h3><span class="seg2 sm" role="group" aria-label="Color by"><button type="button" data-cc="corpus">By corpus</button><button type="button" data-cc="era">By era</button></span><button type="button" class="lensT" data-lens aria-pressed="true" title="Spread out the dots under the pointer">Magnifier</button></div><p class="cnote" id="clNote"></p><div class="zbar" id="clZ" aria-live="polite"></div><div id="clusters"></div><div class="legend" id="clLegend"></div></div>
     <div class="chart wide" id="mapCard"><div class="cardh"><h3>Where it was written</h3></div><div class="erabtns" id="mapEras" role="group" aria-label="Period"></div><p class="cnote" id="mapNote"></p><div class="maprow"><div id="map"></div><aside id="mapInfo" hidden aria-live="polite"></aside></div></div>
     <div class="chart wide" id="setsCard"><div class="cardh"><h3>How corpus, period and place line up</h3></div><p class="cnote" id="setsNote">Every result, followed from its corpus to the period and place its book was written, as Sefaria’s catalog records them. The thicker the ribbon, the more results take that path. Tap a block or ribbon to follow it.</p><p class="stinfo" id="setsInfo" aria-live="polite">Tap a block or ribbon for details.</p><div id="sets"></div></div>
    </div>
@@ -727,7 +739,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
      <div id="lkFilt"></div>
     </div>
     <div id="lkStats"></div>
-    <div class="chart" id="arcCard"><div class="cardh"><h3>Citations across time</h3></div><p class="cnote" id="arcNote"></p><div id="arcRow"><div id="arc"></div><aside id="lkSide" hidden></aside></div><div id="arcLegend" class="legend" role="group" aria-label="Corpora: click to show or hide"></div></div>
+    <div class="chart" id="arcCard"><div class="cardh"><h3>Citations across time</h3><button type="button" class="lensT" data-lens aria-pressed="true" title="Spread out the dots under the pointer">Magnifier</button></div><p class="cnote" id="arcNote"></p><div class="zbar" id="arcZ" aria-live="polite"></div><div id="arcRow"><div id="arc"></div><aside id="lkSide" hidden></aside></div><div id="arcLegend" class="legend" role="group" aria-label="Corpora: click to show or hide"></div></div>
     <div class="chart" id="citedCard"><div class="cardh"><h3 id="citedH">Most-cited passages</h3><select id="citeScope" aria-label="Count citations from"><option value="in">Cited by these results</option><option value="all">Cited anywhere in Sefaria</option></select></div><div id="cited"></div></div>
     <div class="chart" id="flowCard"><div class="cardh"><h3>How citations flow between corpora</h3><span class="seg2 sm" role="group" aria-label="Size bands by"><button type="button" data-flr="n">Citations</button><button type="button" data-flr="r">Per 100,000 words</button></span></div><p class="stinfo small" id="flowZ"></p><div id="flow"></div></div>
    </div>
@@ -1269,7 +1281,7 @@ async function search(page=0,fromInput=false){
  if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
  if(page===0){trSearch();loadSB();if(fromInput){FB.n++;store.set('fbN',FB.n)}}
  S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
- if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={}}}
+ if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={}}}
  try{history.replaceState(null,'',shareHash())}catch(e){}
  busy(page===0);$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
  try{
@@ -2168,7 +2180,9 @@ function drawClusters(){
  const box='#clusters';if(U.err.clusters||U.err.sample){$(box).innerHTML=uErr(U.err.clusters?'clusters':'sample');$('#clLegend').innerHTML='';return}
  if(!U.clusters){load(box,U.sampleRows?'Arranging passages by the words around the match…':'Waiting for the sample of passages…');$('#clLegend').innerHTML='';return}
  const K=U.clusters;if(K.few){$(box).innerHTML=`<p class="muted small">Not enough passages with surrounding words to cluster (${K.n}). Try a broader search.</p>`;$('#clLegend').innerHTML='';return}
- const W=uw(box),H=W<600?320:420,m=14;const xs=K.pts.map(p=>p.x),ys=K.pts.map(p=>p.y);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+ const W=uw(box),H=W<600?320:420,m=14;const xs=K.pts.map(p=>p.x),ys=K.pts.map(p=>p.y);const Z=U.clZ;const x0=Z?Z[0]:Math.min(...xs),x1=Z?Z[1]:Math.max(...xs),y0=Z?Z[2]:Math.min(...ys),y1=Z?Z[3]:Math.max(...ys);
+ const inZ=p=>!Z||(p.x>=x0&&p.x<=x1&&p.y>=y0&&p.y<=y1),zf=Z?Math.min(6,Math.sqrt((Math.max(...xs)-Math.min(...xs))*(Math.max(...ys)-Math.min(...ys))/((x1-x0)*(y1-y0)||1))):1,cr=3.2*Math.min(1.7,1+0.25*Math.log2(zf));
+ U.clG={W,H,m,x0,x1,y0,y1};
  const X=x=>m+(x-x0)/((x1-x0)||1)*(W-2*m),Y=y=>m+(y-y0)/((y1-y0)||1)*(H-2*m);
  const byEra=U.cc==='era',col=corpusColors(topGroups().map(g=>g[0]));
  const gOf=p=>{if(byEra){const e=eraIdx(rowYear(p.r));return e<0?'Undated':ERAS[e].n}return corpusOf(p.r)};
@@ -2183,16 +2197,34 @@ function drawClusters(){
  if(U.clSel&&!legend.includes(U.clSel))U.clSel=null;const sel=U.clSel;
  U.clRows=K.pts.map(p=>p.r);
  const order=K.pts.map((p,i)=>i);if(sel)order.sort((a,b)=>(grp(K.pts[a])===sel)-(grp(K.pts[b])===sel));
- let out='';order.forEach(i=>{const p=K.pts[i],g=grp(p),dim=sel&&g!==sel;out+=`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${sel&&!dim?3.8:3.2}" fill="${gcol(g)}"${dim?' class="dim"':''} data-ci="${i}"><title>${esc(p.r.ref)} · ${esc(yLabel(rowYear(p.r)))} · ${esc(String(p.r.frag||'').replace(/<[^>]+>/g,'').slice(0,90))}</title></circle>`});
+ let out='',shownN=0;order.forEach(i=>{const p=K.pts[i],g=grp(p),dim=sel&&g!==sel;if(!inZ(p))return;shownN++;out+=`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${(sel&&!dim?cr*1.2:cr).toFixed(1)}" fill="${gcol(g)}"${dim?' class="dim"':''} data-ci="${i}"><title>${esc(p.r.ref)} · ${esc(yLabel(rowYear(p.r)))} · ${esc(String(p.r.frag||'').replace(/<[^>]+>/g,'').slice(0,90))}</title></circle>`});
  const placed=[];K.labels.forEach((l,c)=>{if(!l.words.length||l.n<8)return;
-  let best=null,bd=1e18;K.pts.forEach(p=>{if(p.c!==c)return;const d=(p.x-K.cent[c][0])**2+(p.y-K.cent[c][1])**2;if(d<bd){bd=d;best=p}});if(!best)return;
+  let best=null,bd=1e18;K.pts.forEach(p=>{if(p.c!==c||!inZ(p))return;const d=(p.x-K.cent[c][0])**2+(p.y-K.cent[c][1])**2;if(d<bd){bd=d;best=p}});if(!best)return;
   const txt=l.words.join(' · '),tw=txt.length*7.2+8;let cx=Math.min(Math.max(X(best.x),tw/2+4),W-tw/2-4),cy=Y(best.y)-10;if(cy<16)cy=Y(best.y)+22;
   for(let t=0;t<12&&placed.some(q=>Math.abs(q.x-cx)<(q.w+tw)/2&&Math.abs(q.y-cy)<17);t++)cy+=cy<H/2?18:-18;
   cy=Math.min(Math.max(cy,16),H-6);placed.push({x:cx,y:cy,w:tw});out+=`<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle">${esc(txt)}</text>`});
- $(box).innerHTML=`<svg class="usvg clsvg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Passages arranged by the words around the match">${out}</svg>`;
+ $(box).innerHTML=`<svg class="usvg clsvg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Passages arranged by the words around the match">${out}</svg>`;clPrep();clZbar(shownN,K.pts.length);
  $('#clLegend').innerHTML=legend.map(g=>`<button type="button" class="lgb" data-clk="${esc(g)}" aria-pressed="${g===sel}" title="${g===sel?'Show all':'Highlight '+esc(g)}"><i style="background:${gcol(g)}"></i>${esc(g)} <small>${gN.get(g)||0}</small></button>`).join('');
  $('#clNote').textContent=`${K.n.toLocaleString()} ${frFull()?(FR.n>CL_CAP?`passages picked evenly from all ${FR.n.toLocaleString()}`:'passages, all of the results'):'sampled passages'}, placed so that passages with similar words around the match sit near each other (word counts reduced to two dimensions with UMAP). The labels name each group’s most distinctive nearby words; tap a name in the legend to highlight its passages. Positions are approximate, and long or repetitive passages can skew them. Click a dot to open the passage.`;
 }
+
+/* ---- usage clusters: magnifier + zoom ---- */
+function clZbar(n,all){const z=$('#clZ');if(!z)return;
+ if(U.clZ)z.innerHTML=`<span>Zoomed in: <b>${n.toLocaleString()} of ${all.toLocaleString()}</b> passages</span>${(U.clZs||[]).length>1?'<button type="button" class="zb" data-cz="back">← Back</button>':''}<button type="button" class="zb" data-cz="all">Show all</button>`;
+ else z.innerHTML=`<span>${FINE.matches?'Point at the dots to magnify them. Drag a box to zoom in.':'Pinch the chart to zoom in.'}</span>`}
+function clPrep(){const svg=$('#clusters svg'),G=U.clG;if(!svg||!G)return;G.c=[...svg.querySelectorAll('circle')].map(el=>({el,x:+el.getAttribute('cx'),y:+el.getAttribute('cy'),r:+el.getAttribute('r')}));G.t=[...svg.querySelectorAll('text')].map(el=>({el,x:+el.getAttribute('x'),y:+el.getAttribute('y')}));G.warped=false}
+function clWarp(f,sc){const G=U.clG;if(!G||!G.c)return;G.c.forEach(o=>{const[x,y]=f(o.x,o.y);o.el.setAttribute('cx',x.toFixed(1));o.el.setAttribute('cy',y.toFixed(1));o.el.setAttribute('r',(o.r*(sc?sc(o.x,o.y):1)).toFixed(1))});G.warped=true}
+function clUnwarp(){const G=U.clG;if(!G||!G.warped)return;clWarp((x,y)=>[x,y]);G.warped=false;const svg=$('#clusters svg');if(svg){svg.querySelectorAll('.lens,.lensLab').forEach(x=>x.remove());svg.querySelectorAll('text.far').forEach(t=>t.classList.remove('far'))}}
+function clLens(cx,cy){const G=U.clG,svg=$('#clusters svg');if(!G||!svg)return;const R=Math.min(110,G.W*0.12),d=4;
+ clWarp((x,y)=>{const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy);if(r>=R||!r)return[x,y];const a=r/R,k=R*(d+1)*a/(d*a+1)/r;return[cx+dx*k,cy+dy*k]},(x,y)=>{const a=Math.hypot(x-cx,y-cy)/R;return a>=1?1:1+0.8*(1-a)**2});
+ let c=svg.querySelector('.lens');if(!c){c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','lens');svg.insertBefore(c,svg.firstChild)}
+ c.setAttribute('cx',cx.toFixed(1));c.setAttribute('cy',cy.toFixed(1));c.setAttribute('r',R.toFixed(1));
+ G.t.forEach(o=>o.el.classList.toggle('far',Math.hypot(o.x-cx,o.y-cy)<R+20))}
+/* svg position back to UMAP coordinates */
+function clData(px,py){const G=U.clG;return[G.x0+(px-G.m)/(G.W-2*G.m)*((G.x1-G.x0)||1),G.y0+(py-G.m)/(G.H-2*G.m)*((G.y1-G.y0)||1)]}
+function clBoxZoom(ax,ay,bx,by){const[x0,y0]=clData(Math.min(ax,bx),Math.min(ay,by)),[x1,y1]=clData(Math.max(ax,bx),Math.max(ay,by));const K=U.clusters;
+ if(!K||K.pts.filter(p=>p.x>=x0&&p.x<=x1&&p.y>=y0&&p.y<=y1).length<2)return false;(U.clZs=U.clZs||[]).push(U.clZ);U.clZ=[x0,x1,y0,y1];track('cluster-zoom');drawClusters();return true}
+function clBack(all){U.clZ=all?null:((U.clZs||[]).pop()||null);if(all)U.clZs=[];drawClusters()}
 /* chapter heat strip for a single book */
 async function loadHeat(live){
  if(S.buckets.length!==1)return null;
@@ -2229,12 +2261,12 @@ async function loadMs(r){
 }
 
 const uErr=k=>`<p class="muted small">${esc(U.err[k])} <button type="button" class="nclear" data-retry="${k}">Try again</button></p>`;
-const USTEPS={par:[loadPar,v=>{U.par=v},()=>drawPar()],base:[()=>loadBase(),v=>{U.base=v},()=>drawRel()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
+const USTEPS={par:[loadPar,v=>{U.par=v},()=>drawPar()],base:[()=>loadBase(),v=>{U.base=v},()=>drawRel()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v;U.clZ=null;U.clZs=[]},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
 async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=netErr(e)}if(live())draw();drawFR()}
 async function runUse(){
  if(!S.vis||!S.q||S.err||!S.total){renderUse();return}
  const key=useKey();if(U.key===key){renderUse();return}
- U.key=key;U.allB={booksCard:false,mapCard:false};U.booksFull=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.par=null;U.parSel=-1;U.err={};
+ U.key=key;U.allB={booksCard:false,mapCard:false};U.booksFull=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.clZ=null;U.clZs=[];U.heat=null;U.par=null;U.parSel=-1;U.err={};
  LZ.seen.clear();renderUse();lzWatch();
  if(exLive())Object.keys(LAZY).forEach(lzSee);
 }
@@ -2419,19 +2451,19 @@ function viewPass(){
  const F=C.res;const ok=e=>[...e.t].some(t=>S.lg.has(GOF[t]));
  let E=F.edges.filter(ok);
  if(C.hide.size)E=E.filter(e=>!C.hide.has(corpusOf(e.s))&&!C.hide.has(corpusOf(e.c)));
- if(C.win)E=E.filter(e=>inWin(rowYear(e.s))&&inWin(rowYear(e.c)));
+ let ctx=null;if(C.win){ctx=E.filter(e=>inWin(rowYear(e.s))||inWin(rowYear(e.c)));E=E.filter(e=>inWin(rowYear(e.s))&&inWin(rowYear(e.c)))}
  const flowEdges=E;
- if(C.pair)E=E.filter(e=>corpusOf(e.s)===C.pair[0]&&corpusOf(e.c)===C.pair[1]);
+ if(C.pair){const pf=e=>corpusOf(e.s)===C.pair[0]&&corpusOf(e.c)===C.pair[1];E=E.filter(pf);if(ctx)ctx=ctx.filter(pf)}
  const allCite=new Map();F.allCite.forEach((m,ref)=>{const n=new Set();m.forEach((ts,o)=>{if([...ts].some(t=>S.lg.has(GOF[t])))n.add(o)});if(n.size)allCite.set(ref,n)});
- return degs({rows:F.rows,edges:E,allCite,missing:F.missing,flowEdges});
+ return degs({rows:F.rows,edges:E,allCite,missing:F.missing,flowEdges,ctx});
 }
 function bookView(R){
  const bk=new Map(),of=r=>{const k=bookOf(r);let b=bk.get(k);if(!b){b={ref:k,he:'',path:r.path,date:rowYear(r),book:true,n:0};bk.set(k,b)}else{const y=rowYear(r);if(y!=null&&(b.date==null||y<b.date))b.date=y}b.n++;return b};
  R.rows.forEach(of);
- const em=new Map();
- for(const e of R.edges){const a=bk.get(bookOf(e.s)),b=bk.get(bookOf(e.c));if(!a||!b||a===b)continue;const k=a.ref+'\u0001'+b.ref;const x=em.get(k);if(x){x.w++;e.t.forEach(t=>x.t.add(t))}else em.set(k,{s:a,c:b,w:1,t:new Set(e.t)})}
+ const agg=list=>{const em=new Map();for(const e of list){const a=bk.get(bookOf(e.s)),b=bk.get(bookOf(e.c));if(!a||!b||a===b)continue;const k=a.ref+'\u0001'+b.ref;const x=em.get(k);if(x){x.w++;e.t.forEach(t=>x.t.add(t))}else em.set(k,{s:a,c:b,w:1,t:new Set(e.t)})}return em};
+ const em=agg(R.edges);
  const allCite=new Map();R.rows.forEach(r=>{const s=R.allCite.get(r.ref);if(!s)return;const k=bookOf(r);let t=allCite.get(k);if(!t)allCite.set(k,t=new Set());s.forEach(o=>t.add(o))});
- return degs({rows:[...bk.values()],edges:[...em.values()],allCite,missing:R.missing,books:true,flowEdges:R.flowEdges});
+ return degs({rows:[...bk.values()],edges:[...em.values()],allCite,missing:R.missing,books:true,flowEdges:R.flowEdges,ctx:R.ctx?[...agg(R.ctx).values()]:null});
 }
 const KPREF=['Tanakh','Mishnah','Talmud','Midrash','Halakhah','Kabbalah','Chasidut','Jewish Thought'];
 function assignPal(names,m,used){names.forEach(n=>{if(m.has(n)||n==='Other')return;const i=KPREF.indexOf(n);if(i>=0&&!used.has(i)){m.set(n,i);used.add(i)}});
@@ -2624,14 +2656,20 @@ function drawLegend(){
 }
 function drawArcs(R){
  const box=$('#arc'),W=Math.max(300,Math.round(box.clientWidth||700)),H=W<600?280:400,base=H-46,m=16;
+ const zw=C.win&&R.ctx?C.win:null;if(zw)R=degs({rows:R.rows,edges:R.ctx,books:R.books});
+ const side=r=>{if(!zw)return 0;const y=rowYear(r);return y==null||y>zw[1]?1:y<zw[0]?-1:0};
  let nodes=R.rows.filter(r=>R.deg.has(r.ref));const CAP=W<600?120:260;let note='';
- if(nodes.length>CAP){nodes=[...nodes].sort((a,b)=>R.deg.get(b.ref)-R.deg.get(a.ref)).slice(0,CAP);note=`Showing the ${CAP} most connected of ${R.deg.size.toLocaleString()} connected ${R.books?'books':'passages'}. ${R.books?'Drag':'Switch to books, or drag'} across the timeline to zoom in and see the rest.`}
- $('#arcNote').textContent=nodes.length?note:'No connections match the current filters.';
+ if(zw){const byD=a=>[...a].sort((x,y)=>R.deg.get(y.ref)-R.deg.get(x.ref));const mid=nodes.filter(r=>!side(r)),out=nodes.filter(r=>side(r)),oc=Math.round(CAP/3);nodes=[...byD(mid).slice(0,CAP),...byD(out).slice(0,oc)];if(mid.length>CAP||out.length>oc)note=`Showing the ${Math.min(CAP,mid.length)} most connected ${R.books?'books':'passages'} from this period${out.length?' and the earlier and later ones they link to most':''}. Drag across again to zoom closer.`}
+ else if(nodes.length>CAP){nodes=[...nodes].sort((a,b)=>R.deg.get(b.ref)-R.deg.get(a.ref)).slice(0,CAP);note=`Showing the ${CAP} most connected of ${R.deg.size.toLocaleString()} connected ${R.books?'books':'passages'}. ${R.books?'Zoom':'Switch to books, or zoom'} in to see the rest.`}
+ $('#arcNote').textContent=nodes.length?note:'No connections match the current filters.';arcZbar();
  C.pos=[];
  if(!nodes.length){box.innerHTML='';return}
  nodes.sort((a,b)=>(rowYear(a)??1e9)-(rowYear(b)??1e9)||a.ref.localeCompare(b.ref));
- const pos=new Map(),step=nodes.length>1?(W-2*m)/(nodes.length-1):0;
- nodes.forEach((r,i)=>{const x=nodes.length>1?m+i*step:W/2;pos.set(r.ref,x);C.pos.push({ref:r.ref,x,y:rowYear(r)})});
+ const pos=new Map();let step;
+ if(zw){const g=[-1,0,1].map(k=>nodes.filter(r=>side(r)===k)),sw=Math.min(110,W*0.11),gap=14,L=g[0].length?sw:0,Rw=g[2].length?sw:0;
+  const lay=(a,x0,x1,keep)=>{const st=a.length>1?(x1-x0)/(a.length-1):0;a.forEach((r,i)=>{const x=a.length>1?x0+i*st:(x0+x1)/2;pos.set(r.ref,x);if(keep)C.pos.push({ref:r.ref,x,y:rowYear(r)})});return st};
+  lay(g[0],m,m+L-gap);step=lay(g[1],m+L,W-m-Rw,true);lay(g[2],W-m-Rw+gap,W-m);C.zsides={L:L?m+L-gap/2:0,R:Rw?W-m-Rw+gap/2:0,nL:g[0].length,nR:g[2].length}}
+ else{C.zsides=null;step=nodes.length>1?(W-2*m)/(nodes.length-1):0;nodes.forEach((r,i)=>{const x=nodes.length>1?m+i*step:W/2;pos.set(r.ref,x);C.pos.push({ref:r.ref,x,y:rowYear(r)})})}
  const maxIn=Math.max(1,...nodes.map(r=>R.indeg.get(r.ref)||0));
  const rmax=Math.max(4,Math.min(10,step*0.7)),rad=r=>2.5+(rmax-2.5)*Math.sqrt((R.indeg.get(r.ref)||0)/maxIn);
  let out=`<rect class="hit" x="0" y="0" width="${W}" height="${H}" fill="transparent"/><line class="base" x1="${m}" x2="${W-m}" y1="${base}" y2="${base}"/>`;
@@ -2639,16 +2677,47 @@ function drawArcs(R){
   const a=Math.min(x1,x2),b=Math.max(x1,x2),h=Math.max(8,(b-a)/(W-2*m)*(base-16)),k=(base-h*4/3).toFixed(1);
   out+=`<path d="M${a.toFixed(1)} ${base}C${a.toFixed(1)} ${k} ${b.toFixed(1)} ${k} ${b.toFixed(1)} ${base}" stroke="${C.col(corpusOf(e.s))}"${e.w>1?` style="stroke-width:${(1.3+1.6*Math.log2(e.w)).toFixed(1)}px"`:''} data-s="${esc(e.s.ref)}" data-c="${esc(e.c.ref)}"><title>${esc(e.c.ref)} → ${esc(e.s.ref)}${e.w>1?' · '+e.w+' connections':''} (${esc([...new Set([...e.t].map(t=>LINKT[t]))].join(', '))})</title></path>`}
  for(const r of nodes){const n=R.indeg.get(r.ref)||0;
-  out+=`<circle cx="${pos.get(r.ref).toFixed(1)}" cy="${base}" r="${rad(r).toFixed(1)}" fill="${C.col(corpusOf(r))}" data-ref="${esc(r.ref)}"${r.ref===C.sel?' class="sel"':''} tabindex="0" role="button" aria-label="${esc(r.ref)}, ${esc(yLabel(rowYear(r)))}, cited ${n} times"><title>${esc(r.ref)} · ${esc(yLabel(rowYear(r)))} · cited ${n} time${n===1?'':'s'} here</title></circle>`}
+  out+=`<circle cx="${pos.get(r.ref).toFixed(1)}" cy="${base}" r="${rad(r).toFixed(1)}" fill="${C.col(corpusOf(r))}" data-ref="${esc(r.ref)}"${r.ref===C.sel?' class="sel"':side(r)?' class="ctx"':''} tabindex="0" role="button" aria-label="${esc(r.ref)}, ${esc(yLabel(rowYear(r)))}, cited ${n} times"><title>${esc(r.ref)} · ${esc(yLabel(rowYear(r)))} · cited ${n} time${n===1?'':'s'} here</title></circle>`}
  let last=-1e9,prev;
- for(const r of nodes){const y=rowYear(r),ck=y==null?'u':centKey(y);if(ck===prev)continue;prev=ck;const x=pos.get(r.ref);if(x-last<74)continue;last=x;
+ if(C.zsides){const Z=C.zsides;if(Z.L)out+=`<line class="zsep" x1="${Z.L}" x2="${Z.L}" y1="${base-60}" y2="${base+8}"/><text class="zside" x="${m}" y="${base+19}">← Earlier</text>`;if(Z.R)out+=`<line class="zsep" x1="${Z.R}" x2="${Z.R}" y1="${base-60}" y2="${base+8}"/><text class="zside" x="${W-m}" y="${base+19}" text-anchor="end">Later →</text>`}
+ for(const r of nodes){if(side(r))continue;const y=rowYear(r),ck=y==null?'u':centKey(y);if(ck===prev)continue;if(C.zsides&&((C.zsides.L&&pos.get(r.ref)<C.zsides.L+58)||(C.zsides.R&&pos.get(r.ref)>C.zsides.R-52)))continue;prev=ck;const x=pos.get(r.ref);if(x-last<74)continue;last=x;
   const t=y==null?'Undated':centLabel(ck).replace(' CE','');out+=`<text x="${Math.min(Math.max(x,m+30),W-m-30).toFixed(1)}" y="${base+19}" text-anchor="middle">${esc(t)}</text>`}
- const hubs=[...nodes].filter(r=>(R.indeg.get(r.ref)||0)>=2).sort((a,b)=>R.indeg.get(b.ref)-R.indeg.get(a.ref)).slice(0,8);const placed=[];
+ const hubs=[...nodes].filter(r=>!side(r)&&(R.indeg.get(r.ref)||0)>=2).sort((a,b)=>R.indeg.get(b.ref)-R.indeg.get(a.ref)).slice(0,8);const placed=[];
  for(const r of hubs){const x=pos.get(r.ref),w=r.ref.length*6.6;const cx=Math.min(Math.max(x,m+w/2),W-m-w/2);if(placed.some(p=>Math.abs(p.x-cx)<(p.w+w)/2+10))continue;placed.push({x:cx,w});out+=`<text class="hub" x="${cx.toFixed(1)}" y="${base+37}" text-anchor="middle">${esc(r.ref)}</text>`}
  box.innerHTML=`<svg class="arcs" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Citation arcs over time. Drag across to zoom to a period.">${out}</svg>`;
- C.arcW=W;
+ C.arcW=W;C.arcG={W,H,base,m,x:pos};arcPrep();
  if(C.sel)hlArc(C.sel);
 }
+
+/* ---- magnifier + zoom, shared ---- */
+const LENS={on:store.get('lens',true)},FINE=matchMedia('(hover:hover) and (pointer:fine)');
+function lensSync(){document.querySelectorAll('[data-lens]').forEach(b=>{b.hidden=!FINE.matches;b.setAttribute('aria-pressed',LENS.on);b.textContent=LENS.on?'Magnifier: on':'Magnifier: off'})}
+const yr=y=>yLabel(y).replace(' CE','');
+function arcZbar(){const z=$('#arcZ');if(!z)return;
+ if(C.win)z.innerHTML=`<span>Zoomed to <b>${esc(yr(C.win[0]))} to ${esc(yr(C.win[1]))}</b></span>${(C.wins||[]).length>1?'<button type="button" class="zb" data-az="back">← Back</button>':''}<button type="button" class="zb" data-az="all">Show all years</button>`;
+ else z.innerHTML=`<span>${FINE.matches?'Point at the line to magnify it. Drag across it to zoom to a period.':'Drag across the line, or pinch it, to zoom to a period.'}</span>`}
+function arcZoom(w){if(w&&C.win&&w[0]===C.win[0]&&w[1]===C.win[1])return;(C.wins=C.wins||[]).push(C.win);C.win=w;C.sel=null;track('arc-zoom');drawConn()}
+/* remember where everything sits, so the lens and pinch can move it and put it back */
+function arcPrep(){const svg=$('#arc svg'),G=C.arcG;if(!svg||!G)return;
+ G.c=[...svg.querySelectorAll('circle')].map(c=>({el:c,x:+c.getAttribute('cx'),r:+c.getAttribute('r')}));
+ G.p=[...svg.querySelectorAll('path[data-s]')].map(el=>({el,s:G.x.get(el.dataset.s),c:G.x.get(el.dataset.c)}));
+ G.t=[...svg.querySelectorAll('text')].map(el=>({el,x:+el.getAttribute('x')}));G.warped=false}
+function arcWarp(f,sc){const G=C.arcG,svg=$('#arc svg');if(!G||!G.c||!svg)return;const{base,W,m}=G;
+ G.c.forEach(o=>{o.el.setAttribute('cx',f(o.x).toFixed(1));o.el.setAttribute('r',(o.r*(sc?sc(o.x):1)).toFixed(1))});
+ G.p.forEach(o=>{if(o.s==null||o.c==null)return;const x1=f(o.s),x2=f(o.c),a=Math.min(x1,x2),b=Math.max(x1,x2),h=Math.max(8,(b-a)/(W-2*m)*(base-16)),k=(base-h*4/3).toFixed(1);o.el.setAttribute('d',`M${a.toFixed(1)} ${base}C${a.toFixed(1)} ${k} ${b.toFixed(1)} ${k} ${b.toFixed(1)} ${base}`)});
+ G.t.forEach(o=>o.el.setAttribute('x',f(o.x).toFixed(1)));G.warped=true}
+function arcUnwarp(){const G=C.arcG;if(!G||!G.warped)return;arcWarp(x=>x);G.warped=false;const svg=$('#arc svg');if(svg)svg.querySelectorAll('.lens,.lensLab').forEach(x=>x.remove());G.t&&G.t.forEach(o=>o.el.style.opacity='')}
+/* fisheye: dots within R of the pointer spread apart (Sarkar and Brown's graphical fisheye), the rest stay put */
+function arcLens(fx){const G=C.arcG,svg=$('#arc svg');if(!G||!svg)return;const R=Math.min(150,G.W*0.14),d=5;
+ const f=x=>{const t=(x-fx)/R,a=Math.abs(t);return a>=1?x:fx+Math.sign(t)*R*(d+1)*a/(d*a+1)},sc=x=>{const a=Math.abs(x-fx)/R;return a>=1?1:1+0.9*(1-a)**2};
+ arcWarp(f,sc);
+ let r=svg.querySelector('.lens');if(!r){r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','lens');r.setAttribute('y',4);r.setAttribute('height',G.base+4);svg.insertBefore(r,svg.children[2]||null)}
+ r.setAttribute('x',(fx-R).toFixed(1));r.setAttribute('width',(2*R).toFixed(1));
+ const ys=(C.pos||[]).filter(p=>Math.abs(p.x-fx)<R&&p.y!=null).map(p=>p.y);
+ let t=svg.querySelector('.lensLab');if(!t){t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('class','lensLab');t.setAttribute('text-anchor','middle');t.setAttribute('y',18);svg.append(t)}
+ t.setAttribute('x',Math.min(Math.max(fx,70),G.W-70).toFixed(1));t.textContent=ys.length?(Math.min(...ys)===Math.max(...ys)?yr(ys[0]):`${yr(Math.min(...ys))} to ${yr(Math.max(...ys))}`)+` · ${ys.length} dot${ys.length===1?'':'s'}`:'';
+ G.t.forEach(o=>{o.el.style.opacity=Math.abs(o.x-fx)<R*0.9&&!o.el.classList.contains('lensLab')?'0':''})}
+function arcRangeZoom(xa,xb){const a=Math.min(xa,xb),b=Math.max(xa,xb),ys=(C.pos||[]).filter(p=>p.x>=a&&p.x<=b&&p.y!=null).map(p=>p.y);if(ys.length<2)return false;arcZoom([Math.min(...ys),Math.max(...ys)]);return true}
 function hlArc(ref){
  const svg=$('#arc svg');if(!svg)return;
  if(ref==null)ref=C.sel;
@@ -2770,7 +2839,7 @@ async function openMap(id){
  S.req++;S.q=m.query;S.err=null;S.page=0;S.vis=true;S.tf='all';S.cent=null;S.centRows=null;S.tl=null;S.more={c:false,b:false};
  S.total=m.total;S.buckets=m.buckets||[];S.years=m.years||[];S.searchedAt=m.searchedAt||S.searchedAt;S.cinfo=null;
  const rows=m.rows||[];S.rows=rows.slice(0,S.size);S.collected=m.sample?null:rows;C.sample=m.sample?rows:null;
- C.res=null;C.key='';C.hide.clear();C.pair=null;C.win=null;C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.note='';
+ C.res=null;C.key='';C.hide.clear();C.pair=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.note='';
  loadProject();try{history.replaceState(null,'',shareHash())}catch(e){}
  render();autoTimeline();runVis();runUse();
  $('#lkBox').scrollIntoView({block:'start'});
@@ -2780,7 +2849,7 @@ function inlineSvg(svg,title){
  const vb=svg.viewBox.baseVal,clone=svg.cloneNode(true),src=svg.querySelectorAll('*'),dst=clone.querySelectorAll('*');
  const props=['fill','stroke','stroke-width','opacity','font-size','font-weight','font-family','dominant-baseline','text-anchor'];
  src.forEach((el,i)=>{const cs=getComputedStyle(el);props.forEach(p=>dst[i].style.setProperty(p,cs.getPropertyValue(p)))});
- clone.querySelectorAll('.brush,.hit').forEach(x=>x.remove());
+ clone.querySelectorAll('.brush,.hit,.lens,.lensLab').forEach(x=>x.remove());
  const H=vb.height+28,ns='http://www.w3.org/2000/svg';
  clone.setAttribute('xmlns',ns);clone.setAttribute('width',vb.width);clone.setAttribute('height',H);clone.setAttribute('viewBox',`0 0 ${vb.width} ${H}`);
  const bg=document.createElementNS(ns,'rect');bg.setAttribute('width',vb.width);bg.setAttribute('height',H);bg.setAttribute('fill',getComputedStyle($('#arcCard')).backgroundColor);clone.insertBefore(bg,clone.firstChild);
@@ -3000,7 +3069,7 @@ const xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&
 const clear=c=>!c||c==='transparent'||/rgba\([^)]*,\s*0\)$/.test(c);
 function inlineClone(svg){const clone=svg.cloneNode(true),src=svg.querySelectorAll('*'),dst=clone.querySelectorAll('*');
  const props=['fill','stroke','stroke-width','opacity','fill-opacity','stroke-opacity','font-size','font-weight','font-family','dominant-baseline','text-anchor','paint-order','stroke-linejoin','stroke-dasharray'];
- src.forEach((el,i)=>{const cs=getComputedStyle(el);props.forEach(p=>dst[i].style.setProperty(p,cs.getPropertyValue(p)))});clone.querySelectorAll('.brush,.hit,title').forEach(x=>x.remove());clone.removeAttribute('class');return clone}
+ src.forEach((el,i)=>{const cs=getComputedStyle(el);props.forEach(p=>dst[i].style.setProperty(p,cs.getPropertyValue(p)))});clone.querySelectorAll('.brush,.hit,.lens,.lensLab,title').forEach(x=>x.remove());clone.removeAttribute('class');return clone}
 function domToSvg(root,ox,oy){let out='';const ns='http://www.w3.org/2000/svg';
  const box=(r)=>({x:r.left-ox,y:r.top-oy,w:r.width,h:r.height});
  const walk=n=>{if(n.nodeType===1){const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||n.matches('details.cexp,.more7,[data-retry],.cfold'))return;
@@ -3316,6 +3385,29 @@ function useClick(e){
  const w=e.target.closest('[data-w]');if(w){const ph=!!w.closest('#phrases');$('#q').value=ph?w.dataset.w:addWord(w.dataset.w);$('#q').dir=dirOf($('#q').value);setMode(ph?'exact':'tolerant');search(0,true);window.scrollTo({top:0,behavior:'smooth'})}
 }
 $('#useBox').addEventListener('click',useClick);
+{const box=$('#clusters');const pt=e=>{const svg=$('#clusters svg'),r=svg.getBoundingClientRect(),G=U.clG;return[(e.clientX-r.left)*G.W/r.width,(e.clientY-r.top)*G.H/r.height]};
+ let D=null,raf=0,at=null,justDragged=false;
+ box.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||!$('#clusters svg'))return;clUnwarp();const[x,y]=pt(e);D={x,y,moved:false,id:e.pointerId}});
+ box.addEventListener('pointermove',e=>{if(!$('#clusters svg')||!U.clG)return;
+  if(D){const[x,y]=pt(e);if(!D.moved&&Math.hypot(x-D.x,y-D.y)<8)return;D.moved=true;const svg=$('#clusters svg');try{svg.setPointerCapture(D.id)}catch(err){}let r=svg.querySelector('.brush');if(!r){r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','brush');svg.append(r)}r.setAttribute('x',Math.min(D.x,x));r.setAttribute('y',Math.min(D.y,y));r.setAttribute('width',Math.abs(x-D.x));r.setAttribute('height',Math.abs(y-D.y));return}
+  if(e.pointerType!=='mouse'||!LENS.on)return;at=pt(e);if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(at&&!D)clLens(at[0],at[1])})});
+ box.addEventListener('pointerup',e=>{if(!D)return;const d=D;D=null;const br=$('#clusters .brush');if(br)br.remove();if(!d.moved)return;justDragged=true;setTimeout(()=>justDragged=false,0);const[x,y]=pt(e);if(Math.abs(x-d.x)>12&&Math.abs(y-d.y)>12)clBoxZoom(d.x,d.y,x,y)});
+ box.addEventListener('click',e=>{if(justDragged){e.stopPropagation();justDragged=false}},true);
+ box.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!D){at=null;clUnwarp()}});
+ /* pinch on phones: preview by moving the view, then redraw at the new zoom */
+ const T=new Map();let P=null;
+ box.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||!$('#clusters svg'))return;T.set(e.pointerId,pt(e));if(T.size===2){const[a,b]=[...T.values()];P={a,b,d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,mx:(a[0]+b[0])/2,my:(a[1]+b[1])/2}}});
+ const view=()=>{const[a,b]=[...T.values()],G=U.clG,s=Math.max(0.5,Math.min(10,Math.hypot(a[0]-b[0],a[1]-b[1])/P.d)),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
+  /* the point under the fingers' midpoint at the start stays under it now */
+  const vw=G.W/s,vh=G.H/s,vx=P.mx-(mx/G.W)*vw,vy=P.my-(my/G.H)*vh;return{s,vx,vy,vw,vh}};
+ box.addEventListener('pointermove',e=>{if(!T.has(e.pointerId))return;T.set(e.pointerId,pt(e));if(P&&T.size===2){const v=view();$('#clusters svg').setAttribute('viewBox',`${v.vx} ${v.vy} ${v.vw} ${v.vh}`)}});
+ const tEnd=e=>{if(!T.has(e.pointerId))return;if(P&&T.size===2){const v=view(),G=U.clG;P=null;T.delete(e.pointerId);$('#clusters svg').setAttribute('viewBox',`0 0 ${G.W} ${G.H}`);
+   if(v.s>1.2)clBoxZoom(v.vx,v.vy,v.vx+v.vw,v.vy+v.vh);else if(v.s<0.8&&U.clZ)clBack(false);return}T.delete(e.pointerId)};
+ box.addEventListener('pointerup',tEnd);box.addEventListener('pointercancel',tEnd);
+ let wz=null;box.addEventListener('wheel',e=>{if(!e.ctrlKey||!$('#clusters svg'))return;e.preventDefault();const G=U.clG;if(!wz){const[x,y]=pt(e);wz={x,y,s:1};clUnwarp()}wz.s=Math.min(10,Math.max(0.5,wz.s*Math.exp(-e.deltaY*0.01)));const vw=G.W/wz.s,vh=G.H/wz.s,vx=wz.x-(wz.x/G.W)*vw,vy=wz.y-(wz.y/G.H)*vh;$('#clusters svg').setAttribute('viewBox',`${vx} ${vy} ${vw} ${vh}`);clearTimeout(wz.t);
+  wz.t=setTimeout(()=>{const s=wz.s;wz=null;$('#clusters svg').setAttribute('viewBox',`0 0 ${G.W} ${G.H}`);if(s>1.2)clBoxZoom(vx,vy,vx+vw,vy+vh);else if(s<0.8&&U.clZ)clBack(false)},260)},{passive:false});}
+$('#clZ').addEventListener('click',e=>{const b=e.target.closest('[data-cz]');if(b)clBack(b.dataset.cz==='all')});
+
 let ROVEF=null;const ROVE=[['#tm','.tmh,.tmc:not(.rest)'],['#sun','[data-sa],[data-sup]'],['#books','g.bk'],['#sets','.seg'],['#stream','path[data-sg]']];
 function rovePrep(box,sel){const its=[...box.querySelectorAll(sel)];box.querySelectorAll('svg[role=img]').forEach(v=>{if(its.length)v.setAttribute('role','group')});if(!its.length)return;
  const cur=its.find(e=>e.classList.contains('on'))||its[0];
@@ -3358,7 +3450,7 @@ $('#lkUnit').addEventListener('change',e=>{C.unit=e.target.value;C.sel=null;draw
 $('#citeScope').addEventListener('change',e=>{C.scope=e.target.value;if(C.view)drawCited(C.view)});
 $('#cited').addEventListener('click',e=>{if(e.target.id==='citeMore'){C.citeMore=!C.citeMore;drawCited(C.view);return}const b=e.target.closest('[data-ref]');if(b)selectNode(b.dataset.ref)});
 $('#arcLegend').addEventListener('click',e=>{const b=e.target.closest('[data-corp]');if(!b)return;const k=b.dataset.corp;if(C.hide.has(k))C.hide.delete(k);else C.hide.add(k);drawConn()});
-$('#lkFilt').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const f=b.dataset.fx;if(f==='h')C.hide.delete(b.dataset.k);else if(f==='p')C.pair=null;else if(f==='w')C.win=null;else{C.hide.clear();C.pair=null;C.win=null}drawConn()});
+$('#lkFilt').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const f=b.dataset.fx;if(f==='h')C.hide.delete(b.dataset.k);else if(f==='p')C.pair=null;else if(f==='w'){C.win=null;C.wins=[];C.wins=[]}else{C.hide.clear();C.pair=null;C.win=null}drawConn()});
 $('#lkStats').addEventListener('click',e=>{const b=e.target.closest('button.stat');if(!b)return;if(b.dataset.sel)selectNode(b.dataset.sel);else if(b.dataset.pa){C.pair=[b.dataset.pa,b.dataset.pb];drawConn()}});
 $('#flowCard').addEventListener('click',e=>{const fr=e.target.closest('[data-flr]');if(fr){RATE.fl=fr.dataset.flr;store.set('flr',RATE.fl);track('flow-size',{by:RATE.fl});if(C.flowE)drawFlow(C.flowE);else fr.parentNode.querySelectorAll('[data-flr]').forEach(b=>b.setAttribute('aria-pressed',b===fr));return}if(e.target.closest('[data-fzback]')){C.fz=null;drawFlow(C.flowE);return}const z=e.target.closest('[data-fz]');if(z){C.fz={side:z.dataset.fz,k:z.dataset.k};C.pair=null;drawConn();return}});
 $('#flow').addEventListener('click',e=>{const p=e.target.closest('path[data-a]');if(!p||p.dataset.a==='Other'||p.dataset.b==='Other')return;C.pair=C.pair&&C.pair[0]===p.dataset.a&&C.pair[1]===p.dataset.b?null:[p.dataset.a,p.dataset.b];drawConn()});
@@ -3376,10 +3468,29 @@ $('#arc').addEventListener('focusin',e=>{const c=e.target.closest('circle');if(c
 $('#arc').addEventListener('focusout',()=>hlArc(null));
 $('#arc').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('circle')){e.preventDefault();selectNode(e.target.dataset.ref)}});
 {const sx=e=>{const svg=$('#arc svg');const r=svg.getBoundingClientRect();return(e.clientX-r.left)*(C.arcW||r.width)/r.width};
- $('#arc').addEventListener('pointerdown',e=>{const svg=$('#arc svg');if(!svg||e.button!==0)return;const c=e.target.closest('circle');C.drag={x0:sx(e),moved:false,c:c?c.dataset.ref:null,id:e.pointerId};});
+ $('#arc').addEventListener('pointerdown',e=>{const svg=$('#arc svg');if(!svg||e.button!==0)return;const c=e.target.closest('circle');arcUnwarp();C.drag={x0:sx(e),moved:false,c:c?c.dataset.ref:null,id:e.pointerId};});
  $('#arc').addEventListener('pointermove',e=>{const d=C.drag;if(!d)return;const x=sx(e);if(!d.moved&&Math.abs(x-d.x0)<8)return;d.moved=true;const svg=$('#arc svg');if(!svg)return;try{svg.setPointerCapture(d.id)}catch(err){}let r=svg.querySelector('.brush');if(!r){r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','brush');r.setAttribute('y',0);r.setAttribute('height',svg.viewBox.baseVal.height-30);svg.append(r)}r.setAttribute('x',Math.min(d.x0,x));r.setAttribute('width',Math.abs(x-d.x0))});
- const end=e=>{const d=C.drag;C.drag=null;if(!d)return;if(!d.moved){if(d.c)selectNode(d.c);return}const x=sx(e),a=Math.min(d.x0,x),b=Math.max(d.x0,x);const ys=(C.pos||[]).filter(p=>p.x>=a&&p.x<=b&&p.y!=null).map(p=>p.y);const br=$('#arc .brush');if(br)br.remove();if(ys.length<2)return;C.win=[Math.min(...ys),Math.max(...ys)];C.sel=null;drawConn()};
- $('#arc').addEventListener('pointerup',end);$('#arc').addEventListener('pointercancel',()=>{C.drag=null;const br=$('#arc .brush');if(br)br.remove()});}
+ const end=e=>{const d=C.drag;C.drag=null;if(!d)return;if(!d.moved){if(d.c)selectNode(d.c);return}const x=sx(e);const br=$('#arc .brush');if(br)br.remove();arcRangeZoom(d.x0,x)};
+ $('#arc').addEventListener('pointerup',end);$('#arc').addEventListener('pointercancel',()=>{C.drag=null;const br=$('#arc .brush');if(br)br.remove()});
+ /* magnifier follows a mouse */
+ let raf=0,fx=null;$('#arc').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||C.drag||!LENS.on||!$('#arc svg'))return;fx=sx(e);if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(fx!=null&&!C.drag)arcLens(fx)})});
+ $('#arc').addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse')return;fx=null;arcUnwarp()});
+ /* two fingers: pinch to zoom, previewed live */
+ const T=new Map();let P=null;
+ const pinchF=()=>{const[a,b]=[...T.values()];const xa=Math.min(a,b),xb=Math.max(a,b),s=Math.max(0.3,(xb-xa)/Math.max(20,P.xb-P.xa)),c0=(P.xa+P.xb)/2;return{s,f:x=>(xa+xb)/2+(x-c0)*s}};
+ $('#arc').addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;T.set(e.pointerId,sx(e));if(T.size===2){C.drag=null;const br=$('#arc .brush');if(br)br.remove();const[a,b]=[...T.values()];P={xa:Math.min(a,b),xb:Math.max(a,b)}}});
+ $('#arc').addEventListener('pointermove',e=>{if(!T.has(e.pointerId))return;T.set(e.pointerId,sx(e));if(P&&T.size===2){const{f}=pinchF();arcWarp(f)}});
+ const tEnd=e=>{if(!T.has(e.pointerId))return;if(P&&T.size===2){const{s,f}=pinchF();const G=C.arcG;P=null;T.delete(e.pointerId);arcUnwarp();
+   if(s>1.15&&G){const inv=x=>{let lo=-1e5,hi=1e5;for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(f(mid)<x)lo=mid;else hi=mid}return lo};arcRangeZoom(inv(G.m),inv(G.W-G.m))}
+   else if(s<0.85&&C.win){C.win=(C.wins||[]).pop()||null;C.sel=null;drawConn()}
+   return}T.delete(e.pointerId)};
+ $('#arc').addEventListener('pointerup',tEnd);$('#arc').addEventListener('pointercancel',tEnd);
+ /* trackpad pinch on a laptop arrives as ctrl + wheel */
+ let wz=null;$('#arc').addEventListener('wheel',e=>{if(!e.ctrlKey||!$('#arc svg'))return;e.preventDefault();const G=C.arcG;if(!G)return;if(!wz)wz={c:sx(e),s:1};wz.s=Math.min(12,Math.max(0.4,wz.s*Math.exp(-e.deltaY*0.01)));const{c,s}=wz;arcWarp(x=>c+(x-c)*s);clearTimeout(wz.t);
+  wz.t=setTimeout(()=>{const{c,s}=wz;wz=null;arcUnwarp();if(s>1.15)arcRangeZoom(c-(c-G.m)/s,c+(G.W-G.m-c)/s);else if(s<0.85&&C.win){C.win=(C.wins||[]).pop()||null;C.sel=null;drawConn()}},260)},{passive:false});}
+$('#arcZ').addEventListener('click',e=>{const b=e.target.closest('[data-az]');if(!b)return;if(b.dataset.az==='back')C.win=(C.wins||[]).pop()||null;else{C.win=null;C.wins=[]}C.sel=null;drawConn()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lens]');if(!b)return;LENS.on=!LENS.on;store.set('lens',LENS.on);lensSync();arcUnwarp();clUnwarp()});
+lensSync();FINE.addEventListener&&FINE.addEventListener('change',()=>{lensSync();arcZbar()});
 function setTab(vis){
  if(!!S.vis===vis||!S.q)return;S.vis=vis;C.ready=false;if(vis){S.tf='all';C.note=''}
  try{history.replaceState(null,'',shareHash())}catch(e){}
