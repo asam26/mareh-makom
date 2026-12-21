@@ -499,10 +499,6 @@ a.ubar{text-decoration:none;color:inherit}a.ubar:hover span{text-decoration:unde
 #charts.vis #firstCard{grid-area:first;contain:size;display:flex;flex-direction:column;overflow:hidden}#charts.vis #first{flex:1 1 auto;min-height:0;overflow:auto;padding-inline-end:4px}}
 @media(max-width:899px){#charts.vis{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tl" "rel" "first" "tm";overflow:visible;margin-inline:0;padding-inline:0}#charts.vis .chart{flex:none}#charts.vis #tlBox{grid-area:tl}#charts.vis #relCard{grid-area:rel}#charts.vis #firstCard{grid-area:first}#charts.vis #tmBox{grid-area:tm}}
 #tm{position:relative;width:100%}
-.sun .sa{stroke:var(--card);stroke-width:1;cursor:pointer}.sun .sa:hover{fill-opacity:1}.sun .sa.on{stroke:var(--ink);stroke-width:2}.sun .sl{font-size:11px;fill:#fff;pointer-events:none}.sun .sc{fill:var(--bg,#f3ecdf);stroke:var(--line);cursor:pointer}.sun .sct{font-size:13px;font-weight:600;fill:var(--ink);pointer-events:none}.sun .scn{font-size:12px;fill:var(--mute);pointer-events:none}#sun{max-width:520px;margin:0 auto}
-.flow .fzh{fill:transparent;cursor:pointer}.flow .fzh:hover{fill:var(--line);fill-opacity:.35}.flow text.fzt{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
-.parstrip{display:flex;gap:6px;align-items:flex-end}.parbk{flex:var(--n) 1 0;min-width:0}.parbk .cols{display:flex;gap:1px;height:150px;align-items:flex-end;border-bottom:1px solid var(--line)}.parbk .pc{flex:1 1 0;min-width:2px;height:100%;display:flex;align-items:flex-end;border:0;background:none;padding:0;cursor:pointer}.parbk .pc i{display:block;width:100%;background:var(--acc);border-radius:2px 2px 0 0}.parbk .pc.zero{cursor:default}.parbk .pc:hover i,.parbk .pc.on i{background:var(--act)}.parbk .pc.on{outline:2px solid var(--ink);outline-offset:1px}.parbk b{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.partop{margin-top:10px}
-.psets .rb{fill-opacity:.55;cursor:pointer;transition:fill-opacity .15s}.psets .rb:hover{fill-opacity:.8}.psets.sel .rb{fill-opacity:.12}.psets.sel .rb.on{fill-opacity:.85}.psets .seg{cursor:pointer;stroke:var(--card);stroke-width:1}.psets .seg.on{stroke:var(--ink);stroke-width:1.5}.psets text{font-size:12px;}@media(max-width:599px){.psets text{font-size:11px}}.psets text{fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round;pointer-events:none}.psets text.ax{font-weight:600;fill:var(--mute)}.psets text.pc{fill:var(--mute)}
 .rtcols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}.rtcols h4{margin:2px 0 4px;font-size:13px;font-weight:600;color:var(--mute)}.rtcols .bar{grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.2em}.rtcols .bar i{background:var(--c)}.rtcols .bar:hover i{background:var(--c);opacity:.75}.rtcols h4:not(:first-child){margin-top:10px}@media(max-width:599px){.rtcols{grid-template-columns:minmax(0,1fr)}.rtcols .bar{grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.2em}.rtcols>div+div{margin-top:8px}}
 .tmg{position:absolute;background:color-mix(in srgb,var(--c) 18%,var(--card));border:1px solid var(--card);overflow:hidden}
 .tmg.on{outline:3px solid var(--ink);outline-offset:-3px}
@@ -650,7 +646,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <div id="narrow" aria-live="polite"></div>
    <div class="npick" id="npick"><label>Corpus <select id="pkC" aria-label="Narrow to a corpus"></select></label><label>Book <select id="pkB" aria-label="Narrow to a book"></select></label><label>Century <select id="pkT" aria-label="Narrow to a century"></select></label></div>
    <div id="charts">
-    <div class="chart" id="tmBox" hidden><div class="cardh"><h3>Where it surfaces, by corpus and book</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-rt="tm">Blocks</button><button type="button" data-rt="sun">Rings</button><button type="button" data-rt="rate">Per 100,000 words</button></span></div><p class="cnote" id="tmNote">Each block is a corpus, divided into its books and sized by results. Click one to narrow.</p><p class="stinfo" id="tmInfo" aria-live="polite" hidden></p><div id="tm"></div><div id="sun" hidden></div><div id="tmRate" class="rtcols" hidden></div></div>
+    <div class="chart" id="tmBox" hidden><div class="cardh"><h3>Where it surfaces, by corpus and book</h3><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-rt="n">Results</button><button type="button" data-rt="r">Per 100,000 words</button></span></div><p class="cnote" id="tmNote">Each block is a corpus, divided into its books and sized by results. Click one to narrow.</p><div id="tm"></div><div id="tmRate" class="rtcols" hidden></div></div>
     <div class="chart" id="dcC"><h3>Where it surfaces, by corpus</h3><div id="distC"></div></div>
     <div class="chart" id="dcB"><h3>Where it surfaces, by book</h3><div id="distB"></div></div>
     <div class="chart" id="tlBox"><div class="tlhead"><h3 id="tlH">When it appears, by century</h3><span class="seg2 sm tgSeg" role="group" aria-label="Group time by"><button type="button" data-tg="century">Century</button><button type="button" data-tg="era">Era</button></span><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div id="tlMsg"></div><div id="tl"></div></div>
@@ -665,7 +661,6 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="chart wide" id="streamCard"><div class="cardh"><h3>How usage moves between corpora</h3><span class="seg2 sm" role="group" aria-label="Show"><button type="button" data-st="n">Counts</button><button type="button" data-st="p">Share</button></span></div><p class="cnote">Each colored band is a corpus, and its thickness is how many results come from that corpus in each century (or era). <b>Counts</b> shows when the word was used most; <b>Share</b> stretches every period to 100%, showing which corpora carry the word as it moves through history. Point at or tap a band for its total and peak.</p><div id="stream"></div><div class="legend" id="stLegend"></div></div>
     <div class="chart wide" id="booksCard"><div class="cardh"><h3>When the books that use it were written</h3></div><p class="cnote" id="booksNote"></p><div id="books"></div></div>
     <div class="chart wide" id="heatCard" hidden><div class="cardh"><h3 id="heatH">Where in the book it appears</h3></div><p class="cnote" id="heatNote"></p><div id="heat"></div></div>
-    <div class="chart wide" id="parCard" hidden><div class="cardh"><h3>Torah portions</h3><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-pv2="n">Verses</button><button type="button" data-pv2="r">Per 100 verses</button></span></div><p class="cnote" id="parNote"></p><p class="stinfo" id="parInfo" aria-live="polite"></p><div id="par"></div></div>
     <div class="chart" id="phraseCard"><div class="cardh"><h3>Common phrases</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-pv="list">List</button><button type="button" data-pv="cloud">Cloud</button></span></div><p class="cnote" id="phraseNote"></p><div id="phrases"></div></div>
     <div class="chart" id="nearCard"><div class="cardh"><h3>Words nearby</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-nv="list">List</button><button type="button" data-nv="cloud">Cloud</button></span></div><p class="cnote">Words within five of the match, most frequent first. Click one to search for both.</p><div id="near"></div></div>
     <div class="chart wide" id="gemCard"><div class="cardh"><h3>Gematria</h3></div><div class="gtog"><span class="seg2 sm" role="group" aria-label="Counting system"><button type="button" data-gm="standard">Standard</button><button type="button" data-gm="gadol">Gadol</button><button type="button" data-gm="katan">Katan</button></span><span class="seg2 sm" role="group" aria-label="Forms"><button type="button" data-gf="written">As written</button><button type="button" data-gf="noprefix">Without prefixes</button></span><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-gv="list">List</button><button type="button" data-gv="cloud">Cloud</button></span></div><p class="cnote" id="gemNote">Gematria adds up the number value of each Hebrew letter. <b>Standard</b> counts final letters like regular ones, <b>Gadol</b> gives them 500 to 900, and <b>Katan</b> drops the zeros (ש is 3). The word list covers Sefaria's whole Hebrew library, counted from its bulk export with vowels ignored. Left out: single letters, abbreviations and numbers written with ׳ or ״, words seen fewer than three times, and anything past the 300 most used for each value. <b>Without prefixes</b> folds forms like <bdi>ובשלום</bdi> into <bdi>שלום</bdi> when the shorter word is at least twice as common. Click a word to search for it.</p><div id="gemAsk"></div><div id="gemVals"></div><div id="gem"></div></div>
@@ -674,7 +669,6 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="chart" id="taughtCard"><div class="cardh"><h3>Most taught today</h3></div><p class="cnote">Passages Sefaria ranks as most popular, with how many public source sheets quote each: a sign of what teachers use now. Counts are kept in this browser for up to 30 days. Click one to open it.</p><div id="taught"></div></div>
     <div class="chart wide" id="clusterCard"><div class="cardh"><h3>Usage clusters</h3><span class="seg2 sm" role="group" aria-label="Color by"><button type="button" data-cc="corpus">By corpus</button><button type="button" data-cc="era">By era</button></span></div><p class="cnote" id="clNote"></p><div id="clusters"></div><div class="legend" id="clLegend"></div></div>
     <div class="chart wide" id="mapCard"><div class="cardh"><h3>Where it was written</h3></div><div class="erabtns" id="mapEras" role="group" aria-label="Period"></div><p class="cnote" id="mapNote"></p><div class="maprow"><div id="map"></div><aside id="mapInfo" hidden aria-live="polite"></aside></div></div>
-    <div class="chart wide" id="setsCard"><div class="cardh"><h3>How corpus, period and place line up</h3></div><p class="cnote" id="setsNote">Every result, followed from its corpus to the period and place its book was written, as Sefaria’s catalog records them. The thicker the ribbon, the more results take that path. Tap a block or ribbon to follow it.</p><p class="stinfo" id="setsInfo" aria-live="polite">Tap a block or ribbon for details.</p><div id="sets"></div></div>
    </div>
   </div>
   <div id="lkBox" hidden>
@@ -705,7 +699,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div id="lkStats"></div>
     <div class="chart" id="arcCard"><div class="cardh"><h3>Citations across time</h3></div><p class="cnote" id="arcNote"></p><div id="arcRow"><div id="arc"></div><aside id="lkSide" hidden></aside></div><div id="arcLegend" class="legend" role="group" aria-label="Corpora: click to show or hide"></div></div>
     <div class="chart" id="citedCard"><div class="cardh"><h3 id="citedH">Most-cited passages</h3><select id="citeScope" aria-label="Count citations from"><option value="in">Cited by these results</option><option value="all">Cited anywhere in Sefaria</option></select></div><div id="cited"></div></div>
-    <div class="chart" id="flowCard"><div class="cardh"><h3>How citations flow between corpora</h3></div><p class="stinfo small" id="flowZ"></p><div id="flow"></div></div>
+    <div class="chart" id="flowCard"><div class="cardh"><h3>How citations flow between corpora</h3></div><div id="flow"></div></div>
    </div>
   </div>
   <div id="collectBox" hidden>
@@ -923,7 +917,7 @@ const PART=9500;
 const CPAGE=250;
 const TAGS={rel:'Relevant',tan:'Tangential',irr:'Irrelevant'};
 const store={get(k,d){try{const v=localStorage.getItem('sfs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sfs.'+k,JSON.stringify(v))}catch(e){}}};
-const S={rt:(v=>['tm','sun','rate'].includes(v)?v:'tm')(store.get('tmv',store.get('rt','n')==='r'?'rate':'tm')),base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),rank:(r=>r==='order'?'date':r)(store.get('rank2','date')),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:(c=>c==='u'||Number.isInteger(c)&&c>=-35&&c<=21?c:null)(store.get('cent',null)),req:0,err:null,centRows:null,centBusy:0,years:[],more:{c:false,b:false},capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
+const S={rt:store.get('rt','n'),base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),rank:(r=>r==='order'?'date':r)(store.get('rank2','date')),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:(c=>c==='u'||Number.isInteger(c)&&c>=-35&&c<=21?c:null)(store.get('cent',null)),req:0,err:null,centRows:null,centBusy:0,years:[],more:{c:false,b:false},capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
 
 const norm=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/[֑-ׇ]/g,'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
 const fragHtml=f=>esc(String(f||'').replace(/<(?!\/?b>)[^>]*>/g,'')).replace(/&lt;b&gt;/g,'<mark>').replace(/&lt;\/b&gt;/g,'</mark>');
@@ -1207,7 +1201,7 @@ async function search(page=0,fromInput=false){
  if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
  if(page===0){trSearch();loadSB();if(fromInput){FB.n++;store.set('fbN',FB.n)}}
  S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
- if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={}}}
+ if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.win=null;C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={}}}
  try{history.replaceState(null,'',shareHash())}catch(e){}
  busy(page===0);$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
  try{
@@ -1648,12 +1642,11 @@ function analyze(rows){
 /* drawing */
 const uw=id=>Math.max(280,Math.round($(id).clientWidth||600));
 /* loading state: what is loading and about how long it will take, from the requests each step makes and how fast Sefaria has been answering */
-const BOXSTEP={'#par':'par','#rel':'base','#stream':'groups','#first':'groups','#books':'books','#map':'books','#phrases':'sample','#near':'sample','#forms':'sample','#themes':'themes','#taught':'taught','#clusters':'clusters','#heat':'heat','#gem':'gem','#sb':'sb'};
+const BOXSTEP={'#rel':'base','#stream':'groups','#first':'groups','#books':'books','#map':'books','#phrases':'sample','#near':'sample','#forms':'sample','#themes':'themes','#taught':'taught','#clusters':'clusters','#heat':'heat','#gem':'gem','#sb':'sb'};
 function stepSecs(k,seen=new Set()){
  if(seen.has(k))return 0;seen.add(k);const a=LAT.v,R=n=>Math.ceil(n)*a,dep=x=>stepSecs(x,seen);
  const done={sample:!!U.an,taught:!!U.taught}; const D=x=>done[x]?0:dep(x);
  switch(k){
-  case'par':return R(Math.min(2000,torahN())/250);
   case'base':return R(1);
   case'groups':{const n=topGroups().length;return R(Math.min(8,n)/2)+R(Math.max(0,Math.min(30,n)-8)/3)}
   case'books':{if(U.allBooks)return 1;const ts=[...new Set([...S.buckets].sort((x,y)=>y.doc_count-x.doc_count).slice(0,60).map(b=>b.key.split('/').pop()))];return R(ts.filter(t=>{const x=U.binfo[t];return!catInfo(t)&&(!x||Date.now()-x.at>30*864e5)}).length/3)}
@@ -1811,93 +1804,6 @@ function drawGem(){
   $('#gem').innerHTML=head+where+body})
  .catch(()=>{if(tok!==GEM.tok)return;GEM.cur=null;$('#gem').innerHTML=`<p class="muted small">The word list isn’t available right now, so only the values are shown. <button type="button" class="nclear" data-gretry>Try again</button></p>`});
 }
-/* parallel sets: corpus -> period -> place, from the catalog for every result */
-const REG=[['Land of Israel',(a,o)=>a>=29&&a<=33.6&&o>=34&&o<=36.2],['Babylonia and Persia',(a,o)=>o>36.2&&o<=62&&a>=24&&a<=40],['Ottoman lands',(a,o)=>o>=19&&o<=45&&a>=33&&a<=44],['North Africa and Egypt',(a,o)=>o>=-18&&o<34&&a>=18&&a<36],['Spain and Portugal',(a,o)=>o>=-10&&o<=3.4&&a>=36&&a<=43.9],['Italy',(a,o)=>o>=6.6&&o<=18.6&&a>=36.5&&a<=47.1],['Western and Central Europe',(a,o)=>o>=-11&&o<17.5&&a>=42&&a<=60],['Eastern Europe',(a,o)=>o>=17.5&&o<=60&&a>=43&&a<=62],['The Americas',(a,o)=>o<=-30]];
-const REG_N=[...REG.map(r=>r[0]),'Elsewhere','Place not recorded'],REG_S=['Israel','Babylonia','Ottoman','N. Africa','Spain','Italy','W. Europe','E. Europe','Americas','Elsewhere','Unknown'];
-function regionOf(p){if(!p)return REG_N.length-1;const g=geocode(p);if(!g)return REG_N.length-2;const i=REG.findIndex(r=>r[1](g[1],g[2]));return i<0?REG_N.length-2:i}
-function setsData(){
- const groups=topGroups(),top=groups.slice(0,7).map(g=>g[0]),isTop=new Set(top),C0=[...top];if(groups.length>7)C0.push('Other');
- const E0=[...ERAS.map(e=>e.n),'Undated'],cell=new Map();let tot=0;
- S.buckets.forEach(b=>{const k=b.key.split('/')[0],c=C0.indexOf(isTop.has(k)?k:'Other'),x=catInfo(b.key.split('/').pop());
-  const y=x&&x.d.length?Math.min(...x.d):null,e=y==null?E0.length-1:eraIdx(y),r=regionOf(x&&x.p);const key=c+':'+e+':'+r;cell.set(key,(cell.get(key)||0)+b.doc_count);tot+=b.doc_count});
- const rows=[...cell].map(([k,n])=>{const[c,e,r]=k.split(':').map(Number);return{c,e,r,n}});
- return{C0,E0,R0:REG_N,rows,tot}}
-function drawSets(){
- const box='#sets';if(!S.buckets.length){$(box).innerHTML='';return}
- if(!CAT.b){$(box).innerHTML='<p class="muted small">Loading the book catalog…</p>';loadCat().then(()=>{if(CAT.b)drawSets();else $(box).innerHTML='<p class="muted small">Couldn’t load the book catalog. Try again in a moment.</p>'});return}
- const D=setsData();U.sets=D;const col=corpusColors(D.C0);const cc=i=>D.C0[i]==='Other'?'var(--k10)':col(D.C0[i]);
- const W=uw(box),ph=W<600,H=ph?520:400,top=26,gap=5,bw=12;
- const axes=[{k:'c',names:ph?D.C0.map(n=>n.replace(/ Commentary$/,' comm.')):D.C0},{k:'e',names:D.E0},{k:'r',names:ph?REG_S:D.R0}];
- const lw=a=>Math.max(...a.map(n=>n.length))*6.6+44;
- const X=ph?[2,Math.round(W*0.46),W-bw-2]:[Math.min(220,lw(D.C0)),W/2-bw/2,W-bw-Math.min(240,lw(D.R0))];
- // totals per category, drop empty ones
- axes.forEach(a=>{a.tot=a.names.map((_,i)=>D.rows.filter(r=>r[a.k]===i).reduce((s,r)=>s+r.n,0));a.ord=a.names.map((_,i)=>i).filter(i=>a.tot[i]>0);if(a.k==='c')a.ord.sort((x,y)=>(D.C0[x]==='Other')-(D.C0[y]==='Other')||a.tot[y]-a.tot[x])});
- const maxN=Math.max(...axes.map(a=>a.ord.length)),sc=(H-top-6-gap*(maxN-1))/D.tot;
- axes.forEach((a,ai)=>{const used=D.tot*sc+gap*(a.ord.length-1);let y=top+(H-top-6-used)/2;a.y={};a.h={};a.ord.forEach(i=>{a.y[i]=y;a.h[i]=a.tot[i]*sc;y+=a.h[i]+gap})});
- const [A,B,Cx]=axes;let out='';
- const rib=(x0,ya,ha,x1,yb,hb,fill,cls,data)=>{const m=(x0+x1)/2;return`<path class="rb ${cls}" ${data} fill="${fill}" d="M${x0} ${ya.toFixed(1)}C${m} ${ya.toFixed(1)} ${m} ${yb.toFixed(1)} ${x1} ${yb.toFixed(1)}L${x1} ${(yb+hb).toFixed(1)}C${m} ${(yb+hb).toFixed(1)} ${m} ${(ya+ha).toFixed(1)} ${x0} ${(ya+ha).toFixed(1)}Z"/>`};
- // corpus -> era, by (c,e)
- const ce=new Map();D.rows.forEach(r=>{const k=r.c+':'+r.e;ce.set(k,(ce.get(k)||0)+r.n)});
- const offA={},inB={};const ceL=[...ce].map(([k,n])=>{const[c,e]=k.split(':').map(Number);return{c,e,n}});
- const rank=(a,i)=>a.ord.indexOf(i);
- ceL.sort((p,q)=>rank(A,p.c)-rank(A,q.c)||rank(B,p.e)-rank(B,q.e)).forEach(f=>{f.ya=A.y[f.c]+(offA[f.c]||0);offA[f.c]=(offA[f.c]||0)+f.n*sc});
- ceL.sort((p,q)=>rank(B,p.e)-rank(B,q.e)||rank(A,p.c)-rank(A,q.c)).forEach(f=>{f.yb=B.y[f.e]+(inB[f.e]||0);inB[f.e]=(inB[f.e]||0)+f.n*sc});
- // era -> region, by (c,e,r), keeping corpus color
- const outB={},inC={};const L2=D.rows.slice();
- L2.sort((p,q)=>rank(B,p.e)-rank(B,q.e)||rank(Cx,p.r)-rank(Cx,q.r)||rank(A,p.c)-rank(A,q.c)).forEach(f=>{f.ya=B.y[f.e]+(outB[f.e]||0);outB[f.e]=(outB[f.e]||0)+f.n*sc});
- L2.sort((p,q)=>rank(Cx,p.r)-rank(Cx,q.r)||rank(B,p.e)-rank(B,q.e)||rank(A,p.c)-rank(A,q.c)).forEach(f=>{f.yb=Cx.y[f.r]+(inC[f.r]||0);inC[f.r]=(inC[f.r]||0)+f.n*sc});
- U.setsL1=ceL;U.setsL2=L2;
- ceL.forEach((f,i)=>{out+=rib(X[0]+bw,f.ya,f.n*sc,X[1],f.yb,f.n*sc,cc(f.c),`c${f.c} e${f.e}`,`data-r1="${i}"`)});
- L2.forEach((f,i)=>{out+=rib(X[1]+bw,f.ya,f.n*sc,X[2],f.yb,f.n*sc,cc(f.c),`c${f.c} e${f.e} r${f.r}`,`data-r2="${i}"`)});
- const pct=n=>{const v=n/D.tot*100;return v>=10?Math.round(v)+'%':v>=1?v.toFixed(1)+'%':'<1%'};
- axes.forEach((a,ai)=>{a.ord.forEach(i=>{const y=a.y[i],h=Math.max(1,a.h[i]);out+=`<rect class="seg" data-ax="${a.k}" data-i="${i}" x="${X[ai]}" y="${y.toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" fill="${a.k==='c'?cc(i):'var(--ink)'}" fill-opacity="${a.k==='c'?1:.55}"/>`;
-  if(h>=11){const right=ai===1||(ai===0&&ph)||(ai===2&&!ph),tx=right?X[ai]+bw+5:X[ai]-5,anc=right?'start':'end';
-   out+=`<text x="${tx}" y="${(y+h/2+4).toFixed(1)}" text-anchor="${anc}">${esc(a.names[i])} <tspan class="pc">${pct(a.tot[i])}</tspan></text>`}})});
- const hd=['Corpus','Period written','Place written'];
- out+=hd.map((t,i)=>`<text class="ax" x="${i===0?(ph?X[0]:X[0]+bw):i===1?X[1]+bw/2:(ph?X[2]+bw:X[2])}" y="14" text-anchor="${i===0?(ph?'start':'end'):i===1?'middle':(ph?'end':'start')}">${t}</text>`).join('');
- $(box).innerHTML=`<svg class="usvg psets" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Results by corpus, period and place written">${out}</svg>`;
- if(U.setsSel)setsPick(U.setsSel);else $('#setsInfo').textContent='Tap a block or ribbon for details.';
-}
-function setsPick(sel){U.setsSel=sel;const svg=$('#sets svg'),D=U.sets;if(!svg||!D)return;
- svg.classList.toggle('sel',!!sel);svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));if(!sel){$('#setsInfo').textContent='Tap a block or ribbon for details.';return}
- const nm={c:D.C0,e:D.E0,r:D.R0},pc=(n,t)=>t?Math.round(n/t*100)+'%':'',sumBy=(rows,k)=>{const m=new Map();rows.forEach(r=>m.set(r[k],(m.get(r[k])||0)+r.n));return[...m].sort((a,b)=>b[1]-a[1])};
- const top2=(rows,k,t)=>sumBy(rows,k).slice(0,2).map(([i,n])=>`${esc(nm[k][i])} (${pc(n,t)})`).join(', ');
- let rows,html;
- if(sel.ax){const k=sel.ax,i=sel.i;rows=D.rows.filter(r=>r[k]===i);const t=rows.reduce((a,r)=>a+r.n,0);svg.querySelectorAll(`.rb.${k}${i}`).forEach(e=>e.classList.add('on'));svg.querySelector(`.seg[data-ax="${k}"][data-i="${i}"]`).classList.add('on');
-  const others=['c','e','r'].filter(x=>x!==k),lab={c:'Top corpora:',e:'Top periods:',r:'Top places:'};
-  html=`<b>${esc(nm[k][i])}</b>: ${t.toLocaleString()} results (${pc(t,D.tot)} of all). `+others.map(o=>`${lab[o]} ${top2(rows,o,t)}`).join('. ')+'.'}
- else{const f=sel.l===1?U.setsL1[sel.i]:U.setsL2[sel.i];if(!f)return;const cls=sel.l===1?`.rb.c${f.c}.e${f.e}`:`.rb.c${f.c}.e${f.e}.r${f.r}`;svg.querySelectorAll(cls).forEach(e=>e.classList.add('on'));
-  html=sel.l===1?`<b>${esc(D.C0[f.c])} → ${esc(D.E0[f.e])}</b>: ${f.n.toLocaleString()} results (${pc(f.n,D.tot)} of all).`:`<b>${esc(D.C0[f.c])} → ${esc(D.E0[f.e])} → ${esc(D.R0[f.r])}</b>: ${f.n.toLocaleString()} results (${pc(f.n,D.tot)} of all).`}
- $('#setsInfo').innerHTML=html+' <button type="button" class="more" data-sclear>Clear</button>'}
-/* Torah portions: Torah results by parasha (start chapter:verse and verse count from Sefaria) */
-const PARS=[["Bereshit","בראשית","Genesis",1,1,146],["Noach","נח","Genesis",6,9,153],["Lech Lecha","לך לך","Genesis",12,1,126],["Vayera","וירא","Genesis",18,1,147],["Chayei Sara","חיי שרה","Genesis",23,1,105],["Toldot","תולדות","Genesis",25,19,106],["Vayetzei","ויצא","Genesis",28,10,148],["Vayishlach","וישלח","Genesis",32,4,153],["Vayeshev","וישב","Genesis",37,1,112],["Miketz","מקץ","Genesis",41,1,146],["Vayigash","ויגש","Genesis",44,18,106],["Vayechi","ויחי","Genesis",47,28,85],["Shemot","שמות","Exodus",1,1,124],["Vaera","וארא","Exodus",6,2,121],["Bo","בא","Exodus",10,1,106],["Beshalach","בשלח","Exodus",13,17,116],["Yitro","יתרו","Exodus",18,1,75],["Mishpatim","משפטים","Exodus",21,1,118],["Terumah","תרומה","Exodus",25,1,96],["Tetzaveh","תצוה","Exodus",27,20,101],["Ki Tisa","כי תשא","Exodus",30,11,139],["Vayakhel","ויקהל","Exodus",35,1,122],["Pekudei","פקודי","Exodus",38,21,92],["Vayikra","ויקרא","Leviticus",1,1,111],["Tzav","צו","Leviticus",6,1,97],["Shmini","שמיני","Leviticus",9,1,91],["Tazria","תזריע","Leviticus",12,1,67],["Metzora","מצורע","Leviticus",14,1,90],["Achrei Mot","אחרי מות","Leviticus",16,1,80],["Kedoshim","קדושים","Leviticus",19,1,64],["Emor","אמור","Leviticus",21,1,124],["Behar","בהר","Leviticus",25,1,57],["Bechukotai","בחוקתי","Leviticus",26,3,78],["Bamidbar","במדבר","Numbers",1,1,159],["Nasso","נשא","Numbers",4,21,176],["Beha'alotcha","בהעלותך","Numbers",8,1,136],["Sh'lach","שלח","Numbers",13,1,119],["Korach","קרח","Numbers",16,1,95],["Chukat","חקת","Numbers",19,1,87],["Balak","בלק","Numbers",22,2,104],["Pinchas","פנחס","Numbers",25,10,168],["Matot","מטות","Numbers",30,2,112],["Masei","מסעי","Numbers",33,1,132],["Devarim","דברים","Deuteronomy",1,1,105],["Vaetchanan","ואתחנן","Deuteronomy",3,23,122],["Eikev","עקב","Deuteronomy",7,12,111],["Re'eh","ראה","Deuteronomy",11,26,126],["Shoftim","שופטים","Deuteronomy",16,18,97],["Ki Teitzei","כי תצא","Deuteronomy",21,10,110],["Ki Tavo","כי תבוא","Deuteronomy",26,1,122],["Nitzavim","נצבים","Deuteronomy",29,9,40],["Vayeilech","וילך","Deuteronomy",31,1,30],["Ha'Azinu","האזינו","Deuteronomy",32,1,52],["V'Zot HaBerachah","וזאת הברכה","Deuteronomy",33,1,41]];
-const PAB={Genesis:'Gen.',Exodus:'Ex.',Leviticus:'Lev.',Numbers:'Num.',Deuteronomy:'Deut.'};
-const torahN=()=>S.buckets.filter(b=>b.key.startsWith('Tanakh/Torah/')).reduce((a,b)=>a+b.doc_count,0);
-function parIdx(ref){const m=String(ref).match(/^(Genesis|Exodus|Leviticus|Numbers|Deuteronomy) (\d+):(\d+)/);if(!m)return -1;const c=+m[2],v=+m[3];let k=-1;for(let i=0;i<PARS.length;i++){const p=PARS[i];if(p[2]!==m[1])continue;if(p[3]<c||(p[3]===c&&p[4]<=v))k=i}return k}
-async function loadPar(live){
- if(!torahN())return{none:true};
- await frRestore();let rows=frFull()?FR.rows:S.collected;
- if(rows)rows=rows.filter(r=>String(r.path).startsWith('Tanakh/Torah'));
- else{const map=new Map(),lim=Math.min(2000,torahN());for(let s=0;s<lim;s+=250){if(!live())throw new Error('stale');const d=parse(await sw(body(s,250,['Tanakh/Torah'],true)));d.rows.forEach(r=>merge(map,r));if(d.rows.length<250)break}rows=[...map.values()]}
- const seen=new Map();rows.forEach(r=>{const k=String(r.ref);if(!seen.has(k))seen.set(k,r)});
- const cnt=PARS.map(()=>0),refs=PARS.map(()=>[]);seen.forEach(r=>{const i=parIdx(r.ref);if(i>=0){cnt[i]++;refs[i].push(r)}});
- return{cnt,refs,n:seen.size,capped:torahN()>2000&&!frFull()&&!S.collected}}
-function drawPar(){
- const card=$('#parCard');const has=torahN()>0;card.hidden=!has;if(!has)return;
- document.querySelectorAll('[data-pv2]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv2===(U.pv2||'n')));
- const box='#par';if(U.err.par){$(box).innerHTML=uErr('par');$('#parInfo').textContent='';return}
- if(!U.par){load(box,'Finding the Torah verses…');$('#parNote').textContent='';$('#parInfo').textContent='';return}
- const P=U.par,rt=U.pv2==='r',val=i=>rt?P.cnt[i]/PARS[i][5]*100:P.cnt[i],mx=Math.max(...PARS.map((_,i)=>val(i)))||1,he=HEB.test(S.q);
- const fmt=v=>rt?(v>=10?Math.round(v):v.toFixed(1)):v.toLocaleString();
- const books=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy'];
- $(box).innerHTML=`<div class="parstrip">${books.map(b=>{const ix=PARS.map((p,i)=>[p,i]).filter(([p])=>p[2]===b);return`<div class="parbk" style="--n:${ix.length}"><div class="cols">${ix.map(([p,i])=>{const v=val(i),nm=he?p[1]:p[0];return`<button type="button" class="pc${P.cnt[i]?'':' zero'}${U.parSel===i?' on':''}" data-par="${i}" title="${esc(nm)}: ${P.cnt[i]} verse${P.cnt[i]===1?'':'s'}${rt?` · ${fmt(v)} per 100 verses`:''}" aria-label="${esc(nm)}: ${P.cnt[i]}"${P.cnt[i]?'':' tabindex="-1"'}><i style="height:${v?Math.max(3,v/mx*100).toFixed(1):0}%"></i></button>`}).join('')}</div><b title="${esc(b)}">${esc(PAB[b])}</b></div>`}).join('')}</div>`
-  +`<div class="partop">${cap('par'+rt,PARS.map((p,i)=>[p,i]).filter(([,i])=>P.cnt[i]).sort((a,b)=>val(b[1])-val(a[1])).map(([p,i])=>`<button type="button" class="ubar" data-par="${i}"><span>${esc(he?p[1]:p[0])} <small class="muted">${esc(PAB[p[2]])} ${p[3]}:${p[4]}</small></span><i style="width:${Math.max(3,val(i)/mx*100).toFixed(1)}%"></i><em>${fmt(val(i))}</em></button>`))}</div>`;
- const pk=PARS.reduce((b,_,i)=>val(i)>val(b)?i:b,0),inT=P.cnt.filter(Boolean).length;
- $('#parNote').textContent=`${P.n.toLocaleString()} Torah verse${P.n===1?'':'s'} ${P.n===1?"uses":"use"} it, spread over ${inT} of the 54 weekly portions${P.capped?' (from the first 2,000 Torah results)':''}. ${rt?'Per 100 verses evens out long and short portions. ':''}Most: ${he?PARS[pk][1]:PARS[pk][0]}. Tap a column or row to see the verses.`;
- parInfo();
-}
-function parInfo(){const el=$('#parInfo'),i=U.parSel;if(!U.par||i==null||i<0){el.textContent='';return}const p=PARS[i],rs=U.par.refs[i]||[];
- el.innerHTML=`<b>${esc(p[0])} · ${esc(p[1])}</b> (${esc(p[2])} ${p[3]}:${p[4]}, ${p[5]} verses): ${rs.length} verse${rs.length===1?'':'s'}. `+rs.slice(0,6).map((r,k)=>`<button type="button" class="more" data-parref="${k}">${esc(r.ref)}</button>`).join(' · ')+(rs.length>6?` and ${rs.length-6} more`:'')}
 const WORDS={},RT_MIN=5000,TM_NOTE='Each block is a corpus, divided into its books and sized by results. Click one to narrow.';
 function loadWords(){return WORDS.p||(WORDS.p=fetch('data/words.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{WORDS.b=j.books||{};WORDS.c=j.cats||{};WORDS.err=0;return j}).catch(()=>{WORDS.p=null;WORDS.err=1;return null}))}
 function rateRows(){const li=HEB.test(S.q)?0:1,top=new Map();S.buckets.forEach(b=>{const k=b.key.split('/')[0];top.set(k,(top.get(k)||0)+b.doc_count)});
@@ -1908,46 +1814,17 @@ function rateRows(){const li=HEB.test(S.q)?0:1,top=new Map();S.buckets.forEach(b
 function rateFmt(v){return v>=10?Math.round(v).toLocaleString():v>=1?v.toFixed(1):v.toFixed(2)}
 function drawRate(){
  const box=$('#tmRate'),note=$('#tmNote');
- if(!WORDS.b){box.innerHTML=WORDS.err?'<p class="muted small">Couldn’t load the word counts. Switch back and try again in a moment.</p>':'<p class="muted small">Loading word counts…</p>';note.textContent='';if(!WORDS.err)loadWords().then(()=>{if(S.rt==='rate')drawTreemap()});else WORDS.err=0;return}
+ if(!WORDS.b){box.innerHTML=WORDS.err?'<p class="muted small">Couldn’t load the word counts. Switch back and try again in a moment.</p>':'<p class="muted small">Loading word counts…</p>';note.textContent='';if(!WORDS.err)loadWords().then(()=>{if(S.rt==='r')drawTreemap()});else WORDS.err=0;return}
  const R=rateRows(),lang=R.li?'English':'Hebrew and Aramaic',col=corpusColors(topGroups().map(g=>g[0]));
  const bar=(x,m)=>{const on=S.filters.includes(x.key);return `<button class="bar${on?' on':''}" type="button" data-path="${esc(x.key)}" aria-pressed="${on}" style="--c:${col(x.key.split('/')[0])}" title="${esc(`${x.label}: ${x.n.toLocaleString()} results in ${x.w.toLocaleString()} words · ${rateFmt(x.v)} per 100,000 words · ${on?'click to remove this narrowing':'click to show only these'}`)}"><span>${esc(x.label)}</span><i style="width:${Math.max(2,x.v/m*100).toFixed(1)}%"></i><em>${rateFmt(x.v)}</em></button>`};
  const list=(k,h,arr)=>{const n=S.more[k]?arr.length:7;return `<div><h4>${h}</h4>${arr.length?arr.slice(0,n).map(x=>bar(x,arr[0].v)).join(''):'<p class="muted small">None long enough to compare.</p>'}${arr.length>7?`<button type="button" class="more" data-rmore="${k}">${S.more[k]?'Show fewer':`Show all ${arr.length.toLocaleString()}`}</button>`:''}</div>`};
  box.innerHTML=list('rc','Corpora',R.cats)+list('rb','Books',R.books);
  note.textContent=`Results for every 100,000 ${lang} words Sefaria has in each corpus or book, so long texts don’t come first just for being long.${R.skip?` ${R.skip.toLocaleString()} book${R.skip===1?' is':'s are'} left out for being under ${RT_MIN.toLocaleString()} words, where one or two results would look huge.`:''} Click one to narrow.`;
 }
-/* rings (sunburst): corpus at the center, then sections and books; tap to zoom */
-function sunTree(){const root={name:'All results',path:'',n:0,kids:new Map()};S.buckets.forEach(b=>{const parts=b.key.split('/');let nd=root;root.n+=b.doc_count;parts.forEach((p,i)=>{let k=nd.kids.get(p);if(!k){k={name:p,path:parts.slice(0,i+1).join('/'),n:0,kids:new Map(),par:nd};nd.kids.set(p,k)}k.n+=b.doc_count;nd=k})});return root}
-function sunFind(root,path){if(!path)return root;let nd=root;for(const p of path.split('/')){nd=nd.kids.get(p);if(!nd)return root}return nd}
-function drawSun(){
- const box=$('#sun');if(!S.buckets.length){box.innerHTML='';return}
- if(!U.sunT||U.sunT.key!==S.buckets){U.sunT={key:S.buckets,root:sunTree()};if(!U.sunKeep)U.sunRoot=''}
- const T=U.sunT.root,R0=sunFind(T,U.sunRoot||'');U.sunRoot=R0.path;
- const W=Math.max(260,Math.round(box.clientWidth||600)),D=Math.min(W,W<600?W:520),cx=W/2,cy=D/2,R=D/2-4,r0=R*0.27,LV=3,rw=(R-r0)/LV;
- const groups=topGroups(),col=corpusColors(groups.map(g=>g[0]));const top=nd=>{let x=nd;while(x.par&&x.par.par)x=x.par;return x.name};
- const arcs=[];const walk=(nd,a0,a1,d)=>{if(d>LV)return;const kids=[...nd.kids.values()].sort((a,b)=>b.n-a.n);let a=a0;kids.forEach(k=>{const span=(a1-a0)*k.n/nd.n;if(span>0.004){arcs.push({nd:k,a0:a,a1:a+span,d});walk(k,a,a+span,d+1)}a+=span})};
- walk(R0,0,Math.PI*2,1);
- const P=(r,a)=>[(cx+r*Math.sin(a)).toFixed(1),(cy-r*Math.cos(a)).toFixed(1)];
- const path=(ri,ro,a0,a1)=>{if(a1-a0>=Math.PI*2-1e-6)a1=a0+Math.PI*2-1e-4;const big=a1-a0>Math.PI?1:0,[x0,y0]=P(ro,a0),[x1,y1]=P(ro,a1),[x2,y2]=P(ri,a1),[x3,y3]=P(ri,a0);return`M${x0} ${y0}A${ro} ${ro} 0 ${big} 1 ${x1} ${y1}L${x2} ${y2}A${ri} ${ri} 0 ${big} 0 ${x3} ${y3}Z`};
- let out='';U.sunArcs=arcs;
- arcs.forEach((x,i)=>{const ri=r0+(x.d-1)*rw,ro=ri+rw-1,op=[1,.78,.58][x.d-1];const sel=U.sunSel===x.nd.path;
-  out+=`<path class="sa${sel?' on':''}" data-sa="${i}" d="${path(ri,ro,x.a0,x.a1)}" fill="${col(top(x.nd))}" fill-opacity="${op}"><title>${esc(x.nd.path.split('/').join(' › '))}: ${x.nd.n.toLocaleString()} results</title></path>`;
-  const am=(x.a0+x.a1)/2,rm=ri+rw/2,fit=Math.floor((rw-8)/6.2);let lb=x.nd.name;if(lb.length>fit)lb=fit>=5?lb.slice(0,fit-1).trim()+'…':'';
-  if((x.a1-x.a0)*rm>=13&&lb){let deg=am*180/Math.PI-90;const flip=deg>90;if(flip)deg-=180;const[tx,ty]=P(rm,am);out+=`<text class="sl" x="${tx}" y="${ty}" transform="rotate(${deg.toFixed(1)} ${tx} ${ty})" text-anchor="middle" dy="4">${esc(lb)}</text>`}});
- const nm=R0.path?R0.name:'All results';
- out+=`<circle class="sc" cx="${cx}" cy="${cy}" r="${r0-2}" data-sup="1"/><text class="sct" x="${cx}" y="${cy-4}" text-anchor="middle">${esc(nm.length>18?nm.slice(0,17)+'…':nm)}</text><text class="scn" x="${cx}" y="${cy+13}" text-anchor="middle">${R0.n.toLocaleString()}${R0.path?' · back ↑':''}</text>`;
- box.innerHTML=`<svg class="usvg sun" viewBox="0 0 ${W} ${D}" width="100%" height="${D}" role="img" aria-label="Results by corpus, section and book, as rings">${out}</svg>`;
- $('#tmNote').textContent=`Rings run from ${R0.path?esc(R0.name)+' in the middle':'each corpus in the middle'} out to sections and books, sized by results. Tap a ring to open it; tap the middle to go back.`;
- sunInfo();
-}
-function sunInfo(){const el=$('#tmInfo'),T=U.sunT&&U.sunT.root;if(!T)return;const nd=U.sunSel?sunFind(T,U.sunSel):null;
- if(!nd||nd===T){el.textContent='Tap a ring for details.';return}
- const par=nd.par&&nd.par.n?Math.round(nd.n/nd.par.n*100):0,on=S.filters.includes(nd.path);
- el.innerHTML=`<b>${esc(nd.path.split('/').join(' › '))}</b>: ${nd.n.toLocaleString()} results${nd.par&&nd.par.path?` (${par}% of ${esc(nd.par.name)})`:` (${Math.round(nd.n/T.n*100)}% of all)`}. <button type="button" class="more" data-path="${esc(nd.path)}">${on?'Remove this narrowing':'Narrow to this'}</button>`}
 function drawTreemap(){
  document.querySelectorAll('[data-rt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rt===S.rt));
- const v=S.rt;$('#tm').hidden=v!=='tm';$('#tmRate').hidden=v!=='rate';$('#sun').hidden=v!=='sun';$('#tmInfo').hidden=v!=='sun';
- if(v==='rate'){if(S.buckets.length)drawRate();else $('#tmRate').innerHTML='';return}
- if(v==='sun'){drawSun();return}
+ const rt=S.rt==='r';$('#tm').hidden=rt;$('#tmRate').hidden=!rt;
+ if(rt){if(S.buckets.length)drawRate();else $('#tmRate').innerHTML='';return}
  $('#tmNote').textContent=TM_NOTE;
  const box=$('#tm');if(!box||!S.buckets.length){if(box)box.innerHTML='';return}
  const W=Math.max(260,Math.round(box.clientWidth||600)),H=W<600?300:W>1000?420:360;
@@ -1980,7 +1857,7 @@ function syncTg(){document.querySelectorAll('[data-tg]').forEach(b=>b.setAttribu
 function renderUse(){
  const box=$('#useBox');const on=!!(S.vis&&S.q&&S.total&&!S.err);box.hidden=!on;if(!on)return;
  syncTg();document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===U.st));document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));
- drawRel();drawStream();drawFirst();drawBooks();drawMap();drawSets();drawPar();drawWords();drawGem();drawThemes();drawTaught();drawClusters();drawHeat();
+ drawRel();drawStream();drawFirst();drawBooks();drawMap();drawWords();drawGem();drawThemes();drawTaught();drawClusters();drawHeat();
  document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===(U.cc||'corpus')));
  drawFR();
 }
@@ -2129,12 +2006,12 @@ async function loadMs(r){
 }
 
 const uErr=k=>`<p class="muted small">${esc(U.err[k])} <button type="button" class="nclear" data-retry="${k}">Try again</button></p>`;
-const USTEPS={par:[loadPar,v=>{U.par=v},()=>drawPar()],base:[()=>loadBase(),v=>{U.base=v},()=>drawRel()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
+const USTEPS={base:[()=>loadBase(),v=>{U.base=v},()=>drawRel()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
 async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=netErr(e)}if(live())draw();drawFR()}
 async function runUse(){
  if(!S.vis||!S.q||S.err||!S.total){renderUse();return}
  const key=useKey();if(U.key===key){renderUse();return}
- U.key=key;U.allBooks=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.par=null;U.parSel=-1;U.err={};
+ U.key=key;U.allBooks=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={};
  LZ.seen.clear();renderUse();lzWatch();
  if(exLive())Object.keys(LAZY).forEach(lzSee);
 }
@@ -2156,7 +2033,7 @@ function tcSave(){if(!tcDirty)return;tcDirty=0;const e=Object.entries(TC).filter
 /* the full run: collects every result once (gently, with a hard cap), then redraws the sample cards; kept in this browser 7 days */
 const FR={key:'',rows:null,n:0,at:0,ask:null,run:null,err:'',stopped:false,th:null,thErr:'',rp:{}};
 const FR_CAP=40000,TH_CAP=1500,CL_CAP=2500,FR_TTL=7*864e5;
-const FR_CARDS=['phraseCard','nearCard','formsCard','heatCard','clusterCard'],ALL_CARDS=['relCard','firstCard','streamCard','setsCard'];
+const FR_CARDS=['phraseCard','nearCard','formsCard','heatCard','clusterCard'],ALL_CARDS=['relCard','firstCard','streamCard'];
 const frFull=()=>!!FR.key&&FR.key===U.key&&!!FR.rows;
 const durShort=s=>s<55?`about ${Math.max(5,Math.round(s/5)*5)} s`:`about ${Math.round(s/60)} min`;
 const andList=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
@@ -2230,7 +2107,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(!
  else if(a==='thstop'){if(FR.th)FR.th.stop=true}
 });
 /* load each card's data only when the card nears the screen and stays there briefly (not while scrolling past), three steps at a time */
-const LAZY={parCard:['par'],relCard:['base'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],clusterCard:['clusters'],gemCard:[]};
+const LAZY={relCard:['base'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],clusterCard:['clusters'],gemCard:[]};
 const UDEPS={clusters:()=>['sample'],themes:()=>['sample','taught'],heat:()=>!S.collected&&S.total>2000?['sample']:[]};
 const LZ={seen:new Set(),run:{},tok:-1,act:0,q:[],io:null,t:{}};
 const uSlot=()=>new Promise(ok=>{if(LZ.act<3){LZ.act++;ok()}else LZ.q.push(ok)});
@@ -2565,16 +2442,13 @@ function drawCited(R){
  $('#cited').innerHTML=top.length?top.map(x=>`<button type="button" class="cite${x.r.ref===C.sel?' on':''}" data-ref="${esc(x.r.ref)}" title="${esc(x.r.ref)} · ${esc(yLabel(rowYear(x.r)))} · cited ${x.n} times"><span class="cdot" style="background:${C.col(corpusOf(x.r))}"></span><span class="cref">${esc(x.r.ref)}</span><i style="width:${Math.max(3,x.n/mx*100).toFixed(1)}%"></i><em>${x.n.toLocaleString()}</em></button>`).join('')+(list.length>7?`<button type="button" class="more" id="citeMore">${C.citeMore?'Show fewer':`Show more (${Math.min(list.length,30)-7} more)`}</button>`:''):`<p class="muted small">None of these ${R.books?'books':'passages'} is cited ${all?'in Sefaria’s links':'by another '+(R.books?'book':'passage')+' here'}.</p>`;
 }
 function drawFlow(E){
- const box=$('#flow');C.flowE=E;const Z=C.fz;
- if(Z)E=E.filter(e=>corpusOf(Z.side==='L'?e.s:e.c)===Z.k);
- const zh=$('#flowZ');if(zh)zh.innerHTML=Z?`<button type="button" class="more" data-fzback>← All corpora</button> <span>Inside <b>${esc(Z.k)}</b>: ${Z.side==='L'?'which of its books are cited, and by whom':'which of its books do the citing, and of what'}.</span>`:'<span>Tap a corpus name to open it into its books.</span>';
+ const box=$('#flow');
  if(!E.length){box.innerHTML='<p class="muted small">No connections to chart with the current filters.</p>';return}
- const kL=e=>Z&&Z.side==='L'?bookOf(e.s):corpusOf(e.s),kR=e=>Z&&Z.side==='R'?bookOf(e.c):corpusOf(e.c);
  const tally=f=>{const m=new Map();E.forEach(e=>{const k=f(e);m.set(k,(m.get(k)||0)+1)});return m};
  const grp=m=>{const a=[...m].sort((x,y)=>y[1]-x[1]);const keep=new Set((a.length>7?a.slice(0,6):a).map(x=>x[0]));return k=>keep.has(k)?k:'Other'};
- const gL=grp(tally(kL)),gR=grp(tally(kR));
+ const gL=grp(tally(e=>corpusOf(e.s))),gR=grp(tally(e=>corpusOf(e.c)));
  const pairs=new Map(),L=new Map(),Rt=new Map();
- E.forEach(e=>{const a=gL(kL(e)),b=gR(kR(e));pairs.set(a+'\u0001'+b,(pairs.get(a+'\u0001'+b)||0)+1);L.set(a,(L.get(a)||0)+1);Rt.set(b,(Rt.get(b)||0)+1)});
+ E.forEach(e=>{const a=gL(corpusOf(e.s)),b=gR(corpusOf(e.c));pairs.set(a+'\u0001'+b,(pairs.get(a+'\u0001'+b)||0)+1);L.set(a,(L.get(a)||0)+1);Rt.set(b,(Rt.get(b)||0)+1)});
  const ord=m=>[...m].sort((x,y)=>(x[0]==='Other')-(y[0]==='Other')||y[1]-x[1]);
  const Lk=ord(L),Rk=ord(Rt),tot=E.length;
  const W=Math.max(280,Math.round(box.clientWidth||420)),lw=Math.min(130,Math.round(W*0.32)),bw=9,x1=lw,x2=W-lw,gap=8,minH=18;
@@ -2586,12 +2460,9 @@ function drawFlow(E){
  [...ps].sort((p,q)=>ri(p.b)-ri(q.b)||li(p.a)-li(q.a)).forEach(p=>{const r=RL.m.get(p.b);p.ry=r.y+r.off+p.c*s/2;r.off+=p.c*s});
  let out='';
  ps.forEach(p=>{const l=LL.m.get(p.a);const ly=l.y+l.off+p.c*s/2;l.off+=p.c*s;const mx=(x1+bw+x2)/2;const on=C.pair&&C.pair[0]===p.a&&C.pair[1]===p.b;
-  const pc=Z&&Z.side==='L'?C.col(Z.k):C.col(p.a);
-  out+=`<path d="M${x1+bw} ${ly.toFixed(1)}C${mx} ${ly.toFixed(1)} ${mx} ${p.ry.toFixed(1)} ${x2} ${p.ry.toFixed(1)}" stroke="${pc}" stroke-width="${Math.max(1,p.c*s).toFixed(1)}" ${Z?'':`data-a="${esc(p.a)}" data-b="${esc(p.b)}"`}${on?' class="on"':''}><title>${esc(p.b)} citing ${esc(p.a)}: ${p.c.toLocaleString()}${Z||p.a==='Other'||p.b==='Other'?'':' · click to show only these arcs'}</title></path>`});
- const cut=t=>{const m=Math.max(6,Math.floor((lw-8)/7.4));return t.length>m?t.slice(0,m-1).trim()+'…':t};
- const hit=(side,k,x,w,b)=>!Z&&k!=='Other'?`<rect class="fzh" data-fz="${side}" data-k="${esc(k)}" x="${x}" y="${(b.y-3).toFixed(1)}" width="${w}" height="${(Math.max(b.h,minH)+6).toFixed(1)}"><title>Open ${esc(k)} into its books</title></rect>`:'';
- Lk.forEach(([k,c])=>{const b=LL.m.get(k);out+=`<rect x="${x1}" y="${b.y.toFixed(1)}" width="${bw}" height="${b.h.toFixed(1)}" fill="${Z&&Z.side==='L'?C.col(Z.k):C.col(k)}"><title>${esc(k)}: cited ${c.toLocaleString()} times</title></rect><text x="${x1-6}" y="${(b.y+b.h/2).toFixed(1)}" text-anchor="end" dominant-baseline="central"${!Z&&k!=='Other'?' class="fzt"':''}>${esc(cut(k))}</text>`+hit('L',k,0,x1+bw,b)});
- Rk.forEach(([k,c])=>{const b=RL.m.get(k);out+=`<rect x="${x2}" y="${b.y.toFixed(1)}" width="${bw}" height="${b.h.toFixed(1)}" fill="${Z&&Z.side==='R'?C.col(Z.k):C.col(k)}"><title>${esc(k)}: cites ${c.toLocaleString()} times</title></rect><text x="${x2+bw+6}" y="${(b.y+b.h/2).toFixed(1)}" dominant-baseline="central"${!Z&&k!=='Other'?' class="fzt"':''}>${esc(cut(k))}</text>`+hit('R',k,x2,W-x2,b)});
+  out+=`<path d="M${x1+bw} ${ly.toFixed(1)}C${mx} ${ly.toFixed(1)} ${mx} ${p.ry.toFixed(1)} ${x2} ${p.ry.toFixed(1)}" stroke="${C.col(p.a)}" stroke-width="${Math.max(1,p.c*s).toFixed(1)}" data-a="${esc(p.a)}" data-b="${esc(p.b)}"${on?' class="on"':''}><title>${esc(p.b)} citing ${esc(p.a)}: ${p.c.toLocaleString()}${p.a==='Other'||p.b==='Other'?'':' · click to show only these arcs'}</title></path>`});
+ Lk.forEach(([k,c])=>{const b=LL.m.get(k);out+=`<rect x="${x1}" y="${b.y.toFixed(1)}" width="${bw}" height="${b.h.toFixed(1)}" fill="${C.col(k)}"><title>${esc(k)}: cited ${c.toLocaleString()} times</title></rect><text x="${x1-6}" y="${(b.y+b.h/2).toFixed(1)}" text-anchor="end" dominant-baseline="central">${esc(k)}</text>`});
+ Rk.forEach(([k,c])=>{const b=RL.m.get(k);out+=`<rect x="${x2}" y="${b.y.toFixed(1)}" width="${bw}" height="${b.h.toFixed(1)}" fill="${C.col(k)}"><title>${esc(k)}: cites ${c.toLocaleString()} times</title></rect><text x="${x2+bw+6}" y="${(b.y+b.h/2).toFixed(1)}" dominant-baseline="central">${esc(k)}</text>`});
  box.innerHTML=`<svg class="flow${C.pair?' pair':''}" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Citations between corpora. Click a band to show only those arcs.">${out}</svg>`;
 }
 function drawSide(){
@@ -2860,7 +2731,7 @@ const CEXP={
  tlBox:{name:'when-it-appears',body:['#tl'],csv:()=>{const rows=[...document.querySelectorAll('#tl .tc')].map(b=>{const m=(b.getAttribute('title')||'').match(/^(.*): ([\d,]+)/);return m?[m[1],+m[2].replace(/,/g,'')]:null}).filter(Boolean);return[[U.tg==='era'&&S.vis?'Era':'Century','Results'],...rows]}},
  relCard:{name:'relative-usage',body:['#rel'],csv:()=>U.relRows?[['Period','Results',`Passages containing “${U.base.w}”`,'Results per 1,000','Too little text to compare'],...U.relRows]:null},
  firstCard:{name:'earliest-appearance',body:['#first'],csv:()=>U.groups?[['Corpus','Year','Passage','Hebrew reference','Text'],...U.groups.filter(g=>g.first).sort((a,b)=>rowYear(a.first)-rowYear(b.first)).map(g=>[g.name,rowYear(g.first),g.first.ref,g.first.he,plain(g.first.frag)])]:null},
- tmBox:{name:'corpus-and-book',body:['#tm','#sun svg','#tmRate'],csv:()=>S.rt==='rate'&&WORDS.b?(R=>[['Corpus','Category path','Book','Results',(R.li?'English':'Hebrew and Aramaic')+' words in Sefaria','Results per 100,000 words'],...R.all.sort((a,b)=>(b.v??-1)-(a.v??-1)).map(x=>[x.corpus,x.key,x.label,x.n,x.w||'',x.v==null?'':+x.v.toFixed(2)])])(rateRows()):[['Corpus','Category path','Book','Results'],...[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count).map(b=>[b.key.split('/')[0],b.key,b.key.split('/').pop(),b.doc_count])]},
+ tmBox:{name:'corpus-and-book',body:['#tm','#tmRate'],csv:()=>S.rt==='r'&&WORDS.b?(R=>[['Corpus','Category path','Book','Results',(R.li?'English':'Hebrew and Aramaic')+' words in Sefaria','Results per 100,000 words'],...R.all.sort((a,b)=>(b.v??-1)-(a.v??-1)).map(x=>[x.corpus,x.key,x.label,x.n,x.w||'',x.v==null?'':+x.v.toFixed(2)])])(rateRows()):[['Corpus','Category path','Book','Results'],...[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count).map(b=>[b.key.split('/')[0],b.key,b.key.split('/').pop(),b.doc_count])]},
  streamCard:{name:'usage-by-corpus',body:['#stream svg','#stLegend'],csv:()=>{if(!U.stG)return null;const P=U.stP;return[['Period',...U.stG.map(g=>g.name)],...P.map(k=>[perTitle(k),...U.stG.map(g=>g.m.get(k)||0)])]}},
  booksCard:{name:'book-timeline',body:['#books'],csv:()=>{if(!U.books)return null;const{items}=bookItems();return[['Book','Category path','Corpus','Composed from','Composed to','Place','Results'],...items.map(i=>[i.t,i.path,i.corp,i.a,i.z,i.p||'',i.n])]}},
  heatCard:{name:'chapter-map',body:['#heat'],csv:()=>{const H=U.heat;if(!H||H.none)return null;return[[H.tal?'Daf':'Chapter','Passages'],...H.ch.map((len,i)=>len?[H.tal?`${Math.floor(i/2)+1}${i%2?'b':'a'}`:i+1,H.cnt[i]]:null).filter(Boolean)]}},
@@ -2871,8 +2742,6 @@ const CEXP={
  themeCard:{name:'themes',body:['#themes'],csv:()=>U.themes&&U.themes.top?[['Topic','Hebrew','Sefaria topic page','Tagged passages'],...U.themes.top.map(([t,c])=>[(U.tt[t]||{}).en||t,(U.tt[t]||{}).he||'','https://www.sefaria.org/topics/'+t,c])]:null},
  taughtCard:{name:'most-taught',body:['#taught'],csv:()=>U.taught?[['Passage','Hebrew reference','Public source sheets','Link'],...U.taught.map(x=>[x.r.ref,x.r.he,x.n,sUrl(x.r.ref)])]:null},
  clusterCard:{name:'usage-clusters',body:['#clusters svg','#clLegend'],csv:()=>{const K=U.clusters;if(!K||!K.pts)return null;return[['Passage','Corpus','Year','Era','Cluster','Cluster words','x','y'],...K.pts.map(p=>{const y=rowYear(p.r),e=eraIdx(y);return[p.r.ref,corpusOf(p.r),y??'',e>=0?ERAS[e].n:'',p.c+1,(K.labels[p.c]||{words:[]}).words.join(' '),p.x.toFixed(3),p.y.toFixed(3)]})]}},
- parCard:{name:'torah-portions',body:['#par'],csv:()=>{if(!U.par||U.par.none)return null;return[['Portion','Hebrew','Starts','Verses in portion','Verses that use it','Per 100 verses','Verses'],...PARS.map((p,i)=>[p[0],p[1],`${p[2]} ${p[3]}:${p[4]}`,p[5],U.par.cnt[i],+(U.par.cnt[i]/p[5]*100).toFixed(2),U.par.refs[i].map(r=>r.ref).join('; ')])]}},
- setsCard:{name:'corpus-period-place',body:['#sets svg'],csv:()=>{const D=U.sets;if(!D)return null;return[['Corpus','Period written','Place written','Results'],...D.rows.slice().sort((a,b)=>b.n-a.n).map(r=>[D.C0[r.c],D.E0[r.e],D.R0[r.r],r.n])]}},
  mapCard:{name:'places-of-composition',body:['#map svg'],csv:()=>{if(!U.books)return null;return[['Book','Category path','Place (as Sefaria records it)','Latitude','Longitude','Composed','Results'],...U.books.map(b=>{const t=b.key.split('/').pop(),x=U.binfo[t]||{},g=x.p?geocode(x.p):null;return[t,b.key,x.p||'',g?g[1]:'',g?g[2]:'',x.d&&x.d.length?Math.min(...x.d):'',b.doc_count]})]}},
  citedCard:{name:'most-cited',body:['#cited'],csv:()=>C.citedList?[[C.view&&C.view.books?'Book':'Passage','Year','Times cited'],...C.citedList.map(x=>[x.r.ref,rowYear(x.r)??'',x.n])]:null}
 };
@@ -2967,7 +2836,7 @@ function trDrain(){try{while(trQ.length&&window.umami&&typeof umami.track==='fun
 (function loadUmami(){if(!UMAMI.id||location.hostname!==UMAMI.host||trOff())return;trOn=true;const s=document.createElement('script');s.defer=true;s.onload=()=>setTimeout(trDrain,300);s.src=UMAMI.src;s.dataset.websiteId=UMAMI.id;s.dataset.domains=UMAMI.host;s.dataset.excludeHash='true';s.dataset.excludeSearch='true';s.dataset.doNotTrack='true';document.head.append(s)})();
 function trSearch(){const key=S.q+'|'+(S.vis?'visual':'textual');if(key===TR.lastSearch)return;trFlush();TR.lastSearch=key;TR.sent.clear();
  track('search',{mode:S.vis?'visual':'textual',query:S.q.slice(0,60),language:HEB.test(S.q)?'hebrew':/[a-z]/i.test(S.q)?'latin':'other'})}
-const TR_CARDS={parCard:'torah-portions',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',relCard:'relative-usage',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
+const TR_CARDS={sbCard:'same-book',tlBox:'when-it-appears',relCard:'relative-usage',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
 function trFlush(){const now=performance.now();TR.cards.forEach((c,id)=>{if(c.since!=null){c.ms+=now-c.since;c.since=document.visibilityState==='visible'&&c.on?now:null}
   if(c.ms>=5000&&!TR.sent.has(id)){TR.sent.add(id);track('chart-view',{chart:TR_CARDS[id],seconds:Math.round(c.ms/1000)})}c.ms=0})}
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const now=performance.now();es.forEach(e=>{const id=e.target.id,c=TR.cards.get(id)||{ms:0,since:null,on:false};c.on=e.isIntersecting&&e.intersectionRatio>=0.5;
@@ -3063,7 +2932,7 @@ function setCent(k){S.cent=S.cent===k?null:k;S.cpage=0;S.centRows=null;S.centBus
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.classList.contains('zero'))return;setCent(b.dataset.c==='u'?'u':+b.dataset.c)});
 $('#npick').addEventListener('change',e=>{const v=e.target.value;if(!v)return;if(e.target.id==='pkT')setCent(v==='u'?'u':+v);else toggleFilter(v);e.target.value=''});
 $('#tlBtn').addEventListener('click',lookupDates);
-$('#charts').addEventListener('click',e=>{const sa=e.target.closest('#sun [data-sa]');if(sa){const x=U.sunArcs[+sa.dataset.sa];if(x){U.sunSel=x.nd.path;if(x.nd.kids.size&&x.d>1||x.nd.kids.size&&x.d===1){U.sunRoot=x.nd.path}drawSun()}return}if(e.target.closest('#sun [data-sup]')){const T=U.sunT&&U.sunT.root,nd=T&&sunFind(T,U.sunRoot);U.sunSel=U.sunRoot||'';U.sunRoot=nd&&nd.par?nd.par.path:'';drawSun();return}const rb=e.target.closest('[data-rt]');if(rb){S.rt=rb.dataset.rt;store.set('tmv',S.rt);track('corpus-view',{view:S.rt});drawTreemap();return}const rm=e.target.closest('[data-rmore]');if(rm){S.more[rm.dataset.rmore]=!S.more[rm.dataset.rmore];drawRate();return}const m=e.target.closest('[data-more]');if(m){S.more[m.dataset.more]=!S.more[m.dataset.more];renderDist();return}const b=e.target.closest('[data-path]');if(b)toggleFilter(b.dataset.path)});
+$('#charts').addEventListener('click',e=>{const rb=e.target.closest('[data-rt]');if(rb){S.rt=rb.dataset.rt;store.set('rt',S.rt);track('per-words',{on:S.rt==='r'?'yes':'no'});drawTreemap();return}const rm=e.target.closest('[data-rmore]');if(rm){S.more[rm.dataset.rmore]=!S.more[rm.dataset.rmore];drawRate();return}const m=e.target.closest('[data-more]');if(m){S.more[m.dataset.more]=!S.more[m.dataset.more];renderDist();return}const b=e.target.closest('[data-path]');if(b)toggleFilter(b.dataset.path)});
 $('#narrow').addEventListener('click',e=>{
  const x=e.target.closest('[data-nx]'),c=e.target.closest('[data-nc]'),all=e.target.closest('[data-nall]');
  if(x){S.filters.splice(+x.dataset.nx,1);store.set('filters',S.filters);chips();search(0)}
@@ -3188,9 +3057,7 @@ function useClick(e){
  const bk=e.target.closest('.bk[data-path]');if(bk){toggleFilter(bk.dataset.path);return}
  const w=e.target.closest('[data-w]');if(w){const ph=!!w.closest('#phrases');$('#q').value=ph?w.dataset.w:addWord(w.dataset.w);$('#q').dir=dirOf($('#q').value);setMode(ph?'exact':'tolerant');search(0,true);window.scrollTo({top:0,behavior:'smooth'})}
 }
-$('#useBox').addEventListener('click',useClick);
-$('#parCard').addEventListener('click',e=>{const v=e.target.closest('[data-pv2]');if(v){U.pv2=v.dataset.pv2;drawPar();return}const r=e.target.closest('[data-parref]');if(r){const x=U.par&&U.par.refs[U.parSel]&&U.par.refs[U.parSel][+r.dataset.parref];if(x)openRef(x);return}const c=e.target.closest('[data-par]');if(c&&!c.classList.contains('zero')){const i=+c.dataset.par;U.parSel=U.parSel===i?-1:i;drawPar()}});
-$('#sets').parentElement.addEventListener('click',e=>{if(e.target.closest('[data-sclear]')){e.preventDefault();setsPick(null);return}const sg=e.target.closest('#sets .seg');if(sg){const sel={ax:sg.dataset.ax,i:+sg.dataset.i};setsPick(U.setsSel&&U.setsSel.ax===sel.ax&&U.setsSel.i===sel.i?null:sel);return}const r=e.target.closest('#sets .rb');if(r){const l=r.dataset.r1!=null?1:2,i=+(r.dataset.r1??r.dataset.r2);setsPick(U.setsSel&&U.setsSel.l===l&&U.setsSel.i===i?null:{l,i});return}if(e.target.closest('#sets svg'))setsPick(null)});$('#charts').addEventListener('click',useClick);
+$('#useBox').addEventListener('click',useClick);$('#charts').addEventListener('click',useClick);
 $('#map').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-mi]')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-more7]');if(!b)return;const k=b.dataset.more7,o=!OPEN.has(k);o?OPEN.add(k):OPEN.delete(k);const l=b.previousElementSibling;l.classList.toggle('cap',!o);b.setAttribute('aria-expanded',String(o));b.textContent=o?'Show fewer':`Show all ${l.children.length}`});
 function stInfo(e){const pth=e.target.closest&&e.target.closest('[data-sg]');if(!pth||!U.stG)return;const g=U.stG[+pth.dataset.sg],P=U.stP;if(!g)return;
@@ -3221,7 +3088,6 @@ $('#cited').addEventListener('click',e=>{if(e.target.id==='citeMore'){C.citeMore
 $('#arcLegend').addEventListener('click',e=>{const b=e.target.closest('[data-corp]');if(!b)return;const k=b.dataset.corp;if(C.hide.has(k))C.hide.delete(k);else C.hide.add(k);drawConn()});
 $('#lkFilt').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const f=b.dataset.fx;if(f==='h')C.hide.delete(b.dataset.k);else if(f==='p')C.pair=null;else if(f==='w')C.win=null;else{C.hide.clear();C.pair=null;C.win=null}drawConn()});
 $('#lkStats').addEventListener('click',e=>{const b=e.target.closest('button.stat');if(!b)return;if(b.dataset.sel)selectNode(b.dataset.sel);else if(b.dataset.pa){C.pair=[b.dataset.pa,b.dataset.pb];drawConn()}});
-$('#flowCard').addEventListener('click',e=>{if(e.target.closest('[data-fzback]')){C.fz=null;drawFlow(C.flowE);return}const z=e.target.closest('[data-fz]');if(z){C.fz={side:z.dataset.fz,k:z.dataset.k};C.pair=null;drawConn();return}});
 $('#flow').addEventListener('click',e=>{const p=e.target.closest('path[data-a]');if(!p||p.dataset.a==='Other'||p.dataset.b==='Other')return;C.pair=C.pair&&C.pair[0]===p.dataset.a&&C.pair[1]===p.dataset.b?null:[p.dataset.a,p.dataset.b];drawConn()});
 $('#lkSide').addEventListener('click',e=>{const s=e.target.closest('[data-sel]');if(s){selectNode(s.dataset.sel);return}const b=e.target.closest('[data-side]');if(!b)return;const a=b.dataset.side;
  if(a==='close'){C.sel=null;drawArcs(C.view);drawCited(C.view);drawSide()}
