@@ -54,6 +54,28 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .muted{color:var(--mute)}
 .small{font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* What stands out (Compare tab), then the jump menu and section headings (Patterns tab) */
+#charts #useBox{background:none;padding:0;margin:0}
+.psec{background:var(--soft);border-radius:14px;padding:14px;margin:0 0 20px}
+.pshead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 10px;min-height:34px}
+.pshead h2{margin:0;font:700 clamp(21px,2.2vw,25px)/1.15 var(--he);color:var(--ink);outline:0}
+#whenTop{margin-bottom:12px}.pgrid{margin-top:0}
+.psec,#charts .chart,#lkOut .chart{scroll-margin-top:66px}
+#narrowBox.loading~#charts{opacity:.5}
+#narrowBox.bare{background:none;padding:0;margin:0 0 12px}#narrowBox.bare>:not(#narrow){display:none}#narrowBox.bare #narrow{margin:0}
+.sorow{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:2px 14px;padding:9px 0;border-top:1px solid var(--line)}
+.sorow:first-child{border-top:0}
+.sorow h3{margin:0;font:700 17px/1.5 var(--he);color:var(--vis)}
+.sorow ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.sorow li{line-height:1.5}.sorow li b{font-weight:700}
+.sorow .solink{border:0;background:none;padding:2px 0;color:var(--ui);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.sorow .wait{color:var(--mute)}
+#jump{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:6px;padding:8px 0;margin:0 0 8px;background:var(--bg);border-bottom:1px solid var(--line)}
+#jump span{font-size:14px;font-weight:600;color:var(--mute);margin-inline-end:4px}
+#jump button{min-height:40px;padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px;font-weight:600}
+#jump button:hover{background:var(--soft)}
+#jump button[aria-current]{background:var(--band);border-color:var(--band);color:#fff}
+@media(max-width:560px){.sorow{grid-template-columns:minmax(0,1fr);gap:0}#jump{gap:4px}#jump span{display:none}#jump button{flex:1 1 auto;padding:6px 4px;font-size:14px}}
 </style>
 </head>
 <body class="landing">
@@ -182,8 +204,8 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
 .chart.hflash{animation:hflash 1.6s ease-out}
 @keyframes hflash{0%,30%{box-shadow:0 0 0 3px var(--ui)}100%{box-shadow:0 0 0 3px transparent}}
 @media(prefers-reduced-motion:reduce){.chart.hflash{animation:none}}
-#useGrid .solo{grid-column:1/-1}
-@media(min-width:900px){#charts.vis:has(#firstCard.folded){grid-template-areas:"tl rel" "tm tm"}#charts.vis:has(#tlBox.folded){grid-template-areas:"rel first" "tm tm"}#charts.vis:has(#relCard.folded){grid-template-areas:"tl first" "tm tm"}#charts.vis:has(#tlBox.folded):has(#relCard.folded){grid-template-areas:"first first" "tm tm"}#charts.vis:has(#tlBox.folded):has(#firstCard.folded){grid-template-areas:"rel rel" "tm tm"}#charts.vis:has(#relCard.folded):has(#firstCard.folded){grid-template-areas:"tl tl" "tm tm"}#charts.vis:has(#tlBox.folded):has(#relCard.folded) #firstCard{contain:none;max-height:560px}#lkOut:has(#citedCard.folded){grid-template-areas:"top top" "stats stats" "arc arc" "flow flow"}#lkOut:has(#flowCard.folded){grid-template-areas:"top top" "stats stats" "arc arc" "cited cited"}}
+.pgrid .solo{grid-column:1/-1}
+@media(min-width:900px){#whenTop:has(#firstCard.folded){grid-template-areas:"tl rel"}#whenTop:has(#tlBox.folded){grid-template-areas:"rel first"}#whenTop:has(#relCard.folded){grid-template-areas:"tl first"}#whenTop:has(#tlBox.folded):has(#relCard.folded){grid-template-areas:"first first"}#whenTop:has(#tlBox.folded):has(#firstCard.folded){grid-template-areas:"rel rel"}#whenTop:has(#relCard.folded):has(#firstCard.folded){grid-template-areas:"tl tl"}#whenTop:has(#tlBox.folded):has(#relCard.folded) #firstCard{contain:none;max-height:560px}#lkOut:has(#citedCard.folded){grid-template-areas:"top top" "stats stats" "arc arc" "flow flow"}#lkOut:has(#flowCard.folded){grid-template-areas:"top top" "stats stats" "arc arc" "cited cited"}}
 .chart.folded>:not(.cardh):not(.tlhead){display:none!important}
 .chart.folded .cardh>:not(h3):not(.cfold),.chart.folded .tlhead>:not(h3):not(.cfold){display:none!important}
 .chart.folded h3{color:var(--mute);margin:0}
@@ -337,8 +359,6 @@ main.wrap{padding-block:22px 48px}
 .npick{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}
 .npick label{display:inline-flex;gap:6px;align-items:center;min-height:40px;font-weight:600}
 .npick select{max-width:min(260px,70vw);font:inherit;font-weight:400;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:4px 10px}
-#charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0;align-items:stretch}
-@media(max-width:899px){#charts{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;margin-inline:-14px;padding-inline:14px;scroll-padding-inline:14px}#charts .chart{flex:0 0 84%;scroll-snap-align:start}}
 .chart{border:1px solid var(--line);border-radius:12px;padding:10px 14px 8px;background:var(--card);display:flex;flex-direction:column;gap:2px;min-width:0}
 .chart h3{font-size:16px;margin:0 0 6px;line-height:1.2}
 .bar{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.6em;gap:8px;align-items:center;border:0;background:none;padding:0;text-align:start;min-height:24px;width:100%}
@@ -438,9 +458,9 @@ body.lock{overflow:hidden}
 .seg.here{background:var(--soft);border-radius:8px}
 .about{font-size:15px;padding:12px 14px;border-radius:10px;background:var(--soft)}
 #useBox{background:var(--soft);border-radius:14px;padding:14px;margin:0 0 16px}
-#useGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
-#useGrid .wide{grid-column:1/-1}
-@media(max-width:899px){#useGrid{grid-template-columns:minmax(0,1fr)}}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:8px}
+.pgrid .wide{grid-column:1/-1}
+@media(max-width:899px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 .seg2.sm button{min-height:32px;padding:3px 10px;font-size:13px}
 .usvg{display:block;width:100%;height:auto}
 .usvg text{font-size:11.5px;fill:var(--mute)}
@@ -523,11 +543,11 @@ a.ubar{text-decoration:none;color:inherit}a.ubar:hover span{text-decoration:unde
 .msrow a{flex:0 0 auto;width:120px;font-size:12px;color:var(--mute);text-decoration:none}
 .msrow img{display:block;width:120px;height:150px;object-fit:cover;border-radius:6px;border:1px solid var(--line);background:var(--soft)}
 .msrow span{display:block;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-@media(min-width:900px){#charts.vis{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"tl first" "rel first" "tm tm"}
-#charts.vis #tlBox{grid-area:tl}#charts.vis #relCard{grid-area:rel}#charts.vis #tmBox{grid-area:tm}
-#charts.vis #firstCard{grid-area:first;contain:size;display:flex;flex-direction:column;overflow:hidden}#charts.vis #first{flex:1 1 auto;min-height:0;overflow:auto;padding-inline-end:4px}}
-@media(max-width:899px){#charts.vis{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"tl" "rel" "first" "tm";overflow:visible;margin-inline:0;padding-inline:0}#charts.vis .chart{flex:none}#charts.vis #tlBox{grid-area:tl}#charts.vis #relCard{grid-area:rel}#charts.vis #firstCard{grid-area:first}#charts.vis #tmBox{grid-area:tm}}
-@media(max-width:899px){#charts.vis{grid-template-areas:none}#charts.vis>.chart{grid-area:auto!important}#charts.vis #tlBox{order:1}#charts.vis #relCard{order:2}#charts.vis #firstCard{order:3}#charts.vis #tmBox{order:4}}
+@media(min-width:900px){#whenTop{display:grid;gap:12px;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-areas:"tl first" "rel first"}
+#whenTop #tlBox{grid-area:tl}#whenTop #relCard{grid-area:rel}
+#whenTop #firstCard{grid-area:first;contain:size;display:flex;flex-direction:column;overflow:hidden}#whenTop #first{flex:1 1 auto;min-height:0;overflow:auto;padding-inline-end:4px}}
+@media(max-width:899px){#whenTop{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);grid-template-areas:"tl" "rel" "first";overflow:visible;margin-inline:0;padding-inline:0}#whenTop .chart{flex:none}#whenTop #tlBox{grid-area:tl}#whenTop #relCard{grid-area:rel}#whenTop #firstCard{grid-area:first}}
+@media(max-width:899px){#whenTop{grid-template-areas:none}#whenTop>.chart{grid-area:auto!important}#whenTop #tlBox{order:1}#whenTop #relCard{order:2}#whenTop #firstCard{order:3}}
 #tm{position:relative;width:100%}
 .sun .sa{stroke:var(--card);stroke-width:1;cursor:pointer}.sun .sa:hover{fill-opacity:1}.sun .sa.on{stroke:var(--ink);stroke-width:2}.sun .sl{font-size:11px;fill:#fff;pointer-events:none}.sun .sc{fill:var(--bg,#f3ecdf);stroke:var(--line);cursor:pointer}.sun .sct{font-size:13px;font-weight:600;fill:var(--ink);pointer-events:none}.sun .scn{font-size:12px;fill:var(--mute);pointer-events:none}#sun{max-width:520px;margin:0 auto}
 .flow .fzh{fill:transparent;cursor:pointer}.flow .fzh:hover{fill:var(--line);fill-opacity:.35}.flow text.fzt{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
@@ -677,11 +697,82 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 .vtag{padding:10px 16px;border-bottom:1px solid var(--line);display:grid;gap:6px}
 .tagbtns{display:flex;gap:6px;flex-wrap:wrap}
 #vNote{width:100%;min-height:52px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:16px;resize:vertical}
+
+/* Compare tab: --wa and --wb are the two words' colors on every card */
+:root{--wa:var(--k0);--wb:var(--k1)}
+.results.cmp>:not(.sech):not(#cmBox),.results.cmp #rankBox{display:none!important}
+.rtabs button#tabC[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+@media(max-width:560px){.rtabs button{padding-inline:4px;font-size:21px}}
+#cmBox{padding-top:4px}
+.cmpick{background:var(--soft);border-radius:14px;padding:14px;margin:0 0 12px}
+.cmrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:end}
+.cmrow label{font-size:13px;font-weight:600;color:var(--mute);display:block;margin-bottom:4px}
+.cmrow input{width:100%;min-height:48px;padding:6px 14px;border:1px solid var(--line);border-bottom:4px solid var(--w);border-radius:10px;background:var(--card);font-size:18px}
+.cmrow input[dir=rtl]{font-family:var(--he);font-size:23px}
+.cmrow .btn{min-height:48px}
+.cmvs{height:48px;display:flex;align-items:center;padding-inline:6px;color:var(--mute);font-weight:600}
+@media(max-width:560px){.cmrow{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.cmrow .pri{grid-column:1/-1}}
+.cmex{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
+.cmex button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
+.cmex button:hover{border-color:var(--ui)}.cmex button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.cmex bdi:lang(he),.cmw:lang(he){font-family:var(--he);font-size:1.12em}
+.cmw{font-weight:700}
+.cmmsg{margin:10px 0 0;font-size:14px;color:var(--act);font-weight:600}.cmmsg:empty{display:none}
+#coBox{padding:14px 18px 6px;margin:0 0 16px}
+#coBox h2{margin:0 0 4px;font:700 clamp(21px,2.2vw,25px)/1.15 var(--he)}
+@media(max-width:560px){#coBox{padding:12px 14px 4px}}
+.cmstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.cmstats>*{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 14px 12px;font-size:13.5px;color:var(--mute);line-height:1.45}
+.cmstats .cmh{display:flex;align-items:center;gap:7px;font-size:16px;color:var(--ink)}
+.cmstats .cmn{display:block;font:700 clamp(23px,3vw,34px)/1.15 var(--he);color:var(--ink)}
+.cmstats .cl{font-size:13.5px}
+@media(max-width:640px){.cmstats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cmstats>:nth-child(3){grid-column:1/-1}}
+.cmdot{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--w);flex:none}
+.cmdot.ab{background:linear-gradient(90deg,var(--wa) 50%,var(--wb) 50%) var(--mute)}
+.cmctl{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin:0 0 6px;font-size:14px}
+.cmhow{font-size:13.5px;color:var(--mute);margin:0 0 12px;max-width:85ch;line-height:1.5}
+#cmGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#cmGrid>.wide{grid-column:1/-1}
+@media(max-width:899px){#cmGrid{grid-template-columns:minmax(0,1fr)}}
+.cmkey,.cmkeyx{display:flex;gap:4px 16px;flex-wrap:wrap;font-size:13px;margin:2px 0 6px}.cmkey span,.cmkeyx span{display:inline-flex;gap:6px;align-items:center}
+.cmtl{position:relative;height:190px;margin-top:22px;border-bottom:1px solid var(--line);display:flex}
+.cmtl .cmg{position:absolute;inset-inline:0;border-top:1px solid var(--line);pointer-events:none}
+.cmtl .cmg small{position:absolute;left:0;bottom:1px;font-size:11.5px;color:var(--mute);background:var(--card);padding-inline-end:5px;line-height:1.3}
+.cmtl button{position:relative;flex:1 1 0;min-width:0;height:100%;border:0;background:none;padding:0 1px;display:flex;align-items:flex-end;justify-content:center;gap:1px}
+.cmtl button:hover,.cmtl button.on{background:color-mix(in srgb,var(--mute) 16%,transparent)}
+.cmtl i{flex:0 1 20px;border-radius:3px 3px 0 0;background:var(--w)}
+.cmtl i.thin{background:repeating-linear-gradient(45deg,transparent 0 2px,var(--card) 2px 5px) var(--w);opacity:.55}
+.cmax{position:relative;height:20px;font-size:12px;color:var(--mute);margin-top:3px}.cmax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.cminfo{font-size:13.5px;background:var(--soft);border-radius:8px;padding:7px 11px;margin:6px 0 4px;min-height:36px;line-height:1.5}
+.cmp2{display:block;border:0;background:none;color:inherit;text-decoration:none;text-align:start;padding:6px;margin-inline:-6px;width:calc(100% + 12px);border-radius:8px}
+.cmp2:hover,.cmp2.on{background:var(--soft)}
+.cmp2 .cmt{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:1.35;margin-bottom:3px}
+.cmp2 .cmt b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp2 .cmt small{color:var(--mute);font-size:12.5px;flex:none}
+.cmr{display:grid;grid-template-columns:minmax(0,1fr) 3.9em;gap:8px;align-items:center;height:14px}
+.cmr i{display:block;height:9px;border-radius:0 4px 4px 0;background:var(--w)}
+.cmr em{font-style:normal;font-size:12.5px;text-align:end;color:var(--mute);font-variant-numeric:tabular-nums}
+.cm3{display:flex;gap:2px;height:30px;margin:8px 0 6px}.cm3 i{min-width:3px;background:var(--w)}.cm3 i:first-child{border-radius:5px 0 0 5px}.cm3 i:last-child{border-radius:0 5px 5px 0}
+.cm3 .both{background:repeating-linear-gradient(135deg,var(--wa) 0 5px,var(--wb) 5px 10px) var(--mute)}
+.cmmeet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 30px}@media(max-width:760px){.cmmeet{grid-template-columns:minmax(0,1fr)}}
+.cmmeet h4,.cmnear h4{font-size:14px;margin:6px 0 4px}
+.cmmeet .bar{min-height:28px;text-decoration:none;color:inherit;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3em}.cmmeet .bar i{background:var(--mute)}
+@media(max-width:560px){.cmmeet .bar{grid-template-columns:minmax(0,11.5em) minmax(0,1fr) 2.6em}}
+.cmmeet p{font-size:14px;margin:0 0 8px;line-height:1.5}
+.cmmeet a.btn{display:inline-flex;align-items:center;text-decoration:none;font-weight:600;color:var(--ui)}
+.cmnear{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 28px}
+@media(max-width:760px){.cmnear{grid-template-columns:minmax(0,1fr)}.cmnear>:nth-child(2){order:3}}
+.cmnw{display:grid;grid-template-columns:6.6em minmax(0,1fr);gap:8px;align-items:center;padding:3px 0}.cmnw b{font-weight:600;font-size:14px;overflow-wrap:anywhere}.cmnw b:lang(he){font:600 18px/1.2 var(--he)}
+.cmfr{display:grid;grid-template-columns:9.5em minmax(0,1fr) minmax(0,1fr);gap:4px 22px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.45}.cmfr:first-child{border-top:0}
+.cmfr>b{font-weight:600}.cmfc .cmdot{margin-inline-end:7px}.cmfc small{color:var(--mute);font-size:12.5px}
+@media(max-width:640px){.cmfr{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px}.cmfr>b{grid-column:1/-1}.cmfr .fsnip{display:none}.cmfc small{display:block}}
+.cmstats.hflash{animation:hflash 1.6s ease-out;border-radius:12px}@media(prefers-reduced-motion:reduce){.cmstats.hflash{animation:none}}
+#cmGrid .chart,.cmstats{scroll-margin-top:12px}
 </style>
 <main class="wrap">
  <section aria-labelledby="rh" class="results">
   <div class="sech"><h2 id="rh" class="vh">Passages</h2>
-   <div class="rtabs" role="tablist" aria-label="Show results as"><button type="button" role="tab" id="tabP" aria-selected="true">Passages</button><button type="button" role="tab" id="tabV" aria-selected="false" tabindex="-1">Patterns</button></div>
+   <div class="rtabs" role="tablist" aria-label="Show results as"><button type="button" role="tab" id="tabP" aria-selected="true">Passages</button><button type="button" role="tab" id="tabV" aria-selected="false" tabindex="-1">Patterns</button><button type="button" role="tab" id="tabC" aria-selected="false" tabindex="-1">Compare</button></div>
    <div class="tools" id="rankBox">
     <label class="small" for="rank">Ranked by</label>
     <select id="rank">
@@ -691,45 +782,90 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     </select>
    </div>
   </div>
+  <div id="cmBox" hidden>
+   <form class="cmpick" id="cmPick" autocomplete="off">
+    <div class="cmrow">
+     <div style="--w:var(--wa)"><label for="cmA">Your word</label><input id="cmA" type="text" dir="auto" spellcheck="false" enterkeyhint="go"></div>
+     <span class="cmvs">vs</span>
+     <div style="--w:var(--wb)"><label for="cmB">Compare with</label><input id="cmB" type="text" dir="auto" spellcheck="false" enterkeyhint="go"></div>
+     <button class="btn pri" type="submit">Compare</button>
+    </div>
+    <div class="cmex" id="cmEx" role="group" aria-label="Example comparisons"></div>
+    <p class="cmmsg" id="cmMsg" role="alert"></p>
+   </form>
+   <div id="cmWait" aria-live="polite"></div>
+   <div id="cmOut" hidden>
+    <section id="coBox" class="chart" aria-labelledby="coH"><h2 id="coH">What stands out</h2><div id="co"></div></section>
+    <div class="cmstats" id="cmTot"></div>
+    <div class="cmctl"><b>Count by</b><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-cm="by:n">Results</button><button type="button" data-cm="by:s">Share of each word</button><button type="button" data-cm="by:r">Per 100,000 words</button></span></div>
+    <p class="cmhow" id="cmHow"></p>
+    <div id="cmGrid">
+     <div class="chart wide" id="cmTime"><div class="cardh"><h3 id="cmTH">By century</h3><span class="seg2 sm" role="group" aria-label="Group time by"><button type="button" data-cm="tg:c">Century</button><button type="button" data-cm="tg:e">Era</button></span></div><div class="cmkey"></div><div class="cmtl" id="cmTl"></div><div class="cmax" id="cmAx"></div><p class="cminfo" id="cmTInfo" aria-live="polite"></p><p class="cnote" id="cmTNote"></p></div>
+     <div class="chart" id="cmCorp"><div class="cardh"><h3>By corpus</h3></div><p class="cnote" id="cmCNote">Click a corpus to see only its books in the next card.</p><div class="cmkey"></div><div id="cmCorpL"></div></div>
+     <div class="chart" id="cmBook"><div class="cardh"><h3 id="cmBH">By book</h3></div><div class="subseg"><span>Show</span><span class="seg2 sm" role="group" aria-label="Which books to show" id="cmBs"></span></div><p class="cnote" id="cmBNote"></p><button type="button" class="more" id="cmBAll" data-cm="corp:" hidden>Show every corpus</button><div class="cmkey"></div><div id="cmBookL"></div></div>
+     <div class="chart wide" id="cmNear"><div class="cardh"><h3>Words nearby</h3></div><p class="cnote" id="cmNNote"></p><div class="cmkey"></div><div id="cmNearL"></div></div>
+     <div class="chart wide" id="cmFirst"><div class="cardh"><h3>Earliest appearance in each corpus</h3></div><p class="cnote" id="cmFNote"></p><div id="cmFirstL"></div></div>
+     <div class="chart wide" id="cmMeet"><div class="cardh"><h3>Where the two words meet</h3></div><div class="cmmeet" id="cmMeetL"></div></div>
+    </div>
+   </div>
+  </div>
   <div class="over"><div id="count"></div><div class="muted small" id="countNote"></div><a href="#numbers" data-about="numbers" class="howlink" id="howLink" hidden>How these numbers work</a></div>
   <div id="errBox" class="errbox" role="alert" hidden></div>
-  <div id="hidBar" role="group" aria-label="Hidden charts" hidden></div>
   <div id="narrowBox" hidden>
    <div class="nhead"><b id="nT">Narrow these results</b><span class="muted small" id="nH"></span></div>
    <div class="findrow"><input id="cfilter" type="search" placeholder="Find a book or category to narrow to, e.g. Mishneh Torah, Midrash, Zohar" aria-label="Find a book or category"><button class="btn" id="catBtn" type="button">Browse catalog</button></div>
    <div id="cat" hidden></div>
    <div id="narrow" aria-live="polite"></div>
    <div class="npick" id="npick"><label>Corpus <select id="pkC" aria-label="Narrow to a corpus"></select></label><label>Book <select id="pkB" aria-label="Narrow to a book"></select></label><label>Century <select id="pkT" aria-label="Narrow to a century"></select></label></div>
-   <div id="charts">
-    <div class="chart" id="tmBox" hidden><div class="cardh"><h3>Where it surfaces, by corpus and book</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-rt="tm">Blocks</button><button type="button" data-rt="sun">Rings</button><button type="button" data-rt="rate">Per 100,000 words</button></span></div><p class="cnote" id="tmNote">Each block is a corpus, divided into its books and sized by results. Click one to narrow.</p><div class="subseg" id="sunR" hidden><span>Size rings by</span><span class="seg2 sm" role="group" aria-label="Size rings by"><button type="button" data-sunr="n">Results</button><button type="button" data-sunr="r">Per 100,000 words</button></span></div><p class="stinfo" id="tmInfo" aria-live="polite" hidden></p><div id="tm"></div><div id="sun" hidden></div><div id="tmRate" class="rtcols" hidden></div></div>
-    <div class="chart" id="dcC"><h3>Where it surfaces, by corpus</h3><div id="distC"></div></div>
-    <div class="chart" id="dcB"><h3>Where it surfaces, by book</h3><div id="distB"></div></div>
-    <div class="chart" id="tlBox"><div class="tlhead"><h3 id="tlH">When it appears, by century</h3><span class="seg2 sm tgSeg" role="group" aria-label="Group time by"><button type="button" data-tg="century">Century</button><button type="button" data-tg="era">Era</button></span><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div class="subseg"><span>Count by</span><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-tlr="n">Results</button><button type="button" data-tlr="r">Per 100,000 words</button></span></div><div id="tlMsg"></div><div id="tl"></div></div>
+  </div>
+  <nav id="jump" aria-label="Chart sections" hidden><span>Jump to</span><button type="button" data-jump="secWhen">When</button><button type="button" data-jump="secWhere">Where</button><button type="button" data-jump="secWords">Words</button><button type="button" data-jump="secThemes">Themes</button><button type="button" data-jump="lkBox">Citations</button></nav>
+  <div id="hidBar" role="group" aria-label="Hidden charts" hidden></div>
+  <div class="chart" id="sbCard" hidden><div class="cardh"><h3 id="sbH">Books that use every word</h3><span class="seg2 sm" role="group" aria-label="Sort books"><button type="button" data-sbs="both">Most of both</button><button type="button" data-sbs="az">A to Z</button></span></div><p class="cnote" id="sbNote"></p><div id="sb"></div></div>
+  <div id="charts"><div id="useBox" hidden>
+   <section class="psec" id="secWhen" aria-labelledby="secWhenH">
+    <div class="pshead"><h2 id="secWhenH" tabindex="-1">When it appears</h2><span class="seg2 sm tgSeg" role="group" aria-label="Group time by"><button type="button" data-tg="century">By century</button><button type="button" data-tg="era">By era</button></span></div>
+    <div id="whenTop">
+    <div class="chart" id="tlBox"><div class="tlhead"><h3 id="tlH">When it appears, by century</h3><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div class="subseg"><span>Count by</span><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-tlr="n">Results</button><button type="button" data-tlr="r">Per 100,000 words</button></span></div><div id="tlMsg"></div><div id="tl"></div></div>
     <div class="chart" id="relCard"><div class="cardh"><h3>Usage relative to how much text survives</h3></div><p class="cnote" id="relNote"></p><div id="rel"></div></div>
     <div class="chart" id="firstCard"><div class="cardh"><h3>Earliest appearance in each corpus</h3></div><div id="first"></div></div>
-   </div>
-  </div>
-  <div class="chart" id="sbCard" hidden><div class="cardh"><h3 id="sbH">Books that use every word</h3><span class="seg2 sm" role="group" aria-label="Sort books"><button type="button" data-sbs="both">Most of both</button><button type="button" data-sbs="az">A to Z</button></span></div><p class="cnote" id="sbNote"></p><div id="sb"></div></div>
-  <div id="useBox" hidden>
-   <div class="lkhead"><b>How the word is used</b><span class="seg2 sm tgSeg" role="group" aria-label="Group time by"><button type="button" data-tg="century">By century</button><button type="button" data-tg="era">By era</button></span></div>
-   <div id="useGrid">
+    </div>
+    <div class="pgrid">
     <div class="chart wide" id="streamCard"><div class="cardh"><h3>How usage moves between corpora</h3><span class="seg2 sm" role="group" aria-label="Show"><button type="button" data-st="n">Counts</button><button type="button" data-st="p">Share</button></span></div><p class="cnote">Each colored band is a corpus, and its thickness is how many results come from that corpus in each century (or era). <b>Counts</b> shows when the word was used most; <b>Share</b> stretches every period to 100%, showing which corpora carry the word as it moves through history. Point at or tap a band for its total and peak.</p><div id="stream"></div><div class="legend" id="stLegend"></div></div>
     <div class="chart wide" id="booksCard"><div class="cardh"><h3>When the books that use it were written</h3></div><p class="cnote" id="booksNote"></p><div id="books"></div></div>
+    </div>
+   </section>
+   <section class="psec" id="secWhere" aria-labelledby="secWhereH">
+    <div class="pshead"><h2 id="secWhereH" tabindex="-1">Where it appears</h2></div>
+    <div class="pgrid">
+    <div class="chart wide" id="tmBox" hidden><div class="cardh"><h3>Where it surfaces, by corpus and book</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-rt="tm">Blocks</button><button type="button" data-rt="sun">Rings</button><button type="button" data-rt="rate">Per 100,000 words</button></span></div><p class="cnote" id="tmNote">Each block is a corpus, divided into its books and sized by results. Click one to narrow.</p><div class="subseg" id="sunR" hidden><span>Size rings by</span><span class="seg2 sm" role="group" aria-label="Size rings by"><button type="button" data-sunr="n">Results</button><button type="button" data-sunr="r">Per 100,000 words</button></span></div><p class="stinfo" id="tmInfo" aria-live="polite" hidden></p><div id="tm"></div><div id="sun" hidden></div><div id="tmRate" class="rtcols" hidden></div></div>
+    <div class="chart" id="dcC"><h3>Where it surfaces, by corpus</h3><div id="distC"></div></div>
+    <div class="chart" id="dcB"><h3>Where it surfaces, by book</h3><div id="distB"></div></div>
     <div class="chart wide" id="heatCard" hidden><div class="cardh"><h3 id="heatH">Where in the book it appears</h3></div><p class="cnote" id="heatNote"></p><div id="heat"></div></div>
     <div class="chart wide" id="parCard" hidden><div class="cardh"><h3>Torah portions</h3><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-pv2="n">Verses</button><button type="button" data-pv2="r">Per 100 verses</button></span></div><p class="cnote" id="parNote"></p><p class="stinfo" id="parInfo" aria-live="polite"></p><div id="par"></div></div>
-    <div class="chart" id="phraseCard"><div class="cardh"><h3>Common phrases</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-pv="list">List</button><button type="button" data-pv="cloud">Cloud</button><button type="button" data-pv="3d">3D</button></span></div><p class="cnote" id="phraseNote"></p><div id="phrases"></div></div>
-    <div class="chart" id="nearCard"><div class="cardh"><h3>Words nearby</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-nv="list">List</button><button type="button" data-nv="cloud">Cloud</button><button type="button" data-nv="3d">3D</button></span></div><p class="cnote">Words within five of the match, most frequent first. Click one to search for both.</p><div id="near"></div></div>
-    <div class="chart wide" id="gemCard"><div class="cardh"><h3>Gematria</h3></div><div class="gtog"><span class="seg2 sm" role="group" aria-label="Counting system"><button type="button" data-gm="standard">Standard</button><button type="button" data-gm="gadol">Gadol</button><button type="button" data-gm="katan">Katan</button></span><span class="seg2 sm" role="group" aria-label="Forms"><button type="button" data-gf="written">As written</button><button type="button" data-gf="noprefix">Without prefixes</button></span><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-gv="list">List</button><button type="button" data-gv="cloud">Cloud</button><button type="button" data-gv="3d">3D</button></span></div><p class="cnote" id="gemNote">Gematria adds up the number value of each Hebrew letter. <b>Standard</b> counts final letters like regular ones, <b>Gadol</b> gives them 500 to 900, and <b>Katan</b> drops the zeros (ש is 3). The word list covers Sefaria's whole Hebrew library, counted from its bulk export with vowels ignored. Left out: single letters, abbreviations and numbers written with ׳ or ״, words seen fewer than three times, and anything past the 300 most used for each value. <b>Without prefixes</b> folds forms like <bdi>ובשלום</bdi> into <bdi>שלום</bdi> when the shorter word is at least twice as common. Click a word to search for it.</p><div id="gemAsk"></div><div id="gemVals"></div><div id="gem"></div></div>
-    <div class="chart" id="formsCard" hidden><div class="cardh"><h3>Word forms matched</h3></div><p class="cnote">Which spellings and prefixed forms the search found, as a share of passages in the sample.</p><div id="forms"></div></div>
-    <div class="chart" id="themeCard"><div class="cardh"><h3>Themes Sefaria has tagged</h3></div><p class="cnote" id="themeNote"></p><div id="themes"></div></div>
-    <div class="chart" id="taughtCard"><div class="cardh"><h3>Most taught today</h3></div><p class="cnote">Passages Sefaria ranks as most popular, with how many public source sheets quote each: a sign of what teachers use now. Counts are kept in this browser for up to 30 days. Click one to open it.</p><div id="taught"></div></div>
-    <div class="chart wide" id="clusterCard"><div class="cardh"><h3>Usage clusters</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-cv="2d">Flat</button><button type="button" data-cv="3d">3D</button></span><span class="seg2 sm" role="group" aria-label="Color by"><button type="button" data-cc="corpus">By corpus</button><button type="button" data-cc="era">By era</button></span><button type="button" class="lensT" data-lens aria-pressed="true" title="Spread out the dots under the pointer">Magnifier</button></div><p class="cnote" id="clNote"></p><div class="zbar" id="clZ" aria-live="polite"></div><div id="clusters"></div><div class="legend" id="clLegend"></div></div>
     <div class="chart wide" id="mapCard"><div class="cardh"><h3>Where it was written</h3></div><div class="erabtns" id="mapEras" role="group" aria-label="Period"></div><p class="cnote" id="mapNote"></p><div class="maprow"><div id="map"></div><aside id="mapInfo" hidden aria-live="polite"></aside></div></div>
     <div class="chart wide" id="setsCard"><div class="cardh"><h3>How corpus, period and place line up</h3></div><p class="cnote" id="setsNote">Every result, followed from its corpus to the period and place its book was written, as Sefaria’s catalog records them. The thicker the ribbon, the more results take that path. Tap a block or ribbon to follow it.</p><p class="stinfo" id="setsInfo" aria-live="polite">Tap a block or ribbon for details.</p><div id="sets"></div></div>
-   </div>
-  </div>
-  <div id="lkBox" hidden>
-   <div class="lkhead"><b>How these passages cite one another</b></div>
+    </div>
+   </section>
+   <section class="psec" id="secWords" aria-labelledby="secWordsH">
+    <div class="pshead"><h2 id="secWordsH" tabindex="-1">Words and phrases</h2></div>
+    <div class="pgrid">
+    <div class="chart" id="phraseCard"><div class="cardh"><h3>Common phrases</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-pv="list">List</button><button type="button" data-pv="cloud">Cloud</button><button type="button" data-pv="3d">3D</button></span></div><p class="cnote" id="phraseNote"></p><div id="phrases"></div></div>
+    <div class="chart" id="nearCard"><div class="cardh"><h3>Words nearby</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-nv="list">List</button><button type="button" data-nv="cloud">Cloud</button><button type="button" data-nv="3d">3D</button></span></div><p class="cnote">Words within five of the match, most frequent first. Click one to search for both.</p><div id="near"></div></div>
+    <div class="chart wide" id="clusterCard"><div class="cardh"><h3>Usage clusters</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-cv="2d">Flat</button><button type="button" data-cv="3d">3D</button></span><span class="seg2 sm" role="group" aria-label="Color by"><button type="button" data-cc="corpus">By corpus</button><button type="button" data-cc="era">By era</button></span><button type="button" class="lensT" data-lens aria-pressed="true" title="Spread out the dots under the pointer">Magnifier</button></div><p class="cnote" id="clNote"></p><div class="zbar" id="clZ" aria-live="polite"></div><div id="clusters"></div><div class="legend" id="clLegend"></div></div>
+    <div class="chart" id="formsCard" hidden><div class="cardh"><h3>Word forms matched</h3></div><p class="cnote">Which spellings and prefixed forms the search found, as a share of passages in the sample.</p><div id="forms"></div></div>
+    <div class="chart wide" id="gemCard"><div class="cardh"><h3>Gematria</h3></div><div class="gtog"><span class="seg2 sm" role="group" aria-label="Counting system"><button type="button" data-gm="standard">Standard</button><button type="button" data-gm="gadol">Gadol</button><button type="button" data-gm="katan">Katan</button></span><span class="seg2 sm" role="group" aria-label="Forms"><button type="button" data-gf="written">As written</button><button type="button" data-gf="noprefix">Without prefixes</button></span><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-gv="list">List</button><button type="button" data-gv="cloud">Cloud</button><button type="button" data-gv="3d">3D</button></span></div><p class="cnote" id="gemNote">Gematria adds up the number value of each Hebrew letter. <b>Standard</b> counts final letters like regular ones, <b>Gadol</b> gives them 500 to 900, and <b>Katan</b> drops the zeros (ש is 3). The word list covers Sefaria's whole Hebrew library, counted from its bulk export with vowels ignored. Left out: single letters, abbreviations and numbers written with ׳ or ״, words seen fewer than three times, and anything past the 300 most used for each value. <b>Without prefixes</b> folds forms like <bdi>ובשלום</bdi> into <bdi>שלום</bdi> when the shorter word is at least twice as common. Click a word to search for it.</p><div id="gemAsk"></div><div id="gemVals"></div><div id="gem"></div></div>
+    </div>
+   </section>
+   <section class="psec" id="secThemes" aria-labelledby="secThemesH">
+    <div class="pshead"><h2 id="secThemesH" tabindex="-1">Themes and teaching</h2></div>
+    <div class="pgrid">
+    <div class="chart" id="themeCard"><div class="cardh"><h3>Themes Sefaria has tagged</h3></div><p class="cnote" id="themeNote"></p><div id="themes"></div></div>
+    <div class="chart" id="taughtCard"><div class="cardh"><h3>Most taught today</h3></div><p class="cnote">Passages Sefaria ranks as most popular, with how many public source sheets quote each: a sign of what teachers use now. Counts are kept in this browser for up to 30 days. Click one to open it.</p><div id="taught"></div></div>
+    </div>
+   </section>
+  </div></div>
+  <div id="lkBox" class="psec" hidden>
+   <div class="pshead"><h2 id="lkBoxH" tabindex="-1">How these passages cite one another</h2></div>
    <p id="lkScope"></p>
    <details class="howto"><summary>How to read this</summary><div>
     <p><b>Citations across time.</b> Passages, or whole books, sit on a line from earliest to latest. Each arc joins one to a later one that quotes, cites or comments on it, and bigger dots are cited more often. Point at a dot to trace its links, click or tap it for details, and drag across the line to zoom to a period. <b>3D</b> stacks the same texts by date, earliest at the top; drag to spin it.</p>
@@ -817,7 +953,7 @@ body.landing header{flex:1 0 auto}
 body.landing main.wrap{display:none}
 body.landing footer{border-top-color:rgba(255,255,255,.16);color:rgba(255,255,255,.72)}
 @media(min-width:900px){body.landing header{padding-block:28px 80px}body.landing h1{margin-top:clamp(56px,9vh,110px);margin-bottom:28px}body.landing .lede{margin:0 0 56px}body.landing form.q{gap:12px}body.landing .modes{margin-top:22px}body.landing .langs{margin-top:26px}}
-#charts.vis #firstCard.folded{contain:none}
+#whenTop #firstCard.folded{contain:none}
 .linkbtn{border:0;background:none;padding:0;color:inherit;text-decoration:underline;font-size:inherit;cursor:pointer;min-height:24px}
 dialog{border:0;border-radius:16px;padding:22px;max-width:min(520px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(20,14,8,.55)}
@@ -1247,7 +1383,7 @@ async function lookupDates(){
  if(fail)$('#tlMsg').textContent+=` ${fail} date lookup${fail>1?'s':''} failed; click Look up dates to retry.`;
 }
 function centShort(k){return k>=0?ord(k+1)+' c.':ord(-k)+' c. BCE'}
-function renderTimeline(){
+function renderTimeline(){soDraw();
  const btn=$('#tlBtn');if(!S.tlBusy){btn.hidden=!S.tlNeed.length;btn.textContent=`Date ${S.tlNeed.length} more book${S.tlNeed.length===1?'':'s'}`}
  if(!S.tl){$('#tl').innerHTML='';return}
  if(S.vis&&U.tg==='era'){renderEraTl();return}
@@ -1320,7 +1456,7 @@ function shareHash(){
  if(S.filters.length)p.set('in',S.filters.join('|'));
  if(S.cent!==null)p.set('c',S.cent);
  if(S.rank!=='date')p.set('sort',S.rank);
- if(S.vis)p.set('view','visual');
+ if(S.cmp){p.set('view','compare');if(CM.b)p.set('vs',CM.b)}else if(S.vis)p.set('view','visual');
  return '#'+p;
 }
 function applyHash(h){
@@ -1330,7 +1466,7 @@ function applyHash(h){
  const inn=p.get('in');S.filters=inn?inn.split('|').filter(Boolean).slice(0,40):[];store.set('filters',S.filters);
  const cc=p.get('c');S.cent=cc==='u'?'u':cc!==null&&/^-?\d{1,2}$/.test(cc)&&+cc>=-35&&+cc<=21?+cc:null;
  const so=p.get('sort');S.rank=['date','dateRev','score'].includes(so)?so:'date';store.set('rank2',S.rank);
- S.vis=p.get('view')==='visual';
+ S.vis=p.get('view')==='visual';S.cmp=p.get('view')==='compare';if(S.cmp)CM.b=(p.get('vs')||'').trim().slice(0,120);
  return q;
 }
 function methodSummary(){
@@ -1380,7 +1516,7 @@ function render(){
  $('#countNote').textContent=S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Each result is one segment in one version; the list merges versions of the same passage.'):'';
  renderDist();drawSB();
  const has=!!(S.q&&(S.total||S.collected));
- $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;$('#narrowBox').hidden=!(S.q&&(has||S.filters.length||S.cent!==null));renderNarrow();
+ $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;{const f=S.filters.length||S.cent!==null,nb=$('#narrowBox');nb.classList.toggle('bare',!!S.vis);nb.hidden=!(S.q&&(f||has&&!S.vis))}renderNarrow();
  $('#rankBox').hidden=!!S.collected;
  const col=S.collected;
  const ci=S.cinfo;
@@ -1490,7 +1626,7 @@ function toTable(sep){
 }
 const sUrl=ref=>'https://www.sefaria.org/'+encodeURI(String(ref).replace(/:/g,'.').replace(/ /g,'_'));
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-const slug=()=>(norm(S.q).slice(0,40)||'search');
+const slug=()=>(norm(S.q).slice(0,40)||'search')+(S.cmp&&CM.b?'-vs-'+norm(CM.b).slice(0,40):'');
 
 /* ---------- projects & tags ---------- */
 function projKey(){
@@ -2158,7 +2294,7 @@ function renderEraTl(){
 function syncTg(){document.querySelectorAll('[data-tg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tg===U.tg));document.querySelectorAll('[data-tlr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tlr===RATE.tl));$('#tlH').textContent=S.vis&&U.tg==='era'?'When it appears, by era':'When it appears, by century'}
 function renderUse(){
  const box=$('#useBox');const on=!!(S.vis&&S.q&&S.total&&!S.err);box.hidden=!on;if(!on)return;
- syncTg();document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===U.st));document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));
+ soDraw();syncTg();document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===U.st));document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));
  drawRel();drawStream();drawFirst();drawBooks();drawMap();drawSets();drawPar();drawWords();drawGem();drawThemes();drawTaught();drawClusters();drawHeat();
  document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===(U.cc||'corpus')));
  drawFR();
@@ -2454,7 +2590,7 @@ async function loadMs(r){
 
 const uErr=k=>`<p class="muted small">${esc(U.err[k])} <button type="button" class="nclear" data-retry="${k}">Try again</button></p>`;
 const USTEPS={par:[loadPar,v=>{U.par=v},()=>drawPar()],base:[()=>loadBase(),v=>{U.base=v},()=>drawRel()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v;U.clZ=null;U.clZs=[]},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
-async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=netErr(e)}if(live())draw();drawFR()}
+async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=netErr(e)}if(live())draw();drawFR();soDraw()}
 async function runUse(){
  if(!S.vis||!S.q||S.err||!S.total){renderUse();return}
  const key=useKey();if(U.key===key){renderUse();return}
@@ -2706,13 +2842,13 @@ function renderPick(){
 }
 function renderConn(){
  const box=$('#lkBox');const has=!!(S.q&&(S.total||S.collected))&&!S.err;const vis=has&&!!S.vis;
- box.hidden=!vis;syncRunBar();
+ box.hidden=!vis;syncRunBar();soPlace();
  $('#rh').textContent=S.vis&&S.q?'Patterns':'Passages';
- [['#tabP',!S.vis],['#tabV',!!S.vis]].forEach(([id,on])=>{const t=$(id);t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1});
+ cmSync();
  $('#charts').hidden=!S.vis;$('#npick').hidden=!!S.vis;if(!S.vis)renderPick();
  $('#charts').classList.toggle('vis',!!S.vis);$('#tmBox').hidden=!S.vis;$('#dcC').hidden=$('#dcB').hidden=!!S.vis;if(S.vis&&S.buckets.length)requestAnimationFrame(drawTreemap);syncTg();renderUse();
- $('#nT').textContent=S.vis?'Where and when it appears':'Narrow these results';
- $('#nH').textContent=S.vis?'Click a block or a century column, or find a book, to narrow the results. Click it again to undo.':'Find a book, or choose a corpus, book or century, to show only those passages below. Remove a choice with its ×.';
+ $('#nT').textContent='Narrow these results';
+ $('#nH').textContent='Find a book, or choose a corpus, book or century, to show only those passages below. Remove a choice with its ×.';
  if(S.vis){['#collectBox','#vbar2','#rankBox'].forEach(x=>{$(x).hidden=true});$('#countNote').textContent=''}
  $('#list').hidden=!!S.vis;document.querySelector('.pager').hidden=!!S.vis;
  if(!vis)return;
@@ -2817,7 +2953,7 @@ function drawConn(){
  const R=unit==='book'?bookView(Rp):Rp;C.view=R;
  if(C.sel&&!R.rows.some(r=>r.ref===C.sel))C.sel=null;
  drawTypes();drawFilt();drawStats(Rp);drawLegend();drawArcs(R);drawCited(R);drawFlow(Rp.flowEdges);drawSide();
- C.drawn=C.key+'|'+innerWidth;
+ C.drawn=C.key+'|'+innerWidth;soDraw();
 }
 function drawTypes(){
  const cn=C.res.counts;
@@ -3029,7 +3165,7 @@ async function openMap(id){
  if(Number.isFinite(+st.slop)){S.slop=+st.slop;store.set('slop',S.slop)}
  S.filters=Array.isArray(st.filters)?[...st.filters]:[];store.set('filters',S.filters);
  $('#q').value=m.query;$('#q').dir=dirOf(m.query);setMode(S.mode);syncOpts();chips();$('#projDlg').close();
- S.req++;S.q=m.query;nextViews();S.err=null;S.page=0;S.vis=true;S.tf='all';S.cent=null;S.centRows=null;S.tl=null;S.more={c:false,b:false};
+ S.req++;S.q=m.query;nextViews();S.err=null;S.page=0;S.vis=true;S.cmp=false;S.tf='all';S.cent=null;S.centRows=null;S.tl=null;S.more={c:false,b:false};
  S.total=m.total;S.buckets=m.buckets||[];S.years=m.years||[];S.searchedAt=m.searchedAt||S.searchedAt;S.cinfo=null;
  const rows=m.rows||[];S.rows=rows.slice(0,S.size);S.collected=m.sample?null:rows;C.sample=m.sample?rows:null;
  C.res=null;C.key='';C.hide.clear();C.pair=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.note='';
@@ -3210,7 +3346,7 @@ function renderNarrow(){
  const parts=S.filters.map((f,i)=>`<span class="nchip">${esc(f.split('/').join(' › '))}<button type="button" data-nx="${i}" aria-label="Remove ${esc(f)}">×</button></span>`);
  if(S.cent!==null)parts.push(`<span class="nchip">${esc(S.cent==='u'?'Undated passages':centLabel(S.cent))}<button type="button" data-nc="1" aria-label="Remove century">×</button></span>`);
  store.set('cent',S.cent);rScope();
- $('#narrow').innerHTML=parts.length?`<span class="nl">Showing only:</span>${parts.join('')}<button type="button" class="nclear" data-nall="1">Clear all</button>`:'';
+ $('#narrow').innerHTML=parts.length?`<span class="nl">Showing only:</span>${parts.join('')}<button type="button" class="nclear" data-nall="1">Clear all</button>${S.vis&&S.cent!==null?'<span class="small muted">The century applies to the Passages tab and the citation charts. The other charts still count every period.</span>':''}`:'';
 }
 async function loadToc(){
  if(S.toc)return S.toc;
@@ -3248,12 +3384,18 @@ const CEXP={
  parCard:{name:'torah-portions',body:['#par'],csv:()=>{if(!U.par||U.par.none)return null;return[['Portion','Hebrew','Starts','Verses in portion','Verses that use it','Per 100 verses','Verses'],...PARS.map((p,i)=>[p[0],p[1],`${p[2]} ${p[3]}:${p[4]}`,p[5],U.par.cnt[i],+(U.par.cnt[i]/p[5]*100).toFixed(2),U.par.refs[i].map(r=>r.ref).join('; ')])]}},
  setsCard:{name:'corpus-period-place',body:['#sets svg'],csv:()=>{const D=U.sets;if(!D)return null;return[['Corpus','Period written','Place written','Results'],...D.rows.slice().sort((a,b)=>b.n-a.n).map(r=>[D.C0[r.c],D.E0[r.e],D.R0[r.r],r.n])]}},
  mapCard:{name:'places-of-composition',body:['#map svg'],csv:()=>{if(booksWait('mapCard'))return null;return[['Book','Category path','Place (as Sefaria records it)','Latitude','Longitude','Composed','Results'],...cardBooks('mapCard').map(b=>{const t=b.key.split('/').pop(),x=U.binfo[t]||{},g=x.p?geocode(x.p):null;return[t,b.key,x.p||'',g?g[1]:'',g?g[2]:'',x.d&&x.d.length?Math.min(...x.d):'',b.doc_count]})]}},
- citedCard:{name:'most-cited',body:['#cited'],csv:()=>C.citedList?[[C.view&&C.view.books?'Book':'Passage','Year','Times cited'],...C.citedList.map(x=>[x.r.ref,rowYear(x.r)??'',x.n])]:null}
+ citedCard:{name:'most-cited',body:['#cited'],csv:()=>C.citedList?[[C.view&&C.view.books?'Book':'Passage','Year','Times cited'],...C.citedList.map(x=>[x.r.ref,rowYear(x.r)??'',x.n])]:null},
+ cmTime:{name:'by-period',body:['.cmkey','#cmTl','#cmAx'],csv:()=>cmCsv('time')},
+ cmCorp:{name:'by-corpus',body:['.cmkey','#cmCorpL'],csv:()=>cmCsv('corp')},
+ cmBook:{name:'by-book',body:['.cmkey','#cmBookL'],csv:()=>cmCsv('book')},
+ cmNear:{name:'words-nearby',body:['.cmkey','#cmNearL'],csv:()=>cmCsv('near')},
+ cmFirst:{name:'earliest-appearance',body:['#cmFirstL'],csv:()=>cmCsv('first')},
+ cmMeet:{name:'both-words',body:['#cmMeetL'],csv:()=>cmCsv('meet')}
 };
 function anCsv(key,lab){const A=U.an;if(!A)return null;const rows=[[lab,'Period','Passages in sample']];[...A[key]].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).forEach(([w,c])=>rows.push([w,'All periods',c]));A.byEra.forEach((E,i)=>{if(E.n<15)return;[...E[key]].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,25).forEach(([w,c])=>rows.push([w,ERAS[i].n,c]))});return rows}
 function settingsText(){const s=settings();return(s.field==='naive_lemmatizer'?'ignoring vowels and prefixes':'exact as written')+', '+(QP().kind==='and'||s.slop>=WIDE?'every word in the same passage':s.slop?`words within ${s.slop} of each other`:'as a phrase')}
 function citeLines(){const where=S.filters.length?'within '+S.filters.map(f=>f.split('/').join(' › ')).join('; '):'across the whole Sefaria library';
- return[`Search “${S.q}” ${where}, ${settingsText()} · ${S.total.toLocaleString()} results`,`Mareh Makom · ${location.origin+location.pathname} · Data: Sefaria (sefaria.org) · ${today()}`]}
+ return[S.cmp&&CM.D?`“${S.q}” (${cmN(CM.D.A.n)} results) compared with “${CM.b}” (${cmN(CM.D.B.n)} results) ${where}, ${settingsText()}`:`Search “${S.q}” ${where}, ${settingsText()} · ${S.total.toLocaleString()} results`,`Mareh Makom · ${location.origin+location.pathname} · Data: Sefaria (sefaria.org) · ${today()}`]}
 function wrapText(t,max){const out=[];let line='';String(t).split(/\s+/).forEach(w=>{if((line+' '+w).trim().length>max&&line){out.push(line);line=w}else line=(line+' '+w).trim()});if(line)out.push(line);return out}
 let fontCss=null;
 function embedFonts(){return fontCss||(fontCss=(async()=>{try{const el=$('#fontFaces');if(!el)return'';
@@ -3267,8 +3409,9 @@ function inlineClone(svg){const clone=svg.cloneNode(true),src=svg.querySelectorA
  src.forEach((el,i)=>{const cs=getComputedStyle(el);props.forEach(p=>dst[i].style.setProperty(p,cs.getPropertyValue(p)))});clone.querySelectorAll('.brush,.hit,.lens,.lensLab,title').forEach(x=>x.remove());clone.removeAttribute('class');return clone}
 function domToSvg(root,ox,oy){let out='';const ns='http://www.w3.org/2000/svg';
  const box=(r)=>({x:r.left-ox,y:r.top-oy,w:r.width,h:r.height});
- const walk=n=>{if(n.nodeType===1){const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||n.matches('details.cexp,.more7,[data-retry],.cfold,.sphb'))return;
+ const walk=n=>{if(n.nodeType===1){const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||n.matches('details.cexp,.more,.cmmeet .btn,.more7,[data-retry],.cfold,.sphb'))return;
    if(n.tagName.toLowerCase()==='svg'){const r=box(n.getBoundingClientRect());if(!r.w||!r.h)return;const c=inlineClone(n);const vb=n.viewBox&&n.viewBox.baseVal;c.setAttribute('x',r.x);c.setAttribute('y',r.y);c.setAttribute('width',r.w);c.setAttribute('height',r.h);if(vb&&vb.width)c.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.width} ${vb.height}`);c.setAttribute('preserveAspectRatio','xMidYMid meet');out+=new XMLSerializer().serializeToString(c).replace(/ xmlns="[^"]*"/,'');return}
+   const sn=n.parentElement&&n.parentElement.closest('.fsnip');if(sn){const q=n.getBoundingClientRect();if(q.top+q.height/2>sn.getBoundingClientRect().bottom)return}
    const r=box(n.getBoundingClientRect());const op=+cs.opacity;
    if(r.w>0&&r.h>0){const bg=cs.backgroundColor,rad=parseFloat(cs.borderTopLeftRadius)||0,bw=parseFloat(cs.borderTopWidth)||0,bc=cs.borderTopColor;
     const fill=clear(bg)?'none':bg,stroke=bw&&cs.borderTopStyle!=='none'&&!clear(bc)&&parseFloat(cs.borderLeftWidth)===bw?bc:'none';
@@ -3276,8 +3419,8 @@ function domToSvg(root,ox,oy){let out='';const ns='http://www.w3.org/2000/svg';
    n.childNodes.forEach(walk)}
   else if(n.nodeType===3&&n.textContent.trim()){const p=n.parentElement,cs=getComputedStyle(p);if(cs.display==='none')return;
    const words=[];const re=/\S+/g;let m;const rg=document.createRange();while((m=re.exec(n.textContent))){rg.setStart(n,m.index);rg.setEnd(n,m.index+m[0].length);const rr=rg.getBoundingClientRect();if(rr.width)words.push({w:m[0],r:rr})}
-   const pr=p.getBoundingClientRect(),ell=cs.textOverflow==='ellipsis'&&p.scrollWidth>p.clientWidth+1,fs=parseFloat(cs.fontSize)*(p.dataset.k||1),st=`${p.dataset.k?`fill-opacity:${cs.opacity};`:''}font-family:${xe(cs.fontFamily)};font-size:${fs}px;font-weight:${cs.fontWeight};fill:${cs.color}`;
-   let cut=false;words.forEach((o,k)=>{if(cut)return;let w=o.w,r=o.r;if(ell&&r.right>pr.left+p.clientWidth+1){if(r.left>=pr.left+p.clientWidth-fs*.6){cut=true;return}w=w.slice(0,Math.max(1,Math.floor(w.length*(pr.left+p.clientWidth-r.left)/r.width)-1))+'…';cut=true}
+   const cl=p.closest('.fsnip'),cb=cl?cl.getBoundingClientRect().bottom:Infinity,pr=p.getBoundingClientRect(),ell=cs.textOverflow==='ellipsis'&&p.scrollWidth>p.clientWidth+1,fs=parseFloat(cs.fontSize)*(p.dataset.k||1),st=`${p.dataset.k?`fill-opacity:${cs.opacity};`:''}font-family:${xe(cs.fontFamily)};font-size:${fs}px;font-weight:${cs.fontWeight};fill:${cs.color}`;
+   let cut=false;words.forEach((o,k)=>{if(cut||o.r.top+o.r.height/2>cb)return;let w=o.w,r=o.r;if(ell&&r.right>pr.left+p.clientWidth+1){if(r.left>=pr.left+p.clientWidth-fs*.6){cut=true;return}w=w.slice(0,Math.max(1,Math.floor(w.length*(pr.left+p.clientWidth-r.left)/r.width)-1))+'…';cut=true}
     const rtl=/[\u0590-\u05FF]/.test(w)&&!/[A-Za-z]/.test(w),y=r.top-oy+r.height*0.5+fs*0.35;
     out+=`<text x="${((rtl?r.right:r.left)-ox).toFixed(1)}" y="${y.toFixed(1)}"${rtl?' direction="rtl" unicode-bidi="embed"':''} style="${st}">${xe(w)}</text>`})}};
  walk(root);return out}
@@ -3318,7 +3461,7 @@ function addCardExports(){Object.keys(CEXP).forEach(id=>{const card=$('#'+id);if
 addCardExports();
 /* hide or show any chart; the choice is kept in this browser */
 const FOLD=new Set(store.get('fold',[])||[]);
-function foldCards(){return[...document.querySelectorAll('#charts>.chart[id],#useGrid>.chart[id],#lkBox .chart[id],#sbCard')]}
+function foldCards(){return[...document.querySelectorAll('#charts .chart[id],#lkBox .chart[id],#sbCard')]}
 function addFolds(){foldCards().forEach(card=>{if(card.querySelector('.cfold'))return;
  let h=card.querySelector('.cardh,.tlhead');if(!h){const h3=card.querySelector('h3');if(!h3)return;h=document.createElement('div');h.className='cardh';h3.replaceWith(h);h.append(h3)}
  h.insertAdjacentHTML('beforeend',`<button type="button" class="cfold" data-fold="${card.id}"></button>`);syncFold(card)})}
@@ -3327,7 +3470,7 @@ function syncFold(card){queueHid();const f=FOLD.has(card.id),b=card.querySelecto
 let hidQ=0;function queueHid(){if(!hidQ)hidQ=requestAnimationFrame(()=>{hidQ=0;syncHid()})}
 function cardOut(el){return!el||el.hidden||!!(el.parentElement&&el.parentElement.closest('[hidden]'))}
 function syncHid(){const bar=$('#hidBar');if(!bar)return;
- const g=$('#useGrid');if(g){let run=[];const end=()=>{if(run.length%2)run[run.length-1].classList.add('solo');run=[]};
+ for(const g of document.querySelectorAll('.pgrid')){let run=[];const end=()=>{if(run.length%2)run[run.length-1].classList.add('solo');run=[]};
   [...g.children].forEach(c=>{c.classList.remove('solo');if(c.hidden||FOLD.has(c.id))return;if(c.classList.contains('wide'))end();else run.push(c)});end()}
  const list=S.vis&&S.q?foldCards().filter(c=>FOLD.has(c.id)&&!cardOut(c)):[];
  const html=list.length?`<b>Hidden charts</b>${list.map(c=>`<button type="button" class="hchip" data-unhide="${c.id}" aria-label="Show ${esc((c.querySelector('h3')||{}).textContent||'chart')}">${esc((c.querySelector('h3')||{}).textContent||'Chart')}</button>`).join('')}${list.length>1?'<button type="button" class="hall" data-unhide="*">Show all</button>':''}`:'';
@@ -3339,6 +3482,250 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-unhide]');
  const card=unfold(id);afterUnfold();track('chart-fold',{chart:TR_CARDS[id]||id,hidden:false});
  if(card){requestAnimationFrame(()=>{card.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});card.classList.remove('hflash');void card.offsetWidth;card.classList.add('hflash');const f=card.querySelector('.cfold');if(f)f.focus({preventScroll:true})})}});
 {const mo=new MutationObserver(queueHid),root=$('#hidBar').closest('section')||document.body;mo.observe(root,{subtree:true,attributes:true,attributeFilter:['hidden']});const ch=$('#charts');if(ch)new MutationObserver(queueHid).observe(ch,{attributes:true,attributeFilter:['class']})}
+/* ---- Jump menu on the Patterns tab ---- */
+let soQ=0;function soDraw(){if(!soQ)soQ=requestAnimationFrame(()=>{soQ=0;soRender()})}
+const soAnd=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const soB=t=>`<b><bdi>${esc(t)}</bdi></b>`;
+function soRender(){const on=!!(S.vis&&S.q&&S.total&&!S.err);$('#jump').hidden=!on;if(on)soSpy()}
+function soPlace(){const sb=$('#sbCard'),g=document.querySelector('#secWhere .pgrid');if(S.vis){if(sb.parentElement!==g)g.append(sb);sb.classList.add('wide')}else if(sb.parentElement===g)$('#charts').before(sb);soDraw()}
+/* charts that finish loading after a jump change the page height, so the target is held in place for a few seconds, until the reader scrolls or taps */
+let soH=null;function soHold(el){if(soH)soH();const end=Date.now()+6000;let t=0,still=0,last=null;
+ const stop=()=>{clearInterval(t);['wheel','touchstart','pointerdown','keydown'].forEach(x=>removeEventListener(x,stop,true));soH=null};soH=stop;
+ setTimeout(()=>{if(soH===stop)['wheel','touchstart','pointerdown','keydown'].forEach(x=>addEventListener(x,stop,{capture:true,passive:true}))},0);
+ t=setInterval(()=>{if(Date.now()>end||!el.isConnected)return stop();if(scrollY!==last){last=scrollY;still=0;return}if(++still<2)return;
+  const d=el.getBoundingClientRect().top-(parseFloat(getComputedStyle(el).scrollMarginTop)||0);
+  if(Math.abs(d)>3&&!(d>0&&innerHeight+scrollY>=document.documentElement.scrollHeight-2))scrollBy({top:d,behavior:'instant'})},100)}
+const soMove=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');
+ if(j){const id=j.dataset.jump;const s=$('#'+id);s.scrollIntoView({block:'start',behavior:soMove()});soHold(s);const t=$('#'+id+'H');if(t)t.focus({preventScroll:true});track('jump',{to:id});return}});
+/* mark the section on screen */
+let spyQ=0;function soSpy(){if(spyQ)return;spyQ=requestAnimationFrame(()=>{spyQ=0;const nav=$('#jump');if(nav.hidden)return;let cur='';const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
+ nav.querySelectorAll('button').forEach(b=>{const s=$('#'+b.dataset.jump);if(s&&!s.hidden&&(s.getBoundingClientRect().top<innerHeight*.35||end&&s.getBoundingClientRect().top<innerHeight))cur=b.dataset.jump});
+ nav.querySelectorAll('button').forEach(b=>{if(b.dataset.jump===cur)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})})}
+addEventListener('scroll',soSpy,{passive:true});
+/* ---- Compare tab: two words side by side ----
+   The first word is the main search (S.q) and keeps its settings and Search in places; the second is CM.b.
+   One comparison is about five searches (each word and some of its forms, and both words in one passage). Words nearby (18 requests a word) and
+   earliest appearances (one per corpus and word) load when their card comes near the screen. */
+const CM={b:'',by:'n',tg:'c',bs:'both',corpus:'',more:{},pt:null,key:'',tok:0,D:null,X:null,err:'',busy:false,near:null,first:null,rows:[],memo:new Map()};
+const CMEX=[['חסד','רחמים'],['צדקה','משפט'],['mercy','justice']],CM_LEAN=100,CM_FEW=5,CM_CORP=8;
+/* words too common to say anything, on top of the lists the other cards use */
+const CMSKIP=new Set('like through even only however great way call those אתה אתם עמו עמהם היינו הנה שהם שהן ככל כמש דבר דברי אינו לפי וזה הזה הכל כפי שאין כאן צריך לכן משום כיון עליו עליהם עלינו אליו אלו אלה כאשר ולכן תהיה הרי בין'.split(' '));
+const cmN=n=>n.toLocaleString('en-US');
+/* the site's helpers read the current search from S.q; this runs one of them for another word */
+const cmWith=(q,f)=>{const o=S.q;S.q=q;try{return f()}finally{S.q=o}};
+const cmW=t=>`<bdi class="cmw" lang="${HEB.test(t)?'he':'en'}">${esc(t)}</bdi>`;
+const cmA=()=>S.q;
+const cmOne=q=>{const P=parseQ(q);return P.terms.length===1&&!/\s/.test(P.terms[0])};
+function cmBad(a,b){if(!b)return'none';for(const q of[a,b]){const P=parseQ(q);if(!P.text)return'Type two words.';if(P.kind!=='plain'&&P.kind!=='phrase')return`Compare takes a word or a phrase on each side, without AND, OR, NOT or NEAR.`}
+ if(a===b)return'Type two different words.';
+ if(HEB.test(a)!==HEB.test(b))return'Pick two words in the same language. Hebrew searches read the originals and English ones read translations, so their counts don’t compare fairly.';return''}
+const cmKey=()=>JSON.stringify([S.q,CM.b,S.mode,S.match,S.flow,S.slop,S.filters]);
+/* one word's totals by book and year, its oldest dated result, and some of the forms it matched */
+async function cmWord(q){const b=cmWith(q,()=>{const b=body(0,40,undefined,'date');b.aggs=['path','comp_date'];return b}),k=JSON.stringify(b);if(CM.memo.has(k))return CM.memo.get(k);
+ const d=parse(await sw(b)),bk=new Map(d.buckets.map(x=>[x.key,x.doc_count])),forms=new Map();
+ const lemma=cmWith(q,()=>settings().field)==='naive_lemmatizer',add=rs=>rs.forEach(r=>toks(r.frag).forEach(t=>{if(t.hit)forms.set(t.w,(forms.get(t.w)||0)+1)}));add(d.rows);
+ /* a page from the middle of the results too, since the oldest ones are all biblical spellings; prefixed forms count toward the bare one */
+ if(lemma&&d.total>200&&cmOne(q)){try{add(parse(await sw(cmWith(q,()=>body(Math.floor(Math.min(d.total,MAXR)/2),100,undefined,true)))).rows)}catch(e){}
+  [...forms].sort((x,y)=>y[0].length-x[0].length).forEach(([w,c])=>{const s=w.slice(1);if('ובהלכמשד'.includes(w[0])&&forms.has(s)){forms.set(s,forms.get(s)+c);forms.delete(w)}})}
+ const o={q,n:d.buckets.reduce((s,x)=>s+x.doc_count,0),bk,years:d.years,first:d.rows.find(r=>validYear(r.date)!=null)||d.rows[0]||null,forms:[...forms].sort((x,y)=>y[1]-x[1]).map(x=>x[0]),lemma};
+ if(CM.memo.size>20)CM.memo.clear();CM.memo.set(k,o);return o}
+/* passages with both words; only single words can be combined this way */
+async function cmBoth(a,b){if(!cmOne(a)||!cmOne(b))return null;const t=q=>parseQ(q).terms[0],bd=cmWith(a,()=>({...body(0,0),query:t(a)+' '+t(b),slop:WIDE,aggs:['path']})),d=parse(await sw(bd));
+ return{n:d.buckets.reduce((s,x)=>s+x.doc_count,0),bk:new Map(d.buckets.map(x=>[x.key,x.doc_count]))}}
+/* called whenever the page redraws: shows or hides the tab and starts a comparison when something changed */
+function cmSync(){const on=!!(S.cmp&&S.q),box=$('#cmBox'),sec=box.parentElement;sec.classList.toggle('cmp',on);box.hidden=!on;
+ [['#tabP',!on&&!S.vis],['#tabV',!on&&!!S.vis],['#tabC',on]].forEach(([id,x])=>{const t=$(id);t.setAttribute('aria-selected',x);t.tabIndex=x?0:-1});
+ if(!on)return;
+ const k=cmKey();if(k===CM.key&&(CM.D||CM.busy||CM.err))return;
+ CM.key=k;CM.tok++;CM.D=CM.X=CM.near=CM.first=null;CM.err='';CM.corpus='';CM.more={};CM.pt=null;CM.busy=false;cmForm();cmRun()}
+function cmForm(){[['#cmA',S.q],['#cmB',CM.b]].forEach(([s,v])=>{const el=$(s);el.value=v;el.dir=v?dirOf(v):'auto'});
+ $('#cmEx').innerHTML='<span>Try</span>'+CMEX.map((p,i)=>`<button type="button" data-cm="ex:${i}" aria-pressed="${p[0]===S.q&&p[1]===CM.b}">${p.map(t=>`<bdi lang="${HEB.test(t)?'he':'en'}">${t}</bdi>`).join(' and ')}</button>`).join('');}
+async function cmRun(){const tok=CM.tok,live=()=>tok===CM.tok,a=S.q,b=CM.b,bad=cmBad(a,b),w=$('#cmWait');$('#cmOut').hidden=true;$('#cmMsg').textContent=bad==='none'?'':bad;
+ w.innerHTML=bad==='none'?`<p class="muted">Type a second word to see it side by side with ${cmW(a)}, or try an example.</p>`:'';if(bad)return;
+ CM.busy=true;w.innerHTML=`<div class="uload"><span class="uspin"></span><span><b>Comparing ${cmW(a)} and ${cmW(b)}…</b><small>A handful of searches, usually a few seconds</small></span><i class="uprog"></i></div>`;
+ try{const[A,B,P]=await Promise.all([cmWord(a),cmWord(b),cmBoth(a,b),loadWords(),loadCat().catch(()=>null)]);if(!live())return;CM.busy=false;
+  if(!A.n||!B.n){CM.err='none';w.innerHTML=`<p>No results for ${[A,B].filter(x=>!x.n).map(x=>cmW(x.q)).join(' or ')}${S.filters.length?' in the places you are searching':''}. Try another spelling.</p>`;return}
+  CM.D={A,B,P};w.innerHTML='';$('#cmOut').hidden=false;cmDraw();cmWatch();track('compare',{lang:HEB.test(a)?'he':'other'})}
+ catch(e){if(!live())return;CM.busy=false;CM.err=netErr(e);w.innerHTML=`<div class="errbox"><span>${esc(CM.err)}</span><button type="button" class="btn" data-cm="retry:">Try again</button></div>`}}
+
+/* values: plain count, share of the word's own results, or per 100,000 surviving words */
+const cmLi=()=>HEB.test(S.q)?0:1;
+const cmVal=(n,tot,words,min)=>CM.by==='n'?n:CM.by==='s'?n/tot*100:words>=min?n/words*1e5:null;
+const cmFmt=v=>v==null?'–':CM.by==='n'?cmN(v):CM.by==='s'?(v>=10?Math.round(v):v>=.1||!v?+v.toFixed(1):'<0.1')+'%':v?rateFmt(v):'0';
+const cmTimes=r=>r>=9.95?cmN(Math.round(r)):r.toFixed(1);
+function cmLead(x,y){const a=cmW(cmA()),b=cmW(CM.b);if(!x&&!y)return'';if(!y)return`only ${a}`;if(!x)return`only ${b}`;const r=x>y?x/y:y/x;return r<1.1?'about even':`${cmTimes(r)}× more ${x>y?a:b}`}
+const cmPc=x=>x>=.1?Math.round(x*100)+'%':x>=.001?(x*100).toFixed(1)+'%':x?'under 0.1%':'0%';
+const cmEra=()=>CM.tg==='e';
+const cmPer=k=>cmEra()?ERAS[k].n:centLabel(k).replace(' c.',' century');
+const cmBookN=p=>p.split('/').pop();
+/* words that survive in a corpus, or in the parts of it being searched */
+function cmCorpWords(c,li){if(!WORDS.c)return 0;const fl=S.filters.filter(f=>f.split('/')[0]===c);const g=p=>((WORDS.c[p]||WORDS.b[cmBookN(p)]||[])[li])||0;return S.filters.length&&!fl.includes(c)?fl.reduce((s,f)=>s+g(f),0):g(c)}
+function cmData(){const{A,B}=CM.D,li=cmLi(),co=new Map(),books=[],per=new Map();
+ new Set([...A.bk.keys(),...B.bk.keys()]).forEach(p=>{const a=A.bk.get(p)||0,b=B.bk.get(p)||0,c=p.split('/')[0],t=cmBookN(p);books.push({p,t,c,a,b,w:WORDS.b?((WORDS.b[t]||[])[li])||0:0});
+  const x=co.get(c)||{c,a:0,b:0,w:cmCorpWords(c,li)};x.a+=a;x.b+=b;co.set(c,x)});
+ [[A,'a'],[B,'b']].forEach(([o,k])=>o.years.forEach(y=>{const v=validYear(y.key);if(v==null)return;const q=cmEra()?eraIdx(v):centKey(v),x=per.get(q)||{a:0,b:0,w:0};x[k]+=y.doc_count;per.set(q,x)}));
+ let share=0;if(WORDS.b&&CAT.b){const pw=periodWords(cmEra());share=pw.share;per.forEach((x,k)=>{x.w=pw.get(k)||0})}
+ [...co.values(),...books].forEach(x=>{x.va=cmVal(x.a,A.n,x.w,RT_MIN);x.vb=cmVal(x.b,B.n,x.w,RT_MIN)});
+ per.forEach(x=>{x.va=cmVal(x.a,A.n,x.w,RT_TMIN);x.vb=cmVal(x.b,B.n,x.w,RT_TMIN)});
+ return{co:[...co.values()].sort((x,y)=>y.a+y.b-x.a-x.b),books,per,share}}
+
+function cmDraw(){if(!CM.D)return;const{A,B,P}=CM.D;
+ if(CM.by==='r'&&!(WORDS.b&&CAT.b)){CM.by='n';$('#cmMsg').textContent='Couldn’t load the word counts, so this shows plain results. Try the switch again in a moment.'}
+ const X=CM.X=cmData();
+ ['by','tg'].forEach(k=>document.querySelectorAll(`#cmBox [data-cm^="${k}:"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.cm===k+':'+CM[k])));
+ document.querySelectorAll('#cmBox .cmkey').forEach(e=>{e.innerHTML=[[A.q,'a'],[B.q,'b']].map(([t,k])=>`<span><i class="cmdot" style="--w:var(--w${k})"></i>${cmW(t)}</span>`).join('')});
+ CM.rows=[A.first,B.first];
+ $('#cmTot').innerHTML=[[A,'a'],[B,'b']].map(([o,k],i)=>`<div><span class="cmh"><i class="cmdot" style="--w:var(--w${k})"></i>${cmW(o.q)}</span><b class="cmn">${cmN(o.n)}</b>result${o.n===1?'':'s'} in ${cmN(o.bk.size)} book${o.bk.size===1?'':'s'}${o.first?`<br>Earliest: <button type="button" class="cl" data-cm="open:${i}">${esc(o.first.ref)}</button>`:''}</div>`).join('')+(P?`<div><span class="cmh"><i class="cmdot ab"></i>Both together</span><b class="cmn">${cmN(P.n)}</b>result${P.n===1?' has':'s have'} both words: ${cmPc(P.n/A.n)} of ${cmW(A.q)} and ${cmPc(P.n/B.n)} of ${cmW(B.q)}</div>`:'');
+ const li=cmLi(),forms=o=>o.forms.filter(x=>x!==o.q&&!x.endsWith(parseQ(o.q).text)).slice(0,3);
+ let h={n:'Plain counts. A word that is common everywhere will look bigger on every card.',s:'Each word’s bars add up to 100%, so you see where each word is at home, even if one is far more common.',r:`Results for every 100,000 ${li?'English':'Hebrew and Aramaic'} words that survive, so big corpora and later centuries don’t tower just for their size.`}[CM.by];
+ if(A.lemma){const p=[A,B].map(o=>[o,cmOne(o.q)?forms(o):[]]).filter(x=>x[1].length);h+=' Prefixes, vowels and related forms count too'+(p.length?': '+p.map(([o,l])=>`${cmW(o.q)} also finds ${l.map(x=>`<bdi lang="he">${esc(x)}</bdi>`).join(', ')}`).join('; '):'')+'.'}
+ if(S.filters.length)h+=` Searching only in ${esc(S.filters.map(cmBookN).join(', '))}.`;
+ if(S.cent!==null)h+=' The century you picked isn’t used here; Compare always shows every period.';
+ $('#cmHow').innerHTML=h;
+ cmTimeD();cmCorpD();cmBookD();cmNearD();cmFirstD();cmMeetD();cmSum()}
+
+/* the What stands out box: plain sentences, each linking to its card; it doesn't change with Count by */
+function cmSum(){const{A,B,P}=CM.D,{co,per}=CM.X,a=cmW(A.q),z=cmW(B.q),R=[],go=(id,t)=>` <button type="button" class="solink" data-cm="go:${id}">${t}</button>`,ln=(h,id,t)=>`<li>${h}${go(id,t)}</li>`,add=(h,...l)=>{l=l.filter(Boolean);if(l.length)R.push([h,l])};
+ const up=A.n>=B.n,r=up?A.n/B.n:B.n/A.n;
+ add('How often',ln(r<1.1?`${a} and ${z} are about equally common, with ${cmN(A.n)} and ${cmN(B.n)} results.`:`${up?a:z} turns up <b>${cmTimes(r)} times</b> as often as ${up?z:a}, with ${cmN(Math.max(A.n,B.n))} results to ${cmN(Math.min(A.n,B.n))}.`,'cmTot','Totals'));
+ const pn=k=>cmEra()?`the ${soB(ERAS[k].n)} period`:`the ${soB(cmPer(k).replace(' CE',''))}`;
+ const top=v=>{const l=[...per].map(([k,x])=>[k,v(x)]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]);return l.length&&(!l[1]||l[0][1]>l[1][1])?l[0]:null};
+ const two=(p,q,same,diff)=>p&&q?p[0]===q[0]?same(pn(p[0])):diff(pn(p[0]),pn(q[0])):'';
+ const cnt=c=>x=>x[c]>=CM_FEW?x[c]:0,rate=c=>x=>x[c]>=CM_FEW&&x.w>=RT_TMIN?x[c]/x.w:0;
+ const t1=two(top(cnt('a')),top(cnt('b')),p=>`Both words have the most results in ${p}.`,(p,q)=>`${a} has the most results in ${p}, ${z} in ${q}.`);
+ const t2=S.filters.length?'':two(top(rate('a')),top(rate('b')),p=>`Allowing for how much text survives, both stand out most in ${p}.`,(p,q)=>`Allowing for how much text survives, ${a} stands out most in ${p} and ${z} in ${q}.`);
+ add('When',t1&&ln(t1,'cmTime','Timeline'),t2&&ln(t2,'cmTime:r','Per 100,000 words'));
+ if(co.length>1){const mx=c=>[...co].sort((x,y)=>y[c]-x[c])[0],ma=mx('a'),mb=mx('b'),rel=x=>Math.log(((x.a+3)/A.n)/((x.b+3)/B.n)),big=co.filter(x=>x.a+x.b>=Math.max(20,(A.n+B.n)*.005)).sort((x,y)=>rel(y)-rel(x)),ca=big[0],cb=big[big.length-1];
+  add('Where',ln(ma.c===mb.c?`${soB(ma.c)} has the most results for both words.`:`${a} has the most results in ${soB(ma.c)}, ${z} in ${soB(mb.c)}.`,'cmCorp','Corpus'),
+   big.length>1&&rel(ca)>.1&&rel(cb)<-.1&&ln(`Compared with each other, ${a} leans most toward ${soB(ca.c)} and ${z} toward ${soB(cb.c)}.`,'cmCorp','Corpus'))}
+ const N=CM.near;if(N&&N.a){const q=l=>soAnd(l.slice(0,3).map(x=>soB(x.t)));if(N.a.length&&N.b.length)add('Words',ln(`Near ${a} but rarely near ${z} you find ${q(N.a)}. Near ${z} it is ${q(N.b)}.`,'cmNear','Words nearby'))}
+ else if(!(N&&N.err))add('Words',`<li class="wait">Fills in when its chart loads.${go('cmNear','Words nearby')}</li>`);
+ if(P){const l=[...P.bk].sort((x,y)=>y[1]-x[1]);add('Together',ln(P.n?`${cmN(P.n)} result${P.n===1?' has':'s have'} both words, <b>${cmPc(P.n/A.n)}</b> of ${a} and <b>${cmPc(P.n/B.n)}</b> of ${z}.${l[0]&&l[0][1]>1&&(!l[1]||l[0][1]>l[1][1])?` They meet most in ${soB(cmBookN(l[0][0]))}, with ${cmN(l[0][1])}.`:''}`:'No passage has both words.','cmMeet','Where they meet'))}
+ $('#co').innerHTML=R.map(([h,l])=>`<div class="sorow"><h3>${h}</h3><ul>${l.join('')}</ul></div>`).join('')}
+
+function cmTimeD(){const per=CM.X.per,{A,B}=CM.D,ks=[...per.keys()],tl=$('#cmTl');$('#cmTH').textContent=cmEra()?'By era':'By century';
+ const dated=o=>o.years.reduce((s,y)=>s+(validYear(y.key)==null?0:y.doc_count),0),u=Math.max(0,A.n+B.n-dated(A)-dated(B));
+ if(!ks.length){tl.innerHTML='';$('#cmAx').innerHTML='';$('#cmTInfo').textContent='None of these results is in a dated book.';$('#cmTNote').textContent='';return}
+ const lo=Math.min(...ks),hi=Math.max(...ks),all=perRange(ks);let m=0,thin=0;per.forEach(x=>{m=Math.max(m,x.va||0,x.vb||0)});
+ const nice=v=>{const p=10**Math.floor(Math.log10(v));return([1,1.5,2,3,4,5,6,8,10].find(k=>k*p>=v)||10)*p},top=CM.by==='n'?Math.max(2,nice(m||1)):nice(m||1);
+ const ax=v=>CM.by==='n'?(v>=10000?+(v/1000).toFixed(1)+'K':cmN(+v.toFixed(1))):CM.by==='s'?+v.toFixed(2)+'%':cmN(+v.toFixed(2));
+ const bar=(v,n,c)=>!n?`<i style="--w:var(--w${c});height:0"></i>`:v==null?`<i class="thin" style="--w:var(--w${c});height:22%"></i>`:`<i style="--w:var(--w${c});height:${Math.max(1,v/top*100).toFixed(1)}%"></i>`;
+ tl.innerHTML=[1,.5].map(q=>`<span class="cmg" style="bottom:${q*100}%"><small>${ax(top*q)}</small></span>`).join('')+all.map(k=>{const x=per.get(k)||{a:0,b:0,va:0,vb:0};if(CM.by==='r'&&(x.a||x.b)&&x.va==null)thin++;
+  return`<button type="button" data-cm="pt:${k}" class="${CM.pt===k?'on':''}"${x.a||x.b?'':' tabindex="-1"'} aria-label="${esc(`${cmPer(k)}: ${A.q} ${cmFmt(x.va)}, ${B.q} ${cmFmt(x.vb)}`)}">${bar(x.va,x.a,'a')}${bar(x.vb,x.b,'b')}</button>`}).join('');
+ const n=all.length,small=innerWidth<600,step=cmEra()?1:Math.max(1,Math.ceil(n/(small?4:9))),SH=['Bib.','2nd T.','Tann.','Amor.','Geon.','Rish.','Ach.','Mod.'];
+ $('#cmAx').innerHTML=all.map((k,i)=>i%step===(step>>1)?`<span style="left:${((i+.5)/n*100).toFixed(2)}%">${esc(cmEra()?(small?SH[k]:ERAS[k].n):centShort(k))}</span>`:'').join('');
+ $('#cmTNote').textContent=(u?`${cmN(u)} result${u===1?' is in a book':'s are in books'} without a date and ${u===1?'isn’t':'aren’t'} shown.`:'')+(thin?` Hatched columns (${thin}) have under ${cmN(RT_TMIN)} surviving words, too few to compare fairly.`:'')+(CM.by==='r'?` Word counts cover the books Sefaria dates (${Math.round(CM.X.share*100)}% of its words)${S.filters.length?', across the whole library':''}.`:'');
+ cmInfo(CM.pt)}
+function cmInfo(k){const per=CM.X.per,{A,B}=CM.D,a=cmW(A.q),z=cmW(B.q),nm=k=>cmPer(k)+(cmEra()?' period':'');
+ if(k==null||!per.has(k)){if(k!=null){$('#cmTInfo').innerHTML=`<b>${esc(cmPer(k))}:</b> no results for either word`;return}
+  const pk=c=>[...per].filter(e=>e[1][c]).sort((x,y)=>y[1][c]-x[1][c])[0],p=pk('va'),q=pk('vb');
+  $('#cmTInfo').innerHTML=(p&&q?p[0]===q[0]?`Both words peak in the ${esc(nm(p[0]))}. `:`${a} peaks in the ${esc(nm(p[0]))}, ${z} in the ${esc(nm(q[0]))}. `:'')+'Tap or point at a column for its numbers.';return}
+ const x=per.get(k);$('#cmTInfo').innerHTML=x.va==null?`<b>${esc(cmPer(k))}:</b> ${a} ${cmN(x.a)} and ${z} ${cmN(x.b)} results, but too few words survive to compare fairly`:`<b>${esc(cmPer(k))}:</b> ${a} ${cmFmt(x.va)}, ${z} ${cmFmt(x.vb)}${{n:' results',s:' of each word’s results',r:' per 100,000 words'}[CM.by]} · ${cmLead(x.va,x.vb)}`}
+
+const cmBars=(x,y,m,f)=>[[x,'a'],[y,'b']].map(([v,c])=>`<span class="cmr"><i style="--w:var(--w${c});width:${v?Math.max(.6,v/m*100).toFixed(1):0}%"></i><em>${f(v,c)}</em></span>`).join('');
+const cmRow=(x,m,name)=>`<span class="cmt"><b>${esc(name)}</b><small>${cmLead(x.va,x.vb)}</small></span>${cmBars(x.va,x.vb,m,cmFmt)}`;
+const cmMore=(k,n,cap)=>n>7?`<button type="button" class="more" data-cm="more:${k}">${CM.more[k]?'Show fewer':`Show ${n>cap?cap:'all '+n}`}</button>`:'';
+const cmMax=l=>Math.max(1e-9,...l.map(x=>Math.max(x.va||0,x.vb||0)));
+function cmCorpD(){const l=CM.X.co.filter(x=>x.va!=null);if(CM.by==='r')l.sort((x,y)=>y.va+y.vb-x.va-x.vb);const m=cmMax(l);
+ $('#cmCorpL').innerHTML=l.length?l.slice(0,CM.more.c?99:7).map(x=>`<button type="button" class="cmp2${CM.corpus===x.c?' on':''}" data-cm="corp:${esc(x.c)}" aria-pressed="${CM.corpus===x.c}">${cmRow(x,m,x.c)}</button>`).join('')+cmMore('c',l.length,99):'<p class="muted small">None long enough to compare.</p>'}
+/* a link to an ordinary search, opened in a new tab so the comparison stays */
+function cmHref(q,path){const p=new URLSearchParams({q});if(!(S.match==='lemma'&&S.flow==='near'&&+S.slop===10)){p.set('mode','custom');p.set('match',S.match);p.set('flow',S.flow);if(S.flow==='near')p.set('within',S.slop)}const f=path?[path]:S.filters;if(f.length)p.set('in',f.join('|'));return location.pathname+'#'+p}
+const cmTerm=q=>parseQ(q).terms[0];
+function cmBookD(){const{A,B}=CM.D,a=cmW(A.q),z=cmW(B.q),lean=CM.corpus||S.filters.length||A.n+B.n<5000?20:CM_LEAN;
+ $('#cmBs').innerHTML=[['both','Most of both'],['a',`Mostly ${a}`],['b',`Mostly ${z}`]].map(([k,t])=>`<button type="button" data-cm="bs:${k}" aria-pressed="${CM.bs===k}">${t}</button>`).join('');
+ $('#cmBH').textContent='By book'+(CM.corpus?`: ${CM.corpus}`:'');
+ let l=CM.X.books.filter(x=>(!CM.corpus||x.c===CM.corpus)&&x.va!=null);
+ if(CM.bs==='both')l.sort(CM.by==='r'?(x,y)=>Math.min(y.va,y.vb)-Math.min(x.va,x.vb):(x,y)=>y.va+y.vb-x.va-x.vb);
+ else{const s=CM.bs==='a'?1:-1,rel=x=>Math.log(((x.a+3)/A.n)/((x.b+3)/B.n))*s;l=l.filter(x=>x.a+x.b>=lean&&rel(x)>0).sort((x,y)=>rel(y)-rel(x))}
+ const v=l.slice(0,CM.more.b?20:7),m=cmMax(v),one=cmOne(A.q)&&cmOne(B.q);CM.bl=l;
+ $('#cmBNote').innerHTML=(CM.bs==='both'?(CM.by==='r'?`Books of at least ${cmN(RT_MIN)} words where both words are frequent.`:'Books with the most results for the two words.'):`Books that favor ${CM.bs==='a'?a:z} the most, allowing for how common each word is overall. Only books with ${lean} or more results.`)+(one?' Click a book to read its passages.':'');$('#cmBAll').hidden=!CM.corpus;
+ $('#cmBookL').innerHTML=v.length?v.map(x=>{const t=`title="${esc(x.p.split('/').join(' › '))}"`;return one?`<a class="cmp2" ${t} href="${esc(cmHref(cmTerm(A.q)+' OR '+cmTerm(B.q),x.p))}" target="_blank" rel="noopener">${cmRow(x,m,x.t)}</a>`:`<div class="cmp2" ${t}>${cmRow(x,m,x.t)}</div>`}).join('')+cmMore('b',l.length,20):'<p class="muted small">No books here have enough results to compare.</p>'}
+
+/* lazy cards */
+const cmLoad=(t,s)=>`<div class="uload"><span class="uspin"></span><span><b>${t}</b><small>${s}</small></span><i class="uprog"></i></div>`;
+const cmErr=(k,e)=>`<p class="muted small">${esc(e)} <button type="button" class="nclear" data-cm="load:${k}">Try again</button></p>`;
+let cmIO=null;
+function cmWatch(){if(cmIO)cmIO.disconnect();const tok=CM.tok;if(!('IntersectionObserver'in window)){cmNearL();cmFirstL();return}
+ cmIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||tok!==CM.tok||!S.cmp)return;cmIO.unobserve(e.target);if(e.target.id==='cmNear')cmNearL();else cmFirstL()}),{rootMargin:'500px 0px'});
+ cmIO.observe($('#cmNear'));cmIO.observe($('#cmFirst'))}
+/* about 900 results of one word, spread over its corpora in proportion; every result when there are 1,000 or fewer */
+async function cmSample(o,live){
+ if(o.q===S.q&&U.key===useKey()&&U.an&&U.sampleRows)return U.sampleRows;
+ const co=new Map();o.bk.forEach((n,p)=>{const c=p.split('/')[0];co.set(c,(co.get(c)||0)+n)});
+ const picks=[];if(o.n<=1000){for(let s=0;s<o.n;s+=CPAGE)picks.push([S.filters,s,CPAGE])}
+ else{const SZ=50,fl=c=>{const f=S.filters.filter(x=>x.split('/')[0]===c);return f.length?f:[c]},jobs=[...co].map(([c,n])=>[c,Math.min(n,MAXR)]),tot=jobs.reduce((s,x)=>s+x[1],0),used=new Set();
+  for(let t=0;picks.length<18&&t<90;t++){let r=Math.random()*tot,j=jobs[0];for(const x of jobs){if(r<x[1]){j=x;break}r-=x[1]}const s=Math.floor(Math.random()*Math.max(1,j[1]-SZ)/SZ)*SZ,k=j[0]+s;if(used.has(k))continue;used.add(k);picks.push([fl(j[0]),s,SZ])}}
+ const map=new Map();let i=0,fails=0;const w=async()=>{while(i<picks.length&&live()){const[f,s,n]=picks[i++];try{parse(await sw(cmWith(o.q,()=>body(s,n,f,true)))).rows.forEach(r=>merge(map,r))}catch(e){fails++}await sleep(60)}};
+ await Promise.all([w(),w(),w()]);if(live()&&fails>picks.length/3)throw LASTERR||new Error('HTTP 500 from Sefaria');return[...map.values()]}
+async function cmNearL(){if(CM.near&&!CM.near.err)return;const tok=CM.tok,live=()=>tok===CM.tok,{A,B}=CM.D;CM.near={busy:1};cmNearD();
+ try{const an=[];for(const o of[A,B]){let rows=await cmSample(o,live);if(!live())return;if(!HEB.test(o.q)){const en=rows.filter(r=>!r.fam||r.fam==='english');if(en.length>=rows.length/2)rows=en}an.push(cmWith(o.q,()=>analyze(rows)))}
+  const[x,y]=an,drop=new Set([...x.forms.keys(),...y.forms.keys(),A.q,B.q]);[...drop].forEach(f=>{if(f.length>3&&f[0]==='ו')drop.add(f.slice(1))});
+  const all=[];if(x.n&&y.n)new Set([...x.near.keys(),...y.near.keys()]).forEach(t=>{const p=x.near.get(t)||0,q=y.near.get(t)||0;if(p+q<3||drop.has(t)||CMSKIP.has(t))return;all.push({t,na:p,nb:q,a:p/x.n*100,b:q/y.n*100})});
+  CM.near={na:x.n,nb:y.n,all,a:all.filter(v=>v.a>=1&&v.na>=3&&v.a>=2*v.b).sort((p,q)=>(q.a-q.b)-(p.a-p.b)),b:all.filter(v=>v.b>=1&&v.nb>=3&&v.b>=2*v.a).sort((p,q)=>(q.b-q.a)-(p.b-p.a)),both:all.filter(v=>v.na>=3&&v.nb>=3&&v.a<2*v.b&&v.b<2*v.a).sort((p,q)=>Math.min(q.a,q.b)-Math.min(p.a,p.b))}}
+ catch(e){if(!live())return;CM.near={err:netErr(e)}}
+ cmNearD();cmSum()}
+function cmNearD(){const N=CM.near,box=$('#cmNearL'),{A,B}=CM.D;$('#cmNNote').textContent='';box.className='';
+ if(!N||N.busy){box.innerHTML=N?cmLoad('Reading a sample of passages…','About 40 small requests, usually under 20 seconds'):'<p class="muted small">Starts when you scroll here.</p>';return}
+ if(N.err){box.innerHTML=cmErr('near',N.err);return}
+ const every=o=>o.n<=1000;$('#cmNNote').textContent=`Words within five of each word, by the share of its passages that have them. From ${cmN(N.na)} and ${cmN(N.nb)} passages${every(A)&&every(B)?'':every(A)||every(B)?', part of them a sample':' sampled'}, so small differences may be chance.`;
+ const v=[N.a,N.both,N.b].flatMap(l=>l.slice(0,7)),m=Math.max(1e-9,...v.map(x=>Math.max(x.a,x.b))),p=x=>x>=.05?x.toFixed(1)+'%':x?'<0.1%':'0%';
+ const col=(h,l)=>`<div><h4>${h}</h4>${l.slice(0,7).map(x=>`<div class="cmnw"><b lang="${HEB.test(x.t)?'he':'en'}"><bdi>${esc(x.t)}</bdi></b><span>${cmBars(x.a,x.b,m,p)}</span></div>`).join('')||'<p class="muted small">None stand out.</p>'}</div>`;
+ box.className='cmnear';box.innerHTML=col(`Mostly near ${cmW(A.q)}`,N.a)+col('Near both',N.both)+col(`Mostly near ${cmW(B.q)}`,N.b)}
+/* the oldest dated result in each corpus; the eight corpora with the most results first, the rest on request */
+async function cmFirstL(rest){const F0=CM.first;if(F0&&!F0.err&&!rest||F0&&F0.busy)return;const tok=CM.tok,live=()=>tok===CM.tok,{A,B}=CM.D,cs=CM.X.co.map(x=>x.c),got=F0&&F0.rows||new Map(),want=cs.filter((c,i)=>(rest||i<CM_CORP)&&!got.has(c));
+ CM.first={busy:1,rows:got};cmFirstD();
+ const jobs=want.flatMap(c=>[['a',A,c],['b',B,c]]).filter(([,o,c])=>[...o.bk.keys()].some(p=>p.split('/')[0]===c)),out=new Map(want.map(c=>[c,{c,a:null,b:null}]));let i=0,fail=null;
+ const w=async()=>{while(i<jobs.length&&live()&&!fail){const[k,o,c]=jobs[i++],f=S.filters.filter(x=>x.split('/')[0]===c);try{const d=parse(await sw(cmWith(o.q,()=>{const b=body(0,1,f.length?f:[c],'date');b.aggs=[];return b})));const r=d.rows[0];if(r&&validYear(r.date)!=null)out.get(c)[k]=r}catch(e){fail=e}}};
+ await Promise.all([w(),w(),w()]);if(!live())return;
+ if(fail){CM.first={err:netErr(fail),rows:got,rest}}else{out.forEach((v,c)=>got.set(c,v));CM.first={rows:got,all:got.size>=cs.length}}
+ cmFirstD()}
+const cmYr=r=>r?validYear(r.date):null;
+function cmFirstRows(){const mn=x=>Math.min(cmYr(x.a)??1e9,cmYr(x.b)??1e9);return[...CM.first.rows.values()].filter(x=>x.a||x.b).sort((x,y)=>mn(x)-mn(y))}
+function cmFirstSay(x,y,s,a,z){const l=[];if(x)l.push(`${a} comes first in ${x}`);if(y)l.push(`${z} ${x?'':'comes first '}in ${y}`);return l.length?l.join(', ')+(s?`, and ${s} ${s===1?'has':'have'} the same date for both`:'')+'.':'Both words have the same date in each.'}
+function cmFirstD(){const F=CM.first,box=$('#cmFirstL'),{A,B}=CM.D,a=cmW(A.q),z=cmW(B.q);$('#cmFNote').textContent='';
+ if(!F||F.busy&&!F.rows.size){box.innerHTML=F?cmLoad('Finding the earliest results…','One small request for each corpus and word'):'<p class="muted small">Starts when you scroll here.</p>';return}
+ if(F.err&&!F.rows.size){box.innerHTML=cmErr('first',F.err);return}
+ const R=cmFirstRows();CM.rows.length=2;if(!R.length){box.innerHTML='<p class="muted small">No dated results.</p>';return}
+ const c=f=>R.filter(x=>x.a&&x.b&&f(cmYr(x.a)-cmYr(x.b))).length,n=CM.X.co.length;
+ $('#cmFNote').innerHTML=`The oldest dated result in ${F.all||n<=CM_CORP?'each corpus':`the ${CM_CORP} corpora with the most results`}. ${cmFirstSay(c(d=>d<0),c(d=>d>0),c(d=>d===0),a,z)} Dates are when Sefaria says each book was written.`;
+ const cell=(r,k,o,t)=>`<div class="cmfc" style="--w:var(--w${k})">${r?`<span><i class="cmdot"></i><button type="button" class="cl" data-cm="open:${CM.rows.push(r)-1}">${esc(r.ref)}</button> <small>${esc(yLabel(cmYr(r)))}${o&&cmYr(r)<cmYr(o)?' · earlier':''}</small></span>${r.frag?`<p class="fsnip" dir="${dirOf(r.frag)}">${fragHtml(r.frag)}</p>`:''}`:`<small>No dated result for ${t}</small>`}</div>`;
+ const open=CM.more.f;box.innerHTML=R.slice(0,open?99:7).map(x=>`<div class="cmfr"><b>${esc(x.c)}</b>${cell(x.a,'a',x.b,a)}${cell(x.b,'b',x.a,z)}</div>`).join('')+(F.err?cmErr('first',F.err):F.busy?'<p class="muted small">Loading the other corpora…</p>':n>7||R.length>7?`<button type="button" class="more" data-cm="more:f">${open?'Show fewer':`Show ${n>R.length&&!F.all?'every corpus':'all '+R.length}`}</button>`:'')}
+function cmMeetD(){const{A,B,P}=CM.D,card=$('#cmMeet');card.hidden=!P;if(!P)return;const a=cmW(A.q),z=cmW(B.q),both=cmTerm(A.q)+' AND '+cmTerm(B.q),oa=Math.max(0,A.n-P.n),ob=Math.max(0,B.n-P.n),l=[...P.bk].sort((x,y)=>y[1]-x[1]).slice(0,7),seg=(v,c)=>v?`<i class="${c==='x'?'both':''}" style="flex:${v} 1 0;--w:var(--w${c})"></i>`:'';
+ $('#cmMeetL').innerHTML=P.n?`<div><div class="cm3" role="img" aria-label="${esc(`${cmN(oa)} results with only ${A.q}, ${cmN(P.n)} with both, ${cmN(ob)} with only ${B.q}`)}">${seg(oa,'a')}${seg(P.n,'x')}${seg(ob,'b')}</div><div class="cmkeyx"><span><i class="cmdot" style="--w:var(--wa)"></i>Only ${a} ${cmN(oa)}</span><span><i class="cmdot ab"></i>Both ${cmN(P.n)}</span><span><i class="cmdot" style="--w:var(--wb)"></i>Only ${z} ${cmN(ob)}</span></div><p>${A.n<B.n?`${cmPc(P.n/A.n)} of the results for ${a} also have ${z}`:`${cmPc(P.n/B.n)} of the results for ${z} also have ${a}`} in the same passage.</p><a class="btn" href="${esc(cmHref(both))}" target="_blank" rel="noopener">Read the passages with both</a></div><div><h4>Books where they meet most</h4>${l.map(([p,v])=>`<a class="bar" href="${esc(cmHref(both,p))}" target="_blank" rel="noopener" title="${esc(p.split('/').join(' › '))}"><span>${esc(cmBookN(p))}</span><i style="width:${Math.max(3,v/l[0][1]*100).toFixed(1)}%"></i><em>${cmN(v)}</em></a>`).join('')}</div>`:'<p>No passage has both words.</p>'}
+
+/* exports: the same menus as every other card */
+function cmCsv(what){if(!CM.D||!CM.X)return null;const{A,B,P}=CM.D,X=CM.X,rt=(n,w,min)=>w>=min?+(n/w*1e5).toFixed(2):'',hd=[`Results for ${A.q}`,`Results for ${B.q}`,'Words in Sefaria',`${A.q} per 100,000 words`,`${B.q} per 100,000 words`],v=(x,min)=>[x.a,x.b,x.w||'',rt(x.a,x.w,min),rt(x.b,x.w,min)];
+ if(what==='time')return[[cmEra()?'Era':'Century',...hd],...perRange([...X.per.keys()]).map(k=>[cmPer(k),...v(X.per.get(k)||{a:0,b:0,w:0},RT_TMIN)])];
+ if(what==='corp')return[['Corpus',...hd],...X.co.map(x=>[x.c,...v(x,RT_MIN)])];
+ if(what==='book')return[['Book','Category path',...hd],...[...X.books].sort((x,y)=>y.a+y.b-x.a-x.b).map(x=>[x.t,x.p,...v(x,RT_MIN)])];
+ if(what==='meet')return P&&[['Book','Category path','Results with both words'],...[...P.bk].sort((x,y)=>y[1]-x[1]).map(([p,n])=>[cmBookN(p),p,n])];
+ if(what==='near'){const N=CM.near;return N&&N.all?[['Word',`Passages near ${A.q}`,`Share of ${cmN(N.na)} passages (%)`,`Passages near ${B.q}`,`Share of ${cmN(N.nb)} passages (%)`],...[...N.all].sort((x,y)=>y.a+y.b-x.a-x.b).map(x=>[x.t,x.na,+x.a.toFixed(2),x.nb,+x.b.toFixed(2)])]:null}
+ const F=CM.first;return F&&F.rows.size?[['Corpus',`Earliest ${A.q}`,'Year','Text',`Earliest ${B.q}`,'Year','Text'],...cmFirstRows().map(x=>[x.c,...[x.a,x.b].flatMap(r=>r?[r.ref,cmYr(r),plain(r.frag)]:['','',''])])]:null}
+
+function cmSet(a,b){const fix=t=>{t=t.trim();return HEB.test(t)?t.normalize('NFC'):t};a=fix(a);b=fix(b);const bad=cmBad(a,b);
+ if(bad){$('#cmMsg').textContent=bad==='none'?'Type a second word to compare with.':bad;$(bad==='none'?'#cmB':'#cmA').focus();return}
+ $('#cmMsg').textContent='';CM.b=b;S.cmp=true;
+ if(a!==S.q||S.err){$('#q').value=a;$('#q').dir=dirOf(a);S.vis=false;S.goRes=false;cmForm();$('#cmOut').hidden=true;$('#cmWait').innerHTML=cmLoad('Searching…','');search(0,true);return}
+ try{history.replaceState(null,'',shareHash())}catch(e){}cmSync()}
+$('#cmPick').addEventListener('submit',e=>{e.preventDefault();cmSet($('#cmA').value,$('#cmB').value)});
+['#cmA','#cmB'].forEach(s=>$(s).addEventListener('input',e=>{e.target.dir=e.target.value?dirOf(e.target.value):'auto'}));
+$('#cmBox').addEventListener('click',e=>{const t=e.target.closest('[data-cm]');if(!t)return;const i=t.dataset.cm.indexOf(':'),k=t.dataset.cm.slice(0,i),v=t.dataset.cm.slice(i+1);
+ if(k==='ex')return cmSet(...CMEX[+v]);
+ if(k==='retry'){CM.key='';return cmSync()}
+ if(!CM.D)return;
+ if(k==='by'||k==='tg'){CM[k]=v;if(k==='tg')CM.pt=null;$('#cmMsg').textContent='';track('compare-view',{[k]:v});if(v==='r'&&!(WORDS.b&&CAT.b)){Promise.all([loadWords(),loadCat().catch(()=>null)]).then(()=>cmDraw());return}return cmDraw()}
+ if(k==='pt'){CM.pt=CM.pt===+v?null:+v;document.querySelectorAll('#cmTl button').forEach(b=>b.classList.toggle('on',b.dataset.cm==='pt:'+CM.pt));return cmInfo(CM.pt)}
+ if(k==='corp'){CM.corpus=CM.corpus===v?'':v;CM.more.b=false;cmCorpD();return cmBookD()}
+ if(k==='bs'){CM.bs=v;CM.more.b=false;return cmBookD()}
+ if(k==='more'){CM.more[v]=!CM.more[v];if(v==='c')return cmCorpD();if(v==='b')return cmBookD();if(CM.more.f&&CM.first&&!CM.first.all)return cmFirstL(true);return cmFirstD()}
+ if(k==='load')return v==='near'?cmNearL():cmFirstL(CM.first&&CM.first.rest);
+ if(k==='open'){const r=CM.rows[+v];if(r)openRef(r);return}
+ if(k==='go'){const[id,r]=v.split(':');if(r&&CM.by!=='r'){CM.by='r';cmDraw()}const c=$('#'+id);c.scrollIntoView({block:'start',behavior:soMove()});c.classList.remove('hflash');void c.offsetWidth;c.classList.add('hflash')}});
+$('#cmTl').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b&&CM.X&&e.pointerType==='mouse')cmInfo(+b.dataset.cm.slice(3))});
+$('#cmTl').addEventListener('focusin',e=>{const b=e.target.closest('button');if(b&&CM.X)cmInfo(+b.dataset.cm.slice(3))});
+$('#cmTl').addEventListener('pointerleave',()=>{if(CM.X)cmInfo(CM.pt)});
+{let t,w=innerWidth;addEventListener('resize',()=>{if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(()=>{if(S.cmp&&CM.X)cmTimeD()},200)})}
 addFolds();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;const id=b.dataset.fold,card=$('#'+id);
  if(FOLD.has(id))FOLD.delete(id);else FOLD.add(id);store.set('fold',[...FOLD]);syncFold(card);track('chart-fold',{chart:TR_CARDS[id]||id,hidden:FOLD.has(id)});if(FOLD.has(id)){syncHid();const hb=$('#hidBar [data-unhide="'+id+'"]');if(hb)hb.focus({preventScroll:true})}
@@ -3357,7 +3744,7 @@ function trDrain(){try{while(trQ.length&&window.umami&&typeof umami.track==='fun
 (function loadUmami(){if(!UMAMI.id||location.hostname!==UMAMI.host||trOff())return;trOn=true;const s=document.createElement('script');s.defer=true;s.onload=()=>setTimeout(trDrain,300);s.src=UMAMI.src;s.dataset.websiteId=UMAMI.id;s.dataset.domains=UMAMI.host;s.dataset.excludeHash='true';s.dataset.excludeSearch='true';s.dataset.doNotTrack='true';document.head.append(s)})();
 function trSearch(){const key=S.q+'|'+(S.vis?'visual':'textual');if(key===TR.lastSearch)return;trFlush();TR.lastSearch=key;TR.sent.clear();
  track('search',{mode:S.vis?'visual':'textual',query:S.q.slice(0,60),language:HEB.test(S.q)?'hebrew':/[a-z]/i.test(S.q)?'latin':'other'})}
-const TR_CARDS={parCard:'torah-portions',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',relCard:'relative-usage',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
+const TR_CARDS={cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',relCard:'relative-usage',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
 function trFlush(){const now=performance.now();TR.cards.forEach((c,id)=>{if(c.since!=null){c.ms+=now-c.since;c.since=document.visibilityState==='visible'&&c.on?now:null}
   if(c.ms>=5000&&!TR.sent.has(id)){TR.sent.add(id);track('chart-view',{chart:TR_CARDS[id],seconds:Math.round(c.ms/1000)})}c.ms=0})}
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const now=performance.now();es.forEach(e=>{const id=e.target.id,c=TR.cards.get(id)||{ms:0,since:null,on:false};c.on=e.isIntersecting&&e.intersectionRatio>=0.5;
@@ -3386,18 +3773,18 @@ document.addEventListener('click',e=>{
  const ss=e.target.closest('[data-sbs]');if(ss){S.sbs=ss.dataset.sbs;drawSB();return}
  if(e.target.closest('[data-sbretry]')){if(S.sb)S.sb.err='x';S.sb=null;loadSB()}});
 $('#optBtn').addEventListener('click',()=>{const o=$('#opts');o.hidden=!o.hidden;$('#optBtn').setAttribute('aria-expanded',String(!o.hidden))});
-$('#qform').addEventListener('submit',e=>{e.preventDefault();S.vis=false;S.goRes=true;search(0,true)});
+$('#qform').addEventListener('submit',e=>{e.preventDefault();S.vis=false;S.cmp=false;S.goRes=true;search(0,true)});
 document.addEventListener('submit',e=>{if(e.target.id!=='gemForm')return;e.preventDefault();GEM.typed=$('#gemIn').value.trim();drawGem()});
 $('#exs').addEventListener('click',e=>{const b=e.target.closest('[data-exq]');if(!b)return;const q=b.dataset.exq;$('#q').value=q;$('#q').dir=dirOf(q);
  if(S.filters.length||S.cent!==null){S.filters=[];store.set('filters',S.filters);S.cent=null;store.set('cent',null);rScope();chips()}
  if(S.mode!=='tolerant'||S.rank!=='date'){setMode('tolerant');S.mode='tolerant';store.set('mode',S.mode);S.rank='date';store.set('rank2',S.rank);syncOpts()}
- EX.want=q;track('example',{q});S.vis=true;S.tf='all';C.note='';S.goRes=true;search(0,true)});
+ EX.want=q;track('example',{q});S.vis=true;S.cmp=false;S.tf='all';C.note='';S.goRes=true;search(0,true)});
 /* examples were saved with the standard settings, which they switch back to (as a shared link does); their files load quietly once the home screen is idle, unless the visitor's browser asks to save data */
 (()=>{const go=()=>{if(!document.body.classList.contains('landing'))return;let i=0;const ks=Object.keys(EXS),next=()=>{if(i<ks.length)exPack(ks[i++]).then(()=>setTimeout(next,150))};next()};
  if(navigator.connection&&navigator.connection.saveData)return;addEventListener('load',()=>setTimeout(()=>('requestIdleCallback'in window)?requestIdleCallback(go,{timeout:4000}):go(),1500),{once:true})})();
 $('#exs').addEventListener('pointerover',e=>{const b=e.target.closest('[data-exq]');if(b)exPack(b.dataset.exq)});
 $('#exs').addEventListener('focusin',e=>{const b=e.target.closest('[data-exq]');if(b)exPack(b.dataset.exq)});
-$('#goVis').addEventListener('click',()=>{const typed=!!$('#q').value.trim();if(!typed&&!S.q){$('#q').focus();return}S.vis=true;S.tf='all';C.note='';S.goRes=true;search(0,typed)});
+$('#goVis').addEventListener('click',()=>{const typed=!!$('#q').value.trim();if(!typed&&!S.q){$('#q').focus();return}S.vis=true;S.cmp=false;S.tf='all';C.note='';S.goRes=true;search(0,typed)});
 $('#q').addEventListener('input',e=>{e.target.dir=HEB.test(e.target.value)?'rtl':'ltr'});
 const radios=(name,key)=>{document.querySelectorAll(`input[name=${name}]`).forEach(x=>{x.addEventListener('change',()=>{S[key]=x.value;store.set(key,x.value);modeHint();if(S.q)search(0,true)})})};
 radios('match','match');radios('flow','flow');syncOpts();
@@ -3454,7 +3841,7 @@ function setCent(k){S.cent=S.cent===k?null:k;S.cpage=0;S.centRows=null;S.centBus
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.classList.contains('zero'))return;setCent(b.dataset.c==='u'?'u':+b.dataset.c)});
 $('#npick').addEventListener('change',e=>{const v=e.target.value;if(!v)return;if(e.target.id==='pkT')setCent(v==='u'?'u':+v);else toggleFilter(v);e.target.value=''});
 $('#tlBtn').addEventListener('click',lookupDates);
-$('#charts').addEventListener('click',e=>{const sa=e.target.closest('#sun [data-sa]');if(sa){const x=U.sunArcs[+sa.dataset.sa];if(x){U.sunSel=x.nd.path;if(x.nd.kids.size&&x.d>1||x.nd.kids.size&&x.d===1){U.sunRoot=x.nd.path}drawSun()}return}if(e.target.closest('#sun [data-sup]')){const T=U.sunT&&U.sunT.root,nd=T&&sunFind(T,U.sunRoot);U.sunSel=U.sunRoot||'';U.sunRoot=nd&&nd.par?nd.par.path:'';drawSun();return}const sr=e.target.closest('[data-sunr]');if(sr){RATE.sun=sr.dataset.sunr;store.set('sunr',RATE.sun);track('rings-size',{by:RATE.sun});drawSun();return}const rb=e.target.closest('[data-rt]');if(rb){S.rt=rb.dataset.rt;store.set('tmv',S.rt);pickView('tm',S.rt);track('corpus-view',{view:S.rt});drawTreemap();return}const rm=e.target.closest('[data-rmore]');if(rm){S.more[rm.dataset.rmore]=!S.more[rm.dataset.rmore];drawRate();return}const m=e.target.closest('[data-more]');if(m){S.more[m.dataset.more]=!S.more[m.dataset.more];renderDist();return}const b=e.target.closest('[data-path]');if(b)toggleFilter(b.dataset.path)});
+$('#charts').addEventListener('click',e=>{if(!e.target.closest('#tlBox,#tmBox,#dcC,#dcB'))return;const sa=e.target.closest('#sun [data-sa]');if(sa){const x=U.sunArcs[+sa.dataset.sa];if(x){U.sunSel=x.nd.path;if(x.nd.kids.size&&x.d>1||x.nd.kids.size&&x.d===1){U.sunRoot=x.nd.path}drawSun()}return}if(e.target.closest('#sun [data-sup]')){const T=U.sunT&&U.sunT.root,nd=T&&sunFind(T,U.sunRoot);U.sunSel=U.sunRoot||'';U.sunRoot=nd&&nd.par?nd.par.path:'';drawSun();return}const sr=e.target.closest('[data-sunr]');if(sr){RATE.sun=sr.dataset.sunr;store.set('sunr',RATE.sun);track('rings-size',{by:RATE.sun});drawSun();return}const rb=e.target.closest('[data-rt]');if(rb){S.rt=rb.dataset.rt;store.set('tmv',S.rt);pickView('tm',S.rt);track('corpus-view',{view:S.rt});drawTreemap();return}const rm=e.target.closest('[data-rmore]');if(rm){S.more[rm.dataset.rmore]=!S.more[rm.dataset.rmore];drawRate();return}const m=e.target.closest('[data-more]');if(m){S.more[m.dataset.more]=!S.more[m.dataset.more];renderDist();return}const b=e.target.closest('[data-path]');if(b)toggleFilter(b.dataset.path)});
 $('#narrow').addEventListener('click',e=>{
  const x=e.target.closest('[data-nx]'),c=e.target.closest('[data-nc]'),all=e.target.closest('[data-nall]');
  if(x){S.filters.splice(+x.dataset.nx,1);store.set('filters',S.filters);chips();search(0)}
@@ -3687,15 +4074,17 @@ $('#arcZ').addEventListener('click',e=>{const b=e.target.closest('[data-az]');if
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lens]');if(!b)return;LENS.on=!LENS.on;store.set('lens',LENS.on);lensSync();arcUnwarp();clUnwarp()});
 lensSync();FINE.addEventListener&&FINE.addEventListener('change',()=>{lensSync();arcZbar()});
 function setTab(vis){
- if(!!S.vis===vis||!S.q)return;S.vis=vis;C.ready=false;if(vis){S.tf='all';C.note=''}
+ if(!S.q||!S.cmp&&!!S.vis===vis)return;S.cmp=false;S.vis=vis;C.ready=false;if(vis){S.tf='all';C.note=''}
  try{history.replaceState(null,'',shareHash())}catch(e){}
  track('tab',{to:vis?'patterns':'passages'});render();if(vis){visPlan();runUse()}
  const tb=document.querySelector('.rtabs');if(tb.getBoundingClientRect().top<0)tb.scrollIntoView({block:'start'});
 }
 $('#tabP').addEventListener('click',()=>setTab(false));
 $('#tabV').addEventListener('click',()=>setTab(true));
-document.querySelector('.rtabs').addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const v=!S.vis;setTab(v);$(v?'#tabV':'#tabP').focus()});
-$('#runView').addEventListener('click',()=>{S.vis=true;C.ready=false;try{history.replaceState(null,'',shareHash())}catch(e){}render();runUse();$('#lkBox').scrollIntoView({block:'start',behavior:'smooth'})});
+function cmTab(){if(S.cmp||!S.q)return;S.cmp=true;S.vis=false;try{history.replaceState(null,'',shareHash())}catch(e){}track('tab',{to:'compare'});render();if(!CM.b&&matchMedia('(hover:hover)').matches)$('#cmB').focus({preventScroll:true})}
+$('#tabC').addEventListener('click',cmTab);
+document.querySelector('.rtabs').addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const T=['#tabP','#tabV','#tabC'],i=(S.cmp?2:S.vis?1:0)+(e.key==='ArrowRight'?1:2);const n=i%3;if(n===2)cmTab();else setTab(n===1);$(T[n]).focus()});
+$('#runView').addEventListener('click',()=>{S.vis=true;S.cmp=false;C.ready=false;try{history.replaceState(null,'',shareHash())}catch(e){}render();runUse();$('#lkBox').scrollIntoView({block:'start',behavior:'smooth'})});
 $('#runStop').addEventListener('click',()=>{if(C.pipe){S.stop=true;C.stop=true;$('#runMsg').textContent='Stopping…'}});
 $('#mapList').addEventListener('click',async e=>{const o=e.target.closest('[data-mo]'),d=e.target.closest('[data-md]');if(o)openMap(o.dataset.mo);else if(d){await IDB.del('maps',d.dataset.md);renderMaps()}});
 {let t,lastW=innerWidth;window.addEventListener('resize',()=>{if(innerWidth===lastW)return;lastW=innerWidth;clearTimeout(t);t=setTimeout(()=>{if(C.view&&!$('#lkOut').hidden){drawArcs(C.view);drawFlow(C.vp.flowEdges)}if(S.vis&&!$('#useBox').hidden){drawTreemap();drawRel();drawStream();drawBooks();drawClusters()}},200)})}
