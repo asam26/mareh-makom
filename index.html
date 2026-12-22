@@ -1441,13 +1441,13 @@ async function search(page=0,fromInput=false){
   if(req!==S.req)return;
   S.rows=dedupe(d.rows);if(page===0||d.buckets.length)S.buckets=d.buckets;
   if(page===0)S.combo=d.combo||null;
-  if(page===0){S.years=d.years||[];const sum=S.buckets.reduce((a,b)=>a+b.doc_count,0);S.capped=d.capped;S.total=d.capped?Math.max(d.total,sum):d.total;S.cinfo=null}
+  if(page===0){S.okKey=useKey();S.okRows=S.rank==='date'&&d.rows.length?d.rows.slice(0,40):null;S.years=d.years||[];const sum=S.buckets.reduce((a,b)=>a+b.doc_count,0);S.capped=d.capped;S.total=d.capped?Math.max(d.total,sum):d.total;S.cinfo=null}
   busy(false);$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();autoTimeline();
   if(page===0&&S.cent!==null&&S.years.length&&!S.collected)loadCentury(S.cent);
   const exMap=page===0&&exLive()&&!S.filters.length&&S.cent===null&&!S.collected;
   if(exMap&&EX.on.sample&&!C.sample)C.sample=EX.on.sample;
   if(S.vis&&page===0){visPlan();runUse();if(exMap&&EX.on.full&&!C.pipe)runVis().then(exNote)}
-  if(page===0)exNote();
+  if(page===0){exNote();if(exMap)setTimeout(()=>{cmPack();loadWords()},2500)}
   if(go)toRes();
  }catch(e){if(req!==S.req)return;busy(false);if(page===0){S.total=0;S.rows=[];S.buckets=[]}S.err={msg:netErr(e),retry:()=>search(page)};$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();if(go)toRes()}
 }
@@ -3508,12 +3508,12 @@ addEventListener('scroll',soSpy,{passive:true});
    The first word is the main search (S.q) and keeps its settings and Search in places; the second is CM.b.
    One comparison is about five searches (each word and some of its forms, and both words in one passage). Words nearby (18 requests a word) and
    earliest appearances (one per corpus and word) load when their card comes near the screen. */
-const CM={b:'',by:'n',tg:'c',bs:'both',corpus:'',more:{},pt:null,key:'',tok:0,D:null,X:null,err:'',busy:false,near:null,first:null,rows:[],memo:new Map(),sug:new Map()};
+const CM={b:'',by:'n',tg:'c',bs:'both',corpus:'',more:{},pt:null,key:'',tok:0,D:null,X:null,err:'',busy:false,near:null,first:null,rows:[],memo:new Map(),sug:new Map(),smp:new Map(),pk:new Map(),saved:null};
 const CM_LEAN=100,CM_FEW=5,CM_CORP=8;
 /* words too common to say anything, on top of the lists the other cards use */
 const CMSKIP=new Set('like through even only however great way call those אתה אתם עמו עמהם היינו הנה שהם שהן ככל כמש דבר דברי אינו לפי וזה הזה הכל כפי שאין כאן צריך לכן משום כיון עליו עליהם עלינו אליו אלו אלה כאשר ולכן תהיה הרי בין'.split(' '));
 /* suggestions: joining words in the main translation languages, and words that belong to the way texts are cited rather than to what they say */
-const CMAND=new Set('and or nor et ou und oder y'.split(' ')),CMCITE=new Set('חס וזהו והנה שנאמר ואמר ויאמר פי וזה ולכן לפיכך לכך כתיב דכתיב ודאי עצמו היא ביה בהו מהו לומר כלומר יותר מאד צריך נקרא יכול שיש שאין שאינו אינו אינה פירוש פירש רשי דרך ידי לפני לאחר אצל תחת כנגד מפני לשון מלשון מלשונו ענין בענין בחינת בחינה סוד אותו אותה אותם אותן דוקא ממש עצמה הללו ככה כדאיתא איתא קאמר נראה כיון שכל הדבר דברים המקום מקום שני שתי שלשה כאילו כאלו שלו שלה שלהם עליה מהם ממנו ממנה לכם אני אנחנו נא לעשות עשות עשה עושה היות להיות לתת ליתן יהי ושם למינה גומר השיב שהיא דהיינו לזה בלשון ירושלמי בבלי מסכת במסכת פרק הלכות הלכה סימן סעיף דין הדין הראש הרשבא הרמבם רמבם רשי תוספות גמרא משנה מדרש פסוק הפסוק קרא תרגום מדת מידת the ודא איהו איהי אינון דא כד כלל טעם מצד רבינו פרשת יבא ומה ויש וגם ואף ואז שעשה תשא שאר ברא מצות'.split(' ')),
+const CMAND=new Set('and or nor et ou und oder y'.split(' ')),CMCITE=new Set('חס כתבתי האריך ראובן ושמעון שמעון אחרי בארץ ארצות אלוהים מדרגת וזהו והנה שנאמר ואמר ויאמר פי וזה ולכן לפיכך לכך כתיב דכתיב ודאי עצמו היא ביה בהו מהו לומר כלומר יותר מאד צריך נקרא יכול שיש שאין שאינו אינו אינה פירוש פירש רשי דרך ידי לפני לאחר אצל תחת כנגד מפני לשון מלשון מלשונו ענין בענין בחינת בחינה סוד אותו אותה אותם אותן דוקא ממש עצמה הללו ככה כדאיתא איתא קאמר נראה כיון שכל הדבר דברים המקום מקום שני שתי שלשה כאילו כאלו שלו שלה שלהם עליה מהם ממנו ממנה לכם אני אנחנו נא לעשות עשות עשה עושה היות להיות לתת ליתן יהי ושם למינה גומר השיב שהיא דהיינו לזה בלשון ירושלמי בבלי מסכת במסכת פרק הלכות הלכה סימן סעיף דין הדין הראש הרשבא הרמבם רמבם רשי תוספות גמרא משנה מדרש פסוק הפסוק קרא תרגום מדת מידת the ודא איהו איהי אינון דא כד כלל טעם מצד רבינו פרשת יבא ומה ויש וגם ואף ואז שעשה תשא שאר ברא מצות'.split(' ')),
  CMFILL=new Set('les des une que qui est dans pour par sur pas son ses aux plus avec comme tout cette ces cest dit mais mon car selon quil ils elle leur sont nous vous peut fait même celui celle der die das den dem ein eine einer eines einem einen ist mit nicht von auf für sich als auch wird wie aus dass werden sein seine seiner seinen ihr ihre ihm ihn ich mich dich wir uns sie aber denn durch wenn nach wer hat hast deine dein heißt del los las con para una como más pero its about let see being because between against before after same both other such thus therefore made make makes does while within without through now much many more most very people called known went perhaps since behold verse written stated states rabbi rav says means order keep kind way time day things thing man two first second god lord gods'.split(' '));
 const cmN=n=>n.toLocaleString('en-US');
 /* the site's helpers read the current search from S.q; this runs one of them for another word */
@@ -3525,69 +3525,96 @@ function cmBad(a,b){if(!b)return'none';for(const q of[a,b]){const P=parseQ(q);if
  if(a===b)return'Type two different words.';
  if(HEB.test(a)!==HEB.test(b))return'Pick two words in the same language. Hebrew searches read the originals and English ones read translations, so their counts don’t compare fairly.';return''}
 const cmKey=()=>JSON.stringify([S.q,CM.b,S.mode,S.match,S.flow,S.slop,S.filters]);
+/* waits for enough of several requests: all of them, k of them, or, once ms have passed, at least min. Sefaria answers most searches in a second or two but a few take much longer */
+const cmQuorum=(ps,k,min,ms)=>new Promise((ok,no)=>{let good=0,over=0,late=false,err=null;const chk=()=>{if(good>=k||over===ps.length||late&&good>=min){if(!good&&err)no(err);else ok()}};ps.forEach(p=>p.then(()=>{good++},e=>{err=e}).then(()=>{over++;chk()}));setTimeout(()=>{late=true;chk()},ms);if(!ps.length)ok()});
+const cmMemo=(k,f)=>{if(CM.memo.has(k))return CM.memo.get(k);if(CM.memo.size>60)CM.memo.clear();const p=f();CM.memo.set(k,p);p.catch(()=>CM.memo.delete(k));return p};
+const cmSum0=l=>l.reduce((s,x)=>s+x.doc_count,0);
+/* the search on the page already has the searched word's totals, so they aren't asked for again */
+const cmHave=q=>q===S.q&&S.okKey===useKey()&&S.cent===null&&!S.err&&S.buckets.length>0;
+const cmForms=(m,rows)=>rows.forEach(r=>toks(r.frag).forEach(t=>{if(t.hit)m.set(t.w,(m.get(t.w)||0)+1)}));
 /* one word's totals by book and year, its oldest dated result, and some of the forms it matched */
-async function cmWord(q){const b=cmWith(q,()=>{const b=body(0,40,undefined,'date');b.aggs=['path','comp_date'];return b}),k=JSON.stringify(b);if(CM.memo.has(k))return CM.memo.get(k);
- const d=parse(await sw(b)),bk=new Map(d.buckets.map(x=>[x.key,x.doc_count])),forms=new Map();
- const lemma=cmWith(q,()=>settings().field)==='naive_lemmatizer',add=rs=>rs.forEach(r=>toks(r.frag).forEach(t=>{if(t.hit)forms.set(t.w,(forms.get(t.w)||0)+1)}));add(d.rows);
- /* a page from the middle of the results too, since the oldest ones are all biblical spellings; prefixed forms count toward the bare one */
- if(lemma&&d.total>200&&cmOne(q)){try{add(parse(await sw(cmWith(q,()=>body(Math.floor(Math.min(d.total,MAXR)/2),100,undefined,true)))).rows)}catch(e){}
-  [...forms].sort((x,y)=>y[0].length-x[0].length).forEach(([w,c])=>{const s=w.slice(1);if('ובהלכמשד'.includes(w[0])&&forms.has(s)){forms.set(s,forms.get(s)+c);forms.delete(w)}})}
- const o={q,n:d.buckets.reduce((s,x)=>s+x.doc_count,0),bk,years:d.years,first:d.rows.find(r=>validYear(r.date)!=null)||d.rows[0]||null,forms:[...forms].sort((x,y)=>y[1]-x[1]).map(x=>x[0]),lemma};
- if(CM.memo.size>20)CM.memo.clear();CM.memo.set(k,o);return o}
+function cmWord(q){const lemma=cmWith(q,()=>settings().field)==='naive_lemmatizer',make=(bk,years,rows)=>{const fm=new Map();cmForms(fm,rows);return{q,n:cmSum0(bk),bk:new Map(bk.map(x=>[x.key,x.doc_count])),years,first:rows.find(r=>validYear(r.date)!=null)||rows[0]||null,fm,forms:[],lemma}};
+ const b=cmWith(q,()=>{const b=body(0,40,undefined,'date');b.aggs=['path','comp_date'];return b});
+ return cmMemo('w'+JSON.stringify(b),async()=>{if(cmHave(q)&&S.okRows)return make(S.buckets,S.years,S.okRows);const d=parse(await sw(b));return make(d.buckets,d.years,d.rows)})}
+/* the forms a Hebrew search matched, for the note under the switches; filled in after the charts are up. The oldest results are all biblical spellings, so a wider sample is added, and prefixed forms count toward the bare one */
+async function cmFormsL(){const tok=CM.tok,{A,B}=CM.D;await Promise.all([A,B].map(async o=>{if(!o.lemma||!cmOne(o.q)||o.forms.length)return;
+  try{const s=CM.smp.get(cmSmpK(o.q));if(s)cmForms(o.fm,[...s.rows.values()]);else if(o.n>200)cmForms(o.fm,parse(await sw(cmWith(o.q,()=>body(Math.floor(Math.min(o.n,MAXR)/2),100,undefined,true)))).rows)}catch(e){}
+  const f=o.fm;[...f].sort((x,y)=>y[0].length-x[0].length).forEach(([w,c])=>{const s=w.slice(1);if('ובהלכמשד'.includes(w[0])&&f.has(s)){f.set(s,f.get(s)+c);f.delete(w)}});o.forms=[...f].sort((x,y)=>y[1]-x[1]).map(x=>x[0])}));
+ if(tok===CM.tok&&CM.D)cmHowD()}
 /* passages with both words; only single words can be combined this way */
-async function cmBoth(a,b){if(!cmOne(a)||!cmOne(b))return null;const t=q=>parseQ(q).terms[0],bd=cmWith(a,()=>({...body(0,0),query:t(a)+' '+t(b),slop:WIDE,aggs:['path']})),d=parse(await sw(bd));
- return{n:d.buckets.reduce((s,x)=>s+x.doc_count,0),bk:new Map(d.buckets.map(x=>[x.key,x.doc_count]))}}
+function cmBoth(a,b){if(!cmOne(a)||!cmOne(b))return Promise.resolve(null);const t=q=>parseQ(q).terms[0],bd=cmWith(a,()=>({...body(0,0),query:t(a)+' '+t(b),slop:WIDE,aggs:['path']}));
+ return cmMemo('b'+JSON.stringify(bd),async()=>{const d=parse(await sw(bd));return{n:cmSum0(d.buckets),bk:new Map(d.buckets.map(x=>[x.key,x.doc_count]))}})}
+/* about 840 results of one word in 12 pages spread over its corpora in proportion; every result when there are fewer. Shared by the suggestions and Words nearby */
+const cmSmpK=q=>JSON.stringify([q,S.match,S.flow,S.slop,S.filters]),CM_SZ=70,CM_PG=12;
+function cmPages(q,bk){const k=cmSmpK(q);if(CM.smp.has(k))return CM.smp.get(k);
+ const co=new Map();let n=0;bk.forEach((v,p)=>{const c=p.split('/')[0];co.set(c,(co.get(c)||0)+v);n+=v});const jobs=[...co].sort((x,y)=>y[1]-x[1]),picks=[],fl=c=>{const f=S.filters.filter(x=>x.split('/')[0]===c);return f.length?f:[c]};
+ if(n<=CM_SZ*CM_PG)for(let s=0;s<n;s+=CM_SZ)picks.push([S.filters,s]);
+ else for(let i=0;i<CM_PG;i++){const at=(i+.5)/CM_PG*n;let a=0;for(const[c,v]of jobs){if(at<a+v){picks.push([fl(c),Math.max(0,Math.floor((at-a)/v*(Math.min(v,MAXR)-CM_SZ)))]);break}a+=v}}
+ const o={rows:new Map(),ps:picks.map(([f,s])=>sw(cmWith(q,()=>body(s,CM_SZ,f,true))).then(d=>{parse(d).rows.forEach(r=>merge(o.rows,r))}))};
+ o.ps.forEach(p=>p.catch(()=>{}));if(CM.smp.size>12)CM.smp.clear();CM.smp.set(k,o);
+ o.all=Promise.allSettled(o.ps).then(l=>{const bad=l.filter(x=>x.status==='rejected');if(bad.length>l.length/3){CM.smp.delete(k);throw bad[0].reason}return[...o.rows.values()]});o.all.catch(()=>{});return o}
+/* how many passages have each common Hebrew or English word (data/common.json), so that everyday words can be played down without asking Sefaria about each one */
+let cmFq=null;function cmFreq(){return cmFq||(cmFq=fetch('data/common.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const m=new Map();for(const L of['he','en'])for(const[k,v]of Object.entries(d[L]))v.split(' ').forEach(w=>m.set(w,2**(k/3)));return m}).catch(()=>{cmFq=null;return new Map()}))}
+/* saved comparisons for the home screen examples */
+function cmPack(){if(!exLive()||S.filters.length)return Promise.resolve(null);const s=EXS[S.q];if(!s)return Promise.resolve(null);if(!CM.pk.has(s))CM.pk.set(s,fetch('data/examples/'+s+'-compare.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{CM.pk.delete(s);return null}));return CM.pk.get(s)}
+const cmUnpack=(q,w)=>({q,n:w.n,bk:new Map(w.bk),years:w.years.map(([key,doc_count])=>({key,doc_count})),first:w.first,fm:new Map(),forms:w.forms,lemma:w.lemma});
 /* called whenever the page redraws: shows or hides the tab and starts a comparison when something changed */
 function cmSync(){const on=!!(S.cmp&&S.q),box=$('#cmBox'),sec=box.parentElement;sec.classList.toggle('cmp',on);box.hidden=!on;
  [['#tabP',!on&&!S.vis],['#tabV',!on&&!!S.vis],['#tabC',on]].forEach(([id,x])=>{const t=$(id);t.setAttribute('aria-selected',x);t.tabIndex=x?0:-1});
  if(!on)return;
  const k=cmKey();if(k===CM.key&&(CM.D||CM.busy||CM.err))return;
- CM.key=k;CM.tok++;CM.D=CM.X=CM.near=CM.first=null;CM.err='';CM.corpus='';CM.more={};CM.pt=null;CM.busy=false;cmForm();cmRun()}
+ CM.key=k;CM.tok++;CM.D=CM.X=CM.near=CM.first=CM.saved=null;CM.err='';CM.corpus='';CM.more={};CM.pt=null;CM.busy=false;cmForm();cmRun()}
 function cmForm(){[['#cmA',S.q],['#cmB',CM.b]].forEach(([s,v])=>{const el=$(s);el.value=v;el.dir=v?dirOf(v):'auto'});
  cmSugD();cmSugL()}
 async function cmRun(){const tok=CM.tok,live=()=>tok===CM.tok,a=S.q,b=CM.b,bad=cmBad(a,b),w=$('#cmWait');$('#cmOut').hidden=true;$('#cmMsg').textContent=bad==='none'?'':bad;
  w.innerHTML=bad==='none'?`<p class="muted">Type a second word to see it side by side with ${cmW(a)}.</p>`:'';if(bad)return;
- CM.busy=true;w.innerHTML=`<div class="uload"><span class="uspin"></span><span><b>Comparing ${cmW(a)} and ${cmW(b)}…</b><small>A handful of searches, usually a few seconds</small></span><i class="uprog"></i></div>`;
- try{const[A,B,P]=await Promise.all([cmWord(a),cmWord(b),cmBoth(a,b),loadWords(),loadCat().catch(()=>null)]);if(!live())return;CM.busy=false;
+ CM.busy=true;w.innerHTML=`<div class="uload"><span class="uspin"></span><span><b>Comparing ${cmW(a)} and ${cmW(b)}…</b><small>Usually a few seconds</small></span><i class="uprog"></i></div>`;
+ try{const pk=await cmPack();if(!live())return;const sv=pk&&pk.words[b],pP=sv?null:cmBoth(a,b);if(pP)pP.catch(()=>{});
+  const[A,B]=await Promise.all([cmWord(a),sv?cmUnpack(b,sv):cmWord(b),loadWords(),loadCat().catch(()=>null)]);if(!live())return;CM.busy=false;
   if(!A.n||!B.n){CM.err='none';w.innerHTML=`<p>No results for ${[A,B].filter(x=>!x.n).map(x=>cmW(x.q)).join(' or ')}${S.filters.length?' in the places you are searching':''}. Try another spelling.</p>`;return}
-  CM.D={A,B,P};w.innerHTML='';$('#cmOut').hidden=false;cmDraw();cmWatch();track('compare',{lang:HEB.test(a)?'he':'other'})}
+  if(sv){CM.saved=pk.savedAt;A.forms=pk.forms;CM.near=pk.near[b];CM.first={rows:new Map(pk.first[b]),all:true}}
+  CM.D={A,B,P:sv?sv.both&&{n:sv.both.n,bk:new Map(sv.both.bk)}:cmOne(a)&&cmOne(b)?undefined:null};w.innerHTML='';$('#cmOut').hidden=false;cmDraw();if(!sv){cmWatch();cmBothL();cmFormsL()}track('compare',{lang:HEB.test(a)?'he':'other'})}
  catch(e){if(!live())return;CM.busy=false;CM.err=netErr(e);w.innerHTML=`<div class="errbox"><span>${esc(CM.err)}</span><button type="button" class="btn" data-cm="retry:">Try again</button></div>`}}
 
-/* three words to compare with, worked out afresh for each search from about 800 of its own passages. A word scores for turning up near the searched one,
-   more for being joined to it (X and Y, X ו-Y), counted by different surroundings so that one much-quoted phrase counts once; then Sefaria's own totals
-   take the edge off words that are common everywhere. */
-async function cmSug(q){const o=await cmWord(q),heb=HEB.test(q),STOP=heb?STOP_HE:STOP_EN,fl=c=>{const f=S.filters.filter(x=>x.split('/')[0]===c);return f.length?f:[c]},co=new Map();o.bk.forEach((n,p)=>{const c=p.split('/')[0];co.set(c,(co.get(c)||0)+n)});
- if(!o.n)return[];const jobs=[...co].sort((a,b)=>b[1]-a[1]),picks=[];
- if(o.n<=800)for(let s=0;s<o.n;s+=100)picks.push([S.filters,s]);
- else for(let i=0;i<8;i++){const at=(i+.5)/8*o.n;let a=0;for(const[c,n]of jobs){if(at<a+n){picks.push([fl(c),Math.max(0,Math.floor((at-a)/n*(Math.min(n,MAXR)-100)))]);break}a+=n}}
- const rows=new Map();let bad=null;await Promise.all(picks.map(async([f,s])=>{try{parse(await sw(cmWith(q,()=>body(s,100,f,true)))).rows.forEach(r=>merge(rows,r))}catch(e){bad=e}}));if(!rows.size&&bad)throw bad;
+/* three words to compare with, worked out afresh for each search from about 840 of its own passages. A word scores for turning up near the searched one,
+   more for being joined to it (X and Y, X ו-Y), counted by different surroundings so that one much-quoted phrase counts once, and at most three times a book; then the number of passages each word has
+   takes the edge off words that are common everywhere. */
+async function cmSug(q){const heb=HEB.test(q),STOP=heb?STOP_HE:STOP_EN;let bk,n;
+ if(cmHave(q)){bk=new Map(S.buckets.map(x=>[x.key,x.doc_count]));n=cmSum0(S.buckets)}else{const o=await cmWord(q);bk=o.bk;n=o.n}
+ if(!n)return[];const pF=cmFreq();let src;if(q===S.q&&U.key===useKey()&&U.an&&U.sampleRows)src=U.sampleRows;else{const g=cmPages(q,bk);await cmQuorum(g.ps,Math.ceil(g.ps.length*.75),Math.ceil(g.ps.length/2),3000);src=[...g.rows.values()]}
+ const rows=new Map(src.map((r,i)=>[i,r])),o={n};
  const abbr=new Map(),forms=new Set(),seen=new Map(),T=[];
- rows.forEach(r=>{const t=toks(r.frag);if(!t.some(x=>x.hit))return;T.push(t);t.forEach(x=>{if(x.hit)forms.add(x.w);seen.set(x.w,(seen.get(x.w)||0)+1)});if(heb)for(const m of r.frag.replace(/<[^>]+>/g,'').matchAll(/[א-ת]+["״׳'’]+[א-ת]*/g)){const w=m[0].replace(/["״׳'’]/g,'');abbr.set(w,(abbr.get(w)||0)+1)}});
+ rows.forEach(r=>{const t=toks(r.frag);if(!t.some(x=>x.hit))return;t.bk=r.path;T.push(t);t.forEach(x=>{if(x.hit)forms.add(x.w);seen.set(x.w,(seen.get(x.w)||0)+1)});if(heb)for(const m of r.frag.replace(/<[^>]+>/g,'').matchAll(/[א-ת]+["״׳'’]+[א-ת]*/g)){const w=m[0].replace(/["״׳'’]/g,'');abbr.set(w,(abbr.get(w)||0)+1)}});
  const skip=w=>HEB.test(w)!==heb||CMAND.has(w)||STOP.has(w)||CMSKIP.has(w)||CMCITE.has(w)||CMFILL.has(w)||/\d/.test(w)||w.length<(heb?2:3)||(abbr.get(w)||0)>(seen.get(w)||0)*.5;
  /* Hebrew: count a prefixed word toward the bare one when the bare one is in the sample too */
  const norm=w=>{if(!heb)return w;for(let i=0;i<2;i++){const s=w.slice(1);if(w.length>3&&w[0]==='ו')w=s;else if(w.length>3&&'בהלכמש'.includes(w[0])&&(seen.get(s)||0)>=(w.length>4?Math.max(2,seen.get(w)*.15):(seen.get(w)||0)+1))w=s}return w};
  /* Sefaria's Hebrew matching also returns related words (שלם for שלום); when enough passages have the word itself, only those are read */
- let own=x=>x.hit;const w0=parseQ(q).text;if(heb&&cmOne(q)){const re=new RegExp('^[ובהלכמש]{0,3}'+w0.split('').map(c=>'וי'.includes(c)?c+'{0,2}':c).join('')+'$'),is=x=>x.hit&&re.test(x.w)&&(x.w.includes(w0)||x.w.length>w0.length);if(T.filter(t=>t.some(is)).length>=60)own=is}
- const near=new Map(),pair=new Map(),add=(m,l)=>l.forEach((c,w)=>{if(!m.has(w))m.set(w,new Set());m.get(w).add(c)});
+ let own=x=>x.hit;const w0=parseQ(q).text;if(heb&&cmOne(q)){const re=new RegExp('^[ובהלכמש]{0,3}'+w0.split('').map(c=>'וי'.includes(c)?c+'{0,2}':c).join('')+'$'),is=x=>x.hit&&re.test(x.w)&&(x.w.includes(w0)||x.w.length>w0.length);if(T.filter(t=>t.some(is)).length>=35)own=is}
+ const near=new Map(),pair=new Map(),cap=new Map(),add=(m,l,bk,z)=>l.forEach((c,w)=>{if(!m.has(w))m.set(w,new Set());const s=m.get(w),k=z+w+'|'+bk;if(s.has(c)||(cap.get(k)||0)>=3)return;s.add(c);cap.set(k,(cap.get(k)||0)+1)});
  for(const t of T){const N=new Map(),P=new Map(),at=k=>(t[k]||{}).w||'',put=(m,k)=>{const x=t[k];if(!x||x.hit||skip(x.w))return false;const w=norm(x.w);if(skip(w))return false;if(!m.has(w))m.set(w,at(k-1)+' '+at(k+1));return true};
   for(let i=0;i<t.length;i++){if(!own(t[i]))continue;let j=i;while(j+1<t.length&&t[j+1].hit)j++;
    for(let k=Math.max(0,i-6);k<=Math.min(t.length-1,j+6);k++)put(N,k);
    if(heb){if(at(j+1)[0]==='ו'&&at(j+1).length>2)put(P,j+1);if(at(j+1)==='או')put(P,j+2);if(t[i].w[0]==='ו'&&forms.has(t[i].w.slice(1)))put(P,i-1);if(at(i-1)==='או')put(P,i-2)}
    else{if(CMAND.has(at(j+1)))for(let k=j+2;k<j+5;k++)if(put(P,k))break;if(CMAND.has(at(i-1)))put(P,i-2)}
    i=j}
-  add(near,N);add(pair,P)}
+  add(near,N,t.bk,'n');add(pair,P,t.bk,'p')}
  const bare=w=>heb?w.replace(/ת$/,'').replace(/ים$/,'').replace(/[יוהא]/g,'').replace(/ם$/,'מ'):w.normalize('NFD').replace(/\p{M}/gu,'').replace(/(ies|es|s|y)$/,''),
   kin=(x,y)=>x===y||(heb?x.length>2&&y.length>2&&(x.includes(y)||y.includes(x)):x.length>3&&y.length>3&&(x.startsWith(y)||y.startsWith(x)||x.endsWith(y)||y.endsWith(x)||x.slice(0,5)===y.slice(0,5)&&x.length>4)),F=[...new Set([...forms,...parseQ(q).text.split(/\s+/)].map(bare))];
  const C=[];near.forEach((c,w)=>{const d=c.size,p=(pair.get(w)||new Set()).size,b=bare(w);if(d<(T.length>400?4:T.length>60?3:2)||heb&&w.length<3&&p<3||F.some(f=>kin(f,b)))return;C.push({w,b,d,p})});
  C.sort((x,y)=>y.d+5*y.p-x.d-5*x.p);C.length=Math.min(C.length,16);
- await Promise.all(C.map(async x=>{try{const b=cmWith(x.w,()=>body(0,0));b.aggs=['path'];x.t=parse(await sw(b)).buckets.reduce((s,y)=>s+y.doc_count,0)}catch(e){x.t=0}}));
+ /* words missing from the list are rare ones, unless most are missing: then the search is in another language, or is itself rare, and Sefaria is asked */
+ const F0=await pF,miss=C.filter(x=>!F0.has(x.w)).length;C.forEach(x=>x.t=F0.get(x.w)||500);
+ if(miss>C.length/2){C.length=Math.min(C.length,10);await cmQuorum(C.map(async x=>{const b=cmWith(x.w,()=>body(0,0));b.aggs=['path'];x.t=cmSum0(parse(await sw(b)).buckets)}),8,5,2000).catch(()=>{})}
  const out=[];C.filter(x=>x.t>=Math.max(5,o.n/300)).map(x=>({...x,s:(x.d+5*x.p)/(x.t+3000)**.4*Math.sqrt(Math.min(1,x.t/o.n*5))})).sort((x,y)=>y.s-x.s).forEach(x=>{if(out.length<3&&!out.some(y=>kin(x.b,y.b)))out.push(x)});return out.map(x=>x.w)}
 const cmSugK=()=>JSON.stringify([S.q,S.match,S.flow,S.slop,S.filters]);
 async function cmSugL(){const k=cmSugK();if(CM.sug.has(k)||cmBad(S.q,'\u0001')&&!/same language/.test(cmBad(S.q,'\u0001')))return;
- CM.sug.set(k,null);cmSugD();let l=[];try{l=await cmSug(S.q);if(CM.sug.size>20)CM.sug.clear();CM.sug.set(k,l)}catch(e){CM.sug.delete(k)}
+ CM.sug.set(k,null);cmSugD();let l=[];try{const pk=await cmPack();l=pk?pk.sug:await cmSug(S.q);if(CM.sug.size>20)CM.sug.clear();CM.sug.set(k,l)}catch(e){CM.sug.delete(k)}
  if(k===cmSugK())cmSugD()}
 function cmSugD(){const l=CM.sug.get(cmSugK()),el=$('#cmEx');el.hidden=!l&&l!==null||!!l&&!l.length;if(el.hidden){el.innerHTML='';return}
  el.innerHTML=l?`<span>Try ${cmW(S.q)} with</span>`+l.map(t=>`<button type="button" data-cm="sug:${esc(t)}" aria-pressed="${t===CM.b}"><bdi lang="${HEB.test(t)?'he':'en'}">${esc(t)}</bdi></button>`).join(''):`<span class="cmsw"><i class="uspin"></i>Finding words to compare with ${cmW(S.q)}…</span>`}
+
+/* the passages with both words can arrive after the rest: P is undefined while it loads and {err} if it failed */
+async function cmBothL(){const tok=CM.tok,D=CM.D;if(D.P===null)return;D.P=undefined;let P;try{P=await cmBoth(D.A.q,D.B.q)}catch(e){P={err:netErr(e)}}if(tok!==CM.tok)return;D.P=P;cmTotD();cmMeetD();cmSum()}
 
 /* values: plain count, share of the word's own results, or per 100,000 surviving words */
 const cmLi=()=>HEB.test(S.q)?0:1;
@@ -3615,15 +3642,18 @@ function cmDraw(){if(!CM.D)return;const{A,B,P}=CM.D;
  const X=CM.X=cmData();
  ['by','tg'].forEach(k=>document.querySelectorAll(`#cmBox [data-cm^="${k}:"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.cm===k+':'+CM[k])));
  document.querySelectorAll('#cmBox .cmkey').forEach(e=>{e.innerHTML=[[A.q,'a'],[B.q,'b']].map(([t,k])=>`<span><i class="cmdot" style="--w:var(--w${k})"></i>${cmW(t)}</span>`).join('')});
- CM.rows=[A.first,B.first];
- $('#cmTot').innerHTML=[[A,'a'],[B,'b']].map(([o,k],i)=>`<div><span class="cmh"><i class="cmdot" style="--w:var(--w${k})"></i>${cmW(o.q)}</span><b class="cmn">${cmN(o.n)}</b>result${o.n===1?'':'s'} in ${cmN(o.bk.size)} book${o.bk.size===1?'':'s'}${o.first?`<br>Earliest: <button type="button" class="cl" data-cm="open:${i}">${esc(o.first.ref)}</button>`:''}</div>`).join('')+(P?`<div><span class="cmh"><i class="cmdot ab"></i>Both together</span><b class="cmn">${cmN(P.n)}</b>result${P.n===1?' has':'s have'} both words: ${cmPc(P.n/A.n)} of ${cmW(A.q)} and ${cmPc(P.n/B.n)} of ${cmW(B.q)}</div>`:'');
+ CM.rows=[A.first,B.first];cmTotD();cmHowD();
+ cmTimeD();cmCorpD();cmBookD();cmNearD();cmFirstD();cmMeetD();cmSum()}
+function cmTotD(){const{A,B,P}=CM.D;
+ $('#cmTot').innerHTML=[[A,'a'],[B,'b']].map(([o,k],i)=>`<div><span class="cmh"><i class="cmdot" style="--w:var(--w${k})"></i>${cmW(o.q)}</span><b class="cmn">${cmN(o.n)}</b>result${o.n===1?'':'s'} in ${cmN(o.bk.size)} book${o.bk.size===1?'':'s'}${o.first?`<br>Earliest: <button type="button" class="cl" data-cm="open:${i}">${esc(o.first.ref)}</button>`:''}</div>`).join('')+(P===undefined||P&&P.err?`<div><span class="cmh"><i class="cmdot ab"></i>Both together</span>${P?`Couldn’t count these. <button type="button" class="nclear" data-cm="load:both">Try again</button>`:'<b class="cmn">…</b>counting'}</div>`:P?`<div><span class="cmh"><i class="cmdot ab"></i>Both together</span><b class="cmn">${cmN(P.n)}</b>result${P.n===1?' has':'s have'} both words: ${cmPc(P.n/A.n)} of ${cmW(A.q)} and ${cmPc(P.n/B.n)} of ${cmW(B.q)}</div>`:'')}
+function cmHowD(){const{A,B}=CM.D;
  const li=cmLi(),forms=o=>o.forms.filter(x=>x!==o.q&&!x.endsWith(parseQ(o.q).text)).slice(0,3);
  let h={n:'Plain counts. A word that is common everywhere will look bigger on every card.',s:'Each word’s bars add up to 100%, so you see where each word is at home, even if one is far more common.',r:`Results for every 100,000 ${li?'English':'Hebrew and Aramaic'} words that survive, so big corpora and later centuries don’t tower just for their size.`}[CM.by];
  if(A.lemma){const p=[A,B].map(o=>[o,cmOne(o.q)?forms(o):[]]).filter(x=>x[1].length);h+=' Prefixes, vowels and related forms count too'+(p.length?': '+p.map(([o,l])=>`${cmW(o.q)} also finds ${l.map(x=>`<bdi lang="he">${esc(x)}</bdi>`).join(', ')}`).join('; '):'')+'.'}
  if(S.filters.length)h+=` Searching only in ${esc(S.filters.map(cmBookN).join(', '))}.`;
  if(S.cent!==null)h+=' The century you picked isn’t used here; Compare always shows every period.';
- $('#cmHow').innerHTML=h;
- cmTimeD();cmCorpD();cmBookD();cmNearD();cmFirstD();cmMeetD();cmSum()}
+ if(CM.saved)h+=` A saved example, with Sefaria’s results as of ${new Date(CM.saved+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.`;
+ $('#cmHow').innerHTML=h}
 
 /* the What stands out box: plain sentences, each linking to its card; it doesn't change with Count by */
 function cmSum(){const{A,B,P}=CM.D,{co,per}=CM.X,a=cmW(A.q),z=cmW(B.q),R=[],go=(id,t)=>` <button type="button" class="solink" data-cm="go:${id}">${t}</button>`,ln=(h,id,t)=>`<li>${h}${go(id,t)}</li>`,add=(h,...l)=>{l=l.filter(Boolean);if(l.length)R.push([h,l])};
@@ -3641,7 +3671,8 @@ function cmSum(){const{A,B,P}=CM.D,{co,per}=CM.X,a=cmW(A.q),z=cmW(B.q),R=[],go=(
    big.length>1&&rel(ca)>.1&&rel(cb)<-.1&&ln(`Compared with each other, ${a} leans most toward ${soB(ca.c)} and ${z} toward ${soB(cb.c)}.`,'cmCorp','Corpus'))}
  const N=CM.near;if(N&&N.a){const q=l=>soAnd(l.slice(0,3).map(x=>soB(x.t)));if(N.a.length&&N.b.length)add('Words',ln(`Near ${a} but rarely near ${z} you find ${q(N.a)}. Near ${z} it is ${q(N.b)}.`,'cmNear','Words nearby'))}
  else if(!(N&&N.err))add('Words',`<li class="wait">Fills in when its chart loads.${go('cmNear','Words nearby')}</li>`);
- if(P){const l=[...P.bk].sort((x,y)=>y[1]-x[1]);add('Together',ln(P.n?`${cmN(P.n)} result${P.n===1?' has':'s have'} both words, <b>${cmPc(P.n/A.n)}</b> of ${a} and <b>${cmPc(P.n/B.n)}</b> of ${z}.${l[0]&&l[0][1]>1&&(!l[1]||l[0][1]>l[1][1])?` They meet most in ${soB(cmBookN(l[0][0]))}, with ${cmN(l[0][1])}.`:''}`:'No passage has both words.','cmMeet','Where they meet'))}
+ if(P===undefined)add('Together',`<li class="wait">Still counting.${go('cmMeet','Where they meet')}</li>`);
+ if(P&&!P.err){const l=[...P.bk].sort((x,y)=>y[1]-x[1]);add('Together',ln(P.n?`${cmN(P.n)} result${P.n===1?' has':'s have'} both words, <b>${cmPc(P.n/A.n)}</b> of ${a} and <b>${cmPc(P.n/B.n)}</b> of ${z}.${l[0]&&l[0][1]>1&&(!l[1]||l[0][1]>l[1][1])?` They meet most in ${soB(cmBookN(l[0][0]))}, with ${cmN(l[0][1])}.`:''}`:'No passage has both words.','cmMeet','Where they meet'))}
  $('#co').innerHTML=R.map(([h,l])=>`<div class="sorow"><h3>${h}</h3><ul>${l.join('')}</ul></div>`).join('')}
 
 function cmTimeD(){const per=CM.X.per,{A,B}=CM.D,ks=[...per.keys()],tl=$('#cmTl');$('#cmTH').textContent=cmEra()?'By era':'By century';
@@ -3689,26 +3720,18 @@ let cmIO=null;
 function cmWatch(){if(cmIO)cmIO.disconnect();const tok=CM.tok;if(!('IntersectionObserver'in window)){cmNearL();cmFirstL();return}
  cmIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||tok!==CM.tok||!S.cmp)return;cmIO.unobserve(e.target);if(e.target.id==='cmNear')cmNearL();else cmFirstL()}),{rootMargin:'500px 0px'});
  cmIO.observe($('#cmNear'));cmIO.observe($('#cmFirst'))}
-/* about 900 results of one word, spread over its corpora in proportion; every result when there are 1,000 or fewer */
-async function cmSample(o,live){
- if(o.q===S.q&&U.key===useKey()&&U.an&&U.sampleRows)return U.sampleRows;
- const co=new Map();o.bk.forEach((n,p)=>{const c=p.split('/')[0];co.set(c,(co.get(c)||0)+n)});
- const picks=[];if(o.n<=1000){for(let s=0;s<o.n;s+=CPAGE)picks.push([S.filters,s,CPAGE])}
- else{const SZ=50,fl=c=>{const f=S.filters.filter(x=>x.split('/')[0]===c);return f.length?f:[c]},jobs=[...co].map(([c,n])=>[c,Math.min(n,MAXR)]),tot=jobs.reduce((s,x)=>s+x[1],0),used=new Set();
-  for(let t=0;picks.length<18&&t<90;t++){let r=Math.random()*tot,j=jobs[0];for(const x of jobs){if(r<x[1]){j=x;break}r-=x[1]}const s=Math.floor(Math.random()*Math.max(1,j[1]-SZ)/SZ)*SZ,k=j[0]+s;if(used.has(k))continue;used.add(k);picks.push([fl(j[0]),s,SZ])}}
- const map=new Map();let i=0,fails=0;const w=async()=>{while(i<picks.length&&live()){const[f,s,n]=picks[i++];try{parse(await sw(cmWith(o.q,()=>body(s,n,f,true)))).rows.forEach(r=>merge(map,r))}catch(e){fails++}await sleep(60)}};
- await Promise.all([w(),w(),w()]);if(live()&&fails>picks.length/3)throw LASTERR||new Error('HTTP 500 from Sefaria');return[...map.values()]}
+async function cmSample(o){if(o.q===S.q&&U.key===useKey()&&U.an&&U.sampleRows)return U.sampleRows;return cmPages(o.q,o.bk).all}
 async function cmNearL(){if(CM.near&&!CM.near.err)return;const tok=CM.tok,live=()=>tok===CM.tok,{A,B}=CM.D;CM.near={busy:1};cmNearD();
- try{const an=[];for(const o of[A,B]){let rows=await cmSample(o,live);if(!live())return;if(!HEB.test(o.q)){const en=rows.filter(r=>!r.fam||r.fam==='english');if(en.length>=rows.length/2)rows=en}an.push(cmWith(o.q,()=>analyze(rows)))}
+ try{cmPages(B.q,B.bk);const an=[];for(const o of[A,B]){let rows=await cmSample(o);if(!live())return;if(!HEB.test(o.q)){const en=rows.filter(r=>!r.fam||r.fam==='english');if(en.length>=rows.length/2)rows=en}an.push(cmWith(o.q,()=>analyze(rows)))}
   const[x,y]=an,drop=new Set([...x.forms.keys(),...y.forms.keys(),A.q,B.q]);[...drop].forEach(f=>{if(f.length>3&&f[0]==='ו')drop.add(f.slice(1))});
   const all=[];if(x.n&&y.n)new Set([...x.near.keys(),...y.near.keys()]).forEach(t=>{const p=x.near.get(t)||0,q=y.near.get(t)||0;if(p+q<3||drop.has(t)||CMSKIP.has(t))return;all.push({t,na:p,nb:q,a:p/x.n*100,b:q/y.n*100})});
   CM.near={na:x.n,nb:y.n,all,a:all.filter(v=>v.a>=1&&v.na>=3&&v.a>=2*v.b).sort((p,q)=>(q.a-q.b)-(p.a-p.b)),b:all.filter(v=>v.b>=1&&v.nb>=3&&v.b>=2*v.a).sort((p,q)=>(q.b-q.a)-(p.b-p.a)),both:all.filter(v=>v.na>=3&&v.nb>=3&&v.a<2*v.b&&v.b<2*v.a).sort((p,q)=>Math.min(q.a,q.b)-Math.min(p.a,p.b))}}
  catch(e){if(!live())return;CM.near={err:netErr(e)}}
  cmNearD();cmSum()}
 function cmNearD(){const N=CM.near,box=$('#cmNearL'),{A,B}=CM.D;$('#cmNNote').textContent='';box.className='';
- if(!N||N.busy){box.innerHTML=N?cmLoad('Reading a sample of passages…','About 40 small requests, usually under 20 seconds'):'<p class="muted small">Starts when you scroll here.</p>';return}
+ if(!N||N.busy){box.innerHTML=N?cmLoad('Reading a sample of passages…','Up to 24 small requests, usually under 10 seconds'):'<p class="muted small">Starts when you scroll here.</p>';return}
  if(N.err){box.innerHTML=cmErr('near',N.err);return}
- const every=o=>o.n<=1000;$('#cmNNote').textContent=`Words within five of each word, by the share of its passages that have them. From ${cmN(N.na)} and ${cmN(N.nb)} passages${every(A)&&every(B)?'':every(A)||every(B)?', part of them a sample':' sampled'}, so small differences may be chance.`;
+ const every=o=>o.n<=CM_SZ*CM_PG;$('#cmNNote').textContent=`Words within five of each word, by the share of its passages that have them. From ${cmN(N.na)} and ${cmN(N.nb)} passages${every(A)&&every(B)?'':every(A)||every(B)?', part of them a sample':' sampled'}, so small differences may be chance.`;
  const v=[N.a,N.both,N.b].flatMap(l=>l.slice(0,7)),m=Math.max(1e-9,...v.map(x=>Math.max(x.a,x.b))),p=x=>x>=.05?x.toFixed(1)+'%':x?'<0.1%':'0%';
  const col=(h,l)=>`<div><h4>${h}</h4>${l.slice(0,7).map(x=>`<div class="cmnw"><b lang="${HEB.test(x.t)?'he':'en'}"><bdi>${esc(x.t)}</bdi></b><span>${cmBars(x.a,x.b,m,p)}</span></div>`).join('')||'<p class="muted small">None stand out.</p>'}</div>`;
  box.className='cmnear';box.innerHTML=col(`Mostly near ${cmW(A.q)}`,N.a)+col('Near both',N.both)+col(`Mostly near ${cmW(B.q)}`,N.b)}
@@ -3717,7 +3740,7 @@ async function cmFirstL(rest){const F0=CM.first;if(F0&&!F0.err&&!rest||F0&&F0.bu
  CM.first={busy:1,rows:got};cmFirstD();
  const jobs=want.flatMap(c=>[['a',A,c],['b',B,c]]).filter(([,o,c])=>[...o.bk.keys()].some(p=>p.split('/')[0]===c)),out=new Map(want.map(c=>[c,{c,a:null,b:null}]));let i=0,fail=null;
  const w=async()=>{while(i<jobs.length&&live()&&!fail){const[k,o,c]=jobs[i++],f=S.filters.filter(x=>x.split('/')[0]===c);try{const d=parse(await sw(cmWith(o.q,()=>{const b=body(0,1,f.length?f:[c],'date');b.aggs=[];return b})));const r=d.rows[0];if(r&&validYear(r.date)!=null)out.get(c)[k]=r}catch(e){fail=e}}};
- await Promise.all([w(),w(),w()]);if(!live())return;
+ await Promise.all([w(),w(),w(),w(),w(),w()]);if(!live())return;
  if(fail){CM.first={err:netErr(fail),rows:got,rest}}else{out.forEach((v,c)=>got.set(c,v));CM.first={rows:got,all:got.size>=cs.length}}
  cmFirstD()}
 const cmYr=r=>r?validYear(r.date):null;
@@ -3731,7 +3754,7 @@ function cmFirstD(){const F=CM.first,box=$('#cmFirstL'),{A,B}=CM.D,a=cmW(A.q),z=
  $('#cmFNote').innerHTML=`The oldest dated result in ${F.all||n<=CM_CORP?'each corpus':`the ${CM_CORP} corpora with the most results`}. ${cmFirstSay(c(d=>d<0),c(d=>d>0),c(d=>d===0),a,z)} Dates are when Sefaria says each book was written.`;
  const cell=(r,k,o,t)=>`<div class="cmfc" style="--w:var(--w${k})">${r?`<span><i class="cmdot"></i><button type="button" class="cl" data-cm="open:${CM.rows.push(r)-1}">${esc(r.ref)}</button> <small>${esc(yLabel(cmYr(r)))}${o&&cmYr(r)<cmYr(o)?' · earlier':''}</small></span>${r.frag?`<p class="fsnip" dir="${dirOf(r.frag)}">${fragHtml(r.frag)}</p>`:''}`:`<small>No dated result for ${t}</small>`}</div>`;
  const open=CM.more.f;box.innerHTML=R.slice(0,open?99:7).map(x=>`<div class="cmfr"><b>${esc(x.c)}</b>${cell(x.a,'a',x.b,a)}${cell(x.b,'b',x.a,z)}</div>`).join('')+(F.err?cmErr('first',F.err):F.busy?'<p class="muted small">Loading the other corpora…</p>':n>7||R.length>7?`<button type="button" class="more" data-cm="more:f">${open?'Show fewer':`Show ${n>R.length&&!F.all?'every corpus':'all '+R.length}`}</button>`:'')}
-function cmMeetD(){const{A,B,P}=CM.D,card=$('#cmMeet');card.hidden=!P;if(!P)return;const a=cmW(A.q),z=cmW(B.q),both=cmTerm(A.q)+' AND '+cmTerm(B.q),oa=Math.max(0,A.n-P.n),ob=Math.max(0,B.n-P.n),l=[...P.bk].sort((x,y)=>y[1]-x[1]).slice(0,7),seg=(v,c)=>v?`<i class="${c==='x'?'both':''}" style="flex:${v} 1 0;--w:var(--w${c})"></i>`:'';
+function cmMeetD(){const{A,B,P}=CM.D,card=$('#cmMeet');card.hidden=P===null;if(P===null)return;$('#cmMeetL').className='cmmeet';if(!P||P.err){$('#cmMeetL').className='';$('#cmMeetL').innerHTML=P?cmErr('both',P.err):cmLoad('Finding passages with both words…','One request');return}const a=cmW(A.q),z=cmW(B.q),both=cmTerm(A.q)+' AND '+cmTerm(B.q),oa=Math.max(0,A.n-P.n),ob=Math.max(0,B.n-P.n),l=[...P.bk].sort((x,y)=>y[1]-x[1]).slice(0,7),seg=(v,c)=>v?`<i class="${c==='x'?'both':''}" style="flex:${v} 1 0;--w:var(--w${c})"></i>`:'';
  $('#cmMeetL').innerHTML=P.n?`<div><div class="cm3" role="img" aria-label="${esc(`${cmN(oa)} results with only ${A.q}, ${cmN(P.n)} with both, ${cmN(ob)} with only ${B.q}`)}">${seg(oa,'a')}${seg(P.n,'x')}${seg(ob,'b')}</div><div class="cmkeyx"><span><i class="cmdot" style="--w:var(--wa)"></i>Only ${a} ${cmN(oa)}</span><span><i class="cmdot ab"></i>Both ${cmN(P.n)}</span><span><i class="cmdot" style="--w:var(--wb)"></i>Only ${z} ${cmN(ob)}</span></div><p>${A.n<B.n?`${cmPc(P.n/A.n)} of the results for ${a} also have ${z}`:`${cmPc(P.n/B.n)} of the results for ${z} also have ${a}`} in the same passage.</p><a class="btn" href="${esc(cmHref(both))}" target="_blank" rel="noopener">Read the passages with both</a></div><div><h4>Books where they meet most</h4>${l.map(([p,v])=>`<a class="bar" href="${esc(cmHref(both,p))}" target="_blank" rel="noopener" title="${esc(p.split('/').join(' › '))}"><span>${esc(cmBookN(p))}</span><i style="width:${Math.max(3,v/l[0][1]*100).toFixed(1)}%"></i><em>${cmN(v)}</em></a>`).join('')}</div>`:'<p>No passage has both words.</p>'}
 
 /* exports: the same menus as every other card */
@@ -3739,7 +3762,7 @@ function cmCsv(what){if(!CM.D||!CM.X)return null;const{A,B,P}=CM.D,X=CM.X,rt=(n,
  if(what==='time')return[[cmEra()?'Era':'Century',...hd],...perRange([...X.per.keys()]).map(k=>[cmPer(k),...v(X.per.get(k)||{a:0,b:0,w:0},RT_TMIN)])];
  if(what==='corp')return[['Corpus',...hd],...X.co.map(x=>[x.c,...v(x,RT_MIN)])];
  if(what==='book')return[['Book','Category path',...hd],...[...X.books].sort((x,y)=>y.a+y.b-x.a-x.b).map(x=>[x.t,x.p,...v(x,RT_MIN)])];
- if(what==='meet')return P&&[['Book','Category path','Results with both words'],...[...P.bk].sort((x,y)=>y[1]-x[1]).map(([p,n])=>[cmBookN(p),p,n])];
+ if(what==='meet')return P&&P.bk&&[['Book','Category path','Results with both words'],...[...P.bk].sort((x,y)=>y[1]-x[1]).map(([p,n])=>[cmBookN(p),p,n])];
  if(what==='near'){const N=CM.near;return N&&N.all?[['Word',`Passages near ${A.q}`,`Share of ${cmN(N.na)} passages (%)`,`Passages near ${B.q}`,`Share of ${cmN(N.nb)} passages (%)`],...[...N.all].sort((x,y)=>y.a+y.b-x.a-x.b).map(x=>[x.t,x.na,+x.a.toFixed(2),x.nb,+x.b.toFixed(2)])]:null}
  const F=CM.first;return F&&F.rows.size?[['Corpus',`Earliest ${A.q}`,'Year','Text',`Earliest ${B.q}`,'Year','Text'],...cmFirstRows().map(x=>[x.c,...[x.a,x.b].flatMap(r=>r?[r.ref,cmYr(r),plain(r.frag)]:['','',''])])]:null}
 
@@ -3759,13 +3782,16 @@ $('#cmBox').addEventListener('click',e=>{const t=e.target.closest('[data-cm]');i
  if(k==='corp'){CM.corpus=CM.corpus===v?'':v;CM.more.b=false;cmCorpD();return cmBookD()}
  if(k==='bs'){CM.bs=v;CM.more.b=false;return cmBookD()}
  if(k==='more'){CM.more[v]=!CM.more[v];if(v==='c')return cmCorpD();if(v==='b')return cmBookD();if(CM.more.f&&CM.first&&!CM.first.all)return cmFirstL(true);return cmFirstD()}
- if(k==='load')return v==='near'?cmNearL():cmFirstL(CM.first&&CM.first.rest);
+ if(k==='load')return v==='both'?(CM.D.P=undefined,cmTotD(),cmMeetD(),cmBothL()):v==='near'?cmNearL():cmFirstL(CM.first&&CM.first.rest);
  if(k==='open'){const r=CM.rows[+v];if(r)openRef(r);return}
  if(k==='go'){const[id,r]=v.split(':');if(r&&CM.by!=='r'){CM.by='r';cmDraw()}const c=$('#'+id);c.scrollIntoView({block:'start',behavior:soMove()});c.classList.remove('hflash');void c.offsetWidth;c.classList.add('hflash')}});
 $('#cmTl').addEventListener('pointerover',e=>{const b=e.target.closest('button');if(b&&CM.X&&e.pointerType==='mouse')cmInfo(+b.dataset.cm.slice(3))});
 $('#cmTl').addEventListener('focusin',e=>{const b=e.target.closest('button');if(b&&CM.X)cmInfo(+b.dataset.cm.slice(3))});
 $('#cmTl').addEventListener('pointerleave',()=>{if(CM.X)cmInfo(CM.pt)});
 {let t,w=innerWidth;addEventListener('resize',()=>{if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(()=>{if(S.cmp&&CM.X)cmTimeD()},200)})}
+/* start on the suggestions, or on a suggested word, as soon as the pointer or keyboard reaches it */
+['pointerenter','pointerdown','focus'].forEach(n=>$('#tabC').addEventListener(n,()=>{if(S.q&&S.total&&!S.err)cmSugL()}));
+['pointerover','pointerdown','focusin'].forEach(n=>$('#cmEx').addEventListener(n,e=>{const t=e.target.closest('[data-cm^="sug:"]');if(!t)return;const w=t.dataset.cm.slice(4);cmPack().then(pk=>{if(pk&&pk.words[w])return;cmWord(w).catch(()=>{});cmBoth(S.q,w).catch(()=>{})})}));
 addFolds();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;const id=b.dataset.fold,card=$('#'+id);
  if(FOLD.has(id))FOLD.delete(id);else FOLD.add(id);store.set('fold',[...FOLD]);syncFold(card);track('chart-fold',{chart:TR_CARDS[id]||id,hidden:FOLD.has(id)});if(FOLD.has(id)){syncHid();const hb=$('#hidBar [data-unhide="'+id+'"]');if(hb)hb.focus({preventScroll:true})}
