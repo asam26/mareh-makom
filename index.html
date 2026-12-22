@@ -482,6 +482,15 @@ button.ubar{cursor:pointer}button.ubar:hover span{text-decoration:underline}
 .bper>div>span{display:flex;flex-wrap:wrap;gap:4px}
 .chipw{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:2px 9px;font-size:13px;min-height:28px}
 .chipw em{font-style:normal;color:var(--mute);margin-inline-start:3px}
+.sph{position:relative;isolation:isolate;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:10px}
+.sph.drag{cursor:grabbing}.sph.drag .cw{pointer-events:none}
+.sph svg{position:absolute;inset:0;width:100%;height:100%;display:block}.sph .po{fill:light-dark(#d5c8b1,#5a4f42)}
+.sph .g0{stop-color:light-dark(#ffffff,#4a4136)}.sph .g1{stop-color:light-dark(#fdfaf4,#3d352c)}.sph .g2{stop-color:light-dark(#e9dfcd,#2f2922)}
+.sph .cw{position:absolute;left:50%;top:50%;margin:0;padding:3px 5px;line-height:1.15;white-space:nowrap;will-change:transform,opacity}
+.sph .cw:nth-child(n){color:var(--ink)}.sph .cw.t1:nth-child(n){color:var(--act)}.sph .cw.t2:nth-child(n){color:var(--ui)}
+.sph .cw.me{color:var(--ink)}
+.sph .cw:hover,.sph .cw:focus-visible{background:var(--card);border-radius:6px;opacity:1!important;z-index:99!important}
+.sphb .btn{flex:none;min-height:36px;padding:4px 14px;font-size:14px}.sphb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
 .cloud{text-align:center;line-height:1.3;padding:6px 0}
 .gtog{display:flex;flex-wrap:wrap;gap:6px 8px;margin:2px 0 8px}
 .gvals{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:4px 0 2px;direction:rtl}
@@ -596,6 +605,12 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 .trace ul{list-style:none;margin:0;padding:0 0 0 14px;border-left:1px dashed var(--line)}
 .trace>ul{padding-left:0;border-left:0}
 .trace li{margin:4px 0}
+.v3{position:relative;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:10px}
+.v3.drag{cursor:grabbing}.v3.pick{cursor:pointer}.v3 canvas{display:block;width:100%;height:100%;border-radius:10px}
+.v3b{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-top:4px}.v3b>span:first-child{flex:1 1 220px}
+.v3b .vb{display:flex;gap:6px}.v3b .btn{min-height:36px;min-width:40px;padding:4px 12px;font-size:14px}
+.v3tip{position:absolute;z-index:3;max-width:min(300px,80%);background:var(--ink);color:var(--card);font-size:13px;line-height:1.4;padding:6px 10px;border-radius:8px;pointer-events:none}
+.v3tip b{display:block}.v3tip [dir=rtl]{font-size:15px}
 .arcs,.flow{display:block;width:100%}
 .arcs{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .arcs path{fill:none;stroke-width:1.3;opacity:.5}
@@ -702,13 +717,13 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="chart wide" id="booksCard"><div class="cardh"><h3>When the books that use it were written</h3></div><p class="cnote" id="booksNote"></p><div id="books"></div></div>
     <div class="chart wide" id="heatCard" hidden><div class="cardh"><h3 id="heatH">Where in the book it appears</h3></div><p class="cnote" id="heatNote"></p><div id="heat"></div></div>
     <div class="chart wide" id="parCard" hidden><div class="cardh"><h3>Torah portions</h3><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-pv2="n">Verses</button><button type="button" data-pv2="r">Per 100 verses</button></span></div><p class="cnote" id="parNote"></p><p class="stinfo" id="parInfo" aria-live="polite"></p><div id="par"></div></div>
-    <div class="chart" id="phraseCard"><div class="cardh"><h3>Common phrases</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-pv="list">List</button><button type="button" data-pv="cloud">Cloud</button></span></div><p class="cnote" id="phraseNote"></p><div id="phrases"></div></div>
-    <div class="chart" id="nearCard"><div class="cardh"><h3>Words nearby</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-nv="list">List</button><button type="button" data-nv="cloud">Cloud</button></span></div><p class="cnote">Words within five of the match, most frequent first. Click one to search for both.</p><div id="near"></div></div>
-    <div class="chart wide" id="gemCard"><div class="cardh"><h3>Gematria</h3></div><div class="gtog"><span class="seg2 sm" role="group" aria-label="Counting system"><button type="button" data-gm="standard">Standard</button><button type="button" data-gm="gadol">Gadol</button><button type="button" data-gm="katan">Katan</button></span><span class="seg2 sm" role="group" aria-label="Forms"><button type="button" data-gf="written">As written</button><button type="button" data-gf="noprefix">Without prefixes</button></span><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-gv="list">List</button><button type="button" data-gv="cloud">Cloud</button></span></div><p class="cnote" id="gemNote">Gematria adds up the number value of each Hebrew letter. <b>Standard</b> counts final letters like regular ones, <b>Gadol</b> gives them 500 to 900, and <b>Katan</b> drops the zeros (ש is 3). The word list covers Sefaria's whole Hebrew library, counted from its bulk export with vowels ignored. Left out: single letters, abbreviations and numbers written with ׳ or ״, words seen fewer than three times, and anything past the 300 most used for each value. <b>Without prefixes</b> folds forms like <bdi>ובשלום</bdi> into <bdi>שלום</bdi> when the shorter word is at least twice as common. Click a word to search for it.</p><div id="gemAsk"></div><div id="gemVals"></div><div id="gem"></div></div>
+    <div class="chart" id="phraseCard"><div class="cardh"><h3>Common phrases</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-pv="list">List</button><button type="button" data-pv="cloud">Cloud</button><button type="button" data-pv="3d">3D</button></span></div><p class="cnote" id="phraseNote"></p><div id="phrases"></div></div>
+    <div class="chart" id="nearCard"><div class="cardh"><h3>Words nearby</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-nv="list">List</button><button type="button" data-nv="cloud">Cloud</button><button type="button" data-nv="3d">3D</button></span></div><p class="cnote">Words within five of the match, most frequent first. Click one to search for both.</p><div id="near"></div></div>
+    <div class="chart wide" id="gemCard"><div class="cardh"><h3>Gematria</h3></div><div class="gtog"><span class="seg2 sm" role="group" aria-label="Counting system"><button type="button" data-gm="standard">Standard</button><button type="button" data-gm="gadol">Gadol</button><button type="button" data-gm="katan">Katan</button></span><span class="seg2 sm" role="group" aria-label="Forms"><button type="button" data-gf="written">As written</button><button type="button" data-gf="noprefix">Without prefixes</button></span><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-gv="list">List</button><button type="button" data-gv="cloud">Cloud</button><button type="button" data-gv="3d">3D</button></span></div><p class="cnote" id="gemNote">Gematria adds up the number value of each Hebrew letter. <b>Standard</b> counts final letters like regular ones, <b>Gadol</b> gives them 500 to 900, and <b>Katan</b> drops the zeros (ש is 3). The word list covers Sefaria's whole Hebrew library, counted from its bulk export with vowels ignored. Left out: single letters, abbreviations and numbers written with ׳ or ״, words seen fewer than three times, and anything past the 300 most used for each value. <b>Without prefixes</b> folds forms like <bdi>ובשלום</bdi> into <bdi>שלום</bdi> when the shorter word is at least twice as common. Click a word to search for it.</p><div id="gemAsk"></div><div id="gemVals"></div><div id="gem"></div></div>
     <div class="chart" id="formsCard" hidden><div class="cardh"><h3>Word forms matched</h3></div><p class="cnote">Which spellings and prefixed forms the search found, as a share of passages in the sample.</p><div id="forms"></div></div>
     <div class="chart" id="themeCard"><div class="cardh"><h3>Themes Sefaria has tagged</h3></div><p class="cnote" id="themeNote"></p><div id="themes"></div></div>
     <div class="chart" id="taughtCard"><div class="cardh"><h3>Most taught today</h3></div><p class="cnote">Passages Sefaria ranks as most popular, with how many public source sheets quote each: a sign of what teachers use now. Counts are kept in this browser for up to 30 days. Click one to open it.</p><div id="taught"></div></div>
-    <div class="chart wide" id="clusterCard"><div class="cardh"><h3>Usage clusters</h3><span class="seg2 sm" role="group" aria-label="Color by"><button type="button" data-cc="corpus">By corpus</button><button type="button" data-cc="era">By era</button></span><button type="button" class="lensT" data-lens aria-pressed="true" title="Spread out the dots under the pointer">Magnifier</button></div><p class="cnote" id="clNote"></p><div class="zbar" id="clZ" aria-live="polite"></div><div id="clusters"></div><div class="legend" id="clLegend"></div></div>
+    <div class="chart wide" id="clusterCard"><div class="cardh"><h3>Usage clusters</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-cv="2d">Flat</button><button type="button" data-cv="3d">3D</button></span><span class="seg2 sm" role="group" aria-label="Color by"><button type="button" data-cc="corpus">By corpus</button><button type="button" data-cc="era">By era</button></span><button type="button" class="lensT" data-lens aria-pressed="true" title="Spread out the dots under the pointer">Magnifier</button></div><p class="cnote" id="clNote"></p><div class="zbar" id="clZ" aria-live="polite"></div><div id="clusters"></div><div class="legend" id="clLegend"></div></div>
     <div class="chart wide" id="mapCard"><div class="cardh"><h3>Where it was written</h3></div><div class="erabtns" id="mapEras" role="group" aria-label="Period"></div><p class="cnote" id="mapNote"></p><div class="maprow"><div id="map"></div><aside id="mapInfo" hidden aria-live="polite"></aside></div></div>
     <div class="chart wide" id="setsCard"><div class="cardh"><h3>How corpus, period and place line up</h3></div><p class="cnote" id="setsNote">Every result, followed from its corpus to the period and place its book was written, as Sefaria’s catalog records them. The thicker the ribbon, the more results take that path. Tap a block or ribbon to follow it.</p><p class="stinfo" id="setsInfo" aria-live="polite">Tap a block or ribbon for details.</p><div id="sets"></div></div>
    </div>
@@ -717,7 +732,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <div class="lkhead"><b>How these passages cite one another</b></div>
    <p id="lkScope"></p>
    <details class="howto"><summary>How to read this</summary><div>
-    <p><b>Citations across time.</b> Passages, or whole books, sit on a line from earliest to latest. Each arc joins one to a later one that quotes, cites or comments on it, and bigger dots are cited more often. Point at a dot to trace its links, click or tap it for details, and drag across the line to zoom to a period.</p>
+    <p><b>Citations across time.</b> Passages, or whole books, sit on a line from earliest to latest. Each arc joins one to a later one that quotes, cites or comments on it, and bigger dots are cited more often. Point at a dot to trace its links, click or tap it for details, and drag across the line to zoom to a period. <b>3D</b> stacks the same texts by date, earliest at the top; drag to spin it.</p>
     <p><b>Most cited.</b> Ranked by how often each is cited, either by the other passages here or anywhere in Sefaria. Click one to see it on the timeline.</p>
     <p><b>Flow between corpora.</b> The corpus being cited is on the left and the corpus citing it on the right; band width is the number of connections. Click a band to show only those arcs.</p>
     <p><b>Found by software.</b> Most links in Sefaria were entered by editors or come from printed reference works. “Found by software” links are quotations Sefaria’s software detected automatically by matching wording between texts. They add many connections, especially quotations of Tanakh, but some are false matches of common phrases, so they’re off by default.</p>
@@ -739,7 +754,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
      <div id="lkFilt"></div>
     </div>
     <div id="lkStats"></div>
-    <div class="chart" id="arcCard"><div class="cardh"><h3>Citations across time</h3><button type="button" class="lensT" data-lens aria-pressed="true" title="Spread out the dots under the pointer">Magnifier</button></div><p class="cnote" id="arcNote"></p><div class="zbar" id="arcZ" aria-live="polite"></div><div id="arcRow"><div id="arc"></div><aside id="lkSide" hidden></aside></div><div id="arcLegend" class="legend" role="group" aria-label="Corpora: click to show or hide"></div></div>
+    <div class="chart" id="arcCard"><div class="cardh"><h3>Citations across time</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-av="2d">Timeline</button><button type="button" data-av="3d">3D</button></span><button type="button" class="lensT" data-lens aria-pressed="true" title="Spread out the dots under the pointer">Magnifier</button></div><p class="cnote" id="arcNote"></p><div class="zbar" id="arcZ" aria-live="polite"></div><div id="arcRow"><div id="arc"></div><aside id="lkSide" hidden></aside></div><div id="arcLegend" class="legend" role="group" aria-label="Corpora: click to show or hide"></div></div>
     <div class="chart" id="citedCard"><div class="cardh"><h3 id="citedH">Most-cited passages</h3><select id="citeScope" aria-label="Count citations from"><option value="in">Cited by these results</option><option value="all">Cited anywhere in Sefaria</option></select></div><div id="cited"></div></div>
     <div class="chart" id="flowCard"><div class="cardh"><h3>How citations flow between corpora</h3><span class="seg2 sm" role="group" aria-label="Size bands by"><button type="button" data-flr="n">Citations</button><button type="button" data-flr="r">Per 100,000 words</button></span></div><p class="stinfo small" id="flowZ"></p><div id="flow"></div></div>
    </div>
@@ -1281,7 +1296,7 @@ async function search(page=0,fromInput=false){
  if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
  if(page===0){trSearch();loadSB();if(fromInput){FB.n++;store.set('fbN',FB.n)}}
  S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
- if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={}}}
+ if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();nextViews();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.par=null;U.parSel=-1;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={}}}
  try{history.replaceState(null,'',shareHash())}catch(e){}
  busy(page===0);$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
  try{
@@ -1848,14 +1863,75 @@ function cap(key,items){if(items.length<=7)return items.join('');const o=OPEN.ha
 function wordList(m,max,cls){const a=[...m].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,max);if(!a.length)return'<p class="muted small">Not enough examples in the sample.</p>';const mx=a[0][1];return cap(cls,a.map(([w,c])=>`<button type="button" class="ubar ${cls}" data-w="${esc(w)}" title="${c} passages in the sample · search for this"><span dir="auto">${esc(w)}</span><i style="width:${Math.max(3,c/mx*100).toFixed(1)}%"></i><em>${c}</em></button>`))}
 function cloudHtml(m,max,lo,hi,o={}){const at=o.attr||'w',unit=o.unit||'passages';const a=[...m].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,max);if(!a.length)return'<p class="muted small">Not enough examples in the sample.</p>';const mx=a[0][1];const sh=[...a].sort((x,y)=>x[0].localeCompare(y[0]));
  return`<div class="cloud" dir="auto">${sh.map(([w,c])=>`<button type="button" class="cw${w===o.mark?' me':''}" data-${at}="${esc(w)}" style="font-size:${(lo+(hi-lo)*Math.sqrt(c/mx)).toFixed(0)}px;opacity:${w===o.mark?1:(0.55+0.45*c/mx).toFixed(2)}" title="${c.toLocaleString()} ${unit} · search for this">${esc(w)}</button>`).join(' ')}</div>`}
+/* the 3D view: words around a slowly turning cloud made of round puffs, the most common near the middle. Drag to spin; it stands still while pointed at, off screen, paused, or when the device asks for less motion */
+const SPHS={};
+/* puffs: angle around the cloud, distance out (1 = edge), height, size; laid out so it looks like a cloud from every side */
+const PUFF=[[.2,1,-.42,.5],[1.2,1,-.36,.58],[2.3,1,-.45,.47],[3.3,1,-.38,.56],[4.3,1,-.42,.5],[5.3,1,-.36,.57],[.9,.52,.12,.56],[2.9,.6,.02,.5],[4.6,.5,.16,.6],[0,0,-.3,.68],[1.9,.12,.38,.6]];
+const cloudR=v=>{const T=[[-.85,.7],[-.4,.9],[0,.84],[.4,.58],[.85,.3]];if(v<=T[0][0])return T[0][1];for(let i=1;i<T.length;i++)if(v<=T[i][0]){const[a,b]=T[i-1],[c,d]=T[i];return b+(d-b)*(v-a)/(c-a)}return .3};
+function drawSphere(m,box,o={}){
+ const at=o.attr||'w',unit=o.unit||'passages',what=o.what||'words',SPH=SPHS[box.id]||(SPHS[box.id]={yaw:-.15,pitch:.1,vy:0,vp:0,on:null,id:0}),gid='puff-'+box.id;
+ cancelAnimationFrame(SPH.id);SPH.id=0;if(SPH.io){SPH.io.disconnect();SPH.ro.disconnect();SPH.io=null}
+ const narrow=box.clientWidth<480,a=[...m].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,narrow?o.few||32:o.max||45);
+ if(a.length<6){box.innerHTML=a.length?cloudHtml(m,45,13,32,o):'<p class="muted small">Not enough examples in the sample.</p>';return}
+ if(SPH.on===null)SPH.on=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const mx=a[0][1],lo=narrow?o.lo||14:o.lo||15,hi=narrow?o.hi||32:o.hi+2||38;
+ box.innerHTML=`<div class="sph" role="group" aria-label="The most common ${what}, around a turning cloud"><svg aria-hidden="true"><defs><radialGradient id="${gid}" cx=".38" cy=".28" r=".8"><stop class="g0" offset="0"/><stop class="g1" offset=".5"/><stop class="g2" offset="1"/></radialGradient></defs><g class="po">${PUFF.map(()=>'<circle/>').join('')}</g><g>${PUFF.map(()=>`<circle fill="url(#${gid})"/>`).join('')}</g></svg>${a.map(([w,c],i)=>`<button type="button" class="cw${i<5?' t1':i<18?' t2':''}${w===o.mark?' me':''}" data-${at}="${esc(w)}" dir="auto" style="font-size:${(lo+(hi-lo)*Math.sqrt(c/mx)).toFixed(0)}px" title="${c.toLocaleString()} ${unit} · search for this">${esc(w)}</button>`).join('')}</div><div class="sphb"><span class="small muted">Drag to spin. Bigger ${what} are more common.</span><button type="button" class="btn sm" data-sphp></button></div>`;
+ const st=box.querySelector('.sph'),pb=box.querySelector('[data-sphp]'),els=[...st.querySelectorAll('.cw')],svg=st.querySelector('svg'),[gO,gF]=svg.querySelectorAll('g'),po=[...gO.children],pf=[...gF.children];
+ let W=0,rx=0,ry=0,seen=true,hover=false,drag=null,moved=false,last=0,P=[],aim=null,ord='';
+ const lab=()=>{pb.textContent=SPH.on?'Pause':'Spin'};lab();
+ const place=()=>{W=st.clientWidth;if(!W)return;const H=W<480?300:Math.min(420,Math.round(W*.68));st.style.height=H+'px';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);ry=H/2-18;rx=Math.min(W/2-6,ry*1.45);
+  P=els.map((e,i)=>({e,w:e.offsetWidth,h:e.offsetHeight,lat:-.12+(i%2?1:-1)*Math.pow(i/els.length,.8)*.68,d:.84+.16*((i*.618)%1),lon:i*2.39996,z:9}));
+  /* nudge apart any words that would overlap on the surface */
+  for(let k=0;k<220;k++){let hit=false;for(let i=1;i<P.length;i++)for(let j=0;j<i;j++){const p=P[i],q=P[j],c=cloudR((p.lat+q.lat)/2)*rx*.9;let d=(p.lon-q.lon)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;
+    const dx=d*c,dy=(p.lat-q.lat)*ry,ox=(p.w+q.w)/2+4-Math.abs(dx),oy=(p.h+q.h)/2-Math.abs(dy);if(ox<=0||oy<=0)continue;hit=true;
+    if(oy<ox*.8){const s=(dy<0?-1:1)*oy/ry*.3;p.lat+=s;q.lat-=s*.6}else{const s=(dx<0?-1:1)*ox/c*.3;p.lon+=s;q.lon-=s*.6}}
+   P.forEach(p=>{p.lat=Math.max(-.8,Math.min(.76,p.lat))});if(!hit)break}
+  paint()};
+ const paint=()=>{const cp=Math.cos(SPH.pitch),sp=Math.sin(SPH.pitch);
+  const B=PUFF.map(([a,d,y,r],i)=>{const R=r*ry,D=Math.max(0,rx-R)*d,z=D*Math.cos(a+SPH.yaw);return{i,R,x:W/2+D*Math.sin(a+SPH.yaw),y:ry+18-(y*ry*cp-z*sp),z:y*ry*sp+z*cp}});
+  for(const b of B)for(const[c,g]of[[po[b.i],1.5],[pf[b.i],0]]){c.setAttribute('cx',b.x.toFixed(1));c.setAttribute('cy',b.y.toFixed(1));c.setAttribute('r',(b.R+g).toFixed(1))}
+  const o2=B.sort((a,b)=>a.z-b.z).map(b=>b.i).join();if(o2!==ord){ord=o2;gF.append(...B.map(b=>pf[b.i]))}
+  for(const p of P){const R=cloudR(p.lat)*p.d*rx,lim=Math.max(0,W/2-p.w/2-2),X=Math.max(-lim,Math.min(lim,R*.9*Math.sin(p.lon+SPH.yaw))),Z=Math.cos(p.lon+SPH.yaw),Y=p.lat*ry*cp-Z*R*sp,k=.72+.28*Z,o=Z>0?.34+.66*Math.pow(Z,.7):.34+.24*Z;
+   p.e.dataset.k=k.toFixed(3);p.e.style.transform=`translate(-50%,-50%) translate(${X.toFixed(1)}px,${(-Y).toFixed(1)}px) scale(${k.toFixed(3)})`;p.e.style.opacity=o.toFixed(2);
+   const z=Math.round((Z+1)*20);if(z!==p.z){p.z=z;p.e.style.zIndex=z;p.e.style.pointerEvents=Z<0?'none':''}}};
+ const tick=t=>{SPH.id=0;if(!st.isConnected||!seen||document.hidden)return;const dt=Math.min(50,t-(last||t))/1000;last=t;
+  if(aim){const f=1-Math.exp(-9*dt);SPH.yaw+=(aim.y-SPH.yaw)*f;SPH.pitch+=(aim.p-SPH.pitch)*f;if(Math.abs(aim.y-SPH.yaw)+Math.abs(aim.p-SPH.pitch)<.004)aim=null}
+  else if(!drag){const still=!SPH.on||hover||st.querySelector(':focus-visible'),to=still?0:.22,f=1-Math.exp(-2.6*dt);SPH.vy+=(to-SPH.vy)*f;SPH.vp+=(0-SPH.vp)*f;SPH.yaw+=SPH.vy*dt;SPH.pitch=Math.max(-.16,Math.min(.16,SPH.pitch+SPH.vp*dt));
+   if(still&&Math.abs(SPH.vy)+Math.abs(SPH.vp)<.004){SPH.vy=SPH.vp=0;paint();return}}
+  paint();SPH.id=requestAnimationFrame(tick)};
+ const wake=()=>{if(!SPH.id&&st.isConnected){last=0;SPH.id=requestAnimationFrame(tick)}};SPH.wake=wake;
+ const jump=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches&&aim){SPH.yaw=aim.y;SPH.pitch=aim.p;aim=null;paint()}else wake()};
+ st.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true});
+ st.addEventListener('pointerleave',()=>{hover=false;wake()});
+ st.addEventListener('pointerdown',e=>{if(e.button)return;moved=false;aim=null;drag={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,t:e.timeStamp};SPH.vy=SPH.vp=0});
+ st.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(!moved){if(Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<6)return;moved=true;st.classList.add('drag');try{st.setPointerCapture(e.pointerId)}catch(_){}}
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y,dt=Math.max(8,e.timeStamp-drag.t)/1000;drag.x=e.clientX;drag.y=e.clientY;drag.t=e.timeStamp;SPH.yaw+=dx/rx;SPH.pitch=Math.max(-.16,Math.min(.16,SPH.pitch+dy/ry));SPH.vy=SPH.vy*.6+dx/rx/dt*.4;SPH.vp=SPH.vp*.6+dy/ry/dt*.4;paint()});
+ const up=e=>{if(!drag||e.pointerId!==drag.id)return;if(!moved||e.timeStamp-drag.t>90||matchMedia('(prefers-reduced-motion:reduce)').matches)SPH.vy=SPH.vp=0;SPH.vy=Math.max(-7,Math.min(7,SPH.vy));drag=null;st.classList.remove('drag');wake()};
+ st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+ st.addEventListener('click',e=>{if(moved&&e.detail){e.stopPropagation();e.preventDefault();moved=false}},true);
+ st.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;const p=P.find(p=>p.e===e.target);if(!p)return;st.scrollLeft=st.scrollTop=0;let y=-p.lon;y+=Math.round((SPH.yaw-y)/(2*Math.PI))*2*Math.PI;aim={y,p:.05};jump()});
+ st.addEventListener('focusout',()=>wake());
+ pb.addEventListener('click',()=>{SPH.on=!SPH.on;lab();wake()});
+ SPH.ro=new ResizeObserver(()=>{if(st.clientWidth&&st.clientWidth!==W)place()});SPH.ro.observe(st);
+ SPH.io=new IntersectionObserver(x=>{seen=x[x.length-1].isIntersecting;if(seen)wake()});SPH.io.observe(st);
+ place();if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(st.isConnected)place()});wake()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)Object.values(SPHS).forEach(x=>x.wake&&x.wake())});
+/* starting views: each new search moves every card to its next view, staggered so the cloud cards never start alike. A view picked by hand is kept from then on (sfs.views, and sfs.tmv for Where it surfaces). Only switches that show the same numbers another way take turns */
+const VIEWS={near:[['3d','list','cloud'],v=>{U.nv=v}],phr:[['cloud','3d','list'],v=>{U.pv=v}],gem:[['list','cloud','3d'],v=>{GEM.v=v}],tm:[['tm','sun'],v=>{S.rt=v}],st:[['n','n','p','p'],v=>{U.st=v}],cc:[['era','corpus'],v=>{U.cc=v}]};
+const VPICK=(v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{})(store.get('views',{}));let VQ=null;
+if(!VPICK.tm&&(store.get('tmv',null)||store.get('rt','n')==='r'))VPICK.tm=S.rt;
+function pickView(k,v){VPICK[k]=v;store.set('views',VPICK)}
+function nextViews(){if(VQ===S.q)return;VQ=S.q;const n=Math.max(0,Math.floor(+store.get('viewN',0))||0);store.set('viewN',(n+1)%12);
+ for(const k in VIEWS){const[a,set]=VIEWS[k];set(k==='tm'&&VPICK.tm?S.rt:a.includes(VPICK[k])?VPICK[k]:a[n%a.length])}}
 function byPeriod(key,max){const rows=U.an.byEra.map((E,i)=>({E,i})).filter(x=>x.E.n>=15);if(rows.length<2)return'';return`<h4 class="uh">By period</h4><div class="bper">${rows.map(({E,i})=>{const a=[...E[key]].filter(x=>x[1]>1).sort((x,y)=>y[1]-x[1]).slice(0,max);return`<div><b title="${esc(ERAS[i].r)} · ${E.n} passages in the sample">${esc(ERAS[i].n)}</b><span>${a.length?a.map(([w,c])=>`<button type="button" class="chipw" data-w="${esc(w)}" dir="auto">${esc(w)} <em>${c}</em></button>`).join(''):'<span class="muted small">no repeats</span>'}</span></div>`}).join('')}</div>`}
 function drawWords(){
  for(const id of ['#phrases','#near','#forms']){if(U.err.sample){$(id).innerHTML=uErr('sample')}else if(!U.an)load(id,'Reading a sample of passages…')}
  $('#formsCard').hidden=settings().field==='exact'||(U.an&&U.an.forms.size<2);
  if(!U.an||U.err.sample)return;
- const A=U.an;$('#phraseNote').textContent=`From ${A.n.toLocaleString()} passages${frFull()||S.collected||S.total<=1000?'':' sampled across the results'}. Click one to search for it.`;
- $('#phrases').innerHTML=U.pv==='cloud'?cloudHtml(A.phr,35,13,26):wordList(A.phr,20,'ph')+byPeriod('phr',4);
- if(U.nv==='cloud')$('#near').innerHTML=cloudHtml(A.near,45,13,32);
+ const A=U.an;$('#nearCard .cnote').textContent=`Words within five of the match${U.nv==='list'?', most frequent first':''}. Click one to search for both.`;$('#phraseNote').textContent=`From ${A.n.toLocaleString()} passages${frFull()||S.collected||S.total<=1000?'':' sampled across the results'}. Click one to search for it.`;
+ if(U.pv==='3d')drawSphere(A.phr,$('#phrases'),{what:'phrases',max:26,few:12,lo:13,hi:23});else $('#phrases').innerHTML=U.pv==='cloud'?cloudHtml(A.phr,35,13,26):wordList(A.phr,20,'ph')+byPeriod('phr',4);
+ if(U.nv==='3d')drawSphere(A.near,$('#near'));
+ else if(U.nv==='cloud')$('#near').innerHTML=cloudHtml(A.near,45,13,32);
  else $('#near').innerHTML=wordList(A.near,20,'nw')+byPeriod('near',6);
  if(!$('#formsCard').hidden){const a=[...A.forms].sort((x,y)=>y[1]-x[1]).slice(0,20),tot=[...A.forms.values()].reduce((x,y)=>x+y,0)||1;$('#forms').innerHTML=cap('forms',a.map(([w,c])=>`<div class="ubar"><span dir="auto">${esc(w)}</span><i style="width:${Math.max(3,c/a[0][1]*100).toFixed(1)}%"></i><em>${Math.round(c/tot*100)}%</em></div>`))}
 }
@@ -1881,12 +1957,13 @@ function drawGem(){
  const vals=words.map(w=>gemVal(w,m)),v=vals.reduce((a,b)=>a+b,0),one=words.length===1?words[0]:null;
  $('#gemVals').innerHTML=`<div class="gvals" aria-label="Gematria values">${words.map((w,i)=>`${i?'<span class="gop">+</span>':''}<span class="gw"><b>${esc(w)}</b><em>${vals[i].toLocaleString()}</em></span>`).join('')}${one?'':`<span class="gop">=</span><span class="gt" dir="ltr">Total <em>${v.toLocaleString()}</em></span>`}</div>`;
  if(!LZ.seen.has('gemCard')){GEM.wait=true;GEM.tok++;load('#gem','Loading the word list…');return}GEM.wait=false;
- const tok=++GEM.tok,head=`<h4 class="uh">${one?'Words':'Single words'} worth ${v.toLocaleString()} (${GSYS[m]}, ${GFORM[f].toLowerCase()})${GEM.v==='cloud'?', larger when used more':', most used first'}</h4>`;
+ const tok=++GEM.tok,head=`<h4 class="uh">${one?'Words':'Single words'} worth ${v.toLocaleString()} (${GSYS[m]}, ${GFORM[f].toLowerCase()})${GEM.v!=='list'?', larger when used more':', most used first'}</h4>`;
  load('#gem','Loading the word list…');
  gemList(m,f,v).then(arr=>{if(tok!==GEM.tok)return;GEM.cur={m,f,v,arr};
   if(!arr.length){$('#gem').innerHTML=head+`<p class="muted small">No word in the library adds up to ${v.toLocaleString()}, among words used at least three times.</p>`;return}
   const pos=one?arr.findIndex(x=>x[0]===one):-1,mx=arr[0][1];
   const where=one?`<p class="small muted" style="margin:2px 0 6px">${pos>=0?`Your search, <span dir="rtl">${esc(one)}</span>, is number ${pos+1} of ${arr.length}${arr.length>=300?' listed':''}.`:`Your search, <span dir="rtl">${esc(one)}</span>, isn't among the ${arr.length} listed${f==='noprefix'?', perhaps because its prefixes were folded into a shorter word':''}.`}</p>`:'';
+  if(GEM.v==='3d'){$('#gem').innerHTML=head+where+'<div id="gem3"></div>';drawSphere(new Map(arr),$('#gem3'),{attr:'gw',unit:'times in the library',mark:one});return}
   const body=GEM.v==='cloud'?cloudHtml(new Map(arr),60,14,34,{attr:'gw',unit:'times in the library',mark:one}):cap('gem:'+m+f+v,arr.map(([w,c])=>`<button type="button" class="ubar${w===one?' me':''}" data-gw="${esc(w)}" title="${c.toLocaleString()} times in Sefaria's library · search for this"><span dir="rtl">${esc(w)}</span><i style="width:${Math.max(3,c/mx*100).toFixed(1)}%"></i><em>${c.toLocaleString()}</em></button>`));
   $('#gem').innerHTML=head+where+body})
  .catch(()=>{if(tok!==GEM.tok)return;GEM.cur=null;$('#gem').innerHTML=`<p class="muted small">The word list isn’t available right now, so only the values are shown. <button type="button" class="nclear" data-gretry>Try again</button></p>`});
@@ -1966,7 +2043,7 @@ function drawPar(){
  const card=$('#parCard');const has=torahN()>0;card.hidden=!has;if(!has)return;
  document.querySelectorAll('[data-pv2]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv2===(U.pv2||'n')));
  const box='#par';if(U.err.par){$(box).innerHTML=uErr('par');$('#parInfo').textContent='';return}
- if(!U.par){load(box,'Finding the Torah verses…');$('#parNote').textContent='';$('#parInfo').textContent='';return}
+ if(!U.par||U.par.none){load(box,'Finding the Torah verses…');$('#parNote').textContent='';$('#parInfo').textContent='';return}
  const P=U.par,rt=U.pv2==='r',val=i=>rt?P.cnt[i]/PARS[i][5]*100:P.cnt[i],mx=Math.max(...PARS.map((_,i)=>val(i)))||1,he=HEB.test(S.q);
  const fmt=v=>rt?(v>=10?Math.round(v):v.toFixed(1)):v.toLocaleString();
  const books=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy'];
@@ -2134,6 +2211,120 @@ function drawTaught(){
  const mx=T[0].n;
  $(box).innerHTML=cap('taught',T.map((x,i)=>`<button type="button" class="ubar" data-ti="${i}" title="${x.n} public source sheets quote ${esc(x.r.ref)} · open the passage"><span>${esc(x.r.ref)}</span><i style="width:${Math.max(3,x.n/mx*100).toFixed(1)}%"></i><em>${x.n.toLocaleString()}</em></button>`));
 }
+/* ---- 3D views (usage clusters, citations) ----
+   One small canvas renderer, no library. Drag or arrow keys turn it, it turns slowly by itself, and it stands still
+   while pointed at, off screen, paused, or when the device asks for less motion. */
+const V3={};
+const v3col=(host,c)=>{const p=document.createElement('i');p.style.cssText='display:none;color:'+c;host.append(p);const v=getComputedStyle(p).color;p.remove();return v};
+/* nodes {x,y,z,r,col,tip,dim,sel}, edges [a,b,col,width], labels {x,y,z,t,on,pick}, levels {y,t}: heights marked with a ring and a caption */
+function view3d(key,box,o){
+ const st=V3[key]||(V3[key]={yaw:.5,pitch:o.levels?.16:.3,zoom:1,on:null});if(st.stop)st.stop();if(st.of!==o.of){st.of=o.of;st.zoom=1}
+ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(st.on===null)st.on=!calm;
+ box.innerHTML=`<div class="v3" tabindex="0" role="group" aria-label="${o.aria} Arrow keys turn it."><canvas aria-hidden="true"></canvas><div class="v3tip" hidden></div></div><div class="v3b"><span class="small muted">${o.hint}</span><span class="vb"><button type="button" class="btn" data-v="out" aria-label="Zoom out">−</button><button type="button" class="btn" data-v="in" aria-label="Zoom in">+</button><button type="button" class="btn" data-v="play"></button></span></div>`;
+ const el=box.querySelector('.v3'),cv=el.querySelector('canvas'),cx=cv.getContext('2d'),tip=el.querySelector('.v3tip'),play=box.querySelector('[data-v=play]');
+ const N=o.nodes,E=o.edges||[],L=(o.labels||[]).map(l=>({...l,a:0})),Q=N.map(()=>({x:0,y:0,s:1,z:0})),adj=N.map(()=>new Set());E.forEach(e=>{adj[e[0]].add(e[1]);adj[e[1]].add(e[0])});
+ const Rh=Math.max(.01,...N.map(n=>Math.hypot(n.x,n.z))),Rv=Math.max(.01,...N.map(n=>Math.abs(n.y))),pal=new Map();
+ let W=0,H=0,k=1,ky=1,oy=0,C={},id=0,seen=true,hover=-1,over=false,drag=null,last=0,vy=0,dead=false;
+ const colors=()=>{pal.clear();[...N.map(n=>n.col),...E.map(e=>e[2])].forEach(c=>{if(!pal.has(c))pal.set(c,v3col(el,c))});['ink','mute','card','line','act'].forEach(c=>C[c]=v3col(el,`var(--${c})`));C.f=getComputedStyle(document.body).fontFamily;C.he=getComputedStyle(el).getPropertyValue('--he')||C.f};
+ const refit=()=>fit(o.levels?(W<600?54:84):0);
+ const size=()=>{W=el.clientWidth;if(!W)return;H=o.height(W);el.style.height=H+'px';const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);const left=o.levels?(W<600?54:84):0;C.ox=left/2;fit(left)};
+ const D=6*Math.max(Rh,Rv);
+ /* biggest scale at which everything stays in view through a whole turn; citations may also stretch in height, since height is only order */
+ const fit=left=>{const c=Math.cos(st.pitch),s=Math.sin(st.pitch),B=v=>{let x=1e-6,lo=0,hi=0;for(const n of o.levels?[-1,1].flatMap(y=>[0,1,2,3,4,5,6,7].map(i=>({x:Rh*Math.cos(i*Math.PI/4),y:y*Rv,z:Rh*Math.sin(i*Math.PI/4)}))):N)for(let j=0;j<12;j++){const a=j*Math.PI/6,X=n.x*Math.cos(a)+n.z*Math.sin(a),Z=n.z*Math.cos(a)-n.x*Math.sin(a),Y=n.y*v*c-Z*s,f=D/(D-n.y*v*s-Z*c);x=Math.max(x,Math.abs(X*f));lo=Math.min(lo,Y*f);hi=Math.max(hi,Y*f)}return[x,lo,hi]};
+  ky=1;let b=B(1);const w=(W-left)/2-12,h=H-46;if(o.levels){k=w/b[0];for(let i=0;i<14;i++){b=B(ky);ky=Math.max(.3,ky*h/((b[2]-b[1])*k));k=w/b[0]}b=B(ky);k=Math.min(k,h/(b[2]-b[1]))}else k=Math.min(w/b[0],h/(b[2]-b[1]));oy=-(b[1]+b[2])/2*k+6};
+ const proj=(x,y,z,q)=>{const a=Math.cos(st.yaw),b=Math.sin(st.yaw),c=Math.cos(st.pitch),s=Math.sin(st.pitch),X=x*a+z*b,Z=-x*b+z*a,Y=y*ky*c-Z*s,z2=y*ky*s+Z*c,f=D/(D-z2);q.x=W/2+C.ox+X*f*k*st.zoom;q.y=H/2+oy+Y*f*k*st.zoom;q.s=f;q.z=z2;return q};
+ const paint=()=>{if(!W)return;cx.clearRect(0,0,W,H);const act=hover>=0?hover:N.findIndex(n=>n.sel),near=act>=0&&E.length?adj[act]:null,T={};
+  const fade=z=>Math.max(0,Math.min(1,.5+z/(2*Math.max(Rh,Rv))));
+  N.forEach((n,i)=>proj(n.x,n.y,n.z,Q[i]));
+  if(o.levels){cx.lineWidth=1;let ly=-99;o.levels.forEach(v=>{proj(0,v.y,0,T);const y=T.y;if(y<8||y>H-6)return;cx.strokeStyle=C.line;cx.beginPath();for(let i=0;i<=48;i++){const a=i/48*Math.PI*2;proj(Math.cos(a)*Rh,v.y,Math.sin(a)*Rh,T);i?cx.lineTo(T.x,T.y):cx.moveTo(T.x,T.y)}cx.stroke();
+    if(y-ly<15)return;ly=y;cx.fillStyle=C.mute;cx.font=`${W<600?11:12}px ${C.f}`;cx.textAlign='left';cx.direction='ltr';cx.fillText(v.t,4,y+4)})}
+  E.forEach(e=>{const a=Q[e[0]],b=Q[e[1]],hot=near&&(e[0]===act||e[1]===act);cx.globalAlpha=near?(hot?.95:.07):.16+.42*fade((a.z+b.z)/2);cx.strokeStyle=pal.get(e[2]);cx.lineWidth=(hot?1.8:1)*(e[3]||1);cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()});
+  N.map((_,i)=>i).sort((a,b)=>Q[a].z-Q[b].z).forEach(i=>{const n=N[i],q=Q[i],off=n.dim||(near&&i!==act&&!near.has(i));cx.globalAlpha=off?.13:.38+.62*fade(q.z);cx.fillStyle=pal.get(n.col);cx.beginPath();cx.arc(q.x,q.y,n.r*q.s*Math.sqrt(st.zoom)*(i===act?1.3:1),0,7);cx.fill();
+   if(!off){cx.lineWidth=.8;cx.strokeStyle=C.card;cx.stroke()}if(i===act){cx.globalAlpha=1;cx.lineWidth=2;cx.strokeStyle=C.ink;cx.stroke()}});
+  const put=[];let moving=false;
+  L.filter(l=>l.i==null||!near||l.i===act||l.a>.03).map(l=>{proj(l.x,l.y,l.z,T);return{l,x:T.x,y:T.y-12,z:T.z}}).sort((a,b)=>(b.l.on||b.l.i===act?9:0)-(a.l.on||a.l.i===act?9:0)||(b.l.a>.5?.25*Rh:0)+b.z-(a.l.a>.5?.25*Rh:0)-a.z).forEach(p=>{const l=p.l,he=/[\u0590-\u05ff]/.test(l.t);cx.font=he?`600 ${W<600?15:17}px ${C.he}`:`600 ${W<600?12:13}px ${C.f}`;cx.direction=he?'rtl':'ltr';cx.textAlign='center';const w=l.w||(l.w=cx.measureText(l.t).width);
+   const x=Math.min(Math.max(p.x,w/2+4+C.ox*2),W-w/2-4),y=Math.min(Math.max(p.y,16),H-8),ok=!put.some(q=>Math.abs(q.x-x)<(q.w+w)/2+8&&Math.abs(q.y-y)<19)&&p.y>-20&&p.y<H+20;if(ok)put.push({x,y,w,l});const to=ok?(near&&l.i!==act?0:l.i===act&&near?1:.6+.4*fade(p.z)):0;l.a+=(to-l.a)*(calm?1:.2);if(Math.abs(to-l.a)>.02)moving=true;
+   if(l.a<.03)return;cx.globalAlpha=l.a;cx.lineJoin='round';cx.lineWidth=4;cx.strokeStyle=C.card;cx.strokeText(l.t,x,y);cx.fillStyle=l.on?C.act:C.ink;cx.fillText(l.t,x,y)});
+  cx.globalAlpha=1;C.put=put;C.settle=moving};
+ const go=()=>{if(!id&&!dead&&seen)id=requestAnimationFrame(tick)};
+ function tick(t){id=0;if(!el.isConnected){stop();return}const dt=Math.min(50,t-last||16);last=t;const spin=st.on&&!over&&!drag&&hover<0;
+  if(spin)st.yaw+=dt*.00016;if(!drag&&Math.abs(vy)>.0004&&!calm){st.yaw+=vy*dt/16;vy*=.94}else if(!drag)vy=0;paint();if(spin||vy||C.settle)go()}
+ const lab=()=>{play.textContent=st.on?'Pause':'Spin'};lab();
+ const at=e=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ const hit=(x,y,pad)=>{let b=-1,bd=1e9;Q.forEach((q,i)=>{if(N[i].dim)return;const d=Math.hypot(q.x-x,q.y-y)-N[i].r*q.s*Math.sqrt(st.zoom);if(d<pad&&d-q.z*2<bd){bd=d-q.z*2;b=i}});return b};
+ const hitL=(x,y)=>(C.put||[]).find(p=>p.l.pick&&Math.abs(p.x-x)<p.w/2+4&&y>p.y-17&&y<p.y+7);
+ const show=(i,x,y)=>{if(i<0){tip.hidden=true;return}tip.innerHTML=N[i].tip;tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(4,Math.min(W-w-4,x-w/2))+'px';tip.style.top=(y-h-14<0?y+18:y-h-14)+'px'};
+ /* two fingers, or a trackpad pinch (ctrl + wheel), zoom */
+ const F=new Map();let pz=null;const span=()=>{const[a,b]=[...F.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1},zoom=z=>{st.zoom=Math.max(1,Math.min(5,z));go()};
+ el.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom(st.zoom*Math.exp(-e.deltaY*.01))},{passive:false});
+ el.addEventListener('pointerdown',e=>{if(e.button)return;const[x,y]=at(e);if(e.pointerType==='touch'){F.set(e.pointerId,[x,y]);if(F.size>1){drag=null;el.classList.remove('drag');pz=F.size===2?{d:span(),z:st.zoom}:null;return}}drag={x,y,x0:x,y0:y,m:false};vy=0});
+ el.addEventListener('pointermove',e=>{const[x,y]=at(e);if(F.has(e.pointerId)){F.set(e.pointerId,[x,y]);if(pz&&F.size===2){zoom(pz.z*span()/pz.d);return}}if(drag){if(!drag.m&&Math.hypot(x-drag.x0,y-drag.y0)<6)return;if(!drag.m){drag.m=true;hover=-1;show(-1);el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(x){}}vy=(x-drag.x)*.0075;st.yaw+=vy;if(e.pointerType==='mouse')st.pitch=Math.max(o.levels?-.45:-1.3,Math.min(o.levels?.6:1.3,st.pitch+(y-drag.y)*.006)),refit();drag.x=x;drag.y=y;go();return}
+  if(e.pointerType!=='mouse')return;over=true;const h=hit(x,y,5);el.classList.toggle('pick',h>=0||!!hitL(x,y));if(h!==hover){hover=h;go()}show(h,x,y)});
+ el.addEventListener('pointerup',e=>{F.delete(e.pointerId);pz=null;const d=drag;drag=null;el.classList.remove('drag');if(!d)return;if(d.m){go();return}const[x,y]=at(e),l=hitL(x,y),touch=e.pointerType!=='mouse',h=hit(x,y,touch?14:5);if(h<0&&l){l.l.pick();return}
+  if(h>=0){if(o.tapTip&&touch&&hover!==h){hover=h;show(h,x,y);go();return}o.pick(h)}else{hover=-1;show(-1);if(o.clear)o.clear();go()}});
+ el.addEventListener('pointercancel',e=>{F.delete(e.pointerId);pz=null;drag=null;el.classList.remove('drag');go()});
+ el.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse'||drag)return;over=false;hover=-1;show(-1);go()});
+ el.addEventListener('keydown',e=>{const m={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!m)return;e.preventDefault();st.on=false;lab();st.yaw+=m[0];st.pitch=Math.max(o.levels?-.45:-1.3,Math.min(o.levels?.6:1.3,st.pitch+m[1]));refit();go()});
+ box.querySelector('.vb').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=b.dataset.v;if(v==='play'){st.on=!st.on;lab();go()}else zoom(st.zoom*(v==='in'?1.35:1/1.35))});
+ const io=new IntersectionObserver(a=>{seen=a[0].isIntersecting;go()});io.observe(el);const ro=new ResizeObserver(()=>{if(el.clientWidth!==W){size();paint();go()}});ro.observe(el);
+ const mq=matchMedia('(prefers-color-scheme:dark)'),re=()=>{colors();paint();go()};mq.addEventListener('change',re);
+ function stop(){dead=true;cancelAnimationFrame(id);io.disconnect();ro.disconnect();mq.removeEventListener('change',re)}
+ /* the same picture as an SVG, for exports: colors stay as CSS variables, so light and dark images both work */
+ st.svg=()=>{paint();const act=N.findIndex(n=>n.sel),near=act>=0&&E.length?adj[act]:null,T={},f1=v=>v.toFixed(1),fade=z=>Math.max(0,Math.min(1,.5+z/(2*Math.max(Rh,Rv))));let s='',ly=-99;
+  const txt=(x,y,t,a,fill,fs,op,halo)=>{const he=/[\u0590-\u05ff]/.test(t);return`<text x="${f1(x)}" y="${f1(y)}" text-anchor="${a}"${he?' direction="rtl"':''} opacity="${op.toFixed(2)}" fill="${fill}" style="font-family:${he?'var(--he)':'inherit'};font-size:${fs+(he?4:0)}px;font-weight:${halo?600:400}${halo?';stroke:var(--card);stroke-width:4px;paint-order:stroke;stroke-linejoin:round':''}">${esc(t)}</text>`};
+  (o.levels||[]).forEach(v=>{proj(0,v.y,0,T);const y=T.y;if(y<8||y>H-6)return;const p=[];for(let i=0;i<=48;i++){const a=i/48*Math.PI*2;proj(Math.cos(a)*Rh,v.y,Math.sin(a)*Rh,T);p.push(f1(T.x)+' '+f1(T.y))}s+=`<path d="M${p.join('L')}" fill="none" stroke="var(--line)"/>`;if(y-ly>=15){ly=y;s+=txt(4,y+4,v.t,'start','var(--mute)',12,1)}});
+  E.forEach(e=>{const a=Q[e[0]],b=Q[e[1]],hot=near&&(e[0]===act||e[1]===act);s+=`<path d="M${f1(a.x)} ${f1(a.y)}L${f1(b.x)} ${f1(b.y)}" fill="none" stroke="${e[2]}" stroke-width="${((hot?1.8:1)*(e[3]||1)).toFixed(1)}" opacity="${(near?(hot?.95:.07):.16+.42*fade((a.z+b.z)/2)).toFixed(2)}"/>`});
+  N.map((_,i)=>i).sort((a,b)=>Q[a].z-Q[b].z).forEach(i=>{const n=N[i],q=Q[i],off=n.dim||(near&&i!==act&&!near.has(i));s+=`<circle cx="${f1(q.x)}" cy="${f1(q.y)}" r="${f1(n.r*q.s*Math.sqrt(st.zoom)*(i===act?1.3:1))}" fill="${n.col}" stroke="${i===act?'var(--ink)':'var(--card)'}" stroke-width="${i===act?2:.8}" opacity="${(i===act?1:off?.13:.38+.62*fade(q.z)).toFixed(2)}"/>`});
+  (C.put||[]).filter(p=>!near||p.l.i==null||p.l.i===act).forEach(p=>{s+=txt(p.x,p.y,p.l.t,'middle',p.l.on?'var(--act)':'var(--ink)',13,1,true)});
+  const d=document.createElement('div');d.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="position:absolute;inset:0;overflow:hidden">${s}</svg>`;const v=d.firstChild;el.append(v);return v};
+ st.stop=stop;st.paint=paint;size();colors();paint();go();
+}
+/* turn a 3D cloud so its flattest direction is up and down, center it, and scale it to about 1 */
+function v3fit(P){const n=P.length,m=[0,1,2].map(j=>P.reduce((s,p)=>s+p[j],0)/n);let A=P.map(p=>p.map((v,j)=>v-m[j]));
+ const cov=B=>[0,1,2].map(i=>[0,1,2].map(j=>B.reduce((s,p)=>s+p[i]*p[j],0)/n)),top=M=>{let v=[.6,.5,.62];for(let i=0;i<60;i++){const w=M.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]),l=Math.hypot(...w)||1;v=w.map(x=>x/l)}return v};
+ const M=cov(A),a=top(M),la=M.reduce((s,r,i)=>s+a[i]*(r[0]*a[0]+r[1]*a[1]+r[2]*a[2]),0),b=top(M.map((r,i)=>r.map((x,j)=>x-la*a[i]*a[j]))),c=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+ A=A.map(p=>[a,c,b].map(u=>p[0]*u[0]+p[1]*u[1]+p[2]*u[2]));const R=A.map(p=>Math.hypot(...p)).sort((x,y)=>x-y)[Math.floor(n*.9)]||1;/* the farthest tenth is drawn in closer, so a few strays don't shrink the rest */return A.map(p=>{const q=p.map(v=>v/R),l=Math.hypot(...q);return l>1?q.map(v=>v*(1+.3*Math.tanh(l-1))/l):q})}
+/* citations: height is time order (earliest on top); sideways, linked texts pull together and all others push apart */
+function v3net(n,E){const X=new Float64Array(n),Z=new Float64Array(n),Y=new Float64Array(n),deg=new Float64Array(n);E.forEach(e=>{deg[e[0]]++;deg[e[1]]++});
+ for(let i=0;i<n;i++){Y[i]=n>1?-1+2*i/(n-1):0;const a=i*2.39996,r=.35+.5*((i*.618)%1);X[i]=Math.cos(a)*r;Z[i]=Math.sin(a)*r}
+ const rep=.9/n;for(let t=0;t<260;t++){const h=.09*(1-t/260)+.004,fx=new Float64Array(n),fz=new Float64Array(n);
+  for(let i=1;i<n;i++)for(let j=0;j<i;j++){const dx=X[i]-X[j],dz=Z[i]-Z[j],dy=(Y[i]-Y[j])*1.6,d=dx*dx+dz*dz+dy*dy+.002;if(d>1.2)continue;const f=rep/d;fx[i]+=dx*f;fz[i]+=dz*f;fx[j]-=dx*f;fz[j]-=dz*f}
+  E.forEach(([a,b])=>{const s=.9/Math.sqrt(Math.min(deg[a],deg[b])||1),dx=(X[b]-X[a])*s,dz=(Z[b]-Z[a])*s;fx[a]+=dx/Math.sqrt(deg[a]);fz[a]+=dz/Math.sqrt(deg[a]);fx[b]-=dx/Math.sqrt(deg[b]);fz[b]-=dz/Math.sqrt(deg[b])});
+  for(let i=0;i<n;i++){fx[i]-=X[i]*.35;fz[i]-=Z[i]*.35;const l=Math.hypot(fx[i],fz[i])||1,m=Math.min(h,l*.25)/l;X[i]+=fx[i]*m;Z[i]+=fz[i]*m}}
+ let r=0;const R=[...X].map((x,i)=>Math.hypot(x,Z[i])).sort((a,b)=>a-b);r=R[Math.floor(n*.97)]||1;const w=1.45;
+ return[...X].map((x,i)=>{const l=Math.hypot(x,Z[i])/r,c=l>1.1?1.1/l:1;return[x/r*w*c,Y[i],Z[i]/r*w*c]})}
+const AS3={cl:store.get('cl3',false),arc:store.get('arc3',false)};
+function v3sync(){[['cv','cl','#clusterCard','#clZ'],['av','arc','#arcCard','#arcZ']].forEach(([d,k,card,z])=>{document.querySelectorAll(`[data-${d}]`).forEach(b=>b.setAttribute('aria-pressed',(b.dataset[d]==='3d')===AS3[k]));const l=$(card+' [data-lens]');if(l)l.style.display=AS3[k]?'none':'';$(z).style.display=AS3[k]?'none':''})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cv],[data-av]');if(!b)return;const cl='cv' in b.dataset,on=(b.dataset.cv||b.dataset.av)==='3d';track(cl?'cluster-view':'citation-view',{view:on?'3d':'flat'});if(cl){AS3.cl=on;store.set('cl3',on);U.clZ=null;drawClusters()}else{AS3.arc=on;store.set('arc3',on);if(C.view)drawArcs(C.view)}});
+const v3tip=(r,extra)=>{const t=String(r.frag||'').replace(/<[^>]+>/g,'').slice(0,90);return`<b>${esc(r.ref)}</b>${esc(yLabel(rowYear(r)))}${extra||''}${t?`<div dir="${dirOf(t)}">${esc(t)}…</div>`:''}`};
+/* the same word counts as the flat map, reduced to three dimensions instead of two, with groups found in 3D */
+async function clusters3d(K){
+ const heb=HEB.test(S.q),ST=heb?STOP_HE:STOP_EN,use=K.pts.map(p=>({w:ctxWords(p.r,heb,ST)})),df=new Map();use.forEach(d=>new Set(d.w).forEach(w=>df.set(w,(df.get(w)||0)+1)));
+ const vocab=[...df].filter(x=>x[1]>=3&&x[1]<use.length*.5).sort((a,b)=>b[1]-a[1]).slice(0,300).map(x=>x[0]),vi=new Map(vocab.map((w,i)=>[w,i]));
+ const X=use.map(d=>{const v=new Array(vocab.length).fill(0);d.w.forEach(w=>{const i=vi.get(w);if(i!==undefined)v[i]++});let q=0;v.forEach((x,i)=>{if(x){v[i]=x*Math.log(use.length/df.get(vocab[i]));q+=v[i]*v[i]}});q=Math.sqrt(q)||1;return v.map(x=>x/q)});
+ const emb=await umapWorker(X,Math.min(15,X.length-1),()=>U.clusters===K,3);if(!emb)return null;return group3d(v3fit(emb),use)}
+function group3d(P,use){const k=Math.max(2,Math.min(7,Math.round(P.length/60)));let c=[],a=new Array(P.length).fill(0);const st=Math.floor(P.length/k);for(let i=0;i<k;i++)c.push([...P[i*st]]);
+ for(let t=0;t<30;t++){let ch=false;P.forEach((p,i)=>{let b=0,bd=1e18;c.forEach((q,j)=>{const d=(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2;if(d<bd){bd=d;b=j}});if(a[i]!==b){a[i]=b;ch=true}});c=c.map((q,j)=>{const m=P.filter((_,i)=>a[i]===j);return m.length?[0,1,2].map(x=>m.reduce((s,p)=>s+p[x],0)/m.length):q});if(!ch&&t)break}
+ const all=new Map();use.forEach(d=>new Set(d.w).forEach(w=>all.set(w,(all.get(w)||0)+1)));
+ const labels=c.map((_,j)=>{const m=new Map();let n=0;use.forEach((d,i)=>{if(a[i]!==j)return;n++;new Set(d.w).forEach(w=>m.set(w,(m.get(w)||0)+1))});return{n,words:[...m].filter(x=>x[1]>=3).map(([w,v])=>[w,v/n*Math.log(use.length/all.get(w))]).sort((x,y)=>y[1]-x[1]).slice(0,3).map(x=>x[0])}});return{P,a,c,labels}}
+/* 3D picture for the export menus: added just while the image is made */
+const v3pic=k=>AS3[k]&&V3[k]&&V3[k].svg&&$(k==='cl'?'#clusters .v3':'#arc .v3')?V3[k].svg():null;
+function draw3dClusters(K,grp,gcol,sel,legend,gN){const box=$('#clusters');
+ $('#clLegend').innerHTML=legend.map(g=>`<button type="button" class="lgb" data-clk="${esc(g)}" aria-pressed="${g===sel}"><i style="background:${gcol(g)}"></i>${esc(g)} <small>${gN.get(g)||0}</small></button>`).join('');
+ $('#clNote').textContent=`${K.n.toLocaleString()} ${frFull()?'passages':'sampled passages'}, placed so that passages with similar words around the match sit near each other (word counts reduced to three dimensions with UMAP). Tap a group’s words to light up its passages, or a name in the legend. Positions are approximate, and the groups can differ a little from the flat map’s.`;
+ if(!K.g3){load('#clusters','Arranging passages in 3D…');if(!K.g3p)K.g3p=clusters3d(K).then(g=>{K.g3=g;if(g&&U.clusters===K&&AS3.cl)drawClusters()}).catch(()=>{K.g3p=null;box.innerHTML='<p class="muted small">The 3D view could not load. The flat map still works.</p>'});return}
+ const G=K.g3,g=K.sel3;
+ view3d('cl',box,{of:K,height:W=>W<600?320:500,aria:'Passages in 3D, arranged by the words around the match.',hint:FINE.matches?'Drag to spin. Click a dot to open the passage.':'Drag to spin. Tap a dot to see it, again to open it.',tapTip:true,
+  nodes:K.pts.map((p,i)=>({x:G.P[i][0],y:G.P[i][1],z:G.P[i][2],r:innerWidth<600?3.4:4.2,col:gcol(grp(p)),tip:v3tip(p.r),dim:(sel&&grp(p)!==sel)||(g!=null&&G.a[i]!==g)})),
+  labels:G.labels.map((l,j)=>({x:G.c[j][0],y:G.c[j][1],z:G.c[j][2],t:l.words.join(' · '),on:g===j,pick:()=>{K.sel3=g===j?null:j;drawClusters()}})).filter((l,j)=>l.t&&G.labels[j].n>=8),
+  pick:i=>openRef(K.pts[i].r),clear:()=>{if(K.sel3!=null){K.sel3=null;drawClusters()}}})}
+function draw3dNet(R,nodes){const box=$('#arc');$('#arcNote').textContent=nodes.length<R.deg.size&&!C.win?`Showing the ${nodes.length} most connected of ${R.deg.size.toLocaleString()} connected ${R.books?'books':'passages'}.`:'';const ix=new Map(nodes.map((r,i)=>[r.ref,i])),E=R.edges.map(e=>[ix.get(e.s.ref),ix.get(e.c.ref),C.col(corpusOf(e.s)),e.w>1?1+.5*Math.log2(e.w):1]).filter(e=>e[0]!=null&&e[1]!=null);
+ const kk=[C.key,R.books,nodes.length,E.length,nodes[0].ref,nodes[nodes.length-1].ref].join('|');if(C.p3k!==kk){C.p3=v3net(nodes.length,E);C.p3k=kk}
+ const P=C.p3,mx=Math.max(1,...nodes.map(r=>R.indeg.get(r.ref)||0)),lev=[];let prev;nodes.forEach((r,i)=>{const y=rowYear(r),c=y==null?'u':centKey(y);if(c===prev)return;prev=c;const h=P[i][1];if(lev.length&&h-lev[lev.length-1].y<.17)return;lev.push({y:h,t:y==null?'Undated':centLabel(c).replace(' CE','').replace(' century','')})});
+ const hubs=nodes.map((r,i)=>[i,R.indeg.get(r.ref)||0]).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,innerWidth<600?6:10);
+ view3d('arc',box,{of:C.key,height:W=>W<600?460:620,aria:'Citations in 3D, earliest at the top.',hint:`Earliest at the top. Drag to spin. ${FINE.matches?'Click':'Tap'} a dot to follow its links.`,levels:lev,edges:E,
+  nodes:nodes.map((r,i)=>({x:P[i][0],y:P[i][1],z:P[i][2],r:2.8+7*Math.sqrt((R.indeg.get(r.ref)||0)/mx),col:C.col(corpusOf(r)),sel:r.ref===C.sel,tip:v3tip(r,` · cited ${R.indeg.get(r.ref)||0} times here`)})),
+  labels:[...new Set([...hubs.map(x=>x[0]),nodes.findIndex(r=>r.ref===C.sel)])].filter(i=>i>=0).map(i=>({i,x:P[i][0],y:P[i][1],z:P[i][2],t:nodes[i].ref})),pick:i=>selectNode(nodes[i].ref),clear:()=>{if(C.sel)selectNode(C.sel)}})}
 /* usage clusters */
 let umapP=null;
 const UMAP_SRC='https://cdn.jsdelivr.net/npm/umap-js@1.4.0/lib/umap-js.min.js';
@@ -2165,12 +2356,12 @@ async function loadClusters(live){
  return{pts:use.map((d,i)=>({r:d.r,x:emb[i][0],y:emb[i][1],c:km.a[i]})),cent:km.c,labels,n:use.length};
 }
 /* UMAP in a background worker, so slow phones don't freeze while it runs; same settings and seed as the fallback above */
-function umapWorker(X,nn,live){return new Promise((ok,no)=>{let w;
- try{const code=`importScripts(${JSON.stringify(new URL(UMAP_SRC,location.href).href)});onmessage=e=>{try{let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};const UM=self.UMAP.UMAP||self.UMAP;postMessage({emb:new UM({nComponents:2,nNeighbors:e.data.nn,minDist:0.12,nEpochs:200,random:rnd}).fit(e.data.X)})}catch(x){postMessage({err:String(x&&x.message||x)})}}`;
+function umapWorker(X,nn,live,dim=2){return new Promise((ok,no)=>{let w;
+ try{const code=`importScripts(${JSON.stringify(new URL(UMAP_SRC,location.href).href)});onmessage=e=>{try{let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return(seed-1)/2147483646};const UM=self.UMAP.UMAP||self.UMAP;postMessage({emb:new UM({nComponents:e.data.dim,nNeighbors:e.data.nn,minDist:0.12,nEpochs:200,random:rnd}).fit(e.data.X)})}catch(x){postMessage({err:String(x&&x.message||x)})}}`;
   const u=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));w=new Worker(u);setTimeout(()=>URL.revokeObjectURL(u),5000)}catch(e){no(e);return}
  const done=()=>{clearInterval(t);w.terminate()},t=setInterval(()=>{if(!live()){done();ok(null)}},400);
  w.onmessage=e=>{done();e.data.err?no(new Error(e.data.err)):ok(e.data.emb)};w.onerror=e=>{done();if(e.preventDefault)e.preventDefault();no(new Error('worker'))};
- w.postMessage({X,nn})})}
+ w.postMessage({X,nn,dim})})}
 function kmeans(P,k){let c=[];const step=Math.floor(P.length/k);for(let i=0;i<k;i++)c.push([...P[i*step]]);let a=new Array(P.length).fill(0);
  for(let it=0;it<30;it++){let ch=false;P.forEach((p,i)=>{let b=0,bd=1e18;c.forEach((q,j)=>{const d=(p[0]-q[0])**2+(p[1]-q[1])**2;if(d<bd){bd=d;b=j}});if(a[i]!==b){a[i]=b;ch=true}});
   c=c.map((q,j)=>{let x=0,y=0,n=0;P.forEach((p,i)=>{if(a[i]===j){x+=p[0];y+=p[1];n++}});return n?[x/n,y/n]:q});if(!ch&&it)break}
@@ -2198,6 +2389,7 @@ function drawClusters(){
  U.clRows=K.pts.map(p=>p.r);
  const order=K.pts.map((p,i)=>i);if(sel)order.sort((a,b)=>(grp(K.pts[a])===sel)-(grp(K.pts[b])===sel));
  let out='',shownN=0;order.forEach(i=>{const p=K.pts[i],g=grp(p),dim=sel&&g!==sel;if(!inZ(p))return;shownN++;out+=`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="${(sel&&!dim?cr*1.2:cr).toFixed(1)}" fill="${gcol(g)}"${dim?' class="dim"':''} data-ci="${i}"><title>${esc(p.r.ref)} · ${esc(yLabel(rowYear(p.r)))} · ${esc(String(p.r.frag||'').replace(/<[^>]+>/g,'').slice(0,90))}</title></circle>`});
+ v3sync();if(AS3.cl){draw3dClusters(K,grp,gcol,sel,legend,gN);return}
  const placed=[];K.labels.forEach((l,c)=>{if(!l.words.length||l.n<8)return;
   let best=null,bd=1e18;K.pts.forEach(p=>{if(p.c!==c||!inZ(p))return;const d=(p.x-K.cent[c][0])**2+(p.y-K.cent[c][1])**2;if(d<bd){bd=d;best=p}});if(!best)return;
   const txt=l.words.join(' · '),tw=txt.length*7.2+8;let cx=Math.min(Math.max(X(best.x),tw/2+4),W-tw/2-4),cy=Y(best.y)-10;if(cy<16)cy=Y(best.y)+22;
@@ -2665,6 +2857,7 @@ function drawArcs(R){
  C.pos=[];
  if(!nodes.length){box.innerHTML='';return}
  nodes.sort((a,b)=>(rowYear(a)??1e9)-(rowYear(b)??1e9)||a.ref.localeCompare(b.ref));
+ v3sync();if(AS3.arc){draw3dNet(R,nodes);return}
  const pos=new Map();let step;
  if(zw){const g=[-1,0,1].map(k=>nodes.filter(r=>side(r)===k)),sw=Math.min(110,W*0.11),gap=14,L=g[0].length?sw:0,Rw=g[2].length?sw:0;
   const lay=(a,x0,x1,keep)=>{const st=a.length>1?(x1-x0)/(a.length-1):0;a.forEach((r,i)=>{const x=a.length>1?x0+i*st:(x0+x1)/2;pos.set(r.ref,x);if(keep)C.pos.push({ref:r.ref,x,y:rowYear(r)})});return st};
@@ -2836,7 +3029,7 @@ async function openMap(id){
  if(Number.isFinite(+st.slop)){S.slop=+st.slop;store.set('slop',S.slop)}
  S.filters=Array.isArray(st.filters)?[...st.filters]:[];store.set('filters',S.filters);
  $('#q').value=m.query;$('#q').dir=dirOf(m.query);setMode(S.mode);syncOpts();chips();$('#projDlg').close();
- S.req++;S.q=m.query;S.err=null;S.page=0;S.vis=true;S.tf='all';S.cent=null;S.centRows=null;S.tl=null;S.more={c:false,b:false};
+ S.req++;S.q=m.query;nextViews();S.err=null;S.page=0;S.vis=true;S.tf='all';S.cent=null;S.centRows=null;S.tl=null;S.more={c:false,b:false};
  S.total=m.total;S.buckets=m.buckets||[];S.years=m.years||[];S.searchedAt=m.searchedAt||S.searchedAt;S.cinfo=null;
  const rows=m.rows||[];S.rows=rows.slice(0,S.size);S.collected=m.sample?null:rows;C.sample=m.sample?rows:null;
  C.res=null;C.key='';C.hide.clear();C.pair=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.note='';
@@ -2857,10 +3050,12 @@ function inlineSvg(svg,title){
  return{str:new XMLSerializer().serializeToString(clone),w:vb.width,h:H};
 }
 function exportChart(which,fmt){
+ const pic=which==='arc'?v3pic('arc'):null;try{exportChart0(which,fmt,!!pic)}finally{if(pic)pic.remove()}}
+function exportChart0(which,fmt,d3){
  const svg=$(which==='arc'?'#arc svg':'#flow svg');if(!svg)return;
  const hl=svg.classList.contains('hl');if(hl&&!C.sel)hlArc(null);
  const title=`${which==='arc'?'Citations across time':'Citations between corpora'} · “${S.q}” · Mareh Makom, from Sefaria’s links · ${today()}`;
- const{str,w,h}=inlineSvg(svg,title);const name=slug()+'-'+(which==='arc'?'timeline':'flow');
+ const{str,w,h}=inlineSvg(svg,title);const name=slug()+'-'+(which==='arc'?(d3?'citations-3d':'timeline'):'flow');
  if(fmt==='svg'){download(name+'.svg',str,'image/svg+xml');return}
  const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),sc=2;c.width=w*sc;c.height=h*sc;const g=c.getContext('2d');g.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(str);
@@ -3068,11 +3263,11 @@ function embedFonts(){return fontCss||(fontCss=(async()=>{try{const el=$('#fontF
 const xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const clear=c=>!c||c==='transparent'||/rgba\([^)]*,\s*0\)$/.test(c);
 function inlineClone(svg){const clone=svg.cloneNode(true),src=svg.querySelectorAll('*'),dst=clone.querySelectorAll('*');
- const props=['fill','stroke','stroke-width','opacity','fill-opacity','stroke-opacity','font-size','font-weight','font-family','dominant-baseline','text-anchor','paint-order','stroke-linejoin','stroke-dasharray'];
+ const props=['stop-color','fill','stroke','stroke-width','opacity','fill-opacity','stroke-opacity','font-size','font-weight','font-family','dominant-baseline','text-anchor','paint-order','stroke-linejoin','stroke-dasharray'];
  src.forEach((el,i)=>{const cs=getComputedStyle(el);props.forEach(p=>dst[i].style.setProperty(p,cs.getPropertyValue(p)))});clone.querySelectorAll('.brush,.hit,.lens,.lensLab,title').forEach(x=>x.remove());clone.removeAttribute('class');return clone}
 function domToSvg(root,ox,oy){let out='';const ns='http://www.w3.org/2000/svg';
  const box=(r)=>({x:r.left-ox,y:r.top-oy,w:r.width,h:r.height});
- const walk=n=>{if(n.nodeType===1){const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||n.matches('details.cexp,.more7,[data-retry],.cfold'))return;
+ const walk=n=>{if(n.nodeType===1){const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||n.matches('details.cexp,.more7,[data-retry],.cfold,.sphb'))return;
    if(n.tagName.toLowerCase()==='svg'){const r=box(n.getBoundingClientRect());if(!r.w||!r.h)return;const c=inlineClone(n);const vb=n.viewBox&&n.viewBox.baseVal;c.setAttribute('x',r.x);c.setAttribute('y',r.y);c.setAttribute('width',r.w);c.setAttribute('height',r.h);if(vb&&vb.width)c.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.width} ${vb.height}`);c.setAttribute('preserveAspectRatio','xMidYMid meet');out+=new XMLSerializer().serializeToString(c).replace(/ xmlns="[^"]*"/,'');return}
    const r=box(n.getBoundingClientRect());const op=+cs.opacity;
    if(r.w>0&&r.h>0){const bg=cs.backgroundColor,rad=parseFloat(cs.borderTopLeftRadius)||0,bw=parseFloat(cs.borderTopWidth)||0,bc=cs.borderTopColor;
@@ -3081,12 +3276,12 @@ function domToSvg(root,ox,oy){let out='';const ns='http://www.w3.org/2000/svg';
    n.childNodes.forEach(walk)}
   else if(n.nodeType===3&&n.textContent.trim()){const p=n.parentElement,cs=getComputedStyle(p);if(cs.display==='none')return;
    const words=[];const re=/\S+/g;let m;const rg=document.createRange();while((m=re.exec(n.textContent))){rg.setStart(n,m.index);rg.setEnd(n,m.index+m[0].length);const rr=rg.getBoundingClientRect();if(rr.width)words.push({w:m[0],r:rr})}
-   const pr=p.getBoundingClientRect(),ell=cs.textOverflow==='ellipsis'&&p.scrollWidth>p.clientWidth+1,fs=parseFloat(cs.fontSize),st=`font-family:${xe(cs.fontFamily)};font-size:${fs}px;font-weight:${cs.fontWeight};fill:${cs.color}`;
+   const pr=p.getBoundingClientRect(),ell=cs.textOverflow==='ellipsis'&&p.scrollWidth>p.clientWidth+1,fs=parseFloat(cs.fontSize)*(p.dataset.k||1),st=`${p.dataset.k?`fill-opacity:${cs.opacity};`:''}font-family:${xe(cs.fontFamily)};font-size:${fs}px;font-weight:${cs.fontWeight};fill:${cs.color}`;
    let cut=false;words.forEach((o,k)=>{if(cut)return;let w=o.w,r=o.r;if(ell&&r.right>pr.left+p.clientWidth+1){if(r.left>=pr.left+p.clientWidth-fs*.6){cut=true;return}w=w.slice(0,Math.max(1,Math.floor(w.length*(pr.left+p.clientWidth-r.left)/r.width)-1))+'…';cut=true}
     const rtl=/[\u0590-\u05FF]/.test(w)&&!/[A-Za-z]/.test(w),y=r.top-oy+r.height*0.5+fs*0.35;
     out+=`<text x="${((rtl?r.right:r.left)-ox).toFixed(1)}" y="${y.toFixed(1)}"${rtl?' direction="rtl" unicode-bidi="embed"':''} style="${st}">${xe(w)}</text>`})}};
  walk(root);return out}
-async function cardImage(id,fmt){const cfg=CEXP[id],card=$('#'+id);if(!cfg||!card)return;
+async function cardImage(id,fmt){const cfg=CEXP[id],card=$('#'+id);if(!cfg||!card)return;const pic=id==='clusterCard'?v3pic('cl'):null;
  const mode=store.get('cxMode','light')==='dark'?'dark':'light',root=document.documentElement,prevScheme=root.style.colorScheme;
  card.querySelectorAll('.bars.cap').forEach(b=>{b.classList.remove('cap');b.dataset.recap='1'});
  root.style.colorScheme=mode;if(window.ldApply)ldApply(mode);let snap=null;
@@ -3096,7 +3291,7 @@ async function cardImage(id,fmt){const cfg=CEXP[id],card=$('#'+id);if(!cfg||!car
    const sc=els.map(e=>{const v=e.scrollTop;e.scrollTop=0;return v});let body='';els.forEach(e=>{body+=domToSvg(e,ox,oy)});els.forEach((e,i)=>{e.scrollTop=sc[i]});
    const ccs=getComputedStyle(card),nEl=card.querySelector('.cnote');
    snap={body,cw,ch,bg:ccs.backgroundColor,ink:ccs.color,mute:getComputedStyle(nEl||card).color,ff:getComputedStyle(document.body).fontFamily}}}
- finally{root.style.colorScheme=prevScheme;if(window.ldApply)ldApply();card.querySelectorAll('[data-recap]').forEach(b=>{b.classList.add('cap');delete b.dataset.recap})}
+ finally{if(pic)pic.remove();root.style.colorScheme=prevScheme;if(window.ldApply)ldApply();card.querySelectorAll('[data-recap]').forEach(b=>{b.classList.add('cap');delete b.dataset.recap})}
  if(!snap)return;const{body,cw,ch,bg,ink,mute}=snap,ff=xe(snap.ff);
  const W=Math.max(520,Math.ceil(cw)+40),pad=20;
  const title=(card.querySelector('h3')||{}).textContent||'',note=((card.querySelector('.cnote')||{}).textContent||'').replace(/([.!?])\s+/g,'$1\u0001').split('\u0001').filter(x=>!/\b(click|tap|point at)\b/i.test(x)).join(' '),per=Math.floor((W-2*pad)/6.9);
@@ -3108,7 +3303,7 @@ async function cardImage(id,fmt){const cfg=CEXP[id],card=$('#'+id);if(!cfg||!car
  noteL.forEach((l,i)=>{svg+=`<text x="${pad}" y="${pad+40+i*17}" style="font-family:${ff};font-size:12.5px;fill:${mute}">${xe(l)}</text>`});
  svg+=`<g transform="translate(${pad},${top})">${body}</g>`;
  cite.forEach((l,i)=>{svg+=`<text x="${pad}" y="${top+ch+22+i*16}" style="font-family:${ff};font-size:11.5px;fill:${mute}">${xe(l)}</text>`});
- svg+='</svg>';const name=slug()+'-'+cfg.name+(mode==='dark'?'-dark':'');
+ svg+='</svg>';const name=slug()+'-'+cfg.name+(pic?'-3d':'')+(mode==='dark'?'-dark':'');
  if(fmt==='svg'){download(name+'.svg',svg,'image/svg+xml');return}
  const img=new Image();img.onload=()=>{const c=document.createElement('canvas'),k=2;c.width=W*k;c.height=H*k;c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name+'.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)},'image/png')};
  img.onerror=()=>alertMsg('Couldn’t make the image in this browser. Try the SVG instead.');
@@ -3259,7 +3454,7 @@ function setCent(k){S.cent=S.cent===k?null:k;S.cpage=0;S.centRows=null;S.centBus
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.classList.contains('zero'))return;setCent(b.dataset.c==='u'?'u':+b.dataset.c)});
 $('#npick').addEventListener('change',e=>{const v=e.target.value;if(!v)return;if(e.target.id==='pkT')setCent(v==='u'?'u':+v);else toggleFilter(v);e.target.value=''});
 $('#tlBtn').addEventListener('click',lookupDates);
-$('#charts').addEventListener('click',e=>{const sa=e.target.closest('#sun [data-sa]');if(sa){const x=U.sunArcs[+sa.dataset.sa];if(x){U.sunSel=x.nd.path;if(x.nd.kids.size&&x.d>1||x.nd.kids.size&&x.d===1){U.sunRoot=x.nd.path}drawSun()}return}if(e.target.closest('#sun [data-sup]')){const T=U.sunT&&U.sunT.root,nd=T&&sunFind(T,U.sunRoot);U.sunSel=U.sunRoot||'';U.sunRoot=nd&&nd.par?nd.par.path:'';drawSun();return}const sr=e.target.closest('[data-sunr]');if(sr){RATE.sun=sr.dataset.sunr;store.set('sunr',RATE.sun);track('rings-size',{by:RATE.sun});drawSun();return}const rb=e.target.closest('[data-rt]');if(rb){S.rt=rb.dataset.rt;store.set('tmv',S.rt);track('corpus-view',{view:S.rt});drawTreemap();return}const rm=e.target.closest('[data-rmore]');if(rm){S.more[rm.dataset.rmore]=!S.more[rm.dataset.rmore];drawRate();return}const m=e.target.closest('[data-more]');if(m){S.more[m.dataset.more]=!S.more[m.dataset.more];renderDist();return}const b=e.target.closest('[data-path]');if(b)toggleFilter(b.dataset.path)});
+$('#charts').addEventListener('click',e=>{const sa=e.target.closest('#sun [data-sa]');if(sa){const x=U.sunArcs[+sa.dataset.sa];if(x){U.sunSel=x.nd.path;if(x.nd.kids.size&&x.d>1||x.nd.kids.size&&x.d===1){U.sunRoot=x.nd.path}drawSun()}return}if(e.target.closest('#sun [data-sup]')){const T=U.sunT&&U.sunT.root,nd=T&&sunFind(T,U.sunRoot);U.sunSel=U.sunRoot||'';U.sunRoot=nd&&nd.par?nd.par.path:'';drawSun();return}const sr=e.target.closest('[data-sunr]');if(sr){RATE.sun=sr.dataset.sunr;store.set('sunr',RATE.sun);track('rings-size',{by:RATE.sun});drawSun();return}const rb=e.target.closest('[data-rt]');if(rb){S.rt=rb.dataset.rt;store.set('tmv',S.rt);pickView('tm',S.rt);track('corpus-view',{view:S.rt});drawTreemap();return}const rm=e.target.closest('[data-rmore]');if(rm){S.more[rm.dataset.rmore]=!S.more[rm.dataset.rmore];drawRate();return}const m=e.target.closest('[data-more]');if(m){S.more[m.dataset.more]=!S.more[m.dataset.more];renderDist();return}const b=e.target.closest('[data-path]');if(b)toggleFilter(b.dataset.path)});
 $('#narrow').addEventListener('click',e=>{
  const x=e.target.closest('[data-nx]'),c=e.target.closest('[data-nc]'),all=e.target.closest('[data-nall]');
  if(x){S.filters.splice(+x.dataset.nx,1);store.set('filters',S.filters);chips();search(0)}
@@ -3366,16 +3561,16 @@ document.addEventListener('click',e=>{const r=e.target.closest('[data-tlr]');if(
 function useClick(e){
  const rt=e.target.closest('[data-retry]');if(rt){const k=rt.dataset.retry;({base:()=>U.base=null,groups:()=>U.groups=null,books:()=>U.books=null,sample:()=>U.an=null,themes:()=>U.themes=null,taught:()=>U.taught=null,clusters:()=>U.clusters=null,heat:()=>U.heat=null})[k]();delete U.err[k];USTEPS[k][2]();useStep(k,U.tok);return}
  const clk=e.target.closest('[data-clk]');if(clk){U.clSel=U.clSel===clk.dataset.clk?null:clk.dataset.clk;drawClusters();return}
- const cc=e.target.closest('[data-cc]');if(cc){U.cc=cc.dataset.cc;U.clSel=null;document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===U.cc));drawClusters();return}
+ const cc=e.target.closest('[data-cc]');if(cc){U.cc=cc.dataset.cc;pickView('cc',U.cc);U.clSel=null;document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===U.cc));drawClusters();return}
  const ti=e.target.closest('[data-ti]');if(ti){const r=U.taughtRows&&U.taughtRows[+ti.dataset.ti];if(r)openRef(r);return}
  const ci=e.target.closest('[data-ci]');if(ci){const r=U.clRows&&U.clRows[+ci.dataset.ci];if(r)openRef(r);return}
  const hi=e.target.closest('[data-hi]');if(hi){const r=U.heatFirst&&U.heatFirst[+hi.dataset.hi];if(r)openRef(r);return}
- const st=e.target.closest('[data-st]');if(st){U.st=st.dataset.st;renderUse();return}
- const pv=e.target.closest('[data-pv]');if(pv){U.pv=pv.dataset.pv;document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));drawWords();return}
-  const gs=e.target.closest('[data-gm],[data-gf],[data-gv]');if(gs){const d=gs.dataset;if(d.gm)GEM.m=d.gm;if(d.gf)GEM.f=d.gf;if(d.gv)GEM.v=d.gv;drawGem();return}
+ const st=e.target.closest('[data-st]');if(st){U.st=st.dataset.st;pickView('st',U.st);renderUse();return}
+ const pv=e.target.closest('[data-pv]');if(pv){U.pv=pv.dataset.pv;pickView('phr',U.pv);document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));drawWords();return}
+  const gs=e.target.closest('[data-gm],[data-gf],[data-gv]');if(gs){const d=gs.dataset;if(d.gm)GEM.m=d.gm;if(d.gf)GEM.f=d.gf;if(d.gv){GEM.v=d.gv;pickView('gem',GEM.v)}drawGem();return}
  if(e.target.closest('[data-gretry]')){drawGem();return}
  const gw=e.target.closest('[data-gw]');if(gw){$('#q').value=gw.dataset.gw;$('#q').dir=dirOf($('#q').value);search(0,true);window.scrollTo({top:0,behavior:'smooth'});return}
- const nv=e.target.closest('[data-nv]');if(nv){U.nv=nv.dataset.nv;document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));drawWords();return}
+ const nv=e.target.closest('[data-nv]');if(nv){U.nv=nv.dataset.nv;pickView('near',U.nv);document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));drawWords();return}
  const me=e.target.closest('[data-me]');if(me){U.mapEra=+me.dataset.me;U.mapSel=-1;drawMap();return}
  const mi=e.target.closest('[data-mi]');if(mi){U.mapSel=U.mapSel===+mi.dataset.mi?-1:+mi.dataset.mi;drawMap();return}
  if(e.target.closest('[data-mclose]')){U.mapSel=-1;drawMap();return}
@@ -3408,7 +3603,7 @@ $('#useBox').addEventListener('click',useClick);
   wz.t=setTimeout(()=>{const s=wz.s;wz=null;$('#clusters svg').setAttribute('viewBox',`0 0 ${G.W} ${G.H}`);if(s>1.2)clBoxZoom(vx,vy,vx+vw,vy+vh);else if(s<0.8&&U.clZ)clBack(false)},260)},{passive:false});}
 $('#clZ').addEventListener('click',e=>{const b=e.target.closest('[data-cz]');if(b)clBack(b.dataset.cz==='all')});
 
-let ROVEF=null;const ROVE=[['#tm','.tmh,.tmc:not(.rest)'],['#sun','[data-sa],[data-sup]'],['#books','g.bk'],['#sets','.seg'],['#stream','path[data-sg]']];
+let ROVEF=null;const ROVE=[['#tm','.tmh,.tmc:not(.rest)'],['#sun','[data-sa],[data-sup]'],['#books','g.bk'],['#sets','.seg'],['#stream','path[data-sg]'],['#phrases','.sph .cw'],['#near','.sph .cw'],['#gem','.sph .cw']];
 function rovePrep(box,sel){const its=[...box.querySelectorAll(sel)];box.querySelectorAll('svg[role=img]').forEach(v=>{if(its.length)v.setAttribute('role','group')});if(!its.length)return;
  const cur=its.find(e=>e.classList.contains('on'))||its[0];
  its.forEach(e=>{e.dataset.rv='';e.setAttribute('tabindex',e===cur?'0':'-1');if(!/^(BUTTON|A)$/.test(e.tagName)){e.setAttribute('role','button');if(!e.hasAttribute('aria-label')){const t=e.querySelector('title');if(t)e.setAttribute('aria-label',t.textContent)}}});
@@ -3478,7 +3673,7 @@ $('#arc').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.ta
  /* two fingers: pinch to zoom, previewed live */
  const T=new Map();let P=null;
  const pinchF=()=>{const[a,b]=[...T.values()];const xa=Math.min(a,b),xb=Math.max(a,b),s=Math.max(0.3,(xb-xa)/Math.max(20,P.xb-P.xa)),c0=(P.xa+P.xb)/2;return{s,f:x=>(xa+xb)/2+(x-c0)*s}};
- $('#arc').addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;T.set(e.pointerId,sx(e));if(T.size===2){C.drag=null;const br=$('#arc .brush');if(br)br.remove();const[a,b]=[...T.values()];P={xa:Math.min(a,b),xb:Math.max(a,b)}}});
+ $('#arc').addEventListener('pointerdown',e=>{if(e.pointerType!=='touch'||!$('#arc svg'))return;T.set(e.pointerId,sx(e));if(T.size===2){C.drag=null;const br=$('#arc .brush');if(br)br.remove();const[a,b]=[...T.values()];P={xa:Math.min(a,b),xb:Math.max(a,b)}}});
  $('#arc').addEventListener('pointermove',e=>{if(!T.has(e.pointerId))return;T.set(e.pointerId,sx(e));if(P&&T.size===2){const{f}=pinchF();arcWarp(f)}});
  const tEnd=e=>{if(!T.has(e.pointerId))return;if(P&&T.size===2){const{s,f}=pinchF();const G=C.arcG;P=null;T.delete(e.pointerId);arcUnwarp();
    if(s>1.15&&G){const inv=x=>{let lo=-1e5,hi=1e5;for(let i=0;i<60;i++){const mid=(lo+hi)/2;if(f(mid)<x)lo=mid;else hi=mid}return lo};arcRangeZoom(inv(G.m),inv(G.W-G.m))}
