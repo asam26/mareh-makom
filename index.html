@@ -707,12 +707,13 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 .cmpick{background:var(--soft);border-radius:14px;padding:14px;margin:0 0 12px}
 .cmrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:end}
 .cmrow label{font-size:13px;font-weight:600;color:var(--mute);display:block;margin-bottom:4px}
-.cmrow input{width:100%;min-height:48px;padding:6px 14px;border:1px solid var(--line);border-bottom:4px solid var(--w);border-radius:10px;background:var(--card);font-size:18px}
+.cmrow input{box-sizing:border-box;height:54px;width:100%;min-height:48px;padding:6px 14px;border:1px solid var(--line);border-bottom:4px solid var(--w);border-radius:10px;background:var(--card);font-size:18px}
 .cmrow input[dir=rtl]{font-family:var(--he);font-size:23px}
 .cmrow .btn{min-height:48px}
 .cmvs{height:48px;display:flex;align-items:center;padding-inline:6px;color:var(--mute);font-weight:600}
 @media(max-width:560px){.cmrow{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.cmrow .pri{grid-column:1/-1}}
 .cmex{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:10px;font-size:14px;color:var(--mute)}
+.cmsw{display:inline-flex;align-items:center;gap:8px;min-height:36px}.cmsw .uspin{flex-basis:16px;width:16px;height:16px;border-width:2px}
 .cmex button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
 .cmex button:hover{border-color:var(--ui)}.cmex button[aria-pressed=true]{border-color:var(--ink);font-weight:600}
 .cmex bdi:lang(he),.cmw:lang(he){font-family:var(--he);font-size:1.12em}
@@ -790,7 +791,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
      <div style="--w:var(--wb)"><label for="cmB">Compare with</label><input id="cmB" type="text" dir="auto" spellcheck="false" enterkeyhint="go"></div>
      <button class="btn pri" type="submit">Compare</button>
     </div>
-    <div class="cmex" id="cmEx" role="group" aria-label="Example comparisons"></div>
+    <div class="cmex" id="cmEx" role="group" aria-label="Suggested words" aria-live="polite"></div>
     <p class="cmmsg" id="cmMsg" role="alert"></p>
    </form>
    <div id="cmWait" aria-live="polite"></div>
@@ -3507,10 +3508,13 @@ addEventListener('scroll',soSpy,{passive:true});
    The first word is the main search (S.q) and keeps its settings and Search in places; the second is CM.b.
    One comparison is about five searches (each word and some of its forms, and both words in one passage). Words nearby (18 requests a word) and
    earliest appearances (one per corpus and word) load when their card comes near the screen. */
-const CM={b:'',by:'n',tg:'c',bs:'both',corpus:'',more:{},pt:null,key:'',tok:0,D:null,X:null,err:'',busy:false,near:null,first:null,rows:[],memo:new Map()};
-const CMEX=[['חסד','רחמים'],['צדקה','משפט'],['mercy','justice']],CM_LEAN=100,CM_FEW=5,CM_CORP=8;
+const CM={b:'',by:'n',tg:'c',bs:'both',corpus:'',more:{},pt:null,key:'',tok:0,D:null,X:null,err:'',busy:false,near:null,first:null,rows:[],memo:new Map(),sug:new Map()};
+const CM_LEAN=100,CM_FEW=5,CM_CORP=8;
 /* words too common to say anything, on top of the lists the other cards use */
 const CMSKIP=new Set('like through even only however great way call those אתה אתם עמו עמהם היינו הנה שהם שהן ככל כמש דבר דברי אינו לפי וזה הזה הכל כפי שאין כאן צריך לכן משום כיון עליו עליהם עלינו אליו אלו אלה כאשר ולכן תהיה הרי בין'.split(' '));
+/* suggestions: joining words in the main translation languages, and words that belong to the way texts are cited rather than to what they say */
+const CMAND=new Set('and or nor et ou und oder y'.split(' ')),CMCITE=new Set('וזהו והנה שנאמר ואמר ויאמר פי וזה ולכן לפיכך לכך כתיב דכתיב ודאי עצמו היא ביה בהו מהו לומר כלומר יותר מאד צריך נקרא יכול שיש שאין שאינו אינו אינה פירוש פירש רשי דרך ידי לפני לאחר אצל תחת כנגד מפני לשון מלשון מלשונו ענין בענין בחינת בחינה סוד אותו אותה אותם אותן דוקא ממש עצמה הללו ככה כדאיתא איתא קאמר נראה כיון שכל הדבר דברים המקום מקום שני שתי שלשה כאילו כאלו שלו שלה שלהם עליה מהם ממנו ממנה לכם אני אנחנו נא לעשות עשות עשה עושה היות להיות לתת ליתן יהי ושם למינה גומר השיב שהיא דהיינו לזה בלשון ירושלמי בבלי מסכת במסכת פרק הלכות הלכה סימן סעיף דין הדין הראש הרשבא הרמבם רמבם רשי תוספות גמרא משנה מדרש פסוק הפסוק קרא תרגום מדת מידת the ודא איהו איהי אינון דא כד כלל טעם מצד רבינו פרשת יבא ומה ויש וגם ואף ואז שעשה תשא שאר ברא מצות'.split(' ')),
+ CMFILL=new Set('les des une que qui est dans pour par sur pas son ses aux plus avec comme tout cette ces cest dit mais mon car selon quil ils elle leur sont nous vous peut fait même celui celle der die das den dem ein eine einer eines einem einen ist mit nicht von auf für sich als auch wird wie aus dass werden sein seine seiner seinen ihr ihre ihm ihn ich mich dich wir uns sie aber denn durch wenn nach wer hat hast deine dein heißt del los las con para una como más pero its about let see being because between against before after same both other such thus therefore made make makes does while within without through now much many more most very people called known went perhaps since behold verse written stated states rabbi rav says means order keep kind way time day things thing man two first second god lord gods'.split(' '));
 const cmN=n=>n.toLocaleString('en-US');
 /* the site's helpers read the current search from S.q; this runs one of them for another word */
 const cmWith=(q,f)=>{const o=S.q;S.q=q;try{return f()}finally{S.q=o}};
@@ -3540,14 +3544,48 @@ function cmSync(){const on=!!(S.cmp&&S.q),box=$('#cmBox'),sec=box.parentElement;
  const k=cmKey();if(k===CM.key&&(CM.D||CM.busy||CM.err))return;
  CM.key=k;CM.tok++;CM.D=CM.X=CM.near=CM.first=null;CM.err='';CM.corpus='';CM.more={};CM.pt=null;CM.busy=false;cmForm();cmRun()}
 function cmForm(){[['#cmA',S.q],['#cmB',CM.b]].forEach(([s,v])=>{const el=$(s);el.value=v;el.dir=v?dirOf(v):'auto'});
- $('#cmEx').innerHTML='<span>Try</span>'+CMEX.map((p,i)=>`<button type="button" data-cm="ex:${i}" aria-pressed="${p[0]===S.q&&p[1]===CM.b}">${p.map(t=>`<bdi lang="${HEB.test(t)?'he':'en'}">${t}</bdi>`).join(' and ')}</button>`).join('');}
+ cmSugD();cmSugL()}
 async function cmRun(){const tok=CM.tok,live=()=>tok===CM.tok,a=S.q,b=CM.b,bad=cmBad(a,b),w=$('#cmWait');$('#cmOut').hidden=true;$('#cmMsg').textContent=bad==='none'?'':bad;
- w.innerHTML=bad==='none'?`<p class="muted">Type a second word to see it side by side with ${cmW(a)}, or try an example.</p>`:'';if(bad)return;
+ w.innerHTML=bad==='none'?`<p class="muted">Type a second word to see it side by side with ${cmW(a)}.</p>`:'';if(bad)return;
  CM.busy=true;w.innerHTML=`<div class="uload"><span class="uspin"></span><span><b>Comparing ${cmW(a)} and ${cmW(b)}…</b><small>A handful of searches, usually a few seconds</small></span><i class="uprog"></i></div>`;
  try{const[A,B,P]=await Promise.all([cmWord(a),cmWord(b),cmBoth(a,b),loadWords(),loadCat().catch(()=>null)]);if(!live())return;CM.busy=false;
   if(!A.n||!B.n){CM.err='none';w.innerHTML=`<p>No results for ${[A,B].filter(x=>!x.n).map(x=>cmW(x.q)).join(' or ')}${S.filters.length?' in the places you are searching':''}. Try another spelling.</p>`;return}
   CM.D={A,B,P};w.innerHTML='';$('#cmOut').hidden=false;cmDraw();cmWatch();track('compare',{lang:HEB.test(a)?'he':'other'})}
  catch(e){if(!live())return;CM.busy=false;CM.err=netErr(e);w.innerHTML=`<div class="errbox"><span>${esc(CM.err)}</span><button type="button" class="btn" data-cm="retry:">Try again</button></div>`}}
+
+/* three words to compare with, worked out afresh for each search from about 800 of its own passages. A word scores for turning up near the searched one,
+   more for being joined to it (X and Y, X ו-Y), counted by different surroundings so that one much-quoted phrase counts once; then Sefaria's own totals
+   take the edge off words that are common everywhere. */
+async function cmSug(q){const o=await cmWord(q),heb=HEB.test(q),STOP=heb?STOP_HE:STOP_EN,fl=c=>{const f=S.filters.filter(x=>x.split('/')[0]===c);return f.length?f:[c]},co=new Map();o.bk.forEach((n,p)=>{const c=p.split('/')[0];co.set(c,(co.get(c)||0)+n)});
+ if(!o.n)return[];const jobs=[...co].sort((a,b)=>b[1]-a[1]),picks=[];
+ if(o.n<=800)for(let s=0;s<o.n;s+=100)picks.push([S.filters,s]);
+ else for(let i=0;i<8;i++){const at=(i+.5)/8*o.n;let a=0;for(const[c,n]of jobs){if(at<a+n){picks.push([fl(c),Math.max(0,Math.floor((at-a)/n*(Math.min(n,MAXR)-100)))]);break}a+=n}}
+ const rows=new Map();let bad=null;await Promise.all(picks.map(async([f,s])=>{try{parse(await sw(cmWith(q,()=>body(s,100,f,true)))).rows.forEach(r=>merge(rows,r))}catch(e){bad=e}}));if(!rows.size&&bad)throw bad;
+ const abbr=new Map(),forms=new Set(),seen=new Map(),T=[];
+ rows.forEach(r=>{const t=toks(r.frag);if(!t.some(x=>x.hit))return;T.push(t);t.forEach(x=>{if(x.hit)forms.add(x.w);seen.set(x.w,(seen.get(x.w)||0)+1)});if(heb)for(const m of r.frag.replace(/<[^>]+>/g,'').matchAll(/[א-ת]+["״׳'’]+[א-ת]*/g)){const w=m[0].replace(/["״׳'’]/g,'');abbr.set(w,(abbr.get(w)||0)+1)}});
+ const skip=w=>HEB.test(w)!==heb||CMAND.has(w)||STOP.has(w)||CMSKIP.has(w)||CMCITE.has(w)||CMFILL.has(w)||/\d/.test(w)||w.length<(heb?2:3)||(abbr.get(w)||0)>(seen.get(w)||0)*.5;
+ /* Hebrew: count a prefixed word toward the bare one when the bare one is in the sample too */
+ const norm=w=>{if(!heb)return w;for(let i=0;i<2;i++){const s=w.slice(1);if(w.length>3&&w[0]==='ו')w=s;else if(w.length>3&&'בהלכמש'.includes(w[0])&&(seen.get(s)||0)>=(w.length>4?Math.max(2,seen.get(w)*.15):(seen.get(w)||0)+1))w=s}return w};
+ const near=new Map(),pair=new Map(),add=(m,l)=>l.forEach((c,w)=>{if(!m.has(w))m.set(w,new Set());m.get(w).add(c)});
+ for(const t of T){const N=new Map(),P=new Map(),at=k=>(t[k]||{}).w||'',put=(m,k)=>{const x=t[k];if(!x||x.hit||skip(x.w))return false;const w=norm(x.w);if(skip(w))return false;if(!m.has(w))m.set(w,at(k-1)+' '+at(k+1));return true};
+  for(let i=0;i<t.length;i++){if(!t[i].hit)continue;let j=i;while(j+1<t.length&&t[j+1].hit)j++;
+   for(let k=Math.max(0,i-6);k<=Math.min(t.length-1,j+6);k++)put(N,k);
+   if(heb){if(at(j+1)[0]==='ו'&&at(j+1).length>2)put(P,j+1);if(at(j+1)==='או')put(P,j+2);if(t[i].w[0]==='ו'&&forms.has(t[i].w.slice(1)))put(P,i-1);if(at(i-1)==='או')put(P,i-2)}
+   else{if(CMAND.has(at(j+1)))for(let k=j+2;k<j+5;k++)if(put(P,k))break;if(CMAND.has(at(i-1)))put(P,i-2)}
+   i=j}
+  add(near,N);add(pair,P)}
+ const bare=w=>heb?w.replace(/ת$/,'').replace(/ים$/,'').replace(/[יוהא]/g,'').replace(/ם$/,'מ'):w.normalize('NFD').replace(/\p{M}/gu,'').replace(/(ies|es|s|y)$/,''),
+  kin=(x,y)=>x===y||(heb?x.length>2&&y.length>2&&(x.includes(y)||y.includes(x)):x.length>3&&y.length>3&&(x.startsWith(y)||y.startsWith(x)||x.endsWith(y)||y.endsWith(x)||x.slice(0,5)===y.slice(0,5)&&x.length>4)),F=[...new Set([...forms,...parseQ(q).text.split(/\s+/)].map(bare))];
+ const C=[];near.forEach((c,w)=>{const d=c.size,p=(pair.get(w)||new Set()).size,b=bare(w);if(d<(T.length>400?4:T.length>60?3:2)||heb&&w.length<3&&p<3||F.some(f=>kin(f,b)))return;C.push({w,b,d,p})});
+ C.sort((x,y)=>y.d+5*y.p-x.d-5*x.p);C.length=Math.min(C.length,16);
+ await Promise.all(C.map(async x=>{try{const b=cmWith(x.w,()=>body(0,0));b.aggs=['path'];x.t=parse(await sw(b)).buckets.reduce((s,y)=>s+y.doc_count,0)}catch(e){x.t=0}}));
+ const out=[];C.filter(x=>x.t>=Math.max(5,o.n/300)).map(x=>({...x,s:(x.d+5*x.p)/(x.t+3000)**.4*Math.sqrt(Math.min(1,x.t/o.n*5))})).sort((x,y)=>y.s-x.s).forEach(x=>{if(out.length<3&&!out.some(y=>kin(x.b,y.b)))out.push(x)});return out.map(x=>x.w)}
+const cmSugK=()=>JSON.stringify([S.q,S.match,S.flow,S.slop,S.filters]);
+async function cmSugL(){const k=cmSugK();if(CM.sug.has(k)||cmBad(S.q,'\u0001')&&!/same language/.test(cmBad(S.q,'\u0001')))return;
+ CM.sug.set(k,null);cmSugD();let l=[];try{l=await cmSug(S.q);if(CM.sug.size>20)CM.sug.clear();CM.sug.set(k,l)}catch(e){CM.sug.delete(k)}
+ if(k===cmSugK())cmSugD()}
+function cmSugD(){const l=CM.sug.get(cmSugK()),el=$('#cmEx');el.hidden=!l&&l!==null||!!l&&!l.length;if(el.hidden){el.innerHTML='';return}
+ el.innerHTML=l?`<span>Try ${cmW(S.q)} with</span>`+l.map(t=>`<button type="button" data-cm="sug:${esc(t)}" aria-pressed="${t===CM.b}"><bdi lang="${HEB.test(t)?'he':'en'}">${esc(t)}</bdi></button>`).join(''):`<span class="cmsw"><i class="uspin"></i>Finding words to compare with ${cmW(S.q)}…</span>`}
 
 /* values: plain count, share of the word's own results, or per 100,000 surviving words */
 const cmLi=()=>HEB.test(S.q)?0:1;
@@ -3711,7 +3749,7 @@ function cmSet(a,b){const fix=t=>{t=t.trim();return HEB.test(t)?t.normalize('NFC
 $('#cmPick').addEventListener('submit',e=>{e.preventDefault();cmSet($('#cmA').value,$('#cmB').value)});
 ['#cmA','#cmB'].forEach(s=>$(s).addEventListener('input',e=>{e.target.dir=e.target.value?dirOf(e.target.value):'auto'}));
 $('#cmBox').addEventListener('click',e=>{const t=e.target.closest('[data-cm]');if(!t)return;const i=t.dataset.cm.indexOf(':'),k=t.dataset.cm.slice(0,i),v=t.dataset.cm.slice(i+1);
- if(k==='ex')return cmSet(...CMEX[+v]);
+ if(k==='sug')return cmSet(S.q,v);
  if(k==='retry'){CM.key='';return cmSync()}
  if(!CM.D)return;
  if(k==='by'||k==='tg'){CM[k]=v;if(k==='tg')CM.pt=null;$('#cmMsg').textContent='';track('compare-view',{[k]:v});if(v==='r'&&!(WORDS.b&&CAT.b)){Promise.all([loadWords(),loadCat().catch(()=>null)]).then(()=>cmDraw());return}return cmDraw()}
