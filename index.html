@@ -3517,7 +3517,7 @@ const CMAND=new Set('and or nor et ou und oder y'.split(' ')),CMCITE=new Set('ח
  CMFILL=new Set('les des une que qui est dans pour par sur pas son ses aux plus avec comme tout cette ces cest dit mais mon car selon quil ils elle leur sont nous vous peut fait même celui celle der die das den dem ein eine einer eines einem einen ist mit nicht von auf für sich als auch wird wie aus dass werden sein seine seiner seinen ihr ihre ihm ihn ich mich dich wir uns sie aber denn durch wenn nach wer hat hast deine dein heißt del los las con para una como más pero its about let see being because between against before after same both other such thus therefore made make makes does while within without through now much many more most very people called known went perhaps since behold verse written stated states rabbi rav says means order keep kind way time day things thing man two first second god lord gods'.split(' '));
 const cmN=n=>n.toLocaleString('en-US');
 /* the site's helpers read the current search from S.q; this runs one of them for another word */
-const cmWith=(q,f)=>{const o=S.q;S.q=q;try{return f()}finally{S.q=o}};
+const cmWith=(q,f,ex)=>{const o=[S.q,S.mode,S.match,S.flow];S.q=q;if(ex)[S.mode,S.match,S.flow]=['custom','exact','near'];try{return f()}finally{[S.q,S.mode,S.match,S.flow]=o}};
 const cmW=t=>`<bdi class="cmw" lang="${HEB.test(t)?'he':'en'}">${esc(t)}</bdi>`;
 const cmA=()=>S.q;
 const cmOne=q=>{const P=parseQ(q);return P.terms.length===1&&!/\s/.test(P.terms[0])};
@@ -3533,9 +3533,9 @@ const cmSum0=l=>l.reduce((s,x)=>s+x.doc_count,0);
 const cmHave=q=>q===S.q&&S.okKey===useKey()&&S.cent===null&&!S.err&&S.buckets.length>0;
 const cmForms=(m,rows)=>rows.forEach(r=>toks(r.frag).forEach(t=>{if(t.hit)m.set(t.w,(m.get(t.w)||0)+1)}));
 /* one word's totals by book and year, its oldest dated result, and some of the forms it matched */
-function cmWord(q){const lemma=cmWith(q,()=>settings().field)==='naive_lemmatizer',make=(bk,years,rows)=>{const fm=new Map();cmForms(fm,rows);return{q,n:cmSum0(bk),bk:new Map(bk.map(x=>[x.key,x.doc_count])),years,first:rows.find(r=>validYear(r.date)!=null)||rows[0]||null,fm,forms:[],lemma}};
- const b=cmWith(q,()=>{const b=body(0,40,undefined,'date');b.aggs=['path','comp_date'];return b});
- return cmMemo('w'+JSON.stringify(b),async()=>{if(cmHave(q)&&S.okRows)return make(S.buckets,S.years,S.okRows);const d=parse(await sw(b));return make(d.buckets,d.years,d.rows)})}
+function cmWord(q,ex){const lemma=cmWith(q,()=>settings().field,ex)==='naive_lemmatizer',make=(bk,years,rows)=>{const fm=new Map();cmForms(fm,rows);return{q,n:cmSum0(bk),bk:new Map(bk.map(x=>[x.key,x.doc_count])),years,first:rows.find(r=>validYear(r.date)!=null)||rows[0]||null,fm,forms:[],lemma}};
+ const b=cmWith(q,()=>{const b=body(0,40,undefined,'date');b.aggs=['path','comp_date'];return b},ex);
+ return cmMemo('w'+JSON.stringify(b),async()=>{if(!ex&&cmHave(q)&&S.okRows)return make(S.buckets,S.years,S.okRows);const d=parse(await sw(b));return make(d.buckets,d.years,d.rows)})}
 /* the forms a Hebrew search matched, for the note under the switches; filled in after the charts are up. The oldest results are all biblical spellings, so a wider sample is added, and prefixed forms count toward the bare one */
 async function cmFormsL(){const tok=CM.tok,{A,B}=CM.D;await Promise.all([A,B].map(async o=>{if(!o.lemma||!cmOne(o.q)||o.forms.length)return;
   try{const s=CM.smp.get(cmSmpK(o.q));if(s)cmForms(o.fm,[...s.rows.values()]);else if(o.n>200)cmForms(o.fm,parse(await sw(cmWith(o.q,()=>body(Math.floor(Math.min(o.n,MAXR)/2),100,undefined,true)))).rows)}catch(e){}
@@ -3545,12 +3545,12 @@ async function cmFormsL(){const tok=CM.tok,{A,B}=CM.D;await Promise.all([A,B].ma
 function cmBoth(a,b){if(!cmOne(a)||!cmOne(b))return Promise.resolve(null);const t=q=>parseQ(q).terms[0],bd=cmWith(a,()=>({...body(0,0),query:t(a)+' '+t(b),slop:WIDE,aggs:['path']}));
  return cmMemo('b'+JSON.stringify(bd),async()=>{const d=parse(await sw(bd));return{n:cmSum0(d.buckets),bk:new Map(d.buckets.map(x=>[x.key,x.doc_count]))}})}
 /* about 840 results of one word in 12 pages spread over its corpora in proportion; every result when there are fewer. Shared by the suggestions and Words nearby */
-const cmSmpK=q=>JSON.stringify([q,S.match,S.flow,S.slop,S.filters]),CM_SZ=70,CM_PG=12;
-function cmPages(q,bk){const k=cmSmpK(q);if(CM.smp.has(k))return CM.smp.get(k);
+const cmSmpK=q=>JSON.stringify([q,S.match,S.flow,S.slop,S.filters]),CM_SZ=70,CM_PG=12,CM_LIFT=2.5;
+function cmPages(q,bk,ex){const k=cmSmpK(q)+(ex?'x':'');if(CM.smp.has(k))return CM.smp.get(k);
  const co=new Map();let n=0;bk.forEach((v,p)=>{const c=p.split('/')[0];co.set(c,(co.get(c)||0)+v);n+=v});const jobs=[...co].sort((x,y)=>y[1]-x[1]),picks=[],fl=c=>{const f=S.filters.filter(x=>x.split('/')[0]===c);return f.length?f:[c]};
  if(n<=CM_SZ*CM_PG)for(let s=0;s<n;s+=CM_SZ)picks.push([S.filters,s]);
  else for(let i=0;i<CM_PG;i++){const at=(i+.5)/CM_PG*n;let a=0;for(const[c,v]of jobs){if(at<a+v){picks.push([fl(c),Math.max(0,Math.floor((at-a)/v*(Math.min(v,MAXR)-CM_SZ)))]);break}a+=v}}
- const o={rows:new Map(),ps:picks.map(([f,s])=>sw(cmWith(q,()=>body(s,CM_SZ,f,true))).then(d=>{parse(d).rows.forEach(r=>merge(o.rows,r))}))};
+ const o={rows:new Map(),ps:picks.map(([f,s])=>sw(cmWith(q,()=>body(s,CM_SZ,f,true),ex)).then(d=>{parse(d).rows.forEach(r=>merge(o.rows,r))}))};
  o.ps.forEach(p=>p.catch(()=>{}));if(CM.smp.size>12)CM.smp.clear();CM.smp.set(k,o);
  o.all=Promise.allSettled(o.ps).then(l=>{const bad=l.filter(x=>x.status==='rejected');if(bad.length>l.length/3){CM.smp.delete(k);throw bad[0].reason}return[...o.rows.values()]});o.all.catch(()=>{});return o}
 /* how many passages have each common Hebrew or English word (data/common.json), so that everyday words can be played down without asking Sefaria about each one */
@@ -3579,33 +3579,37 @@ async function cmRun(){const tok=CM.tok,live=()=>tok===CM.tok,a=S.q,b=CM.b,bad=c
 /* three words to compare with, worked out afresh for each search from about 840 of its own passages. A word scores for turning up near the searched one,
    more for being joined to it (X and Y, X ו-Y), counted by different surroundings so that one much-quoted phrase counts once, and at most three times a book; then the number of passages each word has
    takes the edge off words that are common everywhere. */
-async function cmSug(q){const heb=HEB.test(q),STOP=heb?STOP_HE:STOP_EN;let bk,n;
- if(cmHave(q)){bk=new Map(S.buckets.map(x=>[x.key,x.doc_count]));n=cmSum0(S.buckets)}else{const o=await cmWord(q);bk=o.bk;n=o.n}
- if(!n)return[];const pF=cmFreq();let src;if(q===S.q&&U.key===useKey()&&U.an&&U.sampleRows)src=U.sampleRows;else{const g=cmPages(q,bk);await cmQuorum(g.ps,Math.ceil(g.ps.length*.75),Math.ceil(g.ps.length/2),3000);src=[...g.rows.values()]}
- const rows=new Map(src.map((r,i)=>[i,r])),o={n};
+async function cmSug(q,ex){const heb=HEB.test(q),STOP=heb?STOP_HE:STOP_EN;let bk,n;
+ if(!ex&&cmHave(q)){bk=new Map(S.buckets.map(x=>[x.key,x.doc_count]));n=cmSum0(S.buckets)}else{const o=await cmWord(q,ex);bk=o.bk;n=o.n}
+ if(!n)return[];const pF=cmFreq();
+ /* Sefaria's broad Hebrew matching can be mostly about another word: ענן (cloud) brings back ענין (matter). When the word itself is a small part of the count, only exact matches are read */
+ if(!ex&&heb&&cmOne(q)&&cmWith(q,()=>settings().field)==='naive_lemmatizer'&&n>2000&&((await pF).get(parseQ(q).text)||500)<n*.3&&(await pF).size){const l=await cmSug(q,true);if(l.length>2)return l}
+ let src;if(!ex&&q===S.q&&U.key===useKey()&&U.an&&U.sampleRows)src=U.sampleRows;else{const g=cmPages(q,bk,ex);await cmQuorum(g.ps,Math.ceil(g.ps.length*.75),Math.ceil(g.ps.length/2),3000);src=[...g.rows.values()]}
+ const rows=new Map(src.map((r,i)=>[i,r]));
  const abbr=new Map(),forms=new Set(),seen=new Map(),T=[];
  rows.forEach(r=>{const t=toks(r.frag);if(!t.some(x=>x.hit))return;t.bk=r.path;T.push(t);t.forEach(x=>{if(x.hit)forms.add(x.w);seen.set(x.w,(seen.get(x.w)||0)+1)});if(heb)for(const m of r.frag.replace(/<[^>]+>/g,'').matchAll(/[א-ת]+["״׳'’]+[א-ת]*/g)){const w=m[0].replace(/["״׳'’]/g,'');abbr.set(w,(abbr.get(w)||0)+1)}});
  const skip=w=>HEB.test(w)!==heb||CMAND.has(w)||STOP.has(w)||CMSKIP.has(w)||CMCITE.has(w)||CMFILL.has(w)||/\d/.test(w)||w.length<(heb?2:3)||(abbr.get(w)||0)>(seen.get(w)||0)*.5;
  /* Hebrew: count a prefixed word toward the bare one when the bare one is in the sample too */
  const norm=w=>{if(!heb)return w;for(let i=0;i<2;i++){const s=w.slice(1);if(w.length>3&&w[0]==='ו')w=s;else if(w.length>3&&'בהלכמש'.includes(w[0])&&(seen.get(s)||0)>=(w.length>4?Math.max(2,seen.get(w)*.15):(seen.get(w)||0)+1))w=s}return w};
  /* Sefaria's Hebrew matching also returns related words (שלם for שלום); when enough passages have the word itself, only those are read */
- let own=x=>x.hit;const w0=parseQ(q).text;if(heb&&cmOne(q)){const re=new RegExp('^[ובהלכמש]{0,3}'+w0.split('').map(c=>'וי'.includes(c)?c+'{0,2}':c).join('')+'$'),is=x=>x.hit&&re.test(x.w)&&(x.w.includes(w0)||x.w.length>w0.length);if(T.filter(t=>t.some(is)).length>=35)own=is}
- const near=new Map(),pair=new Map(),cap=new Map(),add=(m,l,bk,z)=>l.forEach((c,w)=>{if(!m.has(w))m.set(w,new Set());const s=m.get(w),k=z+w+'|'+bk;if(s.has(c)||(cap.get(k)||0)>=3)return;s.add(c);cap.set(k,(cap.get(k)||0)+1)});
+ let own=x=>x.hit;const w0=parseQ(q).text;if(heb&&cmOne(q)){const re=new RegExp('^[ובהלכמש]{0,3}('+w0.split('').map(c=>'וי'.includes(c)?c+'{0,2}':c).join('')+')$'),is=x=>{const m=x.hit&&x.w.match(re);return!!m&&(m[1].includes(w0)||m[1].length>w0.length)};if(T.filter(t=>t.some(is)).length>=35)own=is}
+ const near=new Map(),pair=new Map(),cap=new Map();let W=0;const add=(m,l,bk,z)=>l.forEach((c,w)=>{if(!m.has(w))m.set(w,new Set());const s=m.get(w),k=z+w+'|'+bk;if(s.has(c)||(cap.get(k)||0)>=3)return;s.add(c);cap.set(k,(cap.get(k)||0)+1)});
  for(const t of T){const N=new Map(),P=new Map(),at=k=>(t[k]||{}).w||'',put=(m,k)=>{const x=t[k];if(!x||x.hit||skip(x.w))return false;const w=norm(x.w);if(skip(w))return false;if(!m.has(w))m.set(w,at(k-1)+' '+at(k+1));return true};
   for(let i=0;i<t.length;i++){if(!own(t[i]))continue;let j=i;while(j+1<t.length&&t[j+1].hit)j++;
-   for(let k=Math.max(0,i-6);k<=Math.min(t.length-1,j+6);k++)put(N,k);
+   for(let k=Math.max(0,i-6);k<=Math.min(t.length-1,j+6);k++){if(!t[k].hit&&t[k].w.length>1)W++;put(N,k)}
    if(heb){if(at(j+1)[0]==='ו'&&at(j+1).length>2)put(P,j+1);if(at(j+1)==='או')put(P,j+2);if(t[i].w[0]==='ו'&&forms.has(t[i].w.slice(1)))put(P,i-1);if(at(i-1)==='או')put(P,i-2)}
    else{if(CMAND.has(at(j+1)))for(let k=j+2;k<j+5;k++)if(put(P,k))break;if(CMAND.has(at(i-1)))put(P,i-2)}
    i=j}
   add(near,N,t.bk,'n');add(pair,P,t.bk,'p')}
  const bare=w=>heb?w.replace(/ת$/,'').replace(/ים$/,'').replace(/[יוהא]/g,'').replace(/ם$/,'מ'):w.normalize('NFD').replace(/\p{M}/gu,'').replace(/(ies|es|s|y)$/,''),
-  kin=(x,y)=>x===y||(heb?x.length>2&&y.length>2&&(x.includes(y)||y.includes(x)):x.length>3&&y.length>3&&(x.startsWith(y)||y.startsWith(x)||x.endsWith(y)||y.endsWith(x)||x.slice(0,5)===y.slice(0,5)&&x.length>4)),F=[...new Set([...forms,...parseQ(q).text.split(/\s+/)].map(bare))];
+  kin=(x,y)=>x===y||(heb?x.length>2&&y.length>2&&(x.includes(y)||y.includes(x)):(x.length>2&&x.length<y.length&&y.startsWith(x)||y.length>2&&y.length<x.length&&x.startsWith(y))||x.length>3&&y.length>3&&(x.endsWith(y)||y.endsWith(x)||x.slice(0,5)===y.slice(0,5)&&x.length>4)),F=[...new Set([...forms,...parseQ(q).text.split(/\s+/)].map(bare))];
  const C=[];near.forEach((c,w)=>{const d=c.size,p=(pair.get(w)||new Set()).size,b=bare(w);if(d<(T.length>400?4:T.length>60?3:2)||heb&&w.length<3&&p<3||F.some(f=>kin(f,b)))return;C.push({w,b,d,p})});
- C.sort((x,y)=>y.d+5*y.p-x.d-5*x.p);C.length=Math.min(C.length,16);
- /* words missing from the list are rare ones, unless most are missing: then the search is in another language, or is itself rare, and Sefaria is asked */
- const F0=await pF,miss=C.filter(x=>!F0.has(x.w)).length;C.forEach(x=>x.t=F0.get(x.w)||500);
- if(miss>C.length/2){C.length=Math.min(C.length,10);await cmQuorum(C.map(async x=>{const b=cmWith(x.w,()=>body(0,0));b.aggs=['path'];x.t=cmSum0(parse(await sw(b)).buckets)}),8,5,2000).catch(()=>{})}
- const out=[];C.filter(x=>x.t>=Math.max(5,o.n/300)).map(x=>({...x,s:(x.d+5*x.p)/(x.t+3000)**.4*Math.sqrt(Math.min(1,x.t/o.n*5))})).sort((x,y)=>y.s-x.s).forEach(x=>{if(out.length<3&&!out.some(y=>kin(x.b,y.b)))out.push(x)});return out.map(x=>x.w)}
+ /* words missing from the list are rare ones, unless most are missing: then the search is in another language, or is itself rare, and Sefaria is asked. lift: how much oftener a word turns up here than it would beside any word at all; everyday words stay near 1 wherever they are */
+ C.sort((x,y)=>y.d+5*y.p-x.d-5*x.p);
+ const F0=await pF,top=C.slice(0,16),live=top.filter(x=>!F0.has(x.w)).length>top.length/2,all=heb?22e7:35e6;if(live)C.length=Math.min(C.length,10);C.forEach(x=>x.t=F0.get(x.w)||500);
+ if(live)await cmQuorum(C.map(async x=>{const b=cmWith(x.w,()=>body(0,0));b.aggs=['path'];x.t=cmSum0(parse(await sw(b)).buckets)}),8,5,2000).catch(()=>{});
+ C.forEach(x=>{x.l=live?99:x.d/(W*x.t*1.2/all)});
+ const out=[];C.filter(x=>x.t>=Math.max(5,n/300)&&(x.l>=CM_LIFT||x.p>3&&x.p>x.d*.4)).map(x=>({...x,s:(x.d+5*x.p)/(x.t+3000)**.4*Math.sqrt(Math.min(1,x.t/n*5))*Math.max(x.p>3&&x.p>x.d*.4?.6:.3,Math.min(1,Math.log2(x.l)/3))})).sort((x,y)=>y.s-x.s).forEach(x=>{if(out.length<3&&!out.some(y=>kin(x.b,y.b)))out.push(x)});return out.map(x=>x.w)}
 const cmSugK=()=>JSON.stringify([S.q,S.match,S.flow,S.slop,S.filters]);
 async function cmSugL(){const k=cmSugK();if(CM.sug.has(k)||cmBad(S.q,'\u0001')&&!/same language/.test(cmBad(S.q,'\u0001')))return;
  CM.sug.set(k,null);cmSugD();let l=[];try{const pk=await cmPack();l=pk?pk.sug:await cmSug(S.q);if(CM.sug.size>20)CM.sug.clear();CM.sug.set(k,l)}catch(e){CM.sug.delete(k)}
