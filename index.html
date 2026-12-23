@@ -76,6 +76,25 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 #jump button:hover{background:var(--soft)}
 #jump button[aria-current]{background:var(--band);border-color:var(--band);color:#fff}
 @media(max-width:560px){.sorow{grid-template-columns:minmax(0,1fr);gap:0}#jump{gap:4px}#jump span{display:none}#jump button{flex:1 1 auto;padding:6px 4px;font-size:14px}}
+/* home page map: a saved 3D citation map on the indigo band, so its colors are the bright set in both light and dark mode */
+#homeMap{display:none}
+body.landing #homeMap{display:block;margin-top:26px;--card:var(--band);--ink:#fff;--mute:#bac3d3;--line:rgba(255,255,255,.17);--act:#f2d58e;--k0:#8fb3ee;--k1:#f0876a;--k2:#6cc0ea;--k3:#e9b44c;--k4:#5cc9a4;--k5:#d99a63;--k6:#d692c6;--k7:#b7c85c;--k8:#b0bfcf;--k9:#ecb3c0;--k10:#b3aa9e}
+body.landing #homeMap[hidden]{display:none}
+#homeMap h2{margin:0;font:700 clamp(22px,2vw,28px)/1.2 var(--he);color:#fff}
+#homeMap .hmp{margin:4px 0 0;color:rgba(255,255,255,.86);font-size:16px;line-height:1.5}
+#homeMap .hmh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;border-top:1px solid rgba(255,255,255,.2);padding-top:20px}
+#homeMap .hmh>div{flex:1 1 380px}
+#homeMap [lang=he]{font-family:var(--he);font-size:1.12em}
+#homeMap .hmgo{background:var(--ochre);border-color:var(--ochre);color:#2b2420;font-weight:600;padding-inline:18px}
+#homeMap .hmgo:hover{filter:brightness(1.08)}
+#homeMap .hmgo .bspin{margin-inline-end:8px}
+#hmBox{min-height:560px;margin-top:8px}
+#homeMap .v3b .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+#homeMap .v3b .btn:hover{background:rgba(255,255,255,.12)}
+#hmLeg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;padding:0;list-style:none;font-size:14px;color:rgba(255,255,255,.86)}
+#hmLeg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+@media(max-width:600px){#hmBox{min-height:430px}#homeMap .hmgo{width:100%}#homeMap .hmh>div{flex-basis:100%}#homeMap .hmp{font-size:15px}}
+@media(min-width:900px){html body.landing header{padding-block:28px 48px}html body.landing h1{margin-top:clamp(24px,4.5vh,60px);margin-bottom:16px}html body.landing .lede{margin:0 0 28px}html body.landing .modes{margin-top:16px}}
 </style>
 </head>
 <body class="landing">
@@ -233,7 +252,7 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
 <header>
  <div class="wrap">
   <div class="top">
-   <a class="logo" href="#about" data-about=""><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="20" fill="#fbf7ef"/><path d="M71 0Q71 74 75.5 127.0Q80 180 90.5 220.5Q101 261 119 298L148 358Q153 367 150.5 373.5Q148 380 138 381L88 389Q65 393 51.0 410.0Q37 427 37 465Q37 494 44.0 521.0Q51 548 59.5 568.5Q68 589 72 597H91V583Q91 567 98.0 560.0Q105 553 116 551L169 544Q191 541 202.0 528.0Q213 515 217.0 496.5Q221 478 221 458Q221 444 219.5 431.5Q218 419 216 410L217 408Q237 418 255.5 438.0Q274 458 288.0 488.0Q302 518 309 557H318Q327 557 345.0 550.5Q363 544 382.5 532.5Q402 521 417 507Q448 480 465.5 440.5Q483 401 491.0 356.5Q499 312 499 270Q499 230 494.0 180.0Q489 130 482.0 82.0Q475 34 470 0Z" transform="translate(19.508,10.598) scale(0.132,-0.132) translate(-37,-597)" fill="#2d5c9e"/><path d="M71 0Q71 74 75.5 127.0Q80 180 90.5 220.5Q101 261 119 298L148 358Q153 367 150.5 373.5Q148 380 138 381L88 389Q65 393 51.0 410.0Q37 427 37 465Q37 494 44.0 521.0Q51 548 59.5 568.5Q68 589 72 597H91V583Q91 567 98.0 560.0Q105 553 116 551L169 544Q191 541 202.0 528.0Q213 515 217.0 496.5Q221 478 221 458Q221 444 219.5 431.5Q218 419 216 410L217 408Q237 418 255.5 438.0Q274 458 288.0 488.0Q302 518 309 557H318Q327 557 345.0 550.5Q363 544 382.5 532.5Q402 521 417 507Q448 480 465.5 440.5Q483 401 491.0 356.5Q499 312 499 270Q499 230 494.0 180.0Q489 130 482.0 82.0Q475 34 470 0H197L226 161H453Q455 179 456.5 196.0Q458 213 458 226Q458 272 444.0 308.0Q430 344 400.5 365.0Q371 386 324 386Q285 386 257.5 373.5Q230 361 213.5 345.5Q197 330 188 319Q160 286 143.5 239.5Q127 193 120.5 133.5Q114 74 114 0Z" transform="translate(38.256,41.304) scale(0.07128,-0.07128) translate(-37,-597)" fill="#fbf7ef"/></svg><span class="vh">About </span><span class="lname"><span>Mareh Makom<span class="beta">Beta</span></span><span dir="rtl">מראה מקום</span></span></a>
+   <a class="logo" href="#about" data-about=""><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e3b44c" fill-rule="evenodd" d="M18.32 98.00Q18.32 86.10 19.05 77.58Q19.77 69.06 21.46 62.54Q23.15 56.03 26.04 50.08L30.70 40.43Q31.51 38.98 31.11 37.94Q30.70 36.89 29.10 36.73L21.06 35.45Q17.36 34.80 15.11 32.07Q12.85 29.34 12.85 23.23Q12.85 18.56 13.98 14.22Q15.11 9.88 16.47 6.58Q17.84 3.29 18.48 2.00L21.54 2.00L21.54 4.25Q21.54 6.82 22.66 7.95Q23.79 9.08 25.56 9.40L34.08 10.52Q37.62 11.01 39.39 13.10Q41.16 15.19 41.80 18.16Q42.44 21.14 42.44 24.35Q42.44 26.60 42.20 28.61Q41.96 30.62 41.64 32.07L41.80 32.39Q45.02 30.78 47.99 27.57Q50.96 24.35 53.22 19.53Q55.47 14.70 56.59 8.43L58.04 8.43Q59.49 8.43 62.38 9.48Q65.28 10.52 68.41 12.37Q71.55 14.22 73.96 16.47Q78.94 20.81 81.76 27.17Q84.57 33.52 85.86 40.67Q87.15 47.83 87.15 54.58Q87.15 61.02 86.34 69.06Q85.54 77.10 84.41 84.81Q83.29 92.53 82.48 98.00ZM38.65 91.25Q38.65 84.82 39.04 80.22Q39.43 75.62 40.34 72.10Q41.25 68.58 42.81 65.37L45.33 60.16Q45.77 59.38 45.55 58.81Q45.33 58.25 44.46 58.16L40.12 57.47Q38.12 57.12 36.91 55.64Q35.69 54.17 35.69 50.87Q35.69 48.35 36.30 46.01Q36.91 43.66 37.65 41.88Q38.39 40.10 38.73 39.41L40.38 39.41L40.38 40.62Q40.38 42.01 40.99 42.62Q41.60 43.23 42.55 43.40L47.16 44.01Q49.07 44.27 50.02 45.40Q50.98 46.53 51.32 48.13Q51.67 49.74 51.67 51.48Q51.67 52.69 51.54 53.78Q51.41 54.86 51.24 55.64L51.32 55.82Q53.06 54.95 54.67 53.21Q56.27 51.48 57.49 48.87Q58.70 46.27 59.31 42.88L60.09 42.88Q60.88 42.88 62.44 43.44Q64.00 44.01 65.69 45.01Q67.39 46.01 68.69 47.22Q71.38 49.57 72.90 53.00Q74.42 56.43 75.12 60.29Q75.81 64.15 75.81 67.80Q75.81 71.27 75.38 75.62Q74.94 79.96 74.33 84.13Q73.73 88.29 73.29 91.25L49.59 91.25L52.10 77.27L71.82 77.27Q71.99 75.70 72.12 74.23Q72.25 72.75 72.25 71.62Q72.25 67.63 71.03 64.50Q69.82 61.38 67.26 59.55Q64.70 57.73 60.61 57.73Q57.23 57.73 54.84 58.81Q52.45 59.90 51.02 61.25Q49.59 62.59 48.81 63.55Q46.37 66.41 44.94 70.45Q43.51 74.49 42.94 79.65Q42.38 84.82 42.38 91.25Z"/></svg><span class="vh">About </span><span class="lname"><span>Mareh Makom<span class="beta">Beta</span></span><span dir="rtl">מראה מקום</span></span></a>
    <div class="topmid"><button class="btn" id="projBtn" type="button">My searches</button><a class="btn" id="supBtn" href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="header">Support this project</a></div>
    <div class="topr"><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
@@ -304,6 +323,13 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
     <ul id="langList"><li><span>Hebrew & Aramaic</span><button type="button" class="wbtn" data-lc="he" data-ln="Hebrew & Aramaic" aria-expanded="false" title="Show the works">6,677 works</button></li><li><span>English</span><button type="button" class="wbtn" data-lc="en" data-ln="English" aria-expanded="false" title="Show the works">460+ works</button></li><li><span>German</span><button type="button" class="wbtn" data-lc="de" data-ln="German" aria-expanded="false" title="Show the works">225 works</button></li><li><span>French</span><button type="button" class="wbtn" data-lc="fr" data-ln="French" aria-expanded="false" title="Show the works">186 works</button></li><li><span>Portuguese</span><button type="button" class="wbtn" data-lc="pt" data-ln="Portuguese" aria-expanded="false" title="Show the works">154 works</button></li><li><span>Spanish</span><button type="button" class="wbtn" data-lc="es" data-ln="Spanish" aria-expanded="false" title="Show the works">62 works</button></li><li><span>Yiddish</span><button type="button" class="wbtn" data-lc="yi" data-ln="Yiddish" aria-expanded="false" title="Show the works">40 works</button></li><li><span>Esperanto</span><button type="button" class="wbtn" data-lc="eo" data-ln="Esperanto" aria-expanded="false" title="Show the works">39 works</button></li><li><span>Polish</span><button type="button" class="wbtn" data-lc="pl" data-ln="Polish" aria-expanded="false" title="Show the works">34 works</button></li><li><span>Russian</span><button type="button" class="wbtn" data-lc="ru" data-ln="Russian" aria-expanded="false" title="Show the works">16 works</button></li><li><span>Persian</span><button type="button" class="wbtn" data-lc="fa" data-ln="Persian" aria-expanded="false" title="Show the works">11 works</button></li><li><span>Italian</span><button type="button" class="wbtn" data-lc="it" data-ln="Italian" aria-expanded="false" title="Show the works">8 works</button></li><li><span>Turkish</span><button type="button" class="wbtn" data-lc="tr" data-ln="Turkish" aria-expanded="false" title="Show the works">8 works</button></li><li><span>Finnish</span><button type="button" class="wbtn" data-lc="fi" data-ln="Finnish" aria-expanded="false" title="Show the works">5 works</button></li><li><span>Arabic</span><button type="button" class="wbtn" data-lc="ar" data-ln="Arabic" aria-expanded="false" title="Show the works">3 works</button></li><li><span>Hungarian</span><button type="button" class="wbtn" data-lc="hu" data-ln="Hungarian" aria-expanded="false" title="Show the works">2 works</button></li><li><span>Judeo-Arabic</span><button type="button" class="wbtn" data-lc="jrb" data-ln="Judeo-Arabic" aria-expanded="false" title="Show the works">2 works</button></li><li><span>Catalan</span><button type="button" class="wbtn" data-lc="ca" data-ln="Catalan" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Czech</span><button type="button" class="wbtn" data-lc="cs" data-ln="Czech" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Korean</span><button type="button" class="wbtn" data-lc="ko" data-ln="Korean" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Ladino</span><button type="button" class="wbtn" data-lc="lad" data-ln="Ladino" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Judeo-Italian</span><button type="button" class="wbtn" data-lc="itk" data-ln="Judeo-Italian" aria-expanded="false" title="Show the works">1 work</button></li></ul>
    </div>
   </details>
+  <section id="homeMap" aria-labelledby="hmH" hidden>
+   <div class="hmh"><div><h2 id="hmH">Every line is one text citing another</h2>
+    <p class="hmp" id="hmP"></p></div>
+    <button type="button" class="btn hmgo" id="hmGo"></button></div>
+   <div id="hmBox"></div>
+   <ul id="hmLeg" aria-label="Colors"></ul>
+  </section>
   <p id="status" aria-live="polite"></p>
  </div>
 </header>
@@ -4203,6 +4229,27 @@ let start='';try{start=applyHash(location.hash.slice(1))}catch(e){}
 if(/^#(about|numbers)$/.test(location.hash))openAbout(location.hash==='#numbers'?'numbers':'');
 setMode(S.mode);syncOpts();chips();
 $('#q').value=start;$('#q').dir=HEB.test(start)?'rtl':'ltr';
+/* home page map: drawn from data/home-map.json, a small file with the positions already worked out, so it asks Sefaria for nothing and doesn't wait for the example packs. Fetched once the page has loaded; if it can't load, the home page is simply as it was. */
+const HM={d:null,sel:-1};
+function hmDraw(){const d=HM.d;if(!d)return;const small=innerWidth<600,cap=small?120:260,keep=d.n.map((n,i)=>i).filter(i=>d.n[i][6]<cap),ix=new Map(keep.map((v,i)=>[v,i]));
+ const E=d.e.filter(e=>ix.has(e[0])&&ix.has(e[1])),deg=new Map();E.forEach(e=>deg.set(e[0],(deg.get(e[0])||0)+1));
+ const col=i=>d.c[d.n[i][1]][1],top=Math.max(...deg.values()),hubs=[...deg].sort((a,b)=>b[1]-a[1]).slice(0,small?4:7).map(x=>x[0]);if(HM.sel>=0&&ix.has(HM.sel)&&!hubs.includes(HM.sel))hubs.push(HM.sel);
+ const he=t=>HEB.test(t)?`<bdi lang="he" dir="rtl">${esc(t)}</bdi>`:esc(t);
+ $('#hmP').innerHTML=`The ${keep.length} most connected passages that mention ${he(d.q)}, the ban on mixing wool and linen, from the Torah at the top to modern works at the bottom.`;
+ $('#hmGo').innerHTML=`See all the charts for ${he(d.q)}`;
+ const cn=new Map();keep.forEach(i=>{const[k,c]=d.c[d.n[i][1]],o=c==='var(--k10)';const n=o?'Other':k;cn.set(n,{c,n:(cn.get(n)||{n:0}).n+1,o})});$('#hmLeg').innerHTML=[...cn].sort((a,b)=>a[1].o-b[1].o||b[1].n-a[1].n).map(([k,v])=>`<li><i style="background:${v.c}"></i>${esc(k)}</li>`).join('');
+ view3d('home',$('#hmBox'),{of:d.q,height:W=>W<600?380:510,aria:`A map of texts citing one another about ${d.q}, earliest at the top.`,tapTip:false,
+  hint:`Drag to spin. ${FINE.matches?'Point at a dot to see it, click':'Tap a dot'} to follow its links.`,levels:d.lv.map(l=>({y:l[0],t:l[1]})),
+  edges:E.map(e=>[ix.get(e[0]),ix.get(e[1]),col(e[0]),1]),
+  nodes:keep.map(i=>{const n=d.n[i],c=deg.get(i)||0;return{x:n[3],y:n[4],z:n[5],r:(small?2.4:2.8)+(small?6:8)*Math.sqrt(c/top),col:col(i),sel:i===HM.sel,tip:`<b>${esc(n[0])}</b>${esc(d.c[n[1]][0])} · ${esc(n[2])}${c?` · cited ${c} time${c===1?'':'s'} here`:''}`}}),
+  labels:hubs.map(i=>({i:ix.get(i),x:d.n[i][3],y:d.n[i][4],z:d.n[i][5],t:d.n[i][0]})),
+  pick:i=>{HM.sel=HM.sel===keep[i]?-1:keep[i];hmDraw()},clear:()=>{if(HM.sel>=0){HM.sel=-1;hmDraw()}}})}
+{const land=()=>document.body.classList.contains('landing'),box=$('#homeMap');
+ const go=()=>{if(!land()||S.q||HM.d)return;box.hidden=false;fetch('data/home-map.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{HM.d=d;hmDraw()}).catch(()=>{box.hidden=true})};
+ if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});
+ let w=innerWidth;addEventListener('resize',()=>{if((w<600)!==(innerWidth<600)&&land())hmDraw();w=innerWidth});
+ /* the same as tapping the example, so it opens on Patterns; the citations card there starts in 3D to match */
+ $('#hmGo').addEventListener('click',()=>{const b=[...document.querySelectorAll('[data-exq]')].find(b=>b.dataset.exq===(HM.d||{}).q);if(!b)return;$('#hmGo').innerHTML='<i class="bspin"></i>Loading…';AS3.arc=true;track('home-map',{go:1});b.click()})}
 render();if(start)search(0,true);
 }
 </script>
