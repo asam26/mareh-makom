@@ -110,9 +110,10 @@ header{background:var(--band);color:#fff;padding-block:18px 36px}
 .topmid #supBtn:hover,.topmid #supBtn:focus-visible{border-color:#e9b44c}
 .logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;line-height:1.1}
 .lname{display:flex;flex-direction:column;justify-content:center;height:52px;white-space:nowrap}
-.lname span:first-child{font-size:23px;letter-spacing:-.01em}
-.lname span[dir=rtl]{font:500 24px/1.05 var(--he);text-align:left;color:var(--ochre)}
-@media(max-width:420px){.lname span:first-child{font-size:20px}.lname span[dir=rtl]{font-size:21px}}
+/* the name: one typeface for both lines; the Hebrew is 1.154 times the English size, which makes its letters as tall as the English capitals */
+ .lname span:first-child{font:700 23px/1 var(--he)}
+.lname span[dir=rtl]{font:700 26.5px/1 var(--he);margin-top:-.097em;text-align:left;color:var(--ochre)}
+@media(max-width:420px){.lname span:first-child{font-size:20px}.lname span[dir=rtl]{font-size:23px}}
 .logo .mark{width:56px;height:56px;flex:none;display:block}
 .lname{height:56px!important}
 .topr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
@@ -997,7 +998,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 .pj .btn{min-height:40px;padding:6px 12px;font-size:14px}
 .pj.cur{background:var(--soft)}
 .pjempty{padding:24px 4px;color:var(--mute)}
-.logo .lname span.beta{display:inline-block;margin-left:7px;padding:1px 6px;border-radius:999px;background:#e9b44c;color:#2b2420;font-size:10px;font-weight:700;line-height:1.5;letter-spacing:.06em;vertical-align:4px;text-transform:uppercase}
+.logo .lname span.beta{display:inline-block;margin-left:7px;padding:1px 6px;border-radius:999px;background:#e9b44c;color:#2b2420;font-size:10px;font-weight:700;font-family:"Public Sans",sans-serif;line-height:1.5;letter-spacing:.06em;vertical-align:4px;text-transform:uppercase}
 .fb{display:grid;gap:12px}
 .fb .fq{font-weight:600;font-size:15px;margin:0 0 6px}
 .fb .fq small{font-weight:400;color:var(--mute);font-size:13px}
