@@ -1,0 +1,60 @@
+/* Combined search over ready-made files (see build/build.py). Works in the browser and in Node.
+   const E=await openSearch(base,fetchBytes); const r=await E.search(words,{mode,exact,near}); await E.passage(n) */
+(root=>{
+const PRE=['','ה','ו','ב','ל','מ','ש','כ','וה','וב','ול','ומ','וש','וכ','שה','שב','של','כש','מה','ומה','ושה','וכש','שמ','ד','וד','דה'];
+const bare=w=>w.replace(/[^א-ת]/g,'');
+const splitWords=s=>(s.replace(/\u05be/g,' ').match(/[א-ת](?:[\u0591-\u05c7"'״׳]*[א-ת])*/g)||[]).map(bare).filter(Boolean);
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc=s=>{let c=~0;for(const b of new TextEncoder().encode(s))c=CRC[(c^b)&255]^(c>>>8);return~c>>>0};
+const gunzip=async b=>b[0]!==31||b[1]!==139?b:new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+async function openSearch(base,get){
+ get=get||(async p=>{const r=await fetch(base+p);if(!r.ok)throw Error(r.status===404?'missing file':'network');return new Uint8Array(await r.arrayBuffer())});
+ const M=JSON.parse(new TextDecoder().decode(await get('meta.json'))),B=M.books,T=M.texts;
+ const cache=new Map(),stat={bytes:0,files:0};
+ const file=(p,f)=>{let v=cache.get(p);if(!v){v=get(p).then(async b=>{stat.bytes+=b.length;stat.files++;return f(await gunzip(b))});v.catch(()=>cache.delete(p));cache.set(p,v);if(cache.size>400)cache.delete(cache.keys().next().value)}return v};
+ const find=(n,at,len)=>{let a=0,b=len-1;while(a<b){const m=(a+b+1)>>1;if(at(m)<=n)a=m;else b=m-1}return a};
+ const live=B.map((b,i)=>i).filter(i=>(i+1<B.length?B[i+1].first:M.passages)>B[i].first);
+ const book=n=>B[live[find(n,i=>B[live[i]].first,live.length)]];
+
+ /* the Bible, Mishnah and Talmud themselves come before later books that match equally well */
+ const core=b=>b.s==='S'&&['Tanakh','Mishnah','Talmud'].includes(b.k)&&!b.t.includes(' on ');
+ /* one word file -> {head, body} */
+ const wordFile=k=>file(`i/${k}.bin`,b=>{const h=new DataView(b.buffer,b.byteOffset).getUint32(0,true);return{head:JSON.parse(new TextDecoder().decode(b.subarray(4,4+h))),body:b.subarray(4+h)}}).catch(e=>{if(e.message==='missing file')return{head:{},body:new Uint8Array()};throw e});
+ /* positions of one written word: passage*65536+position, in order */
+ const decode=(b,out)=>{let i=0,doc=0;const v=()=>{let r=0,s=0,x;do{x=b[i++];r+=(x&127)*2**s;s+=7}while(x&128);return r};while(i<b.length){doc+=v();let n=v(),p=0;while(n--){p+=v();out.push(doc*65536+p)}}};
+ async function term(q,exact){
+  const F=new Map();for(const p of exact?['']:PRE){const w=p+q,k=crc(w.slice(-3))%M.files;(F.get(k)||F.set(k,new Set).get(k)).add(w)}
+  const out=[],forms={};
+  await Promise.all([...F].map(async([k,ws])=>{const f=await wordFile(k);for(const w of ws){const h=Object.hasOwn(f.head,w)&&f.head[w];if(!h)continue;const b=typeof h[0]==='string'?await file(`w/${h[0]}.bin`,x=>x):f.body.subarray(h[0],h[0]+h[1]);forms[w]=h[2];decode(b,out)}}));
+  const a=Float64Array.from(out);if(Object.keys(forms).length>1)a.sort();return{a,forms}}
+ const docs=a=>{const d=new Map();for(const x of a){const n=Math.floor(x/65536),e=d.get(n);if(e)e.push(x%65536);else d.set(n,[x%65536])}return d};
+ const blocks=k=>file(`d/${k}.bin`,b=>{const v=new DataView(b.buffer,b.byteOffset,b.byteLength),m=v.getUint32(0,true),s=4+m+(4-m%4)%4,c=(b.length-s)/8,copy=new Map();for(let i=0;i<c;i++)copy.set(v.getUint32(s+4*i,true),v.getUint32(s+4*(c+i),true));return{len:b.subarray(4,4+m),copy}});
+ /* mode: phrase | near | all.  Returns hits {n, at:[[from,to]...], score, copies:[n...]}; copies are folded under the passage they repeat */
+ async function search(q,o={}){
+  const t0=Date.now(),w=splitWords(q);if(!w.length)return{hits:[],words:[],forms:[],ms:0};
+  const uniq=[...new Set(w)],TT=new Map(await Promise.all(uniq.map(async x=>[x,await term(x,o.exact)]))),L=w.map(x=>TT.get(x).a),near=o.near||10;
+  const H=new Map();
+  if(w.length===1||(o.mode||'phrase')==='phrase'){
+   let S=L[0];for(let k=1;k<L.length&&S.length;k++){const b=L[k],r=[];let j=0;for(const x of S){while(j<b.length&&b[j]<x+k)j++;if(b[j]===x+k&&Math.floor(b[j]/65536)===Math.floor(x/65536))r.push(x)}S=r}
+   for(const[n,p]of docs(S))H.set(n,p.map(x=>[x,x+w.length-1]));
+  }else{
+   const D=L.map(docs).sort((a,b)=>a.size-b.size);
+   for(const[n]of D[0]){if(!D.every(d=>d.has(n)))continue;
+    const P=D.map(d=>d.get(n));
+    if(o.mode==='all'){H.set(n,P.map(p=>[p[0],p[0]]));continue}
+    /* smallest window holding every word, counting a repeated word twice */
+    const ev=P.flatMap((p,k)=>p.map(x=>[x,k])).sort((a,b)=>a[0]-b[0]),need=new Map(),c=new Map();let got=0,s=0,best=null;P.forEach((_,k)=>need.set(k,1));
+    for(let e=0;e<ev.length;e++){const k=ev[e][1];c.set(k,(c.get(k)||0)+1);if(c.get(k)===1)got++;while(got===need.size){const span=ev[e][0]-ev[s][0];if(!best||span<best[0])best=[span,ev.slice(s,e+1)];const z=ev[s++][1];c.set(z,c.get(z)-1);if(!c.get(z))got--}}
+    if(best&&best[0]<=near+w.length-1){const at=[];const seen=new Set();for(const[x,k]of best[1])if(!seen.has(k)){seen.add(k);at.push([x,x])}if(new Set(at.map(a=>a[0])).size>=w.length)H.set(n,at)}
+   }}
+  const K=new Set();for(const n of H.keys())K.add(n>>>16);const bl=new Map(await Promise.all([...K].map(async k=>[k,await blocks(k)])));
+  const hits=new Map();for(const[n,at]of H){const len=Math.max(40,bl.get(n>>>16).len[n&65535]),tf=o.mode==='all'?1:at.length;hits.set(n,{n,at,score:(core(book(n))?1.6:1)*2.2*tf/(tf+1.2*(.25+.75*len/60)),copies:[]})}
+  /* one result per passage: the Sefaria text if it matched, otherwise the first edition or scan that did */
+  let folded=0;const lead=new Map();for(const n of hits.keys()){const c=bl.get(n>>>16).copy.get(n&65535);if(c===undefined)continue;const to=hits.has(c)?c:lead.get(c);if(to===undefined){lead.set(c,n);continue}hits.get(to).copies.push(n);hits.get(n).copyOf=to;folded++}
+  return{hits:[...hits.values()],folded,words:w,forms:w.map(x=>TT.get(x).forms),ms:Date.now()-t0}}
+ async function passage(n){const k=find(n,i=>T[i],T.length),r=(await file(`t/${k}.bin`,b=>JSON.parse(new TextDecoder().decode(b))))[n-T[k]];return{place:r[0],text:r[1],book:book(n)}}
+ return{meta:M,book,search,passage,stat}}
+/* split a passage into plain and marked parts; at = word ranges */
+function mark(text,at){const W=[...text.matchAll(/[א-ת](?:[\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c7"'״׳]*[א-ת])*/g)],out=[];let i=0;for(const[a,b]of[...at].sort((x,y)=>x[0]-y[0])){if(!W[a]||!W[b])continue;const s=W[a].index;let e=W[b].index+W[b][0].length;while(/[\u05b0-\u05c7]/.test(text[e]||''))e++;if(s<i)continue;out.push([text.slice(i,s),0],[text.slice(s,e),1]);i=e}out.push([text.slice(i),0]);return out}
+const X={openSearch,mark,splitWords};if(typeof module!=='undefined'&&module.exports)module.exports=X;else Object.assign(root,X)
+})(globalThis);
