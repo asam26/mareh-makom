@@ -77,9 +77,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 #jump button[aria-current]{background:var(--band);border-color:var(--band);color:#fff}
 @media(max-width:560px){.sorow{grid-template-columns:minmax(0,1fr);gap:0}#jump{gap:4px}#jump span{display:none}#jump button{flex:1 1 auto;padding:6px 4px;font-size:14px}}
 /* home page map: a small citation timeline above the headline, on the indigo band, so its colors are the bright set in both light and dark mode */
-#homeMap{display:none}
-body.landing #homeMap{display:block;position:relative;margin:-10px 0 0;--card:var(--band);--ink:#fff;--mute:#bac3d3;--line:rgba(255,255,255,.3);--act:#f2d58e;--k0:#8fb3ee;--k1:#f0876a;--k2:#6cc0ea;--k3:#e9b44c;--k4:#5cc9a4;--k5:#d99a63;--k6:#d692c6;--k7:#b7c85c;--k8:#b0bfcf;--k9:#ecb3c0;--k10:#b3aa9e}
-body.landing #homeMap[hidden]{display:none}
+#homeMap{position:relative;margin:-10px 0 0;--card:var(--band);--ink:#fff;--mute:#bac3d3;--line:rgba(255,255,255,.3);--act:#f2d58e;--k0:#8fb3ee;--k1:#f0876a;--k2:#6cc0ea;--k3:#e9b44c;--k4:#5cc9a4;--k5:#d99a63;--k6:#d692c6;--k7:#b7c85c;--k8:#b0bfcf;--k9:#ecb3c0;--k10:#b3aa9e}
 #homeMap [lang=he]{font-family:var(--he);font-size:1.12em}
 #hmBox{height:185px}
 #hmBox svg{cursor:crosshair;overflow:visible}
@@ -96,9 +94,9 @@ body.landing #homeMap[hidden]{display:none}
 #hmGo::after{content:"";position:absolute;inset:-11px -8px}
 @media(max-width:659px){#homeMap .hmf{font-size:12px;grid-template-columns:minmax(0,1fr) auto}#homeMap .dot #hmTip{grid-column:1}#hmGo{grid-column:2}#homeMap .hmf:not(.dot) #hmTip{display:none}}
 @media(max-width:350px){#homeMap .hmf{font-size:11px;gap:8px}}
-@media(max-width:899px){#hmBox{height:145px}html body.landing h1{margin-top:14px}html body.landing .lede{margin:0 0 20px;font-size:16px;line-height:1.5}}
-@media(min-width:900px){html body.landing header{padding-block:28px 48px}html body.landing h1{margin-top:20px;margin-bottom:12px}
- html body.landing .lede{max-width:none;margin:0 0 24px;font-size:clamp(15.5px,1.72vw,20px)}body.landing .lede br{display:none}html body.landing .modes{margin-top:16px}html body.landing .langs{margin-top:18px}}
+@media(max-width:899px){#hmBox{height:145px}html body h1{margin-top:14px}html body .lede{margin:0 0 20px;font-size:16px;line-height:1.5}}
+@media(min-width:900px){html body header{padding-block:28px 48px}html body h1{margin-top:20px;margin-bottom:12px}
+ html body .lede{max-width:none;margin:0 0 24px;font-size:clamp(15.5px,1.72vw,20px)}body .lede br{display:none}html body .modes{margin-top:16px}html body .langs{margin-top:18px}}
 </style>
 </head>
 <body class="landing">
@@ -981,7 +979,7 @@ body.landing{background:var(--band);display:flex;flex-direction:column;min-heigh
 body.landing header{flex:1 0 auto}
 body.landing main.wrap{display:none}
 body.landing footer{border-top-color:rgba(255,255,255,.16);color:rgba(255,255,255,.72)}
-@media(min-width:900px){body.landing header{padding-block:28px 80px}body.landing h1{margin-top:clamp(56px,9vh,110px);margin-bottom:28px}body.landing .lede{margin:0 0 56px}body.landing form.q{gap:12px}body.landing .modes{margin-top:22px}body.landing .langs{margin-top:26px}}
+@media(min-width:900px){form.q{gap:12px}}
 #whenTop #firstCard.folded{contain:none}
 .linkbtn{border:0;background:none;padding:0;color:inherit;text-decoration:underline;font-size:inherit;cursor:pointer;min-height:24px}
 dialog{border:0;border-radius:16px;padding:22px;max-width:min(520px,92vw);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
@@ -1630,6 +1628,7 @@ async function collect(o={}){
  }catch(e){failed=netErr(e)}
  got=seen.size;
  if(o.full&&(S.stop||failed)){const st=S.stop;S.busy=false;S.stop=false;render();return{ok:false,failed:!!failed&&!st,got}}
+ if(!S.q){S.busy=false;S.stop=false;render();return} /* the search was cleared while collecting */
  if(map.size){S.collected=[...map.values()];S.cpage=0}
  S.cinfo={parts:jobs.length,hits:got,expected:S.total,over,stopped:S.stop,failed:!!failed};
  const pct=S.total?Math.min(100,got/S.total*100):100;
@@ -3870,7 +3869,7 @@ document.addEventListener('click',e=>{
  const ss=e.target.closest('[data-sbs]');if(ss){S.sbs=ss.dataset.sbs;drawSB();return}
  if(e.target.closest('[data-sbretry]')){if(S.sb)S.sb.err='x';S.sb=null;loadSB()}});
 $('#optBtn').addEventListener('click',()=>{const o=$('#opts');o.hidden=!o.hidden;$('#optBtn').setAttribute('aria-expanded',String(!o.hidden))});
-$('#qform').addEventListener('submit',e=>{e.preventDefault();S.vis=false;S.cmp=false;S.goRes=true;search(0,true)});
+$('#qform').addEventListener('submit',e=>{e.preventDefault();if(!$('#q').value.trim()){goHome();return}S.vis=false;S.cmp=false;S.goRes=true;search(0,true)});
 document.addEventListener('submit',e=>{if(e.target.id!=='gemForm')return;e.preventDefault();GEM.typed=$('#gemIn').value.trim();drawGem()});
 $('#exs').addEventListener('click',e=>{const b=e.target.closest('[data-exq]');if(b)exGo(b.dataset.exq)});
 function exGo(q){$('#q').value=q;$('#q').dir=dirOf(q);
@@ -3883,7 +3882,14 @@ function exGo(q){$('#q').value=q;$('#q').dir=dirOf(q);
 $('#exs').addEventListener('pointerover',e=>{const b=e.target.closest('[data-exq]');if(b)exPack(b.dataset.exq)});
 $('#exs').addEventListener('focusin',e=>{const b=e.target.closest('[data-exq]');if(b)exPack(b.dataset.exq)});
 $('#goVis').addEventListener('click',()=>{const typed=!!$('#q').value.trim();if(!typed&&!S.q){$('#q').focus();return}S.vis=true;S.cmp=false;S.tf='all';C.note='';S.goRes=true;search(0,typed)});
-$('#q').addEventListener('input',e=>{e.target.dir=HEB.test(e.target.value)?'rtl':'ltr'});
+$('#q').addEventListener('input',e=>{e.target.dir=HEB.test(e.target.value)?'rtl':'ltr';if(!e.target.value&&!e.inputType)goHome()});
+/* the X in the search box (or Escape, or Enter on an empty box) clears that search: its results go and the home page is back. Backspacing to type another word doesn't, so the results stay until the next search. Browsers differ: Safari's X sends an input event with no inputType, Chrome's also a search event */
+$('#q').addEventListener('search',()=>{if(!$('#q').value.trim())goHome()});
+function goHome(){if(!S.q)return;
+ S.req++;S.q='';S.err=null;S.stop=true;if(C.pipe)C.stop=true;S.vis=false;S.cmp=false;S.goRes=false;EX.want='';
+ S.total=0;S.rows=[];S.buckets=[];S.years=[];S.combo=null;S.collected=null;S.cinfo=null;S.cent=null;S.centRows=null;S.centBusy++;C.sample=null;S.tf='all';
+ try{history.replaceState(null,'',location.pathname)}catch(e){}
+ busy(false);status('');scopeMsg('');$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();scrollTo(0,0)}
 const radios=(name,key)=>{document.querySelectorAll(`input[name=${name}]`).forEach(x=>{x.addEventListener('change',()=>{S[key]=x.value;store.set(key,x.value);modeHint();if(S.q)search(0,true)})})};
 radios('match','match');radios('flow','flow');syncOpts();
 $('#slop').addEventListener('change',e=>{S.slop=Math.min(30,Math.max(1,+e.target.value||10));store.set('slop',S.slop);modeHint();if(S.q&&S.flow==='near')search(0,true)});
@@ -4231,7 +4237,7 @@ let start='';try{start=applyHash(location.hash.slice(1))}catch(e){}
 if(/^#(about|numbers)$/.test(location.hash))openAbout(location.hash==='#numbers'?'numbers':'');
 setMode(S.mode);syncOpts();chips();
 $('#q').value=start;$('#q').dir=HEB.test(start)?'rtl':'ltr';
-/* home page map: a small version of Citations across time, drawn from data/home-map.json, a saved real search, so it asks Sefaria for nothing. Its space is kept from the start, so the search box doesn't jump; if the file can't load, the home page is simply without it. */
+/* home page map: a small version of Citations across time, drawn from data/home-map.json, a saved real search, so it asks Sefaria for nothing. Its space is kept from the start, so the search box doesn't jump; if the file can't load, the page is simply without it. It stays above the headline after a search. */
 const HMQ='מראה מקום',HM={d:null,G:null,pos:[],on:null,pin:null};
 const hmHe=t=>HEB.test(t)?`<bdi lang="he" dir="rtl">${esc(t)}</bdi>`:esc(t);
 function hmTip(){const p=HM.pos.find(p=>p.ref===(HM.on||HM.pin));$('#hmTip').innerHTML=p?`<b>${esc(p.ref)}</b> · ${esc(p.t)}${p.n?` · cited ${p.n} time${p.n===1?'':'s'} here`:''}`:FINE.matches?'Point to magnify':'Slide to magnify';$('#hmTip').parentElement.classList.toggle('dot',!!p)}
@@ -4248,7 +4254,7 @@ function hmDraw(){const d=HM.d,box=$('#hmBox');if(!d||!box.clientWidth)return;co
  HM.G={W,H,base,m,x:new Map(HM.pos.map(p=>[p.ref,p.x]))};arcPrep(HM.G,box.firstChild);
  $('#hmH').innerHTML=`${keep.length} ${hmHe(d.q)} passages citing one another`;hmTip()}
 {const box=$('#homeMap'),hb=$('#hmBox'),svg=()=>hb.querySelector('svg');
- if(start||S.q)box.hidden=true;else fetch('data/home-map.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{HM.d=d;hmDraw()}).catch(()=>{box.hidden=true});
+ fetch('data/home-map.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{HM.d=d;hmDraw()}).catch(()=>{box.hidden=true});
  let w=0,raf=0,at=null;new ResizeObserver(()=>{if(hb.clientWidth&&hb.clientWidth!==w){w=hb.clientWidth;hmDraw()}}).observe(hb);
  const pt=e=>{const r=hb.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
  /* the dot nearest the pointer, once the magnifier has spread them out */
