@@ -570,6 +570,7 @@ button.ubar{cursor:pointer}button.ubar:hover span{text-decoration:underline}
 .cw:nth-child(3n){color:var(--act)}.cw:nth-child(3n+1){color:var(--ink)}
 .askq{padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}.askq:first-child{border-top:0}.askq>a{display:block;color:inherit;font-weight:600;text-decoration:none;overflow-wrap:anywhere}.askq>a:hover{text-decoration:underline}.askq small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}.askq small a{color:inherit}
 #askFoot{margin:8px 0 0}#askFoot a,#ask p a{color:var(--ui)}#askFoot:empty{display:none}
+#jel{margin:12px 0 14px;padding:10px 14px;border-inline-start:3px solid var(--act);background:var(--card);border-radius:0 10px 10px 0;font-size:15.5px;line-height:1.45;max-width:760px}#jel h3{margin:0 0 2px;font-size:14px;color:var(--mute);font-weight:600}#jel p,#jel ol{margin:0}#jel ol{padding-inline-start:20px}.jele+.jele{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.jele b{font-size:17px}#jel a{color:var(--ui);overflow-wrap:anywhere}#jel .jelc{margin-top:6px}
 .gnq{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}.gnq:first-child{border-top:0}.gnq.one{grid-template-columns:minmax(0,1fr)}.gnd{font-size:13px;color:var(--mute);line-height:1.35;padding-top:1px}.gnq a{color:var(--ui);font-weight:600;overflow-wrap:anywhere}.gnq p{margin:2px 0 0;font-size:13.5px}.gnq p.he{font-size:17px;line-height:1.5}.gnq small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.gnq p.gnt:before{content:"In translation: ";color:var(--mute)}
 #genCard{margin:0 0 16px}#genCard .cardh{margin-bottom:4px}#genCard #genSum{margin:0}#genCard:not(.shut) #genSum{margin-bottom:10px}#genCard.shut #genTog,#genCard.shut .cexp{display:none}#genOpen{margin-inline-start:0;order:9;min-height:36px;padding:4px 14px;font-size:14px}#genCard.shut #genOpen{margin-inline-start:auto}
 #genFoot a,#ilan a{color:var(--ui)}#genFoot{margin:8px 0 0}#genFoot:empty{display:none}
@@ -866,6 +867,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    </div>
   </div>
   <div class="over"><div class="ovl"><div id="count"></div><a href="#numbers" data-about="numbers" class="howlink" id="howLink" hidden>How these numbers work</a><div class="subseg" id="cntSeg" hidden><span>Count</span><span class="seg2 sm" role="group" aria-label="How to count results"><button type="button" data-cnt="once">Each passage once</button><button type="button" data-cnt="all">Every edition</button></span><span id="cntNote"></span></div><div class="muted small" id="countNote"></div></div><div class="cmpline" id="cmpTot" hidden></div></div>
+  <section id="jel" aria-labelledby="jelH" hidden></section>
   <div id="errBox" class="errbox" role="alert" hidden></div>
   <div id="narrowBox" hidden>
    <div class="nhead"><b id="nT">Narrow these results</b><span class="muted small" id="nH"></span></div>
@@ -1115,7 +1117,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 <dialog id="srcDlg" aria-labelledby="srcH">
  <div>
   <h2 id="srcH" tabindex="-1" autofocus style="outline:none">Data sources</h2>
-  <p>Every search runs on Sefaria, and the counts are Sefaria’s alone. On the Passages page, matches from the Cairo Geniza have their own list above the results. The other sources add to Patterns. Switch one off and what it adds disappears, and your searches are no longer sent there.</p>
+  <p>Every search runs on Sefaria, and the counts are Sefaria’s alone. On the Passages page, matches from the Cairo Geniza have their own list above the results. A definition from the Jewish English Lexicon appears under the count. The other sources add to Patterns. Switch one off and what it adds disappears, and your searches are no longer sent there.</p>
   <ul class="srcs" id="srcList"></ul>
   <p class="muted small" style="border-top:1px solid var(--line);padding-top:12px">Your choices are remembered in this browser. Map outlines come from Natural Earth. Mareh Makom is an independent project, not run by any of these organizations.</p>
   <div class="drow"><button class="btn" type="button" id="srcAll" hidden></button><button class="btn pri" type="button" id="srcClose">Done</button></div>
@@ -1132,7 +1134,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <h3 id="support" tabindex="-1">Support this project</h3>
   <p>You can support Mareh Makom by <a href="#feedback" data-about="feedback">telling us what you think</a>, sharing it with others, or contributing financially. Contributions are greatly appreciated, and all money is used directly to support the technology needed to maintain and build this site. <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="about">Share or contribute</a>.</p>
   <h3>Your privacy</h3>
-  <p>Searches go straight from your browser to Sefaria. When you scroll to “People are asking about this”, the search word also goes to Stack Exchange, which runs Mi Yodeya, to find questions about it. The calendar of synagogue readings is Hebcal’s, saved on this site, so Hebcal isn’t sent your search. Titles of Geniza manuscripts read by computer come from the National Library of Israel, which is sent only the manuscripts’ numbers. You can switch either off under Data sources. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
+  <p>Searches go straight from your browser to Sefaria. When you scroll to “People are asking about this”, the search word also goes to Stack Exchange, which runs Mi Yodeya, to find questions about it. The calendar of synagogue readings is Hebcal’s, saved on this site, so Hebcal isn’t sent your search. The Jewish English definitions are saved on this site too. Titles of Geniza manuscripts read by computer come from the National Library of Israel, which is sent only the manuscripts’ numbers. You can switch either off under Data sources. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
   <h2 class="sec" id="numbers" tabindex="-1">What the numbers mean</h2>
   <p class="muted small">How the site counts, samples and dates what it finds, so you can rely on the results and cite them.</p>
   <h3>What one result is</h3>
@@ -1618,7 +1620,7 @@ function render(){
  {const eb=$('#errBox'),on=!!(S.err&&S.vis);eb.hidden=!on;eb.innerHTML=on?`<span>${esc(S.err.msg)}</span><button type="button" class="btn" data-errretry="">Try again</button>`:''}
  if(S.q&&S.filters.length){const sm=document.createElement('small');sm.textContent='in '+S.filters.map(f=>f.split('/').pop()).join(', ');cnt.append(sm)}
  {const hl=$('#howLink');if(hl)hl.hidden=!(S.q&&S.total)}
- drawCmpTot();drawGen();
+ drawCmpTot();drawGen();drawJel();
  $('#countNote').textContent=S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Versions of the same passage are listed together.'):'';
  renderDist();drawSB();
  const has=!!(S.q&&(S.total||S.collected));
@@ -4292,6 +4294,25 @@ document.addEventListener('click',e=>{
  const sp=e.target.closest('[data-sbp]');if(sp){toggleFilter(sp.dataset.sbp);return}
  const ss=e.target.closest('[data-sbs]');if(ss){S.sbs=ss.dataset.sbs;drawSB();return}
  if(e.target.closest('[data-sbretry]')){if(S.sb)S.sb.err='x';S.sb=null;loadSB()}});
+/* ---------- In Jewish English: a short definition from the Jewish English Lexicon ----------
+   Ready-made files in data/jel/, one for each first letter, so the search isn't sent anywhere. Each has k: spelling -> entry numbers, and e: number -> [word, definitions, languages of origin].
+   Hebrew spellings come from the entries' etymologies. The files are CC BY-SA 4.0, not MIT: see data/jel/LICENSE.md. */
+const JEL={f:{},p:{},bad:{}},JEL_URL='https://jel.jewish-languages.org/',JEL_POS={n:'noun',v:'verb',adj:'adjective',adv:'adverb',interj:'interjection',prep:'preposition',conj:'conjunction',pron:'pronoun',sent:'sentence',phr:'phrase',pre:'preposition',pro:'pronoun',inter:'interjection',intrj:'interjection',art:'article',num:'number',abbr:'abbreviation',det:'determiner',imp:'imperative',pl:'plural'};
+function jelKey(){if(!srcOn('jel')||S.cmp||!S.q)return'';const q=QP();if(q.kind!=='plain'&&q.kind!=='phrase')return'';const t=String(q.text||S.q);
+ return(HEB.test(t)?t.normalize('NFKD').replace(/װ/g,'וו').replace(/ױ/g,'וי').replace(/ײ/g,'יי').replace(/[\u2066-\u2069\u200e\u200f\u0591-\u05bd\u05bf-\u05c7'"׳״“”’‘]/g,'').replace(/[־-]/g,' '):t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’‘ʼʻ`"“”.,!?]/g,'').replace(/[-–/]/g,' ')).replace(/\s+/g,' ').trim()}
+function jelFile(k){const c=k[0]||'',i=BY_AB.indexOf(c);return/[a-z]/.test(c)?c:c&&i>=0?'h'+i:''}
+/* "n. A holiday." -> the kind of word in italics, then the definition */
+function jelDef(d){const m=d.match(/^((?:[a-z]+\.(?:,\s*)?)+)\s+(.+)$/),p=m&&m[1].split(',').map(x=>JEL_POS[x.trim().replace('.','')]);return p&&p.every(Boolean)?`<i>${p.join(', ')}</i> ${esc(m[2])}`:esc(d)}
+function drawJel(){
+ const el=$('#jel'),k=jelKey(),f=jelFile(k),hide=()=>{el.hidden=true;el.innerHTML='';el.dataset.k=''};if(!f||JEL.bad[f])return hide();
+ if(!JEL.f[f]){hide();if(!JEL.p[f])JEL.p[f]=fetch(`data/jel/${f}.json`).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{JEL.f[f]=j}).catch(()=>{JEL.bad[f]=true;setTimeout(()=>{delete JEL.bad[f]},3e4)}).finally(()=>{delete JEL.p[f];drawJel()});return}
+ const F=JEL.f[f],one=t=>t.replace(/וו/g,'ו').replace(/יי/g,'י'),/* מצווה also finds מצוה */kk=Object.prototype.hasOwnProperty.call(F.k,k)?k:f[0]==='h'&&f.length>1?Object.keys(F.k).find(x=>one(x)===one(k)):'',ids=kk?F.k[kk]:[];if(!ids.length)return hide();if(el.dataset.k===k)return;
+ const link=(i,t)=>`<a href="${JEL_URL}words/${i}" target="_blank" rel="noopener">${t}</a>`;
+ el.innerHTML='<h3 id="jelH">In Jewish English</h3>'+ids.slice(0,2).map(i=>{const[w,D,L]=F.e[i],n=D.length>4?3:D.length;
+  return`<div class="jele"><p><b>${esc(w)}</b>${L.length?` <span class="muted small">from ${esc(L.length>1?L.slice(0,-1).join(', ')+' and '+L[L.length-1]:L[0])}</span>`:''}</p>${D.length>1?`<ol>${D.slice(0,n).map(d=>`<li>${jelDef(d)}</li>`).join('')}</ol>`:`<p>${jelDef(D[0])}</p>`}<p class="small">${link(i,D.length>n?`${D.length-n} more meanings, examples and pronunciation`:'Examples and pronunciation')}</p></div>`}).join('')
+  +(ids.length>2?`<p class="small">Also: ${ids.slice(2,8).map(i=>link(i,esc(F.e[i][0]))).join(', ')}</p>`:'')
+  +`<p class="muted small jelc">How English-speaking Jews use the word, from the <a href="${JEL_URL}" target="_blank" rel="noopener">Jewish English Lexicon</a>, © Sarah Bunin Benor, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>`;
+ el.dataset.k=k;el.hidden=false}
 /* data sources: Sefaria is the base of every search; the others add cards. Off = card hidden and no request sent (srcOn(id)) */
 const SRC=[
  {id:'sef',name:'Sefaria',url:'https://www.sefaria.org',what:'A free library of Jewish texts and translations, from Tanakh to modern works.',adds:'Every passage, count and chart, plus topics, source sheets and the links between texts.',lic:'Each passage keeps the license of its version.'},
@@ -4300,7 +4321,8 @@ const SRC=[
  {id:'heb',name:'Hebcal',url:'https://www.hebcal.com',what:'A Jewish calendar of holidays, Torah readings and Hebrew dates.',adds:'When the Bible verses a search finds are next read in synagogue.',lic:'CC BY 4.0.'},
  {id:'pgp',name:'Princeton Geniza Project',url:'https://geniza.princeton.edu/en/',what:'Letters, contracts and lists found in the storeroom of a synagogue in old Cairo, typed out and described by scholars.',adds:'Documents that have your word, in the Cairo Geniza list on the Passages page.',lic:'CC BY-NC 4.0.'},
  {id:'mid',name:'MiDRASH',url:'https://doi.org/10.5281/zenodo.17734473',what:'Pages from the Cairo Geniza read by a computer, with some mistakes.',adds:'Manuscripts that have your Hebrew word, in the same list, under “Read by computer”. Their titles come from the National Library of Israel.',lic:'CC BY 4.0. Funded by the European Union (ERC, MiDRASH, 101071829).'},
- {id:'ila',name:'Ilanot Project',url:'https://ilanot.org',what:'A study of the kabbalistic trees that map the sefirot, the angels and the worlds.',adds:'A link to its page when you search for one of the ideas it covers.',lic:'Linked only, nothing is copied.'}];
+ {id:'ila',name:'Ilanot Project',url:'https://ilanot.org',what:'A study of the kabbalistic trees that map the sefirot, the angels and the worlds.',adds:'A link to its page when you search for one of the ideas it covers.',lic:'Linked only, nothing is copied.'},
+ {id:'jel',name:'Jewish English Lexicon',url:'https://jel.jewish-languages.org/',what:'A dictionary of the Hebrew, Yiddish and other words English-speaking Jews use, built by the public and edited by Sarah Bunin Benor.',adds:'A short definition above the results when your word is in it.',lic:'© Sarah Bunin Benor, CC BY-SA 4.0.'}];
 const srcOff=new Set(store.get('srcOff',[]));
 function srcOn(id){return id==='sef'||!srcOff.has(id)}
 function srcSw(x){return `<label class="sw"><input type="checkbox" role="switch" data-srcid="${x.id}" ${srcOn(x.id)?'checked':''} aria-label="${x.name}"><span aria-hidden="true">${srcOn(x.id)?'On':'Off'}</span></label>`}
@@ -4313,7 +4335,7 @@ function srcSync(){const n=SRC.filter(x=>srcOn(x.id)).length;
  document.querySelectorAll('#srcList [data-li]').forEach(l=>l.classList.toggle('off',!srcOn(l.dataset.li)));
  store.set('srcOff',[...srcOff])}
 /* a switch changed: hide the source’s card, or show it and let it load when it is next near the screen */
-function srcApply(){drawGen();if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){U[k]=null;LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawIlan();drawBy();lzWatch()}
+function srcApply(){drawGen();drawJel();if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){U[k]=null;LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawIlan();drawBy();lzWatch()}
 srcList();
 document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();srcApply();track('source',{id:i.dataset.srcid,on:i.checked})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){const d=$('#srcDlg');if(!d.open)d.showModal();d.scrollTop=0;track('sources',{from:b.dataset.src})}
