@@ -76,25 +76,29 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 #jump button:hover{background:var(--soft)}
 #jump button[aria-current]{background:var(--band);border-color:var(--band);color:#fff}
 @media(max-width:560px){.sorow{grid-template-columns:minmax(0,1fr);gap:0}#jump{gap:4px}#jump span{display:none}#jump button{flex:1 1 auto;padding:6px 4px;font-size:14px}}
-/* home page map: a saved 3D citation map on the indigo band, so its colors are the bright set in both light and dark mode */
+/* home page map: a small citation timeline above the headline, on the indigo band, so its colors are the bright set in both light and dark mode */
 #homeMap{display:none}
-body.landing #homeMap{display:block;margin-top:26px;--card:var(--band);--ink:#fff;--mute:#bac3d3;--line:rgba(255,255,255,.17);--act:#f2d58e;--k0:#8fb3ee;--k1:#f0876a;--k2:#6cc0ea;--k3:#e9b44c;--k4:#5cc9a4;--k5:#d99a63;--k6:#d692c6;--k7:#b7c85c;--k8:#b0bfcf;--k9:#ecb3c0;--k10:#b3aa9e}
+body.landing #homeMap{display:block;position:relative;margin:-10px 0 0;--card:var(--band);--ink:#fff;--mute:#bac3d3;--line:rgba(255,255,255,.3);--act:#f2d58e;--k0:#8fb3ee;--k1:#f0876a;--k2:#6cc0ea;--k3:#e9b44c;--k4:#5cc9a4;--k5:#d99a63;--k6:#d692c6;--k7:#b7c85c;--k8:#b0bfcf;--k9:#ecb3c0;--k10:#b3aa9e}
 body.landing #homeMap[hidden]{display:none}
-#homeMap h2{margin:0;font:700 clamp(22px,2vw,28px)/1.2 var(--he);color:#fff}
-#homeMap .hmp{margin:4px 0 0;color:rgba(255,255,255,.86);font-size:16px;line-height:1.5}
-#homeMap .hmh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;border-top:1px solid rgba(255,255,255,.2);padding-top:20px}
-#homeMap .hmh>div{flex:1 1 380px}
 #homeMap [lang=he]{font-family:var(--he);font-size:1.12em}
-#homeMap .hmgo{background:var(--ochre);border-color:var(--ochre);color:#2b2420;font-weight:600;padding-inline:18px}
-#homeMap .hmgo:hover{filter:brightness(1.08)}
-#homeMap .hmgo .bspin{margin-inline-end:8px}
-#hmBox{min-height:560px;margin-top:8px}
-#homeMap .v3b .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-#homeMap .v3b .btn:hover{background:rgba(255,255,255,.12)}
-#hmLeg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;padding:0;list-style:none;font-size:14px;color:rgba(255,255,255,.86)}
-#hmLeg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
-@media(max-width:600px){#hmBox{min-height:430px}#homeMap .hmgo{width:100%}#homeMap .hmh>div{flex-basis:100%}#homeMap .hmp{font-size:15px}}
-@media(min-width:900px){html body.landing header{padding-block:28px 48px}html body.landing h1{margin-top:clamp(24px,4.5vh,60px);margin-bottom:16px}html body.landing .lede{margin:0 0 28px}html body.landing .modes{margin-top:16px}}
+#hmBox{height:185px}
+#hmBox svg{cursor:crosshair;overflow:visible}
+#hmBox path{opacity:.5;stroke-width:1.2}#hmBox .hl path{opacity:.09}#hmBox .hl path.on{opacity:1;stroke-width:1.8}
+#hmBox .hl circle{opacity:.3}#hmBox .hl circle.on{opacity:1}
+/* one small line under the chart at every width: caption, hint and link. While a dot is lit, its details take the caption's place, so nothing moves */
+#hmBox .arcs text:not(.lensLab){font-size:10.5px}
+#homeMap .hmf{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;height:22px;font:12.5px/1.5 "Public Sans",system-ui,sans-serif;color:rgba(255,255,255,.66);white-space:nowrap}
+#homeMap h2{margin:0;font:inherit;overflow:hidden;text-overflow:ellipsis}
+#hmTip{overflow:hidden;text-overflow:ellipsis}#hmTip b{font-weight:600;color:rgba(255,255,255,.92)}
+#homeMap .dot h2{display:none}#homeMap .dot #hmTip{grid-column:1/3}
+#hmGo{position:relative;grid-column:3;justify-self:end;border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px;cursor:pointer}
+#hmGo:hover,#hmGo:focus-visible{color:#f2d58e;text-decoration-color:currentColor}
+#hmGo::after{content:"";position:absolute;inset:-11px -8px}
+@media(max-width:659px){#homeMap .hmf{font-size:12px;grid-template-columns:minmax(0,1fr) auto}#homeMap .dot #hmTip{grid-column:1}#hmGo{grid-column:2}#homeMap .hmf:not(.dot) #hmTip{display:none}}
+@media(max-width:350px){#homeMap .hmf{font-size:11px;gap:8px}}
+@media(max-width:899px){#hmBox{height:145px}html body.landing h1{margin-top:14px}html body.landing .lede{margin:0 0 20px;font-size:16px;line-height:1.5}}
+@media(min-width:900px){html body.landing header{padding-block:28px 48px}html body.landing h1{margin-top:20px;margin-bottom:12px}
+ html body.landing .lede{max-width:none;margin:0 0 24px;font-size:clamp(15.5px,1.72vw,20px)}body.landing .lede br{display:none}html body.landing .modes{margin-top:16px}html body.landing .langs{margin-top:18px}}
 </style>
 </head>
 <body class="landing">
@@ -257,8 +261,12 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
    <div class="topmid"><button class="btn" id="projBtn" type="button">My searches</button><a class="btn" id="supBtn" href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="header">Support this project</a></div>
    <div class="topr"><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
+  <section id="homeMap" aria-labelledby="hmH">
+   <div id="hmBox"></div>
+   <div class="hmf"><h2 id="hmH"><bdi lang="he" dir="rtl">מראה מקום</bdi> passages citing one another</h2><span id="hmTip"></span><button type="button" id="hmGo" aria-label="See all charts for מראה מקום">See all charts</button></div>
+  </section>
     <h1>Explore a word or phrase<br>across Jewish textual history</h1>
-  <p class="lede">Count, chart and map every result.<br>Narrow them by corpus, book or century.<br>Tag, annotate and export what you need.</p>
+  <p class="lede">Count, chart and map every result. <br>Narrow them by corpus, book or century. <br>Tag, annotate and export what you need.</p>
   <form class="q" id="qform" role="search">
    <input id="q" type="search" autocomplete="off" placeholder="Search any word or phrase in 22 languages" aria-label="Search the Sefaria library">
    <button class="btn pri" type="submit" id="goText">Find passages</button>
@@ -324,13 +332,6 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
     <ul id="langList"><li><span>Hebrew & Aramaic</span><button type="button" class="wbtn" data-lc="he" data-ln="Hebrew & Aramaic" aria-expanded="false" title="Show the works">6,677 works</button></li><li><span>English</span><button type="button" class="wbtn" data-lc="en" data-ln="English" aria-expanded="false" title="Show the works">460+ works</button></li><li><span>German</span><button type="button" class="wbtn" data-lc="de" data-ln="German" aria-expanded="false" title="Show the works">225 works</button></li><li><span>French</span><button type="button" class="wbtn" data-lc="fr" data-ln="French" aria-expanded="false" title="Show the works">186 works</button></li><li><span>Portuguese</span><button type="button" class="wbtn" data-lc="pt" data-ln="Portuguese" aria-expanded="false" title="Show the works">154 works</button></li><li><span>Spanish</span><button type="button" class="wbtn" data-lc="es" data-ln="Spanish" aria-expanded="false" title="Show the works">62 works</button></li><li><span>Yiddish</span><button type="button" class="wbtn" data-lc="yi" data-ln="Yiddish" aria-expanded="false" title="Show the works">40 works</button></li><li><span>Esperanto</span><button type="button" class="wbtn" data-lc="eo" data-ln="Esperanto" aria-expanded="false" title="Show the works">39 works</button></li><li><span>Polish</span><button type="button" class="wbtn" data-lc="pl" data-ln="Polish" aria-expanded="false" title="Show the works">34 works</button></li><li><span>Russian</span><button type="button" class="wbtn" data-lc="ru" data-ln="Russian" aria-expanded="false" title="Show the works">16 works</button></li><li><span>Persian</span><button type="button" class="wbtn" data-lc="fa" data-ln="Persian" aria-expanded="false" title="Show the works">11 works</button></li><li><span>Italian</span><button type="button" class="wbtn" data-lc="it" data-ln="Italian" aria-expanded="false" title="Show the works">8 works</button></li><li><span>Turkish</span><button type="button" class="wbtn" data-lc="tr" data-ln="Turkish" aria-expanded="false" title="Show the works">8 works</button></li><li><span>Finnish</span><button type="button" class="wbtn" data-lc="fi" data-ln="Finnish" aria-expanded="false" title="Show the works">5 works</button></li><li><span>Arabic</span><button type="button" class="wbtn" data-lc="ar" data-ln="Arabic" aria-expanded="false" title="Show the works">3 works</button></li><li><span>Hungarian</span><button type="button" class="wbtn" data-lc="hu" data-ln="Hungarian" aria-expanded="false" title="Show the works">2 works</button></li><li><span>Judeo-Arabic</span><button type="button" class="wbtn" data-lc="jrb" data-ln="Judeo-Arabic" aria-expanded="false" title="Show the works">2 works</button></li><li><span>Catalan</span><button type="button" class="wbtn" data-lc="ca" data-ln="Catalan" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Czech</span><button type="button" class="wbtn" data-lc="cs" data-ln="Czech" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Korean</span><button type="button" class="wbtn" data-lc="ko" data-ln="Korean" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Ladino</span><button type="button" class="wbtn" data-lc="lad" data-ln="Ladino" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Judeo-Italian</span><button type="button" class="wbtn" data-lc="itk" data-ln="Judeo-Italian" aria-expanded="false" title="Show the works">1 work</button></li></ul>
    </div>
   </details>
-  <section id="homeMap" aria-labelledby="hmH" hidden>
-   <div class="hmh"><div><h2 id="hmH">Every line is one text citing another</h2>
-    <p class="hmp" id="hmP"></p></div>
-    <button type="button" class="btn hmgo" id="hmGo"></button></div>
-   <div id="hmBox"></div>
-   <ul id="hmLeg" aria-label="Colors"></ul>
-  </section>
   <p id="status" aria-live="polite"></p>
  </div>
 </header>
@@ -1162,7 +1163,7 @@ const SEFARIA_KEY='sfr_cTyPwkv8fcjsZYa6RyENHOWGgqoUGMR0';let keyOff=false;
 const keyed=(u,h={})=>{try{const x=new URL(u);if(SEFARIA_KEY&&!keyOff&&x.protocol==='https:'&&/^(www\.)?sefaria\.org$/.test(x.hostname))h['x-api-key']=SEFARIA_KEY}catch(e){}return h};
 const LAT={v:0.8};
 /* example searches on the home screen: Sefaria's answers for them are saved in data/examples/ and replayed, so the first look is instant. Anything not saved (other settings, narrowing, a later page) goes to Sefaria as usual. EX.rec, set only by the recording script, collects answers for new packs. */
-const EXS={'קול דממה דקה':'kol-demamah-dakah','pomegranate':'pomegranate','שעטנז':'shaatnez','lumière':'lumiere'};
+const EXS={'קול דממה דקה':'kol-demamah-dakah','pomegranate':'pomegranate','שעטנז':'shaatnez','lumière':'lumiere','מראה מקום':'mareh-makom'};
 const EX={p:new Map(),on:null,want:null,rec:null,part:new Set(),refs:new Set()};
 const exKey=(path,body)=>path+(body?' '+JSON.stringify(body):'');
 const exLive=()=>!!(EX.on&&EX.on.q===S.q&&S.base===DEF);
@@ -3055,29 +3056,28 @@ function arcZbar(){const z=$('#arcZ');if(!z)return;
  else z.innerHTML=`<span>${FINE.matches?'Point at the line to magnify it. Drag across it to zoom to a period.':'Drag across the line, or pinch it, to zoom to a period.'}</span>`}
 function arcZoom(w){if(w&&C.win&&w[0]===C.win[0]&&w[1]===C.win[1])return;(C.wins=C.wins||[]).push(C.win);C.win=w;C.sel=null;track('arc-zoom');drawConn()}
 /* remember where everything sits, so the lens and pinch can move it and put it back */
-function arcPrep(){const svg=$('#arc svg'),G=C.arcG;if(!svg||!G)return;
+function arcPrep(G=C.arcG,svg=$('#arc svg')){if(!svg||!G)return;
  G.c=[...svg.querySelectorAll('circle')].map(c=>({el:c,x:+c.getAttribute('cx'),r:+c.getAttribute('r')}));
  G.p=[...svg.querySelectorAll('path[data-s]')].map(el=>({el,s:G.x.get(el.dataset.s),c:G.x.get(el.dataset.c)}));
  G.t=[...svg.querySelectorAll('text')].map(el=>({el,x:+el.getAttribute('x')}));G.warped=false}
-function arcWarp(f,sc){const G=C.arcG,svg=$('#arc svg');if(!G||!G.c||!svg)return;const{base,W,m}=G;
+function arcWarp(f,sc,G=C.arcG,svg=$('#arc svg')){if(!G||!G.c||!svg)return;const{base,W,m}=G;
  G.c.forEach(o=>{o.el.setAttribute('cx',f(o.x).toFixed(1));o.el.setAttribute('r',(o.r*(sc?sc(o.x):1)).toFixed(1))});
  G.p.forEach(o=>{if(o.s==null||o.c==null)return;const x1=f(o.s),x2=f(o.c),a=Math.min(x1,x2),b=Math.max(x1,x2),h=Math.max(8,(b-a)/(W-2*m)*(base-16)),k=(base-h*4/3).toFixed(1);o.el.setAttribute('d',`M${a.toFixed(1)} ${base}C${a.toFixed(1)} ${k} ${b.toFixed(1)} ${k} ${b.toFixed(1)} ${base}`)});
  G.t.forEach(o=>o.el.setAttribute('x',f(o.x).toFixed(1)));G.warped=true}
-function arcUnwarp(){const G=C.arcG;if(!G||!G.warped)return;arcWarp(x=>x);G.warped=false;const svg=$('#arc svg');if(svg)svg.querySelectorAll('.lens,.lensLab').forEach(x=>x.remove());G.t&&G.t.forEach(o=>o.el.style.opacity='')}
+function arcUnwarp(G=C.arcG,svg=$('#arc svg')){if(!G||!G.warped)return;arcWarp(x=>x,null,G,svg);G.warped=false;if(svg)svg.querySelectorAll('.lens,.lensLab').forEach(x=>x.remove());G.t&&G.t.forEach(o=>o.el.style.opacity='')}
 /* fisheye: dots within R of the pointer spread apart (Sarkar and Brown's graphical fisheye), the rest stay put */
-function arcLens(fx){const G=C.arcG,svg=$('#arc svg');if(!G||!svg)return;const R=Math.min(150,G.W*0.14),d=5;
+function arcLens(fx,G=C.arcG,svg=$('#arc svg'),pos=C.pos){if(!G||!svg)return;const R=Math.min(150,G.W*0.14),d=5;
  const f=x=>{const t=(x-fx)/R,a=Math.abs(t);return a>=1?x:fx+Math.sign(t)*R*(d+1)*a/(d*a+1)},sc=x=>{const a=Math.abs(x-fx)/R;return a>=1?1:1+0.9*(1-a)**2};
- arcWarp(f,sc);
+ arcWarp(f,sc,G,svg);
  let r=svg.querySelector('.lens');if(!r){r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('class','lens');r.setAttribute('y',4);r.setAttribute('height',G.base+4);svg.insertBefore(r,svg.children[2]||null)}
  r.setAttribute('x',(fx-R).toFixed(1));r.setAttribute('width',(2*R).toFixed(1));
- const ys=(C.pos||[]).filter(p=>Math.abs(p.x-fx)<R&&p.y!=null).map(p=>p.y);
+ const ys=(pos||[]).filter(p=>Math.abs(p.x-fx)<R&&p.y!=null).map(p=>p.y);
  let t=svg.querySelector('.lensLab');if(!t){t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('class','lensLab');t.setAttribute('text-anchor','middle');t.setAttribute('y',18);svg.append(t)}
  t.setAttribute('x',Math.min(Math.max(fx,70),G.W-70).toFixed(1));t.textContent=ys.length?(Math.min(...ys)===Math.max(...ys)?yr(ys[0]):`${yr(Math.min(...ys))} to ${yr(Math.max(...ys))}`)+` · ${ys.length} dot${ys.length===1?'':'s'}`:'';
  G.t.forEach(o=>{o.el.style.opacity=Math.abs(o.x-fx)<R*0.9&&!o.el.classList.contains('lensLab')?'0':''})}
 function arcRangeZoom(xa,xb){const a=Math.min(xa,xb),b=Math.max(xa,xb),ys=(C.pos||[]).filter(p=>p.x>=a&&p.x<=b&&p.y!=null).map(p=>p.y);if(ys.length<2)return false;arcZoom([Math.min(...ys),Math.max(...ys)]);return true}
-function hlArc(ref){
- const svg=$('#arc svg');if(!svg)return;
- if(ref==null)ref=C.sel;
+function hlArc(ref,svg){
+ if(!svg){svg=$('#arc svg');if(ref==null)ref=C.sel}if(!svg)return;
  svg.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));
  if(ref==null){svg.classList.remove('hl');return}
  const near=new Set([ref]);svg.querySelectorAll('path[data-s]').forEach(p=>{if(p.dataset.s===ref||p.dataset.c===ref){p.classList.add('on');near.add(p.dataset.s);near.add(p.dataset.c)}});
@@ -3872,12 +3872,13 @@ document.addEventListener('click',e=>{
 $('#optBtn').addEventListener('click',()=>{const o=$('#opts');o.hidden=!o.hidden;$('#optBtn').setAttribute('aria-expanded',String(!o.hidden))});
 $('#qform').addEventListener('submit',e=>{e.preventDefault();S.vis=false;S.cmp=false;S.goRes=true;search(0,true)});
 document.addEventListener('submit',e=>{if(e.target.id!=='gemForm')return;e.preventDefault();GEM.typed=$('#gemIn').value.trim();drawGem()});
-$('#exs').addEventListener('click',e=>{const b=e.target.closest('[data-exq]');if(!b)return;const q=b.dataset.exq;$('#q').value=q;$('#q').dir=dirOf(q);
+$('#exs').addEventListener('click',e=>{const b=e.target.closest('[data-exq]');if(b)exGo(b.dataset.exq)});
+function exGo(q){$('#q').value=q;$('#q').dir=dirOf(q);
  if(S.filters.length||S.cent!==null){S.filters=[];store.set('filters',S.filters);S.cent=null;store.set('cent',null);rScope();chips()}
  if(S.mode!=='tolerant'||S.rank!=='date'){setMode('tolerant');S.mode='tolerant';store.set('mode',S.mode);S.rank='date';store.set('rank2',S.rank);syncOpts()}
- EX.want=q;track('example',{q});S.vis=true;S.cmp=false;S.tf='all';C.note='';S.goRes=true;search(0,true)});
+ EX.want=q;track('example',{q});S.vis=true;S.cmp=false;S.tf='all';C.note='';S.goRes=true;search(0,true)}
 /* examples were saved with the standard settings, which they switch back to (as a shared link does); their files load quietly once the home screen is idle, unless the visitor's browser asks to save data */
-(()=>{const go=()=>{if(!document.body.classList.contains('landing'))return;let i=0;const ks=Object.keys(EXS),next=()=>{if(i<ks.length)exPack(ks[i++]).then(()=>setTimeout(next,150))};next()};
+(()=>{const go=()=>{if(!document.body.classList.contains('landing'))return;let i=0;const ks=Object.keys(EXS).filter(q=>q!=='מראה מקום'),next=()=>{if(i<ks.length)exPack(ks[i++]).then(()=>setTimeout(next,150))};next()};
  if(navigator.connection&&navigator.connection.saveData)return;addEventListener('load',()=>setTimeout(()=>('requestIdleCallback'in window)?requestIdleCallback(go,{timeout:4000}):go(),1500),{once:true})})();
 $('#exs').addEventListener('pointerover',e=>{const b=e.target.closest('[data-exq]');if(b)exPack(b.dataset.exq)});
 $('#exs').addEventListener('focusin',e=>{const b=e.target.closest('[data-exq]');if(b)exPack(b.dataset.exq)});
@@ -4230,27 +4231,38 @@ let start='';try{start=applyHash(location.hash.slice(1))}catch(e){}
 if(/^#(about|numbers)$/.test(location.hash))openAbout(location.hash==='#numbers'?'numbers':'');
 setMode(S.mode);syncOpts();chips();
 $('#q').value=start;$('#q').dir=HEB.test(start)?'rtl':'ltr';
-/* home page map: drawn from data/home-map.json, a small file with the positions already worked out, so it asks Sefaria for nothing and doesn't wait for the example packs. Fetched once the page has loaded; if it can't load, the home page is simply as it was. */
-const HM={d:null,sel:-1};
-function hmDraw(){const d=HM.d;if(!d)return;const small=innerWidth<600,cap=small?120:260,keep=d.n.map((n,i)=>i).filter(i=>d.n[i][6]<cap),ix=new Map(keep.map((v,i)=>[v,i]));
- const E=d.e.filter(e=>ix.has(e[0])&&ix.has(e[1])),deg=new Map();E.forEach(e=>deg.set(e[0],(deg.get(e[0])||0)+1));
- const col=i=>d.c[d.n[i][1]][1],top=Math.max(...deg.values()),hubs=[...deg].sort((a,b)=>b[1]-a[1]).slice(0,small?4:7).map(x=>x[0]);if(HM.sel>=0&&ix.has(HM.sel)&&!hubs.includes(HM.sel))hubs.push(HM.sel);
- const he=t=>HEB.test(t)?`<bdi lang="he" dir="rtl">${esc(t)}</bdi>`:esc(t);
- $('#hmP').innerHTML=`The ${keep.length} most connected passages that mention ${he(d.q)}, the ban on mixing wool and linen, from the Torah at the top to modern works at the bottom.`;
- $('#hmGo').innerHTML=`See all the charts for ${he(d.q)}`;
- const cn=new Map();keep.forEach(i=>{const[k,c]=d.c[d.n[i][1]],o=c==='var(--k10)';const n=o?'Other':k;cn.set(n,{c,n:(cn.get(n)||{n:0}).n+1,o})});$('#hmLeg').innerHTML=[...cn].sort((a,b)=>a[1].o-b[1].o||b[1].n-a[1].n).map(([k,v])=>`<li><i style="background:${v.c}"></i>${esc(k)}</li>`).join('');
- view3d('home',$('#hmBox'),{of:d.q,height:W=>W<600?380:510,aria:`A map of texts citing one another about ${d.q}, earliest at the top.`,tapTip:false,
-  hint:`Drag to spin. ${FINE.matches?'Point at a dot to see it, click':'Tap a dot'} to follow its links.`,levels:d.lv.map(l=>({y:l[0],t:l[1]})),
-  edges:E.map(e=>[ix.get(e[0]),ix.get(e[1]),col(e[0]),1]),
-  nodes:keep.map(i=>{const n=d.n[i],c=deg.get(i)||0;return{x:n[3],y:n[4],z:n[5],r:(small?2.4:2.8)+(small?6:8)*Math.sqrt(c/top),col:col(i),sel:i===HM.sel,tip:`<b>${esc(n[0])}</b>${esc(d.c[n[1]][0])} · ${esc(n[2])}${c?` · cited ${c} time${c===1?'':'s'} here`:''}`}}),
-  labels:hubs.map(i=>({i:ix.get(i),x:d.n[i][3],y:d.n[i][4],z:d.n[i][5],t:d.n[i][0]})),
-  pick:i=>{HM.sel=HM.sel===keep[i]?-1:keep[i];hmDraw()},clear:()=>{if(HM.sel>=0){HM.sel=-1;hmDraw()}}})}
-{const land=()=>document.body.classList.contains('landing'),box=$('#homeMap');
- const go=()=>{if(!land()||S.q||HM.d)return;box.hidden=false;fetch('data/home-map.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{HM.d=d;hmDraw()}).catch(()=>{box.hidden=true})};
- if(document.readyState==='complete')go();else addEventListener('load',go,{once:true});
- let w=innerWidth;addEventListener('resize',()=>{if((w<600)!==(innerWidth<600)&&land())hmDraw();w=innerWidth});
- /* the same as tapping the example, so it opens on Patterns; the citations card there starts in 3D to match */
- $('#hmGo').addEventListener('click',()=>{const b=[...document.querySelectorAll('[data-exq]')].find(b=>b.dataset.exq===(HM.d||{}).q);if(!b)return;$('#hmGo').innerHTML='<i class="bspin"></i>Loading…';AS3.arc=true;track('home-map',{go:1});b.click()})}
+/* home page map: a small version of Citations across time, drawn from data/home-map.json, a saved real search, so it asks Sefaria for nothing. Its space is kept from the start, so the search box doesn't jump; if the file can't load, the home page is simply without it. */
+const HMQ='מראה מקום',HM={d:null,G:null,pos:[],on:null,pin:null};
+const hmHe=t=>HEB.test(t)?`<bdi lang="he" dir="rtl">${esc(t)}</bdi>`:esc(t);
+function hmTip(){const p=HM.pos.find(p=>p.ref===(HM.on||HM.pin));$('#hmTip').innerHTML=p?`<b>${esc(p.ref)}</b> · ${esc(p.t)}${p.n?` · cited ${p.n} time${p.n===1?'':'s'} here`:''}`:FINE.matches?'Point to magnify':'Slide to magnify';$('#hmTip').parentElement.classList.toggle('dot',!!p)}
+function hmDraw(){const d=HM.d,box=$('#hmBox');if(!d||!box.clientWidth)return;const W=box.clientWidth,H=box.clientHeight,m=10,base=H-24,cap=W<450?90:W<900?150:240;
+ const keep=d.n.map((n,i)=>i).filter(i=>d.n[i][3]<cap),x=new Map(keep.map((v,i)=>[v,m+i*(W-2*m)/(keep.length-1)])),E=d.e.filter(e=>x.has(e[0])&&x.has(e[1])),deg=new Map();E.forEach(e=>deg.set(e[0],(deg.get(e[0])||0)+1));
+ const top=Math.max(...deg.values()),col=i=>d.c[d.n[i][1]][1],year=i=>{const t=d.n[i][2],v=parseInt(t);return isNaN(v)?null:/BCE/.test(t)?-v:v};
+ let out=`<rect width="${W}" height="${H}" fill="transparent"/><line class="base" x1="${m}" x2="${W-m}" y1="${base}" y2="${base}"/>`;
+ E.forEach(e=>{const a=Math.min(x.get(e[0]),x.get(e[1])),b=Math.max(x.get(e[0]),x.get(e[1])),h=Math.max(8,(b-a)/(W-2*m)*(base-16)),k=(base-h*4/3).toFixed(1);
+  out+=`<path d="M${a.toFixed(1)} ${base}C${a.toFixed(1)} ${k} ${b.toFixed(1)} ${k} ${b.toFixed(1)} ${base}" stroke="${col(e[0])}" data-s="${esc(d.n[e[0]][0])}" data-c="${esc(d.n[e[1]][0])}"/>`});
+ HM.pos=keep.map(i=>({ref:d.n[i][0],x:x.get(i),y:year(i),n:deg.get(i)||0,t:d.n[i][2]}));
+ keep.forEach(i=>{out+=`<circle cx="${x.get(i).toFixed(1)}" cy="${base}" r="${(2+5*Math.sqrt((deg.get(i)||0)/top)).toFixed(1)}" fill="${col(i)}" data-ref="${esc(d.n[i][0])}"/>`});
+ let last=-99,prev;HM.pos.forEach(p=>{const c=p.y==null?'u':centKey(p.y);if(c===prev)return;prev=c;const x=Math.min(Math.max(p.x,m+34),W-m-30);if(x-last<72)return;last=x;out+=`<text x="${x.toFixed(1)}" y="${base+17}" text-anchor="middle">${p.y==null?'Undated':esc(centLabel(c).replace(' CE',''))}</text>`});
+ box.innerHTML=`<svg class="arcs" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Citations over time, earliest on the left. ${esc([...HM.pos].sort((a,b)=>b.n-a.n)[0].ref)} is cited most.">${out}</svg>`;
+ HM.G={W,H,base,m,x:new Map(HM.pos.map(p=>[p.ref,p.x]))};arcPrep(HM.G,box.firstChild);
+ $('#hmH').innerHTML=`${keep.length} ${hmHe(d.q)} passages citing one another`;hmTip()}
+{const box=$('#homeMap'),hb=$('#hmBox'),svg=()=>hb.querySelector('svg');
+ if(start||S.q)box.hidden=true;else fetch('data/home-map.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{HM.d=d;hmDraw()}).catch(()=>{box.hidden=true});
+ let w=0,raf=0,at=null;new ResizeObserver(()=>{if(hb.clientWidth&&hb.clientWidth!==w){w=hb.clientWidth;hmDraw()}}).observe(hb);
+ const pt=e=>{const r=hb.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ /* the dot nearest the pointer, once the magnifier has spread them out */
+ const near=()=>{let b=null,bd=FINE.matches?9:24;if(at&&at[1]>HM.G.base-(FINE.matches?22:34))HM.G.c.forEach(o=>{const v=Math.abs(+o.el.getAttribute('cx')-at[0]);if(v<bd){bd=v;b=o.el.dataset.ref}});return b};
+ const show=()=>{raf=0;if(!at||!HM.G)return;arcLens(at[0],HM.G,svg(),HM.pos);HM.on=near();hlArc(HM.on||HM.pin,svg());hmTip()},see=()=>{if(!raf)raf=requestAnimationFrame(show)};
+ const off=()=>{at=null;HM.on=null;if(!HM.G)return;arcUnwarp(HM.G,svg());hlArc(HM.pin,svg());hmTip()};
+ hb.addEventListener('pointerdown',e=>{at=pt(e);see()});
+ hb.addEventListener('pointermove',e=>{at=pt(e);see()});
+ /* a finger leaves the magnifier where it was, until a tap somewhere else */
+ hb.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')off()});document.addEventListener('pointerdown',e=>{if(at&&!hb.contains(e.target))off()});hb.addEventListener('pointercancel',off);
+ hb.addEventListener('click',e=>{at=pt(e);show();const r=HM.on;HM.pin=r&&r!==HM.pin?r:null;hlArc(HM.on||HM.pin,svg());hmTip()});
+ /* the same as tapping an example: its saved copy loads as the pointer comes near, and it opens on Patterns */
+ const get=()=>exPack(HMQ);box.addEventListener('pointerover',get,{once:true});box.addEventListener('focusin',get,{once:true});
+ $('#hmGo').addEventListener('click',()=>{track('home-map',{go:1});exGo(HMQ)})}
 render();if(start)search(0,true);
 }
 </script>
