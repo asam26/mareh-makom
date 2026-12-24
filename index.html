@@ -274,7 +274,7 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
    <span>Try an example:</span>
    <button type="button" data-exq="קול דממה דקה"><b lang="he" dir="rtl">קול דממה דקה</b></button>
    <button type="button" data-exq="pomegranate"><b>pomegranate</b></button>
-   <button type="button" data-exq="שעטנז"><b lang="he" dir="rtl">שעטנז</b></button>
+   <button type="button" data-exq="שכינה"><b lang="he" dir="rtl">שכינה</b></button>
    <button type="button" data-exq="lumière"><b lang="fr">lumière</b></button>
   </div>
   <div class="modes" role="group" aria-label="Search options">
@@ -1161,7 +1161,7 @@ const SEFARIA_KEY='sfr_cTyPwkv8fcjsZYa6RyENHOWGgqoUGMR0';let keyOff=false;
 const keyed=(u,h={})=>{try{const x=new URL(u);if(SEFARIA_KEY&&!keyOff&&x.protocol==='https:'&&/^(www\.)?sefaria\.org$/.test(x.hostname))h['x-api-key']=SEFARIA_KEY}catch(e){}return h};
 const LAT={v:0.8};
 /* example searches on the home screen: Sefaria's answers for them are saved in data/examples/ and replayed, so the first look is instant. Anything not saved (other settings, narrowing, a later page) goes to Sefaria as usual. EX.rec, set only by the recording script, collects answers for new packs. */
-const EXS={'קול דממה דקה':'kol-demamah-dakah','pomegranate':'pomegranate','שעטנז':'shaatnez','lumière':'lumiere','מראה מקום':'mareh-makom'};
+const EXS={'קול דממה דקה':'kol-demamah-dakah','pomegranate':'pomegranate','שכינה':'shechina','lumière':'lumiere','מראה מקום':'mareh-makom'};
 const EX={p:new Map(),on:null,want:null,rec:null,part:new Set(),refs:new Set()};
 const exKey=(path,body)=>path+(body?' '+JSON.stringify(body):'');
 const exLive=()=>!!(EX.on&&EX.on.q===S.q&&S.base===DEF);
@@ -1471,7 +1471,7 @@ async function search(page=0,fromInput=false){
   busy(false);$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();autoTimeline();
   if(page===0&&S.cent!==null&&S.years.length&&!S.collected)loadCentury(S.cent);
   const exMap=page===0&&exLive()&&!S.filters.length&&S.cent===null&&!S.collected;
-  if(exMap&&EX.on.sample&&!C.sample)C.sample=EX.on.sample;
+  if(exMap&&EX.on.sample&&!C.sample){C.sample=EX.on.sample;C.sample.hubs=EX.on.hubs||0}
   if(S.vis&&page===0){visPlan();runUse();if(exMap&&EX.on.full&&!C.pipe)runVis().then(exNote)}
   if(page===0){exNote();if(exMap)setTimeout(()=>{cmPack();loadWords()},2500)}
   if(go)toRes();
@@ -2773,6 +2773,8 @@ function otherCites(ya,l){
  if(l.t==='commentary'||l.t==='targum')return false;
  return null;
 }
+/* a saved example with too many results to map in full maps its most connected passages (C.sample.hubs of them) and everything linked to them, instead of a random sample */
+const hubTxt=()=>`the ${C.sample.hubs} most connected passages and those linked to them`;
 const connRows=()=>visible(S.vis&&C.sample&&!S.collected?C.sample:listBase().rows);
 function connKey(rows){const s=rows.map(r=>r.ref).join('\u0001');let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return rows.length+':'+h}
 function computeConn(rows){
@@ -2902,7 +2904,7 @@ function renderConn(){
  $('#lkMsg').textContent=!rows.length?'No passages to connect.':need?(C.note||visMsg()):'';
  const where=S.filters.length?'narrowed to '+S.filters.map(f=>f.split('/').pop()).join(', '):'the whole library';
  const cent=S.cent!==null?' · '+(S.cent==='u'?'undated works':centLabel(S.cent)):'';
- $('#lkScope').innerHTML=fresh?`“<bdi>${esc(S.q)}</bdi>” · ${C.sample&&!S.collected?`random sample of ${rows.length.toLocaleString()} passages from ${S.total.toLocaleString()} results`:`${rows.length.toLocaleString()} passages`} · ${esc(where)}${esc(cent)}`:'';
+ $('#lkScope').innerHTML=fresh?`“<bdi>${esc(S.q)}</bdi>” · ${C.sample&&!S.collected?C.sample.hubs?`${hubTxt()}: ${rows.length.toLocaleString()} passages from ${S.total.toLocaleString()} results`:`random sample of ${rows.length.toLocaleString()} passages from ${S.total.toLocaleString()} results`:`${rows.length.toLocaleString()} passages`} · ${esc(where)}${esc(cent)}`:'';
  if(fresh&&C.drawn!==C.key+'|'+innerWidth)requestAnimationFrame(drawConn);
 }
 function visPlan(){
@@ -3000,8 +3002,8 @@ function drawStats(Rp){
  const pairs=new Map();E.forEach(e=>{const k=corpusOf(e.s)+'\u0001'+corpusOf(e.c);pairs.set(k,(pairs.get(k)||0)+1)});const tp=[...pairs].sort((a,b)=>b[1]-a[1])[0];
  const cents=new Map();E.forEach(e=>{const y=rowYear(e.c);if(y==null)return;const k=centKey(y);cents.set(k,(cents.get(k)||0)+1)});const tc=[...cents].sort((a,b)=>b[1]-a[1])[0];
  const st=(l,v,s,a='')=>`<${a?'button type="button" '+a:'div'} class="stat"><small>${esc(l)}</small><b title="${esc(v)}">${esc(v)}</b><span>${esc(s)}</span></${a?'button':'div'}>`;
- const out=[st('Passages mapped',n.toLocaleString(),C.sample&&!S.collected?'random sample':'all results'+(S.cent!==null?' from '+(S.cent==='u'?'undated works':centLabel(S.cent)):'')),
-  st('Connections',E.length.toLocaleString(),n?`${Math.round(conn/n*100)}% of passages connected`:'')];
+ const out=[st('Passages mapped',n.toLocaleString(),C.sample&&!S.collected?C.sample.hubs?'the most connected':'random sample':'all results'+(S.cent!==null?' from '+(S.cent==='u'?'undated works':centLabel(S.cent)):'')),
+  st('Connections',E.length.toLocaleString(),n?C.sample&&!S.collected&&C.sample.hubs?'among these passages':`${Math.round(conn/n*100)}% of passages connected`:'')];
  if(top)out.push(st('Most cited',top[0],`cited ${top[1]} time${top[1]===1?'':'s'} here`,`data-sel="${esc(top[0])}"`));
  if(tp){const[a,b]=tp[0].split('\u0001');out.push(st('Busiest path',`${a} → ${b}`,`${b} citing ${a} · ${tp[1]}`,`data-pa="${esc(a)}" data-pb="${esc(b)}"`))}
  if(tc)out.push(st('Peak century of citing',centLabel(tc[0]).replace(' CE',''),`${tc[1]} citation${tc[1]===1?'':'s'} made`));
@@ -3180,11 +3182,11 @@ async function saveMap(){
  if(!C.res||!S.q)return;
  const sample=!!(C.sample&&!S.collected),src=sample?C.sample:(S.collected||S.rows);if(!src.length)return;
  const id=projId(projKey())+(sample?':s':'');
- await IDB.put('maps',id,{id,query:S.q,settings:{mode:S.mode,match:S.match,flow:S.flow,slop:S.slop,filters:[...S.filters]},sample,savedAt:new Date().toISOString(),searchedAt:S.searchedAt,total:S.total,buckets:S.buckets,years:S.years,rows:src.map(slimRow),conns:(C.vp||C.res).edges.length,passages:src.length});
+ await IDB.put('maps',id,{id,query:S.q,settings:{mode:S.mode,match:S.match,flow:S.flow,slop:S.slop,filters:[...S.filters]},sample,hubs:sample&&C.sample.hubs||0,savedAt:new Date().toISOString(),searchedAt:S.searchedAt,total:S.total,buckets:S.buckets,years:S.years,rows:src.map(slimRow),conns:(C.vp||C.res).edges.length,passages:src.length});
 }
 async function renderMaps(){
  const maps=(await IDB.all('maps')).sort((a,b)=>String(b.savedAt).localeCompare(String(a.savedAt)));
- $('#mapList').innerHTML=maps.length?maps.map(m=>`<div class="pj"><div><b dir="${dirOf(m.query)}">${esc(m.query)}</b><small>${esc(new Date(m.savedAt).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}))} · ${Number(m.passages).toLocaleString()} passages${m.sample?' (random sample)':''} · ${Number(m.conns).toLocaleString()} connections${m.settings&&m.settings.filters&&m.settings.filters.length?' · limited to '+esc(m.settings.filters.map(x=>x.split('/').pop()).join(', ')):''}</small></div><div class="pjb"><button class="btn pri" type="button" data-mo="${esc(m.id)}">Open map</button><button class="btn" type="button" data-md="${esc(m.id)}">Delete</button></div></div>`).join(''):'<p class="muted small" style="margin:6px 0">No saved maps yet. Each finished connection map is saved here, so you can reopen it instantly.</p>';
+ $('#mapList').innerHTML=maps.length?maps.map(m=>`<div class="pj"><div><b dir="${dirOf(m.query)}">${esc(m.query)}</b><small>${esc(new Date(m.savedAt).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}))} · ${Number(m.passages).toLocaleString()} passages${m.sample?m.hubs?' (most connected)':' (random sample)':''} · ${Number(m.conns).toLocaleString()} connections${m.settings&&m.settings.filters&&m.settings.filters.length?' · limited to '+esc(m.settings.filters.map(x=>x.split('/').pop()).join(', ')):''}</small></div><div class="pjb"><button class="btn pri" type="button" data-mo="${esc(m.id)}">Open map</button><button class="btn" type="button" data-md="${esc(m.id)}">Delete</button></div></div>`).join(''):'<p class="muted small" style="margin:6px 0">No saved maps yet. Each finished connection map is saved here, so you can reopen it instantly.</p>';
 }
 async function openMap(id){
  const m=await IDB.get('maps',id);if(!m)return;const st=m.settings||{};
@@ -3194,7 +3196,7 @@ async function openMap(id){
  $('#q').value=m.query;$('#q').dir=dirOf(m.query);setMode(S.mode);syncOpts();chips();$('#projDlg').close();
  S.req++;S.q=m.query;nextViews();S.err=null;S.page=0;S.vis=true;S.cmp=false;S.tf='all';S.cent=null;S.centRows=null;S.tl=null;S.more={c:false,b:false};
  S.total=m.total;S.buckets=m.buckets||[];S.years=m.years||[];S.searchedAt=m.searchedAt||S.searchedAt;S.cinfo=null;
- const rows=m.rows||[];S.rows=rows.slice(0,S.size);S.collected=m.sample?null:rows;C.sample=m.sample?rows:null;
+ const rows=m.rows||[];S.rows=rows.slice(0,S.size);S.collected=m.sample?null:rows;C.sample=m.sample?rows:null;if(C.sample)C.sample.hubs=m.hubs||0;
  C.res=null;C.key='';C.hide.clear();C.pair=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.note='';
  loadProject();try{history.replaceState(null,'',shareHash())}catch(e){}
  render();autoTimeline();runVis();runUse();
@@ -3244,7 +3246,7 @@ function visNote(){
  const corpus=S.filters.length?'limited to '+S.filters.map(f=>f.split('/').join(' › ')).join('; '):'across the whole Sefaria library';
  const groups=LGRP.filter(g=>S.lg.has(g.k)).map(g=>g.n.toLowerCase()).join(', ')||'none';
  const sample=!!(C.sample&&!S.collected),n=R.rows.length;
- let t=`Citation connections were mapped with Mareh Makom (${site}), which queries the Sefaria library through its public API, on ${today()}. The search for "${S.q}" ran ${corpus}, ${methodSummary()}, and returned ${S.total.toLocaleString()} results; ${sample?`a random sample of ${n.toLocaleString()} passages was drawn from them`:`all were collected and merged into ${n.toLocaleString()} unique passages`}${S.cent!==null?`, limited to passages from ${S.cent==='u'?'undated works':centLabel(S.cent)}`:''}. Links between these passages were taken from Sefaria’s database of links between texts (link types included: ${groups}). ${R.edges.length.toLocaleString()} connections were found, involving ${R.deg.size.toLocaleString()} of the ${n.toLocaleString()} passages (${n?Math.round(R.deg.size/n*100):0}%).`;
+ let t=`Citation connections were mapped with Mareh Makom (${site}), which queries the Sefaria library through its public API, on ${today()}. The search for "${S.q}" ran ${corpus}, ${methodSummary()}, and returned ${S.total.toLocaleString()} results; ${sample?C.sample.hubs?`the map covers ${hubTxt()}, ${n.toLocaleString()} passages in all`:`a random sample of ${n.toLocaleString()} passages was drawn from them`:`all were collected and merged into ${n.toLocaleString()} unique passages`}${S.cent!==null?`, limited to passages from ${S.cent==='u'?'undated works':centLabel(S.cent)}`:''}. Links between these passages were taken from Sefaria’s database of links between texts (link types included: ${groups}). ${R.edges.length.toLocaleString()} connections were found, involving ${R.deg.size.toLocaleString()} of the ${n.toLocaleString()} passages (${n?Math.round(R.deg.size/n*100):0}%).`;
  const f=[];C.hide.forEach(k=>f.push('excluding '+k));if(C.pair)f.push(`only ${C.pair[1]} citing ${C.pair[0]}`);if(C.win)f.push(`only ${yLabel(C.win[0])} to ${yLabel(C.win[1])}`);
  if(f.length)t+=` These figures reflect view filters: ${f.join('; ')}.`;
  if(C.res&&C.res.missing)t+=` Links for ${C.res.missing.toLocaleString()} chapters were not looked up.`;
