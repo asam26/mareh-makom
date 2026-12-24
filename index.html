@@ -567,6 +567,8 @@ button.ubar{cursor:pointer}button.ubar:hover span{text-decoration:underline}
 .cw:nth-child(3n){color:var(--act)}.cw:nth-child(3n+1){color:var(--ink)}
 .askq{padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}.askq:first-child{border-top:0}.askq>a{display:block;color:inherit;font-weight:600;text-decoration:none;overflow-wrap:anywhere}.askq>a:hover{text-decoration:underline}.askq small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}.askq small a{color:inherit}
 #askFoot{margin:8px 0 0}#askFoot a,#ask p a{color:var(--ui)}#askFoot:empty{display:none}
+.gnq{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.45}.gnq:first-child{border-top:0}.gnq.one{grid-template-columns:minmax(0,1fr)}.gnd{font-size:13px;color:var(--mute);line-height:1.35;padding-top:1px}.gnq a{color:var(--ui);font-weight:600;overflow-wrap:anywhere}.gnq p{margin:2px 0 0;font-size:13.5px}.gnq p.he{font-size:17px;line-height:1.5}.gnq small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}.gnq p.gnt:before{content:"In translation: ";color:var(--mute)}
+#genFoot a,#ilan a{color:var(--ui)}#genFoot{margin:8px 0 0}#genFoot:empty{display:none}
 .rdq{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}.rdq:first-child{border-top:0}.rdq time{font-size:12.5px;color:var(--mute);line-height:1.3}.rdq time b{display:block;color:var(--ink);font-size:14px}.rdq small{display:block;color:var(--mute);font-size:12.5px}.rdv{border:0;background:none;color:var(--ui);font:inherit;padding:3px 0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
 #readFoot{margin:8px 0 0}#readFoot a,#tlBy a{color:var(--ui)}#readFoot:empty{display:none}
 #tlBy{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}#tlBy h4{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin:0 0 6px;font-size:14px;line-height:1.3}#tlBy h4 em{font-style:normal;font-weight:400;font-size:12px;padding:0 8px;border:1px dashed var(--mute);border-radius:999px}
@@ -652,7 +654,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 .cnote:empty{display:none}
 /* chart notes: a thin gold line at the side and softer text; the line runs on beside About this chart */
 .cnote,#tlMsg,.cmore{border-inline-start:2px solid var(--ochre);padding-inline-start:10px;color:var(--mute)}
-.cnote,#tlMsg{margin:0 0 8px}#tlMsg:empty{display:none}#askFoot{border:0;padding:0}
+.cnote,#tlMsg{margin:0 0 8px}#tlMsg:empty{display:none}#askFoot,#readFoot,#genFoot,#tlBy .cnote,#tlBy .cmore{border:0;padding:0}
 .cnote:has(+.cmore:not([hidden])),#tlMsg:has(+.cmore:not([hidden])){margin-bottom:0}.cmore{margin:-2px 0 8px}
 #arcRow{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 #arcRow.sel{grid-template-columns:minmax(0,1fr) 330px}
@@ -893,6 +895,8 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="chart wide" id="parCard" hidden><div class="cardh"><h3>Torah portions</h3><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-pv2="n">Verses</button><button type="button" data-pv2="r">Per 100 verses</button></span></div><p class="cnote" id="parNote"></p><p class="stinfo" id="parInfo" aria-live="polite"></p><div id="par"></div></div>
     <div class="chart wide" id="readCard" hidden><div class="cardh"><h3>When you’ll next hear it read</h3><span class="seg2 sm" role="group" aria-label="Readings as followed"><button type="button" data-hil="0">Outside Israel</button><button type="button" data-hil="1">In Israel</button></span></div><p class="cnote" id="readNote"></p><details class="cmore" hidden><summary>About this list</summary><p></p></details><div id="read"></div><p class="cnote" id="readFoot"></p></div>
     <div class="chart wide" id="mapCard"><div class="cardh"><h3>Where it was written</h3></div><div class="erabtns" id="mapEras" role="group" aria-label="Period"></div><p class="cnote" id="mapNote"></p><div class="maprow"><div id="map"></div><aside id="mapInfo" hidden aria-live="polite"></aside></div></div>
+    <div class="chart wide" id="genCard" hidden><div class="cardh"><h3>In the Cairo Geniza</h3><span class="seg2 sm" id="genTog" role="group" aria-label="Who read the documents" hidden><button type="button" data-gv="a">Read by scholars</button><button type="button" data-gv="b">Read by computer</button></span></div><p class="cnote" id="genNote"></p><details class="cmore" hidden><summary>About this list</summary><p></p></details><div id="gen"></div><p class="cnote" id="genFoot"></p></div>
+    <div class="chart wide" id="ilCard" hidden><div class="cardh"><h3>See it drawn</h3></div><div id="ilan"></div></div>
     <div class="chart wide" id="setsCard"><div class="cardh"><h3>From corpus to period to place</h3></div><p class="cnote" id="setsNote">Follow a ribbon from left to right: which corpus the results are in, when those books were written, and where. Thicker ribbons carry more results.</p><p class="stinfo" id="setsInfo" aria-live="polite"></p><div id="sets"></div></div>
     </div>
    </section>
@@ -1122,7 +1126,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <h3 id="support" tabindex="-1">Support this project</h3>
   <p>You can support Mareh Makom by <a href="#feedback" data-about="feedback">telling us what you think</a>, sharing it with others, or contributing financially. Contributions are greatly appreciated, and all money is used directly to support the technology needed to maintain and build this site. <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="about">Share or contribute</a>.</p>
   <h3>Your privacy</h3>
-  <p>Searches go straight from your browser to Sefaria. When you scroll to “People are asking about this”, the search word also goes to Stack Exchange, which runs Mi Yodeya, to find questions about it. The list of upcoming synagogue readings comes from Hebcal, which isn’t sent your search. You can switch either off under Data sources. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
+  <p>Searches go straight from your browser to Sefaria. When you scroll to “People are asking about this”, the search word also goes to Stack Exchange, which runs Mi Yodeya, to find questions about it. The list of upcoming synagogue readings comes from Hebcal, which isn’t sent your search. Titles of Geniza manuscripts read by computer come from the National Library of Israel, which is sent only the manuscripts’ numbers. You can switch any of these off under Data sources. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
   <h2 class="sec" id="numbers" tabindex="-1">What the numbers mean</h2>
   <p class="muted small">How the site counts, samples and dates what it finds, so you can rely on the results and cite them.</p>
   <h3>What one result is</h3>
@@ -1527,7 +1531,7 @@ async function search(page=0,fromInput=false){
  if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
  if(page===0){trSearch();loadSB();if(fromInput){FB.n++;store.set('fbN',FB.n)}}
  S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
- if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();nextViews();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.par=null;U.parSel=-1;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.clusters=null;U.heat=null;U.err={}}}
+ if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();nextViews();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.par=null;U.parSel=-1;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.gen=null;U.clusters=null;U.heat=null;U.err={}}}
  try{history.replaceState(null,'',shareHash())}catch(e){}
  busy(page===0);$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
  try{
@@ -1973,7 +1977,7 @@ const tapW=()=>FINE.matches?'Click':'Tap';
 const commS=t=>t.replace(/ Commentary$/,' comm.');
 const uw=id=>Math.max(280,Math.round($(id).clientWidth||600));
 /* loading state: what is loading and about how long it will take, from the requests each step makes and how fast Sefaria has been answering */
-const BOXSTEP={'#par':'par','#read':'read','#stream':'groups','#first':'groups','#books':'books','#map':'books','#phrases':'sample','#near':'sample','#forms':'sample','#themes':'themes','#taught':'taught','#ask':'ask','#clusters':'clusters','#heat':'heat','#gem':'gem','#sb':'sb'};
+const BOXSTEP={'#par':'par','#read':'read','#gen':'gen','#stream':'groups','#first':'groups','#books':'books','#map':'books','#phrases':'sample','#near':'sample','#forms':'sample','#themes':'themes','#taught':'taught','#ask':'ask','#clusters':'clusters','#heat':'heat','#gem':'gem','#sb':'sb'};
 function stepSecs(k,seen=new Set()){
  if(seen.has(k))return 0;seen.add(k);const a=LAT.v,R=n=>Math.ceil(n)*a,dep=x=>stepSecs(x,seen);
  const done={sample:!!U.an,taught:!!U.taught}; const D=x=>done[x]?0:dep(x);
@@ -1989,6 +1993,7 @@ function stepSecs(k,seen=new Set()){
   case'sb':return R(1);
   case'ask':return 3;
   case'read':return 4;
+  case'gen':return 2;
   default:return R(1);
  }
 }
@@ -2380,7 +2385,7 @@ function syncTg(){document.querySelectorAll('[data-tg]').forEach(b=>b.setAttribu
 function renderUse(){
  const box=$('#useBox');const on=!!(S.vis&&S.q&&S.total&&!S.err);box.hidden=!on;if(!on)return;
  soDraw();syncTg();document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===U.st));document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));
- drawStream();drawFirst();drawBooks();drawMap();drawSets();drawPar();drawWords();drawGem();drawThemes();drawTaught();drawAsk();drawRead();drawClusters();drawHeat();
+ drawStream();drawFirst();drawBooks();drawMap();drawSets();drawPar();drawWords();drawGem();drawThemes();drawTaught();drawAsk();drawRead();drawGen();drawIlan();drawClusters();drawHeat();
  document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===(U.cc||'corpus')));
  drawFR();
 }
@@ -2455,6 +2460,77 @@ function drawBy(){
  el.innerHTML=head+`<div class="byc" role="img" aria-label="${esc(R.map(x=>`About ${x.y} to ${x.y+50}: ${x.n.toLocaleString()} paragraphs, ${rateFmt(x.v)} per 100,000 words`).join('. '))}">${R.map(x=>`<div title="${esc(`About ${x.y} to ${x.y+50}: ${x.n.toLocaleString()} paragraphs, ${rateFmt(x.v)} per 100,000 words`)}"><b>${num(x)}</b><i style="height:${Math.max(x.n?2:0,val(x)/mx*76).toFixed(0)}px"></i><span>${x.y}–${x.y+50}</span></div>`).join('')}</div>`
  +`<p class="cnote">${rt?'Paragraphs that have the word, for every 100,000 words.':'Paragraphs that have the word.'} Works are placed by when their author lived.</p><details class="cmore"><summary>About this band</summary><p>It covers ${M.works.toLocaleString()} original Hebrew works by ${M.authors.toLocaleString()} authors. Most have no year of their own, so each is placed in the half-century at the middle of its author’s life. Translations, medieval authors and authors without known dates are left out. The word is counted as typed, with or without a prefix. This band has its own scale and counts paragraphs, not Sefaria’s passages, so compare the shapes and not the heights.${rt?'':` Far more text survives from 1850 on (${Math.round((M.words[2]+M.words[3])/1e6)} million words) than before it (${((M.words[0]+M.words[1])/1e6).toFixed(1)} million); “Per 100,000 words” evens that out.`}</p></details>`+credit}
 document.addEventListener('click',e=>{if(e.target.closest('#byAgain')){BYB.err=false;drawBy()}});
+/* ---------- the Cairo Geniza ----------
+   Two sources, kept apart. Princeton's documents were transcribed and described by scholars; MiDRASH's pages were read by a computer.
+   Both are looked up in ready-made files in data/geniza/, so nothing is sent out. Titles of the computer-read manuscripts come from the National Library of Israel, asked by manuscript number. */
+const GN={p:null,m:null,f:{},d:{},t:{},dir:'data/geniza/'},GN_PX='ה ו ב ל מ ש כ וה וב ול ומ וש וכ שה שב של כש מה'.split(' ');
+const gnFold=t=>t.normalize('NFD').replace(/[\u0300-\u036fʿʾ’‘']/g,'').toLowerCase();
+/* one plain Hebrew or English word, searched across the whole library */
+function gnWord(){const l=S.vis&&nmWhole();if(!l||QP().kind!=='plain')return null;let w=String(QP().text||S.q).trim();if(l==='he')w=w.replace(/[\u0591-\u05c7"“”'״׳’‘]/g,'');else w=gnFold(w.replace(/["“”]/g,''));
+ return(l==='he'?/^[א-ת]{2,}$/:/^[a-z]{3,}$/).test(w)?{w,l}:null}
+const gnHas=x=>!!x&&(srcOn('pgp')||x.l==='he'&&srcOn('mid'));
+const gnView=x=>x.l==='he'&&srcOn('mid')&&(!srcOn('pgp')||store.get('genV','a')==='b')?'b':'a';
+async function gnGet(u,j){if(GN.f[u])return GN.f[u];const r=await fetch(GN.dir+u);if(!r.ok)throw new Error('HTTP '+r.status);return GN.f[u]=j?await r.json():await r.text()}
+function gnLine(t,w,c){const s=('\n'+t).indexOf('\n'+w+c);if(s<0)return'';const e=t.indexOf('\n',s);return t.slice(s+w.length+1,e<0?t.length:e)}
+const gnForms=x=>x.l==='he'?[x.w]:[x.w,x.w+'s',x.w+'es',x.w+'im'];
+async function gnPgp(x){GN.p=GN.p||await gnGet('p/meta.json',1);const set=new Set(),he=x.l==='he';
+ for(const w of gnForms(x)){const k=he?byFile(w):w.slice(0,2);if(!GN.p[he?'h':'e'].includes(k))continue;const L=gnLine(await gnGet(`p/${he?'h':'e'}/${k}.txt`),w,' ');let n=0;if(L)L.split(',').forEach(d=>{n+=parseInt(d,36);set.add(n)})}
+ return[...set].sort((a,b)=>a-b)}
+/* the documents themselves, sixteen to a file */
+async function gnDocs(ids){const per=GN.p.per,F=[...new Set(ids.map(i=>Math.floor(i/per)))];await Promise.all(F.map(async f=>{GN.d[f]=GN.d[f]||await gnGet(`p/d/${f}.json`,1)}));
+ return ids.map(i=>{const d=GN.d[Math.floor(i/per)][i%per];return{id:d[0],type:d[1]||'Document',sh:d[2],date:d[3],de:d[4],tx:d[5],by:d[6],tr:d[7]}})}
+async function gnMid(x){GN.m=GN.m||await gnGet('m/meta.json',1);const k=byFile(x.w),P=GN.m.parts[k];if(!P)return{n:0,pg:0,rows:[]};
+ let i=0;while(i+1<P.length&&P[i+1]<=x.w)i++;const L=gnLine(await gnGet(`m/${k}-${i}.txt`),x.w,'\t');if(!L)return{n:0,pg:0,rows:[]};
+ const v=L.split('\t');return{n:+v[0],pg:+v[1],rows:v.slice(2).map(r=>{const[id,a,b,c]=r.split('~');return{id,a,b,c}})}}
+async function loadGen(live){const x=gnWord();if(!gnHas(x))return null;
+ const[ids,mid]=await Promise.all([srcOn('pgp')?gnPgp(x):null,x.l==='he'&&srcOn('mid')?gnMid(x):null]);if(!live())return null;
+ return{w:x.w,l:x.l,ids,docs:ids?await gnDocs(ids.slice(0,7)):[],mid,pgp:!!ids}}
+function gnCut(t,a,b,n){let s=Math.max(0,a-n),e=Math.min(t.length,b+n);while(s>0&&!/\s/.test(t[s-1]))s--;while(e<t.length&&!/\s/.test(t[e]))e++;
+ return(s?'… ':'')+esc(t.slice(s,a))+'<mark>'+esc(t.slice(a,b))+'</mark>'+esc(t.slice(b,e))+(e<t.length?' …':'')}
+/* the first place a text has the word: letters before it may be a prefix */
+function gnFind(t,x,n){const R=x.l==='he'?/[א-ת](?:["'״׳”“’‘]?[א-ת])+/g:/[\p{L}\p{M}ʿʾ’]+/gu,F=gnForms(x);let m;
+ while((m=R.exec(t))){const w=x.l==='he'?m[0].replace(/[^א-ת]/g,''):gnFold(m[0]);if(F.includes(w)||x.l==='he'&&x.w.length>2&&w.endsWith(x.w)&&GN_PX.includes(w.slice(0,-x.w.length)))return gnCut(t,m.index,m.index+m[0].length,n)}
+ return''}
+const gnShort=(t,n)=>t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,'')+'…';
+function gnDate(d){if(!d)return'No date';const y=[...new Set(d.replace('~','').split('/').map(s=>String(+s.slice(0,4))))].filter(s=>s!=='NaN');return(d[0]==='~'?'About ':'')+y.join('–')}
+const gnUrl=d=>`https://geniza.princeton.edu/en/documents/${d.id}/`,gnMs=r=>`https://www.nli.org.il/en/manuscripts/NNL_ALEPH${r.id}`;
+function gnDocRow(d,x){const inDe=x.l==='en'&&gnFind(d.de,x,90),q=inDe?'':gnFind(x.l==='he'?d.tx:d.tr,x,x.l==='he'?45:70);
+ return`<div class="gnq"><span class="gnd">${esc(gnDate(d.date))}</span><div><a href="${gnUrl(d)}" target="_blank" rel="noopener">${esc(d.type)} · ${esc(d.sh)}</a>${inDe?`<p>${inDe}</p>`:(d.de?`<p>${esc(gnShort(d.de,170))}</p>`:'')+(q?`<p class="${x.l==='he'?'he':'gnt'}"${x.l==='he'?' lang="he" dir="rtl"':''}>${q}</p>`:'')}${q&&x.l==='he'&&d.by?`<small>Transcribed by ${esc(d.by)}</small>`:''}</div></div>`}
+function gnMsRow(r){const t=GN.t[r.id];
+ return`<div class="gnq one"><div><a href="${gnMs(r)}" target="_blank" rel="noopener">${t&&t.t?`<bdi>${esc(t.t)}</bdi>`:'Manuscript '+esc(r.id)}</a>${t&&t.lib?`<small>${esc(t.lib)}</small>`:''}<p class="he" lang="he" dir="rtl">… ${esc(r.a)} <mark>${esc(r.b)}</mark> ${esc(r.c)} …</p></div></div>`}
+/* titles and holding libraries, from the library's public manuscript records; the list works without them */
+function gnTitles(rows){const need=rows.filter(r=>!(r.id in GN.t));if(!need.length||location.protocol==='file:')return;need.forEach(r=>{GN.t[r.id]=null});const tok=U.tok;
+ Promise.all(need.map(async r=>{const ac=typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),12000):0;try{const q=await fetch(`https://iiif.nli.org.il/IIIFv21/${r.id}/manifest`,ac?{signal:ac.signal}:{});if(!q.ok)return;const j=await q.json(),a=String([].concat(j.attribution||'')[0]||'');
+  GN.t[r.id]={t:gnShort(String([].concat(j.label||'')[0]||'').replace(/[.\s]+$/,'').replace(/;(?=\S)/g,'; '),110),lib:a.replace(/^(From the collections? of:?|Courtesy of( the)?)\s*/i,'').replace(/["“״]?Ktiv["”״]? Project.*$/i,'').replace(/,?\s*The National Library of Israel[.,\s]*$/i,'').replace(/[,.\s]+$/,'')}}catch(e){}finally{clearTimeout(tm)}})).then(()=>{if(tok===U.tok)drawGen()})}
+function drawGen(){
+ const card=$('#genCard'),box='#gen',F=$('#genFoot'),x=gnWord(),T=$('#genTog');card.hidden=!gnHas(x);say('#genNote','');F.innerHTML='';queueHid();if(card.hidden)return;
+ const v=gnView(x);T.hidden=!(x.l==='he'&&srcOn('pgp')&&srcOn('mid'));document.querySelectorAll('[data-gv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gv===v)));
+ if(U.err.gen){$(box).innerHTML=uErr('gen');return}
+ const G=U.gen;if(!G||(v==='a'?!G.ids:!G.mid)){load(box,'Looking through the Geniza files…');return}
+ const more=(n,all)=>n<all?`<button type="button" class="more" id="genMore">${U.genBusy?'Loading…':`Show ${Math.min(14,all-n)} more`}</button>`:'';
+ if(v==='a'){const n=G.ids.length;
+  F.innerHTML='Documents, descriptions and transcriptions from the <a href="https://geniza.princeton.edu/en/" target="_blank" rel="noopener">Princeton Geniza Project</a> (December 2026), under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, shortened here.';
+  const about=x.l==='he'?'Looks through the 7,000 or so documents that scholars have typed out, for the word as typed, with or without a prefix. Many are in Judeo-Arabic, which is written in Hebrew letters, so a match can be an Arabic word that looks the same. “About” marks a date scholars worked out from other clues.':'Looks through scholars’ English descriptions of about 36,600 documents and their translations, not the Hebrew and Arabic originals. “About” marks a date scholars worked out from other clues.';
+  if(!n){say('#genNote',`None of the documents ${x.l==='he'?'scholars have typed out':'scholars have described'} have this word.`,about);$(box).innerHTML='';return}
+  say('#genNote',`${n.toLocaleString()} ${n===1?'document has':'documents have'} this word: letters, contracts, lists and other papers of everyday life, mostly from the 10th to 13th centuries. Those with exact dates come first. ${tapW()} one to see it.`,about);
+  $(box).innerHTML=G.docs.map(d=>gnDocRow(d,x)).join('')+more(G.docs.length,n);return}
+ const m=G.mid;
+ F.innerHTML='Readings from <a href="https://doi.org/10.5281/zenodo.17734473" target="_blank" rel="noopener">MiDRASH Automatic Transcriptions of the Cairo Geniza Fragments</a> (Stökl Ben Ezra and others, 2025), under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, shortened here. Titles from the National Library of Israel.';
+ const about='A computer read about 948,500 page images. The word itself is usually right, but the words around it often aren’t, so check the page before you quote it. Many of these manuscripts are copies of the Bible, the Talmud and prayers. Words found in fewer than five manuscripts are left out. The lines shown are picked at random from the clearer ones.';
+ if(!m.n){say('#genNote','The computer found this word in fewer than five manuscripts, too few to rely on.',about);$(box).innerHTML='';return}
+ say('#genNote',`A computer found this word in about ${m.n.toLocaleString()} manuscripts. These readings have mistakes. ${m.rows.length?`Here ${m.rows.length===1?'is one':'are '+m.rows.length}, picked at random. ${tapW()} one to see the page images.`:''}`,about);
+ $(box).innerHTML=m.rows.map(gnMsRow).join('');if(m.rows.length&&LZ.seen.has('genCard'))gnTitles(m.rows)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gv]');if(b){store.set('genV',b.dataset.gv);drawGen();return}
+ if(!e.target.closest('#genMore')||U.genBusy||!U.gen)return;const G=U.gen,tok=U.tok,k=G.docs.length;U.genBusy=true;drawGen();
+ gnDocs(G.ids.slice(k,k+14)).then(d=>{G.docs.push(...d)}).catch(()=>{}).finally(()=>{U.genBusy=false;if(tok===U.tok)drawGen()})});
+const genErr=()=>'Couldn’t load the Geniza files just now.';
+/* ---------- kabbalistic diagrams: a link to the Ilanot Project's page on an idea, for the words it covers (checked by hand) ---------- */
+const IL_P={'sefirah/keter':['Keter, one of the ten sefirot','כתר keter'],'sefirah/hokmah':['Ḥokhmah, one of the ten sefirot','חכמה hokhmah chochmah hokmah'],'sefirah/binah':['Binah, one of the ten sefirot','בינה binah'],'sefirah/daat':['Da‘at, counted among the sefirot','דעת daat'],'sefirah/hesed':['Ḥesed, one of the ten sefirot','חסד hesed chesed'],'sefirah/gevurah':['Gevurah, one of the ten sefirot','גבורה gevurah'],'sefirah/tiferet':['Tif’eret, one of the ten sefirot','תפארת tiferet'],'sefirah/nezah':['Netsaḥ, one of the ten sefirot','נצח netzach netzah nezah'],'sefirah/hod':['Hod, one of the ten sefirot','הוד hod'],'sefirah/yesod':['Yesod, one of the ten sefirot','יסוד yesod'],'sefirah/malkhut':['Malkhut, one of the ten sefirot','מלכות malkhut'],
+ 'angel/metatron':['the angel Metatron','מטטרון metatron'],'angel/sandalfon':['the angel Sandalfon','סנדלפון sandalfon'],'demon/lilith':['Lilith','לילית lilith'],'demon/samael':['Samael','סמאל samael'],adamkadmon:['Adam Kadmon, the primordial human','"אדם קדמון" "adam kadmon"'],ensof:['Ein Sof, the infinite','"אין סוף" "ein sof"'],shefa:['shefa, the divine flow','שפע shefa'],menorah:['the menorah','מנורה menorah'],chariot:['the divine chariot','מרכבה merkavah chariot'],klippot:['the kelippot, the husks','קליפות קליפה kelippot klippot'],zinnor:['the channels between sefirot','צינור צנור'],hashmal:['ḥashmal','חשמל hashmal chashmal'],treeoflife:['the Tree of Life','"עץ חיים" "עץ החיים" "tree of life"'],treeofknowledge:['the Tree of Knowledge','"עץ הדעת" "tree of knowledge"'],
+ 'olam/azilut':['the world of Atsilut','אצילות atzilut'],'olam/beriah':['the world of Beri’ah','בריאה beriah'],'olam/yezirah':['the world of Yetsirah','יצירה yetzirah'],'olam/assiah':['the world of Asiyah','עשיה עשייה asiyah'],'olam/tohu':['the world of Tohu','תוהו תהו tohu'],'olam/tikkun':['the world of Tikkun','תיקון תקון tikkun']};
+const IL={};Object.entries(IL_P).forEach(([p,[n,w]])=>(w.match(/"[^"]+"|\S+/g)||[]).forEach(x=>{IL[x.replace(/"/g,'')]=[p,n]}));
+function drawIlan(){const c=$('#ilCard');let k='';if(srcOn('ila')&&S.vis&&nmWhole())k=gnFold(String(S.q).replace(/[\u0591-\u05c7"“”״]/g,'').trim().replace(/\s+/g,' '));const x=Object.prototype.hasOwnProperty.call(IL,k)&&IL[k];c.hidden=!x;queueHid();
+ $('#ilan').innerHTML=x?`<p class="small">Kabbalists drew ${esc(x[1])}, in their diagrams of the divine. <a href="https://ilanot.org/features/${x[0]}" target="_blank" rel="noopener">See it on the Ilanot Project’s site</a></p>`:''}
 /* ---------- questions people ask: Mi Yodeya, the Jewish questions site on the Stack Exchange network ----------
    Asked straight from the browser through the Stack Exchange API, which allows only so many requests a day,
    so answers are kept in this browser for a week and each search uses at most ASK_MAX requests. The site is in English, so a Hebrew word is
@@ -2830,12 +2906,12 @@ async function loadMs(r){
 }
 
 const uErr=k=>`<p class="muted small">${esc(U.err[k])} <button type="button" class="nclear" data-retry="${k}">Try again</button></p>`;
-const USTEPS={read:[loadRead,v=>{U.read=v},()=>drawRead()],par:[loadPar,v=>{U.par=v},()=>drawPar()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v;U.clZ=null;U.clZs=[]},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],ask:[loadAsk,v=>{U.ask=v},()=>drawAsk()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
-async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=k==='ask'?askErr(e):k==='read'?readErr(e):netErr(e)}if(live())draw();drawFR();soDraw()}
+const USTEPS={gen:[loadGen,v=>{U.gen=v},()=>drawGen()],read:[loadRead,v=>{U.read=v},()=>drawRead()],par:[loadPar,v=>{U.par=v},()=>drawPar()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v;U.clZ=null;U.clZs=[]},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],ask:[loadAsk,v=>{U.ask=v},()=>drawAsk()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
+async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=k==='ask'?askErr(e):k==='read'?readErr(e):k==='gen'?genErr(e):netErr(e)}if(live())draw();drawFR();soDraw()}
 async function runUse(){
  if(!S.vis||!S.q||S.err||!S.total){renderUse();return}
  const key=useKey();if(U.key===key){renderUse();return}
- U.key=key;U.allB={booksCard:false,mapCard:false};U.booksFull=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.clusters=null;U.clZ=null;U.clZs=[];U.heat=null;U.par=null;U.parSel=-1;U.err={};
+ U.key=key;U.allB={booksCard:false,mapCard:false};U.booksFull=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.gen=null;U.clusters=null;U.clZ=null;U.clZs=[];U.heat=null;U.par=null;U.parSel=-1;U.err={};
  LZ.seen.clear();renderUse();lzWatch();
  if(exLive())Object.keys(LAZY).forEach(id=>{if(id!=='askCard'&&id!=='readCard')lzSee(id)});
 }
@@ -3008,7 +3084,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(!
  else if(a==='thstop'){if(FR.th)FR.th.stop=true}
 });
 /* load each card's data only when the card nears the screen and stays there briefly (not while scrolling past), three steps at a time */
-const LAZY={parCard:['par'],readCard:['read'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],askCard:['ask'],clusterCard:['clusters'],gemCard:[]};
+const LAZY={parCard:['par'],readCard:['read'],genCard:['gen'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],askCard:['ask'],clusterCard:['clusters'],gemCard:[]};
 const UDEPS={clusters:()=>['sample'],themes:()=>['sample','taught'],heat:()=>!S.collected&&S.hits>2000?['sample']:[]};
 const LZ={seen:new Set(),run:{},tok:-1,act:0,q:[],io:null,t:{}};
 const uSlot=()=>new Promise(ok=>{if(LZ.act<3){LZ.act++;ok()}else LZ.q.push(ok)});
@@ -3701,6 +3777,7 @@ const CEXP={
  taughtCard:{name:'most-taught',body:['#taught'],csv:()=>U.taught?[['Passage','Hebrew reference','Public source sheets','Link'],...U.taught.map(x=>[x.r.ref,x.r.he,x.n,sUrl(x.r.ref)])]:null},
  askCard:{name:'questions-people-ask',noImg:true,csv:()=>U.ask&&U.ask.rows&&U.ask.rows.length?[['Question','Link','Asked by','Author page','Year','Answers','Votes','License'],...U.ask.rows.map(x=>[x.t.replace(/^(?=[=+@-])/,"'"),x.u,x.by.replace(/^(?=[=+@-])/,"'"),x.bu,x.y,x.a,x.s,x.lic])]:null},
  clusterCard:{name:'usage-clusters',body:['#clusters svg','#clLegend'],csv:()=>{const K=U.clusters;if(!K||!K.pts)return null;return[['Passage','Corpus','Year','Era','Cluster','Cluster words','x','y'],...K.pts.map(p=>{const y=rowYear(p.r),e=eraIdx(y);return[p.r.ref,corpusOf(p.r),y??'',e>=0?ERAS[e].n:'',p.c+1,(K.labels[p.c]||{words:[]}).words.join(' '),p.x.toFixed(3),p.y.toFixed(3)]})]}},
+ genCard:{name:'cairo-geniza',src:()=>gnView(gnWord()||{})==='b'?'MiDRASH (CC BY 4.0)':'Princeton Geniza Project (CC BY-NC 4.0)',body:['#gen','#genFoot'],csv:()=>{const G=U.gen,x=gnWord();if(!G||!x)return null;return gnView(x)==='b'?[['Manuscript','Library','Before','Word as read','After','Link'],...G.mid.rows.map(r=>[(GN.t[r.id]||{}).t||r.id,(GN.t[r.id]||{}).lib||'',r.a,r.b,r.c,gnMs(r)]),[],['Machine readings from MiDRASH (https://doi.org/10.5281/zenodo.17734473), CC BY 4.0']]:[['Date','Type','Shelfmark','Description','Transcribed by','Link'],...G.docs.map(d=>[gnDate(d.date),d.type,d.sh,d.de,d.by,gnUrl(d)]),[],['From the Princeton Geniza Project (https://geniza.princeton.edu), CC BY-NC 4.0']]}},
  readCard:{name:'upcoming-readings',src:()=>'Hebcal (hebcal.com)',body:['#read','#readFoot'],csv:()=>{const R=readList();return R&&R.rows.length?[['Date','Hebrew date','Reading','Hebrew name','Part','Verse','Link'],...R.rows.flatMap(x=>[...x.by].flatMap(([lab,rs])=>rs.map(r=>[x.d,x.h,x.n,x.he,lab,r.ref,sUrl(r.ref)]))),[],['Calendar from Hebcal (https://www.hebcal.com), CC BY 4.0']]:null}},
  parCard:{name:'torah-portions',body:['#par'],csv:()=>{if(!U.par||U.par.none)return null;return[['Portion','Hebrew','Starts','Verses in portion','Verses that use it','Per 100 verses','Verses'],...PARS.map((p,i)=>[p[0],p[1],`${p[2]} ${p[3]}:${p[4]}`,p[5],U.par.cnt[i],+(U.par.cnt[i]/p[5]*100).toFixed(2),U.par.refs[i].map(r=>r.ref).join('; ')])]}},
  setsCard:{name:'corpus-period-place',body:['#sets svg'],csv:()=>{const D=U.sets;if(!D)return null;return[['Corpus','Period written','Place written','Results'],...D.rows.slice().sort((a,b)=>b.n-a.n).map(r=>[D.C0[r.c],D.E0[r.e],D.R0[r.r],r.n])]}},
@@ -4137,7 +4214,7 @@ function trDrain(){try{while(trQ.length&&window.umami&&typeof umami.track==='fun
 (function loadUmami(){if(!UMAMI.id||location.hostname!==UMAMI.host||trOff())return;trOn=true;const s=document.createElement('script');s.defer=true;s.onload=()=>setTimeout(trDrain,300);s.src=UMAMI.src;s.dataset.websiteId=UMAMI.id;s.dataset.domains=UMAMI.host;s.dataset.excludeHash='true';s.dataset.excludeSearch='true';s.dataset.doNotTrack='true';document.head.append(s)})();
 function trSearch(){const key=S.q+'|'+(S.vis?'visual':'textual');if(key===TR.lastSearch)return;trFlush();TR.lastSearch=key;TR.sent.clear();
  track('search',{mode:S.vis?'visual':'textual',query:S.q.slice(0,60),language:HEB.test(S.q)?'hebrew':/[a-z]/i.test(S.q)?'latin':'other'})}
-const TR_CARDS={cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',readCard:'upcoming-readings',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',askCard:'questions-people-ask',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
+const TR_CARDS={cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',readCard:'upcoming-readings',genCard:'cairo-geniza',ilCard:'ilanot-link',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',askCard:'questions-people-ask',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
 function trFlush(){const now=performance.now();TR.cards.forEach((c,id)=>{if(c.since!=null){c.ms+=now-c.since;c.since=document.visibilityState==='visible'&&c.on?now:null}
   if(c.ms>=5000&&!TR.sent.has(id)){TR.sent.add(id);track('chart-view',{chart:TR_CARDS[id],seconds:Math.round(c.ms/1000)})}c.ms=0})}
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const now=performance.now();es.forEach(e=>{const id=e.target.id,c=TR.cards.get(id)||{ms:0,since:null,on:false};c.on=e.isIntersecting&&e.intersectionRatio>=0.5;
@@ -4170,7 +4247,10 @@ const SRC=[
  {id:'sef',name:'Sefaria',url:'https://www.sefaria.org',what:'A free library of Jewish texts and translations, from Tanakh to modern works.',adds:'Every passage, count and chart, plus topics, source sheets and the links between texts.',lic:'Each passage keeps the license of its version.'},
  {id:'my',name:'Mi Yodeya',url:'https://judaism.stackexchange.com',what:'Questions and answers about Jewish life and learning, written by the public on the Stack Exchange network.',adds:'Questions that mention your word.',lic:'Posts are CC BY-SA, credited to their authors.'},
  {id:'by',name:'Project Ben-Yehuda',url:'https://benyehuda.org',what:'A free library of Hebrew literature, from medieval poetry to the writers of the modern revival, typed up by volunteers.',adds:'A separate band of modern Hebrew, about 1750 to 1950, on the timeline for single Hebrew words.',lic:'The works used are in the public domain.'},
- {id:'heb',name:'Hebcal',url:'https://www.hebcal.com',what:'A Jewish calendar of holidays, Torah readings and Hebrew dates.',adds:'When the Bible verses a search finds are next read in synagogue.',lic:'CC BY 4.0.'}];
+ {id:'heb',name:'Hebcal',url:'https://www.hebcal.com',what:'A Jewish calendar of holidays, Torah readings and Hebrew dates.',adds:'When the Bible verses a search finds are next read in synagogue.',lic:'CC BY 4.0.'},
+ {id:'pgp',name:'Princeton Geniza Project',url:'https://geniza.princeton.edu/en/',what:'Letters, contracts and lists found in the storeroom of a synagogue in old Cairo, typed out and described by scholars.',adds:'Documents that have your word, on the Cairo Geniza card.',lic:'CC BY-NC 4.0.'},
+ {id:'mid',name:'MiDRASH',url:'https://doi.org/10.5281/zenodo.17734473',what:'Pages from the Cairo Geniza read by a computer, with some mistakes.',adds:'Manuscripts that have your Hebrew word, on the Cairo Geniza card, with titles from the National Library of Israel.',lic:'CC BY 4.0. Funded by the European Union (ERC, MiDRASH, 101071829).'},
+ {id:'ila',name:'Ilanot Project',url:'https://ilanot.org',what:'A study of the kabbalistic trees that map the sefirot, the angels and the worlds.',adds:'A link to its page when you search for one of the ideas it covers.',lic:'Linked only, nothing is copied.'}];
 const srcOff=new Set(store.get('srcOff',[]));
 function srcOn(id){return id==='sef'||!srcOff.has(id)}
 function srcSw(x){return `<label class="sw"><input type="checkbox" role="switch" data-srcid="${x.id}" ${srcOn(x.id)?'checked':''} aria-label="${x.name}"><span aria-hidden="true">${srcOn(x.id)?'On':'Off'}</span></label>`}
@@ -4183,7 +4263,7 @@ function srcSync(){const n=SRC.filter(x=>srcOn(x.id)).length;
  document.querySelectorAll('#srcList [data-li]').forEach(l=>l.classList.toggle('off',!srcOn(l.dataset.li)));
  store.set('srcOff',[...srcOff])}
 /* a switch changed: hide the source’s card, or show it and let it load when it is next near the screen */
-function srcApply(){if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawBy();lzWatch()}
+function srcApply(){if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read'],['pgp','genCard','gen'],['mid','genCard','gen']].forEach(([id,c,k])=>{if(srcOn(id)&&(!U[k]||k==='gen'&&(id==='pgp'?!U.gen.ids:U.gen.l==='he'&&!U.gen.mid))){U[k]=null;LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawGen();drawIlan();drawBy();lzWatch()}
 srcList();
 document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();srcApply();track('source',{id:i.dataset.srcid,on:i.checked})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){const d=$('#srcDlg');if(!d.open)d.showModal();d.scrollTop=0;track('sources',{from:b.dataset.src})}
@@ -4373,7 +4453,7 @@ $('#vAbout').addEventListener('click',showAbout);
 $('#vElseBtn').addEventListener('click',()=>toggleElse());
 document.addEventListener('click',e=>{const r=e.target.closest('[data-tlr]');if(r){RATE.tl=r.dataset.tlr;store.set('tlr',RATE.tl);track('timeline-size',{by:RATE.tl});syncTg();renderTimeline();return}const t=e.target.closest('[data-tg]');if(!t)return;U.tg=t.dataset.tg;store.set('tg',U.tg);syncTg();renderTimeline();drawStream()});
 function useClick(e){
- const rt=e.target.closest('[data-retry]');if(rt){const k=rt.dataset.retry;({groups:()=>U.groups=null,books:()=>U.books=null,sample:()=>U.an=null,themes:()=>U.themes=null,taught:()=>U.taught=null,ask:()=>U.ask=null,read:()=>U.read=null,clusters:()=>U.clusters=null,heat:()=>U.heat=null})[k]();delete U.err[k];USTEPS[k][2]();useStep(k,U.tok);return}
+ const rt=e.target.closest('[data-retry]');if(rt){const k=rt.dataset.retry;({groups:()=>U.groups=null,books:()=>U.books=null,sample:()=>U.an=null,themes:()=>U.themes=null,taught:()=>U.taught=null,ask:()=>U.ask=null,read:()=>U.read=null,gen:()=>U.gen=null,clusters:()=>U.clusters=null,heat:()=>U.heat=null})[k]();delete U.err[k];USTEPS[k][2]();useStep(k,U.tok);return}
  const clk=e.target.closest('[data-clk]');if(clk){U.clSel=U.clSel===clk.dataset.clk?null:clk.dataset.clk;drawClusters();return}
  const cc=e.target.closest('[data-cc]');if(cc){U.cc=cc.dataset.cc;pickView('cc',U.cc);U.clSel=null;document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===U.cc));drawClusters();return}
  const ti=e.target.closest('[data-ti]');if(ti){const r=U.taughtRows&&U.taughtRows[+ti.dataset.ti];if(r)openRef(r);return}
