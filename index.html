@@ -224,7 +224,8 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
 .cfold{border:1px solid var(--line);background:none;color:var(--ui);border-radius:8px;min-height:32px;padding:3px 10px;font-size:13px;font-weight:600;cursor:pointer;margin-inline-start:auto}
 .cexp+.cfold,.cexp~.cfold{margin-inline-start:0}
 .cfold:hover{background:var(--soft)}
-.chart.folded{display:none!important}
+.chart.folded,.chart.few,.psec.none{display:none!important}
+#fewBar{font-size:13px;color:var(--mute);margin:0 0 12px;line-height:1.6}#fewBar[hidden]{display:none}#fewBar button{border:0;background:none;padding:4px 0;font:inherit;color:var(--ui);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:start}
 #hidBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px;font-size:14px}
 #hidBar[hidden]{display:none}
 #hidBar>b{font-size:13px;font-weight:600;color:var(--mute);margin-inline-end:2px}
@@ -236,7 +237,7 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
 @keyframes hflash{0%,30%{box-shadow:0 0 0 3px var(--ui)}100%{box-shadow:0 0 0 3px transparent}}
 @media(prefers-reduced-motion:reduce){.chart.hflash{animation:none}}
 .pgrid .solo{grid-column:1/-1}
-@media(min-width:900px){#whenTop:has(.chart.folded){grid-template-areas:"tl" "first";grid-template-columns:minmax(0,1fr)}#whenTop:has(.chart.folded) #firstCard{contain:none;max-height:560px}#lkOut:has(#citedCard.folded){grid-template-areas:"top top" "stats stats" "arc arc" "flow flow"}#lkOut:has(#flowCard.folded){grid-template-areas:"top top" "stats stats" "arc arc" "cited cited"}}
+@media(min-width:900px){#whenTop:has(.chart.folded,.chart.few){grid-template-areas:"tl" "first";grid-template-columns:minmax(0,1fr)}#whenTop:has(.chart.folded,.chart.few) #firstCard{contain:none;max-height:560px}#lkOut:has(#citedCard.folded,#citedCard.few){grid-template-areas:"top top" "stats stats" "arc arc" "flow flow"}#lkOut:has(#flowCard.folded,#flowCard.few){grid-template-areas:"top top" "stats stats" "arc arc" "cited cited"}}
 .chart.folded>:not(.cardh):not(.tlhead){display:none!important}
 .chart.folded .cardh>:not(h3):not(.cfold),.chart.folded .tlhead>:not(h3):not(.cfold){display:none!important}
 .chart.folded h3{color:var(--mute);margin:0}
@@ -868,8 +869,9 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <div id="narrow" aria-live="polite"></div>
    <div class="npick" id="npick"><label>Corpus <select id="pkC" aria-label="Narrow to a corpus"></select></label><label>Book <select id="pkB" aria-label="Narrow to a book"></select></label><label>Century <select id="pkT" aria-label="Narrow to a century"></select></label></div>
   </div>
-  <nav id="jump" aria-label="Chart sections" hidden><span>Jump to</span><button type="button" data-jump="secWhen">When</button><button type="button" data-jump="secWhere">Where</button><button type="button" data-jump="secWords">Words</button><button type="button" data-jump="secThemes">Themes</button><button type="button" data-jump="lkBox">Citations</button></nav>
+  <nav id="jump" aria-label="Chart sections" hidden><span>Jump to</span><button type="button" data-jump="secWhen">When</button><button type="button" data-jump="secWhere">Where</button><button type="button" data-jump="secWords">Words</button><button type="button" data-jump="secToday">Today</button><button type="button" data-jump="lkBox">Citations</button></nav>
   <div id="hidBar" role="group" aria-label="Hidden charts" hidden></div>
+  <p id="fewBar" hidden></p>
   <div class="chart" id="sbCard" hidden><div class="cardh"><h3 id="sbH">Books that use every word</h3><span class="seg2 sm" role="group" aria-label="Sort books"><button type="button" data-sbs="both">Most of both</button><button type="button" data-sbs="az">A to Z</button></span></div><p class="cnote" id="sbNote"></p><div id="sb"></div></div>
   <div id="charts"><div id="useBox" hidden>
    <section class="psec" id="secWhen" aria-labelledby="secWhenH">
@@ -891,26 +893,26 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="chart" id="dcB"><h3>Where it surfaces, by book</h3><div id="distB"></div></div>
     <div class="chart wide" id="heatCard" hidden><div class="cardh"><h3 id="heatH">Where in the book it appears</h3></div><p class="cnote" id="heatNote"></p><div id="heat"></div></div>
     <div class="chart wide" id="parCard" hidden><div class="cardh"><h3>Torah portions</h3><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-pv2="n">Verses</button><button type="button" data-pv2="r">Per 100 verses</button></span></div><p class="cnote" id="parNote"></p><p class="stinfo" id="parInfo" aria-live="polite"></p><div id="par"></div></div>
-    <div class="chart wide" id="readCard" hidden><div class="cardh"><h3>When you’ll next hear it read</h3><span class="seg2 sm" role="group" aria-label="Readings as followed"><button type="button" data-hil="0">Outside Israel</button><button type="button" data-hil="1">In Israel</button></span></div><p class="cnote" id="readNote"></p><details class="cmore" hidden><summary>About this list</summary><p></p></details><div id="read"></div><p class="cnote" id="readFoot"></p></div>
     <div class="chart wide" id="mapCard"><div class="cardh"><h3>Where it was written</h3></div><div class="erabtns" id="mapEras" role="group" aria-label="Period"></div><p class="cnote" id="mapNote"></p><div class="maprow"><div id="map"></div><aside id="mapInfo" hidden aria-live="polite"></aside></div></div>
     <div class="chart wide" id="setsCard"><div class="cardh"><h3>From corpus to period to place</h3></div><p class="cnote" id="setsNote">Follow a ribbon from left to right: which corpus the results are in, when those books were written, and where. Thicker ribbons carry more results.</p><p class="stinfo" id="setsInfo" aria-live="polite"></p><div id="sets"></div></div>
     </div>
    </section>
    <section class="psec" id="secWords" aria-labelledby="secWordsH">
-    <div class="pshead"><h2 id="secWordsH" tabindex="-1">Words and phrases</h2></div>
+    <div class="pshead"><h2 id="secWordsH" tabindex="-1">Words and themes</h2></div>
     <div class="pgrid">
     <div class="chart" id="phraseCard"><div class="cardh"><h3>Common phrases</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-pv="list">List</button><button type="button" data-pv="cloud">Cloud</button><button type="button" data-pv="3d">3D</button></span></div><p class="cnote" id="phraseNote"></p><div id="phrases"></div></div>
     <div class="chart" id="nearCard"><div class="cardh"><h3>Words nearby</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-nv="list">List</button><button type="button" data-nv="cloud">Cloud</button><button type="button" data-nv="3d">3D</button></span></div><p class="cnote">Words within five of the match, most frequent first. Click one to search for both.</p><div class="subseg rankseg" hidden><span>Rank by</span><span class="seg2 sm" role="group" aria-label="Rank by"><button type="button" data-rk="x">Compared with usual</button><button type="button" data-rk="n">Most frequent</button></span></div><div id="near"></div></div>
     <div class="chart wide" id="clusterCard"><div class="cardh"><h3>Groups of similar passages</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-cv="2d">Flat</button><button type="button" data-cv="3d">3D</button></span><span class="seg2 sm" role="group" aria-label="Color by"><button type="button" data-cc="corpus">By corpus</button><button type="button" data-cc="era">By era</button></span><button type="button" class="lensT" data-lens aria-pressed="true" title="Spread out the dots under the pointer">Magnifier</button></div><p class="cnote" id="clNote"></p><div class="zbar" id="clZ" aria-live="polite"></div><div id="clusters"></div><div class="legend" id="clLegend"></div></div>
     <div class="chart" id="formsCard" hidden><div class="cardh"><h3>Word forms matched</h3></div><p class="cnote">The forms of your word that the search found, and each one’s share of the total.</p><div id="forms"></div></div>
+    <div class="chart" id="themeCard"><div class="cardh"><h3>Themes Sefaria has tagged</h3></div><p class="cnote" id="themeNote"></p><div class="subseg rankseg" hidden><span>Rank by</span><span class="seg2 sm" role="group" aria-label="Rank by"><button type="button" data-rk="x">Compared with usual</button><button type="button" data-rk="n">Most frequent</button></span></div><div id="themes"></div></div>
     <div class="chart wide" id="gemCard"><div class="cardh"><h3>Gematria</h3></div><div class="gtog"><span class="seg2 sm" role="group" aria-label="Counting system"><button type="button" data-gm="standard">Standard</button><button type="button" data-gm="gadol">Gadol</button><button type="button" data-gm="katan">Katan</button></span><span class="seg2 sm" role="group" aria-label="Forms"><button type="button" data-gf="written">As written</button><button type="button" data-gf="noprefix">Without prefixes</button></span><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-gv="list">List</button><button type="button" data-gv="cloud">Cloud</button><button type="button" data-gv="3d">3D</button></span></div><p class="cnote" id="gemNote">Every Hebrew letter stands for a number, and gematria adds them up. These are the words in Sefaria’s library that add up to the same total as yours. <span class="tapw">Click</span> one to search for it.</p><details class="cmore"><summary>About this chart</summary><p><b>Standard</b> counts final letters like regular ones, <b>Gadol</b> gives them 500 to 900, and <b>Katan</b> drops the zeros (ש is 3). <b>Without prefixes</b> folds forms like <bdi>ובשלום</bdi> into <bdi>שלום</bdi> when the shorter word is at least twice as common. Counted from Sefaria’s bulk export with vowels ignored. Left out: single letters, abbreviations and numbers written with ׳ or ״, words seen fewer than three times, and anything past the 300 most used for each value.</p></details><div id="gemAsk"></div><div id="gemVals"></div><div id="gem"></div></div>
     </div>
    </section>
-   <section class="psec" id="secThemes" aria-labelledby="secThemesH">
-    <div class="pshead"><h2 id="secThemesH" tabindex="-1">Themes and teaching</h2></div>
+   <section class="psec" id="secToday" aria-labelledby="secTodayH">
+    <div class="pshead"><h2 id="secTodayH" tabindex="-1">In use today</h2></div>
     <div class="pgrid">
-    <div class="chart" id="themeCard"><div class="cardh"><h3>Themes Sefaria has tagged</h3></div><p class="cnote" id="themeNote"></p><div class="subseg rankseg" hidden><span>Rank by</span><span class="seg2 sm" role="group" aria-label="Rank by"><button type="button" data-rk="x">Compared with usual</button><button type="button" data-rk="n">Most frequent</button></span></div><div id="themes"></div></div>
     <div class="chart" id="taughtCard"><div class="cardh"><h3>Most taught today</h3></div><p class="cnote">How many public source sheets on Sefaria quote each passage, a sign of what teachers use now. <span class="tapw">Click</span> one to open it.</p><details class="cmore"><summary>About this chart</summary><p>Counts sheets for the passages Sefaria ranks as most popular. Counts are kept in this browser for up to 30 days.</p></details><div id="taught"></div></div>
+    <div class="chart wide" id="readCard" hidden><div class="cardh"><h3>When you’ll next hear it read</h3><span class="seg2 sm" role="group" aria-label="Readings as followed"><button type="button" data-hil="0">Outside Israel</button><button type="button" data-hil="1">In Israel</button></span></div><p class="cnote" id="readNote"></p><details class="cmore" hidden><summary>About this list</summary><p></p></details><div id="read"></div><p class="cnote" id="readFoot"></p></div>
     <div class="chart wide" id="askCard"><div class="cardh"><h3>People are asking about this</h3></div><p class="cnote" id="askNote"></p><details class="cmore" hidden><summary>About this list</summary><p></p></details><div id="ask"></div><p class="cnote" id="askFoot"></p></div>
     </div>
    </section>
@@ -1122,7 +1124,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <h3 id="support" tabindex="-1">Support this project</h3>
   <p>You can support Mareh Makom by <a href="#feedback" data-about="feedback">telling us what you think</a>, sharing it with others, or contributing financially. Contributions are greatly appreciated, and all money is used directly to support the technology needed to maintain and build this site. <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="about">Share or contribute</a>.</p>
   <h3>Your privacy</h3>
-  <p>Searches go straight from your browser to Sefaria. When you scroll to “People are asking about this”, the search word also goes to Stack Exchange, which runs Mi Yodeya, to find questions about it. The list of upcoming synagogue readings comes from Hebcal, which isn’t sent your search. You can switch either off under Data sources. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
+  <p>Searches go straight from your browser to Sefaria. When you scroll to “People are asking about this”, the search word also goes to Stack Exchange, which runs Mi Yodeya, to find questions about it. The calendar of synagogue readings is Hebcal’s, saved on this site, so Hebcal isn’t sent your search. You can switch either off under Data sources. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
   <h2 class="sec" id="numbers" tabindex="-1">What the numbers mean</h2>
   <p class="muted small">How the site counts, samples and dates what it finds, so you can rely on the results and cite them.</p>
   <h3>What one result is</h3>
@@ -2174,7 +2176,7 @@ function drawGem(){
  if(!LZ.seen.has('gemCard')){GEM.wait=true;GEM.tok++;load('#gem','Loading the word list…');return}GEM.wait=false;
  const tok=++GEM.tok,head=`<h4 class="uh">${one?'Words':'Single words'} worth ${v.toLocaleString()} (${GSYS[m]}, ${GFORM[f].toLowerCase()})${GEM.v!=='list'?', larger when used more':', most used first'}</h4>`;
  load('#gem','Loading the word list…');
- gemList(m,f,v).then(arr=>{if(tok!==GEM.tok)return;GEM.cur={m,f,v,arr};
+ gemList(m,f,v).then(arr=>{if(tok!==GEM.tok)return;GEM.cur={m,f,v,arr};queueHid();
   if(!arr.length){$('#gem').innerHTML=head+`<p class="muted small">No word in the library adds up to ${v.toLocaleString()}, among words used at least three times.</p>`;return}
   const pos=one?arr.findIndex(x=>x[0]===one):-1,mx=arr[0][1];
   const where=one?`<p class="small muted" style="margin:2px 0 6px">${pos>=0?`Your search, <span dir="rtl">${esc(one)}</span>, is number ${pos+1} of ${arr.length}${arr.length>=300?' listed':''}.`:`Your search, <span dir="rtl">${esc(one)}</span>, isn't among the ${arr.length} listed${f==='noprefix'?', perhaps because its prefixes were folded into a shorter word':''}.`}</p>`:'';
@@ -2382,10 +2384,11 @@ function renderUse(){
  soDraw();syncTg();document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===U.st));document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));
  drawStream();drawFirst();drawBooks();drawMap();drawSets();drawPar();drawWords();drawGem();drawThemes();drawTaught();drawAsk();drawRead();drawClusters();drawHeat();
  document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===(U.cc||'corpus')));
- drawFR();
+ drawFR();queueHid();
 }
 /* ---------- upcoming readings: Hebcal's calendar of what is read in synagogue, matched to the Bible verses a search finds ----------
-   Asked straight from the browser, in three requests that cover a year, and kept in this browser for a week. The search word is never sent. */
+   The calendar is saved in data/readings.json (built from Hebcal, both customs, several years ahead). When that file no longer covers a full year,
+   Hebcal is asked straight from the browser, in three requests, and its answer kept for a week. The search word is never sent. */
 const HEBC={},HEB_API='https://www.hebcal.com/leyning',HEB_SETS=['Tanakh/Torah','Tanakh/Prophets','Tanakh/Writings'],HEB_MAX=1500;
 const readOn=()=>srcOn('heb')&&HEB_SETS.some(p=>bibN(p));
 const bibN=p=>S.buckets.filter(b=>b.key.startsWith(p+'/')).reduce((a,b)=>a+b.doc_count,0);
@@ -2395,8 +2398,11 @@ const cvNum=s=>{const[c,v]=String(s).split(':').map(Number);return c*1000+(v||0)
 /* one reading: [date, Hebrew date, name, Hebrew name, [[part, book, first verse, last verse], …]] */
 function hebRow(i){const out=[];[['fullkriyah','Torah reading'],['haft','Haftarah'],['megillah','Megillah']].forEach(([k,lab])=>{const v=i[k];if(!v)return;(k==='haft'?[].concat(v):Object.values(v)).forEach(p=>{if(p&&p.k&&p.b&&p.e)out.push([lab,p.k,cvNum(p.b),cvNum(p.e)])})});
  return out.length?[i.date,i.hdate||'',(i.name&&i.name.en)||'',(i.name&&i.name.he)||'',out]:null}
+let hebP=null;
+const hebFile=()=>hebP||(hebP=fetch('data/readings.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(()=>{hebP=null;return null}));
 async function hebLoad(il){
- const k=il?'il':'d',c=HEBC[k]||store.get('heb.'+k,null);if(c&&c.rows&&c.d<=isoDay(0)&&c.d>=isoDay(-7))return HEBC[k]=c;
+ const k=il?'il':'d',sv=await hebFile();if(sv&&sv[k]&&sv.from<=isoDay(0)&&sv.to>=isoDay(365))return HEBC[k]={d:isoDay(0),rows:sv[k]};
+ const c=HEBC[k]||store.get('heb.'+k,null);if(c&&c.rows&&c.d<=isoDay(0)&&c.d>=isoDay(-7))return HEBC[k]=c;
  const get=async(a,b)=>{const ac=typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),15000):0;
   try{const r=await fetch(HEB_API+'?'+new URLSearchParams({cfg:'json',start:isoDay(a),end:isoDay(b),triennial:'off',i:il?'on':'off'}),ac?{signal:ac.signal}:{});if(!r.ok)throw new Error('HTTP '+r.status);return(await r.json()).items||[]}finally{clearTimeout(tm)}};
  const L=(await Promise.all([get(0,179),get(180,359),get(360,373)])).flat().filter(i=>i.type!=='weekday').map(hebRow).filter(Boolean);
@@ -2428,7 +2434,7 @@ function drawRead(){
  U.readL=[];
  $(box).innerHTML=cap('read',R.rows.map(x=>`<div class="rdq"><time datetime="${esc(x.d)}"><b>${esc(readDay(x.d,{month:'short',day:'numeric'}))}</b>${esc(readDay(x.d,{year:'numeric'}))}</time><div><b>${esc(x.n)} · <bdi>${esc(x.he)}</bdi></b><small>${[...x.by].map(([lab,rs])=>esc(lab)+': '+rs.slice(0,4).map(r=>`<button type="button" class="rdv" data-rdv="${U.readL.push(r)-1}">${esc(r.ref)}</button>`).join(', ')+(rs.length>4?` and ${rs.length-4} more`:'')).join('<br>')}</small></div></div>`))}
 document.addEventListener('click',e=>{const v=e.target.closest('[data-rdv]');if(v){const r=(U.readL||[])[+v.dataset.rdv];if(r)openRef(r);return}
- const b=e.target.closest('[data-hil]');if(!b)return;const il=b.dataset.hil==='1';if(il===readIl())return;store.set('hebIl',il);drawRead();if(!U.read)return;const tok=U.tok;
+ const b=e.target.closest('[data-hil]');if(!b)return;const il=b.dataset.hil==='1';if(il===readIl())return;FEWX.add('readCard');store.set('hebIl',il);drawRead();if(!U.read)return;const tok=U.tok;
  hebLoad(il).then(()=>{if(tok===U.tok)drawRead()}).catch(x=>{if(tok===U.tok&&il===readIl()){U.err.read=readErr(x);drawRead()}})});
 const readErr=()=>'Couldn’t match the synagogue readings just now.';
 /* ---------- modern Hebrew band: Project Ben-Yehuda ----------
@@ -2496,8 +2502,8 @@ async function askTerms(){
  const J=RK.t||await fetch('data/topics.json').then(r=>r.ok?r.json():null).catch(()=>null),names=[],sounds=[],alts=[];
  for(const w of ws){const k=norm(w);
   if(J)Object.values(J.t).forEach(([en,he])=>{if(!he||norm(he.replace(/\(.*?\)/g,''))!==k)return;en=en.normalize('NFD').replace(/[\u0300-\u036f]/g,'');const m=en.match(/^(.*?)\s*\((.*?)\)\s*$/);/* Hesed (Kabbalah) says which one is meant; Repentance (Teshuvah) gives two names */if(m&&!/\(/.test(he))names.push(m[2],m[1]);else names.push(m?m[1]:en)});
-  if(!/\s/.test(w)&&!exLive()){const s=await askVowels(w);if(s){sounds.push(s);if(askAlt(s))alts.push(askAlt(s))}}}
- const near=n=>sounds.some(s=>askBones(s)===askBones(n))||(!sounds.length&&names.length===1&&exLive());
+  if(!/\s/.test(w)){const s=await askVowels(w);if(s){sounds.push(s);if(askAlt(s))alts.push(askAlt(s))}}}
+ const near=n=>sounds.some(s=>askBones(s)===askBones(n));
  sounds.forEach(t=>add(t));names.filter(near).forEach(t=>add(t));alts.forEach(t=>add(t));names.filter(n=>!near(n)).forEach(t=>add(t,1));
  return out}
 const ASKC=store.get('askC',{})||{};
@@ -2522,6 +2528,7 @@ const askOn=()=>srcOn('my')&&!!nmLang();
 /* one failed lookup doesn't lose the others; the card reports an error only when none answered */
 async function loadAsk(live){
  if(!srcOn('my'))return null;if(!askOn())return{terms:[],used:[],rows:[]};
+ if(exLive()&&EX.on.ask)return structuredClone(EX.on.ask);
  const seen=new Map(),used=[],asked=[];let err=null,got=0;
  for(const x of await askTerms()){if(!live()||!srcOn('my'))return null;if(asked.length>=ASK_MAX||x.tr&&seen.size>=7)break;asked.push(x);try{const L=await askGet(x.t);got++;const n=seen.size;L.forEach(q=>{if(!seen.has(q.id))seen.set(q.id,{...q,tr:x.tr})});if(seen.size>n)used.push(x)}catch(e){err=e}}
  if(!got&&err)throw err;
@@ -2536,7 +2543,7 @@ function drawAsk(){
  F.innerHTML=`From <a href="${ASK_SITE}" target="_blank" rel="noopener">Mi Yodeya</a>, part of the Stack Exchange network, where anyone can ask or answer. Questions belong to their authors, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>. <a href="${esc(askSee(best))}" target="_blank" rel="noopener">Search there for “<bdi>${esc(best)}</bdi>”</a>`;
  if(!A.rows.length){$(box).innerHTML=`<p class="muted small">No question on Mi Yodeya has ${esc(say2(A.terms))} in its title.</p>`;return}
  say('#askNote',(own.length?`Real questions with ${say2(own)} in the title, highest-voted first.${tr.length?` Below them are questions with a translation, ${say2(tr)}.`:''}`:`Real questions with a translation, ${say2(tr)}, in the title, highest-voted first.`)+` ${tapW()} one to read the answers.`,
-  (HEB.test(S.q)?'Most people on Mi Yodeya write in English, so a Hebrew word is also looked up by its sound in English letters, worked out from Sefaria’s dictionaries, and by its English name. A translation is used only when the word itself finds fewer than seven questions. ':'')+'Up to 21 questions are listed. Closed questions and Purim jokes are left out. Answers are kept in this browser for a week.');
+  (HEB.test(S.q)?'Most people on Mi Yodeya write in English, so a Hebrew word is also looked up by its sound in English letters, worked out from Sefaria’s dictionaries, and by its English name. A translation is used only when the word itself finds fewer than seven questions. ':'')+'Up to 21 questions are listed. Closed questions and Purim jokes are left out. '+(exLive()&&EX.on.ask?`This saved example lists the questions as they were on ${new Date(EX.on.ask.at+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.`:'Answers are kept in this browser for a week.'));
  $(box).innerHTML=cap('ask',A.rows.map(x=>`<div class="askq"><a href="${esc(x.u)}" target="_blank" rel="noopener" dir="auto">${esc(x.t)}</a><small>Asked by ${x.bu?`<a href="${esc(x.bu)}" target="_blank" rel="noopener"><bdi>${esc(x.by)}</bdi></a>`:`<bdi>${esc(x.by)}</bdi>`}, ${x.y} · ${x.a?x.a+(x.a===1?' answer':' answers'):'no answers yet'} · ${x.s.toLocaleString()} ${Math.abs(x.s)===1?'vote':'votes'}</small></div>`));
 }
 /* themes, taught today, usage clusters, chapter heat strip */
@@ -2831,13 +2838,13 @@ async function loadMs(r){
 
 const uErr=k=>`<p class="muted small">${esc(U.err[k])} <button type="button" class="nclear" data-retry="${k}">Try again</button></p>`;
 const USTEPS={read:[loadRead,v=>{U.read=v},()=>drawRead()],par:[loadPar,v=>{U.par=v},()=>drawPar()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v;U.clZ=null;U.clZs=[]},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],ask:[loadAsk,v=>{U.ask=v},()=>drawAsk()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
-async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=k==='ask'?askErr(e):k==='read'?readErr(e):netErr(e)}if(live())draw();drawFR();soDraw()}
+async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=k==='ask'?askErr(e):k==='read'?readErr(e):netErr(e)}if(live())draw();drawFR();soDraw();queueHid()}
 async function runUse(){
  if(!S.vis||!S.q||S.err||!S.total){renderUse();return}
  const key=useKey();if(U.key===key){renderUse();return}
- U.key=key;U.allB={booksCard:false,mapCard:false};U.booksFull=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.clusters=null;U.clZ=null;U.clZs=[];U.heat=null;U.par=null;U.parSel=-1;U.err={};
+ U.key=key;FEWX.clear();U.allB={booksCard:false,mapCard:false};U.booksFull=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.clusters=null;U.clZ=null;U.clZs=[];U.heat=null;U.par=null;U.parSel=-1;U.err={};
  LZ.seen.clear();renderUse();lzWatch();
- if(exLive())Object.keys(LAZY).forEach(id=>{if(id!=='askCard'&&id!=='readCard')lzSee(id)});
+ if(exLive())Object.keys(LAZY).forEach(lzSee);
 }
 /* ---------- run a card on every result ---------- */
 /* book dates and places come from a catalog built from Sefaria's export (data/catalog.json), so no lookups are needed */
@@ -3789,14 +3796,44 @@ function addFolds(){foldCards().forEach(card=>{if(card.querySelector('.cfold'))r
  h.insertAdjacentHTML('beforeend',`<button type="button" class="cfold" data-fold="${card.id}"></button>`);syncFold(card)})}
 function syncFold(card){queueHid();const f=FOLD.has(card.id),b=card.querySelector('.cfold');card.classList.toggle('folded',f);if(b){b.textContent=f?'Show':'Hide';b.setAttribute('aria-expanded',String(!f));const t=(card.querySelector('h3')||{}).textContent||'this chart';b.setAttribute('aria-label',(f?'Show ':'Hide ')+t)}}
 /* hidden charts leave the page and wait in a strip at the top; the grid closes up around them */
+/* A chart with nothing useful to show leaves the page by itself, and a small line names it. Each entry: [fewest worth showing, how many there are].
+   null means not known (still loading, failed, or only a sample was read), and the chart stays: a chart that failed to load must say so. Add a line here for every new card. */
+const fewDone=(k,v)=>U.err[k]||!v?null:v,fewAll=()=>frFull()||!!S.collected||S.hits<=1000;
+const ENOUGH={
+ tlBox:[2,()=>S.cent!==null||!S.tl||S.tlBusy||(S.tlNeed||[]).length?null:new Set(S.years.map(b=>centKey(validYear(b.key))).filter(k=>k!=='u')).size+(byRows()||[]).length],
+ firstCard:[2,()=>fewDone('groups',U.groups)&&U.groups.filter(g=>g.first).length],
+ streamCard:[2,()=>{const G=fewDone('groups',U.groups);if(!G)return null;const c=new Set();let n=0;G.forEach(g=>{let has=0;g.years.forEach(b=>{const k=centKey(validYear(b.key));if(k!=='u'){c.add(k);has=1}});n+=has});return Math.min(n,c.size)}],
+ booksCard:[3,()=>U.err.books||booksWait('booksCard')?null:bookItems().items.length],
+ tmBox:[2,()=>S.buckets.length||null],
+ heatCard:[2,()=>{const h=fewDone('heat',U.heat);return h&&(h.none?0:h.cnt.filter(n=>n).length)}],
+ parCard:[3,()=>{const p=fewDone('par',U.par);return p&&!p.none?p.cnt.filter(n=>n).length:null}],
+ mapCard:[2,()=>U.err.books||booksWait('mapCard')?null:new Set(cardBooks('mapCard').map(b=>(U.binfo[b.key.split('/').pop()]||{}).p).filter(p=>p&&geocode(p))).size],
+ setsCard:[2,()=>CAT.b&&S.buckets.length?new Set(S.buckets.map(b=>b.key.split('/')[0])).size:null],
+ phraseCard:[3,()=>fewAll()&&fewDone('sample',U.an)?[...U.an.phr.values()].filter(n=>n>1).length:null],
+ nearCard:[3,()=>fewAll()&&fewDone('sample',U.an)?[...U.an.near.values()].filter(n=>n>1).length:null],
+ clusterCard:[1,()=>fewAll()&&!U.err.sample&&fewDone('clusters',U.clusters)?(U.clusters.few?0:1):null],
+ themeCard:[3,()=>fewAll()&&!U.err.sample&&fewDone('themes',U.themes)?U.themes.top.length:null],
+ gemCard:[2,()=>GEM.cur?GEM.cur.arr.length:null],
+ taughtCard:[3,()=>fewDone('taught',U.taught)&&U.taught.length],
+ readCard:[3,()=>{const R=U.err.read?null:readList();return R&&R.rows.length}],
+ askCard:[1,()=>fewDone('ask',U.ask)&&U.ask.rows.length]};
+const FEWX=new Set(),FEW=new Set();/* FEWX: shown anyway, at the visitor's request, until the next search */
+function fewCheck(id){const e=ENOUGH[id];if(!e||FEWX.has(id)||!S.vis||!S.q||!S.total||S.err)return false;try{const n=e[1]();return n!==null&&n<e[0]}catch(x){return false}}
 let hidQ=0;function queueHid(){if(!hidQ)hidQ=requestAnimationFrame(()=>{hidQ=0;syncHid()})}
 function cardOut(el){return!el||el.hidden||!!(el.parentElement&&el.parentElement.closest('[hidden]'))}
-function syncHid(){const bar=$('#hidBar');if(!bar)return;
+function syncHid(){const bar=$('#hidBar');if(!bar)return;const all=foldCards();
+ all.forEach(c=>{const x=!c.hidden&&!FOLD.has(c.id)&&fewCheck(c.id);if(x)FEW.add(c.id);else FEW.delete(c.id);c.classList.toggle('few',x)});
  for(const g of document.querySelectorAll('.pgrid')){let run=[];const end=()=>{if(run.length%2)run[run.length-1].classList.add('solo');run=[]};
-  [...g.children].forEach(c=>{c.classList.remove('solo');if(c.hidden||FOLD.has(c.id))return;if(c.classList.contains('wide'))end();else run.push(c)});end()}
+  [...g.children].forEach(c=>{c.classList.remove('solo');if(c.hidden||FOLD.has(c.id)||FEW.has(c.id))return;if(c.classList.contains('wide'))end();else run.push(c)});end()}
  const list=S.vis&&S.q?foldCards().filter(c=>FOLD.has(c.id)&&!cardOut(c)):[];
  const html=list.length?`<b>Hidden charts</b>${list.map(c=>`<button type="button" class="hchip" data-unhide="${c.id}" aria-label="Show ${esc((c.querySelector('h3')||{}).textContent||'chart')}">${esc((c.querySelector('h3')||{}).textContent||'Chart')}</button>`).join('')}${list.length>1?'<button type="button" class="hall" data-unhide="*">Show all</button>':''}`:'';
- if(bar.innerHTML!==html)bar.innerHTML=html;if(bar.hidden!==!list.length)bar.hidden=!list.length}
+ if(bar.innerHTML!==html)bar.innerHTML=html;if(bar.hidden!==!list.length)bar.hidden=!list.length;
+ const few=S.vis&&S.q?all.filter(c=>FEW.has(c.id)&&!cardOut(c)):[],fb=$('#fewBar'),fh=few.length?`Left out, with too little to show for this search: ${few.map(c=>`<button type="button" data-few="${c.id}" aria-label="Show ${esc(c.querySelector('h3').textContent)} anyway">${esc(c.querySelector('h3').textContent)}</button>`).join(', ')}. ${tapW()} one to see it anyway.`:'';
+ if(fb.innerHTML!==fh)fb.innerHTML=fh;if(fb.hidden!==!few.length)fb.hidden=!few.length;
+ /* a section with no charts left goes too, with its place in the jump menu */
+ document.querySelectorAll('#useBox .psec').forEach(x=>{const none=![...x.querySelectorAll('.chart[id]')].some(c=>!c.hidden&&!FOLD.has(c.id)&&!FEW.has(c.id));x.classList.toggle('none',none);const j=document.querySelector(`#jump [data-jump="${x.id}"]`);if(j&&j.hidden!==none)j.hidden=none})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-few]');if(!b)return;const id=b.dataset.few,card=$('#'+id);FEWX.add(id);syncHid();afterUnfold();track('chart-few',{chart:TR_CARDS[id]||id});
+ requestAnimationFrame(()=>{card.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});const f=card.querySelector('.cfold');if(f)f.focus({preventScroll:true})})});
 function unfold(id){FOLD.delete(id);store.set('fold',[...FOLD]);const card=$('#'+id);if(card)syncFold(card);lzSee(id);return card}
 function afterUnfold(){if(S.vis&&!$('#useBox').hidden){drawTreemap();renderUse()}if(C.view&&!$('#lkOut').hidden){C.drawn='';drawConn()}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-unhide]');if(!b)return;const id=b.dataset.unhide;
@@ -3822,7 +3859,7 @@ document.addEventListener('click',e=>{const j=e.target.closest('[data-jump]');
  if(j){const id=j.dataset.jump;const s=$('#'+id);s.scrollIntoView({block:'start',behavior:soMove()});soHold(s);const t=$('#'+id+'H');if(t)t.focus({preventScroll:true});track('jump',{to:id});return}});
 /* mark the section on screen */
 let spyQ=0;function soSpy(){if(spyQ)return;spyQ=requestAnimationFrame(()=>{spyQ=0;const nav=$('#jump');if(nav.hidden)return;let cur='';const end=innerHeight+scrollY>=document.documentElement.scrollHeight-4;
- nav.querySelectorAll('button').forEach(b=>{const s=$('#'+b.dataset.jump);if(s&&!s.hidden&&(s.getBoundingClientRect().top<innerHeight*.35||end&&s.getBoundingClientRect().top<innerHeight))cur=b.dataset.jump});
+ nav.querySelectorAll('button').forEach(b=>{const s=$('#'+b.dataset.jump);if(s&&!s.hidden&&!b.hidden&&(s.getBoundingClientRect().top<innerHeight*.35||end&&s.getBoundingClientRect().top<innerHeight))cur=b.dataset.jump});
  nav.querySelectorAll('button').forEach(b=>{if(b.dataset.jump===cur)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})})}
 addEventListener('scroll',soSpy,{passive:true});
 /* ---- Compare tab: two words side by side ----
