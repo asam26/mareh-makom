@@ -2402,9 +2402,9 @@ function renderUse(){
    Asked straight from the browser through the Stack Exchange API, which allows only so many requests a day,
    so answers are kept in this browser for a week and each search uses at most ASK_MAX requests. The site is in English, so a Hebrew word is
    looked up under the English name Sefaria's topics give it and under its sound in English letters, worked out from the vowels in Sefaria's dictionaries. */
-/* the site's Stack Exchange API key goes between these quotes. Empty, the card still works, with 300 lookups a day for each internet connection instead of 10,000.
-   Stack Exchange doesn't treat the key as secret; if it ever refuses it, the card carries on without. */
-const ASK_KEY='';
+/* the site's Stack Exchange API key: read-only, for public content, so it can sit in page code. It allows 10,000 lookups a day for each internet connection instead of 300.
+   Left empty, or if Stack Exchange ever refuses it, the card carries on without. Sent in the address, not a header, which would cost browsers an extra request. */
+const ASK_KEY='rl_hA1ZEFP7hTtamMygq7qnTdSkL';
 const ASK_API='https://api.stackexchange.com/2.3/',ASK_SITE='https://judaism.stackexchange.com/',ASK_MAX=4,ASK_TTL=7*864e5,ASK={off:0,noKey:false};
 const HEV={'\u05b0':'e','\u05b1':'e','\u05b2':'a','\u05b3':'o','\u05b4':'i','\u05b5':'e','\u05b6':'e','\u05b7':'a','\u05b8':'a','\u05b9':'o','\u05ba':'o','\u05bb':'u','\u05c7':'o'};
 const HEC={'א':'','ב':'v','ג':'g','ד':'d','ה':'h','ו':'v','ז':'z','ח':'ch','ט':'t','י':'y','כ':'ch','ך':'ch','ל':'l','מ':'m','ם':'m','נ':'n','ן':'n','ס':'s','ע':'','פ':'f','ף':'f','צ':'tz','ץ':'tz','ק':'k','ר':'r','ש':'sh','ת':'t'};
@@ -2453,7 +2453,7 @@ async function askGet(t){const keyed=!!ASK_KEY&&!ASK.noKey;
  const k=t.toLowerCase(),c=ASKC[k];if(c&&Date.now()-c[0]<ASK_TTL)return c[1];
  if(Date.now()<ASK.off)throw new Error('ASKBUSY');
  const ac=typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),15000):0;let j;
- try{const r=await fetch(ASK_API+'search/advanced?'+new URLSearchParams({site:'judaism',order:'desc',sort:'votes',pagesize:'21',closed:'false',nottagged:'purim-torah-in-jest',title:t}),Object.assign(keyed?{headers:{Authorization:'Bearer '+ASK_KEY}}:{},ac?{signal:ac.signal}:{}));j=await r.json()}
+ try{const r=await fetch(ASK_API+'search/advanced?'+new URLSearchParams({site:'judaism',order:'desc',sort:'votes',pagesize:'21',closed:'false',nottagged:'purim-torah-in-jest',title:t,...(keyed?{key:ASK_KEY}:{})}),ac?{signal:ac.signal}:{});j=await r.json()}
  finally{clearTimeout(tm)}
  if(j.backoff)ASK.off=Date.now()+j.backoff*1000;
  if(j.error_id&&j.error_id!==502&&keyed){ASK.noKey=true;return askGet(t)}
