@@ -414,6 +414,7 @@ main.wrap{padding-block:22px 48px}
 .tc i.thin{background:repeating-linear-gradient(45deg,var(--line) 0 2px,transparent 2px 6px);border:1px solid var(--line);border-bottom:0}
 .subseg{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mute);margin:0 0 6px}
 .subseg[hidden]{display:none}
+#cntSeg{margin:0}#countNote:empty{display:none}@media(max-width:700px){#cntSeg{flex-basis:100%}.over .howlink{margin-left:0}}
 .tc:not(.zero):hover i,.tc.on i{background:var(--acc)}
 .tlax{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);margin-top:4px}
 .und{align-self:flex-start;border:0;background:none;padding:4px 0 0;font-size:12.5px;color:var(--mute);text-decoration:underline;min-height:26px}
@@ -850,7 +851,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     </div>
    </div>
   </div>
-  <div class="over"><div id="count"></div><div class="cmpline" id="cmpTot" hidden></div><div class="muted small" id="countNote"></div><a href="#numbers" data-about="numbers" class="howlink" id="howLink" hidden>How these numbers work</a></div>
+  <div class="over"><div id="count"></div><div class="cmpline" id="cmpTot" hidden></div><div class="subseg" id="cntSeg" hidden><span>Count</span><span class="seg2 sm" role="group" aria-label="How to count results"><button type="button" data-cnt="once">Each passage once</button><button type="button" data-cnt="all">Every edition</button></span><span id="cntNote"></span></div><div class="muted small" id="countNote"></div><a href="#numbers" data-about="numbers" class="howlink" id="howLink" hidden>How these numbers work</a></div>
   <div id="errBox" class="errbox" role="alert" hidden></div>
   <div id="narrowBox" hidden>
    <div class="nhead"><b id="nT">Narrow these results</b><span class="muted small" id="nH"></span></div>
@@ -1117,7 +1118,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <h2 class="sec" id="numbers" tabindex="-1">What the numbers mean</h2>
   <p class="muted small">How the site counts, samples and dates what it finds, so you can rely on the results and cite them.</p>
   <h3>What one result is</h3>
-  <p>A result is one passage in one version of a text: a verse, a mishnah, a single comment or a few lines of Talmud. When Sefaria has a passage in two editions, it counts twice. The passage list merges editions, so it can show fewer passages than the count.</p>
+  <p>A result is one passage: a verse, a mishnah, a single comment or a few lines of Talmud. It counts once, however many editions of it Sefaria has, and so do the corpus, book, century and era charts. Sefaria’s own totals count every edition, which makes texts with many editions, such as Tanakh and Talmud, look bigger. The <b>Count</b> switch under the total shows those instead. For a few very common words, marked “about”, the count is an estimate based on how many editions each book usually has.</p>
   <h3>The counts are exact</h3>
   <p>Every count comes from Sefaria’s own search, not an estimate. Sefaria hands over at most 10,000 results per search, so for bigger searches Mareh Makom adds up Sefaria’s count for each book to get the full total, and <b>Collect every result</b> gathers them corpus by corpus.</p>
   <h3>OR and NOT</h3>
@@ -1129,7 +1130,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <h3>Which charts use a sample</h3>
   <p>The count, the corpus and book charts and the century timeline always cover every result. Cards that read the passages themselves (common phrases, nearby words, word forms, the chapter strip and groups of similar passages) read a random sample of up to 900 passages, unless you choose <b>Run on all results</b>. Each card says which it used.</p>
   <h3>Compared with other words</h3>
-  <p>For Hebrew and English, some cards say how a word compares with others. <b>More common than</b> uses words picked at random from those in at least 20 passages, each searched the same way as yours. The <b>corpus, century and connections</b> comparisons use words about as common as yours, because common words spread out and connect more just by turning up more. Texts with several editions count more than once for your word and for the words it’s compared with, so neither side gets an advantage. These comparisons are left out when a search is narrowed or combines words, since they wouldn’t be fair.</p>
+  <p>For Hebrew and English, some cards say how a word compares with others. <b>More common than</b> uses words picked at random from those in at least 20 passages, each searched the same way as yours. The <b>corpus, century and connections</b> comparisons use words about as common as yours, because common words spread out and connect more just by turning up more. The other words are counted the same way as yours, with either setting of the Count switch. These comparisons are left out when a search is narrowed or combines words, since they wouldn’t be fair.</p>
   <p><b>Words nearby</b> and <b>themes</b> can be ranked by their usual rate in the whole library: 20× means a word or topic turns up 20 times more often here than usual.</p>
   <h3>Dates and places belong to books</h3>
   <p>A passage is dated by its book’s date of composition in Sefaria’s catalog, not by the passage itself. A commentary gets its own author’s date, not the date of the text it explains. Books with no date show as Undated and drop out when you pick a century. Books with no place drop out of the map.</p>
@@ -1137,7 +1138,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <p>Sefaria keeps adding texts and correcting its catalog, so the same search can give different numbers a few months later. Always note the date you searched.</p>
   <h3>How to cite a result</h3>
   <p><b>Method note</b>, next to Export, writes a ready paragraph with the search, its settings, the count, the date and a link that runs the search again. Chart downloads carry a shorter version underneath. It begins like this:</p>
-  <blockquote>Sources were located with Mareh Makom (https://marehmakom.org/), which queries the Sefaria library through its public API, on 16 December 2026. The search for “<bdi class="he" lang="he">חסד</bdi>” ran across the whole Sefaria library … It returned 2,471 results across all text versions … Search link: https://marehmakom.org/#q=…</blockquote>
+  <blockquote>Sources were located with Mareh Makom (https://marehmakom.org/), which queries the Sefaria library through its public API, on 16 December 2026. The search for “<bdi class="he" lang="he">חסד</bdi>” ran across the whole Sefaria library … It found 2,315 passages, counting each once (2,471 results across all text versions) … Search link: https://marehmakom.org/#q=…</blockquote>
   <h2 class="sec" id="feedback" tabindex="-1">Tell us what you think</h2>
   <p>Mareh Makom is in beta, and your feedback decides what comes next.</p>
   <div id="fbAbout"></div>
@@ -1279,19 +1280,20 @@ function comboCount(b){
  const P=b.combo,k=JSON.stringify([P.kind,P.terms,b.field,b.filters]);if(CB.c[k])return CB.c[k];
  const sets=P.kind==='or'?subsets(P.terms):[[P.terms[0]],P.terms.slice(0,2)];
  const sign=ws=>P.kind==='or'?(ws.length%2?1:-1):(ws.length===1?1:-1);
- const p=Promise.all(sets.map(ws=>api('/api/search-wrapper',{...subBody(b,ws),start:0,size:0,aggs:['path','comp_date'],source_proj:['ref']}))).then(ds=>{
-  const path=new Map(),years=new Map();let total=0;const parts=[];
-  ds.forEach((d,i)=>{const sg=sign(sets[i]),n=swTotal(d);total+=sg*n;parts.push({w:sets[i],n});const ag=d.aggregations||{};
+ const p=Promise.all(sets.map(ws=>swOnce({...subBody(b,ws),start:0,size:0,aggs:['path','comp_date'],source_proj:['ref']}))).then(ds=>{
+  const path=new Map(),years=new Map(),op=new Map(),oy=new Map(),all=ds.every(d=>d.once),add=(m,l,sg)=>l.forEach(x=>m.set(x.key,(m.get(x.key)||0)+sg*x.doc_count));let total=0,on=0;const parts=[];
+  ds.forEach((d,i)=>{const sg=sign(sets[i]),n=swTotal(d);total+=sg*n;parts.push({w:sets[i],h:n,o:all?d.once.n:n});if(all){on+=sg*d.once.n;add(op,d.once.path,sg);add(oy,d.once.years,sg)}const ag=d.aggregations||{};
    ((ag.path&&ag.path.buckets)||[]).forEach(x=>path.set(x.key,(path.get(x.key)||0)+sg*x.doc_count));
    ((ag.comp_date&&ag.comp_date.buckets)||[]).forEach(x=>years.set(x.key,(years.get(x.key)||0)+sg*x.doc_count))});
   const bk=m=>[...m].filter(x=>x[1]>0).map(([key,doc_count])=>({key,doc_count}));
-  return{total:Math.max(0,total),parts,aggs:{path:{buckets:bk(path).sort((a,b)=>b.doc_count-a.doc_count)},comp_date:{buckets:bk(years).sort((a,b)=>a.key-b.key)}}}});
+  const bp=m=>bk(m).sort((a,b)=>b.doc_count-a.doc_count),by=m=>bk(m).sort((a,b)=>a.key-b.key);
+  return{total:Math.max(0,total),parts,once:all?{n:Math.max(0,on),est:ds.some(d=>d.once.est),path:bp(op),years:by(oy)}:null,aggs:{path:{buckets:bp(path)},comp_date:{buckets:by(years)}}}});
  CB.c[k]=p;p.catch(()=>{if(CB.c[k]===p)delete CB.c[k]});return p}
 /* NOT: the passages that have both words, to leave out of lists (up to Sefaria's 10,000) */
 function comboExcl(b){
  const P=b.combo,k=JSON.stringify([P.terms,b.field,S.filters]);if(CB.x[k])return CB.x[k];
  const base={...b,filters:S.filters,filter_fields:S.filters.map(()=>'path')};
- const p=(async()=>{const c=await comboCount(base),both=(c.parts.find(x=>x.w.length===2)||{n:0}).n,lim=Math.min(both,MAXR),ids=new Set();let i=0;
+ const p=(async()=>{const c=await comboCount(base),both=(c.parts.find(x=>x.w.length===2)||{h:0}).h,lim=Math.min(both,MAXR),ids=new Set();let i=0;
   const sb={...subBody(base,P.terms.slice(0,2)),size:CPAGE,aggs:[],source_proj:['ref'],sort_method:'sort',sort_fields:['order'],sort_reverse:false};
   const starts=[];for(let s=0;s<lim;s+=CPAGE)starts.push(s);
   const w=async()=>{while(i<starts.length){const st=starts[i++];const d=await api('/api/search-wrapper',{...sb,start:st,size:Math.min(CPAGE,lim-st)});((d.hits&&d.hits.hits)||[]).forEach(x=>ids.add(x._id))}};
@@ -1316,23 +1318,46 @@ async function comboRows(b){
    const h=best.buf.shift();if(st.seen.has(h._id))continue;st.seen.add(h._id);if(ex&&ex.ids.has(h._id))continue;st.out.push(h)}}finally{st.busy=null}})();
  if(st.busy)await st.busy;
  return st.out.slice(+b.start||0,want)}
+/* editions: Sefaria's totals count a passage once for every edition that has it. Asking it to group the results by 'order' (a passage's place in the library)
+   gives one group per passage, biggest first, 10,000 at most: when the last group holds a single result, every group left out does too, so the number of passages is exact.
+   The start of an order code names the book, which data/editions.json turns back into its path, date and usual editions per passage (Hebrew, English),
+   so books, corpora and centuries can be corrected too. Words too common for that use each book's usual editions per passage instead, and are marked as estimates */
+let CNT=store.get('cnt','once')==='all'?'all':'once';
+const ED={d:null,p:null,err:0};
+function loadEd(){return ED.p||(ED.p=fetch('data/editions.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{const c=new Map(),p=new Map(),y=new Map(),L=new Set();
+  j.b.forEach(([code,path,yr,he,en])=>{const x={path,yr,r:[he,en]};c.set(code,x);p.set(path,x);L.add(code.length)});return ED.d={c,p,L:[...L].sort((a,b)=>b-a)}}).catch(()=>{if(++ED.err<3)ED.p=null;return null}))}
+function onceOf(d,he){
+ const ag=d.aggregations||{},o=ag.order,E=ED.d;if(!o||!Array.isArray(o.buckets)||!ag.path)return null;
+ const G=o.buckets,rest=o.sum_other_doc_count||0,last=G.length?G[G.length-1].doc_count:1,est=rest>0&&last>1;if(est&&!E)return null;
+ const x=new Map(),raw=new Map(ag.path.buckets.map(b=>[b.key,b.doc_count]));let odd=0,all=0;
+ if(E)for(const g of G){const k=g.doc_count-1;if(k<1)break;const l=E.L.find(n=>E.c.has(g.key.slice(0,n)));all+=k;if(!l)continue;const p=E.c.get(g.key.slice(0,l)).path;if(!raw.has(p))odd+=k;else x.set(p,(x.get(p)||0)+k)}
+ if(est)raw.forEach((n,p)=>{const b=E.p.get(p);if(b)x.set(p,Math.max(x.get(p)||0,n-Math.round(n/b.r[he?0:1])))});
+ /* if Sefaria has reordered its library since the file was made, books would be corrected for one another: then only the total is */
+ const bad=odd>all*.05;if(est&&bad)return null;if(bad)x.clear();
+ const yx=new Map();x.forEach((k,p)=>{k=Math.min(k,raw.get(p)-1);x.set(p,k);const y=E.p.get(p).yr;if(y!=null)yx.set(y,(yx.get(y)||0)+k)});
+ const fix=(bk,m)=>bk.map(b=>({key:b.key,doc_count:Math.max(1,b.doc_count-(m.get(b.key)||0))}));
+ const path=fix(ag.path.buckets,x).sort((a,b)=>b.doc_count-a.doc_count);
+ return{n:bad?G.length+rest:path.reduce((a,b)=>a+b.doc_count,0),est,path,years:fix((ag.comp_date&&ag.comp_date.buckets)||[],yx)}}
+async function swOnce(o){
+ const a=o.aggs||[];if(!a.length||+o.start)return api('/api/search-wrapper',o);
+ const[d]=await Promise.all([api('/api/search-wrapper',{...o,aggs:[...a,...(a.includes('path')?[]:['path']),'order']}),loadEd()]);d.once=onceOf(d,HEB.test(o.query));return d}
 async function sw(b){
- if(!b.combo){const o={...b};delete o.combo;return api('/api/search-wrapper',o)}
+ if(!b.combo){const o={...b};delete o.combo;return swOnce(o)}
  const[c,rows]=await Promise.all([comboCount(b),b.size?comboRows(b):[]]);
  const ag={};(b.aggs||[]).forEach(a=>{if(c.aggs[a])ag[a]=c.aggs[a]});
- return{hits:{total:{value:c.total,relation:'eq'},hits:rows},aggregations:ag,combo:c.parts}}
+ return{hits:{total:{value:c.total,relation:'eq'},hits:rows},aggregations:ag,once:c.once,combo:c.parts}}
 /* random windows from each word's own list, weighted by its count; NOT leaves out passages with both */
 async function comboSample(live){
  const P=QP(),b0=body(0,0,undefined,true),c=await comboCount(b0),ws=P.kind==='or'?P.terms:[P.terms[0]];
- const tc=ws.map(w=>Math.min(MAXR,(c.parts.find(x=>x.w.length===1&&x.w[0]===w)||{n:0}).n)),tot=tc.reduce((a,x)=>a+x,0);if(!tot)return[];
+ const tc=ws.map(w=>Math.min(MAXR,(c.parts.find(x=>x.w.length===1&&x.w[0]===w)||{h:0}).h)),tot=tc.reduce((a,x)=>a+x,0);if(!tot)return[];
  const ex=P.kind==='not'?await comboExcl(b0):null,SZ=25,N=36,used=new Set(),picks=[],map=new Map(),seen=new Set(),R=rand('combo');
  for(let t=0;picks.length<N&&t<N*4;t++){let r=R()*tot,j=0;while(j<tc.length-1&&r>=tc[j]){r-=tc[j];j++}const st=Math.floor(R()*Math.max(1,tc[j]-SZ)),id=j+':'+Math.floor(st/SZ);if(used.has(id))continue;used.add(id);picks.push([j,st])}
  let i=0,fails=0;const w=async()=>{while(i<picks.length&&live()){const[j,st]=picks[i++];try{const d=await api('/api/search-wrapper',{...subBody(b0,[ws[j]]),start:st,size:SZ,aggs:[]});
    const hs=((d.hits&&d.hits.hits)||[]).filter(h=>!seen.has(h._id)&&!(ex&&ex.ids.has(h._id)));hs.forEach(h=>seen.add(h._id));parse({hits:{hits:hs}}).rows.forEach(x=>merge(map,x))}catch(e){if(e instanceof TypeError)throw e;fails++}await sleep(60)}};
  await Promise.all([w(),w(),w()]);if(!map.size&&fails)throw LASTERR||new Error('HTTP 500 from Sefaria');return[...map.values()]}
 function comboNote(){
- const P=QP(),parts=S.combo||[],q=w=>'“\u2068'+w+'\u2069”',n=x=>x.n.toLocaleString(),one=w=>parts.find(x=>x.w.length===1&&x.w[0]===w)||{n:0};
- if(P.kind==='not'){const both=parts.find(x=>x.w.length===2)||{n:0};return`Passages with ${q(P.terms[0])} but not ${q(P.terms[1])}: ${n(one(P.terms[0]))} with \u2068${P.terms[0]}\u2069 − ${n(both)} with both.${both.n>MAXR?' The list can leave out only the first 10,000 passages that have both.':''}`}
+ const P=QP(),parts=(S.combo||[]).map(x=>({w:x.w,h:x.h,n:CNT==='once'?x.o:x.h})),q=w=>'“\u2068'+w+'\u2069”',n=x=>x.n.toLocaleString(),one=w=>parts.find(x=>x.w.length===1&&x.w[0]===w)||{n:0};
+ if(P.kind==='not'){const both=parts.find(x=>x.w.length===2)||{n:0};return`Passages with ${q(P.terms[0])} but not ${q(P.terms[1])}: ${n(one(P.terms[0]))} with \u2068${P.terms[0]}\u2069 − ${n(both)} with both.${both.h>MAXR?' The list can leave out only the first 10,000 passages that have both.':''}`}
  let t=`Passages with ${P.terms.length>2?'any of ':''}${P.terms.map(q).join(' or ')}: `+P.terms.map(w=>`${n(one(w))} with \u2068${w}\u2069`).join(' + ');
  parts.filter(x=>x.w.length===2).forEach(x=>{t+=` − ${n(x)} with ${P.terms.length>2?'\u2068'+x.w.join('\u2069 and \u2068')+'\u2069':'both'}`});
  parts.filter(x=>x.w.length===3).forEach(x=>{t+=` + ${n(x)} with all three`});
@@ -1391,7 +1416,8 @@ function parse(d){
   const idm=String(x._id||'').match(/^(.*?) \((.*)\[(\w+)\]\)$/);
   return{ref:s.ref||(idm?idm[1]:x._id),he:s.heRef||'',path:s.path||(s.categories||[]).join('/'),ver:s.version||(idm?idm[2].trim():''),lang:s.lang||(idm?idm[3]:''),fam:s.languageFamilyName||'',date:s.comp_date,frag:arr.join(' … ')}});
  const ag=d.aggregations||{};const buckets=(ag.path&&ag.path.buckets)||[];const years=(ag.comp_date&&ag.comp_date.buckets)||[];
- return{total,rows,buckets,years,capped,combo:d.combo};
+ const sum=buckets.reduce((a,b)=>a+b.doc_count,0),hits=capped?Math.max(total,sum):total,O=d.once||null,U1=O&&CNT==='once';
+ return{total:U1?O.n:hits,est:!!(U1&&O.est),rows,buckets:U1?O.path:buckets,years:U1?O.years:years,hits,hb:buckets,hy:years,once:O,capped,combo:d.combo};
 }
 function merge(map,r){
  const k=r.ref;const v={ver:r.ver,lang:r.lang,fam:r.fam};const main=f=>!f||f==='hebrew'||f==='english';
@@ -1499,9 +1525,9 @@ async function search(page=0,fromInput=false){
  try{
   const d=parse(await sw(body(page*S.size,S.size)));
   if(req!==S.req)return;
-  S.rows=dedupe(d.rows);if(page===0||d.buckets.length)S.buckets=d.buckets;
+  S.rows=dedupe(d.rows);if(page===0||!S.buckets.length&&d.buckets.length)S.buckets=d.buckets;
   if(page===0)S.combo=d.combo||null;
-  if(page===0){S.okKey=useKey();S.okRows=S.rank==='date'&&d.rows.length?d.rows.slice(0,40):null;S.years=d.years||[];const sum=S.buckets.reduce((a,b)=>a+b.doc_count,0);S.capped=d.capped;S.total=d.capped?Math.max(d.total,sum):d.total;S.cinfo=null}
+  if(page===0){S.okKey=useKey();S.okRows=S.rank==='date'&&d.rows.length?d.rows.slice(0,40):null;S.years=d.years||[];S.capped=d.capped;S.total=d.total;S.est=d.est;S.hits=d.hits;S.hb=d.hb;S.hy=d.hy;S.once=d.once;S.cinfo=null}
   busy(false);$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();autoTimeline();
   if(page===0&&S.cent!==null&&S.years.length&&!S.collected)loadCentury(S.cent);
   const exMap=page===0&&exLive()&&!S.filters.length&&S.cent===null&&!S.collected;
@@ -1509,7 +1535,7 @@ async function search(page=0,fromInput=false){
   if(S.vis&&page===0){visPlan();runUse();if(exMap&&EX.on.full&&!C.pipe)runVis().then(exNote)}
   if(page===0){exNote();if(exMap)setTimeout(()=>{cmPack();loadWords()},2500)}
   if(go)toRes();
- }catch(e){if(req!==S.req)return;busy(false);if(page===0){S.total=0;S.rows=[];S.buckets=[]}S.err={msg:netErr(e),retry:()=>search(page)};$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();if(go)toRes()}
+ }catch(e){if(req!==S.req)return;busy(false);if(page===0){S.total=S.hits=0;S.once=null;S.est=false;S.hb=[];S.hy=[];S.rows=[];S.buckets=[]}S.err={msg:netErr(e),retry:()=>search(page)};$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();if(go)toRes()}
 }
 function shareHash(){
  const p=new URLSearchParams({q:S.q});
@@ -1570,19 +1596,19 @@ function kwic(r){
 }
 function render(){
  document.body.classList.toggle('landing',!S.q);
- const cnt=$('#count');cnt.textContent=S.q?(S.err&&!S.total?'Search didn’t finish':S.total.toLocaleString()+' results'):'';
+ const cnt=$('#count');cnt.textContent=S.q?(S.err&&!S.total?'Search didn’t finish':(S.est?'about ':'')+cntN(S.total,S.est)+' results'):'';cntSeg();
  {const eb=$('#errBox'),on=!!(S.err&&S.vis);eb.hidden=!on;eb.innerHTML=on?`<span>${esc(S.err.msg)}</span><button type="button" class="btn" data-errretry="">Try again</button>`:''}
  if(S.q&&S.filters.length){const sm=document.createElement('small');sm.textContent='in '+S.filters.map(f=>f.split('/').pop()).join(', ');cnt.append(sm)}
  {const hl=$('#howLink');if(hl)hl.hidden=!(S.q&&S.total)}
  drawCmpTot();
- $('#countNote').textContent=S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Each result is one segment in one version; the list merges versions of the same passage.'):'';
+ $('#countNote').textContent=S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Versions of the same passage are listed together.'):'';
  renderDist();drawSB();
  const has=!!(S.q&&(S.total||S.collected));
  $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;{const f=S.filters.length||S.cent!==null,nb=$('#narrowBox');nb.classList.toggle('bare',!!S.vis);nb.hidden=!(S.q&&(f||has&&!S.vis))}renderNarrow();
  $('#rankBox').hidden=!!S.collected;
  const col=S.collected;
  const ci=S.cinfo;
- $('#collectMsg').textContent=col?`${col.length.toLocaleString()} unique passages from ${(ci?ci.hits:col.length).toLocaleString()} results${ci&&ci.hits<ci.expected?` (of ${ci.expected.toLocaleString()})`:''}, listed in library order. Use Export to download or copy the full list.`:S.total>MAXR?`Showing one page. Collecting all ${S.total.toLocaleString()} results takes about ${estMin(S.total)} min and splits the search by corpus.`:`Showing one page. Collect every result for a complete list of passages you can export.`;
+ $('#collectMsg').textContent=col?`${col.length.toLocaleString()} unique passages${ci&&ci.hits>col.length?`, from ${ci.hits.toLocaleString()} results${ci.hits<ci.expected?` (of ${ci.expected.toLocaleString()})`:''} across all editions`:''}, listed in library order. Use Export to download or copy the full list.`:S.total>MAXR?`Showing one page. Collecting all ${S.total.toLocaleString()} results takes about ${estMin(S.hits)} min and splits the search by corpus.`:`Showing one page. Collect every result for a complete list of passages you can export.`;
  $('#collectBtn').textContent=S.busy?'Stop':'Collect every result';
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
  $('#tf').value=S.tf;
@@ -1590,7 +1616,7 @@ function render(){
  const pr=curProj();const tagView=['any','rel','tan','irr'].includes(S.tf);
  const cv=!col&&!tagView&&S.cent!==null&&S.centRows;
  if(tagView||col||cv){const f=visible(tagView?(pr?Object.values(pr.rows):[]):col||S.centRows);pages=Math.max(1,Math.ceil(f.length/100));S.cpage=Math.max(0,Math.min(S.cpage,pages-1));page=S.cpage;rows=f.slice(page*100,page*100+100)}
- else{rows=visible(S.rows);pages=Math.max(1,Math.ceil(Math.min(S.total,MAXR)/S.size));page=S.page}
+ else{rows=visible(S.rows);pages=Math.max(1,Math.ceil(Math.min(S.hits,MAXR)/S.size));page=S.page}
  const list=$('#list');list.className=S.view==='kwic'?'kw':'cards';
  if(S.err){list.innerHTML=`<li class="empty err">${esc(S.err.msg)}<button type="button" class="btn" id="retryBtn">Try again</button></li>`}
  else if(!S.q){list.innerHTML='<li class="empty">Enter a word or phrase to search the library.</li>'}
@@ -1617,7 +1643,7 @@ function render(){
 }
 
 function planJobs(){
- const bk=S.buckets;if(!bk.length)return null;
+ const bk=S.hb;if(!bk.length)return null;
  const inP=(k,p)=>p===''||k===p||k.startsWith(p+'/');
  const cnt=p=>bk.reduce((a,b)=>a+(inP(b.key,p)?b.doc_count:0),0);
  const nodes=[];
@@ -1644,32 +1670,32 @@ function planJobs(){
 const estMin=n=>Math.max(1,Math.round(Math.ceil(n/CPAGE)*1.1/60));
 async function collect(o={}){
  if(S.busy){S.stop=true;return}
- const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR,over:true}]):[{f:S.filters,c:S.total}];
+ const jobs=S.hits>MAXR?(planJobs()||[{f:S.filters,c:MAXR,over:true}]):[{f:S.filters,c:S.hits}];
  S.busy=true;S.stop=false;render();
- const map=new Map(),seen=new Set();let got=0,failed=null,short=0,over=0;
+ const map=new Map(),seen=new Set(),got1=()=>CNT==='once'&&S.once?map.size:seen.size;let got=0,failed=null,short=0,over=0;
  try{
   for(let n=0;n<jobs.length&&!S.stop;n++){
    const job=jobs[n],lim=Math.min(job.c,MAXR);let start=0,jobGot=0;
    if(job.c>MAXR)over+=job.c-MAXR;
    while(start<lim&&!S.stop){
-    {const m=jobs.length>1?`Collecting part ${n+1} of ${jobs.length}… ${seen.size.toLocaleString()} of ${S.total.toLocaleString()} results so far`:`Collecting… ${seen.size.toLocaleString()} of ${Math.min(S.total,MAXR).toLocaleString()} results`;if(!o.full){status(m);$('#collectMsg').textContent=m}if(C.pipe)progress(C.step+m)}
+    {const m=jobs.length>1?`Collecting part ${n+1} of ${jobs.length}… ${got1().toLocaleString()} of ${S.total.toLocaleString()} results so far`:`Collecting… ${got1().toLocaleString()} of ${Math.min(S.total,MAXR).toLocaleString()} results`;if(!o.full){status(m);$('#collectMsg').textContent=m}if(C.pipe)progress(C.step+m)}
     const d=parse(await sw(body(start,CPAGE,job.f,true)));
     if(!d.rows.length)break;
-    d.rows.forEach(r=>{merge(map,r);seen.add(r.ref+'\u0001'+r.ver)});jobGot+=d.rows.length;start+=CPAGE;if(o.prog)o.prog(seen.size);
+    d.rows.forEach(r=>{merge(map,r);seen.add(r.ref+'\u0001'+r.ver)});jobGot+=d.rows.length;start+=CPAGE;if(o.prog)o.prog(got1());
     if(start<lim||n<jobs.length-1)await sleep(exLive()?0:400);
    }
    if(jobGot<lim&&!S.stop)short+=lim-jobGot;
   }
  }catch(e){failed=netErr(e)}
  got=seen.size;
- if(o.full&&(S.stop||failed)){const st=S.stop;S.busy=false;S.stop=false;render();return{ok:false,failed:!!failed&&!st,got}}
+ if(o.full&&(S.stop||failed)){const st=S.stop;S.busy=false;S.stop=false;render();return{ok:false,failed:!!failed&&!st,got:got1()}}
  if(!S.q){S.busy=false;S.stop=false;render();return} /* the search was cleared while collecting */
  if(map.size){S.collected=[...map.values()];S.cpage=0}
- S.cinfo={parts:jobs.length,hits:got,expected:S.total,over,stopped:S.stop,failed:!!failed};
- const pct=S.total?Math.min(100,got/S.total*100):100;
- if(!o.full)status(failed?failed+` Kept the ${got.toLocaleString()} results collected before the error.`:
-  S.stop?`Stopped at ${got.toLocaleString()} of ${S.total.toLocaleString()} results.`:
-  `Collected ${got.toLocaleString()} of ${S.total.toLocaleString()} results (${pct>=99.95?'100':pct.toFixed(1)}%)${jobs.length>1?` in ${jobs.length} parts, split by corpus to pass Sefaria’s 10,000-result limit`:''}.`+(over?` ${over.toLocaleString()} results in a single book over 10,000 could not be reached.`:''));
+ S.cinfo={parts:jobs.length,hits:got,expected:S.hits,over,stopped:S.stop,failed:!!failed};
+ const pct=S.hits?Math.min(100,got/S.hits*100):100;
+ if(!o.full)status(failed?failed+` Kept the ${got1().toLocaleString()} results collected before the error.`:
+  S.stop?`Stopped at ${got1().toLocaleString()} of ${S.total.toLocaleString()} results.`:
+  `Collected ${got1().toLocaleString()} of ${S.total.toLocaleString()} results (${pct>=99.95?'100':pct.toFixed(1)}%)${jobs.length>1?` in ${jobs.length} parts, split by corpus to pass Sefaria’s 10,000-result limit`:''}.`+(over?` ${over.toLocaleString()} results in a single book over 10,000 could not be reached.`:''));
  S.busy=false;S.stop=false;
  render();autoTimeline();
  return{ok:!failed,got};
@@ -1772,10 +1798,10 @@ function methodNote(){
  const corpus=S.filters.length?'limited to '+S.filters.map(f=>f.split('/').join(' › ')).join('; '):'across the whole Sefaria library';
  const pr=curProj();const c=pr?projCounts(pr):{rel:0,tan:0,irr:0};
  const tagged=c.rel+c.tan+c.irr;
- let t=`Sources were located with Mareh Makom (${site}), which queries the Sefaria library through its public API, on ${S.searchedAt||today()}. The search for "${S.q}" ran ${corpus}, ${methodSummary()}. It returned ${S.total.toLocaleString()} results across all text versions`;
+ let t=`Sources were located with Mareh Makom (${site}), which queries the Sefaria library through its public API, on ${S.searchedAt||today()}. The search for "${S.q}" ran ${corpus}, ${methodSummary()}. It ${CNT==='once'&&S.once?`found ${S.est?'about ':''}${cntN(S.total,S.est)} passages, counting each once (${S.hits.toLocaleString()} results across all text versions)`:`returned ${S.hits.toLocaleString()} results across all text versions`}`;
  const ci=S.cinfo;
  if(S.collected&&ci){t+=`; ${ci.hits.toLocaleString()} were collected`+(ci.parts>1?`, in ${ci.parts} queries split by corpus to stay under Sefaria’s 10,000-result limit per query`:'')+`, and merged into ${S.collected.length.toLocaleString()} unique passages.`;if(ci.hits<ci.expected)t+=` ${(ci.expected-ci.hits).toLocaleString()} results were not collected${ci.stopped?' because collection was stopped early':ci.failed?' because of a connection error':ci.over?' because a single book exceeded the limit':''}.`}
- else t+=S.total>MAXR?'; Sefaria returns at most 10,000 of them per query.':'.';
+ else t+=S.hits>MAXR?'; Sefaria returns at most 10,000 of them per query.':'.';
  const pl=n=>n===1?'1 passage was':n+' passages were';
  if(tagged)t+=` On review, ${pl(c.rel)} judged relevant, ${c.tan} tangential and ${c.irr} irrelevant.`;
  t+=` Texts are Sefaria’s digital versions, most of them based on printed editions; quotations were not checked against manuscripts or critical editions. The exported CSV gives the text versions for each passage.`;
@@ -1900,15 +1926,15 @@ function cardBooks(id){const b=U.books||[];return cardAll(id)?b:b.slice(0,60)}
 const booksWait=id=>!U.books||(cardAll(id)&&!U.booksFull);
 /* every result, fetched once per search and shared by the sample and the chapter strip (small searches only) */
 function allRows(live){if(U.all&&U.all.tok===U.tok)return U.all.p;const tok=U.tok;
- const p=(async()=>{const map=new Map();for(let s=0;s<S.total;s+=250){if(!live())throw new Error('stale');const d=parse(await sw(body(s,250,undefined,true)));d.rows.forEach(r=>merge(map,r))}return[...map.values()]})();
+ const p=(async()=>{const map=new Map();for(let s=0;s<S.hits;s+=250){if(!live())throw new Error('stale');const d=parse(await sw(body(s,250,undefined,true)));d.rows.forEach(r=>merge(map,r))}return[...map.values()]})();
  U.all={tok,p};p.catch(()=>{if(U.all&&U.all.p===p)U.all=null});return p}
 async function loadSample(live){
  await frRestore();if(frFull())return FR.rows.slice();
  if(S.collected&&!exLive()){const a=[...S.collected];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,1500)}
  const map=new Map();
- if(S.total<=1000)return(await allRows(live)).slice();
+ if(S.hits<=1000)return(await allRows(live)).slice();
  if(combo())return comboSample(live);
- const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.total}];const lim=j=>Math.min(j.c,MAXR),tot=jobs.reduce((a,j)=>a+lim(j),0),SZ=25,N=36,used=new Set(),picks=[],R=rand('sample');
+ const jobs=S.hits>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.hits}];const lim=j=>Math.min(j.c,MAXR),tot=jobs.reduce((a,j)=>a+lim(j),0),SZ=25,N=36,used=new Set(),picks=[],R=rand('sample');
  for(let tries=0;picks.length<N&&tries<N*4;tries++){let r=R()*tot,j=jobs[0];for(const x of jobs){if(r<lim(x)){j=x;break}r-=lim(x)}const st=Math.floor(R()*Math.max(1,lim(j)-SZ));const id=jobs.indexOf(j)+':'+Math.floor(st/SZ);if(used.has(id))continue;used.add(id);picks.push([j,st])}
  let i=0,fails=0;const w=async()=>{while(i<picks.length&&live()){const[j,st]=picks[i++];try{const d=parse(await sw(body(st,SZ,j.f,true)));d.rows.forEach(x=>merge(map,x))}catch(e){if(e instanceof TypeError)throw e;fails++}await sleep(60)}};
  await Promise.all([w(),w(),w()]);
@@ -1955,11 +1981,11 @@ function stepSecs(k,seen=new Set()){
   case'base':return R(1);
   case'groups':{const n=topGroups().length;return R(Math.min(8,n)/2)+R(Math.max(0,Math.min(30,n)-8)/3)}
   case'books':{const ts=[...new Set([...S.buckets].sort((x,y)=>y.doc_count-x.doc_count).slice(0,60).map(b=>b.key.split('/').pop()))];return R(ts.filter(t=>{const x=U.binfo[t];return!catInfo(t)&&(!x||Date.now()-x.at>30*864e5)}).length/3)}
-  case'sample':return S.collected?0:S.total<=1000?R(S.total/250):R(12)+1;
+  case'sample':return S.collected?0:S.hits<=1000?R(S.hits/250):R(12)+1;
   case'taught':return R(1)+R(5);
   case'themes':return D('sample')+D('taught')+R(17)+R(5);
   case'clusters':return D('sample')+4;
-  case'heat':return(!S.collected&&S.total>2000?D('sample'):0)+(S.collected?0:S.total<=2000?R(S.total/250):0)+R(1);
+  case'heat':return(!S.collected&&S.hits>2000?D('sample'):0)+(S.collected?0:S.hits<=2000?R(S.hits/250):0)+R(1);
   case'sb':return R(1);
   case'ask':return 3;
   default:return R(1);
@@ -2235,7 +2261,7 @@ function setsPick(sel){U.setsSel=sel;const svg=$('#sets svg'),D=U.sets;if(!svg||
 /* Torah portions: Torah results by parasha (start chapter:verse and verse count from Sefaria) */
 const PARS=[["Bereshit","בראשית","Genesis",1,1,146],["Noach","נח","Genesis",6,9,153],["Lech Lecha","לך לך","Genesis",12,1,126],["Vayera","וירא","Genesis",18,1,147],["Chayei Sara","חיי שרה","Genesis",23,1,105],["Toldot","תולדות","Genesis",25,19,106],["Vayetzei","ויצא","Genesis",28,10,148],["Vayishlach","וישלח","Genesis",32,4,153],["Vayeshev","וישב","Genesis",37,1,112],["Miketz","מקץ","Genesis",41,1,146],["Vayigash","ויגש","Genesis",44,18,106],["Vayechi","ויחי","Genesis",47,28,85],["Shemot","שמות","Exodus",1,1,124],["Vaera","וארא","Exodus",6,2,121],["Bo","בא","Exodus",10,1,106],["Beshalach","בשלח","Exodus",13,17,116],["Yitro","יתרו","Exodus",18,1,75],["Mishpatim","משפטים","Exodus",21,1,118],["Terumah","תרומה","Exodus",25,1,96],["Tetzaveh","תצוה","Exodus",27,20,101],["Ki Tisa","כי תשא","Exodus",30,11,139],["Vayakhel","ויקהל","Exodus",35,1,122],["Pekudei","פקודי","Exodus",38,21,92],["Vayikra","ויקרא","Leviticus",1,1,111],["Tzav","צו","Leviticus",6,1,97],["Shmini","שמיני","Leviticus",9,1,91],["Tazria","תזריע","Leviticus",12,1,67],["Metzora","מצורע","Leviticus",14,1,90],["Achrei Mot","אחרי מות","Leviticus",16,1,80],["Kedoshim","קדושים","Leviticus",19,1,64],["Emor","אמור","Leviticus",21,1,124],["Behar","בהר","Leviticus",25,1,57],["Bechukotai","בחוקתי","Leviticus",26,3,78],["Bamidbar","במדבר","Numbers",1,1,159],["Nasso","נשא","Numbers",4,21,176],["Beha'alotcha","בהעלותך","Numbers",8,1,136],["Sh'lach","שלח","Numbers",13,1,119],["Korach","קרח","Numbers",16,1,95],["Chukat","חקת","Numbers",19,1,87],["Balak","בלק","Numbers",22,2,104],["Pinchas","פנחס","Numbers",25,10,168],["Matot","מטות","Numbers",30,2,112],["Masei","מסעי","Numbers",33,1,132],["Devarim","דברים","Deuteronomy",1,1,105],["Vaetchanan","ואתחנן","Deuteronomy",3,23,122],["Eikev","עקב","Deuteronomy",7,12,111],["Re'eh","ראה","Deuteronomy",11,26,126],["Shoftim","שופטים","Deuteronomy",16,18,97],["Ki Teitzei","כי תצא","Deuteronomy",21,10,110],["Ki Tavo","כי תבוא","Deuteronomy",26,1,122],["Nitzavim","נצבים","Deuteronomy",29,9,40],["Vayeilech","וילך","Deuteronomy",31,1,30],["Ha'Azinu","האזינו","Deuteronomy",32,1,52],["V'Zot HaBerachah","וזאת הברכה","Deuteronomy",33,1,41]];
 const PAB={Genesis:'Gen.',Exodus:'Ex.',Leviticus:'Lev.',Numbers:'Num.',Deuteronomy:'Deut.'};
-const torahN=()=>S.buckets.filter(b=>b.key.startsWith('Tanakh/Torah/')).reduce((a,b)=>a+b.doc_count,0);
+const torahN=()=>S.hb.filter(b=>b.key.startsWith('Tanakh/Torah/')).reduce((a,b)=>a+b.doc_count,0);
 function parIdx(ref){const m=String(ref).match(/^(Genesis|Exodus|Leviticus|Numbers|Deuteronomy) (\d+):(\d+)/);if(!m)return -1;const c=+m[2],v=+m[3];let k=-1;for(let i=0;i<PARS.length;i++){const p=PARS[i];if(p[2]!==m[1])continue;if(p[3]<c||(p[3]===c&&p[4]<=v))k=i}return k}
 async function loadPar(live){
  if(!torahN())return{none:true};
@@ -2606,7 +2632,7 @@ function group3d(P,use){const k=Math.max(2,Math.min(7,Math.round(P.length/60)));
 const v3pic=k=>AS3[k]&&V3[k]&&V3[k].svg&&$(k==='cl'?'#clusters .v3':'#arc .v3')?V3[k].svg():null;
 function draw3dClusters(K,grp,gcol,sel,legend,gN){const box=$('#clusters');
  $('#clLegend').innerHTML=legend.map(g=>`<button type="button" class="lgb" data-clk="${esc(g)}" aria-pressed="${g===sel}"><i style="background:${gcol(g)}"></i>${esc(g)} <small>${gN.get(g)||0}</small></button>`).join('');
- say('#clNote',`Turning the groups in 3D can separate ones that overlap in the flat view. Each dot is a passage, and dots close together use similar words around yours. Colors show each passage’s ${U.cc==='era'?'era':'corpus'}. ${tapW()} a label or a color to pick out its passages.`,`Shows ${K.n.toLocaleString()} passages${frFull()&&FR.n>CL_CAP?`, picked evenly from all ${FR.n.toLocaleString()}`:frFull()||S.total<=1000?'':', a random sample'}, leaving out any with too few nearby words to compare. Positions come from a method called UMAP and are approximate, and the groups can differ a little from the flat view’s.`);
+ say('#clNote',`Turning the groups in 3D can separate ones that overlap in the flat view. Each dot is a passage, and dots close together use similar words around yours. Colors show each passage’s ${U.cc==='era'?'era':'corpus'}. ${tapW()} a label or a color to pick out its passages.`,`Shows ${K.n.toLocaleString()} passages${frFull()&&FR.n>CL_CAP?`, picked evenly from all ${FR.n.toLocaleString()}`:frFull()||S.hits<=1000?'':', a random sample'}, leaving out any with too few nearby words to compare. Positions come from a method called UMAP and are approximate, and the groups can differ a little from the flat view’s.`);
  if(!K.g3){load('#clusters','Arranging passages in 3D…');if(!K.g3p)K.g3p=clusters3d(K).then(g=>{K.g3=g;if(g&&U.clusters===K&&AS3.cl)drawClusters()}).catch(()=>{K.g3p=null;box.innerHTML='<p class="muted small">The 3D view could not load. The flat map still works.</p>'});return}
  const G=K.g3,g=K.sel3;
  view3d('cl',box,{of:K,height:W=>W<600?320:500,aria:'Passages in 3D, arranged by the words around the match.',hint:FINE.matches?'Drag to spin. Click a dot to open the passage.':'Drag to spin. Tap a dot to see it, again to open it.',tapTip:true,
@@ -2691,7 +2717,7 @@ function drawClusters(){
   const cy0=cy,free=[0,18,-18,36,-36,54,-54].map(d=>cy0+d).find(y=>y>=16&&y<=H-6&&!placed.some(q=>Math.abs(q.x-cx)<(q.w+tw)/2&&Math.abs(q.y-y)<17));if(free===undefined)return;cy=free;placed.push({x:cx,y:cy,w:tw});out+=`<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle">${esc(txt)}</text>`});
  $(box).innerHTML=`<svg class="usvg clsvg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Passages arranged by the words around the match">${out}</svg>`;clPrep();clZbar(shownN,K.pts.length);
  $('#clLegend').innerHTML=legend.map(g=>`<button type="button" class="lgb" data-clk="${esc(g)}" aria-pressed="${g===sel}" title="${g===sel?'Show all':'Highlight '+esc(g)}"><i style="background:${gcol(g)}"></i>${esc(g)} <small>${gN.get(g)||0}</small></button>`).join('');
- say('#clNote',`Each dot is a passage. Dots close together use similar words around yours, and the labels show the words each group shares. Colors show each passage’s ${U.cc==='era'?'era':'corpus'}. ${tapW()} a dot to read it, or a color below to pick out its passages.`,`Shows ${K.n.toLocaleString()} passages${frFull()&&FR.n>CL_CAP?`, picked evenly from all ${FR.n.toLocaleString()}`:frFull()||S.total<=1000?'':', a random sample'}, leaving out any with too few nearby words to compare. Only closeness means something, not left, right, up or down. Positions come from a method called UMAP and are approximate; long or repetitive passages can skew them.`);
+ say('#clNote',`Each dot is a passage. Dots close together use similar words around yours, and the labels show the words each group shares. Colors show each passage’s ${U.cc==='era'?'era':'corpus'}. ${tapW()} a dot to read it, or a color below to pick out its passages.`,`Shows ${K.n.toLocaleString()} passages${frFull()&&FR.n>CL_CAP?`, picked evenly from all ${FR.n.toLocaleString()}`:frFull()||S.hits<=1000?'':', a random sample'}, leaving out any with too few nearby words to compare. Only closeness means something, not left, right, up or down. Positions come from a method called UMAP and are approximate; long or repetitive passages can skew them.`);
 }
 
 /* ---- usage clusters: magnifier + zoom ---- */
@@ -2716,7 +2742,7 @@ async function loadHeat(live){
  if(S.buckets.length!==1)return null;
  const key=S.buckets[0].key,title=key.split('/').pop();
  await frRestore();let rows=frFull()?FR.rows:S.collected;let partial=false;
- if(!rows){if(S.total<=2000)rows=await allRows(live);else{rows=U.sampleRows||[];partial=true}}
+ if(!rows){if(S.hits<=2000)rows=await allRows(live);else{rows=U.sampleRows||[];partial=true}}
  const shape=await api('/api/shape/'+encodeURIComponent(title.replace(/ /g,'_')));const sh=Array.isArray(shape)?shape[0]:shape;
  const ch=sh&&Array.isArray(sh.chapters)&&sh.chapters.every(x=>typeof x==='number')?sh.chapters:null;if(!ch)return{none:true,title};
  const tal=/^\d+[ab]$/.test(String(rows.map(r=>secOf(r.ref).split(' ').pop()).find(Boolean)||''));
@@ -2773,16 +2799,28 @@ async function secLinks(sec){const c=tcGet(sec);if(c)return c;
 function tcSave(){if(!tcDirty)return;tcDirty=0;const e=Object.entries(TC).filter(([,x])=>Date.now()-x[0]<30*864e5).sort((a,b)=>b[1][0]-a[1][0]).slice(0,4000);Object.keys(TC).forEach(k=>delete TC[k]);e.forEach(([k,v])=>TC[k]=v);store.set('topicL',TC)}
 /* ---------- compared with other words ----------
    data/norms.json holds what is usual for a word: how many results words have, and, for words about as common, how connected their passages are
-   and how their results split between corpora and centuries. The totals and splits come from live searches counted exactly as here (editions included),
+   and how their results split between corpora and centuries. The totals and splits come from live searches counted exactly as here (each passage once, or every edition, whichever the Count switch says),
    so both sides of each comparison are counted the same way. Only Hebrew and English have it. */
 const NM={d:null,p:null,err:0,f:{}};
-function loadNorms(){return NM.p||(NM.p=fetch('data/norms.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>NM.d=j).catch(()=>{NM.err++;NM.p=null;return null}))}
+function loadNorms(){return NM.p||(NM.p=fetch('data/norms.json?v=2').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>NM.d=j).catch(()=>{NM.err++;NM.p=null;return null}))}
 /* true once loaded; otherwise loads and calls redraw when ready (gives up after two failures, and the cards stay as they were) */
+const nmSet=l=>CNT==='once'&&S.once?NM.d[l].once:NM.d[l];
 function nmReady(redraw){if(NM.d)return true;if(NM.err<2)loadNorms().then(d=>{if(d)redraw()});return false}
 const nmName=l=>l==='he'?'Hebrew':'English';
 function nmLang(){if(HEB.test(S.q))return'he';if(!/^[a-z’' "“”-]+$/i.test(S.q))return null;const R=S.collected||S.rows||[],n=R.filter(r=>r.fam?r.fam==='english':r.lang==='en').length;return R.length&&n*2>=R.length?'en':null}
 /* the whole library, one word or phrase, with the match setting the scales were made with */
 function nmWhole(){const k=QP().kind;if(!S.q||!S.total||S.err||S.filters.length||S.cent!==null||(k!=='plain'&&k!=='phrase'))return null;const l=nmLang();return l&&(l==='en'||settings().field==='naive_lemmatizer')?l:null}
+/* the switch between counting each passage once and counting every edition. Both counts come with every answer; the cards that ask for more are run again */
+function setCnt(v){
+ if(v===CNT)return;CNT=v;store.set('cnt',v);cntSeg();if(!S.q||S.err||!S.hits)return;
+ const O=v==='once'?S.once:null;S.total=O?O.n:S.hits;S.est=!!(O&&O.est);S.buckets=O?O.path:S.hb;S.years=O?O.years:S.hy;
+ U.base=null;U.bases={};U.groups=null;U.par=null;U.sunT=null;CM.memo.clear();CM.key='';['base','groups','par'].forEach(k=>{delete LZ.run[k];delete U.err[k]});
+ render();renderTimeline();renderConn();renderUse();S.sb=null;loadSB();
+ if(S.vis){if(LZ.seen.has('relCard'))need('base',U.tok);if(LZ.seen.has('firstCard')||LZ.seen.has('streamCard'))need('groups',U.tok);if(LZ.seen.has('parCard'))need('par',U.tok)}
+ }
+function cntSeg(){const b=$('#cntSeg');if(!b)return;b.hidden=!(S.q&&S.once&&!S.err&&S.hits!==S.once.n);b.querySelectorAll('[data-cnt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cnt===CNT));
+ $('#cntNote').textContent=b.hidden?'':CNT==='once'?`Each passage counts once, however many editions have it. Counting every edition: ${S.hits.toLocaleString()}.${S.est?' A word this common is estimated.':''}`:`A passage counts again for every edition that has it. Counting each once: ${S.once.est?'about ':''}${cntN(S.once.n,S.once.est)}.`}
+const cntN=(n,est)=>(est?+n.toPrecision(3):n).toLocaleString();
 /* where v falls among words, 1 to 99: q holds the values at the percents in P */
 function nmPct(q,P,v){let a=-1,b=q.length;for(let i=0;i<q.length;i++){if(q[i]<v)a=i;if(q[i]>v){b=i;break}}
  let p;if(b-a>1){const lo=a<0&&q[0]===v?0:P[a+1],hi=b>=q.length?100:P[b-1];p=a+1<b&&q[a+1]===v?(lo+hi)/2:b>=q.length?(P[P.length-1]+100)/2:P[0]/2}
@@ -2793,7 +2831,7 @@ function nmBand(bands,n){let best=null,d=1e9;for(const b of bands){const x=Math.
 const nmSay=(p,more,less,who)=>p>=40&&p<=60?`About average for ${who}`:p>60?`${more} than ${p}% of ${who}`:`${less} than ${100-p}% of ${who}`;
 const nmShare=v=>v>0&&v<.005?'under 1%':Math.round(v*100)+'%';
 function drawCmpTot(){const el=$('#cmpTot');if(!el)return;const l=nmWhole();el.hidden=true;if(!l||QP().terms.length!==1||/\s/.test(QP().terms[0])||!nmReady(drawCmpTot))return;
- const N=NM.d[l],p=nmPct(N.tot,NM.d.ptsTot,S.total),mid=N.tot[NM.d.ptsTot.indexOf(50)];
+ const N=NM.d[l],tt=nmSet(l).tot,p=nmPct(tt,NM.d.ptsTot,S.total),mid=tt[NM.d.ptsTot.indexOf(50)];
  el.innerHTML=`<b>${nmSay(p,'More common','Rarer',nmName(l)+' words')}</b><div class="cmptrk" aria-hidden="true"><i style="width:${p}%"></i></div><div class="cmpax"><span>Rarest</span><span>Typical word: ${mid.toLocaleString()} results</span><span>Most common</span></div>`;
  el.title=`Compared with ${N.words.toLocaleString()} ${nmName(l)} words picked at random from those in at least 20 passages, each searched the same way`;el.hidden=false}
 /* connections: the share of passages with a link to another passage in the results, against 1,000 words about as common. Needs every result mapped, with the usual link types */
@@ -2805,7 +2843,7 @@ function cmpConn(Rp){
  return`<div class="stat cmpconn"><p>${nmSay(p,'More connected','Less connected',`${nmName(l)} words about this common`)}</p><div class="cmphist" role="img" aria-label="${esc(`${nmShare(v)} of these passages are connected; ${nmShare(mid)} is typical for a word this common`)}">${b.h.map((x,i)=>`<i${i===on?' class="on"':''} style="height:${Math.max(2,x/mx*100).toFixed(0)}%" title="${x} of 1,000 words have ${i*3}% to ${i*3+3}% of their passages connected"></i>`).join('')}</div><div class="cmpax"><span>0% connected</span><span>30%</span><span>60%${v>.6?' or more':''}</span></div><p class="cmpnote">Each column counts words found in ${b.lo.toLocaleString()} to ${b.hi.toLocaleString()} passages. Yours is the red one, at ${nmShare(v)}; a typical one is at ${nmShare(mid)}.</p></div>`}
 /* corpora and centuries: the word's own split next to the usual one */
 const nmOdd=x=>x.p>=90&&x.v>=.02&&x.n>=5?1:x.p<=10&&x.mid>=.05?-1:0;
-function cmpSplit(kind){const l=nmWhole();if(!l||!NM.d)return null;const b=nmBand(NM.d[l].split,S.total);if(!b||S.total<50)return null;const m=new Map();let tot=0;
+function cmpSplit(kind){const l=nmWhole();if(!l||!NM.d)return null;const b=nmBand(nmSet(l).split,S.total);if(!b||S.total<50)return null;const m=new Map();let tot=0;
  if(kind==='c')S.buckets.forEach(x=>{const k=x.key.split('/')[0];m.set(k,(m.get(k)||0)+x.doc_count);tot+=x.doc_count});
  else S.years.forEach(x=>{const y=validYear(x.key);if(y==null)return;const k=String(kind==='e'?eraIdx(y):centKey(y));m.set(k,(m.get(k)||0)+x.doc_count);tot+=x.doc_count});
  if(tot<50)return null;const P=NM.d.pts,i=p=>P.indexOf(p),out=[...new Set([...m.keys(),...Object.keys(b[kind])])].filter(k=>b[kind][k]).map(k=>{const q=b[kind][k],n=m.get(k)||0,v=n/tot;return{k,n,v,q,p:nmPct(q,P,v),mid:q[i(50)],lo:q[i(25)],hi:q[i(75)]}});out.forEach(x=>{x.odd=nmOdd(x)});out.tot=tot;out.band=b;return out}
@@ -2827,7 +2865,9 @@ function rkTopics(){if(RK.t)return RK.t;rkLoad('t','data/topics.json',j=>{RK.t=j
 const rkScore=(c,e)=>c*Math.log(c/(e+1));
 /* near: word -> passages here; slots: how many words were looked at around the matches */
 function rkNear(near,slots,F){const out=new Map(),x=new Map();near.forEach((c,w)=>{if(c<3)return;const e=slots*(F.m.get(w)||F.floor),t=c/e,s=rkScore(c,e);if(t>=1.5&&s>0){out.set(w,1+s);x.set(w,t)}});out.x=x;return out}
-function rkThemes(T){const J=rkTopics(),l=nmLang();if(!J||!l||!T.all)return null;const i=l==='he'?0:1,a=[];T.all.forEach(([t,c])=>{const b=J.t[t];if(!b||c<4||!b[2+i])return;const e=T.tagged*b[2+i]/J.n[i],x=c/e,s=rkScore(c,e);if(x>=1.5&&s>0)a.push([t,c,x,s])});return a.sort((p,q)=>q[3]-p[3]).slice(0,15)}
+/* a topic has to be on at least 6 of the passages before it can rank by its usual rate; with fewer, one tagged source can put a rare topic on top */
+const TH_MIN=n=>Math.max(6,Math.ceil(n*.02));
+function rkThemes(T){const J=rkTopics(),l=nmLang();if(!J||!l||!T.all)return null;const i=l==='he'?0:1,a=[];T.all.forEach(([t,c])=>{const b=J.t[t];if(!b||c<TH_MIN(T.tagged)||!b[2+i])return;const e=T.tagged*b[2+i]/J.n[i],x=c/e,s=rkScore(c,e);if(x>=1.5&&s>0)a.push([t,c,x,s])});return a.sort((p,q)=>q[3]-p[3]).slice(0,15)}
 const rkX=x=>x>=1000?'>999×':x>=10?Math.round(x)+'×':x.toFixed(1)+'×';
 function rkSeg(card,on){const s=$(card+' .rankseg');s.hidden=!on;s.querySelectorAll('[data-rk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rk===RK.v))}
 /* what each view is for, as a hint when a mouse rests on its button; the note under the title says the same once it is picked */
@@ -2841,11 +2881,11 @@ const FR_CARDS=['phraseCard','nearCard','formsCard','heatCard','clusterCard'],AL
 const frFull=()=>!!FR.key&&FR.key===U.key&&!!FR.rows;
 const durShort=s=>s<55?`about ${Math.max(5,Math.round(s/5)*5)} s`:`about ${Math.round(s/60)} min`;
 const andList=a=>a.length<3?a.join(' and '):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
-function frPlan(){const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.total}];let req=0,reach=0;jobs.forEach(j=>{const l=Math.min(j.c,MAXR);req+=Math.ceil(l/CPAGE);reach+=l});if(combo())req=Math.ceil(req*(QP().kind==='or'?QP().terms.length:1.5));return{req,reach,secs:req*(LAT.v+0.45)}}
+function frPlan(){const jobs=S.hits>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.hits}];let req=0,reach=0;jobs.forEach(j=>{const l=Math.min(j.c,MAXR);req+=Math.ceil(l/CPAGE);reach+=l});if(combo())req=Math.ceil(req*(QP().kind==='or'?QP().terms.length:1.5));return{req,reach,secs:req*(LAT.v+0.45)}}
 function frSet(rows,at){FR.key=U.key;FR.rows=rows;FR.n=rows.length;FR.at=at}
 function frRestore(){const key=U.key;if(frFull())return Promise.resolve();
  if(S.collected&&S.cinfo&&!S.cinfo.stopped&&!S.cinfo.failed&&S.cinfo.hits>=S.cinfo.expected*0.995){frSet(S.collected,Date.now());return Promise.resolve()}
- return FR.rp[key]||(FR.rp[key]=IDB.get('full',key).then(v=>{if(v&&Date.now()-v.at<FR_TTL&&v.total===S.total&&U.key===key&&Array.isArray(v.rows)&&!frFull())frSet(v.rows,v.at)}).catch(()=>{}))}
+ return FR.rp[key]||(FR.rp[key]=IDB.get('full',key).then(v=>{if(v&&Date.now()-v.at<FR_TTL&&v.total===S.hits&&U.key===key&&Array.isArray(v.rows)&&!frFull())frSet(v.rows,v.at)}).catch(()=>{}))}
 async function frPrune(){const all=await IDB.all('full');all.filter(v=>v&&v.key).sort((a,b)=>b.at-a.at).forEach((v,i)=>{if(i>=3||Date.now()-v.at>FR_TTL)IDB.del('full',v.key)})}
 async function frRun(){
  if(S.busy||FR.run)return;const key=U.key,P=frPlan();FR.ask=null;FR.err='';FR.stopped=false;FR.run={got:0,req:P.req,done:0};drawFR();
@@ -2853,7 +2893,7 @@ async function frRun(){
  FR.run=null;
  if(!r||!r.ok||!S.collected){if(r&&r.failed)FR.err=`Sefaria stopped responding after ${(r.got||0).toLocaleString()} of ${S.total.toLocaleString()} results.`;else FR.stopped=true;drawFR();return}
  if(U.key!==key){drawFR();return}
- frSet(S.collected,Date.now());IDB.put('full',key,{key,at:FR.at,n:FR.n,total:S.total,rows:FR.rows}).then(frPrune);track('full-run',{results:S.total});
+ frSet(S.collected,Date.now());IDB.put('full',key,{key,at:FR.at,n:FR.n,total:S.hits,rows:FR.rows}).then(frPrune);track('full-run',{results:S.total});
  ['sample','clusters','heat'].forEach(k=>{delete LZ.run[k];delete U.err[k]});U.sampleRows=null;U.an=null;U.clusters=null;U.heat=null;renderUse();
  const seen=id=>LZ.seen.has(id);if(['phraseCard','nearCard','formsCard','themeCard'].some(seen))need('sample',U.tok);if(seen('clusterCard'))need('clusters',U.tok);if(seen('heatCard'))need('heat',U.tok);
 }
@@ -2886,11 +2926,11 @@ function frHtml(id){
  if(FR.run){const R=FR.run,left=Math.max(0,R.req-R.done)*(LAT.v+0.45);return`<div class="frbar"><i style="width:${Math.min(100,R.got/Math.max(1,S.total)*100).toFixed(1)}%"></i></div><span class="frrun">Collecting ${R.got.toLocaleString()} of ${N} results · ${durShort(left)} left</span><button type="button" class="btn plain" data-fr="stop">Stop</button>`}
  if(frFull()){const cl=id==='clusterCard'&&FR.n>CL_CAP,d=new Date(FR.at),td=new Date().toDateString()===d.toDateString();
   return`<span class="tag ok">All ${FR.n.toLocaleString()} passages</span><span class="frinfo">${cl?`Clusters use ${CL_CAP.toLocaleString()} of them, picked evenly, to keep phones fast. `:''}Collected ${td?'today':d.toLocaleDateString(undefined,{day:'numeric',month:'short'})}.</span>`}
- if(S.total<=1000)return`<span class="tag ok">Uses all ${N} passages</span>`;
- if(S.total>FR_CAP)return`<span class="frinfo">Too many results to run on all ${N}. Narrow by corpus, book or century to run on every one.</span>`;
+ if(S.hits<=1000)return`<span class="tag ok">Uses all ${N} passages</span>`;
+ if(S.hits>FR_CAP)return`<span class="frinfo">Too many results to run on all ${N}. Narrow by corpus, book or century to run on every one.</span>`;
  const P=frPlan();
  if(FR.ask===id){const others=FR_CARDS.filter(c=>{const e=$('#'+c);return e&&!e.hidden&&!FOLD.has(c)}).map(c=>$('#'+c+' h3').textContent);
-  return`<p><b>Run on all ${N} results?</b> This collects every result from Sefaria: ${P.req.toLocaleString()} requests, ${durShort(P.secs)}. It runs gently so Sefaria isn’t overloaded, and you can stop at any time.${P.reach<S.total?` ${(S.total-P.reach).toLocaleString()} results in single books past Sefaria’s 10,000 limit can’t be reached.`:''}</p><p class="frsub">The same run updates ${andList([...others,'the Passages list'])}. It is kept in this browser for 7 days.</p><div class="row"><button type="button" class="btn go" data-fr="go">Run on all results</button><button type="button" class="btn plain" data-fr="cancel">Cancel</button></div>`}
+  return`<p><b>Run on all ${N} results?</b> This collects every result from Sefaria: ${P.req.toLocaleString()} requests, ${durShort(P.secs)}. It runs gently so Sefaria isn’t overloaded, and you can stop at any time.${P.reach<S.hits?` ${(S.hits-P.reach).toLocaleString()} results in single books past Sefaria’s 10,000 limit can’t be reached.`:''}</p><p class="frsub">The same run updates ${andList([...others,'the Passages list'])}. It is kept in this browser for 7 days.</p><div class="row"><button type="button" class="btn go" data-fr="go">Run on all results</button><button type="button" class="btn plain" data-fr="cancel">Cancel</button></div>`}
  const n=U.sampleRows?U.sampleRows.length:0;
  const lead=FR.err?esc(FR.err)+' Still showing the sample.':FR.stopped?'Stopped. Still showing the sample.':n?`From a sample of ${n.toLocaleString()} of the ${N} passages.`:'Uses a sample of the passages.';
  return`<span class="frinfo">${lead}</span><button type="button" class="btn" data-fr="ask" data-card="${id}"${S.busy?' disabled':''}>${FR.err||FR.stopped?'Try again':`Run on all ${N}`} · ${durShort(P.secs)}</button>`;
@@ -2912,7 +2952,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(!
 });
 /* load each card's data only when the card nears the screen and stays there briefly (not while scrolling past), three steps at a time */
 const LAZY={parCard:['par'],relCard:['base'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],askCard:['ask'],clusterCard:['clusters'],gemCard:[]};
-const UDEPS={clusters:()=>['sample'],themes:()=>['sample','taught'],heat:()=>!S.collected&&S.total>2000?['sample']:[]};
+const UDEPS={clusters:()=>['sample'],themes:()=>['sample','taught'],heat:()=>!S.collected&&S.hits>2000?['sample']:[]};
 const LZ={seen:new Set(),run:{},tok:-1,act:0,q:[],io:null,t:{}};
 const uSlot=()=>new Promise(ok=>{if(LZ.act<3){LZ.act++;ok()}else LZ.q.push(ok)});
 const uFree=()=>{const n=LZ.q.shift();if(n)n();else LZ.act--};
@@ -3030,12 +3070,12 @@ C.col=()=> 'var(--k10)';
 const fmtDur=s=>s<40?'under a minute':s<90?'about a minute':s<5400?`about ${Math.round(s/60)} minutes`:`about ${(s/3600).toFixed(1)} hours`;
 const VAUTO=180,SAMPLE_N=20,SAMPLE_SZ=50;
 function visSecs(){
- const n=S.total,need=!(S.collected||C.sample||n<=S.size);
+ const n=S.hits,need=!(S.collected||C.sample||n<=S.size);
  const cs=need?Math.ceil(n/CPAGE)*1.1+2:0;
  let ch;if(!need){const rows=connRows();ch=[...new Set(rows.map(r=>secOf(r.ref)))].filter(x=>!C.cache.has(x)).length}else ch=Math.max(1,Math.round(n*0.7));
  return{cs,ls:ch*0.18,ch,need};
 }
-const sampleSecs=()=>SAMPLE_N*1.4+Math.round(Math.min(S.total,SAMPLE_N*SAMPLE_SZ)*0.7)*0.18;
+const sampleSecs=()=>SAMPLE_N*1.4+Math.round(Math.min(S.hits,SAMPLE_N*SAMPLE_SZ)*0.7)*0.18;
 function visMsg(){
  const e=visSecs(),t=e.cs+e.ls,n=S.total.toLocaleString();
  let m=e.need?`Map how these ${n} results quote, cite and comment on one another. This collects every result (${fmtDur(e.cs)}), then looks up Sefaria’s links for roughly ${e.ch.toLocaleString()} chapters (${fmtDur(e.ls)}): ${fmtDur(t)} in all.`:`Map how these passages quote, cite and comment on one another, using Sefaria’s links for ${e.ch.toLocaleString()} chapter${e.ch===1?'':'s'}: ${fmtDur(t)}.`;
@@ -3076,12 +3116,12 @@ function renderConn(){
  $('#list').hidden=!!S.vis;document.querySelector('.pager').hidden=!!S.vis;
  if(!vis)return;
  if(C.busy||C.pipe){$('#lkBtn').hidden=false;$('#lkSample').hidden=true;$('#lkOut').hidden=true;return}
- const full=!!S.collected||!!C.sample||S.total<=S.size;
+ const full=!!S.collected||!!C.sample||S.hits<=S.size;
  const t=visSecs(),long=t.cs+t.ls>VAUTO;
  if(!full){
   $('#lkOut').hidden=true;
   $('#lkBtn').hidden=false;$('#lkBtn').disabled=false;$('#lkBtn').textContent=`Map connections (${fmtDur(t.cs+t.ls)})`;
-  $('#lkSample').hidden=!long||S.total<=SAMPLE_N*SAMPLE_SZ*2;$('#lkSample').textContent=`Map a random sample (${fmtDur(sampleSecs())})`;
+  $('#lkSample').hidden=!long||S.hits<=SAMPLE_N*SAMPLE_SZ*2;$('#lkSample').textContent=`Map a random sample (${fmtDur(sampleSecs())})`;
   $('#lkMsg').textContent=C.note||visMsg();$('#lkScope').innerHTML='';return;
  }
  $('#lkSample').hidden=true;
@@ -3103,7 +3143,7 @@ function renderConn(){
 function visPlan(){
  if(!S.vis||!S.q||S.err)return;
  C.note='';renderConn();
- const full=!!S.collected||!!C.sample||S.total<=S.size;
+ const full=!!S.collected||!!C.sample||S.hits<=S.size;
  if(full&&C.res&&C.key===connKey(connRows())&&!C.res.missing)return;
  }
 async function runVis(){
@@ -3111,7 +3151,7 @@ async function runVis(){
  C.pipe=true;C.note='';C.ready=false;$('#lkOut').hidden=true;$('#lkSample').hidden=true;$('#lkBtn').hidden=false;$('#lkBtn').disabled=false;$('#lkBtn').textContent='Stop';syncRunBar();
  let two=false,ok=true;
  try{
-  if(!(S.collected||C.sample||S.total<=S.size)){
+  if(!(S.collected||C.sample||S.hits<=S.size)){
    two=true;C.step='Step 1 of 2 · ';progress(C.step+'Collecting every result…');
    await collect();
    if(!S.collected||(S.cinfo&&S.cinfo.stopped)){ok=false;C.note=S.collected?`Stopped after collecting ${S.collected.length.toLocaleString()} passages. Start again to map them, or narrow the search first.`:'Stopped before any results were collected.';return}
@@ -3126,7 +3166,7 @@ async function runSample(){
  C.pipe=true;C.note='';C.ready=false;$('#lkOut').hidden=true;$('#lkSample').hidden=true;$('#lkBtn').hidden=false;$('#lkBtn').textContent='Stop';syncRunBar();
  let ok=false;
  try{
-  const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.total}];
+  const jobs=S.hits>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.hits}];
   const lim=j=>Math.min(j.c,MAXR),tot=jobs.reduce((a,j)=>a+lim(j),0);
   const map=new Map(),used=new Set(),R=rand('conn');C.step='Step 1 of 2 · ';
   for(let i=0,tries=0;i<SAMPLE_N&&tries<SAMPLE_N*4&&!C.stop;tries++){
@@ -3376,7 +3416,7 @@ async function saveMap(){
  if(!C.res||!S.q)return;
  const sample=!!(C.sample&&!S.collected),src=sample?C.sample:(S.collected||S.rows);if(!src.length)return;
  const id=projId(projKey())+(sample?':s':'');
- await IDB.put('maps',id,{id,query:S.q,settings:{mode:S.mode,match:S.match,flow:S.flow,slop:S.slop,filters:[...S.filters]},sample,hubs:sample&&C.sample.hubs||0,savedAt:new Date().toISOString(),searchedAt:S.searchedAt,total:S.total,buckets:S.buckets,years:S.years,rows:src.map(slimRow),conns:(C.vp||C.res).edges.length,passages:src.length});
+ await IDB.put('maps',id,{id,query:S.q,settings:{mode:S.mode,match:S.match,flow:S.flow,slop:S.slop,filters:[...S.filters]},sample,hubs:sample&&C.sample.hubs||0,savedAt:new Date().toISOString(),searchedAt:S.searchedAt,total:S.hits,buckets:S.hb,years:S.hy,once:S.once,rows:src.map(slimRow),conns:(C.vp||C.res).edges.length,passages:src.length});
 }
 async function renderMaps(){
  const maps=(await IDB.all('maps')).sort((a,b)=>String(b.savedAt).localeCompare(String(a.savedAt)));
@@ -3389,7 +3429,7 @@ async function openMap(id){
  S.filters=Array.isArray(st.filters)?[...st.filters]:[];store.set('filters',S.filters);
  $('#q').value=m.query;$('#q').dir=dirOf(m.query);setMode(S.mode);syncOpts();chips();$('#projDlg').close();
  S.req++;S.q=m.query;nextViews();S.err=null;S.page=0;S.vis=true;S.cmp=false;S.tf='all';S.cent=null;S.centRows=null;S.tl=null;S.more={c:false,b:false};
- S.total=m.total;S.buckets=m.buckets||[];S.years=m.years||[];S.searchedAt=m.searchedAt||S.searchedAt;S.cinfo=null;
+ S.once=m.once||null;S.hits=m.total;S.hb=m.buckets||[];S.hy=m.years||[];{const O=CNT==='once'?S.once:null;S.total=O?O.n:S.hits;S.est=!!(O&&O.est);S.buckets=O?O.path:S.hb;S.years=O?O.years:S.hy}S.searchedAt=m.searchedAt||S.searchedAt;S.cinfo=null;
  const rows=m.rows||[];S.rows=rows.slice(0,S.size);S.collected=m.sample?null:rows;C.sample=m.sample?rows:null;if(C.sample)C.sample.hubs=m.hubs||0;
  C.res=null;C.key='';C.hide.clear();C.pair=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.note='';
  loadProject();try{history.replaceState(null,'',shareHash())}catch(e){}
@@ -3751,14 +3791,15 @@ const cmKey=()=>JSON.stringify([S.q,CM.b,S.mode,S.match,S.flow,S.slop,S.filters]
 /* waits for enough of several requests: all of them, k of them, or, once ms have passed, at least min. Sefaria answers most searches in a second or two but a few take much longer */
 const cmQuorum=(ps,k,min,ms)=>new Promise((ok,no)=>{let good=0,over=0,late=false,err=null;const chk=()=>{if(good>=k||over===ps.length||late&&good>=min){if(!good&&err)no(err);else ok()}};ps.forEach(p=>p.then(()=>{good++},e=>{err=e}).then(()=>{over++;chk()}));setTimeout(()=>{late=true;chk()},ms);if(!ps.length)ok()});
 const cmMemo=(k,f)=>{if(CM.memo.has(k))return CM.memo.get(k);if(CM.memo.size>60)CM.memo.clear();const p=f();CM.memo.set(k,p);p.catch(()=>CM.memo.delete(k));return p};
+const cmN0=m=>[...m.values()].reduce((a,b)=>a+b,0);
 const cmSum0=l=>l.reduce((s,x)=>s+x.doc_count,0);
 /* the search on the page already has the searched word's totals, so they aren't asked for again */
 const cmHave=q=>q===S.q&&S.okKey===useKey()&&S.cent===null&&!S.err&&S.buckets.length>0;
 const cmForms=(m,rows)=>rows.forEach(r=>toks(r.frag).forEach(t=>{if(t.hit)m.set(t.w,(m.get(t.w)||0)+1)}));
 /* one word's totals by book and year, its oldest dated result, and some of the forms it matched */
-function cmWord(q,ex){const lemma=cmWith(q,()=>settings().field,ex)==='naive_lemmatizer',make=(bk,years,rows)=>{const fm=new Map();cmForms(fm,rows);return{q,n:cmSum0(bk),bk:new Map(bk.map(x=>[x.key,x.doc_count])),years,first:rows.find(r=>validYear(r.date)!=null)||rows[0]||null,fm,forms:[],lemma}};
+function cmWord(q,ex){const lemma=cmWith(q,()=>settings().field,ex)==='naive_lemmatizer',make=(bk,years,rows,hb)=>{const fm=new Map();cmForms(fm,rows);return{q,n:cmSum0(bk),bk:new Map(bk.map(x=>[x.key,x.doc_count])),hb:new Map(hb.map(x=>[x.key,x.doc_count])),years,first:rows.find(r=>validYear(r.date)!=null)||rows[0]||null,fm,forms:[],lemma}};
  const b=cmWith(q,()=>{const b=body(0,40,undefined,'date');b.aggs=['path','comp_date'];return b},ex);
- return cmMemo('w'+JSON.stringify(b),async()=>{if(!ex&&cmHave(q)&&S.okRows)return make(S.buckets,S.years,S.okRows);const d=parse(await sw(b));return make(d.buckets,d.years,d.rows)})}
+ return cmMemo('w'+JSON.stringify(b),async()=>{if(!ex&&cmHave(q)&&S.okRows)return make(S.buckets,S.years,S.okRows,S.hb);const d=parse(await sw(b));return make(d.buckets,d.years,d.rows,d.hb)})}
 /* the forms a Hebrew search matched, for the note under the switches; filled in after the charts are up. The oldest results are all biblical spellings, so a wider sample is added, and prefixed forms count toward the bare one */
 async function cmFormsL(){const tok=CM.tok,{A,B}=CM.D;await Promise.all([A,B].map(async o=>{if(!o.lemma||!cmOne(o.q)||o.forms.length)return;
   try{const s=CM.smp.get(cmSmpK(o.q));if(s)cmForms(o.fm,[...s.rows.values()]);else if(o.n>200)cmForms(o.fm,parse(await sw(cmWith(o.q,()=>body(Math.floor(Math.min(o.n,MAXR)/2),100,undefined,true)))).rows)}catch(e){}
@@ -3780,7 +3821,8 @@ function cmPages(q,bk,ex){const k=cmSmpK(q)+(ex?'x':'');if(CM.smp.has(k))return 
 let cmFq=null;function cmFreq(){return cmFq||(cmFq=fetch('data/common.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{const m=new Map();for(const L of['he','en'])for(const[k,v]of Object.entries(d[L]))v.split(' ').forEach(w=>m.set(w,2**(k/3)));return m}).catch(()=>{cmFq=null;return new Map()}))}
 /* saved comparisons for the home screen examples */
 function cmPack(){if(!exLive()||S.filters.length)return Promise.resolve(null);const s=EXS[S.q];if(!s)return Promise.resolve(null);if(!CM.pk.has(s))CM.pk.set(s,fetch('data/examples/'+s+'-compare.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{CM.pk.delete(s);return null}));return CM.pk.get(s)}
-const cmUnpack=(q,w)=>({q,n:w.n,bk:new Map(w.bk),years:w.years.map(([key,doc_count])=>({key,doc_count})),first:w.first,fm:new Map(),forms:w.forms,lemma:w.lemma});
+const cmPick=w=>CNT==='once'&&w.once||w;
+const cmUnpack=(q,w)=>({q,n:cmPick(w).n,bk:new Map(cmPick(w).bk),hb:new Map(w.bk),years:cmPick(w).years.map(([key,doc_count])=>({key,doc_count})),first:w.first,fm:new Map(),forms:w.forms,lemma:w.lemma});
 /* called whenever the page redraws: shows or hides the tab and starts a comparison when something changed */
 function cmSync(){const on=!!(S.cmp&&S.q),box=$('#cmBox'),sec=box.parentElement;sec.classList.toggle('cmp',on);box.hidden=!on;
  [['#tabP',!on&&!S.vis],['#tabV',!on&&!!S.vis],['#tabC',on]].forEach(([id,x])=>{const t=$(id);t.setAttribute('aria-selected',x);t.tabIndex=x?0:-1});
@@ -3796,14 +3838,14 @@ async function cmRun(){const tok=CM.tok,live=()=>tok===CM.tok,a=S.q,b=CM.b,bad=c
   const[A,B]=await Promise.all([cmWord(a),sv?cmUnpack(b,sv):cmWord(b),loadWords(),loadCat().catch(()=>null)]);if(!live())return;CM.busy=false;
   if(!A.n||!B.n){CM.err='none';w.innerHTML=`<p>No results for ${[A,B].filter(x=>!x.n).map(x=>cmW(x.q)).join(' or ')}${S.filters.length?' in the places you are searching':''}. Try another spelling.</p>`;return}
   if(sv){CM.saved=pk.savedAt;A.forms=pk.forms;CM.near=pk.near[b];CM.first={rows:new Map(pk.first[b]),all:true}}
-  CM.D={A,B,P:sv?sv.both&&{n:sv.both.n,bk:new Map(sv.both.bk)}:cmOne(a)&&cmOne(b)?undefined:null};w.innerHTML='';$('#cmOut').hidden=false;cmDraw();if(!sv){cmWatch();cmBothL();cmFormsL()}track('compare',{lang:HEB.test(a)?'he':'other'})}
+  CM.D={A,B,P:sv?sv.both&&{n:cmPick(sv.both).n,bk:new Map(cmPick(sv.both).bk)}:cmOne(a)&&cmOne(b)?undefined:null};w.innerHTML='';$('#cmOut').hidden=false;cmDraw();if(!sv){cmWatch();cmBothL();cmFormsL()}track('compare',{lang:HEB.test(a)?'he':'other'})}
  catch(e){if(!live())return;CM.busy=false;CM.err=netErr(e);w.innerHTML=`<div class="errbox"><span>${esc(CM.err)}</span><button type="button" class="btn" data-cm="retry:">Try again</button></div>`}}
 
 /* three words to compare with, worked out afresh for each search from about 840 of its own passages. A word scores for turning up near the searched one,
    more for being joined to it (X and Y, X ו-Y), counted by different surroundings so that one much-quoted phrase counts once, and at most three times a book; then the number of passages each word has
    takes the edge off words that are common everywhere. */
 async function cmSug(q,ex){const heb=HEB.test(q),STOP=heb?STOP_HE:STOP_EN;let bk,n;
- if(!ex&&cmHave(q)){bk=new Map(S.buckets.map(x=>[x.key,x.doc_count]));n=cmSum0(S.buckets)}else{const o=await cmWord(q,ex);bk=o.bk;n=o.n}
+ if(!ex&&cmHave(q)){bk=new Map(S.hb.map(x=>[x.key,x.doc_count]));n=cmSum0(S.hb)}else{const o=await cmWord(q,ex);bk=o.hb;n=cmN0(bk)}
  if(!n)return[];const pF=cmFreq();
  /* Sefaria's broad Hebrew matching can be mostly about another word: ענן (cloud) brings back ענין (matter). When the word itself is a small part of the count, only exact matches are read */
  if(!ex&&heb&&cmOne(q)&&cmWith(q,()=>settings().field)==='naive_lemmatizer'&&n>2000&&((await pF).get(parseQ(q).text)||500)<n*.3&&(await pF).size){const l=await cmSug(q,true);if(l.length>2)return l}
@@ -3947,9 +3989,9 @@ let cmIO=null;
 function cmWatch(){if(cmIO)cmIO.disconnect();const tok=CM.tok;if(!('IntersectionObserver'in window)){cmNearL();cmFirstL();return}
  cmIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||tok!==CM.tok||!S.cmp)return;cmIO.unobserve(e.target);if(e.target.id==='cmNear')cmNearL();else cmFirstL()}),{rootMargin:'500px 0px'});
  cmIO.observe($('#cmNear'));cmIO.observe($('#cmFirst'))}
-async function cmSample(o){if(o.q===S.q&&U.key===useKey()&&U.an&&U.sampleRows)return U.sampleRows;return cmPages(o.q,o.bk).all}
+async function cmSample(o){if(o.q===S.q&&U.key===useKey()&&U.an&&U.sampleRows)return U.sampleRows;return cmPages(o.q,o.hb).all}
 async function cmNearL(){if(CM.near&&!CM.near.err)return;const tok=CM.tok,live=()=>tok===CM.tok,{A,B}=CM.D;CM.near={busy:1};cmNearD();
- try{cmPages(B.q,B.bk);const an=[];for(const o of[A,B]){let rows=await cmSample(o);if(!live())return;if(!HEB.test(o.q)){const en=rows.filter(r=>!r.fam||r.fam==='english');if(en.length>=rows.length/2)rows=en}an.push(cmWith(o.q,()=>analyze(rows)))}
+ try{cmPages(B.q,B.hb);const an=[];for(const o of[A,B]){let rows=await cmSample(o);if(!live())return;if(!HEB.test(o.q)){const en=rows.filter(r=>!r.fam||r.fam==='english');if(en.length>=rows.length/2)rows=en}an.push(cmWith(o.q,()=>analyze(rows)))}
   const[x,y]=an,drop=new Set([...x.forms.keys(),...y.forms.keys(),A.q,B.q]);[...drop].forEach(f=>{if(f.length>3&&f[0]==='ו')drop.add(f.slice(1))});
   const all=[];if(x.n&&y.n)new Set([...x.near.keys(),...y.near.keys()]).forEach(t=>{const p=x.near.get(t)||0,q=y.near.get(t)||0;if(p+q<3||drop.has(t)||CMSKIP.has(t))return;all.push({t,na:p,nb:q,a:p/x.n*100,b:q/y.n*100})});
   CM.near={na:x.n,nb:y.n,all,a:all.filter(v=>v.a>=1&&v.na>=3&&v.a>=2*v.b).sort((p,q)=>(q.a-q.b)-(p.a-p.b)),b:all.filter(v=>v.b>=1&&v.nb>=3&&v.b>=2*v.a).sort((p,q)=>(q.b-q.a)-(p.b-p.a)),both:all.filter(v=>v.na>=3&&v.nb>=3&&v.a<2*v.b&&v.b<2*v.a).sort((p,q)=>Math.min(q.a,q.b)-Math.min(p.a,p.b))}}
@@ -4107,7 +4149,7 @@ $('#q').addEventListener('input',e=>{e.target.dir=HEB.test(e.target.value)?'rtl'
 $('#q').addEventListener('search',()=>{if(!$('#q').value.trim())goHome()});
 function goHome(){if(!S.q)return;
  S.req++;S.q='';S.err=null;S.stop=true;if(C.pipe)C.stop=true;S.vis=false;S.cmp=false;S.goRes=false;EX.want='';
- S.total=0;S.rows=[];S.buckets=[];S.years=[];S.combo=null;S.collected=null;S.cinfo=null;S.cent=null;S.centRows=null;S.centBusy++;C.sample=null;S.tf='all';
+ S.total=S.hits=0;S.once=null;S.est=false;S.hb=[];S.hy=[];S.rows=[];S.buckets=[];S.years=[];S.combo=null;S.collected=null;S.cinfo=null;S.cent=null;S.centRows=null;S.centBusy++;C.sample=null;S.tf='all';
  try{history.replaceState(null,'',location.pathname)}catch(e){}
  busy(false);status('');scopeMsg('');$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();scrollTo(0,0)}
 const radios=(name,key)=>{document.querySelectorAll(`input[name=${name}]`).forEach(x=>{x.addEventListener('change',()=>{S[key]=x.value;store.set(key,x.value);modeHint();if(S.q)search(0,true)})})};
@@ -4133,7 +4175,7 @@ try{['sfs.tags','sfs.lang','sfs.rank','sfs.dates'].forEach(k=>localStorage.remov
 async function loadCentury(k){
  const token=++S.centBusy;S.centRows=null;
  const inC=key=>centKey(validYear(key))===k;
- const jobs=S.total>MAXR?(planJobs()||[{f:S.filters,c:S.total}]):[{f:S.filters,c:S.total,years:S.years}];
+ const jobs=S.hits>MAXR?(planJobs()||[{f:S.filters,c:S.hits}]):[{f:S.filters,c:S.hits,years:S.hy}];
  const map=new Map();let want=0,got=0;
  $('#list').classList.add('loading');
  try{
@@ -4161,6 +4203,7 @@ async function loadCentury(k){
  if(token!==S.centBusy)return;
  $('#list').classList.remove('loading');render();renderTimeline();
 }
+document.querySelectorAll('[data-cnt]').forEach(b=>b.addEventListener('click',()=>setCnt(b.dataset.cnt)));
 function setCent(k){S.cent=S.cent===k?null:k;S.cpage=0;S.centRows=null;S.centBusy++;render();renderTimeline();if(S.cent!==null&&!S.collected&&S.years.length)loadCentury(S.cent)}
 $('#tl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b||b.classList.contains('zero'))return;setCent(b.dataset.c==='u'?'u':+b.dataset.c)});
 $('#npick').addEventListener('change',e=>{const v=e.target.value;if(!v)return;if(e.target.id==='pkT')setCent(v==='u'?'u':+v);else toggleFilter(v);e.target.value=''});
