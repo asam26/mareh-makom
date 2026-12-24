@@ -1,0 +1,3 @@
+gynecology ksn,l
+gypsum 0,1d,c,5,4m,3,2,1v,1qi,l7,1t,kg,29t,n,12,26,7f,4,a,3,n,2,l,16,7,318,630
+gypt 8vt

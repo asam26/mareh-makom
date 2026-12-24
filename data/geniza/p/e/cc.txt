@@ -1,0 +1,6 @@
+cce 451
+ccg hpx,92o
+cchs 22n,ip3,1,1,1,1,1,1
+cco 661
+ccount 7,m7
+ccounts raa

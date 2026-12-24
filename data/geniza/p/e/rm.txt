@@ -1,0 +1,5 @@
+rmak n1l
+rmakc 39f
+rmakes 39f
+rmos f4o
+rmukh 39f

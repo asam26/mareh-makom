@@ -1,0 +1,2 @@
+csic 22n,ip3,1,1,1,1,1,1
+cspecially 47h
