@@ -103,9 +103,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 
 <style>
 header{background:var(--band);color:#fff;padding-block:18px 36px}
-.top{display:grid;grid-template-columns:auto 3fr auto 1fr auto;align-items:center;gap:12px;margin-bottom:38px}
-.top>.logo{grid-column:1}.topmid{grid-column:3}.top>.topr{grid-column:5}
-@media(max-width:560px){.top{grid-template-columns:auto auto;justify-content:space-between}.top>.logo{grid-column:1}.top>.topr{grid-column:2}.topmid{grid-column:1/-1;grid-row:2;justify-self:start}}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:38px}
 .topmid #projBtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:42px;padding:8px 16px}
 .topmid{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .topmid #supBtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:42px;padding:8px 16px;text-decoration:none}
@@ -118,10 +116,6 @@ header{background:var(--band);color:#fff;padding-block:18px 36px}
 @media(max-width:420px){.lname span:first-child{font-size:20px}.lname span[dir=rtl]{font-size:23px}}
 .logo .mark{width:56px;height:56px;flex:none;display:block}
 .lname{height:56px!important}
-.topr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.badge{display:block;line-height:0;border-radius:8px;background:#fff}
-.badge img{height:54px;width:auto;border-radius:8px}
-@media(max-width:520px){.badge img{height:42px}}
 .top .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 h1{font:700 clamp(30px,4.4vw,48px)/1.08 var(--he);margin:12px 0 6px}
 .lede{margin:22px 0 40px;color:rgba(255,255,255,.86);max-width:60ch;font-size:clamp(18px,1.2vw + 12px,23px);line-height:1.55}
@@ -169,6 +163,21 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
 .modes #scopeBtn b{font-weight:600}
 .modes .sx{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:4px 6px 4px 14px;border-radius:999px;background:#fff;color:var(--band);font-weight:600;font-size:15px}
 .modes .sx button{min-height:0;width:28px;height:28px;padding:0;border:0;border-radius:999px;background:rgba(0,0,0,.08);color:inherit;font-size:16px;line-height:1}
+.modes #srcBtn b{font-weight:600}
+#srcDlg{max-width:min(660px,94vw);width:100%;max-height:90vh;overflow:auto}
+#srcDlg p{margin:0 0 8px;line-height:1.5}
+#srcDlg a{color:var(--ui)}
+.srcs{list-style:none;margin:14px 0 0;padding:0}
+.srcs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.srcs h3{margin:0;font-size:17px;line-height:1.35}
+.srcs .sd{grid-column:1/-1}.srcs .sd p{margin:4px 0 0;font-size:15px}.srcs .sd .muted{font-size:13.5px}
+.srcs li.off .sd{opacity:.78}
+.srcs .on1{font-size:14px;font-weight:600;color:var(--mute);align-self:center}
+#srcDlg label.sw{margin:0;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
+#srcDlg label.sw{margin-block:-10px}
+.sw input{appearance:none;-webkit-appearance:none;flex:none;width:44px!important;height:26px;min-height:26px!important;margin:0;padding:0!important;border:0!important;border-radius:999px!important;background:var(--mute)!important;position:relative;cursor:pointer;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:var(--acc)!important}.sw input:checked::after{transform:translateX(18px)}
 #rg{max-width:680px;margin-top:14px;padding:14px 16px 16px;border-radius:12px;background:rgba(255,255,255,.1)}
 #rg[hidden],#scopeNote[hidden]{display:none}
 #rgIn{width:100%;min-height:46px;padding:8px 14px;border-radius:10px;border:0;background:#fbf7ef;color:#2b2420;font-size:17px;box-sizing:border-box;color-scheme:light}
@@ -257,7 +266,6 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
   <div class="top">
    <a class="logo" href="#about" data-about=""><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e3b44c" fill-rule="evenodd" d="M18.32 98.00Q18.32 86.10 19.05 77.58Q19.77 69.06 21.46 62.54Q23.15 56.03 26.04 50.08L30.70 40.43Q31.51 38.98 31.11 37.94Q30.70 36.89 29.10 36.73L21.06 35.45Q17.36 34.80 15.11 32.07Q12.85 29.34 12.85 23.23Q12.85 18.56 13.98 14.22Q15.11 9.88 16.47 6.58Q17.84 3.29 18.48 2.00L21.54 2.00L21.54 4.25Q21.54 6.82 22.66 7.95Q23.79 9.08 25.56 9.40L34.08 10.52Q37.62 11.01 39.39 13.10Q41.16 15.19 41.80 18.16Q42.44 21.14 42.44 24.35Q42.44 26.60 42.20 28.61Q41.96 30.62 41.64 32.07L41.80 32.39Q45.02 30.78 47.99 27.57Q50.96 24.35 53.22 19.53Q55.47 14.70 56.59 8.43L58.04 8.43Q59.49 8.43 62.38 9.48Q65.28 10.52 68.41 12.37Q71.55 14.22 73.96 16.47Q78.94 20.81 81.76 27.17Q84.57 33.52 85.86 40.67Q87.15 47.83 87.15 54.58Q87.15 61.02 86.34 69.06Q85.54 77.10 84.41 84.81Q83.29 92.53 82.48 98.00ZM38.65 91.25Q38.65 84.82 39.04 80.22Q39.43 75.62 40.34 72.10Q41.25 68.58 42.81 65.37L45.33 60.16Q45.77 59.38 45.55 58.81Q45.33 58.25 44.46 58.16L40.12 57.47Q38.12 57.12 36.91 55.64Q35.69 54.17 35.69 50.87Q35.69 48.35 36.30 46.01Q36.91 43.66 37.65 41.88Q38.39 40.10 38.73 39.41L40.38 39.41L40.38 40.62Q40.38 42.01 40.99 42.62Q41.60 43.23 42.55 43.40L47.16 44.01Q49.07 44.27 50.02 45.40Q50.98 46.53 51.32 48.13Q51.67 49.74 51.67 51.48Q51.67 52.69 51.54 53.78Q51.41 54.86 51.24 55.64L51.32 55.82Q53.06 54.95 54.67 53.21Q56.27 51.48 57.49 48.87Q58.70 46.27 59.31 42.88L60.09 42.88Q60.88 42.88 62.44 43.44Q64.00 44.01 65.69 45.01Q67.39 46.01 68.69 47.22Q71.38 49.57 72.90 53.00Q74.42 56.43 75.12 60.29Q75.81 64.15 75.81 67.80Q75.81 71.27 75.38 75.62Q74.94 79.96 74.33 84.13Q73.73 88.29 73.29 91.25L49.59 91.25L52.10 77.27L71.82 77.27Q71.99 75.70 72.12 74.23Q72.25 72.75 72.25 71.62Q72.25 67.63 71.03 64.50Q69.82 61.38 67.26 59.55Q64.70 57.73 60.61 57.73Q57.23 57.73 54.84 58.81Q52.45 59.90 51.02 61.25Q49.59 62.59 48.81 63.55Q46.37 66.41 44.94 70.45Q43.51 74.49 42.94 79.65Q42.38 84.82 42.38 91.25Z"/></svg><span class="vh">About </span><span class="lname"><span>Mareh Makom<span class="beta">Beta</span></span><span dir="rtl">מראה מקום</span></span></a>
    <div class="topmid"><button class="btn" id="projBtn" type="button">My searches</button><a class="btn" id="supBtn" href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="header">Support this project</a></div>
-   <div class="topr"><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
   <section id="homeMap" aria-labelledby="hmH">
    <div id="hmBox"></div>
@@ -280,6 +288,7 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
   <div class="modes" role="group" aria-label="Search options">
    <span id="scopeChips" style="display:contents"></span><button type="button" id="scopeBtn" aria-expanded="false" aria-controls="rg">Search in: <b>whole library</b> ▾</button>
    <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Advanced search</button>
+   <button type="button" id="srcBtn" data-src="search" aria-haspopup="dialog">Data sources: <b>all</b></button>
   </div>
   <p class="qnote" id="scopeNote" hidden aria-live="polite"></p>
   <div id="rg" hidden>
@@ -556,6 +565,8 @@ button.ubar{cursor:pointer}button.ubar:hover span{text-decoration:underline}
 .gform .btn{min-height:40px}
 .cw{border:0;background:none;color:var(--ui);font-family:var(--he);padding:2px 5px;font-weight:700}
 .cw:nth-child(3n){color:var(--act)}.cw:nth-child(3n+1){color:var(--ink)}
+.askq{padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}.askq:first-child{border-top:0}.askq>a{display:block;color:inherit;font-weight:600;text-decoration:none;overflow-wrap:anywhere}.askq>a:hover{text-decoration:underline}.askq small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}.askq small a{color:inherit}
+#askFoot{margin:8px 0 0}#askFoot a,#ask p a{color:var(--ui)}#askFoot:empty{display:none}
 .tbar small{color:var(--mute);margin-inline-start:6px;font-family:var(--he)}
 a.ubar{text-decoration:none;color:inherit}a.ubar:hover span{text-decoration:underline}
 .clsvg circle{stroke:var(--card);stroke-width:.6;cursor:pointer;fill-opacity:.72}.clsvg circle.dim{fill-opacity:.12;stroke-opacity:.3}.lgb{display:inline-flex;align-items:center;gap:0;min-height:30px;padding:2px 9px;border:1px solid transparent;border-radius:999px;background:none;color:inherit;font:inherit;cursor:pointer}.lgb small{margin-inline-start:5px}.lgb:hover{border-color:var(--line)}.lgb[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600}#clLegend .lgb{text-decoration:none!important;opacity:1!important}#clLegend:has(.lgb[aria-pressed=true]) .lgb[aria-pressed=false]{opacity:.55!important}.clsvg circle:hover{stroke:var(--ink);stroke-width:1.5}
@@ -892,6 +903,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="pgrid">
     <div class="chart" id="themeCard"><div class="cardh"><h3>Themes Sefaria has tagged</h3></div><p class="cnote" id="themeNote"></p><div class="subseg rankseg" hidden><span>Rank by</span><span class="seg2 sm" role="group" aria-label="Rank by"><button type="button" data-rk="x">Compared with usual</button><button type="button" data-rk="n">Most frequent</button></span></div><div id="themes"></div></div>
     <div class="chart" id="taughtCard"><div class="cardh"><h3>Most taught today</h3></div><p class="cnote">How many public source sheets on Sefaria quote each passage, a sign of what teachers use now. <span class="tapw">Click</span> one to open it.</p><details class="cmore"><summary>About this chart</summary><p>Counts sheets for the passages Sefaria ranks as most popular. Counts are kept in this browser for up to 30 days.</p></details><div id="taught"></div></div>
+    <div class="chart wide" id="askCard"><div class="cardh"><h3>People are asking about this</h3></div><p class="cnote" id="askNote"></p><details class="cmore" hidden><summary>About this list</summary><p></p></details><div id="ask"></div><p class="cnote" id="askFoot"></p></div>
     </div>
    </section>
   </div></div>
@@ -1050,7 +1062,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
  window.ldApply=f=>{const dk=f?f==='dark':mq.matches;els.forEach((x,i)=>{x.textContent=src[i].replace(re,(m,a,b)=>(dk?b:a).trim())})};
  ldApply();try{mq.addEventListener('change',()=>ldApply())}catch(e){mq.addListener(()=>ldApply())}})();</script>
 <div id="slowNote" role="status" hidden>Sefaria is answering slowly right now. Still working on it…</div>
-<footer><div class="wrap"><a href="#about" data-about="" style="color:inherit;font-weight:600">About</a> · <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="footer" style="color:inherit;font-weight:600">Support this project</a> · Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
+<footer><div class="wrap"><a href="#about" data-about="" style="color:inherit;font-weight:600">About</a> · <button type="button" class="linkbtn" data-src="footer" style="font-weight:600">Data sources</button> · <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="footer" style="color:inherit;font-weight:600">Support this project</a> · Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
 
 <dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
  <form method="dialog">
@@ -1082,18 +1094,27 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <div class="drow"><button class="btn" type="button" id="supNo">Close</button><a class="btn pri" id="supGo" href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener">Contribute through Stripe</a></div>
  </div>
 </dialog>
+<dialog id="srcDlg" aria-labelledby="srcH">
+ <div>
+  <h2 id="srcH" tabindex="-1" autofocus style="outline:none">Data sources</h2>
+  <p>Every search runs on Sefaria. Other sources add cards to Patterns. Switch one off and its cards disappear, and your searches are no longer sent there.</p>
+  <ul class="srcs" id="srcList"></ul>
+  <p class="muted small" style="border-top:1px solid var(--line);padding-top:12px">Your choices are remembered in this browser. Map outlines come from Natural Earth. Mareh Makom is an independent project, not run by any of these organizations.</p>
+  <div class="drow"><button class="btn" type="button" id="srcAll" hidden></button><button class="btn pri" type="button" id="srcClose">Done</button></div>
+ </div>
+</dialog>
 <dialog id="aboutDlg" aria-labelledby="aboutH">
  <div>
   <h2 id="aboutH">About Mareh Makom</h2>
   <p>Mareh Makom is a free, open-source tool for exploring a word or phrase across Jewish textual history. It counts, charts and maps every result in Sefaria’s library, lets you narrow them by corpus, book or century, and lets you tag, annotate and export what you need.</p>
   <h3>Built on Sefaria</h3>
-  <p>Powered by Sefaria and <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" target="_blank" rel="noopener">listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" target="_blank" rel="noopener">Sefaria API</a>, and each passage keeps the license of its version.</p>
+  <p>Powered by Sefaria and <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" target="_blank" rel="noopener">listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" target="_blank" rel="noopener">Sefaria API</a>, and each passage keeps the license of its version. <button type="button" class="linkbtn" data-src="about">See all data sources</button>.</p>
   <h3>Free and open source</h3>
   <p>No account and no fee. The code is public on <a href="https://github.com/asam26/mareh-makom" target="_blank" rel="noopener">GitHub</a> under the MIT License, so anyone can check how it works or build on it.</p>
   <h3 id="support" tabindex="-1">Support this project</h3>
   <p>You can support Mareh Makom by <a href="#feedback" data-about="feedback">telling us what you think</a>, sharing it with others, or contributing financially. Contributions are greatly appreciated, and all money is used directly to support the technology needed to maintain and build this site. <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="about">Share or contribute</a>.</p>
   <h3>Your privacy</h3>
-  <p>Searches go straight from your browser to Sefaria. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
+  <p>Searches go straight from your browser to Sefaria. When you scroll to “People are asking about this”, the search word also goes to Stack Exchange, which runs Mi Yodeya, to find questions about it. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
   <h2 class="sec" id="numbers" tabindex="-1">What the numbers mean</h2>
   <p class="muted small">How the site counts, samples and dates what it finds, so you can rely on the results and cite them.</p>
   <h3>What one result is</h3>
@@ -1498,7 +1519,7 @@ async function search(page=0,fromInput=false){
  if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
  if(page===0){trSearch();loadSB();if(fromInput){FB.n++;store.set('fbN',FB.n)}}
  S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
- if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();nextViews();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.par=null;U.parSel=-1;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.heat=null;U.err={}}}
+ if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();nextViews();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.par=null;U.parSel=-1;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.clusters=null;U.heat=null;U.err={}}}
  try{history.replaceState(null,'',shareHash())}catch(e){}
  busy(page===0);$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
  try{
@@ -1951,7 +1972,7 @@ const tapW=()=>FINE.matches?'Click':'Tap';
 const commS=t=>t.replace(/ Commentary$/,' comm.');
 const uw=id=>Math.max(280,Math.round($(id).clientWidth||600));
 /* loading state: what is loading and about how long it will take, from the requests each step makes and how fast Sefaria has been answering */
-const BOXSTEP={'#par':'par','#rel':'base','#stream':'groups','#first':'groups','#books':'books','#map':'books','#phrases':'sample','#near':'sample','#forms':'sample','#themes':'themes','#taught':'taught','#clusters':'clusters','#heat':'heat','#gem':'gem','#sb':'sb'};
+const BOXSTEP={'#par':'par','#rel':'base','#stream':'groups','#first':'groups','#books':'books','#map':'books','#phrases':'sample','#near':'sample','#forms':'sample','#themes':'themes','#taught':'taught','#ask':'ask','#clusters':'clusters','#heat':'heat','#gem':'gem','#sb':'sb'};
 function stepSecs(k,seen=new Set()){
  if(seen.has(k))return 0;seen.add(k);const a=LAT.v,R=n=>Math.ceil(n)*a,dep=x=>stepSecs(x,seen);
  const done={sample:!!U.an,taught:!!U.taught}; const D=x=>done[x]?0:dep(x);
@@ -1966,6 +1987,7 @@ function stepSecs(k,seen=new Set()){
   case'clusters':return D('sample')+4;
   case'heat':return(!S.collected&&S.hits>2000?D('sample'):0)+(S.collected?0:S.hits<=2000?R(S.hits/250):0)+R(1);
   case'sb':return R(1);
+  case'ask':return 3;
   default:return R(1);
  }
 }
@@ -2372,9 +2394,93 @@ function syncTg(){document.querySelectorAll('[data-tg]').forEach(b=>b.setAttribu
 function renderUse(){
  const box=$('#useBox');const on=!!(S.vis&&S.q&&S.total&&!S.err);box.hidden=!on;if(!on)return;
  soDraw();syncTg();document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===U.st));document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));
- drawRel();drawStream();drawFirst();drawBooks();drawMap();drawSets();drawPar();drawWords();drawGem();drawThemes();drawTaught();drawClusters();drawHeat();
+ drawRel();drawStream();drawFirst();drawBooks();drawMap();drawSets();drawPar();drawWords();drawGem();drawThemes();drawTaught();drawAsk();drawClusters();drawHeat();
  document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===(U.cc||'corpus')));
  drawFR();
+}
+/* ---------- questions people ask: Mi Yodeya, the Jewish questions site on the Stack Exchange network ----------
+   Asked straight from the browser through the Stack Exchange API, which allows only so many requests a day,
+   so answers are kept in this browser for a week and each search uses at most ASK_MAX requests. The site is in English, so a Hebrew word is
+   looked up under the English name Sefaria's topics give it and under its sound in English letters, worked out from the vowels in Sefaria's dictionaries. */
+/* the site's Stack Exchange API key goes between these quotes. Empty, the card still works, with 300 lookups a day for each internet connection instead of 10,000.
+   Stack Exchange doesn't treat the key as secret; if it ever refuses it, the card carries on without. */
+const ASK_KEY='';
+const ASK_API='https://api.stackexchange.com/2.3/',ASK_SITE='https://judaism.stackexchange.com/',ASK_MAX=4,ASK_TTL=7*864e5,ASK={off:0,noKey:false};
+const HEV={'\u05b0':'e','\u05b1':'e','\u05b2':'a','\u05b3':'o','\u05b4':'i','\u05b5':'e','\u05b6':'e','\u05b7':'a','\u05b8':'a','\u05b9':'o','\u05ba':'o','\u05bb':'u','\u05c7':'o'};
+const HEC={'א':'','ב':'v','ג':'g','ד':'d','ה':'h','ו':'v','ז':'z','ח':'ch','ט':'t','י':'y','כ':'ch','ך':'ch','ל':'l','מ':'m','ם':'m','נ':'n','ן':'n','ס':'s','ע':'','פ':'f','ף':'f','צ':'tz','ץ':'tz','ק':'k','ר':'r','ש':'sh','ת':'t'};
+/* a word with vowels, in the English spelling most writers use: חֶסֶד is chesed, שְׁכִינָה is shechinah */
+function askSound(w){
+ const L=[...String(w).normalize('NFD').matchAll(/([א-ת])([\u0591-\u05c7]*)/g)].filter((m,i,a)=>!(m[1]==='ו'&&!m[2]&&i&&a[i-1][1]==='ו')).map(m=>({c:m[1],m:m[2],v:[...m[2]].map(x=>HEV[x]).find(x=>x!==undefined)||'',sh:m[2].includes('\u05b0'),d:m[2].includes('\u05bc')}));
+ let out='';
+ L.forEach((x,i)=>{const last=i===L.length-1,prev=L[i-1];let c=HEC[x.c],v=x.v;
+  if(x.c==='ו'&&x.d&&!v&&!(prev&&prev.v&&!prev.sh)){out+='u';return}
+  if(x.c==='ו'&&(x.m.includes('\u05b9')||x.m.includes('\u05ba'))&&!(prev&&prev.v&&!prev.sh)){out+='o';return}
+  if(x.c==='י'&&!v&&!x.sh&&prev&&(prev.v==='i'||prev.v==='e'))return;
+  if(x.d)c={'ב':'b','כ':'k','ך':'k','פ':'p','ף':'p'}[x.c]||c;
+  if(x.c==='ש'&&x.m.includes('\u05c2'))c='s';
+  if(x.sh&&i>0&&!(prev&&prev.sh))v='';
+  /* a last ח or ע with a patach is said vowel first: ruach, not rucha */
+  if(last&&v==='a'&&(x.c==='ח'||x.c==='ע')&&i>0){out+='a'+c;return}
+  out+=c+v});
+ return out.replace(/^(b|k)e(?=[rl])/,'$1').replace(/^tze(?=n|d)/,'tz')}
+/* the same sound as others write it: a last t as s (kashrut, kashrus), a last ah as a (teshuvah, teshuva) */
+const askAlt=s=>/[aeiou]t$/.test(s)?s.slice(0,-1)+'s':/ah$/.test(s)?s.slice(0,-1):'';
+const askBones=s=>s.toLowerCase().replace(/kh/g,'ch').replace(/[^a-z]/g,'').replace(/h$/,'').replace(/[aeiou]/g,'').replace(/(.)\1/g,'$1');
+/* the dictionary spelling with vowels that most dictionaries agree on for these letters */
+async function askVowels(w){let d;try{d=await api('/api/words/'+encodeURIComponent(w))}catch(e){return''}
+ const n=new Map();(Array.isArray(d)?d:[]).forEach(x=>{const h=String(x.headword||'').replace(/[^\u05b0-\u05c7א-ת ]/g,'').trim();if(/\s/.test(h)||!/[\u05b0-\u05bb]/.test(h)||norm(h)!==norm(w))return;const s=askSound(h);if(s)n.set(s,(n.get(s)||0)+1)});
+ return[...n].sort((a,b)=>b[1]-a[1]).map(x=>x[0])[0]||''}
+/* what to look up in the titles: the words as typed and, for Hebrew, their sounds and English names. OR searches use every word, NOT searches only the first.
+   tr marks a translation (Clouds for ענן): it brings looser matches, so it is only used when the word itself finds few questions */
+async function askTerms(){
+ const P=QP(),ws=P.kind==='or'?P.terms:P.kind==='not'?[P.terms[0]]:[P.text||S.q],out=[],add=(t,tr)=>{t=String(t||'').replace(/["“”?*:()\[\]]/g,' ').replace(/\s+/g,' ').trim();if(t.length>1&&!out.some(x=>x.t.toLowerCase()===t.toLowerCase()))out.push({t,tr:!!tr})};
+ if(!HEB.test(S.q)){ws.forEach(w=>add(w));return out.slice(0,ASK_MAX)}
+ ws.forEach(w=>add(w.replace(/[\u0591-\u05c7]/g,'')));
+ const J=RK.t||await fetch('data/topics.json').then(r=>r.ok?r.json():null).catch(()=>null),names=[],sounds=[],alts=[];
+ for(const w of ws){const k=norm(w);
+  if(J)Object.values(J.t).forEach(([en,he])=>{if(!he||norm(he.replace(/\(.*?\)/g,''))!==k)return;en=en.normalize('NFD').replace(/[\u0300-\u036f]/g,'');const m=en.match(/^(.*?)\s*\((.*?)\)\s*$/);/* Hesed (Kabbalah) says which one is meant; Repentance (Teshuvah) gives two names */if(m&&!/\(/.test(he))names.push(m[2],m[1]);else names.push(m?m[1]:en)});
+  if(!/\s/.test(w)&&!exLive()){const s=await askVowels(w);if(s){sounds.push(s);if(askAlt(s))alts.push(askAlt(s))}}}
+ const near=n=>sounds.some(s=>askBones(s)===askBones(n))||(!sounds.length&&names.length===1&&exLive());
+ sounds.forEach(t=>add(t));names.filter(near).forEach(t=>add(t));alts.forEach(t=>add(t));names.filter(n=>!near(n)).forEach(t=>add(t,1));
+ return out}
+const ASKC=store.get('askC',{})||{};
+function askSave(){const e=Object.entries(ASKC).filter(([,x])=>x&&Date.now()-x[0]<ASK_TTL).sort((a,b)=>b[1][0]-a[1][0]).slice(0,120);Object.keys(ASKC).forEach(k=>delete ASKC[k]);e.forEach(([k,v])=>ASKC[k]=v);store.set('askC',ASKC)}
+/* titles and names arrive with HTML codes in them (&quot;), so they are read as text and written out escaped */
+const askText=s=>{const t=document.createElement('textarea');t.innerHTML=String(s||'');return t.value};
+const askLink=u=>{try{const x=new URL(u);return x.protocol==='https:'&&/(^|\.)stackexchange\.com$/.test(x.hostname)?x.href:''}catch(e){return''}};
+/* questions with these words in the title, highest-voted first; Purim jokes (their own tag) and closed questions are left out */
+async function askGet(t){const keyed=!!ASK_KEY&&!ASK.noKey;
+ const k=t.toLowerCase(),c=ASKC[k];if(c&&Date.now()-c[0]<ASK_TTL)return c[1];
+ if(Date.now()<ASK.off)throw new Error('ASKBUSY');
+ const ac=typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),15000):0;let j;
+ try{const r=await fetch(ASK_API+'search/advanced?'+new URLSearchParams({site:'judaism',order:'desc',sort:'votes',pagesize:'21',closed:'false',nottagged:'purim-torah-in-jest',title:t}),Object.assign(keyed?{headers:{Authorization:'Bearer '+ASK_KEY}}:{},ac?{signal:ac.signal}:{}));j=await r.json()}
+ finally{clearTimeout(tm)}
+ if(j.backoff)ASK.off=Date.now()+j.backoff*1000;
+ if(j.error_id&&j.error_id!==502&&keyed){ASK.noKey=true;return askGet(t)}
+ if(j.error_id){if(j.error_id===502){const s=(String(j.error_message).match(/(\d+) seconds/)||[])[1];ASK.off=Date.now()+Math.min(36e5,(+s||60)*1000)}throw new Error(j.error_id===502?'ASKBUSY':'ASKERR')}
+ const out=(j.items||[]).map(x=>({id:x.question_id,t:askText(x.title),u:askLink(x.link),s:x.score||0,a:x.answer_count||0,y:new Date((x.creation_date||0)*1000).getUTCFullYear(),by:askText(x.owner&&x.owner.display_name)||'a former member',bu:askLink(x.owner&&x.owner.link),lic:x.content_license||''})).filter(x=>x.id&&x.t&&x.u);
+ ASKC[k]=[Date.now(),out];askSave();return out}
+/* the one switch for the card and its requests: Hebrew and English searches only. A sources chooser can add its own test here */
+const askOn=()=>srcOn('my')&&!!nmLang();
+/* one failed lookup doesn't lose the others; the card reports an error only when none answered */
+async function loadAsk(live){
+ if(!srcOn('my'))return null;if(!askOn())return{terms:[],used:[],rows:[]};
+ const seen=new Map(),used=[],asked=[];let err=null,got=0;
+ for(const x of await askTerms()){if(!live()||!srcOn('my'))return null;if(asked.length>=ASK_MAX||x.tr&&seen.size>=7)break;asked.push(x);try{const L=await askGet(x.t);got++;const n=seen.size;L.forEach(q=>{if(!seen.has(q.id))seen.set(q.id,{...q,tr:x.tr})});if(seen.size>n)used.push(x)}catch(e){err=e}}
+ if(!got&&err)throw err;
+ return{terms:asked,used,rows:[...seen.values()].sort((a,b)=>a.tr-b.tr||b.s-a.s||b.a-a.a).slice(0,21)}}
+const askErr=e=>String(e&&e.message)==='ASKBUSY'?'Mi Yodeya allows only so many lookups a day from one internet connection, and this one has reached the limit for now.':'Couldn’t reach Mi Yodeya just now.';
+const askSee=t=>ASK_SITE+'search?q='+encodeURIComponent(t);
+function drawAsk(){
+ const card=$('#askCard'),box='#ask',F=$('#askFoot');card.hidden=!askOn();say('#askNote','');F.innerHTML='';queueHid();if(card.hidden)return;
+ if(U.err.ask){$(box).innerHTML=uErr('ask')+`<p class="small"><a href="${esc(askSee(S.q))}" target="_blank" rel="noopener">Search Mi Yodeya yourself</a></p>`;return}
+ if(!U.ask){load(box,'Looking for questions on Mi Yodeya…');return}
+ const A=U.ask,own=A.used.filter(x=>!x.tr),tr=A.used.filter(x=>x.tr),say2=a=>{a=a.map(x=>`“\u2068${x.t}\u2069”`);return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' or '+a[a.length-1]},best=(A.used.find(x=>!HEB.test(x.t))||A.used[0]||A.terms.find(x=>!HEB.test(x.t))||{t:S.q}).t;
+ F.innerHTML=`From <a href="${ASK_SITE}" target="_blank" rel="noopener">Mi Yodeya</a>, part of the Stack Exchange network, where anyone can ask or answer. Questions belong to their authors, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>. <a href="${esc(askSee(best))}" target="_blank" rel="noopener">Search there for “<bdi>${esc(best)}</bdi>”</a>`;
+ if(!A.rows.length){$(box).innerHTML=`<p class="muted small">No question on Mi Yodeya has ${esc(say2(A.terms))} in its title.</p>`;return}
+ say('#askNote',(own.length?`Real questions with ${say2(own)} in the title, highest-voted first.${tr.length?` Below them are questions with a translation, ${say2(tr)}.`:''}`:`Real questions with a translation, ${say2(tr)}, in the title, highest-voted first.`)+` ${tapW()} one to read the answers.`,
+  (HEB.test(S.q)?'Most people on Mi Yodeya write in English, so a Hebrew word is also looked up by its sound in English letters, worked out from Sefaria’s dictionaries, and by its English name. A translation is used only when the word itself finds fewer than seven questions. ':'')+'Up to 21 questions are listed. Closed questions and Purim jokes are left out. Answers are kept in this browser for a week.');
+ $(box).innerHTML=cap('ask',A.rows.map(x=>`<div class="askq"><a href="${esc(x.u)}" target="_blank" rel="noopener" dir="auto">${esc(x.t)}</a><small>Asked by ${x.bu?`<a href="${esc(x.bu)}" target="_blank" rel="noopener"><bdi>${esc(x.by)}</bdi></a>`:`<bdi>${esc(x.by)}</bdi>`}, ${x.y} · ${x.a?x.a+(x.a===1?' answer':' answers'):'no answers yet'} · ${x.s.toLocaleString()} ${Math.abs(x.s)===1?'vote':'votes'}</small></div>`));
 }
 /* themes, taught today, usage clusters, chapter heat strip */
 const slugTitle=s=>String(s).split('-').map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(' ');
@@ -2667,14 +2773,14 @@ async function loadMs(r){
 }
 
 const uErr=k=>`<p class="muted small">${esc(U.err[k])} <button type="button" class="nclear" data-retry="${k}">Try again</button></p>`;
-const USTEPS={par:[loadPar,v=>{U.par=v},()=>drawPar()],base:[()=>loadBase(),v=>{U.base=v},()=>drawRel()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v;U.clZ=null;U.clZs=[]},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
-async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=netErr(e)}if(live())draw();drawFR();soDraw()}
+const USTEPS={par:[loadPar,v=>{U.par=v},()=>drawPar()],base:[()=>loadBase(),v=>{U.base=v},()=>drawRel()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v;U.clZ=null;U.clZs=[]},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],ask:[loadAsk,v=>{U.ask=v},()=>drawAsk()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
+async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=k==='ask'?askErr(e):netErr(e)}if(live())draw();drawFR();soDraw()}
 async function runUse(){
  if(!S.vis||!S.q||S.err||!S.total){renderUse();return}
  const key=useKey();if(U.key===key){renderUse();return}
- U.key=key;U.allB={booksCard:false,mapCard:false};U.booksFull=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.clusters=null;U.clZ=null;U.clZs=[];U.heat=null;U.par=null;U.parSel=-1;U.err={};
+ U.key=key;U.allB={booksCard:false,mapCard:false};U.booksFull=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.clusters=null;U.clZ=null;U.clZs=[];U.heat=null;U.par=null;U.parSel=-1;U.err={};
  LZ.seen.clear();renderUse();lzWatch();
- if(exLive())Object.keys(LAZY).forEach(lzSee);
+ if(exLive())Object.keys(LAZY).forEach(id=>{if(id!=='askCard')lzSee(id)});
 }
 /* ---------- run a card on every result ---------- */
 /* book dates and places come from a catalog built from Sefaria's export (data/catalog.json), so no lookups are needed */
@@ -2845,7 +2951,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(!
  else if(a==='thstop'){if(FR.th)FR.th.stop=true}
 });
 /* load each card's data only when the card nears the screen and stays there briefly (not while scrolling past), three steps at a time */
-const LAZY={parCard:['par'],relCard:['base'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],clusterCard:['clusters'],gemCard:[]};
+const LAZY={parCard:['par'],relCard:['base'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],askCard:['ask'],clusterCard:['clusters'],gemCard:[]};
 const UDEPS={clusters:()=>['sample'],themes:()=>['sample','taught'],heat:()=>!S.collected&&S.hits>2000?['sample']:[]};
 const LZ={seen:new Set(),run:{},tok:-1,act:0,q:[],io:null,t:{}};
 const uSlot=()=>new Promise(ok=>{if(LZ.act<3){LZ.act++;ok()}else LZ.q.push(ok)});
@@ -3537,6 +3643,7 @@ const CEXP={
  formsCard:{name:'word-forms',body:['#forms'],csv:()=>U.an?[['Form','Passages in sample'],...[...U.an.forms].sort((a,b)=>b[1]-a[1])]:null},
  themeCard:{name:'themes',body:['#themes'],csv:()=>U.themes&&RK.v==='x'&&(rkThemes(U.themes)||[]).length>2?[['Topic','Hebrew','Sefaria topic page','Tagged passages','Times its usual rate'],...rkThemes(U.themes).map(([t,c,x])=>[RK.t.t[t][0],RK.t.t[t][1],'https://www.sefaria.org/topics/'+t,c,+x.toFixed(1)])]:U.themes&&U.themes.top?[['Topic','Hebrew','Sefaria topic page','Tagged passages'],...U.themes.top.map(([t,c])=>[(U.tt[t]||{}).en||t,(U.tt[t]||{}).he||'','https://www.sefaria.org/topics/'+t,c])]:null},
  taughtCard:{name:'most-taught',body:['#taught'],csv:()=>U.taught?[['Passage','Hebrew reference','Public source sheets','Link'],...U.taught.map(x=>[x.r.ref,x.r.he,x.n,sUrl(x.r.ref)])]:null},
+ askCard:{name:'questions-people-ask',noImg:true,csv:()=>U.ask&&U.ask.rows&&U.ask.rows.length?[['Question','Link','Asked by','Author page','Year','Answers','Votes','License'],...U.ask.rows.map(x=>[x.t.replace(/^(?=[=+@-])/,"'"),x.u,x.by.replace(/^(?=[=+@-])/,"'"),x.bu,x.y,x.a,x.s,x.lic])]:null},
  clusterCard:{name:'usage-clusters',body:['#clusters svg','#clLegend'],csv:()=>{const K=U.clusters;if(!K||!K.pts)return null;return[['Passage','Corpus','Year','Era','Cluster','Cluster words','x','y'],...K.pts.map(p=>{const y=rowYear(p.r),e=eraIdx(y);return[p.r.ref,corpusOf(p.r),y??'',e>=0?ERAS[e].n:'',p.c+1,(K.labels[p.c]||{words:[]}).words.join(' '),p.x.toFixed(3),p.y.toFixed(3)]})]}},
  parCard:{name:'torah-portions',body:['#par'],csv:()=>{if(!U.par||U.par.none)return null;return[['Portion','Hebrew','Starts','Verses in portion','Verses that use it','Per 100 verses','Verses'],...PARS.map((p,i)=>[p[0],p[1],`${p[2]} ${p[3]}:${p[4]}`,p[5],U.par.cnt[i],+(U.par.cnt[i]/p[5]*100).toFixed(2),U.par.refs[i].map(r=>r.ref).join('; ')])]}},
  setsCard:{name:'corpus-period-place',body:['#sets svg'],csv:()=>{const D=U.sets;if(!D)return null;return[['Corpus','Period written','Place written','Results'],...D.rows.slice().sort((a,b)=>b.n-a.n).map(r=>[D.C0[r.c],D.E0[r.e],D.R0[r.r],r.n])]}},
@@ -3614,7 +3721,7 @@ function cardCsv(id){const cfg=CEXP[id];if(!cfg)return;const rows=cfg.csv();if(!
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';download(slug()+'-'+cfg.name+'.csv','﻿'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv')}
 function addCardExports(){Object.keys(CEXP).forEach(id=>{const card=$('#'+id);if(!card||card.querySelector('.cexp'))return;
  let h=card.querySelector('.cardh,.tlhead');if(!h){const h3=card.querySelector('h3');h=document.createElement('div');h.className='cardh';h3.replaceWith(h);h.append(h3)}
- h.insertAdjacentHTML('beforeend',`<details class="exp cexp"><summary class="btn sm" aria-label="Export this chart">Export ▾</summary><div class="menu"><div class="cxmode" role="group" aria-label="Image colors"><span>Image colors</span><span class="seg2 sm"><button type="button" data-cxm="light" aria-pressed="${store.get('cxMode','light')!=='dark'}">Light</button><button type="button" data-cxm="dark" aria-pressed="${store.get('cxMode','light')==='dark'}">Dark</button></span></div><button type="button" data-cx="png" data-card="${id}">Image (PNG)<small>For slides and documents</small></button><button type="button" data-cx="svg" data-card="${id}">SVG<small>Sharp at any size, for papers</small></button><button type="button" data-cx="csv" data-card="${id}">Data (CSV)<small>The numbers behind this chart</small></button></div></details>`)})}
+ h.insertAdjacentHTML('beforeend',`<details class="exp cexp"><summary class="btn sm" aria-label="Export this chart">Export ▾</summary><div class="menu">${CEXP[id].noImg?`<button type="button" data-cx="csv" data-card="${id}">Data (CSV)<small>The questions, with links and authors</small></button>`:`<div class="cxmode" role="group" aria-label="Image colors"><span>Image colors</span><span class="seg2 sm"><button type="button" data-cxm="light" aria-pressed="${store.get('cxMode','light')!=='dark'}">Light</button><button type="button" data-cxm="dark" aria-pressed="${store.get('cxMode','light')==='dark'}">Dark</button></span></div><button type="button" data-cx="png" data-card="${id}">Image (PNG)<small>For slides and documents</small></button><button type="button" data-cx="svg" data-card="${id}">SVG<small>Sharp at any size, for papers</small></button><button type="button" data-cx="csv" data-card="${id}">Data (CSV)<small>The numbers behind this chart</small></button>`}</div></details>`)})}
 addCardExports();
 /* hide or show any chart; the choice is kept in this browser */
 const FOLD=new Set(store.get('fold',[])||[]);
@@ -3972,7 +4079,7 @@ function trDrain(){try{while(trQ.length&&window.umami&&typeof umami.track==='fun
 (function loadUmami(){if(!UMAMI.id||location.hostname!==UMAMI.host||trOff())return;trOn=true;const s=document.createElement('script');s.defer=true;s.onload=()=>setTimeout(trDrain,300);s.src=UMAMI.src;s.dataset.websiteId=UMAMI.id;s.dataset.domains=UMAMI.host;s.dataset.excludeHash='true';s.dataset.excludeSearch='true';s.dataset.doNotTrack='true';document.head.append(s)})();
 function trSearch(){const key=S.q+'|'+(S.vis?'visual':'textual');if(key===TR.lastSearch)return;trFlush();TR.lastSearch=key;TR.sent.clear();
  track('search',{mode:S.vis?'visual':'textual',query:S.q.slice(0,60),language:HEB.test(S.q)?'hebrew':/[a-z]/i.test(S.q)?'latin':'other'})}
-const TR_CARDS={cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',relCard:'relative-usage',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
+const TR_CARDS={cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',relCard:'relative-usage',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',askCard:'questions-people-ask',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
 function trFlush(){const now=performance.now();TR.cards.forEach((c,id)=>{if(c.since!=null){c.ms+=now-c.since;c.since=document.visibilityState==='visible'&&c.on?now:null}
   if(c.ms>=5000&&!TR.sent.has(id)){TR.sent.add(id);track('chart-view',{chart:TR_CARDS[id],seconds:Math.round(c.ms/1000)})}c.ms=0})}
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const now=performance.now();es.forEach(e=>{const id=e.target.id,c=TR.cards.get(id)||{ms:0,since:null,on:false};c.on=e.isIntersecting&&e.intersectionRatio>=0.5;
@@ -4000,6 +4107,29 @@ document.addEventListener('click',e=>{
  const sp=e.target.closest('[data-sbp]');if(sp){toggleFilter(sp.dataset.sbp);return}
  const ss=e.target.closest('[data-sbs]');if(ss){S.sbs=ss.dataset.sbs;drawSB();return}
  if(e.target.closest('[data-sbretry]')){if(S.sb)S.sb.err='x';S.sb=null;loadSB()}});
+/* data sources: Sefaria is the base of every search; the others add cards. Off = card hidden and no request sent (srcOn(id)) */
+const SRC=[
+ {id:'sef',name:'Sefaria',url:'https://www.sefaria.org',what:'A free library of Jewish texts and translations, from Tanakh to modern works.',adds:'Every passage, count and chart, plus topics, source sheets and the links between texts.',lic:'Each passage keeps the license of its version.'},
+ {id:'my',name:'Mi Yodeya',url:'https://judaism.stackexchange.com',what:'Questions and answers about Jewish life and learning, written by the public on the Stack Exchange network.',adds:'Questions that mention your word.',lic:'Posts are CC BY-SA, credited to their authors.'}];
+const srcOff=new Set(store.get('srcOff',[]));
+function srcOn(id){return id==='sef'||!srcOff.has(id)}
+function srcSw(x){return `<label class="sw"><input type="checkbox" role="switch" data-srcid="${x.id}" ${srcOn(x.id)?'checked':''} aria-label="${x.name}"><span aria-hidden="true">${srcOn(x.id)?'On':'Off'}</span></label>`}
+function srcList(){$('#srcList').innerHTML=SRC.map(x=>`<li data-li="${x.id}"><h3><a href="${x.url}" target="_blank" rel="noopener">${x.name}</a></h3>${x.id==='sef'?'<span class="on1">Always on</span>':srcSw(x)}<div class="sd"><p>${x.what}</p><p><b>Adds:</b> ${x.adds}</p><p class="muted">${x.lic}${x.id==='sef'?' To leave out part of the library, use <button type="button" class="linkbtn" id="srcScope">Search in</button>.':''}</p></div></li>`).join('');
+ srcSync()}
+function srcSync(){const n=SRC.filter(x=>srcOn(x.id)).length;
+ $('#srcBtn').innerHTML=`Data sources: <b>${n===SRC.length?'all':n===1?'Sefaria only':n+' of '+SRC.length}</b>`;
+ $('#srcAll').hidden=SRC.length<3;$('#srcAll').textContent=n===1?'Turn all on':'Use Sefaria only';
+ document.querySelectorAll('[data-srcid]').forEach(i=>{const on=srcOn(i.dataset.srcid);i.checked=on;const t=i.parentElement.querySelector('span');if(t)t.textContent=on?'On':'Off'});
+ document.querySelectorAll('#srcList [data-li]').forEach(l=>l.classList.toggle('off',!srcOn(l.dataset.li)));
+ store.set('srcOff',[...srcOff])}
+/* a switch changed: hide the source’s card, or show it and let it load when it is next near the screen */
+function srcApply(){if(!U.key)return;if(srcOn('my')&&!U.ask){LZ.seen.delete('askCard');delete LZ.run.ask;delete U.err.ask}drawAsk();lzWatch()}
+srcList();
+document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();srcApply();track('source',{id:i.dataset.srcid,on:i.checked})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){const d=$('#srcDlg');if(!d.open)d.showModal();d.scrollTop=0;track('sources',{from:b.dataset.src})}
+ if(e.target.closest('#srcScope')){$('#srcDlg').close();if($('#rg').hidden)$('#scopeBtn').click();$('#rg').scrollIntoView({block:'center'})}});
+$('#srcClose').addEventListener('click',()=>$('#srcDlg').close());
+$('#srcAll').addEventListener('click',()=>{const only=SRC.filter(x=>srcOn(x.id)).length===1;SRC.slice(1).forEach(x=>only?srcOff.delete(x.id):srcOff.add(x.id));srcSync();srcApply()});
 $('#optBtn').addEventListener('click',()=>{const o=$('#opts');o.hidden=!o.hidden;$('#optBtn').setAttribute('aria-expanded',String(!o.hidden))});
 $('#qform').addEventListener('submit',e=>{e.preventDefault();if(!$('#q').value.trim()){goHome();return}S.vis=false;S.cmp=false;S.goRes=true;search(0,true)});
 document.addEventListener('submit',e=>{if(e.target.id!=='gemForm')return;e.preventDefault();GEM.typed=$('#gemIn').value.trim();drawGem()});
@@ -4183,7 +4313,7 @@ $('#vAbout').addEventListener('click',showAbout);
 $('#vElseBtn').addEventListener('click',()=>toggleElse());
 document.addEventListener('click',e=>{const r=e.target.closest('[data-tlr]');if(r){RATE.tl=r.dataset.tlr;store.set('tlr',RATE.tl);track('timeline-size',{by:RATE.tl});syncTg();renderTimeline();return}const t=e.target.closest('[data-tg]');if(!t)return;U.tg=t.dataset.tg;store.set('tg',U.tg);syncTg();renderTimeline();drawRel();drawStream()});
 function useClick(e){
- const rt=e.target.closest('[data-retry]');if(rt){const k=rt.dataset.retry;({base:()=>U.base=null,groups:()=>U.groups=null,books:()=>U.books=null,sample:()=>U.an=null,themes:()=>U.themes=null,taught:()=>U.taught=null,clusters:()=>U.clusters=null,heat:()=>U.heat=null})[k]();delete U.err[k];USTEPS[k][2]();useStep(k,U.tok);return}
+ const rt=e.target.closest('[data-retry]');if(rt){const k=rt.dataset.retry;({base:()=>U.base=null,groups:()=>U.groups=null,books:()=>U.books=null,sample:()=>U.an=null,themes:()=>U.themes=null,taught:()=>U.taught=null,ask:()=>U.ask=null,clusters:()=>U.clusters=null,heat:()=>U.heat=null})[k]();delete U.err[k];USTEPS[k][2]();useStep(k,U.tok);return}
  const clk=e.target.closest('[data-clk]');if(clk){U.clSel=U.clSel===clk.dataset.clk?null:clk.dataset.clk;drawClusters();return}
  const cc=e.target.closest('[data-cc]');if(cc){U.cc=cc.dataset.cc;pickView('cc',U.cc);U.clSel=null;document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===U.cc));drawClusters();return}
  const ti=e.target.closest('[data-ti]');if(ti){const r=U.taughtRows&&U.taughtRows[+ti.dataset.ti];if(r)openRef(r);return}
