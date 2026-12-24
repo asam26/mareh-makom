@@ -103,9 +103,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 
 <style>
 header{background:var(--band);color:#fff;padding-block:18px 36px}
-.top{display:grid;grid-template-columns:auto 3fr auto 1fr auto;align-items:center;gap:12px;margin-bottom:38px}
-.top>.logo{grid-column:1}.topmid{grid-column:3}.top>.topr{grid-column:5}
-@media(max-width:560px){.top{grid-template-columns:auto auto;justify-content:space-between}.top>.logo{grid-column:1}.top>.topr{grid-column:2}.topmid{grid-column:1/-1;grid-row:2;justify-self:start}}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:38px}
 .topmid #projBtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:42px;padding:8px 16px}
 .topmid{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .topmid #supBtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:42px;padding:8px 16px;text-decoration:none}
@@ -118,10 +116,6 @@ header{background:var(--band);color:#fff;padding-block:18px 36px}
 @media(max-width:420px){.lname span:first-child{font-size:20px}.lname span[dir=rtl]{font-size:23px}}
 .logo .mark{width:56px;height:56px;flex:none;display:block}
 .lname{height:56px!important}
-.topr{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.badge{display:block;line-height:0;border-radius:8px;background:#fff}
-.badge img{height:54px;width:auto;border-radius:8px}
-@media(max-width:520px){.badge img{height:42px}}
 .top .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 h1{font:700 clamp(30px,4.4vw,48px)/1.08 var(--he);margin:12px 0 6px}
 .lede{margin:22px 0 40px;color:rgba(255,255,255,.86);max-width:60ch;font-size:clamp(18px,1.2vw + 12px,23px);line-height:1.55}
@@ -169,6 +163,21 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
 .modes #scopeBtn b{font-weight:600}
 .modes .sx{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:4px 6px 4px 14px;border-radius:999px;background:#fff;color:var(--band);font-weight:600;font-size:15px}
 .modes .sx button{min-height:0;width:28px;height:28px;padding:0;border:0;border-radius:999px;background:rgba(0,0,0,.08);color:inherit;font-size:16px;line-height:1}
+.modes #srcBtn b{font-weight:600}
+#srcDlg{max-width:min(660px,94vw);width:100%;max-height:90vh;overflow:auto}
+#srcDlg p{margin:0 0 8px;line-height:1.5}
+#srcDlg a{color:var(--ui)}
+.srcs{list-style:none;margin:14px 0 0;padding:0}
+.srcs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.srcs h3{margin:0;font-size:17px;line-height:1.35}
+.srcs .sd{grid-column:1/-1}.srcs .sd p{margin:4px 0 0;font-size:15px}.srcs .sd .muted{font-size:13.5px}
+.srcs li.off .sd{opacity:.78}
+.srcs .on1{font-size:14px;font-weight:600;color:var(--mute);align-self:center}
+#srcDlg label.sw{margin:0;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
+#srcDlg label.sw{margin-block:-10px}
+.sw input{appearance:none;-webkit-appearance:none;flex:none;width:44px!important;height:26px;min-height:26px!important;margin:0;padding:0!important;border:0!important;border-radius:999px!important;background:var(--mute)!important;position:relative;cursor:pointer;transition:background .15s}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked{background:var(--acc)!important}.sw input:checked::after{transform:translateX(18px)}
 #rg{max-width:680px;margin-top:14px;padding:14px 16px 16px;border-radius:12px;background:rgba(255,255,255,.1)}
 #rg[hidden],#scopeNote[hidden]{display:none}
 #rgIn{width:100%;min-height:46px;padding:8px 14px;border-radius:10px;border:0;background:#fbf7ef;color:#2b2420;font-size:17px;box-sizing:border-box;color-scheme:light}
@@ -257,7 +266,6 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
   <div class="top">
    <a class="logo" href="#about" data-about=""><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e3b44c" fill-rule="evenodd" d="M18.32 98.00Q18.32 86.10 19.05 77.58Q19.77 69.06 21.46 62.54Q23.15 56.03 26.04 50.08L30.70 40.43Q31.51 38.98 31.11 37.94Q30.70 36.89 29.10 36.73L21.06 35.45Q17.36 34.80 15.11 32.07Q12.85 29.34 12.85 23.23Q12.85 18.56 13.98 14.22Q15.11 9.88 16.47 6.58Q17.84 3.29 18.48 2.00L21.54 2.00L21.54 4.25Q21.54 6.82 22.66 7.95Q23.79 9.08 25.56 9.40L34.08 10.52Q37.62 11.01 39.39 13.10Q41.16 15.19 41.80 18.16Q42.44 21.14 42.44 24.35Q42.44 26.60 42.20 28.61Q41.96 30.62 41.64 32.07L41.80 32.39Q45.02 30.78 47.99 27.57Q50.96 24.35 53.22 19.53Q55.47 14.70 56.59 8.43L58.04 8.43Q59.49 8.43 62.38 9.48Q65.28 10.52 68.41 12.37Q71.55 14.22 73.96 16.47Q78.94 20.81 81.76 27.17Q84.57 33.52 85.86 40.67Q87.15 47.83 87.15 54.58Q87.15 61.02 86.34 69.06Q85.54 77.10 84.41 84.81Q83.29 92.53 82.48 98.00ZM38.65 91.25Q38.65 84.82 39.04 80.22Q39.43 75.62 40.34 72.10Q41.25 68.58 42.81 65.37L45.33 60.16Q45.77 59.38 45.55 58.81Q45.33 58.25 44.46 58.16L40.12 57.47Q38.12 57.12 36.91 55.64Q35.69 54.17 35.69 50.87Q35.69 48.35 36.30 46.01Q36.91 43.66 37.65 41.88Q38.39 40.10 38.73 39.41L40.38 39.41L40.38 40.62Q40.38 42.01 40.99 42.62Q41.60 43.23 42.55 43.40L47.16 44.01Q49.07 44.27 50.02 45.40Q50.98 46.53 51.32 48.13Q51.67 49.74 51.67 51.48Q51.67 52.69 51.54 53.78Q51.41 54.86 51.24 55.64L51.32 55.82Q53.06 54.95 54.67 53.21Q56.27 51.48 57.49 48.87Q58.70 46.27 59.31 42.88L60.09 42.88Q60.88 42.88 62.44 43.44Q64.00 44.01 65.69 45.01Q67.39 46.01 68.69 47.22Q71.38 49.57 72.90 53.00Q74.42 56.43 75.12 60.29Q75.81 64.15 75.81 67.80Q75.81 71.27 75.38 75.62Q74.94 79.96 74.33 84.13Q73.73 88.29 73.29 91.25L49.59 91.25L52.10 77.27L71.82 77.27Q71.99 75.70 72.12 74.23Q72.25 72.75 72.25 71.62Q72.25 67.63 71.03 64.50Q69.82 61.38 67.26 59.55Q64.70 57.73 60.61 57.73Q57.23 57.73 54.84 58.81Q52.45 59.90 51.02 61.25Q49.59 62.59 48.81 63.55Q46.37 66.41 44.94 70.45Q43.51 74.49 42.94 79.65Q42.38 84.82 42.38 91.25Z"/></svg><span class="vh">About </span><span class="lname"><span>Mareh Makom<span class="beta">Beta</span></span><span dir="rtl">מראה מקום</span></span></a>
    <div class="topmid"><button class="btn" id="projBtn" type="button">My searches</button><a class="btn" id="supBtn" href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="header">Support this project</a></div>
-   <div class="topr"><a class="badge" href="https://www.sefaria.org" target="_blank" rel="noopener" title="Texts and search from Sefaria"><img src="sefaria-badge-white.png" onerror="this.onerror=null;this.src='https://files.readme.io/dcee0a8-image.png'" alt="Powered by Sefaria" width="104" height="54"></a></div>
   </div>
   <section id="homeMap" aria-labelledby="hmH">
    <div id="hmBox"></div>
@@ -280,6 +288,7 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
   <div class="modes" role="group" aria-label="Search options">
    <span id="scopeChips" style="display:contents"></span><button type="button" id="scopeBtn" aria-expanded="false" aria-controls="rg">Search in: <b>whole library</b> ▾</button>
    <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Advanced search</button>
+   <button type="button" id="srcBtn" data-src="search" aria-haspopup="dialog">Data sources: <b>all</b></button>
   </div>
   <p class="qnote" id="scopeNote" hidden aria-live="polite"></p>
   <div id="rg" hidden>
@@ -1049,7 +1058,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
  window.ldApply=f=>{const dk=f?f==='dark':mq.matches;els.forEach((x,i)=>{x.textContent=src[i].replace(re,(m,a,b)=>(dk?b:a).trim())})};
  ldApply();try{mq.addEventListener('change',()=>ldApply())}catch(e){mq.addListener(()=>ldApply())}})();</script>
 <div id="slowNote" role="status" hidden>Sefaria is answering slowly right now. Still working on it…</div>
-<footer><div class="wrap"><a href="#about" data-about="" style="color:inherit;font-weight:600">About</a> · <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="footer" style="color:inherit;font-weight:600">Support this project</a> · Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
+<footer><div class="wrap"><a href="#about" data-about="" style="color:inherit;font-weight:600">About</a> · <button type="button" class="linkbtn" data-src="footer" style="font-weight:600">Data sources</button> · <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="footer" style="color:inherit;font-weight:600">Support this project</a> · Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
 
 <dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
  <form method="dialog">
@@ -1081,12 +1090,21 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <div class="drow"><button class="btn" type="button" id="supNo">Close</button><a class="btn pri" id="supGo" href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener">Contribute through Stripe</a></div>
  </div>
 </dialog>
+<dialog id="srcDlg" aria-labelledby="srcH">
+ <div>
+  <h2 id="srcH" tabindex="-1" autofocus style="outline:none">Data sources</h2>
+  <p>Every search runs on Sefaria. Other sources add cards to Patterns. Switch one off and its cards disappear, and your searches are no longer sent there.</p>
+  <ul class="srcs" id="srcList"></ul>
+  <p class="muted small" style="border-top:1px solid var(--line);padding-top:12px">Your choices are remembered in this browser. Map outlines come from Natural Earth. Mareh Makom is an independent project, not run by any of these organizations.</p>
+  <div class="drow"><button class="btn" type="button" id="srcAll" hidden></button><button class="btn pri" type="button" id="srcClose">Done</button></div>
+ </div>
+</dialog>
 <dialog id="aboutDlg" aria-labelledby="aboutH">
  <div>
   <h2 id="aboutH">About Mareh Makom</h2>
   <p>Mareh Makom is a free, open-source tool for exploring a word or phrase across Jewish textual history. It counts, charts and maps every result in Sefaria’s library, lets you narrow them by corpus, book or century, and lets you tag, annotate and export what you need.</p>
   <h3>Built on Sefaria</h3>
-  <p>Powered by Sefaria and <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" target="_blank" rel="noopener">listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" target="_blank" rel="noopener">Sefaria API</a>, and each passage keeps the license of its version.</p>
+  <p>Powered by Sefaria and <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" target="_blank" rel="noopener">listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" target="_blank" rel="noopener">Sefaria API</a>, and each passage keeps the license of its version. <button type="button" class="linkbtn" data-src="about">See all data sources</button>.</p>
   <h3>Free and open source</h3>
   <p>No account and no fee. The code is public on <a href="https://github.com/asam26/mareh-makom" target="_blank" rel="noopener">GitHub</a> under the MIT License, so anyone can check how it works or build on it.</p>
   <h3 id="support" tabindex="-1">Support this project</h3>
@@ -3958,6 +3976,27 @@ document.addEventListener('click',e=>{
  const sp=e.target.closest('[data-sbp]');if(sp){toggleFilter(sp.dataset.sbp);return}
  const ss=e.target.closest('[data-sbs]');if(ss){S.sbs=ss.dataset.sbs;drawSB();return}
  if(e.target.closest('[data-sbretry]')){if(S.sb)S.sb.err='x';S.sb=null;loadSB()}});
+/* data sources: Sefaria is the base of every search; the others add cards. Off = card hidden and no request sent (srcOn(id)) */
+const SRC=[
+ {id:'sef',name:'Sefaria',url:'https://www.sefaria.org',what:'A free library of Jewish texts and translations, from Tanakh to modern works.',adds:'Every passage, count and chart, plus topics, source sheets and the links between texts.',lic:'Each passage keeps the license of its version.'},
+ {id:'my',name:'Mi Yodeya',url:'https://judaism.stackexchange.com',what:'Questions and answers about Jewish life and learning, written by the public on the Stack Exchange network.',adds:'Questions that mention your word.',lic:'Posts are CC BY-SA, credited to their authors.'}];
+const srcOff=new Set(store.get('srcOff',[]));
+function srcOn(id){return id==='sef'||!srcOff.has(id)}
+function srcSw(x){return `<label class="sw"><input type="checkbox" role="switch" data-srcid="${x.id}" ${srcOn(x.id)?'checked':''} aria-label="${x.name}"><span aria-hidden="true">${srcOn(x.id)?'On':'Off'}</span></label>`}
+function srcList(){$('#srcList').innerHTML=SRC.map(x=>`<li data-li="${x.id}"><h3><a href="${x.url}" target="_blank" rel="noopener">${x.name}</a></h3>${x.id==='sef'?'<span class="on1">Always on</span>':srcSw(x)}<div class="sd"><p>${x.what}</p><p><b>Adds:</b> ${x.adds}</p><p class="muted">${x.lic}${x.id==='sef'?' To leave out part of the library, use <button type="button" class="linkbtn" id="srcScope">Search in</button>.':''}</p></div></li>`).join('');
+ srcSync()}
+function srcSync(){const n=SRC.filter(x=>srcOn(x.id)).length;
+ $('#srcBtn').innerHTML=`Data sources: <b>${n===SRC.length?'all':n===1?'Sefaria only':n+' of '+SRC.length}</b>`;
+ $('#srcAll').hidden=SRC.length<3;$('#srcAll').textContent=n===1?'Turn all on':'Use Sefaria only';
+ document.querySelectorAll('[data-srcid]').forEach(i=>{const on=srcOn(i.dataset.srcid);i.checked=on;const t=i.parentElement.querySelector('span');if(t)t.textContent=on?'On':'Off'});
+ document.querySelectorAll('#srcList [data-li]').forEach(l=>l.classList.toggle('off',!srcOn(l.dataset.li)));
+ store.set('srcOff',[...srcOff])}
+srcList();
+document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();track('source',{id:i.dataset.srcid,on:i.checked})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){const d=$('#srcDlg');if(!d.open)d.showModal();d.scrollTop=0;track('sources',{from:b.dataset.src})}
+ if(e.target.closest('#srcScope')){$('#srcDlg').close();if($('#rg').hidden)$('#scopeBtn').click();$('#rg').scrollIntoView({block:'center'})}});
+$('#srcClose').addEventListener('click',()=>$('#srcDlg').close());
+$('#srcAll').addEventListener('click',()=>{const only=SRC.filter(x=>srcOn(x.id)).length===1;SRC.slice(1).forEach(x=>only?srcOff.delete(x.id):srcOff.add(x.id));srcSync()});
 $('#optBtn').addEventListener('click',()=>{const o=$('#opts');o.hidden=!o.hidden;$('#optBtn').setAttribute('aria-expanded',String(!o.hidden))});
 $('#qform').addEventListener('submit',e=>{e.preventDefault();if(!$('#q').value.trim()){goHome();return}S.vis=false;S.cmp=false;S.goRes=true;search(0,true)});
 document.addEventListener('submit',e=>{if(e.target.id!=='gemForm')return;e.preventDefault();GEM.typed=$('#gemIn').value.trim();drawGem()});

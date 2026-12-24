@@ -51,7 +51,6 @@ No build step and no server: every search goes straight from the visitor's brows
 | `favicon.svg` | Browser-tab icon |
 | `apple-touch-icon.png` | Icon used when the site is saved to a phone's home screen |
 | `preview.png` | Image shown when the link is shared |
-| `sefaria-badge-white.png` | Sefaria's "Powered by Sefaria" badge |
 | `fonts/` | Frank Ruhl Libre (Latin, Latin Extended, Hebrew) and Public Sans (Latin, Latin Extended) as WOFF2, with their Open Font License files |
 | `data/places.json` | Every book and section of Sefaria's library (6,606 books, 1,263 sections) with Hebrew titles, built from the same `schemas/` folder, for Search in |
 | `data/catalog.json` | Composition dates and places for every book in Sefaria's library (6,606), built from the `schemas/` folder of Sefaria's export, so the book and map cards need no lookups |
