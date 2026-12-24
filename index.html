@@ -399,6 +399,7 @@ main.wrap{padding-block:22px 48px}
 #tlMsg{font-size:12.5px;color:var(--mute);margin:2px 0 6px;line-height:1.35}
 .ctl{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:118px;border-bottom:1px solid var(--line);margin-top:auto}
 .tc{flex:1 1 0;min-width:3px;max-width:64px;height:100%;display:flex;align-items:flex-end;border:0;background:none;padding:0;cursor:pointer}
+.tc{position:relative}.ctl:has(.pkv){padding-top:18px;height:136px}.tc .pkv{position:absolute;bottom:calc(var(--h) + 3px);left:50%;transform:translateX(-50%);font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;pointer-events:none}.tc:first-child .pkv{left:0;transform:none}.tc:last-child .pkv{left:auto;right:0;transform:none}
 .tc i{display:block;width:100%;background:var(--ui);border-radius:3px 3px 0 0}
 .tc.zero{cursor:default}
 .tc i.thin{background:repeating-linear-gradient(45deg,var(--line) 0 2px,transparent 2px 6px);border:1px solid var(--line);border-bottom:0}
@@ -412,7 +413,7 @@ main.wrap{padding-block:22px 48px}
 #collectBox p{margin:0;flex:1 1 260px;font-size:14px}
 .tlhead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
 .tlhead .btn{min-height:36px;padding:4px 10px;font-size:13px}
-#tlMsg{font-size:13px;color:var(--mute);margin-bottom:4px}
+#tlMsg{font-size:14px;color:var(--ink);line-height:1.45;margin-bottom:4px}
 #list{list-style:none;margin:0;padding:0}
 #list li{border-top:1px solid var(--line)}
 #list.loading,#narrowBox.loading #charts{opacity:.45;pointer-events:none;transition:opacity .15s}
@@ -489,7 +490,7 @@ body.lock{overflow:hidden}
 @media(max-width:899px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 .seg2.sm button{min-height:32px;padding:3px 10px;font-size:13px}
 .usvg{display:block;width:100%;height:auto}
-.usvg text{font-size:11.5px;fill:var(--mute)}
+.usvg text{font-size:11.5px;fill:var(--mute)}.usvg text.pkt{font-size:12px;font-weight:600;fill:var(--ink)}
 #rel rect{fill:var(--ui)}#rel rect.pk{fill:var(--act)}#rel rect.thin{fill:url(#relHatch);stroke:var(--mute);stroke-width:.8}#rel .hbg{fill:var(--card)}#rel .hln{stroke:var(--mute);stroke-width:2}
 .stream path{stroke:var(--card);stroke-width:.6;fill-opacity:.92;cursor:pointer}.stream path:hover,.stream path.on{fill-opacity:1;stroke:var(--ink);stroke-width:1.2}.ttip{position:fixed;z-index:60;max-width:min(320px,90vw);background:var(--ink);color:var(--card);font-size:13.5px;line-height:1.4;padding:7px 10px;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}.stinfo{margin:0 0 6px;font-size:14px;min-height:1.5em;color:var(--mute)}.stinfo b{color:var(--ink)}
 .books text{font-size:11px;fill:var(--ink)}.books text.lane{fill:var(--mute);font-weight:700}.books text.tl{fill:var(--mute)}.books .tick{stroke:var(--line)}.books .lsep{stroke:var(--line);stroke-dasharray:2 3}
@@ -583,7 +584,7 @@ a.ubar{text-decoration:none;color:inherit}a.ubar:hover span{text-decoration:unde
 .tmg{position:absolute;background:color-mix(in srgb,var(--c) 18%,var(--card));border:1px solid var(--card);overflow:hidden}
 .tmg.on{outline:3px solid var(--ink);outline-offset:-3px}
 .tmh{position:absolute;left:0;top:0;right:0;height:20px;border:0;background:none;text-align:start;padding:2px 6px;font-size:12.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tmh em{font-style:normal;font-weight:400;color:var(--ink)}
+.tmh.nw{font-size:11px;padding:3px 0 0 4px;letter-spacing:-.01em}.tmh em{font-style:normal;font-weight:400;color:var(--ink)}
 .tmc{position:absolute;border:0;background:var(--c);color:var(--card);padding:3px 5px;text-align:start;font-size:12px;line-height:1.2;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;border-radius:2px}
 .tmc span{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .tmc em{font-style:normal}
@@ -591,6 +592,7 @@ a.ubar{text-decoration:none;color:inherit}a.ubar:hover span{text-decoration:unde
 .tmc:hover{filter:brightness(1.12)}
 .tmc.on{outline:3px solid var(--ink);outline-offset:-3px}
 .tmc.rest{background:color-mix(in srgb,var(--c) 45%,var(--card));color:var(--ink);cursor:default}
+@media(max-width:600px){.eralab span{writing-mode:vertical-rl;transform:rotate(180deg);text-overflow:clip!important;overflow:visible!important;height:76px;text-align:end!important;display:flex;align-items:center;justify-content:flex-end}}
 .ctl.era .tc{cursor:default;max-width:none}
 .eralab{display:flex;gap:2px;margin-top:4px}.eralab span{flex:1 1 0;min-width:0;font-size:10.5px;color:var(--mute);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lkBox{background:var(--soft);border-radius:14px;padding:14px;margin:0 0 16px}
@@ -629,7 +631,8 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 .stat span{display:block;font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cardh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin-bottom:4px}
 .cardh h3{margin:0}
-.cnote{font-size:12.5px;color:var(--mute);margin:0 0 6px;line-height:1.4}
+.cnote{font-size:14px;color:var(--ink);margin:0 0 6px;line-height:1.45;max-width:78ch}
+.cmore{font-size:13px;color:var(--mute);margin:-2px 0 6px;line-height:1.45}.cmore summary{cursor:pointer;color:var(--ui);width:max-content;padding:4px 0}.cmore p{margin:0 0 4px;max-width:85ch}.cnote:empty+.cmore,#tlMsg:empty+.cmore{display:none}
 .cnote:empty{display:none}
 #arcRow{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 #arcRow.sel{grid-template-columns:minmax(0,1fr) 330px}
@@ -696,7 +699,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 .cite em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;font-size:13px;color:var(--mute)}
 .flow path{fill:none;opacity:.42;cursor:pointer}.flow path:hover{opacity:.85}
 .flow.pair path{opacity:.1}.flow.pair path.on{opacity:.9}
-.flow text{font-size:12px;fill:var(--ink)}
+.flow text{font-size:12px;fill:var(--ink)}.flow text.fh{font-weight:700;fill:var(--mute)}
 #runBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:35;display:flex;gap:8px 10px;align-items:center;flex-wrap:wrap;width:max-content;max-width:min(680px,94vw);padding:10px 14px;border-radius:12px;background:var(--band);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px}
 #runBar .btn{min-height:34px;padding:4px 12px;font-size:13px;background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 #runMsg{flex:1 1 220px}
@@ -853,24 +856,24 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="pshead"><h2 id="secWhenH" tabindex="-1">When it appears</h2><span class="seg2 sm tgSeg" role="group" aria-label="Group time by"><button type="button" data-tg="century">By century</button><button type="button" data-tg="era">By era</button></span></div>
     <div id="whenTop">
     <div class="chart" id="tlBox"><div class="tlhead"><h3 id="tlH">When it appears, by century</h3><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div class="subseg"><span>Count by</span><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-tlr="n">Results</button><button type="button" data-tlr="r">Per 100,000 words</button></span></div><div id="tlMsg"></div><p class="finding" id="tlFind"></p><div id="tl"></div></div>
-    <div class="chart" id="relCard"><div class="cardh"><h3>Usage relative to how much text survives</h3></div><p class="cnote" id="relNote"></p><div id="rel"></div></div>
-    <div class="chart" id="firstCard"><div class="cardh"><h3>Earliest appearance in each corpus</h3></div><div id="first"></div></div>
+    <div class="chart" id="relCard"><div class="cardh"><h3>How common it was for its time</h3></div><p class="cnote" id="relNote"></p><div id="rel"></div></div>
+    <div class="chart" id="firstCard"><div class="cardh"><h3>Earliest appearance in each corpus</h3></div><p class="cnote">The oldest dated result in each corpus, starting with the earliest. Dates are when Sefaria says each book was written.</p><div id="first"></div></div>
     </div>
     <div class="pgrid">
-    <div class="chart wide" id="streamCard"><div class="cardh"><h3>How usage moves between corpora</h3><span class="seg2 sm" role="group" aria-label="Show"><button type="button" data-st="n">Counts</button><button type="button" data-st="p">Share</button></span></div><p class="cnote">Each colored band is a corpus, and its thickness is how many results come from that corpus in each century (or era). <b>Counts</b> shows when the word was used most; <b>Share</b> stretches every period to 100%, showing which corpora carry the word as it moves through history. Point at or tap a band for its total and peak.</p><div id="stream"></div><div class="legend" id="stLegend"></div></div>
+    <div class="chart wide" id="streamCard"><div class="cardh"><h3>Which corpora use it over time</h3><span class="seg2 sm" role="group" aria-label="Show"><button type="button" data-st="n">Counts</button><button type="button" data-st="p">Share</button></span></div><p class="cnote" id="stNote"></p><div id="stream"></div><div class="legend" id="stLegend"></div></div>
     <div class="chart wide" id="booksCard"><div class="cardh"><h3>When the books that use it were written</h3></div><p class="cnote" id="booksNote"></p><div id="books"></div></div>
     </div>
    </section>
    <section class="psec" id="secWhere" aria-labelledby="secWhereH">
     <div class="pshead"><h2 id="secWhereH" tabindex="-1">Where it appears</h2></div>
     <div class="pgrid">
-    <div class="chart wide" id="tmBox" hidden><div class="cardh"><h3>Where it surfaces, by corpus and book</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-rt="tm">Blocks</button><button type="button" data-rt="sun">Rings</button><button type="button" data-rt="rate">Per 100,000 words</button><button type="button" data-rt="cmp" id="cmpBtn" hidden>Compared</button></span></div><p class="finding" id="tmFind"></p><p class="cnote" id="tmNote">Each block is a corpus, divided into its books and sized by results. Click one to narrow.</p><div class="subseg" id="sunR" hidden><span>Size rings by</span><span class="seg2 sm" role="group" aria-label="Size rings by"><button type="button" data-sunr="n">Results</button><button type="button" data-sunr="r">Per 100,000 words</button></span></div><p class="stinfo" id="tmInfo" aria-live="polite" hidden></p><div id="tm"></div><div id="sun" hidden></div><div id="tmRate" class="rtcols" hidden></div><div id="tmCmp" hidden></div></div>
+    <div class="chart wide" id="tmBox" hidden><div class="cardh"><h3>Where it surfaces, by corpus and book</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-rt="tm">Blocks</button><button type="button" data-rt="sun">Rings</button><button type="button" data-rt="rate">Per 100,000 words</button><button type="button" data-rt="cmp" id="cmpBtn" hidden>Compared</button></span></div><p class="finding" id="tmFind"></p><p class="cnote" id="tmNote"></p><div class="subseg" id="sunR" hidden><span>Size rings by</span><span class="seg2 sm" role="group" aria-label="Size rings by"><button type="button" data-sunr="n">Results</button><button type="button" data-sunr="r">Per 100,000 words</button></span></div><p class="stinfo" id="tmInfo" aria-live="polite" hidden></p><div id="tm"></div><div id="sun" hidden></div><div id="tmRate" class="rtcols" hidden></div><div id="tmCmp" hidden></div></div>
     <div class="chart" id="dcC"><h3>Where it surfaces, by corpus</h3><div id="distC"></div></div>
     <div class="chart" id="dcB"><h3>Where it surfaces, by book</h3><div id="distB"></div></div>
     <div class="chart wide" id="heatCard" hidden><div class="cardh"><h3 id="heatH">Where in the book it appears</h3></div><p class="cnote" id="heatNote"></p><div id="heat"></div></div>
     <div class="chart wide" id="parCard" hidden><div class="cardh"><h3>Torah portions</h3><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-pv2="n">Verses</button><button type="button" data-pv2="r">Per 100 verses</button></span></div><p class="cnote" id="parNote"></p><p class="stinfo" id="parInfo" aria-live="polite"></p><div id="par"></div></div>
     <div class="chart wide" id="mapCard"><div class="cardh"><h3>Where it was written</h3></div><div class="erabtns" id="mapEras" role="group" aria-label="Period"></div><p class="cnote" id="mapNote"></p><div class="maprow"><div id="map"></div><aside id="mapInfo" hidden aria-live="polite"></aside></div></div>
-    <div class="chart wide" id="setsCard"><div class="cardh"><h3>How corpus, period and place line up</h3></div><p class="cnote" id="setsNote">Every result, followed from its corpus to the period and place its book was written, as Sefaria’s catalog records them. The thicker the ribbon, the more results take that path. Tap a block or ribbon to follow it.</p><p class="stinfo" id="setsInfo" aria-live="polite">Tap a block or ribbon for details.</p><div id="sets"></div></div>
+    <div class="chart wide" id="setsCard"><div class="cardh"><h3>From corpus to period to place</h3></div><p class="cnote" id="setsNote">Follow a ribbon from left to right: which corpus the results are in, when those books were written, and where. Thicker ribbons carry more results.</p><p class="stinfo" id="setsInfo" aria-live="polite"></p><div id="sets"></div></div>
     </div>
    </section>
    <section class="psec" id="secWords" aria-labelledby="secWordsH">
@@ -878,26 +881,23 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="pgrid">
     <div class="chart" id="phraseCard"><div class="cardh"><h3>Common phrases</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-pv="list">List</button><button type="button" data-pv="cloud">Cloud</button><button type="button" data-pv="3d">3D</button></span></div><p class="cnote" id="phraseNote"></p><div id="phrases"></div></div>
     <div class="chart" id="nearCard"><div class="cardh"><h3>Words nearby</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-nv="list">List</button><button type="button" data-nv="cloud">Cloud</button><button type="button" data-nv="3d">3D</button></span></div><p class="cnote">Words within five of the match, most frequent first. Click one to search for both.</p><div class="subseg rankseg" hidden><span>Rank by</span><span class="seg2 sm" role="group" aria-label="Rank by"><button type="button" data-rk="x">Compared with usual</button><button type="button" data-rk="n">Most frequent</button></span></div><div id="near"></div></div>
-    <div class="chart wide" id="clusterCard"><div class="cardh"><h3>Usage clusters</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-cv="2d">Flat</button><button type="button" data-cv="3d">3D</button></span><span class="seg2 sm" role="group" aria-label="Color by"><button type="button" data-cc="corpus">By corpus</button><button type="button" data-cc="era">By era</button></span><button type="button" class="lensT" data-lens aria-pressed="true" title="Spread out the dots under the pointer">Magnifier</button></div><p class="cnote" id="clNote"></p><div class="zbar" id="clZ" aria-live="polite"></div><div id="clusters"></div><div class="legend" id="clLegend"></div></div>
-    <div class="chart" id="formsCard" hidden><div class="cardh"><h3>Word forms matched</h3></div><p class="cnote">Which spellings and prefixed forms the search found, as a share of passages in the sample.</p><div id="forms"></div></div>
-    <div class="chart wide" id="gemCard"><div class="cardh"><h3>Gematria</h3></div><div class="gtog"><span class="seg2 sm" role="group" aria-label="Counting system"><button type="button" data-gm="standard">Standard</button><button type="button" data-gm="gadol">Gadol</button><button type="button" data-gm="katan">Katan</button></span><span class="seg2 sm" role="group" aria-label="Forms"><button type="button" data-gf="written">As written</button><button type="button" data-gf="noprefix">Without prefixes</button></span><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-gv="list">List</button><button type="button" data-gv="cloud">Cloud</button><button type="button" data-gv="3d">3D</button></span></div><p class="cnote" id="gemNote">Gematria adds up the number value of each Hebrew letter. <b>Standard</b> counts final letters like regular ones, <b>Gadol</b> gives them 500 to 900, and <b>Katan</b> drops the zeros (ש is 3). The word list covers Sefaria's whole Hebrew library, counted from its bulk export with vowels ignored. Left out: single letters, abbreviations and numbers written with ׳ or ״, words seen fewer than three times, and anything past the 300 most used for each value. <b>Without prefixes</b> folds forms like <bdi>ובשלום</bdi> into <bdi>שלום</bdi> when the shorter word is at least twice as common. Click a word to search for it.</p><div id="gemAsk"></div><div id="gemVals"></div><div id="gem"></div></div>
+    <div class="chart wide" id="clusterCard"><div class="cardh"><h3>Groups of similar passages</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-cv="2d">Flat</button><button type="button" data-cv="3d">3D</button></span><span class="seg2 sm" role="group" aria-label="Color by"><button type="button" data-cc="corpus">By corpus</button><button type="button" data-cc="era">By era</button></span><button type="button" class="lensT" data-lens aria-pressed="true" title="Spread out the dots under the pointer">Magnifier</button></div><p class="cnote" id="clNote"></p><div class="zbar" id="clZ" aria-live="polite"></div><div id="clusters"></div><div class="legend" id="clLegend"></div></div>
+    <div class="chart" id="formsCard" hidden><div class="cardh"><h3>Word forms matched</h3></div><p class="cnote">The forms of your word that the search found, and each one’s share of the total.</p><div id="forms"></div></div>
+    <div class="chart wide" id="gemCard"><div class="cardh"><h3>Gematria</h3></div><div class="gtog"><span class="seg2 sm" role="group" aria-label="Counting system"><button type="button" data-gm="standard">Standard</button><button type="button" data-gm="gadol">Gadol</button><button type="button" data-gm="katan">Katan</button></span><span class="seg2 sm" role="group" aria-label="Forms"><button type="button" data-gf="written">As written</button><button type="button" data-gf="noprefix">Without prefixes</button></span><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-gv="list">List</button><button type="button" data-gv="cloud">Cloud</button><button type="button" data-gv="3d">3D</button></span></div><p class="cnote" id="gemNote">Every Hebrew letter stands for a number, and gematria adds them up. These are the words in Sefaria’s library that add up to the same total as yours. <span class="tapw">Click</span> one to search for it.</p><details class="cmore"><summary>About this chart</summary><p><b>Standard</b> counts final letters like regular ones, <b>Gadol</b> gives them 500 to 900, and <b>Katan</b> drops the zeros (ש is 3). <b>Without prefixes</b> folds forms like <bdi>ובשלום</bdi> into <bdi>שלום</bdi> when the shorter word is at least twice as common. Counted from Sefaria’s bulk export with vowels ignored. Left out: single letters, abbreviations and numbers written with ׳ or ״, words seen fewer than three times, and anything past the 300 most used for each value.</p></details><div id="gemAsk"></div><div id="gemVals"></div><div id="gem"></div></div>
     </div>
    </section>
    <section class="psec" id="secThemes" aria-labelledby="secThemesH">
     <div class="pshead"><h2 id="secThemesH" tabindex="-1">Themes and teaching</h2></div>
     <div class="pgrid">
     <div class="chart" id="themeCard"><div class="cardh"><h3>Themes Sefaria has tagged</h3></div><p class="cnote" id="themeNote"></p><div class="subseg rankseg" hidden><span>Rank by</span><span class="seg2 sm" role="group" aria-label="Rank by"><button type="button" data-rk="x">Compared with usual</button><button type="button" data-rk="n">Most frequent</button></span></div><div id="themes"></div></div>
-    <div class="chart" id="taughtCard"><div class="cardh"><h3>Most taught today</h3></div><p class="cnote">Passages Sefaria ranks as most popular, with how many public source sheets quote each: a sign of what teachers use now. Counts are kept in this browser for up to 30 days. Click one to open it.</p><div id="taught"></div></div>
+    <div class="chart" id="taughtCard"><div class="cardh"><h3>Most taught today</h3></div><p class="cnote">How many public source sheets on Sefaria quote each passage, a sign of what teachers use now. <span class="tapw">Click</span> one to open it.</p><details class="cmore"><summary>About this chart</summary><p>Counts sheets for the passages Sefaria ranks as most popular. Counts are kept in this browser for up to 30 days.</p></details><div id="taught"></div></div>
     </div>
    </section>
   </div></div>
   <div id="lkBox" class="psec" hidden>
    <div class="pshead"><h2 id="lkBoxH" tabindex="-1">How these passages cite one another</h2></div>
    <p id="lkScope"></p>
-   <details class="howto"><summary>How to read this</summary><div>
-    <p><b>Citations across time.</b> Passages, or whole books, sit on a line from earliest to latest. Each arc joins one to a later one that quotes, cites or comments on it, and bigger dots are cited more often. Point at a dot to trace its links, click or tap it for details, and drag across the line to zoom to a period. <b>3D</b> stacks the same texts by date, earliest at the top; drag to spin it.</p>
-    <p><b>Most cited.</b> Ranked by how often each is cited, either by the other passages here or anywhere in Sefaria. Click one to see it on the timeline.</p>
-    <p><b>Flow between corpora.</b> The corpus being cited is on the left and the corpus citing it on the right; band width is the number of connections. Click a band to show only those arcs.</p>
+   <details class="howto"><summary>About these links</summary><div>
     <p><b>Found by software.</b> Most links in Sefaria were entered by editors or come from printed reference works. “Found by software” links are quotations Sefaria’s software detected automatically by matching wording between texts. They add many connections, especially quotations of Tanakh, but some are false matches of common phrases, so they’re off by default.</p>
     <p><b>Filters.</b> Click a link type above the charts, or a corpus in the legend, to show or hide it. Active filters appear as chips you can remove.</p>
     <p><b>Coverage.</b> Everything here comes from the links Sefaria has recorded, which are fuller for some works (Tanakh, Talmud, major commentaries) than others. A missing arc means “not recorded”, not “never cited”.</p>
@@ -918,8 +918,8 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     </div>
     <div id="lkStats"></div>
     <div class="chart" id="arcCard"><div class="cardh"><h3>Citations across time</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-av="2d">Timeline</button><button type="button" data-av="3d">3D</button></span><button type="button" class="lensT" data-lens aria-pressed="true" title="Spread out the dots under the pointer">Magnifier</button></div><p class="cnote" id="arcNote"></p><div class="zbar" id="arcZ" aria-live="polite"></div><div id="arcRow"><div id="arc"></div><aside id="lkSide" hidden></aside></div><div id="arcLegend" class="legend" role="group" aria-label="Corpora: click to show or hide"></div></div>
-    <div class="chart" id="citedCard"><div class="cardh"><h3 id="citedH">Most-cited passages</h3><select id="citeScope" aria-label="Count citations from"><option value="in">Cited by these results</option><option value="all">Cited anywhere in Sefaria</option></select></div><div id="cited"></div></div>
-    <div class="chart" id="flowCard"><div class="cardh"><h3>How citations flow between corpora</h3><span class="seg2 sm" role="group" aria-label="Size bands by"><button type="button" data-flr="n">Citations</button><button type="button" data-flr="r">Per 100,000 words</button></span></div><p class="stinfo small" id="flowZ"></p><div id="flow"></div></div>
+    <div class="chart" id="citedCard"><div class="cardh"><h3 id="citedH">Most-cited passages</h3><select id="citeScope" aria-label="Count citations from"><option value="in">Cited by these results</option><option value="all">Cited anywhere in Sefaria</option></select></div><p class="cnote" id="citedNote"></p><div id="cited"></div></div>
+    <div class="chart" id="flowCard"><div class="cardh"><h3>Who cites whom</h3><span class="seg2 sm" role="group" aria-label="Size bands by"><button type="button" data-flr="n">Citations</button><button type="button" data-flr="r">Per 100,000 words</button></span></div><p class="cnote" id="flowNote"></p><p class="stinfo small" id="flowZ"></p><div id="flow"></div></div>
    </div>
   </div>
   <div id="collectBox" hidden>
@@ -1106,7 +1106,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <h3>Word forms change the counts</h3>
   <p>With “prefixes and variants” on, <bdi class="he" lang="he">חסד</bdi> also finds <bdi class="he" lang="he">בחסד</bdi> and <bdi class="he" lang="he">החסד</bdi>. <bdi class="he" lang="he">חסד AND אמת</bdi> gives about 12,600 results that way and 2,471 with exact words. The method note records which setting you used.</p>
   <h3>Which charts use a sample</h3>
-  <p>The count, the corpus and book charts and the century timeline always cover every result. Cards that read the passages themselves (common phrases, nearby words, word forms, the chapter strip and usage clusters) read a random sample of up to 900 passages, unless you choose <b>Run on all results</b>. Each card says which it used.</p>
+  <p>The count, the corpus and book charts and the century timeline always cover every result. Cards that read the passages themselves (common phrases, nearby words, word forms, the chapter strip and groups of similar passages) read a random sample of up to 900 passages, unless you choose <b>Run on all results</b>. Each card says which it used.</p>
   <h3>Compared with other words</h3>
   <p>For Hebrew and English, some cards say how a word compares with others. <b>More common than</b> uses words picked at random from those in at least 20 passages, each searched the same way as yours. The <b>corpus, century and connections</b> comparisons use words about as common as yours, because common words spread out and connect more just by turning up more. Texts with several editions count more than once for your word and for the words it’s compared with, so neither side gets an advantage. These comparisons are left out when a search is narrowed or combines words, since they wouldn’t be fair.</p>
   <p><b>Words nearby</b> and <b>themes</b> can be ranked by their usual rate in the whole library: 20× means a word or topic turns up 20 times more often here than usual.</p>
@@ -1438,17 +1438,18 @@ function renderTimeline(){soDraw();
  const PW=rt?periodWords(false):null,val=k=>rt?rateFor(counts.get(k)||0,PW.get(k)||0,RT_TMIN):counts.get(k)||0;
  const typ=k=>{const x=CT&&CT.get(k);return x?x.mid*dsum:0},dsum=[...counts.values()].reduce((a,b)=>a+b,0);
  let max=0;for(let k=lo;k<=hi;k++){const v=Math.max(val(k)??0,typ(k));if(v>max)max=v}max=max||1;
- const cols=[];let thin=0;S.tlRate=rt?[]:null;
+ const cols=[];let thin=0,pkd=0;S.tlRate=rt?[]:null;
  for(let k=lo;k<=hi;k++){const n=counts.get(k)||0,v=val(k),w=rt?PW.get(k)||0:0;
   const tip=rt?(v==null?`${centLabel(k)}: ${n.toLocaleString()} ${unit}${n===1?'':'s'}, but only ${w.toLocaleString()} words survive from it, too few to compare`:`${centLabel(k)}: ${n.toLocaleString()} ${unit}${n===1?'':'s'} in ${w.toLocaleString()} words · ${rateFmt(v)} per 100,000 words`):`${centLabel(k)}: ${n.toLocaleString()} ${unit}${n===1?'':'s'}`;
   if(rt){S.tlRate.push([centLabel(k),n,w,v==null?'':+v.toFixed(2)]);if(v==null&&n)thin++}
   const h=!n?0:v==null?40:Math.max(3,v/max*100);
-  cols.push(`<button class="tc${n?'':' zero'}${S.cent===k?' on':''}" type="button" data-c="${k}" title="${esc(tip)}" aria-label="${esc(tip)}"${n?'':' tabindex="-1"'}><i${n&&v==null?' class="thin"':CT&&CT.get(k)&&CT.get(k).odd?' class="odd"':''} style="height:${h.toFixed(1)}%"></i>${typ(k)?`<u style="bottom:${(typ(k)/max*100).toFixed(1)}%"></u>`:''}</button>`)}
+  cols.push(`<button class="tc${n?'':' zero'}${S.cent===k?' on':''}" type="button" data-c="${k}" title="${esc(tip)}" aria-label="${esc(tip)}"${n?'':' tabindex="-1"'}><i${n&&v==null?' class="thin"':CT&&CT.get(k)&&CT.get(k).odd?' class="odd"':''} style="height:${h.toFixed(1)}%"></i>${typ(k)?`<u style="bottom:${(typ(k)/max*100).toFixed(1)}%"></u>`:''}${v===max&&n&&!pkd&&(pkd=1)?`<b class="pkv" style="--h:${h.toFixed(1)}%">${rt?rateFmt(v):n.toLocaleString()}</b>`:''}</button>`)}
  const mid=Math.round((lo+hi)/2);
  $('#tl').innerHTML=`<div class="ctl">${cols.join('')}</div><div class="tlax"><span>${esc(centShort(lo))}</span>${hi-lo>3?`<span>${esc(centShort(mid))}</span>`:''}<span>${esc(centShort(hi))}</span></div>`+(und?`<button type="button" class="und${S.cent==='u'?' on':''}" data-c="u">Undated: ${und.toLocaleString()}</button>`:'');
  if(S.tlBusy)return;
  const tot=useAgg?[...counts.values()].reduce((a,b)=>a+b,0)+und:rows.length,dated=tot-und;
- $('#tlMsg').textContent=S.cent!==null?(useAgg?(S.centRows?`Showing all ${S.centRows.length.toLocaleString()} passages from ${S.cent==='u'?'undated works':centLabel(S.cent)}. Click the column again to clear.`:`Loading every passage from ${S.cent==='u'?'undated works':centLabel(S.cent)}…`):`Showing ${S.cent==='u'?'undated passages':centLabel(S.cent)} only; click again to clear.`):rt?`Results for every 100,000 ${PW.li?'English':'Hebrew and Aramaic'} words that survive from each century, so later centuries don’t tower just because more of their writing survives. Word counts cover the books Sefaria dates (${Math.round(PW.share*100)}% of its ${PW.li?'English':'Hebrew and Aramaic'} words), by when each was begun.${thin?` Hatched columns (${thin}) have under ${RT_TMIN.toLocaleString()} words, too few to compare fairly.`:''} Click a column to filter.`:`${rtErr}${dated.toLocaleString()} of ${tot.toLocaleString()} ${unit}s dated by their book. Click a column to filter.`;
+ $('#tlMsg').textContent=S.cent!==null?(useAgg?(S.centRows?`Showing all ${S.centRows.length.toLocaleString()} passages from ${S.cent==='u'?'undated works':centLabel(S.cent)}. Click the column again to clear.`:`Loading every passage from ${S.cent==='u'?'undated works':centLabel(S.cent)}…`):`Showing ${S.cent==='u'?'undated passages':centLabel(S.cent)} only; click again to clear.`):'';
+ if(S.cent!==null)say('#tlMsg',$('#tlMsg').textContent);else if(rt)say('#tlMsg',`More writing survives from some centuries than others. Here taller bars mean more results in every 100,000 words, so no century stands out just because more of it survives.${thin?' Striped bars have too little text to compare.':''} ${tapW()} a bar to see only its results.`,`Results for every 100,000 ${PW.li?'English':'Hebrew and Aramaic'} words from each century. The word counts cover the books Sefaria dates, ${Math.round(PW.share*100)}% of its ${PW.li?'English':'Hebrew and Aramaic'} words, by when each was begun.${thin?` Striped bars have under ${RT_TMIN.toLocaleString()} words.`:''}`);else say('#tlMsg',`${rtErr}Each bar is a century. Taller bars mean more results in books written then. ${tapW()} a bar to see only its results.`);
 }
 /* ---------- search ---------- */
 /* while a search loads, the button that started it reads Loading… (keeps its width so nothing jumps) */
@@ -1918,6 +1919,10 @@ function analyze(rows){
  return{n,slots,forms,phr,near,byEra};
 }
 /* drawing */
+/* a chart's note: a sentence or two on how to read it, with the finer points folded under About this chart */
+function say(id,main,more){const n=$(id);n.textContent=main;let d=n.nextElementSibling;if(!d||!d.classList.contains('cmore')){if(!more)return;d=document.createElement('details');d.className='cmore';d.innerHTML='<summary>About this chart</summary><p></p>';n.after(d)}d.hidden=!more;if(more)d.lastChild.textContent=more}
+const tapW=()=>FINE.matches?'Click':'Tap';
+const commS=t=>t.replace(/ Commentary$/,' comm.');
 const uw=id=>Math.max(280,Math.round($(id).clientWidth||600));
 /* loading state: what is loading and about how long it will take, from the requests each step makes and how fast Sefaria has been answering */
 const BOXSTEP={'#par':'par','#rel':'base','#stream':'groups','#first':'groups','#books':'books','#map':'books','#phrases':'sample','#near':'sample','#forms':'sample','#themes':'themes','#taught':'taught','#clusters':'clusters','#heat':'heat','#gem':'gem','#sb':'sb'};
@@ -1955,9 +1960,9 @@ function drawRel(){
   const h=Math.max(1,v/mx*(bh-14));out+=`<rect x="${x.toFixed(1)}" y="${(bh-h).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}"${v===mx?' class="pk"':''}><title>${esc(perTitle(k))}: ${wn.toLocaleString()} results in ${bn.toLocaleString()} passages containing “${esc(U.base.w)}” · ${v>=10?Math.round(v):v.toFixed(1)} per 1,000</title></rect>`});
  const lab=(i,a)=>`<text x="${(x0+i*bw+bw/2).toFixed(1)}" y="${H-12}" text-anchor="${a}">${esc(perLabel(P[i]))}</text>`;
  out+=lab(0,'start');if(P.length>2)out+=lab(Math.floor(P.length/2),'middle');if(P.length>1)out+=lab(P.length-1,'end');
- const pk=P[vals.indexOf(mx)];
+ const pi=vals.indexOf(mx),pk=P[pi];if(pi>=0){const px=x0+pi*bw+bw/2;out+=`<text class="pkt" x="${Math.min(Math.max(px,34),W-34).toFixed(1)}" y="9" text-anchor="middle">${esc(perLabel(pk))}</text>`}
  $(box).innerHTML=`<svg class="usvg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Results per 1,000 passages, by ${U.tg}">${out}</svg>`;
- $('#relNote').textContent=`Results per 1,000 passages that contain “${U.base.w}”, a stand-in for how much ${U.base.w==='the'?'English':'Hebrew and Aramaic'} text survives from each ${U.tg==='era'?'era':'century'}. Peak: ${perTitle(pk)}.${thin?` Hatched bars (${thin}) mark periods with too little surviving text to compare fairly; point at or tap one for its raw count.`:''}`;
+ say('#relNote',`More writing survives from some ${U.tg==='era'?'periods':'centuries'} than others. This chart allows for that, so taller bars mean the word is more common for the amount of text we have.${thin?' Striped bars have too little text to compare.':''}`,`Each bar is the number of results for every 1,000 passages that contain “${U.base.w}”, a very common word that stands in for how much ${U.base.w==='the'?'English':'Hebrew and Aramaic'} text survives.`);
 }
 function drawStream(){
  const box='#stream';if(U.err.groups){$(box).innerHTML=uErr('groups');return}
@@ -1979,8 +1984,8 @@ function drawStream(){
   out+=`<path d="${d}" fill="${col(g.name)}" data-sg="${G.indexOf(g)}"><title>${esc(g.name)}${g.other?' ('+esc(g.other.slice(0,6).join(', '))+(g.other.length>6?'…':'')+')':''}: ${g.total.toLocaleString()} results · peak ${esc(perTitle(P[pkI]))}</title></path>`});
  const lab=(i,a)=>`<text x="${X(i).toFixed(1)}" y="${H-10}" text-anchor="${a}">${esc(perLabel(P[i]))}</text>`;
  out+=lab(0,'start');if(P.length>2)out+=lab(Math.floor(P.length/2),'middle');if(P.length>1)out+=lab(P.length-1,'end');
-U.stG=G;U.stP=P;U.stX=X;U.stW=W;
- $(box).innerHTML=`<p class="stinfo" id="stInfo" aria-live="polite">Point at or tap a band for details.</p><svg class="usvg stream" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Results by corpus over time">${out}</svg>`;
+say('#stNote',U.st==='p'?'This view fills the full height at every point in time, so quiet times are as easy to read as busy ones. Each color is a corpus, and a thicker band means a larger share of that time’s results.':'Time runs from left to right. Each color is a corpus, and a thicker band means more results. Only the thickness counts, not how high or low the band sits.');U.stG=G;U.stP=P;U.stX=X;U.stW=W;
+ $(box).innerHTML=`<p class="stinfo" id="stInfo" aria-live="polite">${tapW()} a band for its total and peak.</p><svg class="usvg stream" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Results by corpus over time">${out}</svg>`;
  $('#stLegend').innerHTML=G.map(g=>`<span><i style="background:${col(g.name)}"></i>${esc(g.name)}</span>`).join('');
 }
 function drawFirst(){
@@ -2001,18 +2006,18 @@ function drawBooks(){
  const{items,nodate}=bookItems();if(!items.length){$(box).innerHTML='<p class="muted small">No composition dates recorded for these books.</p>';return}
  const corp=[...new Set(items.sort((a,b)=>b.n-a.n).map(i=>i.corp))];const col=corpusColors(topGroups().map(g=>g[0]));
  const f=y=>y<0?y*0.35:y,lo=Math.min(...items.map(i=>i.a)),hi=Math.max(...items.map(i=>i.z));
- const W=uw(box),LW=W<600?78:110,m=8,x0=LW,x1=W-m,span=(f(hi)-f(lo))||1,X=y=>x0+(f(y)-f(lo))/span*(x1-x0);
+ const W=uw(box),ph=W<600,LW=ph?6:110,m=8,x0=LW,x1=W-m,span=(f(hi)-f(lo))||1,X=y=>x0+(f(y)-f(lo))/span*(x1-x0);
  const RH=18,mxN=Math.max(...items.map(i=>i.n));let y=4,out='',lanes='';
  corp.forEach(c=>{const its=items.filter(i=>i.corp===c).sort((a,b)=>a.a-b.a);const rows=[];
   its.forEach(it=>{const bx=X(it.a),bw=Math.max(5,X(it.z)-bx),lw=it.t.length*6.3+8;const left=bx+bw+lw>W-2;it.left=left;const st0=left?bx-lw:bx,end=left?bx+bw:bx+bw+lw;let r=rows.findIndex(e=>e<st0-4);if(r<0){rows.push(0);r=rows.length-1}rows[r]=end;it.r=r;it.bx=bx;it.bw=bw});
-  const top=y;its.forEach(it=>{const yy=top+it.r*RH;const op=(0.45+0.55*Math.sqrt(it.n/mxN)).toFixed(2);
+  const top=y+(ph?RH:0);its.forEach(it=>{const yy=top+it.r*RH;const op=(0.45+0.55*Math.sqrt(it.n/mxN)).toFixed(2);
    out+=`<g class="bk" data-path="${esc(it.path)}"><rect x="${it.bx.toFixed(1)}" y="${yy+3}" width="${it.bw.toFixed(1)}" height="${RH-6}" rx="3" fill="${col(c)}" fill-opacity="${op}"/><text x="${(it.left?it.bx-4:it.bx+it.bw+4).toFixed(1)}" y="${yy+RH/2+1}" dominant-baseline="middle"${it.left?' text-anchor="end"':''}>${esc(it.t)}</text><title>${esc(it.t)} · ${esc(yLabel(it.a))}${it.z!==it.a?' to '+esc(yLabel(it.z)):''} · ${it.n.toLocaleString()} results${it.p?' · '+esc(it.p):''} · click to narrow to this book</title></g>`});
-  const h=Math.max(1,rows.length)*RH;lanes+=`<text class="lane" x="4" y="${(top+Math.min(h,RH)/2+1).toFixed(1)}" dominant-baseline="middle">${esc(c.length>14&&W<600?c.slice(0,12)+'…':c)}</text><line class="lsep" x1="0" x2="${W}" y1="${top+h+2}" y2="${top+h+2}"/>`;y=top+h+5});
+  const h=Math.max(1,rows.length)*RH;lanes+=`<text class="lane" x="4" y="${((ph?y:top)+Math.min(h,RH)/2+1).toFixed(1)}" dominant-baseline="middle">${esc(c)}</text><line class="lsep" x1="0" x2="${W}" y1="${top+h+2}" y2="${top+h+2}"/>`;y=top+h+5});
  const ticks=[-1000,-500,0,500,1000,1500,2000].filter(t=>t>=lo-50&&t<=hi+50);
- const H=y+22;let ax='';ticks.forEach(t=>{const x=X(t);ax+=`<line class="tick" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="0" y2="${y}"/><text class="tl" x="${x.toFixed(1)}" y="${H-6}" text-anchor="middle">${t<0?(-t)+' BCE':t===0?'0':t}</text>`});
+ const H=y+22;let ax='';ticks.forEach(t=>{const x=X(t);ax+=`<line class="tick" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="0" y2="${y}"/><text class="tl" x="${Math.min(Math.max(x,18),W-18).toFixed(1)}" y="${H-6}" text-anchor="middle">${t<0?(-t)+' BCE':t===0?'0':t}</text>`});
  $(box).innerHTML=`<svg class="usvg books" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="When the books that use the word were written">${ax}${lanes}${out}</svg>`;
  const cov=items.reduce((a,b)=>a+b.n,0)/Math.max(1,S.buckets.reduce((a,b)=>a+b.doc_count,0))*100;
- $('#booksNote').textContent=`${cardAll('booksCard')?`All ${items.length} dated books with results,`:`The ${items.length} books with the most results,`} each drawn across the years Sefaria gives for its composition; darker bars have more results. Together they hold ${Math.round(cov)}% of all results.${nodate?` ${nodate} more have no recorded date.`:''} Click a book to narrow to it.`;
+ say('#booksNote',`Each bar is a book, placed at the time it was written. Longer bars mean a wider range of possible years, and darker bars have more results. ${tapW()} a book to see only its results.`,`${cardAll('booksCard')?`Shows all ${items.length} dated books with results`:`Shows the ${items.length} dated books with the most results`}, which hold ${Math.round(cov)}% of all results.${nodate?` ${nodate} more ${nodate===1?'has':'have'} no recorded date.`:''}`);
 }
 function drawMap(){
  const box='#map';if(U.err.books){$(box).innerHTML=uErr('books');return}
@@ -2025,15 +2030,16 @@ function drawMap(){
   if(!x.p){noplace++;return}const g=geocode(x.p);if(!g){unk.set(x.p,(unk.get(x.p)||0)+b.doc_count);return}
   const[px,py]=mproj(g[1],g[2]);if(px<0||px>MAPP.W||py<0||py>MAPP.H){const nm=nice(x.p);away.set(nm,(away.get(nm)||0)+b.doc_count);return}const k=Math.round(px/14)+':'+Math.round(py/14);let p=pts.get(k);if(!p){p={x:px,y:py,n:0,names:new Set(),books:[]};pts.set(k,p)}p.n+=b.doc_count;p.names.add(nice(x.p));p.books.push({t,path:b.key,n:b.doc_count,yr});shown+=b.doc_count});
  const P=[...pts.values()].sort((a,b)=>b.n-a.n),mx=P.length?P[0].n:1;U.mapPts=P;if(U.mapSel>=P.length)U.mapSel=-1;
- let out=`<path class="land" d="${LAND}"/>`;
- P.map((p,i)=>[p,i]).reverse().forEach(([p,i])=>{const r=3+14*Math.sqrt(p.n/mx);out+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" data-mi="${i}" tabindex="0" role="button"${i===U.mapSel?' class="on"':''} aria-label="${esc([...p.names].slice(0,3).join(', '))}: ${p.books.length} book${p.books.length===1?'':'s'}, ${p.n.toLocaleString()} results"><title>${esc([...p.names].slice(0,3).join(' · '))}: ${p.books.length} book${p.books.length===1?'':'s'}, ${p.n.toLocaleString()} results · click for details</title></circle>`});
- const placed=[];P.slice(0,8).forEach(p=>{const name=[...p.names][0];const w=name.length*12+8;const ly=p.y-8-3-14*Math.sqrt(p.n/mx);if(placed.some(q=>Math.abs(q.x-p.x)<(q.w+w)/2&&Math.abs(q.y-ly)<26))return;p.ly=ly;placed.push({x:p.x,y:ly,w});out+=`<text x="${Math.min(Math.max(p.x,w/2),MAPP.W-w/2).toFixed(1)}" y="${Math.max(24,ly).toFixed(1)}" text-anchor="middle">${esc(name)}</text>`});
+ const mz=uw(box)<600?1.5:1;let out=`<path class="land" d="${LAND}"/>`;
+ P.map((p,i)=>[p,i]).reverse().forEach(([p,i])=>{const r=(3+14*Math.sqrt(p.n/mx))*mz;out+=`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r.toFixed(1)}" data-mi="${i}" tabindex="0" role="button"${i===U.mapSel?' class="on"':''} aria-label="${esc([...p.names].slice(0,3).join(', '))}: ${p.books.length} book${p.books.length===1?'':'s'}, ${p.n.toLocaleString()} results"><title>${esc([...p.names].slice(0,3).join(' · '))}: ${p.books.length} book${p.books.length===1?'':'s'}, ${p.n.toLocaleString()} results · click for details</title></circle>`});
+ const placed=[];P.slice(0,8).forEach(p=>{const name=[...p.names][0];const w=(name.length*12+8)*mz;const ly=p.y-8-(3+14*Math.sqrt(p.n/mx))*mz;if(placed.some(q=>Math.abs(q.x-p.x)<(q.w+w)/2&&Math.abs(q.y-ly)<26*mz))return;p.ly=ly;placed.push({x:p.x,y:ly,w});out+=`<text x="${Math.min(Math.max(p.x,w/2),MAPP.W-w/2).toFixed(1)}" y="${Math.max(24*mz,ly).toFixed(1)}" text-anchor="middle" style="font-size:${21*mz}px">${esc(name)}</text>`});
  $(box).innerHTML=`<svg class="usvg mapsvg" viewBox="0 0 ${MAPP.W} ${MAPP.H}" width="100%" aria-label="Where the books that use the word were written">${out}</svg>`;
  const inf=$('#mapInfo'),sp=P[U.mapSel];inf.hidden=!sp;
  if(sp){const bs=[...sp.books].sort((a,b)=>b.n-a.n),bm=bs[0].n;
   inf.innerHTML=`<div class="mih"><b>${esc([...sp.names].slice(0,3).join(' · '))}</b><button type="button" class="mx" data-mclose aria-label="Close">×</button></div><p class="small">${bs.length} of the books with the most results ${bs.length===1?'was':'were'} written here${sel>=0?' in this period':''}, with ${sp.n.toLocaleString()} results between them.</p><h4 class="uh">Books with the most results</h4>`+cap('mapb'+U.mapSel+':'+U.mapEra,bs.map(b=>`<button type="button" class="ubar" data-mbook="${esc(b.path)}" title="${esc(b.t)}${b.yr!=null?' · '+esc(yLabel(b.yr)):''} · click to narrow to this book"><span>${esc(b.t)}</span><i style="width:${Math.max(3,b.n/bm*100).toFixed(1)}%"></i><em>${b.n.toLocaleString()}</em></button>`))+`<p class="small muted" style="margin:8px 0 0">Click a book to narrow the search to it.</p>`}
  const u=[...unk.keys()].slice(0,4),aw=[...away].sort((a,b)=>b[1]-a[1]).slice(0,5);
- $('#mapNote').textContent=tot?`Places of composition recorded by Sefaria for ${cardAll('mapCard')?'every book with results':'the books with the most results'}${sel>=0?' from this period':''}. Dot size is the number of results; click a dot to see the books written there.${noplace?` ${noplace} of these ${nbk} books (${Math.round(noplace/nbk*100)}%) have no recorded place.`:''}${aw.length?` Outside this map: ${aw.map(([k,v])=>`${k} (${v.toLocaleString()})`).join(', ')}.`:''}${u.length?` Not placed on the map: ${u.join('; ')}.`:''}`:'No books from this period among those with the most results.';
+ const npT=noplace?`${noplace} of these ${nbk} books (${Math.round(noplace/nbk*100)}%) have no recorded place${noplace*3>=nbk?', so this map shows only part of the picture':''}.`:'',big=noplace*3>=nbk;
+ if(!tot)say('#mapNote','No books from this period among those with the most results.');else say('#mapNote',`Each dot is a place where books that use the word were written. Bigger dots have more results. ${tapW()} a dot to see its books.${big?' '+npT:''}`,[`Shows ${cardAll('mapCard')?'every book with results':'the books with the most results'}${sel>=0?' from this period':''}, where Sefaria records a place.`,big?'':npT,aw.length?`Outside this map: ${aw.map(([k,v])=>`${k} (${v.toLocaleString()})`).join(', ')}.`:'',u.length?`Not placed on the map: ${u.join('; ')}.`:''].filter(Boolean).join(' '));
 }
 const OPEN=new Set();
 function cap(key,items){if(items.length<=7)return items.join('');const o=OPEN.has(key);return`<div class="bars${o?'':' cap'}">${items.join('')}</div><button type="button" class="more more7" data-more7="${esc(key)}" aria-expanded="${o}">${o?'Show fewer':`Show all ${items.length}`}</button>`}
@@ -2052,7 +2058,7 @@ function drawSphere(m,box,o={}){
  if(a.length<6){box.innerHTML=a.length?cloudHtml(m,45,13,32,o):'<p class="muted small">Not enough examples in the sample.</p>';return}
  if(SPH.on===null)SPH.on=!matchMedia('(prefers-reduced-motion:reduce)').matches;
  const mx=a[0][1],lo=narrow?o.lo||14:o.lo||15,hi=narrow?o.hi||32:o.hi+2||38;
- box.innerHTML=`<div class="sph" role="group" aria-label="The most common ${what}, around a turning cloud"><svg aria-hidden="true"><defs><radialGradient id="${gid}" cx=".38" cy=".28" r=".8"><stop class="g0" offset="0"/><stop class="g1" offset=".5"/><stop class="g2" offset="1"/></radialGradient></defs><g class="po">${PUFF.map(()=>'<circle/>').join('')}</g><g>${PUFF.map(()=>`<circle fill="url(#${gid})"/>`).join('')}</g></svg>${a.map(([w,c],i)=>`<button type="button" class="cw${i<5?' t1':i<18?' t2':''}${w===o.mark?' me':''}" data-${at}="${esc(w)}" dir="auto" style="font-size:${(lo+(hi-lo)*Math.sqrt(c/mx)).toFixed(0)}px" title="${c.toLocaleString()} ${unit} · search for this">${esc(w)}</button>`).join('')}</div><div class="sphb"><span class="small muted">Drag to spin. Bigger ${what} are more common.</span><button type="button" class="btn sm" data-sphp></button></div>`;
+ box.innerHTML=`<div class="sph" role="group" aria-label="The most common ${what}, around a turning cloud"><svg aria-hidden="true"><defs><radialGradient id="${gid}" cx=".38" cy=".28" r=".8"><stop class="g0" offset="0"/><stop class="g1" offset=".5"/><stop class="g2" offset="1"/></radialGradient></defs><g class="po">${PUFF.map(()=>'<circle/>').join('')}</g><g>${PUFF.map(()=>`<circle fill="url(#${gid})"/>`).join('')}</g></svg>${a.map(([w,c],i)=>`<button type="button" class="cw${i<5?' t1':i<18?' t2':''}${w===o.mark?' me':''}" data-${at}="${esc(w)}" dir="auto" style="font-size:${(lo+(hi-lo)*Math.sqrt(c/mx)).toFixed(0)}px" title="${c.toLocaleString()} ${unit} · search for this">${esc(w)}</button>`).join('')}</div><div class="sphb"><span class="small muted">Drag to spin.</span><button type="button" class="btn sm" data-sphp></button></div>`;
  const st=box.querySelector('.sph'),pb=box.querySelector('[data-sphp]'),els=[...st.querySelectorAll('.cw')],svg=st.querySelector('svg'),[gO,gF]=svg.querySelectorAll('g'),po=[...gO.children],pf=[...gF.children];
  let W=0,rx=0,ry=0,seen=true,hover=false,drag=null,moved=false,last=0,P=[],aim=null,ord='';
  const lab=()=>{pb.textContent=SPH.on?'Pause':'Spin'};lab();
@@ -2105,7 +2111,8 @@ function drawWords(){
  for(const id of ['#phrases','#near','#forms']){if(U.err.sample){$(id).innerHTML=uErr('sample')}else if(!U.an)load(id,'Reading a sample of passages…')}
  $('#formsCard').hidden=settings().field==='exact'||(U.an&&U.an.forms.size<2);
  if(!U.an||U.err.sample)return;
- const A=U.an,F=nmLang()&&A.slots?rkWords():null,NX=F&&RK.v==='x'?rkNear(A.near,A.slots,F):null,NO=NX?{lab:w=>rkX(NX.x.get(w)),tip:w=>`${A.near.get(w)} passages in the sample, ${rkX(NX.x.get(w))} the usual rate`}:{};$('#nearCard .cnote').textContent=`Words within five of the match${NX?', ranked by how often they turn up here and how far that is above their usual rate in the library. 20× means 20 times the usual rate':U.nv==='list'?', most frequent first':''}. Click one to search for both.`;rkSeg('#nearCard',!!F);$('#phraseNote').textContent=`From ${A.n.toLocaleString()} passages${frFull()||S.collected||S.total<=1000?'':' sampled across the results'}. Click one to search for it.`;
+ const A=U.an,F=nmLang()&&A.slots?rkWords():null,NX=F&&RK.v==='x'?rkNear(A.near,A.slots,F):null,NO=NX?{lab:w=>rkX(NX.x.get(w)),tip:w=>`${A.near.get(w)} passages in the sample, ${rkX(NX.x.get(w))} the usual rate`}:{};const how=(v,w,x)=>v==='list'?x?'The top ones are common here and unusual elsewhere: 20× means 20 times the usual rate.':'Longer bars mean more passages.':(v==='cloud'?`The cloud shows more ${w} at a glance. `:`A cloud you can spin. `)+`Bigger ${w} ${x?'stand out more':'are more common'}. `+(v==='cloud'?'Colors only make them easier to read.':`The top five are red.`),src=`From ${A.n.toLocaleString()} passages${frFull()||S.collected||S.total<=1000?'':' sampled across the results'}.`;
+ rkSeg('#nearCard',!!F);say('#nearCard .cnote',`Words within five words of yours. ${how(U.nv,'words',NX)} ${tapW()} one to search for both.`.replace('  ',' '),src);say('#phraseNote',`Your word with the word just before or after it. ${how(U.pv,'phrases')} ${tapW()} one to search for it.`.replace('  ',' '),src);
  if(U.pv==='3d')drawSphere(A.phr,$('#phrases'),{what:'phrases',max:26,few:12,lo:13,hi:23});else $('#phrases').innerHTML=U.pv==='cloud'?cloudHtml(A.phr,35,13,26):wordList(A.phr,20,'ph')+byPeriod('phr',4);
  if(U.nv==='3d')drawSphere(NX||A.near,$('#near'),NO);
  else if(U.nv==='cloud')$('#near').innerHTML=cloudHtml(NX||A.near,45,13,32,NO);
@@ -2124,7 +2131,7 @@ function gemJson(path){if(!GEM.files.has(path))GEM.files.set(path,fetch('data/ge
 async function gemList(m,f,v){const meta=await gemJson('meta.json');GEM.meta=meta;const ds=meta.datasets[m+'-'+f];const fi=ds&&ds.files.find(x=>v>=x.from&&v<=x.to);if(!fi)return[];const d=await gemJson(fi.file);return d[v]||[]}
 function syncGem(){[['gm','m'],['gf','f'],['gv','v']].forEach(([a,k])=>document.querySelectorAll(`[data-${a}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[a]===GEM[k])))}
 function drawGem(){
- if(!$('#gemCard'))return;syncGem();
+ if(!$('#gemCard'))return;syncGem();say('#gemNote',`Every Hebrew letter stands for a number, and gematria adds them up. These are the words in Sefaria’s library with the same total as yours. ${{standard:'',gadol:'Gadol gives the five final letters higher values of their own, 500 to 900. ',katan:'Katan drops the zeros, so ש (300) counts as 3. '}[GEM.m]}${GEM.f==='noprefix'?'Common prefixes are folded in, so ובשלום counts with שלום. ':''}${GEM.v==='list'?'Longer bars mean the word is used more':'Bigger words are used more'}${GEM.v==='cloud'?'. Colors only make them easier to read':GEM.v==='3d'?', and the top five are red':''}. ${tapW()} one to search for it.`,$('#gemNote').nextElementSibling.lastChild.textContent);
  if(GEM.q!==S.q){GEM.q=S.q;GEM.typed=''}
  const heb=gemWords(S.q).length>0,ask=$('#gemAsk');$('#gemCard').hidden=!heb;if(!heb){ask.innerHTML='';$('#gemVals').innerHTML='';$('#gem').innerHTML='';GEM.cur=null;return}
  if(heb)ask.innerHTML='';
@@ -2190,10 +2197,10 @@ function drawSets(){
  const hd=['Corpus','Period written','Place written'];
  out+=hd.map((t,i)=>`<text class="ax" x="${i===0?(ph?X[0]:X[0]+bw):i===1?X[1]+bw/2:(ph?X[2]+bw:X[2])}" y="14" text-anchor="${i===0?(ph?'start':'end'):i===1?'middle':(ph?'end':'start')}">${t}</text>`).join('');
  $(box).innerHTML=`<svg class="usvg psets" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Results by corpus, period and place written">${out}</svg>`;
- if(U.setsSel){try{setsPick(U.setsSel)}catch(e){U.setsSel=null}}if(!U.setsSel)$('#setsInfo').textContent='Tap a block or ribbon for details.';
+ if(U.setsSel){try{setsPick(U.setsSel)}catch(e){U.setsSel=null}}if(!U.setsSel)$('#setsInfo').textContent=tapW()+' a block or ribbon to follow it.';
 }
 function setsPick(sel){U.setsSel=sel;const svg=$('#sets svg'),D=U.sets;if(!svg||!D)return;
- svg.classList.toggle('sel',!!sel);svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));if(!sel){$('#setsInfo').textContent='Tap a block or ribbon for details.';return}
+ svg.classList.toggle('sel',!!sel);svg.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));if(!sel){$('#setsInfo').textContent=tapW()+' a block or ribbon to follow it.';return}
  const nm={c:D.C0,e:D.E0,r:D.R0},pc=(n,t)=>t?Math.round(n/t*100)+'%':'',sumBy=(rows,k)=>{const m=new Map();rows.forEach(r=>m.set(r[k],(m.get(r[k])||0)+r.n));return[...m].sort((a,b)=>b[1]-a[1])};
  const top2=(rows,k,t)=>sumBy(rows,k).slice(0,2).map(([i,n])=>`${esc(nm[k][i])} (${pc(n,t)})`).join(', ');
  let rows,html;
@@ -2227,12 +2234,12 @@ function drawPar(){
  $(box).innerHTML=`<div class="parstrip">${books.map(b=>{const ix=PARS.map((p,i)=>[p,i]).filter(([p])=>p[2]===b);return`<div class="parbk" style="--n:${ix.length}"><div class="cols">${ix.map(([p,i])=>{const v=val(i),nm=he?p[1]:p[0];return`<button type="button" class="pc${P.cnt[i]?'':' zero'}${U.parSel===i?' on':''}" data-par="${i}" title="${esc(nm)}: ${P.cnt[i]} verse${P.cnt[i]===1?'':'s'}${rt?` · ${fmt(v)} per 100 verses`:''}" aria-label="${esc(nm)}: ${P.cnt[i]}"${P.cnt[i]?'':' tabindex="-1"'}><i style="height:${v?Math.max(3,v/mx*100).toFixed(1):0}%"></i></button>`}).join('')}</div><b title="${esc(b)}">${esc(PAB[b])}</b></div>`}).join('')}</div>`
   +`<div class="partop">${cap('par'+rt,PARS.map((p,i)=>[p,i]).filter(([,i])=>P.cnt[i]).sort((a,b)=>val(b[1])-val(a[1])).map(([p,i])=>`<button type="button" class="ubar" data-par="${i}"><span>${esc(he?p[1]:p[0])} <small class="muted">${esc(PAB[p[2]])} ${p[3]}:${p[4]}</small></span><i style="width:${Math.max(3,val(i)/mx*100).toFixed(1)}%"></i><em>${fmt(val(i))}</em></button>`))}</div>`;
  const pk=PARS.reduce((b,_,i)=>val(i)>val(b)?i:b,0),inT=P.cnt.filter(Boolean).length;
- $('#parNote').textContent=`${P.n.toLocaleString()} Torah verse${P.n===1?'':'s'} ${P.n===1?"uses":"use"} it, spread over ${inT} of the 54 weekly portions${P.capped?' (from the first 2,000 Torah results)':''}. ${rt?'Per 100 verses evens out long and short portions. ':''}Most: ${he?PARS[pk][1]:PARS[pk][0]}. Tap a column or row to see the verses.`;
+ const tie=PARS.filter((_,i)=>val(i)===val(pk)).length>1;say('#parNote',`${rt?'Long portions collect more verses just by being long. This view evens that out: taller bars mean a larger share of the portion’s verses use the word':'Each bar is a weekly Torah portion. Taller bars mean more verses use the word'}. It’s in ${P.n.toLocaleString()} verse${P.n===1?'':'s'} in ${inT} of the 54 portions${tie?'':`, most in ${he?PARS[pk][1]:PARS[pk][0]}`}. ${tapW()} a bar to see the verses.`,P.capped?'Counts the first 2,000 Torah results.':'');
  parInfo();
 }
 function parInfo(){const el=$('#parInfo'),i=U.parSel;if(!U.par||i==null||i<0){el.textContent='';return}const p=PARS[i],rs=U.par.refs[i]||[];
  el.innerHTML=`<b>${esc(p[0])} · ${esc(p[1])}</b> (${esc(p[2])} ${p[3]}:${p[4]}, ${p[5]} verses): ${rs.length} verse${rs.length===1?'':'s'}. `+rs.slice(0,6).map((r,k)=>`<button type="button" class="more" data-parref="${k}">${esc(r.ref)}</button>`).join(' · ')+(rs.length>6?` and ${rs.length-6} more`:'')}
-const WORDS={},RT_MIN=5000,TM_NOTE='Each block is a corpus, divided into its books and sized by results. Click one to narrow.';
+const WORDS={},RT_MIN=5000,TM_NOTE=()=>`Each color is a corpus (a group of books, like Talmud or Midrash), and each box in it is a book. Bigger boxes have more results. ${tapW()} one to see only its results.`;
 function loadWords(){return WORDS.p||(WORDS.p=fetch('data/words.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{WORDS.b=j.books||{};WORDS.c=j.cats||{};WORDS.err=0;return j}).catch(()=>{WORDS.p=null;WORDS.err=1;return null}))}
 /* size-adjusted switches on other cards: timeline (RATE.tl), rings (RATE.sun), citation flow (RATE.fl) */
 const RATE={tl:store.get('tlr','n')==='r'?'r':'n',sun:store.get('sunr','n')==='r'?'r':'n',fl:store.get('flr','n')==='r'?'r':'n'},RT_TMIN=50000;
@@ -2258,7 +2265,7 @@ function drawRate(){
  const bar=(x,m)=>{const on=S.filters.includes(x.key);return `<button class="bar${on?' on':''}" type="button" data-path="${esc(x.key)}" aria-pressed="${on}" style="--c:${col(x.key.split('/')[0])}" title="${esc(`${x.label}: ${x.n.toLocaleString()} results in ${x.w.toLocaleString()} words · ${rateFmt(x.v)} per 100,000 words · ${on?'click to remove this narrowing':'click to show only these'}`)}"><span>${esc(x.label)}</span><i style="width:${Math.max(2,x.v/m*100).toFixed(1)}%"></i><em>${rateFmt(x.v)}</em></button>`};
  const list=(k,h,arr)=>{const n=S.more[k]?arr.length:7;return `<div><h4>${h}</h4>${arr.length?arr.slice(0,n).map(x=>bar(x,arr[0].v)).join(''):'<p class="muted small">None long enough to compare.</p>'}${arr.length>7?`<button type="button" class="more" data-rmore="${k}">${S.more[k]?'Show fewer':`Show all ${arr.length.toLocaleString()}`}</button>`:''}</div>`};
  box.innerHTML=list('rc','Corpora',R.cats)+list('rb','Books',R.books);
- note.textContent=`Results for every 100,000 ${lang} words Sefaria has in each corpus or book, so long texts don’t come first just for being long.${R.skip?` ${R.skip.toLocaleString()} book${R.skip===1?' is':'s are'} left out for being under ${RT_MIN.toLocaleString()} words, where one or two results would look huge.`:''} Click one to narrow.`;
+ say('#tmNote',`Long books collect more results just by being long. This view evens that out: it ranks each corpus and book by results in every 100,000 words. ${tapW()} one to see only its results.`,`Counts the ${lang} words Sefaria has in each corpus or book.${R.skip?` ${R.skip.toLocaleString()} book${R.skip===1?' is':'s are'} left out for being under ${RT_MIN.toLocaleString()} words, where one or two results would look huge.`:''}`);
 }
 /* rings (sunburst): corpus at the center, then sections and books; tap to zoom */
 function sunTree(){const root={name:'All results',path:'',n:0,kids:new Map()};S.buckets.forEach(b=>{const parts=b.key.split('/');let nd=root;root.n+=b.doc_count;parts.forEach((p,i)=>{let k=nd.kids.get(p);if(!k){k={name:p,path:parts.slice(0,i+1).join('/'),n:0,kids:new Map(),par:nd};nd.kids.set(p,k)}k.n+=b.doc_count;nd=k})});return root}
@@ -2285,7 +2292,7 @@ function drawSun(){
  const nm=R0.path?R0.name:'All results';
  out+=`<circle class="sc" cx="${cx}" cy="${cy}" r="${r0-2}" data-sup="1"/><text class="sct" x="${cx}" y="${cy-4}" text-anchor="middle">${esc(nm.length>18?nm.slice(0,17)+'…':nm)}</text><text class="scn" x="${cx}" y="${cy+13}" text-anchor="middle">${rt&&val(R0)!=null?rateFmt(val(R0))+'/100k':R0.n.toLocaleString()}${R0.path?' · back ↑':''}</text>`;
  box.innerHTML=`<svg class="usvg sun" viewBox="0 0 ${W} ${D}" width="100%" height="${D}" role="img" aria-label="Results by corpus, section and book, as rings">${out}</svg>`;
- $('#tmNote').textContent=rt?`Rings run from ${R0.path?R0.name+' in the middle':'each corpus in the middle'} out to sections and books. Each ring splits its parent by results for every 100,000 ${li?'English':'Hebrew and Aramaic'} words, so short books that use the word heavily get room next to long ones.${skip?` ${skip.toLocaleString()} part${skip===1?' is':'s are'} left out for being under ${RT_MIN.toLocaleString()} words.`:''} Tap a ring to open it; tap the middle to go back.`:`Rings run from ${R0.path?R0.name+' in the middle':'each corpus in the middle'} out to sections and books, sized by results. Tap a ring to open it; tap the middle to go back.${rtErr}`;
+ say('#tmNote',`${R0.path?`${R0.name} is in the middle, with its parts in the rings around it`:'This view adds the sections between a corpus and its books: the inner ring is each corpus, and the rings around it are its sections and books'}. ${rt?'Longer arcs mean more results for the length of the text, so short books aren’t hidden by long ones':'Longer arcs mean more results'}. ${tapW()} a ring to open it, and the middle to go back.${rtErr}`,rt?`Each ring splits its parent by results for every 100,000 ${li?'English':'Hebrew and Aramaic'} words.${skip?` ${skip.toLocaleString()} part${skip===1?' is':'s are'} left out for being under ${RT_MIN.toLocaleString()} words.`:''}`:'');
  sunInfo();
 }
 function sunInfo(){const el=$('#tmInfo'),T=U.sunT&&U.sunT.root;if(!T)return;const nd=U.sunSel?sunFind(T,U.sunSel):null;
@@ -2300,7 +2307,7 @@ function drawTreemap(){
  if(v==='rate'){if(S.buckets.length)drawRate();else $('#tmRate').innerHTML='';return}
  if(v==='sun'){drawSun();return}
  if(v==='cmp')return;
- $('#tmNote').textContent=TM_NOTE;
+ say('#tmNote',TM_NOTE());
  const box=$('#tm');if(!box||!S.buckets.length){if(box)box.innerHTML='';return}
  const W=Math.max(260,Math.round(box.clientWidth||600)),H=W<600?300:W>1000?420:360;
  const groups=topGroups(),col=corpusColors(groups.map(g=>g[0]));
@@ -2308,7 +2315,7 @@ function drawTreemap(){
  gl.forEach(g=>{const kids=S.buckets.filter(b=>b.key.split('/')[0]===g.k).sort((a,b)=>b.doc_count-a.doc_count);const head=g.h>40&&g.w>70?20:0;
   const top=kids.slice(0,30).map(b=>({k:b.key,v:b.doc_count,t:b.key.split('/').pop()}));const rest=kids.slice(30).reduce((a,b)=>a+b.doc_count,0);if(rest)top.push({k:'',v:rest,t:`${kids.length-30} more books`});
   const cl=squarify(top,1,head+1,Math.max(0,g.w-2),Math.max(0,g.h-head-2));const on=S.filters.includes(g.k);
-  out+=`<div class="tmg${on?' on':''}" style="left:${g.x.toFixed(1)}px;top:${g.y.toFixed(1)}px;width:${g.w.toFixed(1)}px;height:${g.h.toFixed(1)}px;--c:${col(g.k)}">${head?`<button type="button" class="tmh" data-path="${esc(g.k)}" title="${on?'Remove this narrowing':'Show only '+esc(g.k)}">${esc(g.k)} <em>${g.v.toLocaleString()}</em></button>`:''}${cl.map(c=>{const lab=c.w>56&&c.h>24;const on2=c.k&&S.filters.includes(c.k);return c.k?`<button type="button" class="tmc${lab?'':' sm'}${on2?' on':''}" data-path="${esc(c.k)}" style="left:${c.x.toFixed(1)}px;top:${c.y.toFixed(1)}px;width:${Math.max(0,c.w-1).toFixed(1)}px;height:${Math.max(0,c.h-1).toFixed(1)}px" title="${esc(c.k.split('/').join(' › '))}: ${c.v.toLocaleString()} results · click to ${on2?'remove this narrowing':'narrow to it'}">${lab?`<span>${esc(c.t)}</span><em>${c.v.toLocaleString()}</em>`:''}</button>`:`<div class="tmc rest" style="left:${c.x.toFixed(1)}px;top:${c.y.toFixed(1)}px;width:${Math.max(0,c.w-1).toFixed(1)}px;height:${Math.max(0,c.h-1).toFixed(1)}px" title="${esc(c.t)}: ${c.v.toLocaleString()} results">${c.w>70&&c.h>24?`<span>${esc(c.t)}</span>`:''}</div>`}).join('')}</div>`});
+  out+=`<div class="tmg${on?' on':''}" style="left:${g.x.toFixed(1)}px;top:${g.y.toFixed(1)}px;width:${g.w.toFixed(1)}px;height:${g.h.toFixed(1)}px;--c:${col(g.k)}">${head?`<button type="button" class="tmh${commS(g.k).length*7.4+12>g.w?' nw':''}" data-path="${esc(g.k)}" title="${on?'Remove this narrowing':'Show only '+esc(g.k)}">${esc(g.w<150?commS(g.k):g.k)}${(g.w<150?commS(g.k):g.k).length*7.4+44<g.w?` <em>${g.v.toLocaleString()}</em>`:''}</button>`:''}${cl.map(c=>{const lab=c.w>56&&c.h>24;const on2=c.k&&S.filters.includes(c.k);return c.k?`<button type="button" class="tmc${lab?'':' sm'}${on2?' on':''}" data-path="${esc(c.k)}" style="left:${c.x.toFixed(1)}px;top:${c.y.toFixed(1)}px;width:${Math.max(0,c.w-1).toFixed(1)}px;height:${Math.max(0,c.h-1).toFixed(1)}px" title="${esc(c.k.split('/').join(' › '))}: ${c.v.toLocaleString()} results · click to ${on2?'remove this narrowing':'narrow to it'}">${lab?`<span>${esc(c.t)}</span><em>${c.v.toLocaleString()}</em>`:''}</button>`:`<div class="tmc rest" style="left:${c.x.toFixed(1)}px;top:${c.y.toFixed(1)}px;width:${Math.max(0,c.w-1).toFixed(1)}px;height:${Math.max(0,c.h-1).toFixed(1)}px" title="${esc(c.t)}: ${c.v.toLocaleString()} results">${c.w>70&&c.h>24?`<span>${esc(c.t)}</span>`:''}</div>`}).join('')}</div>`});
  box.style.height=H+'px';box.innerHTML=out;
 }
 function squarify(items,x,y,w,h){
@@ -2333,7 +2340,7 @@ function renderEraTl(){
   const tip=rt?(v==null?`${lab}: ${n.toLocaleString()}, but only ${w.toLocaleString()} words survive from it, too few to compare`:`${lab}: ${n.toLocaleString()} in ${w.toLocaleString()} words · ${rateFmt(v)} per 100,000 words`):`${lab}: ${n.toLocaleString()}`;
   if(rt)S.tlRate.push([lab,n,w,v==null?'':+v.toFixed(2)]);
   return`<div class="tc${n?'':' zero'}" title="${esc(tip)}"><i${n&&v==null?' class="thin"':CT&&CT.get(i)&&CT.get(i).odd?' class="odd"':''} style="height:${!n?0:v==null?40:Math.max(2,v/mx*100)}%"></i>${typ(i)?`<u style="bottom:${(typ(i)/mx*100).toFixed(1)}%"></u>`:''}</div>`}).join('')}</div><div class="eralab">${P.map(i=>`<span title="${esc(ERAS[i].n)}">${esc(ERAS[i].n.replace('Second Temple','2nd Temple'))}</span>`).join('')}</div>`+(und?`<p class="small muted" style="margin:4px 0 0">Undated: ${und.toLocaleString()}</p>`:'');
- $('#tlMsg').textContent=rt?`Results for every 100,000 ${PW.li?'English':'Hebrew and Aramaic'} words that survive from each era, counting the books Sefaria dates (${Math.round(PW.share*100)}% of its words). Switch to centuries to narrow by clicking a column.`:rtErr+'Grouped into traditional eras by composition date. Switch to centuries to narrow by clicking a column.';
+ if(rt)say('#tlMsg','More writing survives from some periods than others. Here taller bars mean more results in every 100,000 words, so no period stands out just because more of it survives.',`Results for every 100,000 ${PW.li?'English':'Hebrew and Aramaic'} words from each period, counting the books Sefaria dates (${Math.round(PW.share*100)}% of its words).`);else say('#tlMsg',rtErr+'Each bar is a period in Jewish history. Taller bars mean more results in books written then.');
 }
 function syncTg(){document.querySelectorAll('[data-tg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tg===U.tg));document.querySelectorAll('[data-tlr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tlr===RATE.tl));$('#tlH').textContent=S.vis&&U.tg==='era'?'When it appears, by era':'When it appears, by century'}
 function renderUse(){
@@ -2371,7 +2378,7 @@ function drawThemes(){
  if(NX)$(box).innerHTML=cap('themes',NX.map(([t,c,x,s])=>{const n=U.tt[t];return`<a class="ubar tbar" href="https://www.sefaria.org/topics/${encodeURIComponent(t)}" target="_blank" rel="noopener" title="${c} tagged passages, ${rkX(x)} the usual rate · open the topic on Sefaria"><span>${esc(n.en)}${n.he?` <small dir="rtl">${esc(n.he)}</small>`:''}</span><i style="width:${Math.max(3,s/NX[0][3]*100).toFixed(1)}%"></i><em>${rkX(x)}</em></a>`}));
  const mx=T.top[0][1];
  if(!NX)$(box).innerHTML=cap('themes',T.top.map(([t,c])=>{const x=U.tt[t]||{en:slugTitle(t)};return`<a class="ubar tbar" href="https://www.sefaria.org/topics/${encodeURIComponent(t)}" target="_blank" rel="noopener" title="${c} tagged passages · open the topic on Sefaria"><span>${esc(x.en)}${x.he?` <small dir="rtl">${esc(x.he)}</small>`:''}</span><i style="width:${Math.max(3,c/mx*100).toFixed(1)}%"></i><em>${c}</em></a>`}));
- $('#themeNote').textContent=(NX?'Ranked by how often each topic turns up here and how far that is above its usual rate; 20× means 20 times the usual rate. ':'')+(T.full?`Topics Sefaria’s curators have tagged on all ${T.n.toLocaleString()} passages${T.full.of>T.full.secs?` in the ${T.full.secs.toLocaleString()} chapters with the most of them`:''}. ${T.tagged.toLocaleString()} (${Math.round(T.tagged/Math.max(1,T.n)*100)}%) carry at least one tag; curators tag famous passages far more often. Click a topic to open it on Sefaria.`:`Topics Sefaria’s curators have tagged on ${T.n.toLocaleString()} passages: ${T.nTop?`the ${T.nTop.toLocaleString()} best-known ones that use the word, plus ${(T.n-T.nTop).toLocaleString()} sampled at random`:'a random sample'}. ${T.tagged.toLocaleString()} (${Math.round(T.tagged/Math.max(1,T.n)*100)}%) carry at least one tag; curators tag famous passages far more often, so this leans toward them. Click a topic to open it on Sefaria.`);
+ say('#themeNote',`Topics Sefaria’s curators have tagged on these passages. ${NX?'The top ones are common here and unusual elsewhere: 20× means 20 times the usual rate.':'Longer bars mean more passages.'} Famous passages get the most tags. ${tapW()} a topic to open it on Sefaria.`,(T.full?`Checked all ${T.n.toLocaleString()} passages${T.full.of>T.full.secs?` in the ${T.full.secs.toLocaleString()} chapters with the most of them`:''}`:`Checked ${T.n.toLocaleString()} passages: ${T.nTop?`the ${T.nTop.toLocaleString()} best-known ones that use the word, plus ${(T.n-T.nTop).toLocaleString()} picked at random`:'a random sample'}`)+`. ${T.tagged.toLocaleString()} of them (${Math.round(T.tagged/Math.max(1,T.n)*100)}%) have at least one tag.`);
 }
 /* source-sheet counts change slowly and Sefaria has no lighter way to count them, so each passage's count is kept in this browser for 30 days */
 const SHEET_TTL=30*864e5,SHEETN=store.get('sheetN',{})||{};
@@ -2493,14 +2500,14 @@ function group3d(P,use){const k=Math.max(2,Math.min(7,Math.round(P.length/60)));
 const v3pic=k=>AS3[k]&&V3[k]&&V3[k].svg&&$(k==='cl'?'#clusters .v3':'#arc .v3')?V3[k].svg():null;
 function draw3dClusters(K,grp,gcol,sel,legend,gN){const box=$('#clusters');
  $('#clLegend').innerHTML=legend.map(g=>`<button type="button" class="lgb" data-clk="${esc(g)}" aria-pressed="${g===sel}"><i style="background:${gcol(g)}"></i>${esc(g)} <small>${gN.get(g)||0}</small></button>`).join('');
- $('#clNote').textContent=`${K.n.toLocaleString()} ${frFull()?'passages':'sampled passages'}, placed so that passages with similar words around the match sit near each other (word counts reduced to three dimensions with UMAP). Tap a group’s words to light up its passages, or a name in the legend. Positions are approximate, and the groups can differ a little from the flat map’s.`;
+ say('#clNote',`Turning the groups in 3D can separate ones that overlap in the flat view. Each dot is a passage, and dots close together use similar words around yours. Colors show each passage’s ${U.cc==='era'?'era':'corpus'}. ${tapW()} a label or a color to pick out its passages.`,`Shows ${K.n.toLocaleString()} passages${frFull()&&FR.n>CL_CAP?`, picked evenly from all ${FR.n.toLocaleString()}`:frFull()||S.total<=1000?'':', a random sample'}, leaving out any with too few nearby words to compare. Positions come from a method called UMAP and are approximate, and the groups can differ a little from the flat view’s.`);
  if(!K.g3){load('#clusters','Arranging passages in 3D…');if(!K.g3p)K.g3p=clusters3d(K).then(g=>{K.g3=g;if(g&&U.clusters===K&&AS3.cl)drawClusters()}).catch(()=>{K.g3p=null;box.innerHTML='<p class="muted small">The 3D view could not load. The flat map still works.</p>'});return}
  const G=K.g3,g=K.sel3;
  view3d('cl',box,{of:K,height:W=>W<600?320:500,aria:'Passages in 3D, arranged by the words around the match.',hint:FINE.matches?'Drag to spin. Click a dot to open the passage.':'Drag to spin. Tap a dot to see it, again to open it.',tapTip:true,
   nodes:K.pts.map((p,i)=>({x:G.P[i][0],y:G.P[i][1],z:G.P[i][2],r:innerWidth<600?3.4:4.2,col:gcol(grp(p)),tip:v3tip(p.r),dim:(sel&&grp(p)!==sel)||(g!=null&&G.a[i]!==g)})),
   labels:G.labels.map((l,j)=>({x:G.c[j][0],y:G.c[j][1],z:G.c[j][2],t:l.words.join(' · '),on:g===j,pick:()=>{K.sel3=g===j?null:j;drawClusters()}})).filter((l,j)=>l.t&&G.labels[j].n>=8),
   pick:i=>openRef(K.pts[i].r),clear:()=>{if(K.sel3!=null){K.sel3=null;drawClusters()}}})}
-function draw3dNet(R,nodes){const box=$('#arc');$('#arcNote').textContent=nodes.length<R.deg.size&&!C.win?`Showing the ${nodes.length} most connected of ${R.deg.size.toLocaleString()} connected ${R.books?'books':'passages'}.`:'';const ix=new Map(nodes.map((r,i)=>[r.ref,i])),E=R.edges.map(e=>[ix.get(e.s.ref),ix.get(e.c.ref),C.col(corpusOf(e.s)),e.w>1?1+.5*Math.log2(e.w):1]).filter(e=>e[0]!=null&&e[1]!=null);
+function draw3dNet(R,nodes){const box=$('#arc');say('#arcNote',`Turning the map in 3D can show links that overlap on the timeline. Each dot is a ${R.books?'book':'passage'}, with the earliest at the top. Each line joins one ${R.books?'book':'passage'} with another that quotes, cites or comments on it.`,nodes.length<R.deg.size&&!C.win?`Showing the ${nodes.length} most connected of ${R.deg.size.toLocaleString()} connected ${R.books?'books':'passages'}.`:'');const ix=new Map(nodes.map((r,i)=>[r.ref,i])),E=R.edges.map(e=>[ix.get(e.s.ref),ix.get(e.c.ref),C.col(corpusOf(e.s)),e.w>1?1+.5*Math.log2(e.w):1]).filter(e=>e[0]!=null&&e[1]!=null);
  const kk=[C.key,R.books,nodes.length,E.length,nodes[0].ref,nodes[nodes.length-1].ref].join('|');if(C.p3k!==kk){C.p3=v3net(nodes.length,E);C.p3k=kk}
  const P=C.p3,mx=Math.max(1,...nodes.map(r=>R.indeg.get(r.ref)||0)),lev=[];let prev;nodes.forEach((r,i)=>{const y=rowYear(r),c=y==null?'u':centKey(y);if(c===prev)return;prev=c;const h=P[i][1];if(lev.length&&h-lev[lev.length-1].y<.17)return;lev.push({y:h,t:y==null?'Undated':centLabel(c).replace(' CE','').replace(' century','')})});
  const hubs=nodes.map((r,i)=>[i,R.indeg.get(r.ref)||0]).filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,innerWidth<600?6:10);
@@ -2575,11 +2582,10 @@ function drawClusters(){
  const placed=[];K.labels.forEach((l,c)=>{if(!l.words.length||l.n<8)return;
   let best=null,bd=1e18;K.pts.forEach(p=>{if(p.c!==c||!inZ(p))return;const d=(p.x-K.cent[c][0])**2+(p.y-K.cent[c][1])**2;if(d<bd){bd=d;best=p}});if(!best)return;
   const txt=l.words.join(' · '),tw=txt.length*7.2+8;let cx=Math.min(Math.max(X(best.x),tw/2+4),W-tw/2-4),cy=Y(best.y)-10;if(cy<16)cy=Y(best.y)+22;
-  for(let t=0;t<12&&placed.some(q=>Math.abs(q.x-cx)<(q.w+tw)/2&&Math.abs(q.y-cy)<17);t++)cy+=cy<H/2?18:-18;
-  cy=Math.min(Math.max(cy,16),H-6);placed.push({x:cx,y:cy,w:tw});out+=`<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle">${esc(txt)}</text>`});
+  const cy0=cy,free=[0,18,-18,36,-36,54,-54].map(d=>cy0+d).find(y=>y>=16&&y<=H-6&&!placed.some(q=>Math.abs(q.x-cx)<(q.w+tw)/2&&Math.abs(q.y-y)<17));if(free===undefined)return;cy=free;placed.push({x:cx,y:cy,w:tw});out+=`<text x="${cx.toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="middle">${esc(txt)}</text>`});
  $(box).innerHTML=`<svg class="usvg clsvg" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Passages arranged by the words around the match">${out}</svg>`;clPrep();clZbar(shownN,K.pts.length);
  $('#clLegend').innerHTML=legend.map(g=>`<button type="button" class="lgb" data-clk="${esc(g)}" aria-pressed="${g===sel}" title="${g===sel?'Show all':'Highlight '+esc(g)}"><i style="background:${gcol(g)}"></i>${esc(g)} <small>${gN.get(g)||0}</small></button>`).join('');
- $('#clNote').textContent=`${K.n.toLocaleString()} ${frFull()?(FR.n>CL_CAP?`passages picked evenly from all ${FR.n.toLocaleString()}`:'passages, all of the results'):'sampled passages'}, placed so that passages with similar words around the match sit near each other (word counts reduced to two dimensions with UMAP). The labels name each group’s most distinctive nearby words; tap a name in the legend to highlight its passages. Positions are approximate, and long or repetitive passages can skew them. Click a dot to open the passage.`;
+ say('#clNote',`Each dot is a passage. Dots close together use similar words around yours, and the labels show the words each group shares. Colors show each passage’s ${U.cc==='era'?'era':'corpus'}. ${tapW()} a dot to read it, or a color below to pick out its passages.`,`Shows ${K.n.toLocaleString()} passages${frFull()&&FR.n>CL_CAP?`, picked evenly from all ${FR.n.toLocaleString()}`:frFull()||S.total<=1000?'':', a random sample'}, leaving out any with too few nearby words to compare. Only closeness means something, not left, right, up or down. Positions come from a method called UMAP and are approximate; long or repetitive passages can skew them.`);
 }
 
 /* ---- usage clusters: magnifier + zoom ---- */
@@ -2702,7 +2708,7 @@ function nmFinding(R,name,what){const j=a=>a.length<2?a.join(''):a.slice(0,-1).j
 function drawCmpCorp(){const f=$('#tmFind'),box=$('#tmCmp');f.textContent='';box.innerHTML='';if(!S.vis||!nmWhole()||!nmReady(drawTreemap))return false;const R=cmpSplit('c');if(!R)return false;
  f.innerHTML=nmFinding(R,k=>k,'corpus');if(S.rt!=='cmp')return true;
  const a=R.filter(x=>x.n||x.mid>=.02).sort((x,y)=>y.v-x.v),mx=Math.max(...a.map(x=>Math.max(x.v,x.hi)))||1;
- $('#tmNote').textContent=`Each bar is a corpus’s share of the results. The wide band is where half of similarly common ${nmName(nmLang())} words fall. Click one to narrow.`;
+ say('#tmNote',`This view shows where your word breaks the usual pattern. Each bar is a corpus’s share of your results, and the pale band behind it is the usual range for words about as common. ${tapW()} one to see only its results.`,`The band covers the middle half of similarly common ${nmName(nmLang())} words.`);
  box.innerHTML=cap('cmpc',a.map(x=>`<button type="button" class="cmpr${x.odd?' odd':''}" data-path="${esc(x.k)}"${x.n?'':' disabled'} title="${esc(`${x.k}: ${x.n.toLocaleString()} results, ${nmShare(x.v)} of them. Usually ${nmShare(x.mid)}`)}"><span>${esc(x.k)}</span><div class="cb"><u style="left:${(x.lo/mx*100).toFixed(1)}%;width:${Math.max(.5,(x.hi-x.lo)/mx*100).toFixed(1)}%"></u><i style="width:${Math.max(.4,x.v/mx*100).toFixed(1)}%"></i></div><em>${nmShare(x.v)} · ${x.odd>0?`higher than ${x.p}% of words`:x.odd<0?`lower than ${100-x.p}% of words`:'not unusual'}</em></button>`))+'<div class="cmpkey"><span><i style="background:var(--act)"></i>Unusual</span><span><i style="background:var(--ui)"></i>Not unusual</span><span><i style="background:var(--typ)"></i>Middle half of words</span></div>';return true}
 function cmpTime(kind){const f=$('#tlFind');f.textContent='';if(!S.years.length||RATE.tl==='r'||!nmWhole()||!nmReady(renderTimeline))return null;const R=cmpSplit(kind);if(!R)return null;
  f.innerHTML=nmFinding(R,k=>kind==='e'?ERAS[+k].n:'the '+centLabel(+k).replace(' CE',''),kind==='e'?'era':'century')+' <span class="muted">Black lines mark a typical word.</span>';return new Map(R.map(x=>[+x.k,x]))}
@@ -2718,6 +2724,9 @@ function rkNear(near,slots,F){const out=new Map(),x=new Map();near.forEach((c,w)
 function rkThemes(T){const J=rkTopics(),l=nmLang();if(!J||!l||!T.all)return null;const i=l==='he'?0:1,a=[];T.all.forEach(([t,c])=>{const b=J.t[t];if(!b||c<4||!b[2+i])return;const e=T.tagged*b[2+i]/J.n[i],x=c/e,s=rkScore(c,e);if(x>=1.5&&s>0)a.push([t,c,x,s])});return a.sort((p,q)=>q[3]-p[3]).slice(0,15)}
 const rkX=x=>x>=1000?'>999×':x>=10?Math.round(x)+'×':x.toFixed(1)+'×';
 function rkSeg(card,on){const s=$(card+' .rankseg');s.hidden=!on;s.querySelectorAll('[data-rk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rk===RK.v))}
+/* what each view is for, as a hint when a mouse rests on its button; the note under the title says the same once it is picked */
+const TIPS={'data-tlr=n':'Total results in each period','data-tlr=r':'Allows for how much writing survives from each period','data-st=n':'How many results at each time','data-st=p':'Each corpus’s share at each time','data-rt=tm':'Every corpus and book at a glance','data-rt=sun':'Adds the sections between a corpus and its books','data-rt=rate':'Allows for how long each book is','data-rt=cmp':'Compares your word with similarly common words','data-sunr=n':'Total results','data-sunr=r':'Allows for how long each text is','data-pv2=n':'Verses in each portion','data-pv2=r':'Allows for how long each portion is','data-pv=list':'Ranked, with numbers','data-pv=cloud':'More phrases at a glance','data-pv=3d':'A cloud you can spin','data-nv=list':'Ranked, with numbers','data-nv=cloud':'More words at a glance','data-nv=3d':'A cloud you can spin','data-gv=list':'Ranked, with numbers','data-gv=cloud':'More words at a glance','data-gv=3d':'A cloud you can spin','data-gm=standard':'Final letters count like regular ones','data-gm=gadol':'Final letters count 500 to 900','data-gm=katan':'Drops the zeros','data-gf=written':'Each written form on its own','data-gf=noprefix':'Folds common prefixes into the shorter word','data-cv=2d':'All the groups on one flat map','data-cv=3d':'Turn it to separate groups that overlap','data-cc=corpus':'Colors show the corpus','data-cc=era':'Colors show when it was written','data-av=2d':'Earliest to latest, left to right','data-av=3d':'Turn it to see links that overlap','data-flr=n':'Total citations','data-flr=r':'Allows for how long the citing texts are','data-rk=x':'Common here and unusual elsewhere','data-rk=n':'In the most passages'};
+Object.entries(TIPS).forEach(([k,t])=>{const[a,v]=k.split('=');document.querySelectorAll(`[${a}="${v}"]`).forEach(b=>{b.title=t})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-rk]');if(!b)return;RK.v=b.dataset.rk;store.set('rk',RK.v);track('rank-by',{by:RK.v});if(U.an)drawWords();if(U.themes)drawThemes()});
 /* the full run: collects every result once (gently, with a hard cap), then redraws the sample cards; kept in this browser 7 days */
 const FR={key:'',rows:null,n:0,at:0,ask:null,run:null,err:'',stopped:false,th:null,thErr:'',rp:{}};
@@ -3097,7 +3106,7 @@ function drawArcs(R){
  let nodes=R.rows.filter(r=>R.deg.has(r.ref));const CAP=W<600?120:260;let note='';
  if(zw){const byD=a=>[...a].sort((x,y)=>R.deg.get(y.ref)-R.deg.get(x.ref));const mid=nodes.filter(r=>!side(r)),out=nodes.filter(r=>side(r)),oc=Math.round(CAP/3);nodes=[...byD(mid).slice(0,CAP),...byD(out).slice(0,oc)];if(mid.length>CAP||out.length>oc)note=`Showing the ${Math.min(CAP,mid.length)} most connected ${R.books?'books':'passages'} from this period${out.length?' and the earlier and later ones they link to most':''}. Drag across again to zoom closer.`}
  else if(nodes.length>CAP){nodes=[...nodes].sort((a,b)=>R.deg.get(b.ref)-R.deg.get(a.ref)).slice(0,CAP);note=`Showing the ${CAP} most connected of ${R.deg.size.toLocaleString()} connected ${R.books?'books':'passages'}. ${R.books?'Zoom':'Switch to books, or zoom'} in to see the rest.`}
- $('#arcNote').textContent=nodes.length?note:'No connections match the current filters.';arcZbar();
+ if(nodes.length)say('#arcNote',`Each dot is a ${R.books?'book':'passage'}, with the earliest on the left. Each arc joins one ${R.books?'book':'passage'} with another that quotes, cites or comments on it. Bigger dots are cited more often. ${tapW()} a dot to trace its links.`,note);else say('#arcNote','No connections match the current filters.');arcZbar();
  C.pos=[];
  if(!nodes.length){box.innerHTML='';return}
  nodes.sort((a,b)=>(rowYear(a)??1e9)-(rowYear(b)??1e9)||a.ref.localeCompare(b.ref));
@@ -3127,7 +3136,7 @@ function drawArcs(R){
 }
 
 /* ---- magnifier + zoom, shared ---- */
-const LENS={on:store.get('lens',true)},FINE=matchMedia('(hover:hover) and (pointer:fine)');
+const LENS={on:store.get('lens',true)},FINE=matchMedia('(hover:hover) and (pointer:fine)');document.querySelectorAll('.tapw').forEach(e=>{e.textContent=tapW()});
 function lensSync(){document.querySelectorAll('[data-lens]').forEach(b=>{b.hidden=!FINE.matches;b.setAttribute('aria-pressed',LENS.on);b.textContent=LENS.on?'Magnifier: on':'Magnifier: off'})}
 const yr=y=>yLabel(y).replace(' CE','');
 function arcZbar(){const z=$('#arcZ');if(!z)return;
@@ -3165,6 +3174,7 @@ function hlArc(ref,svg){
 function drawCited(R){
  const all=C.scope==='all';
  $('#citedH').textContent=R.books?'Most-cited books':'Most-cited passages';
+ say('#citedNote',`How many times each ${R.books?'book':'passage'} is cited ${all?'anywhere in Sefaria':`by the other ${R.books?'books':'passages'} here`}. ${tapW()} one to see it on the timeline.`);
  const list=R.rows.map(r=>({r,n:all?(R.allCite.get(r.ref)||{size:0}).size:(R.indeg.get(r.ref)||0)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n||((rowYear(a.r)??1e9)-(rowYear(b.r)??1e9)));
  C.citedList=list;C.view=R;const top=list.slice(0,C.citeMore?30:7),mx=top.length?top[0].n:1;
  $('#cited').innerHTML=top.length?top.map(x=>`<button type="button" class="cite${x.r.ref===C.sel?' on':''}" data-ref="${esc(x.r.ref)}" title="${esc(x.r.ref)} · ${esc(yLabel(rowYear(x.r)))} · cited ${x.n} times"><span class="cdot" style="background:${C.col(corpusOf(x.r))}"></span><span class="cref">${esc(x.r.ref)}</span><i style="width:${Math.max(3,x.n/mx*100).toFixed(1)}%"></i><em>${x.n.toLocaleString()}</em></button>`).join('')+(list.length>7?`<button type="button" class="more" id="citeMore">${C.citeMore?'Show fewer':`Show more (${Math.min(list.length,30)-7} more)`}</button>`:''):`<p class="muted small">None of these ${R.books?'books':'passages'} is cited ${all?'in Sefaria’s links':'by another '+(R.books?'book':'passage')+' here'}.</p>`;
@@ -3172,7 +3182,7 @@ function drawCited(R){
 function drawFlow(E){
  const box=$('#flow');C.flowE=E;const Z=C.fz;
  if(Z)E=E.filter(e=>corpusOf(Z.side==='L'?e.s:e.c)===Z.k);
- const zh=$('#flowZ');if(zh)zh.innerHTML=Z?`<button type="button" class="more" data-fzback>← All corpora</button> <span>Inside <b>${esc(Z.k)}</b>: ${Z.side==='L'?'which of its books are cited, and by whom':'which of its books do the citing, and of what'}.</span>`:'<span>Tap a corpus name to open it into its books.</span>';
+ const zh=$('#flowZ');if(zh)zh.innerHTML=Z?`<button type="button" class="more" data-fzback>← All corpora</button> <span>Inside <b>${esc(Z.k)}</b>: ${Z.side==='L'?'which of its books are cited, and by whom':'which of its books do the citing, and of what'}.</span>`:'<span>'+tapW()+' a name to see its books, or a band to show only those links above.</span>';say('#flowNote',RATE.fl==='r'?'Long texts cite more just by being long. This view evens that out: thicker bands mean more citations in every 100,000 words of the citing texts, on the right.':'The texts on the left are cited by the texts on the right. Thicker bands mean more citations.');
  document.querySelectorAll('[data-flr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.flr===RATE.fl));
  let rt=RATE.fl==='r',rtErr=false;if(rt&&E.length){const ok=rateReady(()=>drawFlow(C.flowE));if(ok==='err'){rt=false;rtErr=true}else if(!ok){box.innerHTML='<p class="muted small">Loading word counts…</p>';return}}
  if(!E.length){box.innerHTML='<p class="muted small">No connections to chart with the current filters.</p>';return}
@@ -3191,23 +3201,23 @@ function drawFlow(E){
  const ord=m=>[...m].sort((x,y)=>(x[0]==='Other')-(y[0]==='Other')||y[1]-x[1]);
  const Lk=ord(L),Rk=ord(Rt),tot=[...L.values()].reduce((x,y)=>x+y,0);
  const W=Math.max(280,Math.round(box.clientWidth||420)),lw=Math.min(130,Math.round(W*0.32)),bw=9,x1=lw,x2=W-lw,gap=8,minH=18;
- const n=Math.max(Lk.length,Rk.length),s=Math.max(0.5,(Math.max(160,n*34)-gap*(n-1))/tot);
- const lay=arr=>{let y=6;const m=new Map();arr.forEach(([k,c])=>{const h=Math.max(2,c*s);m.set(k,{y,h,off:0});y+=Math.max(h,minH)+gap});return{m,end:y}};
+ const n=Math.max(Lk.length,Rk.length),s=Math.max(Math.min(0.5,420/tot),(Math.max(160,n*34)-gap*(n-1))/tot);
+ const lay=arr=>{let y=26;const m=new Map();arr.forEach(([k,c])=>{const h=Math.max(2,c*s);m.set(k,{y,h,off:0});y+=Math.max(h,minH)+gap});return{m,end:y}};
  const LL=lay(Lk),RL=lay(Rk),H=Math.ceil(Math.max(LL.end,RL.end))+4;
  const li=k=>Lk.findIndex(x=>x[0]===k),ri=k=>Rk.findIndex(x=>x[0]===k);
  const ps=[...pairs].map(([k,c])=>{const[a,b]=k.split('\u0001');return{a,b,c,n:cnt.get(k)}}).sort((p,q)=>li(p.a)-li(q.a)||ri(p.b)-ri(q.b));
  [...ps].sort((p,q)=>ri(p.b)-ri(q.b)||li(p.a)-li(q.a)).forEach(p=>{const r=RL.m.get(p.b);p.ry=r.y+r.off+p.c*s/2;r.off+=p.c*s});
- let out='';
+ let out=`<text class="fh" x="${x1+bw}" y="12" text-anchor="end">Cited</text><text class="fh" x="${x2}" y="12">Citing</text>`;
  ps.forEach(p=>{const l=LL.m.get(p.a);const ly=l.y+l.off+p.c*s/2;l.off+=p.c*s;const mx=(x1+bw+x2)/2;const on=C.pair&&C.pair[0]===p.a&&C.pair[1]===p.b;
   const pc=Z&&Z.side==='L'?C.col(Z.k):C.col(p.a);
   out+=`<path d="M${x1+bw} ${ly.toFixed(1)}C${mx} ${ly.toFixed(1)} ${mx} ${p.ry.toFixed(1)} ${x2} ${p.ry.toFixed(1)}" stroke="${pc}" stroke-width="${Math.max(1,p.c*s).toFixed(1)}" ${Z?'':`data-a="${esc(p.a)}" data-b="${esc(p.b)}"`}${on?' class="on"':''}><title>${esc(p.b)} citing ${esc(p.a)}: ${p.n.toLocaleString()}${rt?` · ${rateFmt(p.c)} per 100,000 words of ${esc(p.b)}`:''}${Z||p.a==='Other'||p.b==='Other'?'':' · click to show only these arcs'}</title></path>`});
- const cut=t=>{const m=Math.max(6,Math.floor((lw-8)/7.4));return t.length>m?t.slice(0,m-1).trim()+'…':t};
+ const cut=t=>{t=commS(t);const m=Math.max(6,Math.floor((lw-8)/6.9));return t.length>m?t.slice(0,m-1).trim()+'…':t};
  const hit=(side,k,x,w,b)=>!Z&&k!=='Other'?`<rect class="fzh" data-fz="${side}" data-k="${esc(k)}" x="${x}" y="${(b.y-3).toFixed(1)}" width="${w}" height="${(Math.max(b.h,minH)+6).toFixed(1)}"><title>Open ${esc(k)} into its books</title></rect>`:'';
  Lk.forEach(([k,c])=>{const b=LL.m.get(k);out+=`<rect x="${x1}" y="${b.y.toFixed(1)}" width="${bw}" height="${b.h.toFixed(1)}" fill="${Z&&Z.side==='L'?C.col(Z.k):C.col(k)}"><title>${esc(k)}: cited ${Ln.get(k).toLocaleString()} times${rt?` · ${rateFmt(c)} per 100,000 words of citing text, added up`:''}</title></rect><text x="${x1-6}" y="${(b.y+b.h/2).toFixed(1)}" text-anchor="end" dominant-baseline="central"${!Z&&k!=='Other'?' class="fzt"':''}>${esc(cut(k))}</text>`+hit('L',k,0,x1+bw,b)});
  Rk.forEach(([k,c])=>{const b=RL.m.get(k);out+=`<rect x="${x2}" y="${b.y.toFixed(1)}" width="${bw}" height="${b.h.toFixed(1)}" fill="${Z&&Z.side==='R'?C.col(Z.k):C.col(k)}"><title>${esc(k)}: cites ${Rn.get(k).toLocaleString()} times${rt?` in ${gw.get(k).toLocaleString()} words · ${rateFmt(c)} per 100,000 words`:''}</title></rect><text x="${x2+bw+6}" y="${(b.y+b.h/2).toFixed(1)}" dominant-baseline="central"${!Z&&k!=='Other'?' class="fzt"':''}>${esc(cut(k))}</text>`+hit('R',k,x2,W-x2,b)});
  box.innerHTML=`<svg class="flow${C.pair?' pair':''}" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="Citations between corpora${rt?', per 100,000 words of the citing corpus':''}. Click a band to show only those arcs.">${out}</svg>`;
  if(rtErr&&zh)zh.insertAdjacentHTML('beforeend',' <span>Couldn’t load the word counts, so this shows plain counts. Try the switch again in a moment.</span>');
- if(rt&&zh)zh.insertAdjacentHTML('beforeend',` <span>Bands show citations for every 100,000 words of the citing ${Z&&Z.side==='R'?'book':'corpus'} (Hebrew and Aramaic, or English for texts Sefaria has only in English), so big ${Z&&Z.side==='R'?'books':'corpora'} don’t lead just for being big.${skipE?` ${skipE.toLocaleString()} citation${skipE===1?' is':'s are'} left out because the citing text is under ${minR.toLocaleString()} words.`:''}</span>`);
+ if(rt&&zh)say('#flowNote',$('#flowNote').textContent,`Bands show citations for every 100,000 words of the citing ${Z&&Z.side==='R'?'book':'corpus'} (Hebrew and Aramaic, or English for texts Sefaria has only in English), so big ${Z&&Z.side==='R'?'books':'corpora'} don’t lead just for being big.${skipE?` ${skipE.toLocaleString()} citation${skipE===1?' is':'s are'} left out because the citing text is under ${minR.toLocaleString()} words.`:''}`);
 }
 function drawSide(){
  const box=$('#lkSide'),row=$('#arcRow'),R=C.view;
@@ -3544,7 +3554,7 @@ async function cardImage(id,fmt){const cfg=CEXP[id],card=$('#'+id);if(!cfg||!car
  finally{if(pic)pic.remove();root.style.colorScheme=prevScheme;if(window.ldApply)ldApply();card.querySelectorAll('[data-recap]').forEach(b=>{b.classList.add('cap');delete b.dataset.recap})}
  if(!snap)return;const{body,cw,ch,bg,ink,mute}=snap,ff=xe(snap.ff);
  const W=Math.max(520,Math.ceil(cw)+40),pad=20;
- const title=(card.querySelector('h3')||{}).textContent||'',note=((card.querySelector('.cnote')||{}).textContent||'').replace(/([.!?])\s+/g,'$1\u0001').split('\u0001').filter(x=>!/\b(click|tap|point at)\b/i.test(x)).join(' '),per=Math.floor((W-2*pad)/6.9);
+ const title=(card.querySelector('h3')||{}).textContent||'',note=[card.querySelector('.cnote,#tlMsg'),card.querySelector('.cmore:not([hidden]) p')].map(e=>e?e.textContent:'').join(' ').trim().replace(/([.!?])\s+/g,'$1\u0001').split('\u0001').filter(x=>!/\b(click|tap|point at)\b/i.test(x)).join(' '),per=Math.floor((W-2*pad)/6.9);
  const noteL=note?wrapText(note,per):[],cite=citeLines().flatMap(l=>wrapText(l,per+8));
  const top=pad+24+noteL.length*17+(noteL.length?8:4),H=Math.ceil(top+ch+16+cite.length*16+pad);
  let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
