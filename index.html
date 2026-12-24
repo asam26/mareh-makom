@@ -3554,7 +3554,7 @@ async function cardImage(id,fmt){const cfg=CEXP[id],card=$('#'+id);if(!cfg||!car
  finally{if(pic)pic.remove();root.style.colorScheme=prevScheme;if(window.ldApply)ldApply();card.querySelectorAll('[data-recap]').forEach(b=>{b.classList.add('cap');delete b.dataset.recap})}
  if(!snap)return;const{body,cw,ch,bg,ink,mute}=snap,ff=xe(snap.ff);
  const W=Math.max(520,Math.ceil(cw)+40),pad=20;
- const title=(card.querySelector('h3')||{}).textContent||'',note=[card.querySelector('.cnote'),card.querySelector('.cmore:not([hidden]) p')].map(e=>e?e.textContent:'').join(' ').trim().replace(/([.!?])\s+/g,'$1\u0001').split('\u0001').filter(x=>!/\b(click|tap|point at)\b/i.test(x)).join(' '),per=Math.floor((W-2*pad)/6.9);
+ const title=(card.querySelector('h3')||{}).textContent||'',note=[card.querySelector('.cnote,#tlMsg'),card.querySelector('.cmore:not([hidden]) p')].map(e=>e?e.textContent:'').join(' ').trim().replace(/([.!?])\s+/g,'$1\u0001').split('\u0001').filter(x=>!/\b(click|tap|point at)\b/i.test(x)).join(' '),per=Math.floor((W-2*pad)/6.9);
  const noteL=note?wrapText(note,per):[],cite=citeLines().flatMap(l=>wrapText(l,per+8));
  const top=pad+24+noteL.length*17+(noteL.length?8:4),H=Math.ceil(top+ch+16+cite.length*16+pad);
  let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
