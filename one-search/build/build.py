@@ -1,0 +1,255 @@
+"""Builds the combined search as plain files, so it can be hosted with no server.
+
+  python3 build.py SOURCES OUT [demo|full]
+
+SOURCES holds what fetch.py downloaded. OUT gets:
+  meta.json  books (first passage number, source, title, dates...) and file boundaries
+  i/N.bin    word positions, grouped by each word's last three letters, gzipped
+  w/N.bin    the same for one very common word
+  t/N.bin    passages as [place, text], gzipped
+  d/N.bin    for each 65,536 passages: length, and which passage it is a copy of
+engine.js reads these files. Copies are marked, never removed.
+"""
+import collections,gzip,html,json,os,re,sys,time,zipfile,zlib
+from multiprocessing import Pool
+import numpy as np
+
+SRC,OUT,SIZE=sys.argv[1],sys.argv[2],sys.argv[3]
+FULL=SIZE=='full'
+FILES=6000 if FULL else 1024        # word files
+TEXT_RAW=400_000 if FULL else 110_000  # characters in each text file
+PARTS=48                            # working partitions, not part of the output
+BIG=300_000                         # a word whose positions take more bytes gets its own file
+DIED_BY=time.gmtime().tm_year-71     # Ben-Yehuda authors: 70 full years since their death
+TMP=OUT+'.tmp'
+WORD=re.compile(r'[א-ת](?:[\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c7"\'״׳]*[א-ת])*')
+LETTERS=re.compile('[^א-ת]')
+STRIP=re.compile('[\u0591-\u05af\u05bd\u05c0\u05c3-\u05c6\u200b-\u200f\u2060\ufeff\u21a9\ufe0e\ufe0f]')
+KIND={'Halakha and Minhaggim':'Halakhah','Talmud and Commentaries':'Talmud','Tanakh and Commentaries':'Tanakh','Chassidut':'Chasidut','Kabbala':'Kabbalah','Derashot (Homilies)':'Homilies'}
+GENRE={'article':'Articles','reference':'Reference works','prose':'Prose','poetry':'Poetry','letters':'Letters','memoir':'Memoirs','drama':'Drama','fables':'Fables','lexicon':'Lexicons'}
+load=lambda p:json.load(open(os.path.join(SRC,p),encoding='utf8'))
+HERE=os.path.dirname(os.path.abspath(__file__));near=lambda p:json.load(open(os.path.join(HERE,p),encoding='utf8'))
+
+def clean(s):
+    s=re.sub(r'<i[^>]*class="footnote"[^>]*>.*?</i>|<sup[^>]*>.*?</sup>|<img[^>]*>',' ',s,flags=re.S)
+    s=html.unescape(re.sub('<[^>]+>','',re.sub('<br ?/?>|</p>',' ',s)))
+    return re.sub(r'\s+',' ',STRIP.sub('',s.replace('\u05be',' ').replace('\u05c0',' '))).strip()
+class Bare(dict):
+    def __missing__(s,w):
+        v=s[w]=LETTERS.sub('',w);return v
+bare=Bare()
+def words(t):return [bare[w] for w in WORD.findall(t)]
+def bucket(w):return zlib.crc32(w[-3:].encode())%FILES
+
+# ---- reading each source: every reader returns [(place, text), ...] ----
+def flatten(t,path=()):
+    if isinstance(t,str):
+        if t.strip():yield path,t
+    elif isinstance(t,list):
+        for i,a in enumerate(t):yield from flatten(a,path+(i,))
+    elif isinstance(t,dict):
+        for k,a in t.items():yield from flatten(a,path+(k,))
+def read_sefaria(b):
+    d=load(f"ov/{b['file']}.json");out=[]
+    daf=d.get('sectionNames',[''])[0]=='Daf' or b['cats'][:2] in(['Talmud','Bavli'],) or 'on' in b['title'] and 'Bavli' in b['cats'][:2]
+    for p,s in flatten(d['text']):
+        names=[k for k in p if isinstance(k,str) and k and k!='default'];n=[k for k in p if isinstance(k,int)]
+        nums=[str(k+1) for k in n]
+        if daf and n:nums[0]=str(n[0]//2+1)+'ab'[n[0]%2]
+        out.append((''.join(', '+k for k in names)+(' '+':'.join(nums) if nums else ''),clean(s)))
+    return out
+def group(lines,least,place=''):
+    out=[];buf=''
+    for l in lines:
+        buf+=' '+l.strip()
+        if len(buf.split())>=least:out.append((place,clean(buf)));buf=''
+    if buf.strip():out.append((place,clean(buf)))
+    return out
+def read_dicta(b):
+    out=[]
+    with zipfile.ZipFile(os.path.join(SRC,f"all/{b['file']}.zip")) as z:
+        for n in sorted(z.namelist()):
+            if n.endswith('.txt'):
+                pre=b['key']+'-';p=os.path.basename(n)[:-4]
+                out+=group(z.read(n).decode('utf8','replace').split('\n'),12,p[len(pre):] if p.startswith(pre) else '/'+p)
+    return out
+def read_by(b):
+    import pyarrow.parquet as pq
+    global _by
+    if '_by' not in globals() or _by[0]!=b['file']:_by=(b['file'],pq.read_table(os.path.join(SRC,f"by/{b['file']}"),columns=['text']).column('text'))
+    return group(_by[1][b['row']].as_py().split('\n'),40)
+READ={'S':read_sefaria,'D':read_dicta,'B':read_by}
+def read(b):
+    r=[]
+    for p,t in READ[b['s']](b):
+        w=words(t)
+        if len(w)<2 and b['s']!='S' or not w:continue
+        if len(w)<30000:r.append((p,t,w))
+        else:
+            q=t.split(' ')
+            for i in range(0,len(q),20000):x=' '.join(q[i:i+20000]);r.append((p,x,words(x)))
+    return r
+
+# ---- the list of books ----
+def books():
+    B=[];cat=near('../../data/catalog.json')['books'];ed=collections.defaultdict(list);info=load('b.json')['books']
+    for i,t,v,lic in load('open.json'):
+        p=os.path.join(SRC,f'ov/{i}.json')
+        if os.path.exists(p):ed[t].append((os.path.getsize(p),i,v,lic))
+    dup={i:g for a,q,i,g,t in near('dicta-copies.json') if a>=.5};D=load('db.json')
+    vols=range(len(D)) if FULL else near('demo-volumes.json')
+    fam={dup[i] for i in vols if i in dup}
+    base=lambda t:t.split(' on ')[0].split(', ')[0]
+    def want(t,c):
+        return FULL or c[0] in('Tanakh','Mishnah') and len(c)==2 and c[1] in('Torah','Prophets','Writings') or c[0]=='Mishnah' and len(c)==2 and c[1].startswith('Seder') or c[:2] in(['Talmud','Bavli'],['Halakhah','Mishneh Torah'],['Halakhah','Shulchan Arukh']) and ' on ' not in t or base(t) in fam
+    order=['Tanakh','Mishnah','Tosefta','Talmud','Midrash','Halakhah','Kabbalah','Liturgy','Jewish Thought','Chasidut','Musar','Responsa']
+    ts=sorted(ed,key=lambda t:((lambda c:order.index(c) if c in order else 99)(info[ed[t][0][1]]['categories'][0]),(cat.get(t) or [[]])[0][:1] or [9999],t))
+    for t in ts:
+        c=info[ed[t][0][1]]['categories']
+        if not want(t,c):continue
+        y=(cat.get(t) or [[]])[0];vs=sorted(ed[t],reverse=True)
+        for k,(size,i,v,lic) in enumerate(vs[:4]):
+            B.append(dict(s='S',t=t,title=t,cats=c,k=c[0],y=y[0] if y else None,file=i,ed=v,l=lic,alt=k,fam=base(t)))
+    for i in vols:
+        x=D[i];B.append(dict(s='D',t=x['displayName'],e=x['displayNameEnglish'],a=x['authorEnglish'],k=KIND.get(x['categoryEnglish'],x['categoryEnglish']),y=None,p=x['printYear'],key=x['fileName'],file=i,dup=dup.get(i)))
+    import pyarrow.parquet as pq
+    dates={v[0]:v[1] for v in near('ben-yehuda-author-dates.json').values()}
+    fs=sorted(f for f in os.listdir(os.path.join(SRC,'by')) if f.startswith('p'))
+    for f in fs if FULL else ['p05']:
+        for r,m in enumerate(pq.read_table(os.path.join(SRC,'by',f),columns=['metadata']).column('metadata').to_pylist()):
+            m=json.loads(m) if isinstance(m,str) else m
+            if m['translators'] or m['original_language']:continue
+            ls=[dates.get(x.strip(),'') for x in (m['authors'] or '').split(';')]
+            if not all(re.search(r'-\d{4}$',x) and int(x[-4:])<=DIED_BY for x in ls):continue   # living, later or unknown authors stay out
+            l=ls[0];z=re.match(r'(\d{4})-(\d{4})',l)
+            B.append(dict(s='B',t=m['title'],a=m['authors'],k=GENRE.get((m.get('genre') or '').split('.')[-1],'Other'),y=(int(z[1])+20+int(z[2]))//2 if z else None,d=l,key=m['pby_id'],file=f,row=r))
+    return B
+
+# ---- step 1: read, number and pack passages; write word records ----
+def pack(j):
+    """one batch of consecutive books"""
+    n,bs=j;recs=[[] for _ in range(PARTS)];names={};D=[];counts=[];lens=[];base=0;nw=0
+    for b in bs:
+        ps=read(b);counts.append(len(ps));nw+=sum(len(p[2]) for p in ps)
+        for p,t,w in ps:
+            D.append((p,t));lens.append(min(255,len(w)))
+            for k,x in enumerate(w):
+                if x not in names:names[x]=len(names)
+        ids=np.fromiter((names[x] for p in ps for x in p[2]),np.uint32);L=np.fromiter((len(p[2]) for p in ps),np.int64,len(ps))
+        doc=np.repeat(np.arange(len(ps),dtype=np.uint32)+base,L);st=np.repeat(np.cumsum(L)-L,L);pos=(np.arange(len(ids))-st).astype(np.uint16)
+        recs[0].append((ids,doc,pos));base+=len(ps)
+    if len(bare)>1_500_000:bare.clear()
+    texts=[];first=[];cur=[];size=0
+    for i,(p,t) in enumerate(D):
+        if not cur:first.append(i)
+        cur.append([p,t]);size+=len(t)
+        if size>=TEXT_RAW:texts.append(cur);cur=[];size=0
+    if cur:texts.append(cur)
+    for i,x in enumerate(texts):open(f'{TMP}/t{n}_{i}','wb').write(gzip.compress(json.dumps(x,ensure_ascii=False,separators=(',',':')).encode(),7))
+    if recs[0]:
+        ids,doc,pos=(np.concatenate(x) for x in zip(*recs[0]))
+        wl=list(names);bk=np.fromiter((bucket(w) for w in wl),np.uint32,len(wl))
+        part=(bk%PARTS)[ids];o=np.argsort(part,kind='stable');cut=np.searchsorted(part[o],np.arange(PARTS+1))
+        for q in range(PARTS):
+            s=o[cut[q]:cut[q+1]];np.savez(f'{TMP}/r{n}_{q}.npz',i=ids[s],d=doc[s],p=pos[s])
+        json.dump(wl,open(f'{TMP}/n{n}','w'))
+    np.save(f'{TMP}/l{n}.npy',np.array(lens,np.uint8))
+    return n,counts,first,base,nw
+
+def varint(v):
+    v=v.astype(np.uint32);n=1+(v>127).astype(np.int64)+(v>16383)+(v>2097151)+(v>268435455);end=np.cumsum(n);out=np.zeros(end[-1] if len(end) else 0,np.uint8);st=end-n
+    for k in range(5):
+        m=n>k;out[st[m]+k]=((v[m]>>(7*k))&127)|np.where(n[m]>k+1,128,0)
+    return out,st,end
+# ---- step 2: turn the records of one partition into word files ----
+def index(a):
+    q,batches,starts=a;vocab={};I=[];Do=[];P=[]
+    for n in batches:
+        f=f'{TMP}/r{n}_{q}.npz'
+        if not os.path.exists(f):continue
+        z=np.load(f);wl=json.load(open(f'{TMP}/n{n}'));u,inv=np.unique(z['i'],return_inverse=True)
+        g=np.fromiter((vocab.setdefault(wl[x],len(vocab)) for x in u),np.uint32,len(u))
+        I.append(g[inv]);Do.append(z['d']+np.uint32(starts[n]));P.append(z['p']);os.remove(f)
+    if not I:return []
+    I=np.concatenate(I);Do=np.concatenate(Do);P=np.concatenate(P)
+    o=np.argsort(I,kind='stable');I,Do,P=I[o],Do[o],P[o]   # already in passage order within a word
+    neww=np.r_[True,I[1:]!=I[:-1]];newd=neww|np.r_[True,Do[1:]!=Do[:-1]];ds=np.flatnonzero(newd);tf=np.diff(np.r_[ds,len(I)])
+    dd=Do[ds].astype(np.int64);dd=np.where(neww[ds],dd,dd-np.r_[0,dd[:-1]])
+    pd=P.astype(np.int64);pd=np.where(newd,pd,pd-np.r_[0,pd[:-1]])
+    k=np.arange(len(I))+2*np.cumsum(newd);vals=np.empty(len(I)+2*len(ds),np.int64);vals[k]=pd;vals[k[ds]-2]=dd;vals[k[ds]-1]=tf
+    by,st,en=varint(vals);ws=np.flatnonzero(neww);a0=st[k[ws]-2];a1=np.r_[a0[1:],len(by)]
+    nd=np.add.reduceat(newd.astype(np.int64),ws);wn=np.empty(len(vocab),object);
+    for w,i in vocab.items():wn[i]=w
+    F=collections.defaultdict(list)
+    for j,i in enumerate(I[ws]):F[bucket(wn[i])].append(j)
+    big=0
+    for f,js in F.items():
+        head={};body=[];off=0
+        for j in js:
+            w=wn[I[ws[j]]];x=by[a0[j]:a1[j]].tobytes()
+            if len(x)>BIG:
+                name=f'{f}-{big}';big+=1;open(f'{OUT}/w/{name}.bin','wb').write(gzip.compress(x,6));head[w]=[name,len(x),int(nd[j])]
+            else:head[w]=[off,len(x),int(nd[j])];body.append(x);off+=len(x)
+        h=json.dumps(head,ensure_ascii=False,separators=(',',':')).encode()
+        open(f'{OUT}/i/{f}.bin','wb').write(gzip.compress(len(h).to_bytes(4,'little')+h+b''.join(body),6))
+    return len(vocab)
+
+# ---- step 3: mark copies ----
+def shingles(t):
+    a=[zlib.crc32(w.encode()) for w in words(t)]
+    return [hash((a[i],a[i+1],a[i+2],a[i+3])) for i in range(len(a)-3)]
+def copies(a):
+    """passages of one volume (or one extra edition) that repeat a Sefaria passage"""
+    b,targets=a;out=[]
+    if b['s']=='S':
+        m={p:targets[0]['first']+i for i,(p,t,w) in enumerate(read(targets[0]))}
+        return [(b['first']+i,m[p]) for i,(p,t,w) in enumerate(read(b)) if p in m]
+    H={}
+    for x in targets:
+        for i,(p,t,w) in enumerate(read(x)):
+            for h in shingles(t):H.setdefault(h,x['first']+i)
+    for i,(p,t,w) in enumerate(read(b)):
+        h=shingles(t);v=collections.Counter(H[x] for x in h if x in H)
+        if h and sum(v.values())>=len(h)/2:out.append((b['first']+i,v.most_common(1)[0][0]))
+    return out
+
+if __name__=='__main__':
+    t0=time.time();say=lambda *a:print(f'{time.time()-t0:.0f}s',*a,flush=True)
+    for d in(TMP,OUT,OUT+'/i',OUT+'/w',OUT+'/t',OUT+'/d'):os.makedirs(d,exist_ok=True)
+    B=books();say(len(B),'books');J=[];cur=[];w=0
+    for b in B:
+        w+=os.path.getsize(os.path.join(SRC,f"ov/{b['file']}.json")) if b['s']=='S' else 900_000 if b['s']=='D' else 90_000
+        cur.append(b)
+        if w>12_000_000:J.append((len(J),cur));cur=[];w=0
+    if cur:J.append((len(J),cur))
+    R={};nw=0
+    with Pool(4,maxtasksperchild=12) as p:
+        for r in p.imap_unordered(pack,J):
+            R[r[0]]=r;nw+=r[4]
+            if len(R)%20==0:say('read',len(R),'of',len(J))
+    starts=[];tf=[];n=0;nt=0;lens=[]
+    for i,(j,bs) in enumerate(J):
+        starts.append(n);f=n
+        for b,c in zip(bs,R[i][1]):b['first']=f;f+=c
+        for k,x in enumerate(R[i][2]):tf.append(n+x);os.rename(f'{TMP}/t{i}_{k}',f'{OUT}/t/{nt}.bin');nt+=1
+        n+=R[i][3];lens.append(np.load(f'{TMP}/l{i}.npy'))
+    say(f'{nw/1e6:.1f}M words, {n} passages')
+    with Pool(3,maxtasksperchild=1) as p:v=sum(p.imap_unordered(index,[(q,range(len(J)),starts) for q in range(PARTS)]))
+    say('distinct words',v)
+    first={};fam=collections.defaultdict(list)
+    for b in B:
+        if b['s']=='S':
+            if b['alt']==0:first[b['t']]=b;fam[b['fam']].append(b)
+    W=[(b,[first[b['t']]]) for b in B if b['s']=='S' and b['alt']]+[(b,fam[b['dup']]) for b in B if b.get('dup') and fam.get(b['dup'])]
+    cp={}
+    with Pool(4,maxtasksperchild=20) as p:
+        for r in p.imap_unordered(copies,W):cp.update(r)
+    lens=np.concatenate(lens);say('copies',len(cp))
+    keys=np.array(sorted(cp),np.uint32);vals=np.array([cp[k] for k in keys.tolist()],np.uint32)
+    for k in range(0,n,65536):
+        a,e=np.searchsorted(keys,[k,k+65536]);m=min(65536,n-k)
+        open(f'{OUT}/d/{k>>16}.bin','wb').write(gzip.compress(np.uint32(m).tobytes()+lens[k:k+m].tobytes()+b'\0'*(-m%4)+(keys[a:e]-k).astype(np.uint32).tobytes()+vals[a:e].tobytes(),7))
+    keep=('s','t','e','a','k','y','p','d','key','ed','l','alt','first')
+    json.dump({'words':nw,'passages':n,'files':FILES,'texts':tf,'books':[{k:b[k] for k in keep if b.get(k) not in(None,'',0) or k=='first'} for b in B]},open(OUT+'/meta.json','w'),ensure_ascii=False,separators=(',',':'))
+    import shutil;shutil.rmtree(TMP)
+    say('done');print({d:(len(os.listdir(f'{OUT}/{d}')),round(sum(os.path.getsize(f'{OUT}/{d}/{x}') for x in os.listdir(f'{OUT}/{d}'))/1e6,1)) for d in 'iwtd'},'meta',os.path.getsize(OUT+'/meta.json')/1e6,'MB')
