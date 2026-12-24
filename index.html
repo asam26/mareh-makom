@@ -646,6 +646,10 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 .cnote{font-size:14px;color:var(--ink);margin:0 0 6px;line-height:1.45;max-width:78ch}
 .cmore{font-size:13px;color:var(--mute);margin:-2px 0 6px;line-height:1.45}.cmore summary{cursor:pointer;color:var(--ui);width:max-content;padding:4px 0}.cmore p{margin:0 0 4px;max-width:85ch}.cnote:empty+.cmore,#tlMsg:empty+.cmore{display:none}
 .cnote:empty{display:none}
+/* chart notes: a thin gold line at the side and softer text; the line runs on beside About this chart */
+.cnote,#tlMsg,.cmore{border-inline-start:2px solid var(--ochre);padding-inline-start:10px;color:var(--mute)}
+.cnote,#tlMsg{margin:0 0 8px}#tlMsg:empty{display:none}#askFoot{border:0;padding:0}
+.cnote:has(+.cmore:not([hidden])),#tlMsg:has(+.cmore:not([hidden])){margin-bottom:0}.cmore{margin:-2px 0 8px}
 #arcRow{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 #arcRow.sel{grid-template-columns:minmax(0,1fr) 330px}
 @media(max-width:999px){#arcRow.sel{grid-template-columns:minmax(0,1fr)}}
