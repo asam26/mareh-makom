@@ -32,6 +32,7 @@ Explore a word or phrase across Jewish textual history. Mareh Makom is a single-
 - **Collect every result:** large searches are split by corpus automatically so nothing is left out
 - **Cards and concordance views:** browse passages as cards, or scan usage with the matched word aligned in a center column
 - **Passage viewer:** the original beside its translation, including the translation your search matched in, with search words highlighted; the whole section, manuscript images when Sefaria has them, details about the work, links to Sefaria, Previous/Next through all results, every text that cites the passage or that it cites, and links for checking the wording and variants in specialist databases (Ma’agarim, Hachi Garsinan, the Lieberman Institute, Dicta, HebrewBooks, Otzar HaHochma, Bar-Ilan Responsa)
+- **Data sources:** a button under the search box lists each source with a short description. Sefaria is always on, since every search runs on it; the others add cards to Patterns, and switching one off hides its cards and stops requests to it
 - **Curate as you read:** tag passages relevant, tangential or irrelevant and add notes; tagged searches save automatically under My searches
 - **Export:** all results or only your tagged passages as CSV, or copy them into a spreadsheet
 - **Method note and shareable links:** a citation-ready paragraph recording the search terms, settings, corpus limits, date, result counts and the kind of text editions searched, and links that reopen exactly the same search
@@ -53,7 +54,6 @@ No build step and no server: every search goes straight from the visitor's brows
 | `favicon.svg` | Browser-tab icon |
 | `apple-touch-icon.png` | Icon used when the site is saved to a phone's home screen |
 | `preview.png` | Image shown when the link is shared |
-| `sefaria-badge-white.png` | Sefaria's "Powered by Sefaria" badge |
 | `fonts/` | Frank Ruhl Libre (Latin, Latin Extended, Hebrew) and Public Sans (Latin, Latin Extended) as WOFF2, with their Open Font License files |
 | `data/places.json` | Every book and section of Sefaria's library (6,606 books, 1,263 sections) with Hebrew titles, built from the same `schemas/` folder, for Search in |
 | `data/catalog.json` | Composition dates and places for every book in Sefaria's library (6,606), built from the `schemas/` folder of Sefaria's export, so the book and map cards need no lookups |
