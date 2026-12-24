@@ -2435,12 +2435,12 @@ async function askGet(t){const keyed=!!ASK_KEY&&!ASK.noKey;
  const out=(j.items||[]).map(x=>({id:x.question_id,t:askText(x.title),u:askLink(x.link),s:x.score||0,a:x.answer_count||0,y:new Date((x.creation_date||0)*1000).getUTCFullYear(),by:askText(x.owner&&x.owner.display_name)||'a former member',bu:askLink(x.owner&&x.owner.link),lic:x.content_license||''})).filter(x=>x.id&&x.t&&x.u);
  ASKC[k]=[Date.now(),out];askSave();return out}
 /* the one switch for the card and its requests: Hebrew and English searches only. A sources chooser can add its own test here */
-const askOn=()=>!!nmLang();
+const askOn=()=>srcOn('my')&&!!nmLang();
 /* one failed lookup doesn't lose the others; the card reports an error only when none answered */
 async function loadAsk(live){
- if(!askOn())return{terms:[],used:[],rows:[]};
+ if(!srcOn('my'))return null;if(!askOn())return{terms:[],used:[],rows:[]};
  const seen=new Map(),used=[],asked=[];let err=null,got=0;
- for(const x of await askTerms()){if(!live())return null;if(asked.length>=ASK_MAX||x.tr&&seen.size>=7)break;asked.push(x);try{const L=await askGet(x.t);got++;const n=seen.size;L.forEach(q=>{if(!seen.has(q.id))seen.set(q.id,{...q,tr:x.tr})});if(seen.size>n)used.push(x)}catch(e){err=e}}
+ for(const x of await askTerms()){if(!live()||!srcOn('my'))return null;if(asked.length>=ASK_MAX||x.tr&&seen.size>=7)break;asked.push(x);try{const L=await askGet(x.t);got++;const n=seen.size;L.forEach(q=>{if(!seen.has(q.id))seen.set(q.id,{...q,tr:x.tr})});if(seen.size>n)used.push(x)}catch(e){err=e}}
  if(!got&&err)throw err;
  return{terms:asked,used,rows:[...seen.values()].sort((a,b)=>a.tr-b.tr||b.s-a.s||b.a-a.a).slice(0,21)}}
 const askErr=e=>String(e&&e.message)==='ASKBUSY'?'Mi Yodeya allows only so many lookups a day from one internet connection, and this one has reached the limit for now.':'Couldn’t reach Mi Yodeya just now.';
@@ -4080,12 +4080,14 @@ function srcSync(){const n=SRC.filter(x=>srcOn(x.id)).length;
  document.querySelectorAll('[data-srcid]').forEach(i=>{const on=srcOn(i.dataset.srcid);i.checked=on;const t=i.parentElement.querySelector('span');if(t)t.textContent=on?'On':'Off'});
  document.querySelectorAll('#srcList [data-li]').forEach(l=>l.classList.toggle('off',!srcOn(l.dataset.li)));
  store.set('srcOff',[...srcOff])}
+/* a switch changed: hide the source’s card, or show it and let it load when it is next near the screen */
+function srcApply(){if(!U.key)return;if(srcOn('my')&&!U.ask){LZ.seen.delete('askCard');delete LZ.run.ask;delete U.err.ask}drawAsk();lzWatch()}
 srcList();
-document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();track('source',{id:i.dataset.srcid,on:i.checked})});
+document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();srcApply();track('source',{id:i.dataset.srcid,on:i.checked})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){const d=$('#srcDlg');if(!d.open)d.showModal();d.scrollTop=0;track('sources',{from:b.dataset.src})}
  if(e.target.closest('#srcScope')){$('#srcDlg').close();if($('#rg').hidden)$('#scopeBtn').click();$('#rg').scrollIntoView({block:'center'})}});
 $('#srcClose').addEventListener('click',()=>$('#srcDlg').close());
-$('#srcAll').addEventListener('click',()=>{const only=SRC.filter(x=>srcOn(x.id)).length===1;SRC.slice(1).forEach(x=>only?srcOff.delete(x.id):srcOff.add(x.id));srcSync()});
+$('#srcAll').addEventListener('click',()=>{const only=SRC.filter(x=>srcOn(x.id)).length===1;SRC.slice(1).forEach(x=>only?srcOff.delete(x.id):srcOff.add(x.id));srcSync();srcApply()});
 $('#optBtn').addEventListener('click',()=>{const o=$('#opts');o.hidden=!o.hidden;$('#optBtn').setAttribute('aria-expanded',String(!o.hidden))});
 $('#qform').addEventListener('submit',e=>{e.preventDefault();if(!$('#q').value.trim()){goHome();return}S.vis=false;S.cmp=false;S.goRes=true;search(0,true)});
 document.addEventListener('submit',e=>{if(e.target.id!=='gemForm')return;e.preventDefault();GEM.typed=$('#gemIn').value.trim();drawGem()});
