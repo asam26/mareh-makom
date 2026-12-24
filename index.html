@@ -567,6 +567,10 @@ button.ubar{cursor:pointer}button.ubar:hover span{text-decoration:underline}
 .cw:nth-child(3n){color:var(--act)}.cw:nth-child(3n+1){color:var(--ink)}
 .askq{padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}.askq:first-child{border-top:0}.askq>a{display:block;color:inherit;font-weight:600;text-decoration:none;overflow-wrap:anywhere}.askq>a:hover{text-decoration:underline}.askq small{display:block;color:var(--mute);font-size:12.5px;margin-top:1px}.askq small a{color:inherit}
 #askFoot{margin:8px 0 0}#askFoot a,#ask p a{color:var(--ui)}#askFoot:empty{display:none}
+.rdq{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}.rdq:first-child{border-top:0}.rdq time{font-size:12.5px;color:var(--mute);line-height:1.3}.rdq time b{display:block;color:var(--ink);font-size:14px}.rdq small{display:block;color:var(--mute);font-size:12.5px}.rdv{border:0;background:none;color:var(--ui);font:inherit;padding:3px 0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
+#readFoot{margin:8px 0 0}#readFoot a,#tlBy a{color:var(--ui)}#readFoot:empty{display:none}
+#tlBy{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}#tlBy h4{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin:0 0 6px;font-size:14px;line-height:1.3}#tlBy h4 em{font-style:normal;font-weight:400;font-size:12px;padding:0 8px;border:1px dashed var(--mute);border-radius:999px}
+.byc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:420px;margin-bottom:6px}.byc div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-height:116px}.byc b{font-size:12px;font-weight:600}.byc i{display:block;width:100%;max-width:64px;background:var(--ochre);background:color-mix(in srgb,var(--ochre) 72%,var(--ink));border-radius:3px 3px 0 0}.byc span{width:100%;text-align:center;border-top:1px solid var(--line);padding-top:3px;font-size:12px;color:var(--mute)}
 .tbar small{color:var(--mute);margin-inline-start:6px;font-family:var(--he)}
 a.ubar{text-decoration:none;color:inherit}a.ubar:hover span{text-decoration:underline}
 .clsvg circle{stroke:var(--card);stroke-width:.6;cursor:pointer;fill-opacity:.72}.clsvg circle.dim{fill-opacity:.12;stroke-opacity:.3}.lgb{display:inline-flex;align-items:center;gap:0;min-height:30px;padding:2px 9px;border:1px solid transparent;border-radius:999px;background:none;color:inherit;font:inherit;cursor:pointer}.lgb small{margin-inline-start:5px}.lgb:hover{border-color:var(--line)}.lgb[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:600}#clLegend .lgb{text-decoration:none!important;opacity:1!important}#clLegend:has(.lgb[aria-pressed=true]) .lgb[aria-pressed=false]{opacity:.55!important}.clsvg circle:hover{stroke:var(--ink);stroke-width:1.5}
@@ -867,7 +871,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <section class="psec" id="secWhen" aria-labelledby="secWhenH">
     <div class="pshead"><h2 id="secWhenH" tabindex="-1">When it appears</h2><span class="seg2 sm tgSeg" role="group" aria-label="Group time by"><button type="button" data-tg="century">By century</button><button type="button" data-tg="era">By era</button></span></div>
     <div id="whenTop">
-    <div class="chart" id="tlBox"><div class="tlhead"><h3 id="tlH">When it appears, by century</h3><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div class="subseg"><span>Count by</span><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-tlr="n">Results</button><button type="button" data-tlr="r">Per 100,000 words</button></span></div><div id="tlMsg"></div><p class="finding" id="tlFind"></p><div id="tl"></div></div>
+    <div class="chart" id="tlBox"><div class="tlhead"><h3 id="tlH">When it appears, by century</h3><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div class="subseg"><span>Count by</span><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-tlr="n">Results</button><button type="button" data-tlr="r">Per 100,000 words</button></span></div><div id="tlMsg"></div><p class="finding" id="tlFind"></p><div id="tl"></div><div id="tlBy" hidden></div></div>
     <div class="chart" id="relCard"><div class="cardh"><h3>How common it was for its time</h3></div><p class="cnote" id="relNote"></p><div id="rel"></div></div>
     <div class="chart" id="firstCard"><div class="cardh"><h3>Earliest appearance in each corpus</h3></div><p class="cnote">The oldest dated result in each corpus, starting with the earliest. Dates are when Sefaria says each book was written.</p><div id="first"></div></div>
     </div>
@@ -884,6 +888,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="chart" id="dcB"><h3>Where it surfaces, by book</h3><div id="distB"></div></div>
     <div class="chart wide" id="heatCard" hidden><div class="cardh"><h3 id="heatH">Where in the book it appears</h3></div><p class="cnote" id="heatNote"></p><div id="heat"></div></div>
     <div class="chart wide" id="parCard" hidden><div class="cardh"><h3>Torah portions</h3><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-pv2="n">Verses</button><button type="button" data-pv2="r">Per 100 verses</button></span></div><p class="cnote" id="parNote"></p><p class="stinfo" id="parInfo" aria-live="polite"></p><div id="par"></div></div>
+    <div class="chart wide" id="readCard" hidden><div class="cardh"><h3>When you’ll next hear it read</h3><span class="seg2 sm" role="group" aria-label="Readings as followed"><button type="button" data-hil="0">Outside Israel</button><button type="button" data-hil="1">In Israel</button></span></div><p class="cnote" id="readNote"></p><details class="cmore" hidden><summary>About this list</summary><p></p></details><div id="read"></div><p class="cnote" id="readFoot"></p></div>
     <div class="chart wide" id="mapCard"><div class="cardh"><h3>Where it was written</h3></div><div class="erabtns" id="mapEras" role="group" aria-label="Period"></div><p class="cnote" id="mapNote"></p><div class="maprow"><div id="map"></div><aside id="mapInfo" hidden aria-live="polite"></aside></div></div>
     <div class="chart wide" id="setsCard"><div class="cardh"><h3>From corpus to period to place</h3></div><p class="cnote" id="setsNote">Follow a ribbon from left to right: which corpus the results are in, when those books were written, and where. Thicker ribbons carry more results.</p><p class="stinfo" id="setsInfo" aria-live="polite"></p><div id="sets"></div></div>
     </div>
@@ -1114,7 +1119,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <h3 id="support" tabindex="-1">Support this project</h3>
   <p>You can support Mareh Makom by <a href="#feedback" data-about="feedback">telling us what you think</a>, sharing it with others, or contributing financially. Contributions are greatly appreciated, and all money is used directly to support the technology needed to maintain and build this site. <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="about">Share or contribute</a>.</p>
   <h3>Your privacy</h3>
-  <p>Searches go straight from your browser to Sefaria. When you scroll to “People are asking about this”, the search word also goes to Stack Exchange, which runs Mi Yodeya, to find questions about it. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
+  <p>Searches go straight from your browser to Sefaria. When you scroll to “People are asking about this”, the search word also goes to Stack Exchange, which runs Mi Yodeya, to find questions about it. The list of upcoming synagogue readings comes from Hebcal, which isn’t sent your search. You can switch either off under Data sources. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
   <h2 class="sec" id="numbers" tabindex="-1">What the numbers mean</h2>
   <p class="muted small">How the site counts, samples and dates what it finds, so you can rely on the results and cite them.</p>
   <h3>What one result is</h3>
@@ -1468,7 +1473,7 @@ async function lookupDates(){
  if(fail)$('#tlMsg').textContent+=` ${fail} date lookup${fail>1?'s':''} failed; click Look up dates to retry.`;
 }
 function centShort(k){return k>=0?ord(k+1)+' c.':ord(-k)+' c. BCE'}
-function renderTimeline(){soDraw();
+function renderTimeline(){soDraw();drawBy();
  const btn=$('#tlBtn');if(!S.tlBusy){btn.hidden=!S.tlNeed.length;btn.textContent=`Date ${S.tlNeed.length} more book${S.tlNeed.length===1?'':'s'}`}
  if(!S.tl){$('#tl').innerHTML='';return}
  if(S.vis&&U.tg==='era'){renderEraTl();return}
@@ -1519,7 +1524,7 @@ async function search(page=0,fromInput=false){
  if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
  if(page===0){trSearch();loadSB();if(fromInput){FB.n++;store.set('fbN',FB.n)}}
  S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
- if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();nextViews();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.par=null;U.parSel=-1;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.clusters=null;U.heat=null;U.err={}}}
+ if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();nextViews();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.par=null;U.parSel=-1;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.clusters=null;U.heat=null;U.err={}}}
  try{history.replaceState(null,'',shareHash())}catch(e){}
  busy(page===0);$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
  try{
@@ -1972,7 +1977,7 @@ const tapW=()=>FINE.matches?'Click':'Tap';
 const commS=t=>t.replace(/ Commentary$/,' comm.');
 const uw=id=>Math.max(280,Math.round($(id).clientWidth||600));
 /* loading state: what is loading and about how long it will take, from the requests each step makes and how fast Sefaria has been answering */
-const BOXSTEP={'#par':'par','#rel':'base','#stream':'groups','#first':'groups','#books':'books','#map':'books','#phrases':'sample','#near':'sample','#forms':'sample','#themes':'themes','#taught':'taught','#ask':'ask','#clusters':'clusters','#heat':'heat','#gem':'gem','#sb':'sb'};
+const BOXSTEP={'#par':'par','#read':'read','#rel':'base','#stream':'groups','#first':'groups','#books':'books','#map':'books','#phrases':'sample','#near':'sample','#forms':'sample','#themes':'themes','#taught':'taught','#ask':'ask','#clusters':'clusters','#heat':'heat','#gem':'gem','#sb':'sb'};
 function stepSecs(k,seen=new Set()){
  if(seen.has(k))return 0;seen.add(k);const a=LAT.v,R=n=>Math.ceil(n)*a,dep=x=>stepSecs(x,seen);
  const done={sample:!!U.an,taught:!!U.taught}; const D=x=>done[x]?0:dep(x);
@@ -1988,6 +1993,7 @@ function stepSecs(k,seen=new Set()){
   case'heat':return(!S.collected&&S.hits>2000?D('sample'):0)+(S.collected?0:S.hits<=2000?R(S.hits/250):0)+R(1);
   case'sb':return R(1);
   case'ask':return 3;
+  case'read':return 4;
   default:return R(1);
  }
 }
@@ -2394,10 +2400,81 @@ function syncTg(){document.querySelectorAll('[data-tg]').forEach(b=>b.setAttribu
 function renderUse(){
  const box=$('#useBox');const on=!!(S.vis&&S.q&&S.total&&!S.err);box.hidden=!on;if(!on)return;
  soDraw();syncTg();document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===U.st));document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));
- drawRel();drawStream();drawFirst();drawBooks();drawMap();drawSets();drawPar();drawWords();drawGem();drawThemes();drawTaught();drawAsk();drawClusters();drawHeat();
+ drawRel();drawStream();drawFirst();drawBooks();drawMap();drawSets();drawPar();drawWords();drawGem();drawThemes();drawTaught();drawAsk();drawRead();drawClusters();drawHeat();
  document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===(U.cc||'corpus')));
  drawFR();
 }
+/* ---------- upcoming readings: Hebcal's calendar of what is read in synagogue, matched to the Bible verses a search finds ----------
+   Asked straight from the browser, in three requests that cover a year, and kept in this browser for a week. The search word is never sent. */
+const HEBC={},HEB_API='https://www.hebcal.com/leyning',HEB_SETS=['Tanakh/Torah','Tanakh/Prophets','Tanakh/Writings'],HEB_MAX=1500;
+const readOn=()=>srcOn('heb')&&HEB_SETS.some(p=>bibN(p));
+const bibN=p=>S.buckets.filter(b=>b.key.startsWith(p+'/')).reduce((a,b)=>a+b.doc_count,0);
+const readIl=()=>store.get('hebIl',false)===true;
+const isoDay=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const cvNum=s=>{const[c,v]=String(s).split(':').map(Number);return c*1000+(v||0)};
+/* one reading: [date, Hebrew date, name, Hebrew name, [[part, book, first verse, last verse], …]] */
+function hebRow(i){const out=[];[['fullkriyah','Torah reading'],['haft','Haftarah'],['megillah','Megillah']].forEach(([k,lab])=>{const v=i[k];if(!v)return;(k==='haft'?[].concat(v):Object.values(v)).forEach(p=>{if(p&&p.k&&p.b&&p.e)out.push([lab,p.k,cvNum(p.b),cvNum(p.e)])})});
+ return out.length?[i.date,i.hdate||'',(i.name&&i.name.en)||'',(i.name&&i.name.he)||'',out]:null}
+async function hebLoad(il){
+ const k=il?'il':'d',c=HEBC[k]||store.get('heb.'+k,null);if(c&&c.rows&&c.d<=isoDay(0)&&c.d>=isoDay(-7))return HEBC[k]=c;
+ const get=async(a,b)=>{const ac=typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),15000):0;
+  try{const r=await fetch(HEB_API+'?'+new URLSearchParams({cfg:'json',start:isoDay(a),end:isoDay(b),triennial:'off',i:il?'on':'off'}),ac?{signal:ac.signal}:{});if(!r.ok)throw new Error('HTTP '+r.status);return(await r.json()).items||[]}finally{clearTimeout(tm)}};
+ const L=(await Promise.all([get(0,179),get(180,359),get(360,373)])).flat().filter(i=>i.type!=='weekday').map(hebRow).filter(Boolean);
+ if(!L.length)throw new Error('empty');const o={d:isoDay(0),rows:L};HEBC[k]=o;store.set('heb.'+k,o);return o}
+async function loadRead(live){
+ if(!readOn())return null;
+ await frRestore();let rows=frFull()?FR.rows:S.collected,capped=false;const inB=new Set(S.buckets.map(b=>b.key));
+ if(rows)rows=rows.filter(r=>HEB_SETS.some(p=>String(r.path).startsWith(p+'/')));
+ else{const map=new Map();for(const p of HEB_SETS){const n=bibN(p);if(!n)continue;if(n>HEB_MAX)capped=true;for(let s=0;s<HEB_MAX;s+=250){if(!live()||!srcOn('heb'))return null;const d=parse(await sw(body(s,250,[p],true)));d.rows.forEach(r=>merge(map,r));if(d.rows.length<250)break}}rows=[...map.values()].filter(r=>inB.has(r.path))}
+ if(!live()||!srcOn('heb'))return null;
+ const V=new Map();rows.forEach(r=>{const m=String(r.ref).match(/^(.+) (\d+):(\d+)$/);if(!m)return;if(!V.has(m[1]))V.set(m[1],new Map());V.get(m[1]).set(+m[2]*1000+ +m[3],r)});
+ await hebLoad(readIl());
+ return{V,n:[...V.values()].reduce((a,m)=>a+m.size,0),capped}}
+/* every verse once, on the next day it is read */
+function readList(){const c=HEBC[readIl()?'il':'d'];if(!U.read||!c)return null;const a=isoDay(0),z=isoDay(365),seen=new Set(),out=[];
+ c.rows.filter(x=>x[0]>=a&&x[0]<=z).forEach(x=>{const by=new Map();x[4].forEach(([lab,bk,b,e])=>{const m=U.read.V.get(bk);if(!m)return;[...m.keys()].filter(k=>k>=b&&k<=e).sort((p,q)=>p-q).forEach(k=>{const r=m.get(k);if(seen.has(r.ref))return;seen.add(r.ref);if(!by.has(lab))by.set(lab,[]);by.get(lab).push(r)})});
+  if(by.size)out.push({d:x[0],h:x[1],n:x[2],he:x[3],by})});
+ return{rows:out,n:seen.size}}
+const readDay=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('en-US',o);
+function drawRead(){
+ const card=$('#readCard'),box='#read',F=$('#readFoot');card.hidden=!readOn();say('#readNote','');F.innerHTML='';queueHid();if(card.hidden)return;
+ document.querySelectorAll('[data-hil]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.hil==='1')===readIl())));
+ if(U.err.read){$(box).innerHTML=uErr('read');return}
+ const R=readList();if(!R){load(box,'Matching the verses to this year’s readings…');return}
+ F.innerHTML='Calendar from <a href="https://www.hebcal.com/" target="_blank" rel="noopener">Hebcal</a>, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.';
+ const n=U.read.n,vs=n===1?'verse':'verses',more='Counts Shabbat, holiday and fast-day readings: the Torah reading, the haftarah and the five scrolls, by the Ashkenazi custom. Monday and Thursday readings are left out.'+(U.read.capped?` Looks at the first ${HEB_MAX.toLocaleString()} results in each part of the Bible.`:'');
+ if(!R.rows.length){say('#readNote',n===1?'The one Bible verse found isn’t read in synagogue in the next 12 months.':`None of the ${n.toLocaleString()} Bible verses found are read in synagogue in the next 12 months.`,more);$(box).innerHTML='';U.readL=[];return}
+ say('#readNote',`${R.n.toLocaleString()} of the ${n.toLocaleString()} Bible ${vs} found ${R.n===1?'is':'are'} read in synagogue in the next 12 months. Each is listed the next time it comes up. ${tapW()} a verse to read it.`,more);
+ U.readL=[];
+ $(box).innerHTML=cap('read',R.rows.map(x=>`<div class="rdq"><time datetime="${esc(x.d)}"><b>${esc(readDay(x.d,{month:'short',day:'numeric'}))}</b>${esc(readDay(x.d,{year:'numeric'}))}</time><div><b>${esc(x.n)} · <bdi>${esc(x.he)}</bdi></b><small>${[...x.by].map(([lab,rs])=>esc(lab)+': '+rs.slice(0,4).map(r=>`<button type="button" class="rdv" data-rdv="${U.readL.push(r)-1}">${esc(r.ref)}</button>`).join(', ')+(rs.length>4?` and ${rs.length-4} more`:'')).join('<br>')}</small></div></div>`))}
+document.addEventListener('click',e=>{const v=e.target.closest('[data-rdv]');if(v){const r=(U.readL||[])[+v.dataset.rdv];if(r)openRef(r);return}
+ const b=e.target.closest('[data-hil]');if(!b)return;const il=b.dataset.hil==='1';if(il===readIl())return;store.set('hebIl',il);drawRead();if(!U.read)return;const tok=U.tok;
+ hebLoad(il).then(()=>{if(tok===U.tok)drawRead()}).catch(x=>{if(tok===U.tok&&il===readIl()){U.err.read=readErr(x);drawRead()}})});
+const readErr=()=>'Couldn’t match the synagogue readings just now.';
+/* ---------- modern Hebrew band: Project Ben-Yehuda ----------
+   Ready-made counts in data/benyehuda/, one small file for each pair of first letters: how many paragraphs of its original Hebrew works have a word, with or without a prefix,
+   by the half-century in the middle of each author's life. Kept apart from Sefaria's counts. */
+const BYB={meta:null,f:{},p:{},err:false},BY_AB='אבגדהוזחטיכלמנסעפצקרשת',BY_FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
+/* a single Hebrew word, searched across the whole library with prefixes ignored: the only searches the counts can answer */
+function byWord(){if(!srcOn('by')||!S.vis||nmWhole()!=='he')return'';const w=String(QP().text||S.q).trim().replace(/[\u0591-\u05c7]/g,'').replace(/^["“”]+|["“”]+$/g,'').replace(/["'״׳”“’‘]/g,'');return/^[א-ת]{2,}$/.test(w)&&QP().kind==='plain'?w:''}
+function byFile(w){const i=[...w.slice(0,2)].map(c=>BY_AB.indexOf(BY_FIN[c]||c));return i.join('-')}
+async function byLoad(k){
+ const get=async(u,j)=>{const r=await fetch('data/benyehuda/'+u);if(!r.ok)throw new Error('HTTP '+r.status);return j?r.json():r.text()};
+ if(!BYB.meta)BYB.meta=await get('meta.json',1);
+ if(BYB.f[k])return;const m=new Map();if(BYB.meta.files.includes(k))(await get(k+'.txt')).split('\n').forEach(l=>{const i=l.indexOf(' ');if(i>0)m.set(l.slice(0,i),l.slice(i+1).split(',').map(Number))});BYB.f[k]=m}
+function byRows(){const w=byWord();if(!w||!BYB.meta||!BYB.f[byFile(w)])return null;const n=BYB.f[byFile(w)].get(w);return n?BYB.meta.from.map((y,i)=>({y,n:n[i]||0,w:BYB.meta.words[i],v:(n[i]||0)/BYB.meta.words[i]*1e5})):[]}
+function drawBy(){
+ const el=$('#tlBy'),w=byWord();el.hidden=!w;if(!w){el.innerHTML='';return}
+ const k=byFile(w),head='<h4>Modern Hebrew, from Project Ben-Yehuda <em>Approximate dates</em></h4>';
+ if(!BYB.meta||!BYB.f[k]){
+  if(BYB.err===k){el.innerHTML=head+'<p class="muted small">Couldn’t load these counts. <button type="button" class="more" id="byAgain">Try again</button></p>';return}
+  el.innerHTML=head+'<p class="muted small">Loading…</p>';if(!BYB.p[k])BYB.p[k]=byLoad(k).then(()=>{BYB.err=false}).catch(()=>{BYB.err=k}).finally(()=>{delete BYB.p[k];drawBy()});return}
+ const R=byRows(),rt=RATE.tl==='r',M=BYB.meta,credit='<p class="cnote">From <a href="https://benyehuda.org/" target="_blank" rel="noopener">Project Ben-Yehuda</a>, a free library of Hebrew literature. Not part of Sefaria’s results or counts.</p>';
+ if(!R.length){el.innerHTML=head+`<p class="muted small">Fewer than ${M.floor} paragraphs there have this word.</p>`+credit;return}
+ const val=x=>rt?x.v:x.n,mx=Math.max(...R.map(val))||1,num=x=>rt?rateFmt(x.v):x.n.toLocaleString();
+ el.innerHTML=head+`<div class="byc" role="img" aria-label="${esc(R.map(x=>`About ${x.y} to ${x.y+50}: ${x.n.toLocaleString()} paragraphs, ${rateFmt(x.v)} per 100,000 words`).join('. '))}">${R.map(x=>`<div title="${esc(`About ${x.y} to ${x.y+50}: ${x.n.toLocaleString()} paragraphs, ${rateFmt(x.v)} per 100,000 words`)}"><b>${num(x)}</b><i style="height:${Math.max(x.n?2:0,val(x)/mx*76).toFixed(0)}px"></i><span>${x.y}–${x.y+50}</span></div>`).join('')}</div>`
+ +`<p class="cnote">${rt?'Paragraphs that have the word, for every 100,000 words.':'Paragraphs that have the word.'} Works are placed by when their author lived.</p><details class="cmore"><summary>About this band</summary><p>It covers ${M.works.toLocaleString()} original Hebrew works by ${M.authors.toLocaleString()} authors. Most have no year of their own, so each is placed in the half-century at the middle of its author’s life. Translations, medieval authors and authors without known dates are left out. The word is counted as typed, with or without a prefix. This band has its own scale and counts paragraphs, not Sefaria’s passages, so compare the shapes and not the heights.${rt?'':` Far more text survives from 1850 on (${Math.round((M.words[2]+M.words[3])/1e6)} million words) than before it (${((M.words[0]+M.words[1])/1e6).toFixed(1)} million); “Per 100,000 words” evens that out.`}</p></details>`+credit}
+document.addEventListener('click',e=>{if(e.target.closest('#byAgain')){BYB.err=false;drawBy()}});
 /* ---------- questions people ask: Mi Yodeya, the Jewish questions site on the Stack Exchange network ----------
    Asked straight from the browser through the Stack Exchange API, which allows only so many requests a day,
    so answers are kept in this browser for a week and each search uses at most ASK_MAX requests. The site is in English, so a Hebrew word is
@@ -2773,14 +2850,14 @@ async function loadMs(r){
 }
 
 const uErr=k=>`<p class="muted small">${esc(U.err[k])} <button type="button" class="nclear" data-retry="${k}">Try again</button></p>`;
-const USTEPS={par:[loadPar,v=>{U.par=v},()=>drawPar()],base:[()=>loadBase(),v=>{U.base=v},()=>drawRel()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v;U.clZ=null;U.clZs=[]},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],ask:[loadAsk,v=>{U.ask=v},()=>drawAsk()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
-async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=k==='ask'?askErr(e):netErr(e)}if(live())draw();drawFR();soDraw()}
+const USTEPS={read:[loadRead,v=>{U.read=v},()=>drawRead()],par:[loadPar,v=>{U.par=v},()=>drawPar()],base:[()=>loadBase(),v=>{U.base=v},()=>drawRel()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v;U.clZ=null;U.clZs=[]},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],ask:[loadAsk,v=>{U.ask=v},()=>drawAsk()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
+async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=k==='ask'?askErr(e):k==='read'?readErr(e):netErr(e)}if(live())draw();drawFR();soDraw()}
 async function runUse(){
  if(!S.vis||!S.q||S.err||!S.total){renderUse();return}
  const key=useKey();if(U.key===key){renderUse();return}
- U.key=key;U.allB={booksCard:false,mapCard:false};U.booksFull=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.clusters=null;U.clZ=null;U.clZs=[];U.heat=null;U.par=null;U.parSel=-1;U.err={};
+ U.key=key;U.allB={booksCard:false,mapCard:false};U.booksFull=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.base=null;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.clusters=null;U.clZ=null;U.clZs=[];U.heat=null;U.par=null;U.parSel=-1;U.err={};
  LZ.seen.clear();renderUse();lzWatch();
- if(exLive())Object.keys(LAZY).forEach(id=>{if(id!=='askCard')lzSee(id)});
+ if(exLive())Object.keys(LAZY).forEach(id=>{if(id!=='askCard'&&id!=='readCard')lzSee(id)});
 }
 /* ---------- run a card on every result ---------- */
 /* book dates and places come from a catalog built from Sefaria's export (data/catalog.json), so no lookups are needed */
@@ -2951,7 +3028,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(!
  else if(a==='thstop'){if(FR.th)FR.th.stop=true}
 });
 /* load each card's data only when the card nears the screen and stays there briefly (not while scrolling past), three steps at a time */
-const LAZY={parCard:['par'],relCard:['base'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],askCard:['ask'],clusterCard:['clusters'],gemCard:[]};
+const LAZY={parCard:['par'],readCard:['read'],relCard:['base'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],askCard:['ask'],clusterCard:['clusters'],gemCard:[]};
 const UDEPS={clusters:()=>['sample'],themes:()=>['sample','taught'],heat:()=>!S.collected&&S.hits>2000?['sample']:[]};
 const LZ={seen:new Set(),run:{},tok:-1,act:0,q:[],io:null,t:{}};
 const uSlot=()=>new Promise(ok=>{if(LZ.act<3){LZ.act++;ok()}else LZ.q.push(ok)});
@@ -3630,7 +3707,7 @@ async function showCat(){
 /* per-card exports: image (PNG/SVG) snapshot with citation, and CSV of the data */
 const CEXP={
  sbCard:{name:'same-book',body:['#sb'],csv:()=>S.sb&&S.sb.res?[['Book','Category path',...S.sb.terms.map(t=>'Results for '+t)],...sbRows().map(r=>[r.t,r.k,...r.n])]:null},
- tlBox:{name:'when-it-appears',body:['#tl'],csv:()=>{const rows=[...document.querySelectorAll('#tl .tc')].map(b=>{const m=(b.getAttribute('title')||'').match(/^(.*): ([\d,]+)/);return m?[m[1],+m[2].replace(/,/g,'')]:null}).filter(Boolean);const per=U.tg==='era'&&S.vis?'Era':'Century';if(RATE.tl==='r'&&S.tlRate)return[[per,'Results',`${HEB.test(S.q)?'Hebrew and Aramaic':'English'} words surviving (dated books)`,'Results per 100,000 words'],...S.tlRate];return[[per,'Results'],...rows]}},
+ tlBox:{name:'when-it-appears',src:()=>(byRows()||[]).length?'Project Ben-Yehuda (benyehuda.org)':'',body:['#tl','#tlBy'],csv:()=>{const B=byRows()||[],by=B.length?[[],['Project Ben-Yehuda (approximate dates)','Paragraphs','Words','Paragraphs per 100,000 words'],...B.map(x=>[`${x.y}–${x.y+50}`,x.n,x.w,+x.v.toFixed(2)])]:[];const rows=[...document.querySelectorAll('#tl .tc')].map(b=>{const m=(b.getAttribute('title')||'').match(/^(.*): ([\d,]+)/);return m?[m[1],+m[2].replace(/,/g,'')]:null}).filter(Boolean);const per=U.tg==='era'&&S.vis?'Era':'Century';if(RATE.tl==='r'&&S.tlRate)return[[per,'Results',`${HEB.test(S.q)?'Hebrew and Aramaic':'English'} words surviving (dated books)`,'Results per 100,000 words'],...S.tlRate,...by];return[[per,'Results'],...rows,...by]}},
  relCard:{name:'relative-usage',body:['#rel'],csv:()=>U.relRows?[['Period','Results',`Passages containing “${U.base.w}”`,'Results per 1,000','Too little text to compare'],...U.relRows]:null},
  firstCard:{name:'earliest-appearance',body:['#first'],csv:()=>U.groups?[['Corpus','Year','Passage','Hebrew reference','Text'],...U.groups.filter(g=>g.first).sort((a,b)=>rowYear(a.first)-rowYear(b.first)).map(g=>[g.name,rowYear(g.first),g.first.ref,g.first.he,plain(g.first.frag)])]:null},
  tmBox:{name:'corpus-and-book',body:['#tm','#sun svg','#tmRate','#tmCmp'],csv:()=>S.rt==='cmp'&&cmpSplit('c')?[['Corpus','Results','Share of results (%)','Typical share for a word this common (%)','Higher than this many of 100 such words'],...cmpSplit('c').sort((a,b)=>b.v-a.v).map(x=>[x.k,x.n,+(x.v*100).toFixed(2),+(x.mid*100).toFixed(2),x.p])]:S.rt==='rate'&&WORDS.b?(R=>[['Corpus','Category path','Book','Results',(R.li?'English':'Hebrew and Aramaic')+' words in Sefaria','Results per 100,000 words'],...R.all.sort((a,b)=>(b.v??-1)-(a.v??-1)).map(x=>[x.corpus,x.key,x.label,x.n,x.w||'',x.v==null?'':+x.v.toFixed(2)])])(rateRows()):S.rt==='sun'&&U.sunRt&&WORDS.b?(R=>[['Corpus','Category path','Book','Results',(R.li?'English':'Hebrew and Aramaic')+' words in Sefaria','Results per 100,000 words'],...R.all.sort((a,b)=>b.n-a.n).map(x=>[x.corpus,x.key,x.label,x.n,x.w||'',x.v==null?'':+x.v.toFixed(2)])])(rateRows()):[['Corpus','Category path','Book','Results'],...[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count).map(b=>[b.key.split('/')[0],b.key,b.key.split('/').pop(),b.doc_count])]},
@@ -3645,6 +3722,7 @@ const CEXP={
  taughtCard:{name:'most-taught',body:['#taught'],csv:()=>U.taught?[['Passage','Hebrew reference','Public source sheets','Link'],...U.taught.map(x=>[x.r.ref,x.r.he,x.n,sUrl(x.r.ref)])]:null},
  askCard:{name:'questions-people-ask',noImg:true,csv:()=>U.ask&&U.ask.rows&&U.ask.rows.length?[['Question','Link','Asked by','Author page','Year','Answers','Votes','License'],...U.ask.rows.map(x=>[x.t.replace(/^(?=[=+@-])/,"'"),x.u,x.by.replace(/^(?=[=+@-])/,"'"),x.bu,x.y,x.a,x.s,x.lic])]:null},
  clusterCard:{name:'usage-clusters',body:['#clusters svg','#clLegend'],csv:()=>{const K=U.clusters;if(!K||!K.pts)return null;return[['Passage','Corpus','Year','Era','Cluster','Cluster words','x','y'],...K.pts.map(p=>{const y=rowYear(p.r),e=eraIdx(y);return[p.r.ref,corpusOf(p.r),y??'',e>=0?ERAS[e].n:'',p.c+1,(K.labels[p.c]||{words:[]}).words.join(' '),p.x.toFixed(3),p.y.toFixed(3)]})]}},
+ readCard:{name:'upcoming-readings',src:()=>'Hebcal (hebcal.com)',body:['#read','#readFoot'],csv:()=>{const R=readList();return R&&R.rows.length?[['Date','Hebrew date','Reading','Hebrew name','Part','Verse','Link'],...R.rows.flatMap(x=>[...x.by].flatMap(([lab,rs])=>rs.map(r=>[x.d,x.h,x.n,x.he,lab,r.ref,sUrl(r.ref)]))),[],['Calendar from Hebcal (https://www.hebcal.com), CC BY 4.0']]:null}},
  parCard:{name:'torah-portions',body:['#par'],csv:()=>{if(!U.par||U.par.none)return null;return[['Portion','Hebrew','Starts','Verses in portion','Verses that use it','Per 100 verses','Verses'],...PARS.map((p,i)=>[p[0],p[1],`${p[2]} ${p[3]}:${p[4]}`,p[5],U.par.cnt[i],+(U.par.cnt[i]/p[5]*100).toFixed(2),U.par.refs[i].map(r=>r.ref).join('; ')])]}},
  setsCard:{name:'corpus-period-place',body:['#sets svg'],csv:()=>{const D=U.sets;if(!D)return null;return[['Corpus','Period written','Place written','Results'],...D.rows.slice().sort((a,b)=>b.n-a.n).map(r=>[D.C0[r.c],D.E0[r.e],D.R0[r.r],r.n])]}},
  mapCard:{name:'places-of-composition',body:['#map svg'],csv:()=>{if(booksWait('mapCard'))return null;return[['Book','Category path','Place (as Sefaria records it)','Latitude','Longitude','Composed','Results'],...cardBooks('mapCard').map(b=>{const t=b.key.split('/').pop(),x=U.binfo[t]||{},g=x.p?geocode(x.p):null;return[t,b.key,x.p||'',g?g[1]:'',g?g[2]:'',x.d&&x.d.length?Math.min(...x.d):'',b.doc_count]})]}},
@@ -3673,7 +3751,7 @@ function inlineClone(svg){const clone=svg.cloneNode(true),src=svg.querySelectorA
  src.forEach((el,i)=>{const cs=getComputedStyle(el);props.forEach(p=>dst[i].style.setProperty(p,cs.getPropertyValue(p)))});clone.querySelectorAll('.brush,.hit,.lens,.lensLab,title').forEach(x=>x.remove());clone.removeAttribute('class');return clone}
 function domToSvg(root,ox,oy){let out='';const ns='http://www.w3.org/2000/svg';
  const box=(r)=>({x:r.left-ox,y:r.top-oy,w:r.width,h:r.height});
- const walk=n=>{if(n.nodeType===1){const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||n.matches('details.cexp,.more,.cmmeet .btn,.more7,[data-retry],.cfold,.sphb'))return;
+ const walk=n=>{if(n.nodeType===1){const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||n.matches('details.cexp,#tlBy details,.more,.cmmeet .btn,.more7,[data-retry],.cfold,.sphb'))return;
    if(n.tagName.toLowerCase()==='svg'){const r=box(n.getBoundingClientRect());if(!r.w||!r.h)return;const c=inlineClone(n);const vb=n.viewBox&&n.viewBox.baseVal;c.setAttribute('x',r.x);c.setAttribute('y',r.y);c.setAttribute('width',r.w);c.setAttribute('height',r.h);if(vb&&vb.width)c.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.width} ${vb.height}`);c.setAttribute('preserveAspectRatio','xMidYMid meet');out+=new XMLSerializer().serializeToString(c).replace(/ xmlns="[^"]*"/,'');return}
    const sn=n.parentElement&&n.parentElement.closest('.fsnip');if(sn){const q=n.getBoundingClientRect();if(q.top+q.height/2>sn.getBoundingClientRect().bottom)return}
    const r=box(n.getBoundingClientRect());const op=+cs.opacity;
@@ -3701,8 +3779,8 @@ async function cardImage(id,fmt){const cfg=CEXP[id],card=$('#'+id);if(!cfg||!car
  finally{if(pic)pic.remove();root.style.colorScheme=prevScheme;if(window.ldApply)ldApply();card.querySelectorAll('[data-recap]').forEach(b=>{b.classList.add('cap');delete b.dataset.recap})}
  if(!snap)return;const{body,cw,ch,bg,ink,mute}=snap,ff=xe(snap.ff);
  const W=Math.max(520,Math.ceil(cw)+40),pad=20;
- const title=(card.querySelector('h3')||{}).textContent||'',note=[card.querySelector('.cnote,#tlMsg'),card.querySelector('.cmore:not([hidden]) p')].map(e=>e?e.textContent:'').join(' ').trim().replace(/([.!?])\s+/g,'$1\u0001').split('\u0001').filter(x=>!/\b(click|tap|point at)\b/i.test(x)).join(' '),per=Math.floor((W-2*pad)/6.9);
- const noteL=note?wrapText(note,per):[],cite=citeLines().flatMap(l=>wrapText(l,per+8));
+ const title=(card.querySelector('h3')||{}).textContent||'',note=[card.querySelector('.cnote,#tlMsg'),[...card.querySelectorAll('.cmore:not([hidden]) p')].find(e=>!e.closest('#tlBy'))].map(e=>e?e.textContent:'').join(' ').trim().replace(/([.!?])\s+/g,'$1\u0001').split('\u0001').filter(x=>!/\b(click|tap|point at)\b/i.test(x)).join(' '),per=Math.floor((W-2*pad)/6.9);
+ const noteL=note?wrapText(note,per):[],cite=citeLines().map(l=>cfg.src&&cfg.src()?l.replace('Data: Sefaria (sefaria.org)',m=>m+' and '+cfg.src()):l).flatMap(l=>wrapText(l,per+8));
  const top=pad+24+noteL.length*17+(noteL.length?8:4),H=Math.ceil(top+ch+16+cite.length*16+pad);
  let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">`;
  const fonts=await embedFonts();if(fonts)svg+=`<defs><style>${fonts}</style></defs>`;
@@ -4079,7 +4157,7 @@ function trDrain(){try{while(trQ.length&&window.umami&&typeof umami.track==='fun
 (function loadUmami(){if(!UMAMI.id||location.hostname!==UMAMI.host||trOff())return;trOn=true;const s=document.createElement('script');s.defer=true;s.onload=()=>setTimeout(trDrain,300);s.src=UMAMI.src;s.dataset.websiteId=UMAMI.id;s.dataset.domains=UMAMI.host;s.dataset.excludeHash='true';s.dataset.excludeSearch='true';s.dataset.doNotTrack='true';document.head.append(s)})();
 function trSearch(){const key=S.q+'|'+(S.vis?'visual':'textual');if(key===TR.lastSearch)return;trFlush();TR.lastSearch=key;TR.sent.clear();
  track('search',{mode:S.vis?'visual':'textual',query:S.q.slice(0,60),language:HEB.test(S.q)?'hebrew':/[a-z]/i.test(S.q)?'latin':'other'})}
-const TR_CARDS={cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',relCard:'relative-usage',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',askCard:'questions-people-ask',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
+const TR_CARDS={cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',readCard:'upcoming-readings',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',relCard:'relative-usage',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',askCard:'questions-people-ask',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
 function trFlush(){const now=performance.now();TR.cards.forEach((c,id)=>{if(c.since!=null){c.ms+=now-c.since;c.since=document.visibilityState==='visible'&&c.on?now:null}
   if(c.ms>=5000&&!TR.sent.has(id)){TR.sent.add(id);track('chart-view',{chart:TR_CARDS[id],seconds:Math.round(c.ms/1000)})}c.ms=0})}
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const now=performance.now();es.forEach(e=>{const id=e.target.id,c=TR.cards.get(id)||{ms:0,since:null,on:false};c.on=e.isIntersecting&&e.intersectionRatio>=0.5;
@@ -4110,7 +4188,9 @@ document.addEventListener('click',e=>{
 /* data sources: Sefaria is the base of every search; the others add cards. Off = card hidden and no request sent (srcOn(id)) */
 const SRC=[
  {id:'sef',name:'Sefaria',url:'https://www.sefaria.org',what:'A free library of Jewish texts and translations, from Tanakh to modern works.',adds:'Every passage, count and chart, plus topics, source sheets and the links between texts.',lic:'Each passage keeps the license of its version.'},
- {id:'my',name:'Mi Yodeya',url:'https://judaism.stackexchange.com',what:'Questions and answers about Jewish life and learning, written by the public on the Stack Exchange network.',adds:'Questions that mention your word.',lic:'Posts are CC BY-SA, credited to their authors.'}];
+ {id:'my',name:'Mi Yodeya',url:'https://judaism.stackexchange.com',what:'Questions and answers about Jewish life and learning, written by the public on the Stack Exchange network.',adds:'Questions that mention your word.',lic:'Posts are CC BY-SA, credited to their authors.'},
+ {id:'by',name:'Project Ben-Yehuda',url:'https://benyehuda.org',what:'A free library of Hebrew literature, from medieval poetry to the writers of the modern revival, typed up by volunteers.',adds:'A separate band of modern Hebrew, about 1750 to 1950, on the timeline for single Hebrew words.',lic:'The works used are in the public domain.'},
+ {id:'heb',name:'Hebcal',url:'https://www.hebcal.com',what:'A Jewish calendar of holidays, Torah readings and Hebrew dates.',adds:'When the Bible verses a search finds are next read in synagogue.',lic:'CC BY 4.0.'}];
 const srcOff=new Set(store.get('srcOff',[]));
 function srcOn(id){return id==='sef'||!srcOff.has(id)}
 function srcSw(x){return `<label class="sw"><input type="checkbox" role="switch" data-srcid="${x.id}" ${srcOn(x.id)?'checked':''} aria-label="${x.name}"><span aria-hidden="true">${srcOn(x.id)?'On':'Off'}</span></label>`}
@@ -4123,7 +4203,7 @@ function srcSync(){const n=SRC.filter(x=>srcOn(x.id)).length;
  document.querySelectorAll('#srcList [data-li]').forEach(l=>l.classList.toggle('off',!srcOn(l.dataset.li)));
  store.set('srcOff',[...srcOff])}
 /* a switch changed: hide the source’s card, or show it and let it load when it is next near the screen */
-function srcApply(){if(!U.key)return;if(srcOn('my')&&!U.ask){LZ.seen.delete('askCard');delete LZ.run.ask;delete U.err.ask}drawAsk();lzWatch()}
+function srcApply(){if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawBy();lzWatch()}
 srcList();
 document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();srcApply();track('source',{id:i.dataset.srcid,on:i.checked})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){const d=$('#srcDlg');if(!d.open)d.showModal();d.scrollTop=0;track('sources',{from:b.dataset.src})}
@@ -4313,7 +4393,7 @@ $('#vAbout').addEventListener('click',showAbout);
 $('#vElseBtn').addEventListener('click',()=>toggleElse());
 document.addEventListener('click',e=>{const r=e.target.closest('[data-tlr]');if(r){RATE.tl=r.dataset.tlr;store.set('tlr',RATE.tl);track('timeline-size',{by:RATE.tl});syncTg();renderTimeline();return}const t=e.target.closest('[data-tg]');if(!t)return;U.tg=t.dataset.tg;store.set('tg',U.tg);syncTg();renderTimeline();drawRel();drawStream()});
 function useClick(e){
- const rt=e.target.closest('[data-retry]');if(rt){const k=rt.dataset.retry;({base:()=>U.base=null,groups:()=>U.groups=null,books:()=>U.books=null,sample:()=>U.an=null,themes:()=>U.themes=null,taught:()=>U.taught=null,ask:()=>U.ask=null,clusters:()=>U.clusters=null,heat:()=>U.heat=null})[k]();delete U.err[k];USTEPS[k][2]();useStep(k,U.tok);return}
+ const rt=e.target.closest('[data-retry]');if(rt){const k=rt.dataset.retry;({base:()=>U.base=null,groups:()=>U.groups=null,books:()=>U.books=null,sample:()=>U.an=null,themes:()=>U.themes=null,taught:()=>U.taught=null,ask:()=>U.ask=null,read:()=>U.read=null,clusters:()=>U.clusters=null,heat:()=>U.heat=null})[k]();delete U.err[k];USTEPS[k][2]();useStep(k,U.tok);return}
  const clk=e.target.closest('[data-clk]');if(clk){U.clSel=U.clSel===clk.dataset.clk?null:clk.dataset.clk;drawClusters();return}
  const cc=e.target.closest('[data-cc]');if(cc){U.cc=cc.dataset.cc;pickView('cc',U.cc);U.clSel=null;document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===U.cc));drawClusters();return}
  const ti=e.target.closest('[data-ti]');if(ti){const r=U.taughtRows&&U.taughtRows[+ti.dataset.ti];if(r)openRef(r);return}
