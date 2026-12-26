@@ -197,6 +197,43 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
 #rg p{margin:8px 0 0;font-size:14px;opacity:.85}
 .qnote{margin:10px 0 0;font-size:15px;color:#fff;opacity:.92}
 .qnote button{border:0;padding:0;background:none;color:#fff;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+#qtBox{max-width:760px;margin-top:14px;padding:14px 16px 16px;border-radius:12px;background:rgba(255,255,255,.1)}
+#qtBox label{display:block;font-weight:600;margin-bottom:8px}
+#qtIn{display:block;width:100%;min-height:92px;padding:10px 14px;border-radius:10px;border:0;background:#fbf7ef;color:#2b2420;font:17px/1.5 "Public Sans",system-ui,sans-serif;color-scheme:light;resize:vertical}
+#qtIn[dir=rtl]{font-family:var(--he);font-size:20px}
+#qtMsg{margin:8px 0 0;font-weight:600;color:#fff}
+.qtrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:10px;font-size:15px}
+#qtEx button{border:0;background:none;padding:6px 0;color:#fff;text-decoration:underline;text-underline-offset:3px;font:600 18px/1.3 var(--he)}
+#qtHint{margin:0 0 12px}#qtHint .linkbtn{color:var(--ui);font-weight:600}
+body.tracing main>.results{display:none}
+#qtOut{scroll-margin-top:8px;padding-bottom:26px}
+#qtOut .sech{align-items:center}#qtH{outline:0}
+#qtOut .linkbtn,#qtOut .linkbtn:hover{color:var(--ui);font-weight:600;text-align:start}
+.qtq{margin:0 0 10px;padding:10px 14px;border-inline-start:3px solid var(--acc);background:var(--soft);border-radius:8px;line-height:1.55;max-width:80ch;overflow-wrap:anywhere}
+.qtq[dir=rtl]{font:20px/1.6 var(--he);margin-inline-start:auto}
+.qtsum{margin:0 0 8px;font-size:17px}.qtsum b{font-weight:700}
+.qtnote{margin:0 0 10px;padding:9px 13px;border-radius:10px;background:var(--soft);font-size:15px}
+.qtg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 16px}.qtg.one{grid-template-columns:minmax(0,1fr)}
+.qtg .chart{margin:0;display:flex;flex-direction:column}
+.qtg .tc span{display:flex;flex-direction:column;width:100%;min-height:0}.qtg .tc i{height:auto;border-radius:0}.qtg .tc span>i:first-child{border-radius:3px 3px 0 0}.qtg .tc i.pt{background:var(--typ)}.qtg .tc.on i,.qtg .tc:not(.zero):hover i{background:var(--acc)}
+.qtg .cmpkey{align-items:center}.qtg .und{padding:0;margin-inline-start:auto;align-self:center}
+.qtw{display:flex;flex-wrap:wrap;gap:4px 2px;max-height:300px;overflow:auto}
+.qtw button{border:0;background:none;padding:4px 6px 6px;border-radius:8px;min-height:40px;font-size:16px;text-align:center}.qtw[lang=he] button{font:21px/1.3 var(--he)}
+.qtw button:hover,.qtw button[aria-pressed=true]{background:var(--soft)}.qtw .lo bdi{color:var(--vis)}
+.qtw i{display:block;height:5px;border-radius:3px;background:var(--typ);overflow:hidden;margin-top:2px;min-width:22px}.qtw u{display:block;height:100%;background:var(--ui)}.qtw .lo u{background:var(--vis)}
+.qtctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.qtctl select{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);max-width:100%;font-size:14px}.qtctl .btn{min-height:40px;padding:6px 12px;font-size:14px}
+.qtctl .seg2 button{min-height:38px}.qtctl .seg2 small{opacity:.8;font-variant-numeric:tabular-nums}
+#qtOut .qtkey{margin:0 0 12px;font-size:13px}.qtkey mark{color:var(--ink)}.qtkey u,.qtl .frag u{text-decoration:underline dotted;text-decoration-color:var(--vis);text-decoration-thickness:2px;text-underline-offset:4px}
+.qtl{list-style:none;margin:0 0 14px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:12px}
+.qtl>li:not(.empty){border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.qto{display:flex;flex-direction:column;width:100%;height:100%;text-align:start;border:0;background:none;padding:14px}.qto:hover{background:var(--soft)}
+.qtl .frag{margin-top:6px;overflow-wrap:anywhere}.qtl .frag[dir=rtl]{font-family:var(--he)}
+.qtlv{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid var(--line);color:var(--mute)}.qtlv.same{background:var(--ui);border-color:var(--ui);color:light-dark(#fff,#1a1714)}.qtlv.close{border-color:var(--ui);color:var(--ui)}
+.qtgone{display:block;margin-top:6px;font-size:13px;color:var(--mute)}.qtgone bdi[dir=rtl]{font:16px/1.4 var(--he)}
+#qtOut:has(#qtWait){min-height:100vh}#qtWait{padding:22px 0 60px}.qtbar{height:6px;max-width:420px;margin-top:10px;border-radius:3px;background:var(--soft);overflow:hidden}.qtbar i{display:block;height:100%;width:0;background:var(--ui);border-radius:3px;transition:width .3s}
+@media(max-width:820px){.qtg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.qtctl .seg2{display:flex;flex:1 1 100%}.qtctl .seg2 button{flex:1 1 auto;padding:4px 5px;font-size:12.5px}.qtctl .seg2 small{display:block}.qtctl select{flex:1 1 40%}#qtOut .sech .tools{flex-wrap:wrap}}
 .advhelp{padding-top:12px;font-size:14px;line-height:1.45}
 .advhelp h4{margin:6px 0 6px;font-size:15px}
 .advhelp p{margin:0 0 8px}
@@ -292,6 +329,13 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
    <span id="scopeChips" style="display:contents"></span><button type="button" id="scopeBtn" aria-expanded="false" aria-controls="rg">Search in: <b>whole library</b> ▾</button>
    <button type="button" id="srcBtn" data-src="search" aria-haspopup="dialog">Data sources: <b>all</b></button>
    <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Advanced search</button>
+   <button type="button" id="qtBtn" aria-expanded="false" aria-controls="qtBox">Trace a passage</button>
+  </div>
+  <div id="qtBox" hidden>
+   <label for="qtIn">Paste a quotation to find where it appears, even when the wording differs</label>
+   <textarea id="qtIn" rows="3" dir="auto" spellcheck="false" enterkeyhint="go" placeholder="A line of 3 to 80 words. Hebrew or Aramaic finds the most."></textarea>
+   <p id="qtMsg" role="alert" hidden></p>
+   <div class="qtrow"><button type="button" class="btn pri" id="qtGo">Trace it</button><span id="qtEx">Try: <button type="button" data-qtx="כל המקיים נפש אחת מישראל מעלה עליו הכתוב כאילו קיים עולם מלא"><bdi lang="he">כל המקיים נפש אחת מישראל…</bdi></button></span></div>
   </div>
   <p class="qnote" id="scopeNote" hidden aria-live="polite"></p>
   <div id="rg" hidden>
@@ -874,6 +918,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <div id="narrow" aria-live="polite"></div>
    <div class="npick" id="npick"><label>Corpus <select id="pkC" aria-label="Narrow to a corpus"></select></label><label>Book <select id="pkB" aria-label="Narrow to a book"></select></label><label>Century <select id="pkT" aria-label="Narrow to a century"></select></label></div>
   </div>
+  <p class="small" id="qtHint" hidden>Is this a quotation? <button type="button" class="linkbtn">Trace it</button> to find it even where the wording differs.</p>
   <nav id="jump" aria-label="Chart sections" hidden><span>Jump to</span><button type="button" data-jump="secWhen">When</button><button type="button" data-jump="secWhere">Where</button><button type="button" data-jump="secWords">Words</button><button type="button" data-jump="secToday">Today</button><button type="button" data-jump="lkBox">Citations</button></nav>
   <div id="hidBar" role="group" aria-label="Hidden charts" hidden></div>
   <p id="fewBar" hidden></p>
@@ -977,6 +1022,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <button class="btn" id="next" type="button">Next page →</button>
   </div>
  </section>
+ <section id="qtOut" aria-labelledby="qtH" hidden></section>
  <div id="runBar" hidden role="status"><span id="runMsg"></span><button class="btn" id="runView" type="button">View map</button><button class="btn" id="runStop" type="button">Stop</button></div>
  <div id="scrim" hidden></div>
  <aside id="viewer" role="dialog" aria-modal="true" aria-label="Passage viewer" aria-hidden="true">
@@ -988,6 +1034,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <button class="btn" id="vSection" type="button">Show whole section</button>
    <button class="btn" id="vAbout" type="button">About this text</button>
    <button class="btn" id="vCopy" type="button">Copy text</button>
+   <button class="btn" id="vTrace" type="button" title="Find where this wording appears. Select a line first to trace only that.">Trace this passage</button>
    <a class="btn" id="vOpen" href="https://www.sefaria.org" target="_blank" rel="noopener">Open on Sefaria ↗</a>
    <button class="btn" id="vCiteBtn" type="button" aria-expanded="false" aria-controls="vCite">Who cites this?</button>
    <button class="btn" id="vElseBtn" type="button" aria-expanded="false" aria-controls="vElse">Check elsewhere</button>
@@ -1145,6 +1192,8 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <p>The line under the count always shows the numbers it used.</p>
   <h3>Word forms change the counts</h3>
   <p>With “prefixes and variants” on, <bdi class="he" lang="he">חסד</bdi> also finds <bdi class="he" lang="he">בחסד</bdi> and <bdi class="he" lang="he">החסד</bdi>. <bdi class="he" lang="he">חסד AND אמת</bdi> gives about 12,600 results that way and 2,471 with exact words. The method note records which setting you used.</p>
+  <h3>Trace a passage</h3>
+  <p>Paste a quotation and the site sends Sefaria several short searches of its words, then compares every passage they find with yours, word by word. Vowels, prefixes and fuller or shorter spellings don’t count as differences. <b>Same wording</b> has every word, <b>Small changes</b> has most of them, and <b>Part of it</b> shares a phrase. Rarer words count for more. It can miss a loose paraphrase, and a shared phrase doesn’t prove that one text quotes the other.</p>
   <h3>Which charts use a sample</h3>
   <p>The count, the corpus and book charts and the century timeline always cover every result. Cards that read the passages themselves (common phrases, nearby words, word forms, the chapter strip and groups of similar passages) read a random sample of up to 900 passages, unless you choose <b>Run on all results</b>. Each card says which it used.</p>
   <h3>Compared with other words</h3>
@@ -1530,7 +1579,7 @@ function toRes(){
 }
 async function search(page=0,fromInput=false){
  const go=S.goRes;S.goRes=false;
- if(fromInput||!S.q)S.q=$('#q').value.trim();if(!S.q)return;
+ if(fromInput||!S.q)S.q=$('#q').value.trim();if(!S.q)return;qtOff();
  if(inSplit(S.q)){const r=await scopeFromQ(S.q);if(!r)return;S.q=r}else if(fromInput)scopeMsg('');
  const req=++S.req;S.err=null;
  if(page===0&&(EX.want===S.q||EX.on)){await exUse(EX.want===S.q||(EX.on&&EX.on.q===S.q)?S.q:'');if(req!==S.req)return}
@@ -1613,7 +1662,8 @@ function kwic(r){
  return{pre:pre.length>70?'…'+pre.slice(-70):pre,key:key.length>60?key.slice(0,60)+'…':key,post:post.length>70?post.slice(0,70)+'…':post};
 }
 function render(){
- document.body.classList.toggle('landing',!S.q);
+ if(S.q)qtOff();document.body.classList.toggle('landing',!S.q&&!QT.on);
+ $('#qtHint').hidden=!(S.q&&['plain','phrase'].includes(QP().kind)&&S.q.split(/\s+/).length>4);
  const cnt=$('#count');cnt.textContent=S.q?(S.err&&!S.total?'Search didn’t finish':(S.est?'about ':'')+cntN(S.total,S.est)+' results'):'';cntSeg();
  {const eb=$('#errBox'),on=!!(S.err&&S.vis);eb.hidden=!on;eb.innerHTML=on?`<span>${esc(S.err.msg)}</span><button type="button" class="btn" data-errretry="">Try again</button>`:''}
  if(S.q&&S.filters.length){const sm=document.createElement('small');sm.textContent='in '+S.filters.map(f=>f.split('/').pop()).join(', ');cnt.append(sm)}
@@ -1846,12 +1896,13 @@ function verBlocks(d,r,render){
 const famName=v=>{const f=v.languageFamilyName||'';return FAMS[f]||(f?f[0].toUpperCase()+f.slice(1):(v.language==='he'?'Hebrew':'English'))};
 function showViewer(){const v=$('#viewer');const was=v.classList.contains('open');if(!was){S.lastFocus=document.activeElement}v.classList.add('open');v.setAttribute('aria-hidden','false');$('#scrim').hidden=false;document.body.classList.add('lock');if(!was)setTimeout(()=>{try{$('#vClose').focus({preventScroll:true})}catch(e){}},30)}
 function closeViewer(){const v=$('#viewer');if(!v.classList.contains('open'))return;v.classList.remove('open');v.setAttribute('aria-hidden','true');$('#scrim').hidden=true;document.body.classList.remove('lock');try{S.lastFocus&&S.lastFocus.focus({preventScroll:true})}catch(e){}}
-function navIndex(){const rows=$('#list')._rows||[];return S.cur?rows.findIndex(r=>r.ref===S.cur.r.ref):-1}
-function syncNav(){const rows=$('#list')._rows||[],i=navIndex(),pi=S.pageIdx||0,pc=S.pageCount||1;$('#vPrev').disabled=i<0||(i<=0&&pi<=0);$('#vNext').disabled=i<0||(i>=rows.length-1&&pi>=pc-1)}
+const viewRows=()=>QT.on?QT.list||[]:$('#list')._rows||[],viewPages=()=>QT.on?[0,1]:[S.pageIdx||0,S.pageCount||1];
+function navIndex(){const rows=viewRows();return S.cur?rows.findIndex(r=>r.ref===S.cur.r.ref):-1}
+function syncNav(){const rows=viewRows(),i=navIndex(),[pi,pc]=viewPages();$('#vPrev').disabled=i<0||(i<=0&&pi<=0);$('#vNext').disabled=i<0||(i>=rows.length-1&&pi>=pc-1)}
 async function step(d){
- const rows=$('#list')._rows||[],i=navIndex();if(i<0)return;
+ const rows=viewRows(),i=navIndex();if(i<0)return;
  const r=rows[i+d];if(r){openRef(r);return}
- const np=(S.pageIdx||0)+d;if(np<0||np>=(S.pageCount||1))return;
+ const[pi,pc]=viewPages(),np=pi+d;if(np<0||np>=pc)return;
  $('#vPrev').disabled=$('#vNext').disabled=true;$('#vbody').innerHTML='<p class="muted">Loading the '+(d>0?'next':'previous')+' page…</p>';
  if(S.clientPaged){S.cpage=np;render()}else await search(np);
  const nr=$('#list')._rows||[];const t=d>0?nr[0]:nr[nr.length-1];if(t)openRef(t);else syncNav();
@@ -4337,7 +4388,7 @@ $('#goVis').addEventListener('click',()=>{const typed=!!$('#q').value.trim();if(
 $('#q').addEventListener('input',e=>{e.target.dir=HEB.test(e.target.value)?'rtl':'ltr';if(!e.target.value&&!e.inputType)goHome()});
 /* the X in the search box (or Escape, or Enter on an empty box) clears that search: its results go and the home page is back. Backspacing to type another word doesn't, so the results stay until the next search. Browsers differ: Safari's X sends an input event with no inputType, Chrome's also a search event */
 $('#q').addEventListener('search',()=>{if(!$('#q').value.trim())goHome()});
-function goHome(){if(!S.q)return;
+function goHome(){if(!S.q&&!QT.on)return;qtOff();
  S.req++;S.q='';S.err=null;S.stop=true;if(C.pipe)C.stop=true;S.vis=false;S.cmp=false;S.goRes=false;EX.want='';
  S.total=S.hits=0;S.once=null;S.est=false;S.hb=[];S.hy=[];S.rows=[];S.buckets=[];S.years=[];S.combo=null;S.collected=null;S.cinfo=null;S.cent=null;S.centRows=null;S.centBusy++;C.sample=null;S.tf='all';
  try{history.replaceState(null,'',location.pathname)}catch(e){}
@@ -4690,6 +4741,228 @@ let start='';try{start=applyHash(location.hash.slice(1))}catch(e){}
 if(/^#(about|numbers)$/.test(location.hash))openAbout(location.hash==='#numbers'?'numbers':'');
 setMode(S.mode);syncOpts();chips();
 $('#q').value=start;$('#q').dir=HEB.test(start)?'rtl':'ltr';
+/* ---------- trace a passage ----------
+   Paste a quotation and find where it appears, even when the wording differs. Sefaria has no such search, so the site sends
+   several small ones (runs of four words, and the rarest words of each stretch), then lines up every passage they find with
+   the pasted one, word by word, and keeps those that share enough of it. Nothing is stored and no server is involved. */
+const QT_MAX=80,QT_Q=22,QT_N=5e6,QT_PAGE=40;
+const QT={on:false,run:0,text:'',P:[],rows:[],back:null,busy:false,done:0,plan:[],fail:0,more:0,cut:0,lv:'all',corp:'',cent:null,sort:'date',shown:QT_PAGE,word:-1,at:'',err:null};
+const QT_AB={'ר':['רבי'],'אר':['אמר','רבי'],'וגו':[],'וכו':[],'שנ':['שנאמר'],'רע':['רבי','עקיבא'],'תר':['תנו','רבנן'],'הקבה':['הקדוש','ברוך','הוא']};
+const QT_LV={same:'Same wording',close:'Small changes',part:'Part of it'};
+/* the words of a text: t as written, i where it starts, n for comparing (no vowels or punctuation, common abbreviations opened) */
+const qtPlain=s=>String(s||'').replace(/<sup[^>]*>.*?<\/sup>|<i class="footnote">.*?<\/i>/g,'').replace(/<[^>]*>/g,'');
+function qtWords(s){
+ const out=[];
+ for(const m of s.matchAll(/[\p{L}\p{N}](?:[\p{L}\p{N}\p{M}'’׳"“”״]*[\p{L}\p{N}\p{M}'’׳])?/gu)){
+  const t=m[0],i=m.index,add=n=>out.push({t,n,i});let n=t.normalize('NFKD').toLowerCase().replace(/\p{M}/gu,'').replace(/[’׳]/g,"'").replace(/[“”״]|''/g,'"');
+  if(!HEB.test(n)){n=n.replace(/['"]/g,'');if(n)add(n);continue}
+  if(/^[והבלכשמד]{0,2}(יהוה|ה'|ד'|ייי?|י"י|יקוק|השם)$/.test(n)){add('יהוה');continue}
+  const b=n.replace(/['"]/g,''),ab=/['"]/.test(n)&&Object.prototype.hasOwnProperty.call(QT_AB,b)&&QT_AB[b];
+  if(ab)ab.forEach(add);else add(b.replace(/אלקי/g,'אלהי')+(/'$/.test(n)&&b.length>2?"'":''));
+ }
+ return out;
+}
+const QT_FIN={'ם':'מ','ן':'נ','ץ':'צ','ף':'פ','ך':'כ'};
+/* a word without its inner ו and י, so full and short spellings meet, and with ם and ן alike at the end */
+const qtBase=w=>{const s=w.replace(/[םןץףך]/g,c=>QT_FIN[c]).replace(/מ$/,'נ');return s.length>3?s[0]+s.slice(1).replace(/[וי]/g,''):s};
+const QT_EQ=new Map();
+const qtOneOff=(a,b)=>{if(a.length>b.length)[a,b]=[b,a];let i=0;while(i<a.length&&a[i]===b[i])i++;return a.slice(i+(a.length===b.length?1:0))===b.slice(i+1)};
+/* how alike two words are: 1 the same, .9 a prefix or a fuller spelling, .75 to .85 a letter off or an abbreviation, 0 different */
+function qtSame(a,b){
+ if(a===b)return 1;const k=a<b?a+' '+b:b+' '+a;let v=QT_EQ.get(k);if(v!==undefined)return v;v=0;
+ const heb=HEB.test(a)&&HEB.test(b),x=a.replace("'",''),y=b.replace("'",''),[s,l]=x.length<y.length?[x,y]:[y,x],d=l.length-s.length;
+ if(x===y)v=1;
+ else if(heb){const pre=/^[והבלכשמד]+$/;
+  if(qtBase(x)===qtBase(y))v=.9;
+  else if(s.length>1&&d&&d<3&&pre.test(l.slice(0,d))&&qtBase(l.slice(d))===qtBase(s))v=.9;
+  else if(s.length>2&&!d&&pre.test(x[0])&&pre.test(y[0])&&x.slice(1)===y.slice(1))v=.85;
+  else if((a!==x&&y.startsWith(x))||(b!==y&&x.startsWith(y)))v=.85}
+ if(!v&&s.length>=4&&d<2&&qtOneOff(x,y))v=.75;
+ if(!v&&!heb&&s.length>=5&&d<4&&x.slice(0,5)===y.slice(0,5))v=.8;
+ if(QT_EQ.size>2e5)QT_EQ.clear();QT_EQ.set(k,v);return v;
+}
+/* the best matching stretch of a text, word by word (Smith-Waterman; rarer words count for more). Pairs are [word of the pasted passage, word of the text, likeness] */
+function qtAlign(P,W){
+ const n=P.length,m=W.length,H=[new Float32Array(m+1)],D=[null];let best=0,bi=0,bj=0;
+ for(let i=1;i<=n;i++){const h=H[i]=new Float32Array(m+1),d=D[i]=new Uint8Array(m+1),up=H[i-1],w=P[i-1].w,miss=-.35*w-1,skip=.3*w+.8;
+  for(let j=1;j<=m;j++){const q=qtSame(P[i-1].n,W[j-1].n);let v=up[j-1]+(q?w*q:miss),g=1;
+   if(up[j]-skip>v){v=up[j]-skip;g=2}if(h[j-1]-1.6>v){v=h[j-1]-1.6;g=3}
+   if(v<=0)continue;h[j]=v;d[j]=g;if(v>best){best=v;bi=i;bj=j}}}
+ const pairs=[];for(let i=bi,j=bj;i&&j&&D[i][j];){const g=D[i][j];if(g===1){const q=qtSame(P[i-1].n,W[j-1].n);if(q)pairs.push([i-1,j-1,q]);i--;j--}else if(g===2)i--;else j--}
+ return{score:best,pairs:pairs.reverse()};
+}
+/* how much each word tells: everyday words little, rare ones a lot. Languages without counts go by length */
+function qtWeigh(P,F){P.forEach(p=>{const f=F.get(p.n.replace("'",'')),L=p.n.length;
+ p.w=f?Math.max(1,Math.min(16,Math.log2(QT_N/f))):p.n==='יהוה'?3:L<3?1.5:HEB.test(p.n)?16:Math.min(16,1+1.8*L)})}
+/* the searches to send. The name of God is left out because editions write it in many ways */
+function qtPlan(P){
+ const out=[],seen=new Set(),n=P.length,run=(i,k)=>Array.from({length:k},(_,x)=>i+x);
+ const add=(a,slop,all)=>{const b=a.filter(i=>P[i].n!=='יהוה'),q=(b.length>1?b:a).map(i=>P[i].n.replace("'",'')).join(' ');if(!seen.has(q)){seen.add(q);out.push({q,slop,all:!!all})}};
+ if(n<=5){add(run(0,n),3,true);if(n>3)for(let d=0;d<n;d++)add(run(0,n).filter(i=>i!==d),3);return out}
+ const wins=[],rare=[];for(let i=0;i<=n-4;i+=2)wins.push(run(i,4));if(n%2)wins.push(run(n-4,4));
+ for(let i=0;!i||i+5<=n;i+=4)rare.push(run(i,Math.min(9,n-i)).filter(x=>P[x].n!=='יהוה').sort((a,b)=>P[b].w-P[a].w).slice(0,3).sort((a,b)=>a-b));
+ const thin=(L,k)=>L.length<=k?L:Array.from({length:k},(_,i)=>L[Math.round(i*(L.length-1)/(k-1))]);
+ thin(rare,Math.floor(QT_Q*.45)).forEach(a=>add(a,8));thin(wins,QT_Q-out.length).forEach(a=>add(a,3));
+ return out;
+}
+/* one passage against the pasted one, over all the excerpts Sefaria returned for it */
+function qtJudge(P,frags){
+ const got=new Map(),parts=[];
+ const al=frags.map(f=>{const W=qtWords(f);return{f,W,...qtAlign(P,W)}}).filter(x=>x.pairs.length).sort((a,b)=>b.score-a.score);
+ for(const x of al){if(parts.length&&x.pairs.filter(p=>!got.has(p[0])).length<3)continue;x.pairs.forEach(p=>{if(!(got.get(p[0])>=p[2]))got.set(p[0],p[2])});parts.push(x);if(parts.length>3)break}
+ parts.sort((a,b)=>a.pairs[0][0]-b.pairs[0][0]);return qtScore(P,got,parts);
+}
+function qtScore(P,got,parts){
+ const total=P.reduce((s,p)=>s+p.w,0);let info=0,plainN=0,extra=0;got.forEach((q,i)=>{info+=P[i].w*q;if(q>=.9)plainN++});
+ parts.forEach(x=>{const a=x.pairs;extra=Math.max(extra,a[a.length-1][1]-a[0][1]+1-a.length)});
+ const cov=total?info/total:0,ok=got.size>=Math.min(3,P.length)&&info>=Math.min(34,.62*total);
+ return{info,cov,ok,got,parts,lv:plainN===P.length&&extra<3?'same':cov>=.6?'close':'part'};
+}
+/* Sefaria cuts texts into short passages, so a long quotation can run over several. Neighbours that each carry a different part of it become one row, such as Taanit 23a:12-14 */
+function qtJoin(P,rows){
+ const by=new Map(),out=[];rows.forEach(r=>{const m=r.ref.match(/^(.*[ :])(\d+)$/);if(!m){out.push(r);return}if(!by.has(m[1]))by.set(m[1],[]);by.get(m[1]).push([+m[2],r])});
+ by.forEach((L,sec)=>{L.sort((a,b)=>a[0]-b[0]);let cur=null;const end=()=>{if(cur)out.push(cur.n===cur.from?cur.r:{...cur.r,ref:`${sec}${cur.from}-${cur.n}`})};
+  L.forEach(([n,r])=>{
+   if(cur&&n===cur.n+1){const a=cur.r.j,b=r.j,news=[...b.got.keys()].filter(i=>!a.got.has(i)).length,olds=[...a.got.keys()].filter(i=>!b.got.has(i)).length;
+    if(news>=3&&olds>=3){const got=new Map(a.got);b.got.forEach((q,i)=>{if(!(got.get(i)>=q))got.set(i,q)});cur.r={...cur.r,j:qtScore(P,got,[...a.parts,...b.parts])};cur.n=n;return}}
+   end();cur={from:n,n,r}});
+  end()});
+ return out;
+}
+const qtBody=(x,heb,start)=>({query:x.q,type:'text',field:heb?'naive_lemmatizer':'exact',slop:x.slop,start,size:x.all?500:200,filters:[],filter_fields:[],source_proj:['ref','heRef','path','version','lang','comp_date','categories','languageFamilyName'],sort_method:'score',sort_fields:['pagesheetrank'],sort_score_missing:0.04});
+function qtMsg(t){const m=$('#qtMsg');m.textContent=t||'';m.hidden=!t}
+function qtOpen(on,focus){const b=$('#qtBox');b.hidden=!on;$('#qtBtn').setAttribute('aria-expanded',String(on));if(on&&focus)$('#qtIn').focus()}
+/* a text to trace: at once if it's short enough, otherwise into the box, to pick a line from */
+function qtFrom(text){
+ const t=qtPlain(text).replace(/\s+/g,' ').trim(),n=qtWords(t).length;closeViewer();
+ $('#qtIn').value=t;qtDir();
+ if(n<=QT_MAX){qtRun(t);return}
+ qtOpen(true,true);$('#qtIn').setSelectionRange(0,0);$('#qtIn').scrollTop=0;qtMsg(`This passage has ${n.toLocaleString()} words. Keep the line you want to trace, up to ${QT_MAX} words, and press Trace it.`);$('#qtBox').scrollIntoView({block:'center'});
+}
+const qtDir=()=>{const i=$('#qtIn');i.dir=!i.value||HEB.test(i.value)?'rtl':'ltr';if(!i.value)i.dir='auto'};
+/* leave the tracer: a new search or the home page takes over */
+function qtOff(){if(!QT.on)return;QT.on=false;QT.run++;QT.busy=false;document.body.classList.remove('tracing');$('#qtOut').hidden=true;$('#vtag').hidden=false}
+async function qtRun(text){
+ const all=qtWords(text=qtPlain(text).replace(/\s+/g,' ').trim());
+ if(all.length<3){qtOpen(true,true);qtMsg(all.length?'Paste at least three words. For one or two words, use the search box above.':'Paste a passage first.');return}
+ qtMsg('');qtOpen(false);
+ const back=S.q?{h:shareHash(),q:S.q}:QT.on?QT.back:null;if(S.q){goHome();$('#q').value=''}
+ const id=++QT.run,P=all.slice(0,QT_MAX),heb=P.filter(p=>HEB.test(p.n)).length*2>P.length;
+ Object.assign(QT,{on:true,text,P,heb,rows:[],back,busy:true,done:0,plan:[],fail:0,more:0,cut:all.length-P.length,lv:'all',corp:'',cent:null,shown:QT_PAGE,word:-1,at:today(),err:null});
+ $('#vtag').hidden=true;try{history.replaceState(null,'','#trace='+encodeURIComponent(text))}catch(e){}
+ track('trace-passage',{words:P.length});render();qtDraw();
+ requestAnimationFrame(()=>$('#qtOut').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+ qtWeigh(P,await cmFreq());if(id!==QT.run)return;
+ const plan=QT.plan=qtPlan(P),todo=plan.map(x=>[x,0]),found=new Map();qtDraw();
+ const take=d=>(d.hits&&d.hits.hits||[]).forEach(x=>{const r=parse({hits:{hits:[x]}}).rows[0],k=r.ref+'|'+r.ver;let f=found.get(k);if(!f)found.set(k,f={r,fr:new Set()});const hl=x.highlight||{};(hl.naive_lemmatizer||hl.exact||Object.values(hl)[0]||[]).forEach(t=>f.fr.add(qtPlain(t)))});
+ await Promise.all([0,1,2,3].map(async()=>{while(todo.length&&id===QT.run){const[x,start]=todo.shift();
+  try{const d=await api('/api/search-wrapper',qtBody(x,heb,start));if(id!==QT.run)return;take(d);
+   if(x.all&&!start){const n=swTotal(d);for(let s=500;s<Math.min(n,2000);s+=500)todo.push([x,s]);if(n>2000)QT.more=n}}
+  catch(e){QT.fail++;QT.err=e}
+  if(!start)QT.done++;if(id===QT.run)qtWait()}}));
+ if(id!==QT.run)return;
+ const best=new Map();let t=performance.now();
+ for(const f of found.values()){const j=qtJudge(P,[...f.fr]);
+  if(performance.now()-t>30){await new Promise(ok=>setTimeout(ok));if(id!==QT.run)return;t=performance.now()}
+  if(!j.ok)continue;const o=best.get(f.r.ref),v={ver:f.r.ver,lang:f.r.lang,fam:f.r.fam};
+  if(!o)best.set(f.r.ref,{...f.r,j,vers:[v]});else{o.vers.push(v);if(j.info>o.j.info)Object.assign(o,f.r,{j,date:f.r.date??o.date})}}
+ QT.rows=qtJoin(P,[...best.values()]);QT.rows.forEach(r=>{r.frag=r.j.parts.map(x=>qtMark(x,true)).join(' … ')});QT.busy=false;qtDraw();
+}
+/* an excerpt with the shared words marked and the changed ones underlined; bare gives <b> marks, as Sefaria's own excerpts have */
+function qtMark(x,bare){
+ const hit=new Set(x.pairs.map(p=>p[1])),a=x.pairs[0][1],z=x.pairs[x.pairs.length-1][1],W=x.W;let lo=Math.max(0,a-9),hi=Math.min(W.length-1,z+9),out='',at=lo?W[lo].i:0;if(bare){lo=0;hi=W.length-1;at=0}
+ const e=bare?t=>t:esc;if(lo)out='… ';
+ for(let k=lo;k<=hi;k++){const w=W[k];if(w.i<at)continue;out+=e(x.f.slice(at,w.i));const h=hit.has(k)||W[k+1]&&W[k+1].i===w.i&&hit.has(k+1);
+  out+=h?(bare?`<b>${w.t}</b>`:`<mark>${esc(w.t)}</mark>`):!bare&&k>a&&k<z?`<u>${esc(w.t)}</u>`:e(w.t);at=w.i+w.t.length}
+ return out+(hi<W.length-1?' …':e(x.f.slice(at)));
+}
+const qtPick=(skip)=>QT.rows.filter(r=>(skip==='lv'||QT.lv==='all'||r.j.lv===QT.lv)&&(skip==='corp'||!QT.corp||corpusOf(r)===QT.corp)&&(skip==='cent'||QT.cent===null||centKey(rowYear(r))===QT.cent));
+function qtList(){
+ const far=r=>{const y=rowYear(r);return y==null?1e9:y},R=qtPick();
+ return R.sort(QT.sort==='date'?(a,b)=>far(a)-far(b)||b.j.cov-a.j.cov:(a,b)=>b.j.cov-a.j.cov||far(a)-far(b));
+}
+function qtWait(){const n=QT.plan.length,b=$('#qtWait');if(!b)return;b.querySelector('i').style.width=(n?QT.done/n*100:0).toFixed(0)+'%';b.querySelector('span').textContent=n&&QT.done>=n?'Comparing the wording…':`Looking for its words in Sefaria’s library${n?`: ${QT.done} of ${n} searches done`:''}…`}
+/* what each word of the passage does in the passages that keep most of it: how many have it, and what stands there instead */
+function qtSteady(){
+ const R=QT.rows.filter(r=>r.j.lv!=='part');if(R.length<4)return null;
+ const w=QT.P.map((p,i)=>{let has=0;const alt=new Map();R.forEach(r=>{if(r.j.got.has(i)){has++;return}
+  for(const x of r.j.parts){const a=x.pairs.filter(q=>q[0]<i).pop(),b=x.pairs.find(q=>q[0]>i);if(!a||!b)continue;
+   if(a[0]!==i-1||b[0]!==i+1)return;const gap=x.W.slice(a[1]+1,b[1]);if(!gap.length||gap.length>2)return;const k=gap.map(w=>w.n).join(' '),o=alt.get(k)||{t:gap.map(w=>w.t).join(' '),n:0};o.n++;alt.set(k,o);return}});
+  return{has,alt:[...alt.values()].sort((a,b)=>b.n-a.n).slice(0,7)}});
+ return w.some(x=>x.has<R.length*.95)?{n:R.length,w}:null;
+}
+function qtDrawTime(){
+ const R=qtPick('cent'),by=new Map();let und=0;R.forEach(r=>{const k=centKey(rowYear(r));if(k==='u'){und++;return}const o=by.get(k)||[0,0];o[r.j.lv==='part'?1:0]++;by.set(k,o)});
+ const ks=[...by.keys()];if(!ks.length)return'<p class="muted small">None of these books has a date in Sefaria’s catalog.</p>';
+ const lo=Math.min(...ks),hi=Math.max(...ks),mx=Math.max(...[...by.values()].map(o=>o[0]+o[1]));let out='',pk=0;
+ for(let k=lo;k<=hi;k++){const o=by.get(k)||[0,0],n=o[0]+o[1],h=n?Math.max(4,n/mx*100):0,tip=`${centLabel(k)}: ${n.toLocaleString()} passage${n===1?'':'s'}${o[0]&&o[1]?`, ${o[0].toLocaleString()} with most of the wording`:''}`;
+  out+=`<button type="button" class="tc${n?'':' zero'}${QT.cent===k?' on':''}" data-qt="cent:${k}" aria-pressed="${QT.cent===k}" title="${esc(tip)}" aria-label="${esc(tip)}"${n?'':' tabindex="-1"'}><span style="height:${h.toFixed(1)}%"><i class="pt" style="flex:${o[1]}"></i><i style="flex:${o[0]}"></i></span>${n===mx&&!pk&&(pk=1)?`<b class="pkv" style="--h:${h.toFixed(1)}%">${n.toLocaleString()}</b>`:''}</button>`}
+ return`<div class="ctl">${out}</div><div class="tlax"><span>${esc(centShort(lo))}</span>${hi-lo>3?`<span>${esc(centShort(Math.round((lo+hi)/2)))}</span>`:''}<span>${esc(centShort(hi))}</span></div><div class="cmpkey"><span><i style="background:var(--ui)"></i>Most of the wording</span><span><i style="background:var(--typ)"></i>Part of it</span>${und?`<button type="button" class="und${QT.cent==='u'?' on':''}" data-qt="cent:u" aria-pressed="${QT.cent==='u'}">Undated: ${und.toLocaleString()}</button>`:''}</div>`;
+}
+function qtDrawWords(st){
+ const he=QT.heb?' dir="rtl" lang="he"':' dir="ltr"',i=QT.word,w=i>=0&&st.w[i],q=t=>`<bdi>“${esc(t)}”</bdi>`;
+ const say=w?`${q(QT.P[i].t)} is in ${w.has===st.n?'all':w.has.toLocaleString()+' of'} ${st.n.toLocaleString()} passages.${w.alt.length?` Written there instead: ${w.alt.map(a=>`${q(a.t)} (${a.n.toLocaleString()})`).join(', ')}.`:w.has<st.n?' The others leave it out or word that stretch differently.':''}`:`${tapW()} a word to see what stands in its place.`;
+ return`<div class="qtw"${he}>${QT.P.map((p,k)=>{const s=st.w[k].has/st.n;return`<button type="button" data-qt="word:${k}" aria-pressed="${k===i}" class="${s<.75?'lo':''}" title="In ${st.w[k].has.toLocaleString()} of ${st.n.toLocaleString()} passages"><bdi>${esc(p.t)}</bdi><i><u style="width:${(s*100).toFixed(0)}%"></u></i></button>`}).join('')}</div><p class="cminfo" aria-live="polite">${say}</p>`;
+}
+function qtDraw(){
+ const o=$('#qtOut');document.body.classList.toggle('tracing',QT.on);o.hidden=!QT.on;if(!QT.on)return;
+ const dir=dirOf(QT.text),P=QT.P,shown=QT.cut?QT.text.slice(0,P[P.length-1].i+P[P.length-1].t.length)+' …':QT.text;
+ let h=`<div class="sech"><h2 id="qtH" tabindex="-1">Where this passage appears</h2><div class="tools"><button type="button" class="btn" data-qt="edit">Change the passage</button>${QT.back?`<button type="button" class="btn" data-qt="back">Back to <bdi>“${esc(QT.back.q.length>24?QT.back.q.slice(0,24)+'…':QT.back.q)}”</bdi></button>`:''}</div></div><blockquote class="qtq" dir="${dir}">${esc(shown)}</blockquote>${QT.cut?`<p class="muted small">Only the first ${QT_MAX} words were traced.</p>`:''}`;
+ if(QT.busy){o.innerHTML=h+'<div id="qtWait" role="status"><span></span><div class="qtbar"><i></i></div></div>';qtWait();return}
+ const R=QT.rows,n=R.length,retry='<button type="button" class="btn" data-qt="again">Try again</button>';
+ if(!n){o.innerHTML=h+(QT.fail?`<p class="empty err">${esc(netErr(QT.err))} ${retry}</p>`:`<p class="empty">No passage in Sefaria’s library shares enough of this wording. Try a shorter, more distinctive line${QT.heb?'':', or its Hebrew or Aramaic wording, since translations differ from one another'}.</p>`);return}
+ const cnt={same:0,close:0,part:0};R.forEach(r=>cnt[r.j.lv]++);
+ const near=R.filter(r=>r.j.lv!=='part'),dated=(near.length?near:R).filter(r=>rowYear(r)!=null).sort((a,b)=>rowYear(a)-rowYear(b)||b.j.cov-a.j.cov),first=dated[0];
+ h+=`<p class="qtsum"><b>Found in ${n.toLocaleString()} passage${n===1?'':'s'}</b>${cnt.part&&near.length?`, ${near.length.toLocaleString()} with most of the wording`:''}.${first?` The earliest by Sefaria’s dates is <button type="button" class="linkbtn" data-qt="first">${esc(first.ref)}</button> (${esc(yLabel(rowYear(first)))}).`:''}</p>`;QT.first=first;
+ if(QT.fail)h+=`<p class="qtnote">${QT.fail} of ${QT.plan.length} searches didn’t finish, so some passages may be missing. ${retry}</p>`;
+ if(QT.more)h+=`<p class="qtnote">This wording is very common: Sefaria has it in ${QT.more>=MAXR?'more than 10,000':QT.more.toLocaleString()} editions of passages, and this list was made from the 2,000 it ranks highest. A longer quotation narrows it down.</p>`;
+ const top=[...R].sort((a,b)=>b.j.cov-a.j.cov)[0];if(!QT.heb&&near.length)h+=`<p class="qtnote">Translations differ from one another, so the original wording finds far more. <button type="button" class="linkbtn" data-qt="orig">Trace the Hebrew or Aramaic of ${esc(top.ref)}</button></p>`;QT.top=top;
+ const st=qtSteady();
+ h+=`<div class="qtg${st?'':' one'}"><div class="chart"><h3>When it appears</h3><p class="cnote">Each bar is a century, by the date of the book. ${tapW()} one to see only its passages.</p>${qtDrawTime()}</div>${st?`<div class="chart"><h3>How steady the wording is</h3><p class="cnote">From the ${st.n.toLocaleString()} passages with most of the wording. A full bar means every one of them has the word; words in red are often changed or left out.</p>${qtDrawWords(st)}</div>`:''}</div>`;
+ const L=qtPick('lv'),ln=k=>L.filter(r=>k==='all'||r.j.lv===k).length,cs=new Map();qtPick('corp').forEach(r=>cs.set(corpusOf(r),(cs.get(corpusOf(r))||0)+1));if(QT.corp&&!cs.has(QT.corp))cs.set(QT.corp,0);
+ const rows=QT.list=qtList();
+ h+=`<div class="qtctl"><span class="seg2 sm" role="group" aria-label="How close the wording is">${['all','same','close','part'].map(k=>`<button type="button" data-qt="lv:${k}" aria-pressed="${QT.lv===k}">${k==='all'?'All':QT_LV[k]} <small>${ln(k).toLocaleString()}</small></button>`).join('')}</span>
+ <select id="qtCorp" aria-label="Narrow to a corpus"><option value="">Every corpus</option>${[...cs].sort((a,b)=>b[1]-a[1]).map(([c,k])=>`<option value="${esc(c)}"${QT.corp===c?' selected':''}>${esc(c)} (${k.toLocaleString()})</option>`).join('')}</select>
+ <select id="qtSort" aria-label="Order"><option value="date">Oldest first</option><option value="cov"${QT.sort==='cov'?' selected':''}>Closest wording first</option></select>
+ ${QT.cent!==null?`<button type="button" class="btn" data-qt="cent:${QT.cent}">${QT.cent==='u'?'Undated':esc(centLabel(QT.cent))} ×</button>`:''}
+ <details class="exp"><summary class="btn">Export ▾</summary><div class="menu"><button type="button" data-qt="csv">These passages as CSV<small>${rows.length.toLocaleString()} passage${rows.length===1?'':'s'}, as filtered</small></button><button type="button" data-qt="note">Copy a method note<small>What was searched and how, ready to cite</small></button></div></details></div>
+ <p class="cmpkey qtkey"><span><mark>Marked</mark> words are shared with your passage.</span><span><u>Underlined</u> words are different or added.</span></p>
+ <ol class="qtl">${rows.slice(0,QT.shown).map(qtCard).join('')||'<li class="empty">No passages match these filters.</li>'}</ol>${rows.length>QT.shown?`<button type="button" class="btn" data-qt="more">Show ${Math.min(QT_PAGE,rows.length-QT.shown)} more of ${(rows.length-QT.shown).toLocaleString()}</button>`:''}`;
+ o.innerHTML=h;
+}
+function qtCard(r,i){
+ const p=r.path.split('/');p.pop();const gone=QT.P.filter((_,k)=>!r.j.got.has(k)).map(x=>x.t),d=dirOf(r.frag);
+ return`<li><button type="button" class="qto" data-qt="open:${i}"><span class="qti"><span class="ref">${esc(r.ref)}</span><span class="heref" dir="rtl">${esc(r.he)}</span><span class="path">${esc(yLabel(rowYear(r)))} · ${esc(p.join(' › '))}${famTag(r)}</span><span class="qtlv ${r.j.lv}">${QT_LV[r.j.lv]}</span><span class="frag" dir="${d}">${r.j.parts.map(x=>qtMark(x)).join(' ')}</span>${gone.length&&r.j.lv==='close'?`<span class="qtgone">Not here: <bdi dir="${d}">${esc(gone.slice(0,12).join(' · '))}${gone.length>12?' …':''}</bdi></span>`:''}</span></button></li>`;
+}
+function qtNote(){
+ const c={same:0,close:0,part:0};QT.rows.forEach(r=>c[r.j.lv]++);
+ return`Parallels were located with Mareh Makom (${location.origin+location.pathname}), which queries the Sefaria library through its public API, on ${QT.at}. The passage traced was: “${QT.P.map(p=>p.t).join(' ')}”. ${QT.plan.length} overlapping searches of its words were sent${QT.fail?` (${QT.fail} did not finish)`:''}, and each passage they returned was compared with it word by word${QT.heb?', ignoring vowels, prefixes and fuller or shorter spelling':''}. ${QT.rows.length.toLocaleString()} passages share enough of the wording to be listed: ${c.same.toLocaleString()} with the same wording, ${c.close.toLocaleString()} with small changes and ${c.part.toLocaleString()} with part of it. The matching is automatic: it can miss a loose paraphrase, and a shared phrase does not by itself show that one text quotes another. Dates are Sefaria’s dates for each book. Link: ${location.href}`;
+}
+$('#qtBtn').addEventListener('click',()=>{const on=$('#qtBox').hidden;qtMsg('');qtOpen(on,true)});
+$('#qtIn').addEventListener('input',()=>{qtDir();qtMsg('')});
+$('#qtIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();qtRun(e.target.value)}else if(e.key==='Escape'){qtOpen(false);$('#qtBtn').focus()}});
+$('#qtGo').addEventListener('click',()=>qtRun($('#qtIn').value));
+$('#qtEx').addEventListener('click',e=>{const b=e.target.closest('[data-qtx]');if(b)qtFrom(b.dataset.qtx)});
+$('#qtHint').addEventListener('click',e=>{if(e.target.closest('button'))qtFrom(QP().terms.join(' '))});
+{/* the viewer's button traces the words selected in the passage, or all of it, in the original when there is one */
+ let sel='';$('#vTrace').addEventListener('pointerdown',()=>{const s=getSelection();sel=s&&s.rangeCount&&$('#vbody').contains(s.getRangeAt(0).commonAncestorContainer)?String(s):''});
+ $('#vTrace').addEventListener('click',()=>{const t=sel;sel='';if(qtWords(t).length>2){qtFrom(t);return}const T=qtOrig(S.cur&&S.cur.d);if(T)qtFrom(T)})}
+function qtOrig(d){const vs=((d&&d.versions)||[]).filter(v=>flat(v.text)),v=vs.find(v=>(v.languageFamilyName||v.language)==='hebrew')||vs.find(v=>v.language==='he')||vs[0];return v?flat(v.text):''}
+$('#qtOut').addEventListener('change',e=>{if(e.target.id==='qtCorp')QT.corp=e.target.value;else if(e.target.id==='qtSort')QT.sort=e.target.value;else return;const id=e.target.id;QT.shown=QT_PAGE;qtDraw();$('#'+id).focus()});
+$('#qtOut').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-qt]');if(!b)return;const k=b.dataset.qt,[a,v]=k.split(':');
+ if(a==='open'){openRef(QT.list[+v]);return}
+ if(a==='first'){openRef(QT.first);return}
+ if(a==='edit'){$('#qtIn').value=QT.text;qtDir();qtMsg('');qtOpen(true,true);$('#qtBox').scrollIntoView({block:'center'});return}
+ if(a==='again'){qtRun(QT.text);return}
+ if(a==='back'){const q=applyHash(QT.back.h.slice(1));setMode(S.mode);syncOpts();chips();$('#q').value=q;$('#q').dir=dirOf(q);search(0,true);return}
+ if(a==='orig'){b.disabled=true;b.textContent='Loading…';const id=QT.run;try{const d=await api('/api/v3/texts/'+encodeURIComponent(QT.top.ref)+'?version=primary&return_format=text_only');if(id===QT.run)qtFrom(qtOrig(d))}catch(x){if(id===QT.run){b.disabled=false;b.textContent=netErr(x)}}return}
+ if(a==='csv'){const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';track('export',{what:'trace-csv'});
+  download('mareh-makom-trace.csv','\ufeff'+[['Ref','Hebrew ref','Category path','Composed (year)','Closeness','Share of the wording (rarer words count more)','Words not here','Versions','Text','Link'],...qtList().map(r=>[r.ref,r.he,r.path,rowYear(r)??'',QT_LV[r.j.lv],Math.round(r.j.cov*100)+'%',QT.P.filter((_,i)=>!r.j.got.has(i)).map(x=>x.t).join(' '),r.vers.map(x=>x.ver).join('; '),plain(r.frag),sUrl(r.ref)])].map(r=>r.map(q).join(',')).join('\n'),'text/csv');b.closest('details').open=false;return}
+ if(a==='note'){$('#methodText').value=qtNote();b.closest('details').open=false;$('#methodDlg').showModal();return}
+ if(a==='lv'){QT.lv=v;QT.shown=QT_PAGE}else if(a==='cent'){const c=v==='u'?'u':+v;QT.cent=QT.cent===c?null:c;QT.shown=QT_PAGE}else if(a==='word')QT.word=QT.word===+v?-1:+v;else if(a==='more')QT.shown+=QT_PAGE;
+ qtDraw();const f=$('#qtOut').querySelector(`[data-qt="${k}"]`);if(f)f.focus({preventScroll:true});
+});
 /* home page map: a small version of Citations across time, drawn from data/home-map.json, a saved real search, so it asks Sefaria for nothing. Its space is kept from the start, so the search box doesn't jump; if the file can't load, the page is simply without it. It stays above the headline after a search. */
 const HMQ='מראה מקום',HM={d:null,G:null,pos:[],on:null,pin:null};
 const hmHe=t=>HEB.test(t)?`<bdi lang="he" dir="rtl">${esc(t)}</bdi>`:esc(t);
@@ -4722,7 +4995,7 @@ function hmDraw(){const d=HM.d,box=$('#hmBox');if(!d||!box.clientWidth)return;co
  /* the same as tapping an example: its saved copy loads as the pointer comes near, and it opens on Patterns */
  const get=()=>exPack(HMQ);box.addEventListener('pointerover',get,{once:true});box.addEventListener('focusin',get,{once:true});
  $('#hmGo').addEventListener('click',()=>{track('home-map',{go:1});exGo(HMQ)})}
-render();if(start)search(0,true);
+render();if(start)search(0,true);else if(location.hash.startsWith('#trace=')){let t='';try{t=decodeURIComponent(location.hash.slice(7))}catch(e){}if(t.trim())qtFrom(t)}
 }
 </script>
 </body>
