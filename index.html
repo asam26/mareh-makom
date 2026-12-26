@@ -655,6 +655,12 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 .cardh h3{margin:0}
 .cnote{font-size:14px;color:var(--ink);margin:0 0 6px;line-height:1.45;max-width:78ch}
 .cmore{font-size:13px;color:var(--mute);margin:-2px 0 6px;line-height:1.45}.cmore summary{cursor:pointer;color:var(--ui);width:max-content;padding:4px 0}.cmore p{margin:0 0 4px;max-width:85ch}.cnote:empty+.cmore,#tlMsg:empty+.cmore{display:none}
+.trr{display:grid;grid-template-columns:190px minmax(0,1fr);gap:2px 14px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}.trr:first-child{border-top:0}.trr>b{font-weight:600;line-height:1.3}.trr>b small{display:block;font-weight:400;font-size:12.5px;color:var(--mute)}
+.trbar{display:flex;gap:2px;height:16px;border-radius:4px;overflow:hidden;background:var(--line);align-self:center}.trbar i{display:block;min-width:2px;height:100%}
+.trw{grid-column:2;display:flex;flex-wrap:wrap;gap:0 14px}.trw button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--ink);padding:4px 0;min-height:32px;font-size:14px;text-align:start}.trw button:hover span,.trw button[aria-pressed=true] span{text-decoration:underline;text-underline-offset:3px}.trw button[aria-pressed=true]{font-weight:700}.trw em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}.trw .trd{width:10px;height:10px;border-radius:3px;flex:none}.trw>span{color:var(--mute);font-size:13px;align-self:center}
+.trv{display:grid;grid-template-columns:190px minmax(0,1fr);gap:2px 14px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5}.trv:first-child{border-top:0}.trv .rdv{justify-self:start;text-align:start}.trv span{color:var(--mute)}.trv span b{color:var(--ink);font-weight:600}.trv p{margin:0;display:flex;flex-wrap:wrap;gap:0 16px}
+#trPick{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:2px 0 8px;font-size:13px;color:var(--mute)}#trPick:empty{display:none}#trPick button{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:34px;padding:3px 11px;font-size:14px}#trPick button[aria-pressed=true]{background:var(--band);color:#fff}#trPick bdi{font-family:"Frank Ruhl Libre",serif;font-size:17px}
+@media(max-width:599px){.trr,.trv{grid-template-columns:minmax(0,1fr)}.trr>b small{display:inline;margin-inline-start:6px}.trw{grid-column:1}.trw button{min-height:40px}}
 .cnote:empty{display:none}
 /* chart notes: a thin gold line at the side and softer text; the line runs on beside About this chart */
 .cnote,#tlMsg,.cmore{border-inline-start:2px solid var(--ochre);padding-inline-start:10px;color:var(--mute)}
@@ -908,6 +914,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="pgrid">
     <div class="chart" id="phraseCard"><div class="cardh"><h3>Common phrases</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-pv="list">List</button><button type="button" data-pv="cloud">Cloud</button><button type="button" data-pv="3d">3D</button></span></div><p class="cnote" id="phraseNote"></p><div id="phrases"></div></div>
     <div class="chart" id="nearCard"><div class="cardh"><h3>Words nearby</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-nv="list">List</button><button type="button" data-nv="cloud">Cloud</button><button type="button" data-nv="3d">3D</button></span></div><p class="cnote">Words within five of your word or phrase, most frequent first. Click one to search for both.</p><div class="subseg rankseg" hidden><span>Rank by</span><span class="seg2 sm" role="group" aria-label="Rank by"><button type="button" data-rk="x">Compared with usual</button><button type="button" data-rk="n">Most frequent</button></span></div><div id="near"></div></div>
+    <div class="chart wide" id="trCard" hidden><div class="cardh"><h3>How translators render it</h3><span class="seg2 sm" id="trSeg" role="group" aria-label="Which texts"><button type="button" data-trc="b">Bible</button><button type="button" data-trc="m">Mishnah</button></span></div><p class="cnote" id="trNote"></p><details class="cmore" hidden><summary>About this chart</summary><p></p></details><div id="trPick"></div><div id="tr"></div><div id="trList" aria-live="polite"></div></div>
     <div class="chart wide" id="clusterCard"><div class="cardh"><h3>Groups of similar passages</h3><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-cv="2d">Flat</button><button type="button" data-cv="3d">3D</button></span><span class="seg2 sm" role="group" aria-label="Color by"><button type="button" data-cc="corpus">By corpus</button><button type="button" data-cc="era">By era</button></span><button type="button" class="lensT" data-lens aria-pressed="true" title="Spread out the dots under the pointer">Magnifier</button></div><p class="cnote" id="clNote"></p><div class="zbar" id="clZ" aria-live="polite"></div><div id="clusters"></div><div class="legend" id="clLegend"></div></div>
     <div class="chart" id="formsCard" hidden><div class="cardh"><h3>Word forms matched</h3></div><p class="cnote">The forms of your word or phrase that the search found, and each one’s share of the total.</p><div id="forms"></div></div>
     <div class="chart" id="themeCard"><div class="cardh"><h3>Themes Sefaria has tagged</h3></div><p class="cnote" id="themeNote"></p><div class="subseg rankseg" hidden><span>Rank by</span><span class="seg2 sm" role="group" aria-label="Rank by"><button type="button" data-rk="x">Compared with usual</button><button type="button" data-rk="n">Most frequent</button></span></div><div id="themes"></div></div>
@@ -1150,6 +1157,8 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <h3>Compared with other words</h3>
   <p>For Hebrew and English, some cards say how a word compares with others. <b>More common than</b> uses words picked at random from those in at least 20 passages, each searched the same way as yours. The <b>corpus, century and connections</b> comparisons use words about as common as yours, because common words spread out and connect more just by turning up more. The other words are counted the same way as yours, with either setting of the Count switch. These comparisons are left out when a search is narrowed or combines words, since they wouldn’t be fair.</p>
   <p><b>Words nearby</b> and <b>themes</b> can be ranked by their usual rate in the whole library: 20× means a word or topic turns up 20 times more often here than usual.</p>
+  <h3>How translators render a word</h3>
+  <p>For a single Hebrew word, this card lines up the English translations of the Bible and the Mishnah on Sefaria. Software matched each Hebrew word to its English ahead of time, so read the percentages as close, not exact, and open a passage before you rely on it. The Hebrew word forms for the Bible come from the <a href="https://github.com/openscriptures/morphhb" target="_blank" rel="noopener">Open Scriptures Hebrew Bible</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>
   <h3>Dates and places belong to books</h3>
   <p>A passage is dated by its book’s date of composition in Sefaria’s catalog, not by the passage itself. A commentary gets its own author’s date, not the date of the text it explains. Books with no date show as Undated and drop out when you pick a century. Books with no place drop out of the map.</p>
   <h3>The numbers can change</h3>
@@ -1537,7 +1546,7 @@ async function search(page=0,fromInput=false){
  if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
  if(page===0){trSearch();loadSB();if(fromInput){FB.n++;store.set('fbN',FB.n)}}
  S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
- if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();nextViews();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.par=null;U.parSel=-1;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.clusters=null;U.heat=null;U.err={}}}
+ if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();nextViews();loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.par=null;U.parSel=-1;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.tr=null;U.clusters=null;U.heat=null;U.err={}}}
  try{history.replaceState(null,'',shareHash())}catch(e){}
  busy(page===0);$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
  try{
@@ -1828,10 +1837,10 @@ function methodNote(){
 }
 /* ---------- viewer ---------- */
 const flat=t=>Array.isArray(t)?t.flat(Infinity).filter(x=>x!=null&&x!=='').join(' '):String(t||'');
-function markSet(r){const s=new Set();String(r.frag||'').replace(/<b>(.*?)<\/b>/g,(m,w)=>{w.split(/\s+/).forEach(x=>{const n=norm(x);if(n)s.add(n)});return m});QP().terms.join(' ').split(/\s+/).forEach(x=>{const n=norm(x);if(n)s.add(n)});return s}
+function markSet(r){const s=new Set();String(r.frag||'').replace(/<b>(.*?)<\/b>/g,(m,w)=>{w.split(/\s+/).forEach(x=>{const n=norm(x);if(n)s.add(n)});return m});QP().terms.join(' ').split(/\s+/).forEach(x=>{const n=norm(x);if(n)s.add(n)});(r.marks||[]).forEach(x=>{const n=norm(x);if(n)s.add(n)});return s}
 function markText(t,set){return String(t).replace(/<[^>]*>/g,'').split(/(\s+)/).map(tok=>{const n=norm(tok);const hit=n&&(set.has(n)||(HEB.test(n)&&n.length>2&&(set.has(n.slice(1))||set.has(n.slice(2)))));return hit?'<mark>'+esc(tok)+'</mark>':esc(tok)}).join('')}
 function verQuery(r){
- const q=['version=primary','version=translation'];
+ const q=['version=primary',r&&r.allEn?'version=english%7Call':'version=translation'];
  if(r&&r.ver){const fam=r.fam||(r.lang==='he'?'hebrew':'english');q.push('version='+encodeURIComponent(fam+'|'+r.ver))}
  return q.join('&');
 }
@@ -1983,7 +1992,7 @@ const tapW=()=>FINE.matches?'Click':'Tap';
 const commS=t=>t.replace(/ Commentary$/,' comm.');
 const uw=id=>Math.max(280,Math.round($(id).clientWidth||600));
 /* loading state: what is loading and about how long it will take, from the requests each step makes and how fast Sefaria has been answering */
-const BOXSTEP={'#par':'par','#read':'read','#stream':'groups','#first':'groups','#books':'books','#map':'books','#phrases':'sample','#near':'sample','#forms':'sample','#themes':'themes','#taught':'taught','#ask':'ask','#clusters':'clusters','#heat':'heat','#gem':'gem','#sb':'sb'};
+const BOXSTEP={'#par':'par','#read':'read','#tr':'tr','#stream':'groups','#first':'groups','#books':'books','#map':'books','#phrases':'sample','#near':'sample','#forms':'sample','#themes':'themes','#taught':'taught','#ask':'ask','#clusters':'clusters','#heat':'heat','#gem':'gem','#sb':'sb'};
 function stepSecs(k,seen=new Set()){
  if(seen.has(k))return 0;seen.add(k);const a=LAT.v,R=n=>Math.ceil(n)*a,dep=x=>stepSecs(x,seen);
  const done={sample:!!U.an,taught:!!U.taught}; const D=x=>done[x]?0:dep(x);
@@ -1999,6 +2008,7 @@ function stepSecs(k,seen=new Set()){
   case'sb':return R(1);
   case'ask':return 3;
   case'read':return 4;
+  case'tr':return 1;
   default:return R(1);
  }
 }
@@ -2390,7 +2400,7 @@ function syncTg(){document.querySelectorAll('[data-tg]').forEach(b=>b.setAttribu
 function renderUse(){
  const box=$('#useBox');const on=!!(S.vis&&S.q&&S.total&&!S.err);box.hidden=!on;if(!on)return;
  soDraw();syncTg();document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===U.st));document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));
- drawStream();drawFirst();drawBooks();drawMap();drawSets();drawPar();drawWords();drawGem();drawThemes();drawTaught();drawAsk();drawRead();drawIlan();drawClusters();drawHeat();
+ drawStream();drawFirst();drawBooks();drawMap();drawSets();drawPar();drawWords();drawGem();drawThemes();drawTaught();drawAsk();drawRead();drawTr();drawIlan();drawClusters();drawHeat();
  document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===(U.cc||'corpus')));
  drawFR();queueHid();
 }
@@ -2635,6 +2645,58 @@ function drawAsk(){
   (HEB.test(S.q)?'Most people on Mi Yodeya write in English, so a Hebrew word is also looked up by its sound in English letters, worked out from Sefaria’s dictionaries, and by its English name. A translation is used only when the word itself finds fewer than seven questions. ':'')+'Up to 21 questions are listed. Closed questions and Purim jokes are left out. '+(exLive()&&EX.on.ask?`This saved example lists the questions as they were on ${new Date(EX.on.ask.at+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.`:'Answers are kept in this browser for a week.'));
  $(box).innerHTML=cap('ask',A.rows.map(x=>`<div class="askq"><a href="${esc(x.u)}" target="_blank" rel="noopener" dir="auto">${esc(x.t)}</a><small>Asked by ${x.bu?`<a href="${esc(x.bu)}" target="_blank" rel="noopener"><bdi>${esc(x.by)}</bdi></a>`:`<bdi>${esc(x.by)}</bdi>`}, ${x.y} · ${x.a?x.a+(x.a===1?' answer':' answers'):'no answers yet'} · ${x.s.toLocaleString()} ${Math.abs(x.s)===1?'vote':'votes'}</small></div>`));
 }
+/* ---------- how translators render a word ----------
+   Ready-made files in data/renderings/: for each Hebrew word of the Bible and the Mishnah, the English word each translation on Sefaria uses at every place it appears.
+   Matched by software beforehand (see README), so nothing is asked of Sefaria until a passage is opened. */
+const RND_V={jps17:['JPS 1917',''],jps85:['JPS 1985',''],jps23:['JPS gender-sensitive','2023'],koren:['Koren Jerusalem Bible',''],metsudah:['Metsudah','Torah and some other books'],silver:['Silverstein','follows Rashi; Torah and Writings'],cjps:['The Contemporary Torah','JPS 2006'],
+ kulp:['Mishnah Yomit','Joshua Kulp'],davidson:['William Davidson Edition','Steinsaltz'],commun:['Sefaria community','volunteers'],silverm:['Silverstein','follows Bartenura'],eight:['Eighteen Treatises','public domain'],open:['Open Mishnah','volunteers']};
+const RND={f:{},q:'',i:0,c:'',sel:null},RND_AB='אבגדהוזחטיכלמנסעפצקרשת',RND_N={b:'Bible',m:'Mishnah'};
+function trWord(){if(!S.vis||!S.q||S.err||!S.total||QP().kind!=='plain')return'';const w=String(QP().text||S.q).trim().replace(/[\u0591-\u05c7]/g,'');return/^[א-ת]{2,}$/.test(w)?w:''}
+const trGet=u=>RND.f[u]||(RND.f[u]=fetch('data/renderings/'+u).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(e=>{delete RND.f[u];throw e}));
+const trBare=h=>h.replace(/[^א-ת]/g,'');
+/* the words a spelling can be, likeliest first: how often it is spelled so, with a head start for the word's own dictionary spelling. Full and short spellings (רימון, רמון) meet when the exact one isn't there */
+async function loadTr(live){
+ const w=trWord();if(!w)return{w,c:[]};
+ const[F,M]=await Promise.all([trGet(`f/${RND_AB.indexOf(w[0])}.json`),trGet('meta.json')]);if(!live())return null;
+ let hit=F[w];if(!hit&&w.length>3){const s=x=>x[0]+x.slice(1,-1).replace(/[וי]/g,'')+x.slice(-1),k=s(w);hit=Object.keys(F).filter(x=>x.length>2&&s(x)===k).map(x=>F[x]).sort((a,b)=>b[0][2]-a[0][2])[0]}
+ if(!hit)return{w,c:[]};
+ const c=await Promise.all(hit.map(async([a,b,n])=>{const e=(await trGet(`w/${a}.json`))[b];return{e,n,s:n*(trBare(e.h)===w?20:1)}}));
+ c.sort((a,b)=>b.s-a.s);return{w,books:M.books,c:c.filter((x,i)=>!i||x.n>=3&&x.s>=c[0].s*.02).slice(0,4)}}
+function trCur(){const T=U.tr;if(!T||!T.c.length)return null;if(RND.q!==T.w){RND.q=T.w;RND.i=0;RND.c='';RND.sel=null}
+ const e=T.c[Math.min(RND.i,T.c.length-1)].e;let c=RND.c;if(!e[c])c=!e.m||e.b&&e.b.n>=Math.min(20,e.m.n/4)?'b':'m';const D=e[c];
+ if(!D.pos){let p=0;D.pos=D.at.map(x=>p+=x)}
+ if(!D.rows){D.rows=Object.keys(D.v).map(v=>{const m=new Map();let n=0,no=0;D.v[v].forEach(x=>{if(x<0)return;n++;if(!x){no++;return}m.set(x,(m.get(x)||0)+1)});return{v,n,no,m:[...m].sort((a,b)=>b[1]-a[1]||a[0]-b[0])}}).filter(r=>r.n);
+  /* colors go to the words the translations favor, each translation weighing the same */
+  const t=new Map();D.rows.forEach(r=>r.m.forEach(([x,k])=>t.set(x,(t.get(x)||0)+k/r.n)));D.col=new Map([...t].sort((a,b)=>b[1]-a[1]).slice(0,7).map(([x],i)=>[x,i]))}
+ return{e,c,D}}
+const trRef=(D,i)=>{const p=D.pos[i];return U.tr.books[Math.floor(p/1e6)]+' '+Math.floor(p%1e6/1000)+':'+p%1000};
+const RND_G='color-mix(in srgb,var(--mute) 45%,var(--card))',trHue=(D,x)=>D.col.has(x)?`var(--k${D.col.get(x)})`:RND_G;
+function drawTr(){
+ const card=$('#trCard'),box='#tr',T=U.tr;card.hidden=!trWord()||!!(T&&!T.c.length);say('#trNote','');$('#trPick').innerHTML='';$('#trList').innerHTML='';$('#trSeg').hidden=true;queueHid();if(card.hidden)return;
+ if(U.err.tr){$(box).innerHTML=uErr('tr');return}
+ if(!T){load(box,'Loading the translations…');return}
+ const{e,c,D}=trCur(),W=D.w,pc=(k,n)=>{const p=k/n*100;return p<1?'under 1%':Math.round(p)+'%'};
+ $('#trSeg').hidden=!(e.b&&e.m);document.querySelectorAll('[data-trc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trc===c)));
+ if(T.c.length>1)$('#trPick').innerHTML=`<span>“<bdi lang="he">${esc(T.w)}</bdi>” can be:</span>`+T.c.map((x,i)=>{const d=x.e.b||x.e.m;return`<button type="button" data-tri="${i}" aria-pressed="${x.e===e}"><bdi lang="he">${esc(x.e.h)}</bdi> ${esc(d.w[0]||'')}</button>`}).join('');
+ say('#trNote',`The English words that ${D.rows.length===1?'the one translation':`${D.rows.length} translations`} on Sefaria use for ${'\u2068'+e.h+'\u2069'}, which is in the ${RND_N[c]} ${D.n===1?'once':D.n.toLocaleString()+' times'}. Longer bars mean the word is used more. ${tapW()} a word to see where.`,
+  `Software matched each Hebrew word to its English, so some matches are wrong: in a spot check of 80, about 9 in 10 were right. Every form of the word counts, with prefixes and endings, in the whole ${RND_N[c]}, even if your search is narrowed. Percentages are of the places each translation covers, and not every one covers every book. “No single word” means it was reworded, left out, or not matched.`+(c==='b'?' Hebrew word forms come from the Open Scriptures Hebrew Bible (CC BY 4.0).':' Mishnah words were grouped by spelling, so close look-alikes can be mixed together.'));
+ $(box).innerHTML=D.rows.map(r=>{const[n,y]=RND_V[r.v],col=r.m.filter(([x])=>D.col.has(x)),top=r.m.slice(0,4),rest=r.m.length-top.length,o=r.n-r.no-col.reduce((a,x)=>a+x[1],0),bar=(k,bg,t)=>`<i style="width:${(k/r.n*100).toFixed(2)}%;background:${bg}" title="${esc(t)}: ${k.toLocaleString()} of ${r.n.toLocaleString()}"></i>`;
+  return`<div class="trr"><b>${esc(n)}${y?`<small>${esc(y)}</small>`:''}</b><div class="trbar" aria-hidden="true">${col.map(([x,k])=>bar(k,trHue(D,x),W[x-1])).join('')}${o?bar(o,RND_G,'Other words'):''}</div><div class="trw">${top.map(([x,k])=>`<button type="button" data-trw="${r.v}|${x}" aria-pressed="${!!RND.sel&&RND.sel.v===r.v&&RND.sel.x===x}"><i class="trd" style="background:${trHue(D,x)}"></i><span>${esc(W[x-1])}</span><em>${pc(k,r.n)}</em></button>`).join('')}${rest>0?`<span>${rest.toLocaleString()} other${rest===1?'':'s'}</span>`:''}${r.no/r.n>=.01?`<span>no single word ${pc(r.no,r.n)}</span>`:''}</div></div>`}).join('');
+ drawTrList()}
+/* under the bars: the places a chosen word is used or, to start with, places where the translators differ most */
+function trRows(){const{D}=trCur(),vs=Object.keys(D.v);let ix;
+ if(RND.sel)ix=D.v[RND.sel.v].map((x,i)=>x===RND.sel.x?i:-1).filter(i=>i>=0);
+ else{const seen=new Set();ix=D.pos.map((p,i)=>{const a=vs.map(v=>D.v[v][i]).filter(x=>x>0),s=new Set(a);return{i,k:[...s].sort().join(),d:s.size,n:a.length}}).filter(x=>x.d>1).sort((a,b)=>b.d-a.d||b.n-a.n||a.i-b.i).filter(x=>!seen.has(x.k)&&seen.add(x.k)).slice(0,21).map(x=>x.i)}
+ return ix.map(i=>({ref:trRef(D,i),w:vs.filter(v=>D.v[v][i]>=0).map(v=>[v,D.v[v][i]?D.w[D.v[v][i]-1]:''])}))}
+function drawTrList(){const{D}=trCur(),R=trRows(),el=$('#trList'),s=RND.sel;U.trL=R;if(!R.length){el.innerHTML='';return}
+ el.innerHTML=`<h4 class="uh">${s?`${esc(RND_V[s.v][0])} has “${esc(D.w[s.x-1])}” in ${R.length===1?'one place':R.length.toLocaleString()+' places'}`:'Where the translators differ most'}</h4>${s?'<p class="small"><button type="button" class="nclear" data-trw="">Back to where they differ most</button></p>':''}`+cap('tr'+(s?s.v+s.x:''),R.slice(0,200).map((r,j)=>`<div class="trv"><button type="button" class="rdv" data-trr="${j}">${esc(r.ref)}</button><p>${r.w.map(([v,w])=>`<span>${esc(RND_V[v][0])} ${w?`<b>${esc(w)}</b>`:'<i>no single word</i>'}</span>`).join('')}</p></div>`))+(R.length>200?'<p class="muted small">The first 200 are listed. Export has them all.</p>':'')}
+document.addEventListener('click',e=>{
+ const r=e.target.closest('[data-trr]');if(r){const x=(U.trL||[])[+r.dataset.trr];if(!x)return;const bk=x.ref.replace(/ \d+:\d+$/,''),b=(S.hb||S.buckets||[]).find(b=>b.key.endsWith('/'+bk));
+  openRef({ref:x.ref,he:'',path:b?b.key:trCur().c==='b'?'Tanakh':'Mishnah',lang:'he',frag:'',allEn:true,marks:x.w.flatMap(([,w])=>w.split(/[\s-]+/)).filter(w=>w.length>2&&!/^(the|and|not|out|off)$/.test(w))});return}
+ const w=e.target.closest('[data-trw]');if(w){const[v,x]=w.dataset.trw.split('|');RND.sel=v&&!(RND.sel&&RND.sel.v===v&&RND.sel.x===+x)?{v,x:+x}:null;document.querySelectorAll('#tr [data-trw]').forEach(b=>b.setAttribute('aria-pressed',String(!!RND.sel&&b.dataset.trw===RND.sel.v+'|'+RND.sel.x)));drawTrList();return}
+ const c=e.target.closest('[data-trc]');if(c){RND.c=c.dataset.trc;RND.sel=null;drawTr();return}
+ const i=e.target.closest('[data-tri]');if(i){RND.i=+i.dataset.tri;RND.c='';RND.sel=null;drawTr();const b=document.querySelector(`[data-tri="${RND.i}"]`);if(b)b.focus()}});
+function trCsv(){const K=trCur();if(!K)return null;const{D}=K,vs=Object.keys(D.v);return[['Passage',...vs.map(v=>RND_V[v][0]+(RND_V[v][1]?` (${RND_V[v][1]})`:'')),'Link'],...D.pos.map((p,i)=>{const r=trRef(D,i);return[r,...vs.map(v=>D.v[v][i]>0?D.w[D.v[v][i]-1]:D.v[v][i]?'(not in this translation)':'(no single word)'),sUrl(r)]}),[],['Words matched by software; some matches are wrong.'+(K.c==='b'?' Hebrew word forms: Open Scriptures Hebrew Bible, CC BY 4.0.':'')]]}
 /* themes, taught today, usage clusters, chapter heat strip */
 const slugTitle=s=>String(s).split('-').map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(' ');
 U.tt=store.get('topicT',{})||{};
@@ -2926,12 +2988,12 @@ async function loadMs(r){
 }
 
 const uErr=k=>`<p class="muted small">${esc(U.err[k])} <button type="button" class="nclear" data-retry="${k}">Try again</button></p>`;
-const USTEPS={read:[loadRead,v=>{U.read=v},()=>drawRead()],par:[loadPar,v=>{U.par=v},()=>drawPar()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v;U.clZ=null;U.clZs=[]},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],ask:[loadAsk,v=>{U.ask=v},()=>drawAsk()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
-async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=k==='ask'?askErr(e):k==='read'?readErr(e):netErr(e)}if(live())draw();drawFR();soDraw();queueHid()}
+const USTEPS={tr:[loadTr,v=>{U.tr=v},()=>drawTr()],read:[loadRead,v=>{U.read=v},()=>drawRead()],par:[loadPar,v=>{U.par=v},()=>drawPar()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v;U.clZ=null;U.clZs=[]},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],ask:[loadAsk,v=>{U.ask=v},()=>drawAsk()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
+async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=k==='ask'?askErr(e):k==='read'?readErr(e):k==='tr'?'Couldn’t load the translations just now.':netErr(e)}if(live())draw();drawFR();soDraw();queueHid()}
 async function runUse(){
  if(!S.vis||!S.q||S.err||!S.total){renderUse();return}
  const key=useKey();if(U.key===key){renderUse();return}
- U.key=key;FEWX.clear();U.allB={booksCard:false,mapCard:false};U.booksFull=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.clusters=null;U.clZ=null;U.clZs=[];U.heat=null;U.par=null;U.parSel=-1;U.err={};
+ U.key=key;FEWX.clear();U.allB={booksCard:false,mapCard:false};U.booksFull=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.tr=null;U.clusters=null;U.clZ=null;U.clZs=[];U.heat=null;U.par=null;U.parSel=-1;U.err={};
  LZ.seen.clear();renderUse();lzWatch();
  if(exLive())Object.keys(LAZY).forEach(lzSee);
 }
@@ -3104,7 +3166,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(!
  else if(a==='thstop'){if(FR.th)FR.th.stop=true}
 });
 /* load each card's data only when the card nears the screen and stays there briefly (not while scrolling past), three steps at a time */
-const LAZY={parCard:['par'],readCard:['read'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],askCard:['ask'],clusterCard:['clusters'],gemCard:[]};
+const LAZY={trCard:['tr'],parCard:['par'],readCard:['read'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],askCard:['ask'],clusterCard:['clusters'],gemCard:[]};
 const UDEPS={clusters:()=>['sample'],themes:()=>['sample','taught'],heat:()=>!S.collected&&S.hits>2000?['sample']:[]};
 const LZ={seen:new Set(),run:{},tok:-1,act:0,q:[],io:null,t:{}};
 const uSlot=()=>new Promise(ok=>{if(LZ.act<3){LZ.act++;ok()}else LZ.q.push(ok)});
@@ -3798,6 +3860,7 @@ const CEXP={
  askCard:{name:'questions-people-ask',noImg:true,csv:()=>U.ask&&U.ask.rows&&U.ask.rows.length?[['Question','Link','Asked by','Author page','Year','Answers','Votes','License'],...U.ask.rows.map(x=>[x.t.replace(/^(?=[=+@-])/,"'"),x.u,x.by.replace(/^(?=[=+@-])/,"'"),x.bu,x.y,x.a,x.s,x.lic])]:null},
  clusterCard:{name:'usage-clusters',body:['#clusters svg','#clLegend'],csv:()=>{const K=U.clusters;if(!K||!K.pts)return null;return[['Passage','Corpus','Year','Era','Cluster','Cluster words','x','y'],...K.pts.map(p=>{const y=rowYear(p.r),e=eraIdx(y);return[p.r.ref,corpusOf(p.r),y??'',e>=0?ERAS[e].n:'',p.c+1,(K.labels[p.c]||{words:[]}).words.join(' '),p.x.toFixed(3),p.y.toFixed(3)]})]}},
  genCard:{name:'cairo-geniza',src:()=>gnView(gnWord()||{})==='b'?'MiDRASH (CC BY 4.0)':'Princeton Geniza Project (CC BY-NC 4.0)',body:['#gen','#genFoot'],csv:()=>{const G=GN.r,x=gnWord();if(!G||!x)return null;return gnView(x)==='b'?[['Manuscript','Library','Before','Word as read','After','Link'],...G.mid.rows.map(r=>[(GN.t[r.id]||{}).t||r.id,(GN.t[r.id]||{}).lib||'',r.a,r.b,r.c,gnMs(r)]),[],['Machine readings from MiDRASH (https://doi.org/10.5281/zenodo.17734473), CC BY 4.0']]:[['Date','Type','Shelfmark','Description','Transcribed by','Link'],...G.docs.map(d=>[gnDate(d.date),d.type,d.sh,d.de,d.by,gnUrl(d)]),[],['From the Princeton Geniza Project (https://geniza.princeton.edu), CC BY-NC 4.0']]}},
+ trCard:{name:'translators',body:['#tr'],csv:trCsv},
  readCard:{name:'upcoming-readings',src:()=>'Hebcal (hebcal.com)',body:['#read','#readFoot'],csv:()=>{const R=readList();return R&&R.rows.length?[['Date','Hebrew date','Reading','Hebrew name','Part','Verse','Link'],...R.rows.flatMap(x=>[...x.by].flatMap(([lab,rs])=>rs.map(r=>[x.d,x.h,x.n,x.he,lab,r.ref,sUrl(r.ref)]))),[],['Calendar from Hebcal (https://www.hebcal.com), CC BY 4.0']]:null}},
  parCard:{name:'torah-portions',body:['#par'],csv:()=>{if(!U.par||U.par.none)return null;return[['Portion','Hebrew','Starts','Verses in portion','Verses that use it','Per 100 verses','Verses'],...PARS.map((p,i)=>[p[0],p[1],`${p[2]} ${p[3]}:${p[4]}`,p[5],U.par.cnt[i],+(U.par.cnt[i]/p[5]*100).toFixed(2),U.par.refs[i].map(r=>r.ref).join('; ')])]}},
  setsCard:{name:'corpus-period-place',body:['#sets svg'],csv:()=>{const D=U.sets;if(!D)return null;return[['Corpus','Period written','Place written','Results'],...D.rows.slice().sort((a,b)=>b.n-a.n).map(r=>[D.C0[r.c],D.E0[r.e],D.R0[r.r],r.n])]}},
@@ -3905,6 +3968,7 @@ const ENOUGH={
  themeCard:[3,()=>fewAll()&&!U.err.sample&&fewDone('themes',U.themes)?U.themes.top.length:null],
  gemCard:[2,()=>GEM.cur?GEM.cur.arr.length:null],
  taughtCard:[3,()=>fewDone('taught',U.taught)&&U.taught.length],
+ trCard:[1,()=>fewDone('tr',U.tr)&&U.tr.c.length],
  readCard:[3,()=>{const R=U.err.read?null:readList();return R&&R.rows.length}],
  askCard:[1,()=>fewDone('ask',U.ask)&&U.ask.rows.length]};
 const FEWX=new Set(),FEW=new Set();/* FEWX: shown anyway, at the visitor's request, until the next search */
@@ -4264,7 +4328,7 @@ function trDrain(){try{while(trQ.length&&window.umami&&typeof umami.track==='fun
 (function loadUmami(){if(!UMAMI.id||location.hostname!==UMAMI.host||trOff())return;trOn=true;const s=document.createElement('script');s.defer=true;s.onload=()=>setTimeout(trDrain,300);s.src=UMAMI.src;s.dataset.websiteId=UMAMI.id;s.dataset.domains=UMAMI.host;s.dataset.excludeHash='true';s.dataset.excludeSearch='true';s.dataset.doNotTrack='true';document.head.append(s)})();
 function trSearch(){const key=S.q+'|'+(S.vis?'visual':'textual');if(key===TR.lastSearch)return;trFlush();TR.lastSearch=key;TR.sent.clear();
  track('search',{mode:S.vis?'visual':'textual',query:S.q.slice(0,60),language:HEB.test(S.q)?'hebrew':/[a-z]/i.test(S.q)?'latin':'other'})}
-const TR_CARDS={cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',readCard:'upcoming-readings',genCard:'cairo-geniza',ilCard:'ilanot-link',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',askCard:'questions-people-ask',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
+const TR_CARDS={trCard:'translators',cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',readCard:'upcoming-readings',genCard:'cairo-geniza',ilCard:'ilanot-link',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',askCard:'questions-people-ask',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
 function trFlush(){const now=performance.now();TR.cards.forEach((c,id)=>{if(c.since!=null){c.ms+=now-c.since;c.since=document.visibilityState==='visible'&&c.on?now:null}
   if(c.ms>=5000&&!TR.sent.has(id)){TR.sent.add(id);track('chart-view',{chart:TR_CARDS[id],seconds:Math.round(c.ms/1000)})}c.ms=0})}
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const now=performance.now();es.forEach(e=>{const id=e.target.id,c=TR.cards.get(id)||{ms:0,since:null,on:false};c.on=e.isIntersecting&&e.intersectionRatio>=0.5;
