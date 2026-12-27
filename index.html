@@ -1209,9 +1209,9 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 <dialog id="srcDlg" aria-labelledby="srcH">
  <div>
   <h2 id="srcH" tabindex="-1" autofocus style="outline:none">Data sources</h2>
-  <p>Every search runs on Sefaria, and the counts are Sefaria’s alone, unless you ask for every form of a word in Tanakh, which uses word data kept on this site. On the Passages page, matches from the Cairo Geniza have their own list above the results. The other sources add to Patterns. Switch one off and what it adds disappears, and your searches are no longer sent there.</p>
+  <p>Every search runs on Sefaria, and the counts are Sefaria’s alone. On the Passages page, matches from the Cairo Geniza have their own list above the results. The other sources add to Patterns. Switch one off and what it adds disappears, and your searches are no longer sent there.</p>
   <ul class="srcs" id="srcList"></ul>
-  <p class="muted small" style="border-top:1px solid var(--line);padding-top:12px">Your choices are remembered in this browser. Map outlines come from Natural Earth. Mareh Makom is an independent project, not run by any of these organizations.</p>
+  <p class="muted small" style="border-top:1px solid var(--line);padding-top:12px">If you ask for every form of a word in Tanakh, those counts come from word data kept on this site instead of Sefaria. Your choices are remembered in this browser. Map outlines come from Natural Earth. Mareh Makom is an independent project, not run by any of these organizations.</p>
   <div class="drow"><button class="btn" type="button" id="srcAll" hidden></button><button class="btn pri" type="button" id="srcClose">Done</button></div>
  </div>
 </dialog>
@@ -1732,7 +1732,7 @@ function render(){
  if(S.q&&S.filters.length){const sm=document.createElement('small');sm.textContent='in '+S.filters.map(f=>f.split('/').pop()).join(', ');cnt.append(sm)}
  {const hl=$('#howLink');if(hl)hl.hidden=!(S.q&&S.total)}
  drawCmpTot();drawGen();
- $('#countNote').textContent=S.q&&S.total&&oriInc()?`Passages with “${ORI.w}” in the English, or ${oriNames().join(', ')} in the original.`:S.q&&S.total&&fmInc()&&fmHas()?`In Tanakh, every form of ${fmNames().join(', ')}. In other books, Sefaria’s matches for “${S.q}”.`:S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Versions of the same passage are listed together.'):'';
+ $('#countNote').textContent=S.q&&S.total&&oriInc()?`Passages with “${ORI.w}” in the English, or ${oriNames().join(', ')} in the original.`:S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Versions of the same passage are listed together.'):'';
  renderDist();drawSB();drawOri();drawFm();
  const has=!!(S.q&&(S.total||S.collected));
  $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;{const f=S.filters.length||S.cent!==null,nb=$('#narrowBox');nb.classList.toggle('bare',!!S.vis);nb.hidden=!(S.q&&(f||has&&!S.vis))}renderNarrow();
@@ -2934,7 +2934,8 @@ const fmMethod=()=>fmInc()&&fmHas()?`; in Tanakh, every form of ${oriL(fmNames()
 /* before a search: a shared link can ask for the forms, and another word starts without them */
 async function fmPrep(){const want=FM.want,q=fmBase();FM.want=null;if(FM.q&&FM.q!==q)fmDrop();if(!want||!q)return;try{const L=await fmList(q);if(fmBase()!==q)return;const on=want.filter(i=>i<L.length);if(!on.length)return;fmInit(q,L);FM.on=new Set(on);FM.open=true;FM.inc=on}catch(e){}}
 function fmGo(){FM.err='';const on=fmTicked(),was=!!FM.inc;if(!FM.open||!on.length){FM.inc=null;return was?search(0):drawFm()}if(String(FM.inc||'')===String(on))return drawFm();FM.inc=on;search(0)}
-function drawFm(){const card=$('#fmCard'),q=S.cmp||S.err&&!fmInc()||S.cent!==null&&!fmInc()||!fmHas()?'':fmBase();if(!q){card.hidden=true;return}
+function drawFm(){if(S.total&&fmInc()&&fmHas())$('#countNote').textContent=`In Tanakh, every form of ${fmNames().join(', ')}. In other books, Sefaria’s matches for “${S.q}”.`;
+ const card=$('#fmCard'),q=S.cmp||S.err&&!fmInc()||S.cent!==null&&!fmInc()||!fmHas()?'':fmBase();if(!q){card.hidden=true;return}
  if(FM.q!==q||!FM.L){card.hidden=true;if(FM.want||FM.busy===q)return;FM.busy=q;fmList(q).then(L=>{if(FM.busy!==q)return;FM.busy=false;if(fmBase()===q&&FM.q!==q){fmInit(q,L);drawFm()}}).catch(()=>{if(FM.busy===q)FM.busy=false});return}
  const L=FM.L;if(!L.length){card.hidden=true;return}
  const on=fmTicked(),D=fmDiff(FM.open?on:[0]),inc=fmInc(),x=L[0];
@@ -2952,6 +2953,8 @@ function drawFm(){const card=$('#fmCard'),q=S.cmp||S.err&&!fmInc()||S.cent!==nul
 document.addEventListener('click',e=>{const t=e.target;if(t.closest('#fmOpen')){FM.open=!FM.open;if(FM.open)track('forms-open',{on:S.vis?'patterns':'passages'});fmGo();return}
  const a=t.closest('[data-fmall]');if(a){const i=+a.dataset.fmall;FM.all.has(i)?FM.all.delete(i):FM.all.add(i);drawFm();const b=$(`[data-fmall="${i}"]`);if(b)b.focus({preventScroll:true})}});
 document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.fmi;if(i==null)return;e.target.checked?FM.on.add(+i):FM.on.delete(+i);fmGo()});
+/* the source was switched on or off */
+function fmSrc(){if(!S.q)return;if(FM.inc&&!srcOn('bw')){fmDrop();search(0)}else drawFm()}
 function fmCsv(){if(!FM.L||!FM.L.length)return null;const on=new Set(FM.open?fmTicked():[]),r=[['Word','Counted','Meaning','Kind','Verses in Tanakh','Written form','Times']];
  FM.L.forEach((x,i)=>fmForms(x).forEach(([f,c],j)=>r.push([x.h,on.has(i)?'yes':'no',j?'':x.g,j?'':(x.a?'Aramaic ':'')+x.p,j?'':x.n,f,c])));
  return[...r,[],['Adapted from the Open Scriptures Hebrew Bible (https://github.com/openscriptures/morphhb) and MACULA Hebrew (https://github.com/Clear-Bible/macula-hebrew), CC BY 4.0'],['Date',today()]]}
@@ -4786,9 +4789,9 @@ function srcSync(){const n=SRC.filter(x=>srcOn(x.id)).length;
  $('#srcAll').hidden=SRC.length<3;$('#srcAll').textContent=n===1?'Turn all on':'Use Sefaria only';
  document.querySelectorAll('[data-srcid]').forEach(i=>{const on=srcOn(i.dataset.srcid);i.checked=on;const t=i.parentElement.querySelector('span');if(t)t.textContent=on?'On':'Off'});
  document.querySelectorAll('#srcList [data-li]').forEach(l=>l.classList.toggle('off',!srcOn(l.dataset.li)));
- store.set('srcOff',[...srcOff])}
+ store.set('srcOff',[...srcOff]);fmSrc()}
 /* a switch changed: hide the source’s card, or show it and let it load when it is next near the screen */
-function srcApply(){drawGen();if(FM.inc&&!srcOn('bw')){fmDrop();if(S.q)search(0)}else if(S.q)drawFm();if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){U[k]=null;LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawIlan();drawBy();lzWatch()}
+function srcApply(){drawGen();if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){U[k]=null;LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawIlan();drawBy();lzWatch()}
 srcList();
 document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();srcApply();track('source',{id:i.dataset.srcid,on:i.checked})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){const d=$('#srcDlg');if(!d.open)d.showModal();d.scrollTop=0;track('sources',{from:b.dataset.src})}
