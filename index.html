@@ -502,7 +502,7 @@ li.t-rel{box-shadow:inset 3px 0 var(--ui)}
 #list .kwrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);column-gap:8px;align-items:baseline;width:100%;border:0;background:none;padding:9px 4px;text-align:start;min-height:44px}
 #list .kwrow:hover,#list li.on .kwrow{background:var(--soft)}
 .kpre,.kpost{display:flex;overflow:hidden;white-space:nowrap}
-.kpre{justify-content:flex-end}
+.kpre{justify-content:flex-end}.kpre>span,.kpost>span{flex:none}
 .kkey{font-weight:700;color:var(--act);white-space:nowrap}
 .kwrow[dir=rtl]{font-family:var(--he);font-size:19px}
 .kref{grid-column:1/-1;font-size:12.5px;color:var(--mute);font-family:"Public Sans",system-ui,sans-serif;text-align:center}
@@ -628,11 +628,13 @@ button.ubar{cursor:pointer}button.ubar:hover span{text-decoration:underline}
 #fmWs .fmf{margin:-4px 0 10px;padding-inline-start:32px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;font-size:14px}.fmf em{font-style:normal;font-size:12.5px;color:var(--mute)}.fmf .he{font-size:1.2em}.fmf .linkbtn{min-height:32px}#fmFoot{margin:10px 0 0}#fmFoot a{color:var(--ui)}
 #jeCard{margin:0 0 16px}#jeCard .cardh{margin-bottom:4px}#jeCard .cexp{display:none}#jeOpen{margin-inline-start:auto;min-height:36px;padding:4px 14px;font-size:14px}#jeCard p{max-width:78ch}#jeText{margin:0;line-height:1.55}#jeText b{font-family:var(--he);font-size:1.1em}#jeMore p{margin:8px 0 0}#jeMore a{color:var(--ui)}#jeMore .jen{padding-inline-start:10px;border-inline-start:3px solid var(--ochre);font-size:14px;color:var(--mute);line-height:1.45}
 @media(max-width:600px){#jeOpen{margin-inline-start:0}}
-#genCard{margin:0 0 16px}#genCard .cardh{margin-bottom:4px}#genCard #genSum{margin:0}#genCard:not(.shut) #genSum{margin-bottom:10px}#genCard.shut #genTog,#genCard.shut .cexp{display:none}#genOpen{margin-inline-start:0;order:9;min-height:36px;padding:4px 14px;font-size:14px}#genCard.shut #genOpen{margin-inline-start:auto}
-#dsCard{margin:0 0 16px}#dsCard .cardh{margin-bottom:4px}#dsCard #dsSum{margin:0}#dsCard:not(.shut) #dsSum{margin-bottom:10px}#dsCard.shut #dsTog,#dsCard.shut .cexp{display:none}#dsOpen{margin-inline-start:0;order:9;min-height:36px;padding:4px 14px;font-size:14px}#dsCard.shut #dsOpen{margin-inline-start:auto}
 .dsn{font-weight:600}.gnq small.dsw{display:inline;margin-inline-start:4px}.dsl{margin-top:7px}.dsl+.dsl{border-top:1px dashed var(--line);padding-top:7px}.dsl .linkbtn,.gnq .dsm{color:var(--ui);font-size:13px;min-height:28px}.gnq .dsm{margin-top:4px;font-weight:600}.dsr{color:var(--mute)}mark .dsr{color:inherit;opacity:.8}.dsu{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:5px}.dsx{text-decoration:line-through}.dsk{display:block;color:var(--mute)}.dsk.on{color:var(--ink)}
-.dskey{font-size:13px;color:var(--mute);margin:0 0 6px}.dskey [lang=he]{font-size:16px;color:var(--ink)}.dskey .dsr{color:var(--mute)}.dsrb{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:0 0 8px;min-height:28px}.dsrb[hidden]{display:none}.dsrb input{margin-top:3px;width:17px;height:17px;flex:none}#dsFoot a{color:var(--ui)}#dsFoot{margin:8px 0 0;border:0;padding:0}
-#genFoot a,#ilan a{color:var(--ui)}#genFoot{margin:8px 0 0}#genFoot:empty{display:none}
+.dskey{font-size:13px;color:var(--mute);margin:0 0 6px}.dskey [lang=he]{font-size:16px;color:var(--ink)}.dskey .dsr{color:var(--mute)}.dsrb{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:0 0 8px;min-height:28px}.dsrb[hidden]{display:none}.dsrb input{margin-top:3px;width:17px;height:17px;flex:none}
+#mxBox{margin:0 0 14px}#mxSrc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}#mxSrc button{min-height:40px;padding:5px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14.5px}#mxSrc button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff;font-weight:600}#mxSrc em{font-style:normal;font-variant-numeric:tabular-nums;margin-inline-start:6px;opacity:.8}#mxNote{margin:0}#mxErr{margin:0 0 6px}#mxBox .dsrb{margin:0 0 4px}
+:root{--mxs:light-dark(#2d5c9e,#8fb0e6);--mxg:light-dark(#8a5a08,#e3b44c);--mxd:light-dark(#a03f27,#e3866a)}.mxt{display:block;font-size:13px;font-weight:600;margin-bottom:2px}.mxt i{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-inline-end:6px}.mxt small{font-size:13px;font-weight:400;color:var(--mute)}.mx-sef{color:var(--mxs)}.mx-gen{color:var(--mxg)}.mx-dss{color:var(--mxd)}.kref .mxt{display:inline;font-size:inherit}.kref{direction:ltr}
+#list a.open,#list a.kwrow{color:inherit;text-decoration:none}#list a.open .ref{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}#list div.open:hover,#list div.kwrow:hover{background:none}.mxde{display:block;font-size:14.5px;margin:0 0 4px}#list .mxn{color:var(--ui);font-size:13px;min-height:28px;margin:0 14px 8px}.kkey .dsr{color:inherit;opacity:.75}
+#mxFoot{margin:16px 0 0}#mxFoot a{color:var(--ui)}
+#ilan a{color:var(--ui)}
 .rdq{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}.rdq:first-child{border-top:0}.rdq time{font-size:12.5px;color:var(--mute);line-height:1.3}.rdq time b{display:block;color:var(--ink);font-size:14px}.rdq small{display:block;color:var(--mute);font-size:12.5px}.rdv{border:0;background:none;color:var(--ui);font:inherit;padding:3px 0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
 #readFoot{margin:8px 0 0}#readFoot a,#tlBy a{color:var(--ui)}#readFoot:empty{display:none}
 #tlBy{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}#tlBy h4{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin:0 0 6px;font-size:14px;line-height:1.3}#tlBy h4 em{font-style:normal;font-weight:400;font-size:12px;padding:0 8px;border:1px dashed var(--mute);border-radius:999px}
@@ -724,7 +726,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 .cnote:empty{display:none}
 /* chart notes: a thin gold line at the side and softer text; the line runs on beside About this chart */
 .cnote,#tlMsg,.cmore{border-inline-start:2px solid var(--ochre);padding-inline-start:10px;color:var(--mute)}
-.cnote,#tlMsg{margin:0 0 8px}#tlMsg:empty{display:none}#askFoot,#readFoot,#genFoot,#tlBy .cnote,#tlBy .cmore{border:0;padding:0}
+.cnote,#tlMsg{margin:0 0 8px}#tlMsg:empty{display:none}#askFoot,#readFoot,#tlBy .cnote,#tlBy .cmore{border:0;padding:0}
 .cnote:has(+.cmore:not([hidden])),#tlMsg:has(+.cmore:not([hidden])){margin-bottom:0}.cmore{margin:-2px 0 8px}
 #arcRow{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 #arcRow.sel{grid-template-columns:minmax(0,1fr) 330px}
@@ -1065,15 +1067,27 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <span class="muted small hint">Click a passage to open it.</span>
    <div id="tagSum"></div>
   </div>
-  <section class="chart shut" id="dsCard" aria-labelledby="dsH" hidden><div class="cardh"><h3 id="dsH">In the Dead Sea Scrolls</h3><span class="seg2 sm" id="dsTog" role="group" aria-label="Which scrolls" hidden><button type="button" data-dsv="a">Other writings</button><button type="button" data-dsv="b">Bible copies</button></span><button type="button" class="btn sm" id="dsOpen" aria-expanded="false" aria-controls="dsBody">Show</button></div><p class="muted small" id="dsSum" aria-live="polite"></p>
-   <div id="dsBody" hidden><p class="cnote" id="dsNote"></p><details class="cmore" hidden><summary>About this list</summary><p></p></details><label class="dsrb" id="dsRb" hidden><input type="checkbox" id="dsRbI"><span id="dsRbT"></span></label><p class="dskey" id="dsKey" hidden><span class="dsr">[Gray in brackets]</span>: filled in by editors. <span class="dsu">Dotted line</span>: uncertain letter. ◦: unreadable letter. …: a gap. <span class="dsx">Struck out</span>: crossed out by the scribe or removed by editors.</p><div id="ds"></div><p class="cnote" id="dsFoot">Transcriptions by Martin Abegg and colleagues, from the <a href="https://github.com/ETCBC/dss" target="_blank" rel="noopener">ETCBC Dead Sea Scrolls dataset</a>, under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, reformatted here. See photographs of the scrolls in the <a href="https://www.deadseascrolls.org.il/" target="_blank" rel="noopener">Leon Levy Digital Library</a>.</p></div></section>
-  <section class="chart shut" id="genCard" aria-labelledby="genH" hidden><div class="cardh"><h3 id="genH">In the Cairo Geniza</h3><span class="seg2 sm" id="genTog" role="group" aria-label="Who read the documents" hidden><button type="button" data-gv="a">Read by scholars</button><button type="button" data-gv="b">Read by computer</button></span><button type="button" class="btn sm" id="genOpen" aria-expanded="false" aria-controls="genBody">Show</button></div><p class="muted small" id="genSum" aria-live="polite"></p>
-   <div id="genBody" hidden><p class="cnote" id="genNote"></p><details class="cmore" hidden><summary>About this list</summary><p></p></details><div id="gen"></div><p class="cnote" id="genFoot"></p></div></section>
+  <div id="mxBox" hidden>
+   <div id="mxSrc" role="group" aria-label="Show results from"></div>
+   <label class="dsrb" id="mxMid" hidden><input type="checkbox" id="mxMidI"><span></span></label>
+   <label class="dsrb" id="mxRb" hidden><input type="checkbox" id="mxRbI"><span></span></label>
+   <p class="muted small" id="mxErr" role="status" hidden></p>
+   <p class="muted small" id="mxNote"></p>
+  </div>
   <ol id="list" class="cards"></ol>
   <div class="pager">
    <button class="btn" id="prev" type="button">← Previous page</button>
    <span class="muted small" id="pageInfo"></span>
    <button class="btn" id="next" type="button">Next page →</button>
+  </div>
+  <div id="mxFoot" hidden>
+   <p class="dskey" id="mxKey">In the scrolls, <span class="dsr">[gray in brackets]</span> was filled in by editors, a <span class="dsu">dotted line</span> marks an uncertain letter, ◦ is an unreadable letter, … is a gap, and <span class="dsx">struck out</span> was crossed out by the scribe or removed by editors.</p>
+   <details class="cmore"><summary>About the scrolls and the Geniza</summary>
+    <p>The Dead Sea Scrolls were found from 1947 on in caves by the Dead Sea, mostly at Qumran, and most were copied between the 3rd century BCE and the 1st century CE. The list looks for the word with or without a prefix, and when you type a dictionary form it also finds its other forms and spellings, such as כול for כל. Words that are spelled alike are found together. Most scrolls are in pieces, and about four words in ten in these transcriptions are the editors’ best guess at what is missing. A line where the whole word is a guess is left out unless you add it. One text here isn’t from the caves: the Damascus Document marked CD, which was copied in the Middle Ages and found in the Cairo Geniza.</p>
+    <p>The Cairo Geniza is a storeroom of worn-out papers in a synagogue in old Cairo: letters, contracts, lists and books, mostly from the 10th to 13th centuries. Hebrew words are looked up in the 7,000 or so documents that scholars have typed out, as typed, with or without a prefix. Many are in Judeo-Arabic, which is written in Hebrew letters, so a match can be an Arabic word that looks the same, and it can also be someone’s name. English words are looked up in scholars’ descriptions of about 36,600 documents and in their translations. “About” marks a date scholars worked out from other clues.</p>
+    <p>A computer also read about 948,500 page images from the Geniza. The word itself is usually right, but the words around it often aren’t, so check the page before you quote it. Words found in fewer than five manuscripts are left out, and only a few examples, picked at random from the clearer ones, can be shown.</p>
+   </details>
+   <p class="cnote">Scrolls transcribed by Martin Abegg and colleagues, from the <a href="https://github.com/ETCBC/dss" target="_blank" rel="noopener">ETCBC Dead Sea Scrolls dataset</a>, under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, reformatted here. See photographs in the <a href="https://www.deadseascrolls.org.il/" target="_blank" rel="noopener">Leon Levy Digital Library</a>. Geniza documents, descriptions and transcriptions from the <a href="https://geniza.princeton.edu/en/" target="_blank" rel="noopener">Princeton Geniza Project</a> (December 2026), under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, shortened here. Computer readings from <a href="https://doi.org/10.5281/zenodo.17734473" target="_blank" rel="noopener">MiDRASH Automatic Transcriptions of the Cairo Geniza Fragments</a> (Stökl Ben Ezra and others, 2025), under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, shortened here, with titles from the National Library of Israel.</p>
   </div>
  </section>
  <section id="qtOut" aria-labelledby="qtH" hidden></section>
@@ -1218,7 +1232,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 <dialog id="srcDlg" aria-labelledby="srcH">
  <div>
   <h2 id="srcH" tabindex="-1" autofocus style="outline:none">Data sources</h2>
-  <p>Every search runs on Sefaria, and the counts are Sefaria’s alone. On the Passages page, matches from the Dead Sea Scrolls and the Cairo Geniza have their own lists above the results. The other sources add to Patterns. Switch one off and what it adds disappears, and your searches are no longer sent there.</p>
+  <p>Every search runs on Sefaria, and the charts count Sefaria’s results alone. For single words, the Passages page also lists matches from the Dead Sea Scrolls and the Cairo Geniza, each labeled with its source and counted separately. The other sources add to Patterns. Switch one off and what it adds disappears, and your searches are no longer sent there.</p>
   <ul class="srcs" id="srcList"></ul>
   <p class="muted small" style="border-top:1px solid var(--line);padding-top:12px">If you ask for every form of a word in Tanakh, those counts come from word data kept on this site instead of Sefaria. Your choices are remembered in this browser. Map outlines come from Natural Earth. Mareh Makom is an independent project, not run by any of these organizations.</p>
   <div class="drow"><button class="btn" type="button" id="srcAll" hidden></button><button class="btn pri" type="button" id="srcClose">Done</button></div>
@@ -1241,7 +1255,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <h2 class="sec" id="numbers" tabindex="-1">What the numbers mean</h2>
   <p class="muted small">How the site counts, samples and dates what it finds, so you can rely on the results and cite them.</p>
   <h3>What one result is</h3>
-  <p>A result is one passage: a verse, a mishnah, a single comment or a few lines of Talmud. It counts once, however many editions of it Sefaria has, and so do the corpus, book, century and era charts. Sefaria’s own totals count every edition, which makes texts with many editions, such as Tanakh and Talmud, look bigger. The <b>Count</b> switch under the total shows those instead. For a few very common words, marked “about”, the count is an estimate based on how many editions each book usually has.</p>
+  <p>A result is one passage: a verse, a mishnah, a single comment or a few lines of Talmud. For single words, the list of passages can also have lines from the Dead Sea Scrolls and documents from the Cairo Geniza. The buttons above the list count each source separately, and the charts count Sefaria only. It counts once, however many editions of it Sefaria has, and so do the corpus, book, century and era charts. Sefaria’s own totals count every edition, which makes texts with many editions, such as Tanakh and Talmud, look bigger. The <b>Count</b> switch under the total shows those instead. For a few very common words, marked “about”, the count is an estimate based on how many editions each book usually has.</p>
   <h3>The counts are exact</h3>
   <p>Every count comes from Sefaria’s own search, not an estimate. Sefaria hands over at most 10,000 results per search, so for bigger searches Mareh Makom adds up Sefaria’s count for each book to get the full total, and <b>Collect every result</b> gathers them corpus by corpus.</p>
   <h3>OR and NOT</h3>
@@ -1310,7 +1324,7 @@ const PART=9500;
 const CPAGE=250;
 const TAGS={rel:'Relevant',tan:'Tangential',irr:'Irrelevant'};
 const store={get(k,d){try{const v=localStorage.getItem('sfs.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('sfs.'+k,JSON.stringify(v))}catch(e){}}};
-const S={rt:(v=>['tm','sun','rate','cmp'].includes(v)?v:'tm')(store.get('tmv',store.get('rt','n')==='r'?'rate':'tm')),base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),rank:(r=>r==='order'?'date':r)(store.get('rank2','date')),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:(c=>c==='u'||Number.isInteger(c)&&c>=-35&&c<=21?c:null)(store.get('cent',null)),req:0,err:null,centRows:null,centBusy:0,years:[],more:{c:false,b:false},capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
+const S={rt:(v=>['tm','sun','rate','cmp'].includes(v)?v:'tm')(store.get('tmv',store.get('rt','n')==='r'?'rate':'tm')),base:store.get('base',DEF),mode:store.get('mode','tolerant'),match:store.get('match','lemma'),flow:store.get('flow','near'),slop:store.get('slop',10),rank:store.get('rank3',''),filters:store.get('filters',[]),view:store.get('view','list'),projects:store.get('projects',{}),pid:null,tags:{},dates:store.get('dates2',{}),tf:'all',cent:(c=>c==='u'||Number.isInteger(c)&&c>=-35&&c<=21?c:null)(store.get('cent',null)),req:0,err:null,centRows:null,centBusy:0,years:[],more:{c:false,b:false},capped:false,cinfo:null,tl:null,tlBusy:false,tlStop:false,tlNeed:[],q:'',page:0,size:50,total:0,rows:[],buckets:[],collected:null,cpage:0,busy:false,stop:false,sel:null,cur:null,toc:null,searchedAt:null};
 
 const norm=s=>String(s||'').replace(/<[^>]*>/g,'').replace(/[֑-ׇ]/g,'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase();
 const fragHtml=f=>esc(String(f||'').replace(/<(?!\/?b>)[^>]*>/g,'')).replace(/&lt;b&gt;/g,'<mark>').replace(/&lt;\/b&gt;/g,'</mark>');
@@ -1539,8 +1553,8 @@ function body(start,size,filters,stable){
  const b={query:QP().text||S.q,type:'text',field,slop,start,size,combo:combo()?QP():undefined,filters:fl,filter_fields:fl.map(()=>'path'),aggs:['path','comp_date'],source_proj:['ref','heRef','path','version','lang','comp_date','categories','languageFamilyName']};
  if(stable==='date'){b.sort_method='sort';b.sort_fields=['comp_date','order'];b.sort_reverse=false;if(size)delete b.aggs;else b.aggs=['comp_date']}
  else if(stable){b.sort_method='sort';b.sort_fields=['order'];delete b.aggs}
- else if(S.rank==='score'){b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04}
- else{b.sort_method='sort';b.sort_fields=S.rank==='order'?['order']:['comp_date','order'];b.sort_reverse=S.rank==='dateRev'}
+ else if(rk()==='score'){b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04}
+ else{b.sort_method='sort';b.sort_fields=['comp_date','order'];b.sort_reverse=rk()==='dateRev'}
  if(oriInc())b.ori=oriSet();else if(fmInc())b.fm=fmSet();
  return b;
 }
@@ -1655,6 +1669,7 @@ function toRes(){
 }
 async function search(page=0,fromInput=false){
  const go=S.goRes;S.goRes=false;
+ if(page){if(S.q)await mxFetch(page);if(go)toRes();return}
  if(fromInput||!S.q)S.q=$('#q').value.trim();if(!S.q)return;qtOff();
  if(inSplit(S.q)){const r=await scopeFromQ(S.q);if(!r)return;S.q=r}else if(fromInput)scopeMsg('');
  const req=++S.req;S.err=null;
@@ -1667,11 +1682,11 @@ async function search(page=0,fromInput=false){
  try{history.replaceState(null,'',shareHash())}catch(e){}
  busy(page===0);$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
  try{
-  const d=parse(await sw(body(page*S.size,S.size)));
+  const look=page===0&&!S.vis&&!S.cmp&&mxLoad(),r0=rk(),d=parse(await sw(body(0,S.size)));if(look)await Promise.race([look,sleep(1500)]);
   if(req!==S.req)return;
-  S.rows=dedupe(d.rows);if(page===0||!S.buckets.length&&d.buckets.length)S.buckets=d.buckets;
+  S.rows=mxMark(d.rows,0);S.got={rk:r0,a:0,b:S.size};if(page===0||!S.buckets.length&&d.buckets.length)S.buckets=d.buckets;
   if(page===0)S.combo=d.combo||null;
-  if(page===0){S.okKey=useKey();S.okRows=S.rank==='date'&&d.rows.length?d.rows.slice(0,40):null;S.years=d.years||[];S.capped=d.capped;S.total=d.total;S.est=d.est;S.hits=d.hits;S.hb=d.hb;S.hy=d.hy;S.once=d.once;S.cinfo=null}
+  if(page===0){S.okKey=useKey();S.okRows=r0==='date'&&d.rows.length?d.rows.slice(0,40):null;S.years=d.years||[];S.capped=d.capped;S.total=d.total;S.est=d.est;S.hits=d.hits;S.hb=d.hb;S.hy=d.hy;S.once=d.once;S.cinfo=null}
   busy(false);$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();autoTimeline();
   if(page===0&&S.cent!==null&&S.years.length&&!S.collected)loadCentury(S.cent);
   const exMap=page===0&&exLive()&&!S.filters.length&&S.cent===null&&!S.collected;
@@ -1686,7 +1701,7 @@ function shareHash(){
  if(!(S.match==='lemma'&&S.flow==='near'&&+S.slop===10)){p.set('mode','custom');p.set('match',S.match);p.set('flow',S.flow);if(S.flow==='near')p.set('within',S.slop)}
  if(S.filters.length)p.set('in',S.filters.join('|'));
  if(S.cent!==null)p.set('c',S.cent);
- if(S.rank!=='date')p.set('sort',S.rank);
+ if(S.rank)p.set('sort',S.rank);
  if(oriInc())p.set('orig',ORI.inc.join('.'));if(fmInc())p.set('forms',FM.inc.join('.'));
  if(S.cmp){p.set('view','compare');if(CM.b)p.set('vs',CM.b)}else if(S.vis)p.set('view','visual');
  return '#'+p;
@@ -1697,7 +1712,7 @@ function applyHash(h){
  if(S.mode==='custom'){const m=p.get('match'),f=p.get('flow'),w=+p.get('within');if(m==='exact'||m==='lemma'){S.match=m;store.set('match',m)}if(f==='order'||f==='near'||f==='any'){S.flow=f;store.set('flow',f)}if(w>=1&&w<=30){S.slop=w;store.set('slop',w)}}
  const inn=p.get('in');S.filters=inn?inn.split('|').filter(Boolean).slice(0,40):[];store.set('filters',S.filters);
  const cc=p.get('c');S.cent=cc==='u'?'u':cc!==null&&/^-?\d{1,2}$/.test(cc)&&+cc>=-35&&+cc<=21?+cc:null;
- const so=p.get('sort');S.rank=['date','dateRev','score'].includes(so)?so:'date';store.set('rank2',S.rank);
+ const so=p.get('sort');S.rank=['date','dateRev','score'].includes(so)?so:'';store.set('rank3',S.rank);
  FM.want=(p.get('forms')||'').split('.').filter(x=>/^\d$/.test(x)).map(Number);if(!FM.want.length)FM.want=null;
  ORI.want=(p.get('orig')||'').split('.').filter(x=>/^\d{1,2}$/.test(x)).map(Number).slice(0,20);if(!ORI.want.length)ORI.want=null;
  S.vis=p.get('view')==='visual';S.cmp=p.get('view')==='compare';if(S.cmp)CM.b=(p.get('vs')||'').trim().slice(0,120);
@@ -1742,18 +1757,20 @@ function kwic(r){
  const pre=plain(f.slice(0,a)),key=plain(f.slice(a,z+4)),post=plain(f.slice(z+4));
  return{pre:pre.length>70?'…'+pre.slice(-70):pre,key:key.length>60?key.slice(0,60)+'…':key,post:post.length>70?post.slice(0,70)+'…':post};
 }
+const tagBtns=(t,i)=>Object.entries(TAGS).map(([k,l])=>`<button type="button" data-t="${k}" data-i="${i}" aria-pressed="${t===k}">${l}</button>`).join('');
 function render(){
  if(S.q)qtOff();document.body.classList.toggle('landing',!S.q&&!QT.on);
  $('#qtHint').hidden=!(S.q&&['plain','phrase'].includes(QP().kind)&&S.q.split(/\s+/).length>4);
- const cnt=$('#count');cnt.textContent=S.q?(S.err&&!S.total?'Search didn’t finish':(S.est?'about ':'')+cntN(S.total,S.est)+' results'):'';cntSeg();
+ if(!S.vis&&!S.cmp)mxLoad();const mx=drawMx(),mxA=mx?mxAll():null,mxT=mx?{all:S.total+mxA.all.length,sef:S.total,gen:mxA.gen.length,dss:mxA.dss.length}[MX.src]:S.total;
+ const cnt=$('#count');cnt.textContent=S.q?(S.err&&!S.total?'Search didn’t finish':(S.est?'about ':'')+cntN(mxT,S.est)+(mxT===1?' result':' results')):'';cntSeg();
  {const eb=$('#errBox'),on=!!(S.err&&S.vis);eb.hidden=!on;eb.innerHTML=on?`<span>${esc(S.err.msg)}</span><button type="button" class="btn" data-errretry="">Try again</button>`:''}
  if(S.q&&S.filters.length){const sm=document.createElement('small');sm.textContent='in '+S.filters.map(f=>f.split('/').pop()).join(', ');cnt.append(sm)}
  {const hl=$('#howLink');if(hl)hl.hidden=!(S.q&&S.total)}
- drawCmpTot();drawDs();drawGen();
+ drawCmpTot();
  $('#countNote').textContent=S.q&&S.total&&oriInc()?`Passages with “${ORI.w}” in the English, or ${oriNames().join(', ')} in the original.`:S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Versions of the same passage are listed together.'):'';
  renderDist();drawSB();drawOri();drawFm();drawJe();
- const has=!!(S.q&&(S.total||S.collected));
- $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;{const f=S.filters.length||S.cent!==null,nb=$('#narrowBox');nb.classList.toggle('bare',!!S.vis);nb.hidden=!(S.q&&(f||has&&!S.vis))}renderNarrow();
+ const has=!!(S.q&&(S.total||S.collected||mx));
+ $('#collectBox').hidden=!has||!S.total||mx&&(MX.src==='gen'||MX.src==='dss');$('#vbar2').hidden=!has;{const f=S.filters.length||S.cent!==null,nb=$('#narrowBox');nb.classList.toggle('bare',!!S.vis);nb.hidden=!(S.q&&(f||has&&!S.vis))}renderNarrow();
  $('#rankBox').hidden=!!S.collected;
  const col=S.collected;
  const ci=S.cinfo;
@@ -1761,20 +1778,22 @@ function render(){
  $('#collectBtn').textContent=S.busy?'Stop':'Collect every result';
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
  $('#tf').value=S.tf;
- let rows,pages,page;
+ let rows,pages,page;const list=$('#list');
  const pr=curProj();const tagView=['any','rel','tan','irr'].includes(S.tf);
  const cv=!col&&!tagView&&S.cent!==null&&S.centRows;
- if(tagView||col||cv){const f=visible(tagView?(pr?Object.values(pr.rows):[]):col||S.centRows);pages=Math.max(1,Math.ceil(f.length/100));S.cpage=Math.max(0,Math.min(S.cpage,pages-1));page=S.cpage;rows=f.slice(page*100,page*100+100)}
- else{rows=visible(S.rows);pages=Math.max(1,Math.ceil(Math.min(S.hits,MAXR)/S.size));page=S.page}
- const only=oriOnly(),list=$('#list');list.className=S.view==='kwic'?'kw':'cards';
+ const own=mx&&(MX.src==='gen'||MX.src==='dss');
+ if(tagView||col||cv||own){let f=visible(tagView?(pr?Object.values(pr.rows):[]):own?mxA[MX.src].map(mxRow):col||S.centRows);if(mx&&!own&&MX.src==='all'){const X=visible(mxA.all.map(mxRow)),L=f;f=[];let j=0;L.forEach((r,i)=>{f.push(r);if(rk()==='score'&&i%2&&j<X.length)f.push(X[j++])});f=[...f,...X.slice(j)]}pages=Math.max(1,Math.ceil(f.length/100));S.cpage=Math.max(0,Math.min(S.cpage,pages-1));page=S.cpage;rows=f.slice(page*100,page*100+100)}
+ else{let P=mxPlan(S.page);if(S.page>=P.pages){S.page=0;P=mxPlan(0)}const R=S.q&&!S.err?mxPage(P):[];pages=P.pages;page=S.page;rows=visible(R||S.rows);if(!R){const q=S.q;queueMicrotask(()=>{if(S.q===q&&!S.vis&&!S.cmp&&!list.classList.contains('loading'))mxFetch(S.page)})}}
+ if(!S.vis&&!S.cmp)mxNeed(rows);if(mx&&MX.mid)gnTitles(rows.filter(r=>r.mr).map(r=>({id:r.ref.slice(11)})));
+ const only=oriOnly(),lab=mx||rows.some(r=>r.x);list.className=S.view==='kwic'?'kw':'cards';
  if(S.err){list.innerHTML=`<li class="empty err">${esc(S.err.msg)}<button type="button" class="btn" id="retryBtn">Try again</button></li>`}
  else if(!S.q){list.innerHTML='<li class="empty">Enter a word or phrase to search the library.</li>'}
  else if(!rows.length&&S.cent!==null&&!col&&!tagView&&!S.centRows&&S.years.length){list.innerHTML='<li class="empty">Loading every passage from '+esc(S.cent==='u'?'undated works':centLabel(S.cent))+'…</li>'}
  else if(!rows.length){list.innerHTML='<li class="empty">'+(tagView?'Nothing tagged here yet. Tag passages with the buttons under each result.':S.tf!=='all'||S.cent!==null?'No passages here match the current tag or century filter.':'No passages on this page match. Try Advanced search to ignore vowels and prefixes, a different spelling, or a wider corpus.')+'</li>'}
- else if(S.view==='kwic')list.innerHTML=rows.map((r,i)=>{const k=kwic(r);const d=dirOf(r.frag);const t=tagOf(r.ref);
-  return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${esc(r.ref)}${famTag(r)}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button></li>`}).join('');
- else list.innerHTML=rows.map((r,i)=>{const p=r.path.split('/');p.pop();const fd=dirOf(r.frag);const t=tagOf(r.ref);const n=noteOf(r.ref);
-  return `<li class="${S.sel===r.ref?'on':''}${t?' t-'+t:''}"><button type="button" class="open" data-i="${i}"><span class="ref">${esc(r.ref)}</span><span class="heref" dir="rtl">${esc(r.he)}</span><span class="path">${esc(p.join(' › '))}${famTag(r)}${only(r)?' · <span class="ftag">found only in the original</span>':''}</span><span class="frag" dir="${fd}">${fragHtml(r.frag)}</span></button><div class="tagrow">${Object.entries(TAGS).map(([k,l])=>`<button type="button" data-t="${k}" data-i="${i}" aria-pressed="${t===k}">${l}</button>`).join('')}${n?`<span class="notep">Note: ${esc(n)}</span>`:''}</div></li>`}).join('');
+ else if(S.view==='kwic')list.innerHTML=rows.map((r,i)=>{if(r.x)return mxLine(r);const k=kwic(r);const d=dirOf(r.frag);const t=tagOf(r.ref);
+  return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${lab?mxTag('sef')+' · ':''}${esc(r.ref)}${famTag(r)}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button></li>`}).join('');
+ else list.innerHTML=rows.map((r,i)=>{if(r.x)return mxCard(r,i,tagBtns);const p=r.path.split('/');p.pop();const fd=dirOf(r.frag);const t=tagOf(r.ref);const n=noteOf(r.ref);
+  return `<li class="${S.sel===r.ref?'on':''}${t?' t-'+t:''}"><button type="button" class="open" data-i="${i}">${lab?mxTag('sef'):''}<span class="ref">${esc(r.ref)}</span><span class="heref" dir="rtl">${esc(r.he)}</span><span class="path">${esc(p.join(' › '))}${famTag(r)}${only(r)?' · <span class="ftag">found only in the original</span>':''}</span><span class="frag" dir="${fd}">${fragHtml(r.frag)}</span></button><div class="tagrow">${tagBtns(t,i)}${n?`<span class="notep">Note: ${esc(n)}</span>`:''}</div></li>`}).join('');
  list._rows=rows;
  $('#pageInfo').textContent=S.q?`Page ${page+1} of ${pages.toLocaleString()}`:'';
  $('#prev').disabled=!S.q||page<=0;$('#next').disabled=!S.q||page>=pages-1;
@@ -1787,7 +1806,7 @@ function render(){
  $('#csvBtn').innerHTML=`${esc(what)} as CSV<small>${ps}${hint}</small>`;
  $('#copyBtn').innerHTML=`Copy ${esc(what.charAt(0).toLowerCase()+what.slice(1))}<small>${ps} · paste into a spreadsheet${hint}</small>`;
  const pageOnly=lb.kind==='page';$('#tfNone').textContent=pageOnly?'Untagged (this page)':'Untagged';
- S.pageIdx=page;S.pageCount=pages;S.clientPaged=!!(col||tagView||cv);
+ S.pageIdx=page;S.pageCount=pages;S.clientPaged=!!(col||tagView||cv||own);
  renderConn();
 }
 
@@ -1856,12 +1875,15 @@ function listBase(){
  if(S.cent!==null&&S.centRows)return{rows:S.centRows,kind:'century'};
  return{rows:S.rows,kind:'page'};
 }
-function exportRows(){return visible(listBase().rows)}
+/* what is listed, other sources included. Texts not loaded yet are {load} rows: exReady() fetches them first */
+function exportRows(){const b=listBase();if(!S.vis&&!S.cmp&&b.kind!=='tagged'&&mxOn()){if(b.kind==='page')return($('#list')._rows||[]);if(MX.src==='gen'||MX.src==='dss')return visible(mxAll()[MX.src].map(mxRow));if(MX.src==='all')return visible([...b.rows,...mxAll().all.map(mxRow)])}return visible(b.rows)}
+async function exReady(b){const n=exportRows().filter(r=>r.load).map(r=>r.load);if(!n.length)return;const t=b.innerHTML;b.textContent='Loading the texts…';try{await mxFill(n)}finally{b.innerHTML=t}}
 function toTable(sep){
  const q=v=>{v=String(v??'');return sep===','?'"'+v.replace(/"/g,'""')+'"':v.replace(/[\t\n]/g,' ')};
- const head=['Ref','Hebrew ref','Category path','Composed (year)','Tag','Note','Versions','Snippet','Link'];
- return[head,...exportRows().map(r=>[r.ref,r.he,r.path,rowYear(r)??'',TAGS[tagOf(r.ref)]||'',noteOf(r.ref),r.vers.map(v=>v.ver).join('; '),plain(r.frag),sUrl(r.ref)])].map(a=>a.map(q).join(sep)).join('\n');
+ const head=['Ref','Hebrew ref','Category path','Composed (year)','Tag','Note','Versions','Snippet','Link','Source','Date as listed'];
+ return[head,...exportRows().filter(r=>!r.load).map(r=>[r.ref,r.he,r.path,rowYear(r)??'',TAGS[tagOf(r.ref)]||'',noteOf(r.ref),r.vers.map(v=>v.ver).join('; '),plain(r.frag),...rowSrc(r)])].map(a=>a.map(q).join(sep)).join('\n');
 }
+const rowSrc=r=>r.x?[r.u||'',r.sr||MX_N[r.x],r.dt||'']:[sUrl(r.ref),'Sefaria',''];
 const sUrl=ref=>'https://www.sefaria.org/'+encodeURI(String(ref).replace(/:/g,'.').replace(/ /g,'_'));
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 const slug=()=>(norm(S.q).slice(0,40)||'search')+(S.cmp&&CM.b?'-vs-'+norm(CM.b).slice(0,40):'');
@@ -1881,8 +1903,8 @@ function ensureProject(){
  if(!p){p=S.projects[S.pid]={id:S.pid,query:S.q,settings:{mode:S.mode,match:S.match,flow:S.flow,slop:S.slop,rank:S.rank,filters:[...S.filters]},created:new Date().toISOString(),updated:'',searchedAt:S.searchedAt,total:S.total,tags:{},rows:{}};S.tags=p.tags;track('project-create')}
  return p;
 }
-const slim=r=>({ref:r.ref,he:r.he,path:r.path,date:r.date,frag:r.frag,ver:r.ver,fam:r.fam,vers:r.vers});
-function findRow(ref){return(S.collected||[]).find(r=>r.ref===ref)||S.rows.find(r=>r.ref===ref)||(curProj()&&curProj().rows[ref])||(S.cur&&S.cur.r.ref===ref?S.cur.r:null)}
+const slim=r=>({ref:r.ref,he:r.he,path:r.path,date:r.date,frag:r.frag,ver:r.ver,fam:r.fam,vers:r.vers,...mxKeep(r)});
+function findRow(ref){return(S.collected||[]).find(r=>r.ref===ref)||S.rows.find(r=>r.ref===ref)||($('#list')._rows||[]).find(r=>r.ref===ref)||(curProj()&&curProj().rows[ref])||(S.cur&&S.cur.r.ref===ref?S.cur.r:null)}
 function touch(p,ref){
  const t=p.tags[ref];
  if(!t||(!t.t&&!t.n)){delete p.tags[ref];delete p.rows[ref]}
@@ -1896,8 +1918,8 @@ function setNote(ref,n){const p=ensureProject();const cur=p.tags[ref]||{};cur.n=
 function projCounts(p){const c={rel:0,tan:0,irr:0,notes:0};for(const v of Object.values(p.tags)){if(v.t)c[v.t]++;if(v.n)c.notes++}return c}
 function projCsv(p){
  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
- const head=['Ref','Hebrew ref','Category path','Composed (year)','Tag','Note','Versions','Snippet','Link'];
- const rows=Object.values(p.rows).map(r=>{const t=p.tags[r.ref]||{};return[r.ref,r.he,r.path,rowYear(r)??'',TAGS[t.t]||'',t.n||'',(r.vers||[]).map(v=>v.ver).join('; '),plain(r.frag),sUrl(r.ref)]});
+ const head=['Ref','Hebrew ref','Category path','Composed (year)','Tag','Note','Versions','Snippet','Link','Source','Date as listed'];
+ const rows=Object.values(p.rows).map(r=>{const t=p.tags[r.ref]||{};return[r.ref,r.he,r.path,rowYear(r)??'',TAGS[t.t]||'',t.n||'',(r.vers||[]).map(v=>v.ver).join('; '),plain(r.frag),...rowSrc(r)]});
  return'﻿'+[head,...rows].map(a=>a.map(q).join(',')).join('\n');
 }
 function renderProjects(){
@@ -1907,7 +1929,7 @@ function renderProjects(){
 }
 function openProj(id){
  const p=S.projects[id];if(!p)return;const st=p.settings||{};
- ['mode','match','flow','rank'].forEach(k=>{if(typeof st[k]==='string'){S[k]=k==='rank'&&st[k]==='order'?'date':st[k];store.set(k==='rank'?'rank2':k,S[k])}});
+ ['mode','match','flow','rank'].forEach(k=>{if(typeof st[k]==='string'){S[k]=k==='rank'&&!['date','dateRev','score'].includes(st[k])?'':st[k];store.set(k==='rank'?'rank3':k,S[k])}});
  if(Number.isFinite(+st.slop)){S.slop=+st.slop;store.set('slop',S.slop)}
  S.filters=Array.isArray(st.filters)?[...st.filters]:[];store.set('filters',S.filters);
  $('#q').value=p.query;$('#q').dir=dirOf(p.query);
@@ -1924,9 +1946,9 @@ async function restoreAll(file){
    if(!p||typeof p.query!=='string'||!p.tags||typeof p.tags!=='object')continue;
    const tags={},rows={};
    for(const[k,v]of Object.entries(p.tags)){if(v&&typeof v==='object'&&(TAGS[v.t]||v.n))tags[k]={t:TAGS[v.t]?v.t:'',n:str(v.n)}}
-   for(const[k,r]of Object.entries(p.rows||{})){if(r&&tags[k])rows[k]={ref:str(r.ref||k),he:str(r.he),path:str(r.path),date:r.date,frag:str(r.frag),vers:Array.isArray(r.vers)?r.vers.map(v=>({ver:str(v&&v.ver),lang:str(v&&v.lang)})):[]}}
+   for(const[k,r]of Object.entries(p.rows||{})){if(r&&tags[k])rows[k]={ref:str(r.ref||k),he:str(r.he),path:str(r.path),date:r.date,frag:str(r.frag),vers:Array.isArray(r.vers)?r.vers.map(v=>({ver:str(v&&v.ver),lang:str(v&&v.lang)})):[],...mxKeep(r)}}
    const st=p.settings||{};
-   const clean={id:'',query:p.query,settings:{mode:str(st.mode||'tolerant'),match:str(st.match||'lemma'),flow:str(st.flow||'near'),slop:+st.slop||10,rank:str(st.rank||'score'),filters:Array.isArray(st.filters)?st.filters.filter(x=>typeof x==='string'):[]},created:str(p.created),updated:str(p.updated),searchedAt:str(p.searchedAt),total:+p.total||0,tags,rows};
+   const clean={id:'',query:p.query,settings:{mode:str(st.mode||'tolerant'),match:str(st.match||'lemma'),flow:str(st.flow||'near'),slop:+st.slop||10,rank:str(st.rank),filters:Array.isArray(st.filters)?st.filters.filter(x=>typeof x==='string'):[]},created:str(p.created),updated:str(p.updated),searchedAt:str(p.searchedAt),total:+p.total||0,tags,rows};
    const id=typeof p.id==='string'&&/^p[0-9a-z]+$/.test(p.id)?p.id:'p'+Math.random().toString(36).slice(2);clean.id=id;
    const ex=S.projects[id];if(!ex||String(clean.updated)>String(ex.updated)){S.projects[id]=clean;n++}
   }
@@ -1977,7 +1999,7 @@ function verBlocks(d,r,render){
 const famName=v=>{const f=v.languageFamilyName||'';return FAMS[f]||(f?f[0].toUpperCase()+f.slice(1):(v.language==='he'?'Hebrew':'English'))};
 function showViewer(){const v=$('#viewer');const was=v.classList.contains('open');if(!was){S.lastFocus=document.activeElement}v.classList.add('open');v.setAttribute('aria-hidden','false');$('#scrim').hidden=false;document.body.classList.add('lock');if(!was)setTimeout(()=>{try{$('#vClose').focus({preventScroll:true})}catch(e){}},30)}
 function closeViewer(){const v=$('#viewer');if(!v.classList.contains('open'))return;v.classList.remove('open');v.setAttribute('aria-hidden','true');$('#scrim').hidden=true;document.body.classList.remove('lock');try{S.lastFocus&&S.lastFocus.focus({preventScroll:true})}catch(e){}}
-const viewRows=()=>QT.on?QT.list||[]:$('#list')._rows||[],viewPages=()=>QT.on?[0,1]:[S.pageIdx||0,S.pageCount||1];
+const viewRows=()=>QT.on?QT.list||[]:($('#list')._rows||[]).filter(r=>!r.x),viewPages=()=>QT.on?[0,1]:[S.pageIdx||0,S.pageCount||1];
 function navIndex(){const rows=viewRows();return S.cur?rows.findIndex(r=>r.ref===S.cur.r.ref):-1}
 function syncNav(){const rows=viewRows(),i=navIndex(),[pi,pc]=viewPages();$('#vPrev').disabled=i<0||(i<=0&&pi<=0);$('#vNext').disabled=i<0||(i>=rows.length-1&&pi>=pc-1)}
 async function step(d){
@@ -1986,7 +2008,7 @@ async function step(d){
  const[pi,pc]=viewPages(),np=pi+d;if(np<0||np>=pc)return;
  $('#vPrev').disabled=$('#vNext').disabled=true;$('#vbody').innerHTML='<p class="muted">Loading the '+(d>0?'next':'previous')+' page…</p>';
  if(S.clientPaged){S.cpage=np;render()}else await search(np);
- const nr=$('#list')._rows||[];const t=d>0?nr[0]:nr[nr.length-1];if(t)openRef(t);else syncNav();
+ const nr=viewRows();const t=d>0?nr[0]:nr[nr.length-1];if(t)openRef(t);else syncNav();
 }
 async function openRef(r){
  track('passage-open',{corpus:corpusOf(r)});
@@ -2678,13 +2700,12 @@ document.addEventListener('click',e=>{if(e.target.closest('#byAgain')){BYB.err=f
 /* ---------- the Cairo Geniza ----------
    Two sources, kept apart. Princeton's documents were transcribed and described by scholars; MiDRASH's pages were read by a computer.
    Both are looked up in ready-made files in data/geniza/, so nothing is sent out. Titles of the computer-read manuscripts come from the National Library of Israel, asked by manuscript number. */
-const GN={p:null,m:null,f:{},d:{},t:{},key:'',word:'',tok:0,r:null,err:'',open:false,a:false,busy:false,dir:'data/geniza/'},GN_PX='ה ו ב ל מ ש כ וה וב ול ומ וש וכ שה שב של כש מה'.split(' ');
+const GN={p:null,m:null,f:{},d:{},t:{},tok:0,dir:'data/geniza/'},GN_PX='ה ו ב ל מ ש כ וה וב ול ומ וש וכ שה שב של כש מה'.split(' ');
 const gnFold=t=>t.normalize('NFD').replace(/[\u0300-\u036fʿʾ’‘']/g,'').toLowerCase();
 /* one plain Hebrew or English word, searched across the whole library */
-function gnWord(){const l=!S.vis&&!S.cmp&&!['any','rel','tan','irr'].includes(S.tf)&&nmWhole();if(!l||QP().kind!=='plain')return null;let w=String(QP().text||S.q).trim();if(l==='he')w=w.replace(/[\u0591-\u05c7"“”'״׳’‘]/g,'');else w=gnFold(w.replace(/["“”]/g,''));
+function gnWord(){if(!S.q||QP().kind!=='plain')return null;const l=HEB.test(S.q)?'he':'en';if(l==='he'&&settings().field!=='naive_lemmatizer')if(l==='en'&&/[^ -~“”‘’ʿʾ]/.test(S.q))return null;let w=String(QP().text||S.q).trim();if(l==='he')w=w.replace(/[\u0591-\u05c7"“”'״׳’‘]/g,'');else w=gnFold(w.replace(/["“”]/g,''));
  return(l==='he'?/^[א-ת]{2,}$/:/^[a-z]{3,}$/).test(w)?{w,l}:null}
 const gnHas=x=>!!x&&(srcOn('pgp')||x.l==='he'&&srcOn('mid'));
-const gnView=x=>x.l==='he'&&srcOn('mid')&&(!srcOn('pgp')||store.get('genV','a')==='b'||GN.r&&GN.r.w===x.w&&GN.r.ids&&!GN.r.ids.length&&GN.r.mid&&GN.r.mid.n&&!GN.a)?'b':'a';
 async function gnGet(u,j){if(GN.f[u])return GN.f[u];const r=await fetch(GN.dir+u);if(!r.ok)throw new Error('HTTP '+r.status);return GN.f[u]=j?await r.json():await r.text()}
 function gnLine(t,w,c){const s=('\n'+t).indexOf('\n'+w+c);if(s<0)return'';const e=t.indexOf('\n',s);return t.slice(s+w.length+1,e<0?t.length:e)}
 const gnForms=x=>x.l==='he'?[x.w]:[x.w,x.w+'s',x.w+'es',x.w+'im'];
@@ -2692,84 +2713,39 @@ async function gnPgp(x){GN.p=GN.p||await gnGet('p/meta.json',1);const set=new Se
  for(const w of gnForms(x)){const k=he?byFile(w):w.slice(0,2);if(!GN.p[he?'h':'e'].includes(k))continue;const L=gnLine(await gnGet(`p/${he?'h':'e'}/${k}.txt`),w,' ');let n=0;if(L)L.split(',').forEach(d=>{n+=parseInt(d,36);set.add(n)})}
  return[...set].sort((a,b)=>a-b)}
 /* the documents themselves, sixteen to a file */
-async function gnDocs(ids){const per=GN.p.per,F=[...new Set(ids.map(i=>Math.floor(i/per)))];await Promise.all(F.map(async f=>{GN.d[f]=GN.d[f]||await gnGet(`p/d/${f}.json`,1)}));
- return ids.map(i=>{const d=GN.d[Math.floor(i/per)][i%per];return{id:d[0],type:d[1]||'Document',sh:d[2],date:d[3],de:d[4],tx:d[5],by:d[6],tr:d[7]}})}
+async function gnLoad(ids){const F=[...new Set(ids.map(i=>Math.floor(i/GN.p.per)))].filter(f=>!GN.d[f]);for(let k=0;k<F.length;k+=12)await Promise.all(F.slice(k,k+12).map(async f=>{GN.d[f]=await gnGet(`p/d/${f}.json`,1)}))}
+const gnDoc=d=>({id:d[0],type:d[1]||'Document',sh:d[2],date:d[3],de:d[4],tx:d[5],by:d[6],tr:d[7]});
 async function gnMid(x){GN.m=GN.m||await gnGet('m/meta.json',1);const k=byFile(x.w),P=GN.m.parts[k];if(!P)return{n:0,pg:0,rows:[]};
  let i=0;while(i+1<P.length&&P[i+1]<=x.w)i++;const L=gnLine(await gnGet(`m/${k}-${i}.txt`),x.w,'\t');if(!L)return{n:0,pg:0,rows:[]};
  const v=L.split('\t');return{n:+v[0],pg:+v[1],rows:v.slice(2).map(r=>{const[id,a,b,c]=r.split('~');return{id,a,b,c}})}}
-async function loadGen(x){
- const[ids,mid]=await Promise.all([srcOn('pgp')?gnPgp(x):null,x.l==='he'&&srcOn('mid')?gnMid(x):null]);
- return{w:x.w,l:x.l,ids,docs:ids?await gnDocs(ids.slice(0,7)):[],mid,pgp:!!ids}}
 function gnCut(t,a,b,n){let s=Math.max(0,a-n),e=Math.min(t.length,b+n);while(s>0&&!/\s/.test(t[s-1]))s--;while(e<t.length&&!/\s/.test(t[e]))e++;
- return(s?'… ':'')+esc(t.slice(s,a))+'<mark>'+esc(t.slice(a,b))+'</mark>'+esc(t.slice(b,e))+(e<t.length?' …':'')}
-/* the first place a text has the word: letters before it may be a prefix */
+ return(s?'… ':'')+t.slice(s,a)+'<b>'+t.slice(a,b)+'</b>'+t.slice(b,e)+(e<t.length?' …':'')}
+/* the first place a text has the word, marked with <b> as in Sefaria’s snippets: letters before it may be a prefix */
 function gnFind(t,x,n){const R=x.l==='he'?/[א-ת](?:["'״׳”“’‘]?[א-ת])+/g:/[\p{L}\p{M}ʿʾ’]+/gu,F=gnForms(x);let m;
  while((m=R.exec(t))){const w=x.l==='he'?m[0].replace(/[^א-ת]/g,''):gnFold(m[0]);if(F.includes(w)||x.l==='he'&&x.w.length>2&&w.endsWith(x.w)&&GN_PX.includes(w.slice(0,-x.w.length)))return gnCut(t,m.index,m.index+m[0].length,n)}
  return''}
 const gnShort=(t,n)=>t.length<=n?t:t.slice(0,n).replace(/\s+\S*$/,'')+'…';
 function gnDate(d){if(!d)return'No date';const y=[...new Set(d.replace('~','').split('/').map(s=>String(+s.slice(0,4))))].filter(s=>s!=='NaN');return(d[0]==='~'?'About ':'')+y.join('–')}
 const gnUrl=d=>`https://geniza.princeton.edu/en/documents/${d.id}/`,gnMs=r=>`https://www.nli.org.il/en/manuscripts/NNL_ALEPH${r.id}`;
-function gnDocRow(d,x){const inDe=x.l==='en'&&gnFind(d.de,x,90),q=inDe?'':gnFind(x.l==='he'?d.tx:d.tr,x,x.l==='he'?45:70);
- return`<div class="gnq"><span class="gnd">${esc(gnDate(d.date))}</span><div><a href="${gnUrl(d)}" target="_blank" rel="noopener">${esc(d.type)} · ${esc(d.sh)}</a>${inDe?`<p>${inDe}</p>`:(d.de?`<p>${esc(gnShort(d.de,170))}</p>`:'')+(q?`<p class="${x.l==='he'?'he':'gnt'}"${x.l==='he'?' lang="he" dir="rtl"':''}>${q}</p>`:'')}${q&&x.l==='he'&&d.by?`<small>Transcribed by ${esc(d.by)}</small>`:''}</div></div>`}
-function gnMsRow(r){const t=GN.t[r.id];
- return`<div class="gnq one"><div><a href="${gnMs(r)}" target="_blank" rel="noopener">${t&&t.t?`<bdi>${esc(t.t)}</bdi>`:'Manuscript '+esc(r.id)}</a>${t&&t.lib?`<small>${esc(t.lib)}</small>`:''}<p class="he" lang="he" dir="rtl">… ${esc(r.a)} <mark>${esc(r.b)}</mark> ${esc(r.c)} …</p></div></div>`}
 /* titles and holding libraries, from the library's public manuscript records; the list works without them. An example has them saved, as "gen" in its pack */
-function gnTitles(rows){const need=rows.filter(r=>!(r.id in GN.t));if(!need.length||location.protocol==='file:')return;if(exLive()&&EX.on.gen&&need.every(r=>r.id in EX.on.gen)){need.forEach(r=>{GN.t[r.id]=EX.on.gen[r.id]});requestAnimationFrame(drawGen);return}need.forEach(r=>{GN.t[r.id]=null});const tok=GN.tok;
+function gnTitles(rows){const need=rows.filter(r=>!(r.id in GN.t));if(!need.length||location.protocol==='file:')return;if(exLive()&&EX.on.gen&&need.every(r=>r.id in EX.on.gen)){need.forEach(r=>{GN.t[r.id]=EX.on.gen[r.id]});MX.R.clear();mxSoon();return}need.forEach(r=>{GN.t[r.id]=null});const tok=GN.tok;
  Promise.all(need.map(async r=>{const ac=typeof AbortController==='function'?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),12000):0;try{const q=await fetch(`https://iiif.nli.org.il/IIIFv21/${r.id}/manifest`,ac?{signal:ac.signal}:{});if(!q.ok)return;const j=await q.json(),a=String([].concat(j.attribution||'')[0]||'');
-  GN.t[r.id]={t:gnShort(String([].concat(j.label||'')[0]||'').replace(/[.\s]+$/,'').replace(/;(?=\S)/g,'; '),110),lib:a.replace(/^(From the collections? of:?|Courtesy of( the)?)\s*/i,'').replace(/["“״]?Ktiv["”״]? Project.*$/i,'').replace(/,?\s*The National Library of Israel[.,\s]*$/i,'').replace(/[,.\s]+$/,'')}}catch(e){}finally{clearTimeout(tm)}})).then(()=>{if(tok===GN.tok)drawGen()})}
-/* the group above the results on the Passages page. It loads its own counts, stays closed until asked for, and is never part of Sefaria's totals */
-function drawGen(){
- const card=$('#genCard'),box='#gen',F=$('#genFoot'),x=gnWord(),T=$('#genTog');if(!gnHas(x)){card.hidden=true;return}
- const key=[x.l,x.w,srcOn('pgp'),srcOn('mid')].join();
- if(GN.key!==key){if(GN.word!==x.w){GN.word=x.w;GN.open=GN.a=false}GN.key=key;GN.tok++;GN.r=null;GN.err='';GN.busy=false;const tok=GN.tok;
-  loadGen(x).then(v=>{if(tok===GN.tok)GN.r=v},()=>{if(tok===GN.tok)GN.err=genErr()}).then(()=>{if(tok===GN.tok)drawGen()})}
- const R=GN.r,nd=R&&R.ids?R.ids.length:0,nm=R&&R.mid?R.mid.n:0;card.hidden=!!R&&!nd&&!nm;if(card.hidden)return;
- $('#genSum').textContent=GN.err?GN.open?'':GN.err:GN.open&&R?'Not part of the count above.':R?`${[nd?`${nd.toLocaleString()} document${nd===1?'':'s'} ${x.l==='he'?'read':'described'} by scholars`:'',nm?`about ${nm.toLocaleString()} manuscripts read by computer`:''].filter(Boolean).join(' and ').replace(/^a/,'A')} ${nd+nm===1?'has':'have'} this word. Not part of the count above.`:'Looking through the Geniza files…';
- card.classList.toggle('shut',!GN.open);$('#genBody').hidden=!GN.open;{const o=$('#genOpen');o.textContent=GN.open?'Hide':'Show';o.setAttribute('aria-expanded',String(!!GN.open));o.setAttribute('aria-label',(GN.open?'Hide':'Show')+' the Cairo Geniza list')}
- if(!GN.open)return;say('#genNote','');F.innerHTML='';
- const v=gnView(x);T.hidden=!(x.l==='he'&&srcOn('pgp')&&srcOn('mid'));document.querySelectorAll('[data-gv]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gv===v)));
- if(GN.err){$(box).innerHTML=`<p class="muted small">${esc(GN.err)} <button type="button" class="nclear" id="genAgain">Try again</button></p>`;return}
- const G=GN.r;if(!G||(v==='a'?!G.ids:!G.mid)){load(box,'Looking through the Geniza files…');return}
- const more=(n,all)=>n<all?`<button type="button" class="more" id="genMore">${GN.busy?'Loading…':`Show ${Math.min(14,all-n)} more`}</button>`:'';
- if(v==='a'){const n=G.ids.length;
-  F.innerHTML='Documents, descriptions and transcriptions from the <a href="https://geniza.princeton.edu/en/" target="_blank" rel="noopener">Princeton Geniza Project</a> (December 2026), under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, shortened here.';
-  const about=x.l==='he'?'Looks through the 7,000 or so documents that scholars have typed out, for the word as typed, with or without a prefix. Many are in Judeo-Arabic, which is written in Hebrew letters, so a match can be an Arabic word that looks the same. “About” marks a date scholars worked out from other clues.':'Looks through scholars’ English descriptions of about 36,600 documents and their translations, not the Hebrew and Arabic originals. “About” marks a date scholars worked out from other clues.';
-  if(!n){say('#genNote',`None of the documents ${x.l==='he'?'scholars have typed out':'scholars have described'} have this word.`,about);$(box).innerHTML='';return}
-  say('#genNote',`${n.toLocaleString()} ${n===1?'document has':'documents have'} this word: letters, contracts, lists and other papers of everyday life, mostly from the 10th to 13th centuries. ${G.docs[0].date&&G.docs[0].date[0]!=='~'&&n>1?'Those with exact dates come first. ':''}${tapW()} one to see it.`,about);
-  $(box).innerHTML=G.docs.map(d=>gnDocRow(d,x)).join('')+more(G.docs.length,n);return}
- const m=G.mid;
- F.innerHTML='Readings from <a href="https://doi.org/10.5281/zenodo.17734473" target="_blank" rel="noopener">MiDRASH Automatic Transcriptions of the Cairo Geniza Fragments</a> (Stökl Ben Ezra and others, 2025), under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, shortened here. Titles from the National Library of Israel.';
- const about='A computer read about 948,500 page images. The word itself is usually right, but the words around it often aren’t, so check the page before you quote it. Many of these manuscripts are copies of the Bible, the Talmud and prayers. Words found in fewer than five manuscripts are left out. The lines shown are picked at random from the clearer ones.';
- if(!m.n){say('#genNote','The computer found this word in fewer than five manuscripts, too few to rely on.',about);$(box).innerHTML='';return}
- say('#genNote',`A computer found this word in about ${m.n.toLocaleString()} manuscripts. These readings have mistakes. ${m.rows.length?`Here ${m.rows.length===1?'is one':'are '+m.rows.length}, picked at random. ${tapW()} one to see the page images.`:''}`,about);
- $(box).innerHTML=m.rows.map(gnMsRow).join('');if(m.rows.length)gnTitles(m.rows)}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-gv]');if(b){store.set('genV',b.dataset.gv);GN.a=b.dataset.gv==='a';drawGen();return}
- if(e.target.closest('#genOpen')){GN.open=!GN.open;if(GN.open)track('geniza-open',{});drawGen();return}
- if(e.target.closest('#genAgain')){GN.key='';drawGen();return}
- if(!e.target.closest('#genMore')||GN.busy||!GN.r)return;const G=GN.r,tok=GN.tok,k=G.docs.length;GN.busy=true;drawGen();
- gnDocs(G.ids.slice(k,k+14)).then(d=>{G.docs.push(...d)}).catch(()=>{}).finally(()=>{GN.busy=false;if(tok===GN.tok)drawGen()})});
-const genErr=()=>'Couldn’t load the Geniza files just now.';
+  GN.t[r.id]={t:gnShort(String([].concat(j.label||'')[0]||'').replace(/[.\s]+$/,'').replace(/;(?=\S)/g,'; '),110),lib:a.replace(/^(From the collections? of:?|Courtesy of( the)?)\s*/i,'').replace(/["“״]?Ktiv["”״]? Project.*$/i,'').replace(/,?\s*The National Library of Israel[.,\s]*$/i,'').replace(/[,.\s]+$/,'')}}catch(e){}finally{clearTimeout(tm)}})).then(()=>{if(tok===GN.tok){MX.R.clear();mxSoon()}})}
 /* ---------- the Dead Sea Scrolls ----------
-   Martin Abegg's transcriptions, from the ETCBC's open dataset, looked up in ready-made files in data/scrolls/, so nothing is sent out. Its own list, never part of Sefaria's totals.
+   Martin Abegg's transcriptions, from the ETCBC's open dataset, looked up in ready-made files in data/scrolls/, so nothing is sent out. Never part of Sefaria's totals.
    Each word is marked by how much of it survives: 0 all of it, 1 part of it, 2 none (editors filled it in). In a line, [ ] is filled in by editors, { } crossed out by the scribe,
    * an uncertain letter, ◦ an unreadable one, … a gap, ▯ a blank left by the scribe. */
-const DS={m:null,f:{},t:{},key:'',tok:0,r:null,err:'',open:false,v:'',rb:false,n:7,more:{},near:new Set(),busy:false,dir:'data/scrolls/'};
+const DS={m:null,f:{},t:{},dir:'data/scrolls/'};
 async function dsGet(u,j){if(DS.f[u])return DS.f[u];const r=await fetch(DS.dir+u);if(!r.ok)throw new Error('HTTP '+r.status);return DS.f[u]=j?await r.json():await r.text()}
-const dsWord=()=>{const x=srcOn('dss')?gnWord():null;return x&&x.l==='he'?x.w:null};
 /* every line that has the word: with or without a prefix, or any form of it when what was typed is a dictionary form */
 async function dsFind(w){DS.m=DS.m||await dsGet('meta.json',1);const M=DS.m,k=byFile(w),L=M.h.includes(k)?gnLine(await dsGet(`h/${k}.txt`),w,' '):'';let i=0,s=0;const R=new Map();
  if(L)for(const h of L.split(',')){const[d,...p]=h.split('.');i+=parseInt(d,36);while(s+1<M.s.length&&M.s[s+1][3]<=i)s++;
   const at=p.map(x=>parseInt(x,36)),o={i,at:at.map(x=>Math.floor(x/3)),lost:at.every(x=>x%3===2)};if(!R.has(s))R.set(s,{s,hits:[]});R.get(s).hits.push(o)}
  return[...R.values()]}
-/* what the list shows now: writings or Bible copies, with or without lines where the whole word was filled in, fullest scrolls first, and in each the lines where the word survives first */
-function dsSide(b){return DS.r.filter(x=>DS.m.s[x.s][2]===b).map(x=>({s:x.s,hits:DS.rb?[...x.hits].sort((a,c)=>a.lost-c.lost):x.hits.filter(h=>!h.lost)})).filter(x=>x.hits.length).sort((a,c)=>c.hits.length-a.hits.length||a.s-c.s)}
-const dsSum=(b,lost)=>DS.r.reduce((n,x)=>n+(b===null||DS.m.s[x.s][2]===b?x.hits.filter(h=>h.lost===lost).length:0),0);
 const dsLine=i=>{const c=DS.t[Math.floor(i/DS.m.per)];return c&&c[i%DS.m.per]};
 async function dsLoad(ids){const F=[...new Set(ids.map(i=>Math.floor(i/DS.m.per)))].filter(f=>!DS.t[f]);for(let k=0;k<F.length;k+=12)await Promise.all(F.slice(k,k+12).map(async f=>{DS.t[f]=await dsGet(`t/${f}.json`,1)}))}
-const dsShown=()=>dsSide(DS.v==='b'?1:0).slice(0,DS.n).map(x=>({s:x.s,all:x.hits.length,hits:x.hits.slice(0,DS.more[x.s]||1)}));
 /* the lines next to one, in the same column or fragment */
 function dsAround(i,s){const M=DS.m,a=M.s[s][3],b=s+1<M.s.length?M.s[s+1][3]:M.lines,f=(dsLine(i)||[])[0],o=[];for(let k=Math.max(a,i-3);k<=Math.min(b-1,i+3);k++){const l=dsLine(k);if(l&&l[0]===f)o.push(k)}return o}
-function dsNeed(){const M=DS.m,o=[];dsShown().forEach(x=>x.hits.forEach(h=>{o.push(h.i);if(DS.near.has(h.i))for(let k=-3;k<=3;k++)if(h.i+k>=0&&h.i+k<M.lines)o.push(h.i+k)}));return o}
 /* one line as HTML, with the words at these places marked */
 function dsHtml(t,at){let rb=false,cut=false;
  return t.split(' ').map((w,n)=>{let h='',run='',cls='';const put=()=>{if(run)h+=cls?`<span class="${cls}">${run}</span>`:run;run=''};
@@ -2780,42 +2756,103 @@ function dsHtml(t,at){let rb=false,cut=false;
 const dsPlain=t=>t.replace(/\*/g,'').replace(/▯/g,' ').replace(/ +/g,' ').trim();
 function dsWhere(l){const f=l[0],m=/^f(\d+)([ivx]*)$/.exec(f);
  return(/^\d+$/.test(f)?`Column ${f}`:m?`Fragment ${m[1]}${m[2]?`, column ${m[2]}`:''}`:/^f/.test(f)?`Fragment${/[_+|]/.test(f)?'s':''} ${f.slice(1).replace(/_/g,'–')}`:f?`Part ${f.replace(/_/g,'–')}`:'')+`${f?', line ':'Line '}${l[1]}`}
-function dsRow(x){const c=DS.m.s[x.s],left=x.all-x.hits.length;
- return`<div class="gnq one"><div><b class="dsn">${esc(c[1]||'Unnamed text')}</b> <small class="dsw"><bdi>${esc([c[0],c[4],`${x.all.toLocaleString()} line${x.all===1?'':'s'}`].filter(Boolean).join(' · '))}</bdi></small>${x.hits.map(h=>{const l=dsLine(h.i);if(!l)return'';const nr=DS.near.has(h.i);
-  return`<div class="dsl"><small>${esc((l[2]?l[2]+' · ':'')+dsWhere(l))}${h.lost?' · filled in by editors':''}</small><p class="he" lang="he" dir="rtl">${nr?dsAround(h.i,x.s).map(k=>`<span class="dsk${k===h.i?' on':''}">${dsHtml(dsLine(k)[3],k===h.i?h.at:null)}</span>`).join(''):dsHtml(l[3],h.at)}</p><button type="button" class="linkbtn" data-dsnear="${h.i}" aria-expanded="${nr}">${nr?'Only this line':'Lines around it'}</button></div>`}).join('')}${left?`<button type="button" class="linkbtn dsm" data-dsmore="${x.s}">Show ${left>10?'10 more of its':left===1?'its other':`its other ${left}`} line${left===1?'':'s'}</button>`:''}</div></div>`}
-const dsLines=n=>`${n.toLocaleString()} line${n===1?'':'s'}`;
-function drawDs(){
- const card=$('#dsCard'),box='#ds',w=dsWord();if(!w){card.hidden=true;return}
- if(DS.key!==w){Object.assign(DS,{key:w,r:null,err:'',open:false,v:'',rb:false,n:7,more:{},near:new Set(),busy:false});const tok=++DS.tok;
-  dsFind(w).then(r=>{if(tok===DS.tok){DS.r=r;DS.v=dsSum(0,false)||!dsSum(1,false)&&dsSum(0,true)?'a':'b'}},()=>{if(tok===DS.tok)DS.err='Couldn’t load the Dead Sea Scrolls files just now.'}).then(()=>{if(tok===DS.tok)drawDs()})}
- const R=DS.r;card.hidden=!!R&&!R.length;if(card.hidden)return;
- const got=R?dsSum(null,false):0,lost=R?dsSum(null,true):0,sc=R?R.filter(x=>x.hits.some(h=>!h.lost)).length:0;
- $('#dsSum').textContent=DS.err?DS.open?'':DS.err:DS.open&&R?'Not part of the count above.':R?got?`${dsLines(got)} in ${sc.toLocaleString()} scroll${sc===1?'':'s'} ${got===1?'has':'have'} this word. Not part of the count above.`:`This word doesn’t survive in the scrolls, but editors filled it in on ${dsLines(lost)}. Not part of the count above.`:'Looking through the scrolls…';
- card.classList.toggle('shut',!DS.open);$('#dsBody').hidden=!DS.open;{const o=$('#dsOpen');o.textContent=DS.open?'Hide':'Show';o.setAttribute('aria-expanded',String(DS.open));o.setAttribute('aria-label',(DS.open?'Hide':'Show')+' the Dead Sea Scrolls list')}
- if(!DS.open)return;
- const T=$('#dsTog'),K=$('#dsRb');if(DS.err||!R){T.hidden=K.hidden=true;say('#dsNote','');$('#dsKey').hidden=true;if(DS.err)$(box).innerHTML=`<p class="muted small">${esc(DS.err)} <button type="button" class="nclear" id="dsAgain">Try again</button></p>`;else load(box,'Looking through the scrolls…');return}
- const b=DS.v==='b'?1:0,side=dsSide(b),kept=dsSum(b,false),gone=dsSum(b,true);
- T.hidden=!R.some(x=>DS.m.s[x.s][2]===0)||!R.some(x=>DS.m.s[x.s][2]===1);document.querySelectorAll('[data-dsv]').forEach(q=>q.setAttribute('aria-pressed',String(q.dataset.dsv===DS.v)));
- K.hidden=!gone;$('#dsRbT').textContent=`Also show ${dsLines(gone)} where editors filled in the whole word`;$('#dsRbI').checked=DS.rb;$('#dsKey').hidden=!side.length;
- const what=b?'the scrolls that are copies of books of the Bible':'the scrolls’ other writings, such as community rules, hymns and commentaries';
- say('#dsNote',kept?`In ${what}, ${dsLines(kept)} ${kept===1?'has':'have'} this word where the text survives, at least in part. The scrolls with the most lines come first.`:gone?`In ${what}, this word appears only where editors filled a gap.`:`This word isn’t in ${what}.`,
-  'The scrolls were found from 1947 on in caves by the Dead Sea, mostly at Qumran, and most were copied between the 3rd century BCE and the 1st century CE. The list looks for the word with or without a prefix, and when you type a dictionary form it also finds its other forms and spellings, such as כול for כל. Words that are spelled alike are found together. Most scrolls are in pieces, and about four words in ten in these transcriptions are the editors’ best guess at what is missing. Those guesses are in gray brackets and aren’t counted unless you ask for them. One text here isn’t from the caves: the Damascus Document marked CD, which was copied in the Middle Ages and found in the Cairo Geniza.');
- const need=dsNeed();if(need.some(i=>!dsLine(i))){if(!DS.busy){DS.busy=true;const tok=DS.tok;if(!$(box).querySelector('.gnq'))load(box,'Opening the scrolls…');
-   dsLoad(need).catch(()=>{if(tok===DS.tok)DS.err='Couldn’t load the Dead Sea Scrolls files just now.'}).then(()=>{if(tok===DS.tok){DS.busy=false;drawDs()}})}return}
- const f=document.activeElement&&$(box).contains(document.activeElement)?document.activeElement.dataset:null,sel=f&&(f.dsnear?`[data-dsnear="${f.dsnear}"]`:f.dsmore?`[data-dsmore="${f.dsmore}"]`:'#dsMore');
- const S7=dsShown(),rest=side.length-S7.length;$(box).innerHTML=S7.map(dsRow).join('')+(rest>0?`<button type="button" class="more" id="dsMore">Show ${Math.min(14,rest)} more scroll${rest===1?'':'s'}</button>`:'');
- if(sel){const e=$(box).querySelector(sel);if(e)e.focus({preventScroll:true})}}
+/* ---------- one list from every source ----------
+   Sefaria's results come from its search, 50 at a time. The scrolls and the Geniza are looked up here, so the whole list of their matches is known at once, and each one gets a place among Sefaria's results:
+   in date order after the results at least as old, in best-match order one for every six of Sefaria's (which are often editions of the same few passages, listed once), the two sources taking turns. c[j] is how many of Sefaria's results come before the j-th of them, so its place
+   in the whole list is c[j]+j, and any page can be put together from one request to Sefaria. Totals from Sefaria (S.total, the charts) never include them. */
+const MX={src:'all',mid:false,rb:false,key:'',word:'',yr:null,R:new Map(),memo:null,busy:false,tried:'',near:new Set(),wait:null};
+const MX_N={sef:'Sefaria',gen:'Cairo Geniza',dss:'Dead Sea Scrolls'},MX_PER=100;
+const mxWord=()=>{const x=S.cent===null&&!S.filters.length?gnWord():null;return x&&(gnHas(x)||x.l==='he'&&srcOn('dss'))?x:null};
+const mxTagV=()=>['any','rel','tan','irr'].includes(S.tf);
+/* the order in use. Until the reader picks one: best match where sources are mixed, oldest first everywhere else (Patterns and Compare always, which their saved examples count on) */
+const rk=()=>S.rank||(!S.vis&&!S.cmp&&mxWord()?'score':'date');
+/* looks up the word in each source, once; draws again if it finishes after the page */
+function mxLoad(){const x=mxWord();if(!x)return null;const key=[x.l,x.w,srcOn('dss'),srcOn('pgp'),srcOn('mid')].join();
+ if(MX.key!==key){if(MX.word!==x.w)Object.assign(MX,{word:x.w,src:'all',mid:false,rb:false,near:new Set()});Object.assign(MX,{key,ds:null,gn:null,mdr:null,err:{},R:new Map(),memo:null});GN.tok++;
+  const go=(on,k,f)=>on?f().then(v=>{if(MX.key===key)MX[k]=v},()=>{if(MX.key===key)MX.err[k]=1}):0,he=x.l==='he';
+  MX.wait=Promise.all([go(he&&srcOn('dss'),'ds',()=>dsFind(x.w)),go(srcOn('pgp'),'gn',()=>gnPgp(x)),go(he&&srcOn('mid'),'mdr',()=>gnMid(x))]).then(()=>{if(MX.key===key){MX.memo=null;MX.done=key;mxSoon()}})}
+ if(rk()!=='score'&&!MX.yr&&!MX.yrP)MX.yrP=gnGet('p/years.json',1).then(y=>{MX.yr=y},()=>{MX.yr=[]}).then(()=>{MX.memo=null;mxSoon()});
+ return Promise.all([MX.wait,rk()!=='score'?MX.yrP:0])}
+let mxT=0;const mxSoon=()=>{if(mxT)return;mxT=1;requestAnimationFrame(()=>{mxT=0;if(!S.vis&&!S.cmp&&!$('#list').classList.contains('loading'))render()})};
+/* every match outside Sefaria that is switched on, in the order in use */
+function mxAll(){
+ const o=rk(),k=[MX.key,o,MX.mid,MX.rb,!!MX.ds,!!MX.gn,!!MX.mdr,!!MX.yr].join();if(MX.memo&&MX.memo.k===k)return MX.memo;
+ const turns=a=>{const n={};return a.map((x,i)=>{n[x.s]=(n[x.s]||0)+1;return[n[x.s],i,x]}).sort((p,q)=>p[0]-q[0]||p[1]-q[1]).map(p=>p[2])};
+ const dss=turns((MX.ds||[]).flatMap(b=>b.hits.filter(h=>MX.rb||!h.lost).map(h=>({x:'dss',k:'d'+h.i,s:b.s,h,y:-100})))),gen=(MX.gn||[]).map(i=>({x:'gen',k:'g'+i,i,y:MX.yr&&MX.yr[i]||1100}));
+ if(MX.mid&&MX.mdr)MX.mdr.rows.forEach((r,i)=>gen.splice(Math.min(gen.length,i*3+1),0,{x:'gen',k:'m'+r.id,m:r,y:1100}));
+ const by=o==='dateRev'?(a,b)=>b.y-a.y:(a,b)=>a.y-b.y;let all=[];
+ if(o==='score')for(let i=0;i<Math.max(dss.length,gen.length);i++){if(dss[i])all.push(dss[i]);if(gen[i])all.push(gen[i])}
+ else{dss.sort(by);gen.sort(by);all=[...dss,...gen].sort(by)}
+ return MX.memo={k,dss,gen,all}}
+const mxOn=()=>{if(!mxWord())return false;const A=mxAll();return!!(A.all.length||MX.mdr&&MX.mdr.rows.length||(MX.ds||[]).length)};
+const mxHits=()=>Math.min(S.hits,MAXR);
+/* what page p holds: which of Sefaria's results (start, n) and which others (from, to) */
+function mxPlan(p){
+ const A=MX.src==='all'&&mxWord()?mxAll().all:[],H=mxHits(),o=rk(),lo=p*S.size,hi=lo+S.size;let c;
+ if(o==='score')c=j=>Math.min(6*(j+1),H);
+ else{const Y=(S.hy||[]).map(b=>[+b.key,b.doc_count]).sort((a,b)=>a[0]-b[0]),C=new Map();c=j=>{const y=A[j].y;if(!C.has(y))C.set(y,Math.min(H,Y.reduce((n,b)=>n+((o==='dateRev'?b[0]>y:b[0]<=y)?b[1]:0),0)));return C.get(y)}}
+ let a=0,z=A.length;while(a<z){const m=(a+z)>>1;c(m)+m<lo?a=m+1:z=m}const from=a;z=A.length;while(a<z){const m=(a+z)>>1;c(m)+m<hi?a=m+1:z=m}
+ const start=Math.min(H,lo-from);return{A,c,from,to:a,start,n:Math.max(0,Math.min(H-start,S.size-(a-from))),pages:Math.max(1,Math.ceil((H+A.length)/S.size))}}
+/* a page of the list; null when Sefaria's part of it still has to be fetched */
+function mxPage(P){const g=S.got;if(!g||g.rk!==rk()||P.n&&(P.start<g.a||P.start+P.n>g.b))return null;
+ const R=P.n?S.rows.filter(r=>r.hi>=P.start&&r.hi<P.start+P.n):[],o=[],k=P.to-P.from;let j=P.from;
+ /* best match: spread evenly over the passages on the page */
+ if(rk()==='score'){R.forEach((r,i)=>{while(j<P.to&&Math.floor((j-P.from+1)*R.length/(k+1))<=i&&i)o.push(mxRow(P.A[j++]));o.push(r)});while(j<P.to)o.push(mxRow(P.A[j++]));return o}
+ for(const r of R){while(j<P.to&&P.c(j)<=r.hi)o.push(mxRow(P.A[j++]));o.push(r)}while(j<P.to)o.push(mxRow(P.A[j++]));return o}
+/* fetches Sefaria's part of a page without starting the search over, so counts, charts and maps stay as they are */
+async function mxFetch(p){
+ const P=mxPlan(p),req=++S.req,r=rk();S.err=null;S.page=p;$('#list').classList.add('loading');
+ try{if(P.n){const b=body(P.start,p?P.n:S.size);delete b.aggs;b.aggs=[];const d=parse(await sw(b));if(req!==S.req)return;S.rows=mxMark(d.rows,b.start);S.got={rk:r,a:b.start,b:b.start+b.size}}else S.got={rk:r,a:P.start,b:P.start}}
+ catch(e){if(req!==S.req)return;S.err={msg:netErr(e),retry:()=>mxFetch(p)}}
+ $('#list').classList.remove('loading');render()}
+const mxMark=(rows,start)=>{rows.forEach((r,i)=>{r.hi=start+i});return dedupe(rows)};
+/* one match as a row like Sefaria's, so tags, exports and both layouts treat it the same; {load} until its text is here */
+function mxRow(t){
+ let r=MX.R.get(t.k);if(r)return r;
+ if(t.x==='dss'){const l=dsLine(t.h.i);if(!l)return{x:'dss',load:t,ref:''};const c=DS.m.s[t.s],cd=c[0]==='CD',wh=dsWhere(l);
+  r={x:'dss',ref:`${c[0]}, ${wh}`,ti:l[2]||c[1]||'Unnamed text',si:c[0],sub:[l[2]?c[1]:'',cd?'copied in the Middle Ages, found in the Cairo Geniza':c[4],wh].filter(Boolean).join(' · '),
+   nt:[c[2]?'copy of a book of the Bible':'',t.h.lost?'word filled in by editors':''].filter(Boolean).join(', '),raw:[l[3],t.h.at],li:t.h.i,s:t.s,u:'https://github.com/ETCBC/dss',
+   path:MX_N.dss+'/'+(c[2]?'Bible copies':'Other writings')+'/'+(c[1]||c[0]),frag:l[3].split(' ').map((w,i)=>t.h.at.includes(i)?`<b>${dsPlain(w)}</b>`:dsPlain(w)).join(' '),dt:'',sr:'ETCBC Dead Sea Scrolls dataset, Martin Abegg (CC BY-NC 4.0)'}}
+ else if(t.m){const m=t.m,T=GN.t[m.id];r={x:'gen',mr:1,ref:'Manuscript '+m.id,ti:T&&T.t||'Manuscript '+m.id,sub:[T&&T.lib,'No date'].filter(Boolean).join(' · '),nt:'read by a computer, may contain mistakes',u:gnMs(m),path:MX_N.gen+'/Read by computer',frag:`… ${m.a} <b>${m.b}</b> ${m.c} …`,dt:'',sr:'MiDRASH (CC BY 4.0)'}}
+ else{const D=GN.d[Math.floor(t.i/GN.p.per)];if(!D)return{x:'gen',load:t,ref:''};const d=gnDoc(D[t.i%GN.p.per]),x=mxWord(),he=x.l==='he',inDe=!he&&gnFind(d.de,x,90),q=inDe||gnFind(he?d.tx:d.tr,x,he?45:70);
+  r={x:'gen',ref:`${d.sh} (PGP ${d.id})`,ti:`${d.type} · ${d.sh}`,sub:gnDate(d.date)+(he&&d.by?' · transcribed by '+d.by:''),nt:!he&&q&&!inDe?'in an English translation':'',de:inDe?'':gnShort(d.de||'',170),u:gnUrl(d),path:MX_N.gen+'/'+d.type.replace(/\//g,' or '),frag:q,dt:gnDate(d.date),sr:'Princeton Geniza Project (CC BY-NC 4.0)'}}
+ Object.assign(r,{he:'',date:null,fam:'',ver:r.sr,vers:[{ver:r.sr}]});MX.R.set(t.k,r);return r}
+/* the texts behind these rows, 12 files at a time; false if some couldn't be loaded */
+async function mxFill(ts){const D=[],G=[];ts.forEach(t=>{if(t.x==='dss')D.push(t.h.i);else if(!t.m)G.push(t.i)});
+ const a=await Promise.allSettled([D.length?dsLoad(D):0,G.length?gnLoad(G):0]);return a.every(x=>x.status==='fulfilled')}
+function mxNeed(rows){const n=rows.filter(r=>r.load).map(r=>r.load);if(!n.length||MX.busy)return;const id=MX.key+n[0].k;if(MX.tried===id)return;MX.busy=true;mxFill(n).then(ok=>{MX.tried=ok?'':id;MX.busy=false;mxSoon()})}
+/* only the fields a tagged row needs to be shown again later; also cleans rows from a backup file */
+function mxKeep(r){if(r.x!=='dss'&&r.x!=='gen')return{};const o={x:r.x};['ti','si','sub','nt','de','u','dt','sr'].forEach(k=>{if(r[k])o[k]=String(r[k])});if(!/^https:\/\//.test(o.u||''))delete o.u;if(r.mr)o.mr=1;
+ if(Array.isArray(r.raw)&&typeof r.raw[0]==='string'&&Array.isArray(r.raw[1]))o.raw=[r.raw[0],r.raw[1].map(Number)];return o}
+const mxTag=(k,nt)=>`<span class="mxt mx-${k}"><i></i>${MX_N[k]}${nt?` <small>· ${esc(nt)}</small>`:''}</span>`;
+const mxText=r=>r.raw?dsHtml(r.raw[0],r.raw[1]):fragHtml(r.frag);
+function mxCard(r,i,tags){
+ if(r.load)return`<li class="empty">${MX.busy||MX.tried!==MX.key+r.load.k?'Loading…':'Couldn’t load this text just now.'}</li>`;
+ const t=tagOf(r.ref),nr=r.li!=null&&MX.near.has(r.li),d=dirOf(r.frag),link=r.x==='gen'&&r.u,T=link?'a':'div',ar=nr?dsAround(r.li,r.s):null;
+ return`<li class="mxr${t?' t-'+t:''}"><${T} class="open"${link?` href="${esc(r.u)}" target="_blank" rel="noopener"`:''}>${mxTag(r.x,r.nt)}<span class="ref"><bdi>${esc(r.ti||r.ref)}</bdi></span>${r.si?`<span class="heref"><bdi>${esc(r.si)}</bdi></span>`:''}<span class="path">${esc(r.sub||'')}</span>${r.de?`<span class="mxde">${esc(r.de)}</span>`:''}${r.frag?`<span class="frag" dir="${d}"${d==='rtl'?' lang="he"':''}>${ar?ar.map(k=>`<span class="dsk${k===r.li?' on':''}">${dsHtml(dsLine(k)[3],k===r.li?r.raw[1]:null)}</span>`).join(''):mxText(r)}</span>`:''}</${T}>${r.li!=null?`<button type="button" class="linkbtn mxn" data-dsnear="${r.li}" aria-expanded="${nr}">${nr?'Only this line':'Lines around it'}</button>`:''}<div class="tagrow">${tags(t,i)}</div></li>`}
+function mxLine(r){
+ if(r.load)return mxCard(r);const t=tagOf(r.ref),h=mxText(r),a=h.indexOf('<mark>'),z=h.lastIndexOf('</mark>'),link=r.x==='gen'&&r.u,T=link?'a':'div',d=a<0?'ltr':dirOf(r.frag);
+ return`<li class="kw${t?' t-'+t:''}"><${T} class="kwrow"${link?` href="${esc(r.u)}" target="_blank" rel="noopener"`:''} dir="${d}"><span class="kpre"><span>${a<0?'':h.slice(0,a)}</span></span><span class="kkey">${a<0?esc(gnShort(r.de||r.ref,40)):h.slice(a+6,z).replace(/<\/?mark>/g,'')}</span><span class="kpost"><span>${a<0?'':h.slice(z+7)}</span></span><span class="kref">${mxTag(r.x)} · <bdi>${esc(r.si?r.ti+' ('+r.si+')':r.ti||r.ref)}</bdi>${r.dt?' · '+esc(r.dt):''}${r.nt?' · '+esc(r.nt):''}${t?' · '+TAGS[t]:''}</span></${T}></li>`}
+/* the source buttons above the list and the credits below it */
+function drawMx(){
+ const x=!S.vis&&!S.cmp&&!mxTagV()&&S.q&&!S.err?mxWord():null,B=$('#mxBox'),F=$('#mxFoot'),rank=$('#rank'),on=!!x&&mxOn(),bad=!!x&&(MX.err.ds||MX.err.gn||MX.err.mdr);
+ {const o=rank.querySelector('[value=score]');o.textContent=on?'Best match, sources mixed':'Best match';rank.value=rk()}
+ B.hidden=!on&&!bad;F.hidden=!on;if(B.hidden)return on;
+ const A=mxAll(),n={sef:S.total,gen:A.gen.length,dss:A.dss.length},sum=n.sef+n.gen+n.dss;
+ $('#mxSrc').innerHTML=[['all','All sources',sum],['sef',MX_N.sef,n.sef],...(gnHas(x)?[['gen',MX_N.gen,n.gen]]:[]),...(x.l==='he'&&srcOn('dss')?[['dss',MX_N.dss,n.dss]]:[])].map(([k,l,c])=>`<button type="button" data-mx="${k}" aria-pressed="${MX.src===k}">${l}<em>${k==='sef'||k==='all'?(S.est?'about ':'')+cntN(c,S.est):c.toLocaleString()}</em></button>`).join('');
+ const lost=(MX.ds||[]).reduce((a,b)=>a+b.hits.filter(h=>h.lost).length,0),M=MX.mdr,opt=(id,on,t)=>{const l=$(id);l.hidden=!t;l.querySelector('input').checked=on;l.querySelector('span').textContent=t||''};
+ opt('#mxMid',MX.mid,M&&M.rows.length?`Add ${M.rows.length} example${M.rows.length===1?'':'s'} read by a computer, from about ${M.n.toLocaleString()} Geniza manuscripts`:'');
+ opt('#mxRb',MX.rb,lost?`Add ${lost.toLocaleString()} scroll line${lost===1?'':'s'} where editors filled in the word`:'');
+ const o=rk(),dt=o!=='score'&&MX.src!=='sef'?[A.dss.length&&MX.src!=='gen'?'The scrolls are placed at about 100 BCE.':'',A.gen.length&&MX.src!=='dss'?'Geniza papers with no date are placed at about 1100, when most were written.':'']:[];
+ $('#mxNote').textContent=[...dt,S.collected&&MX.src==='all'&&A.all.length?o==='score'?'The full list has the other sources mixed in among Sefaria’s results.':'In the full list, the other sources come after Sefaria’s results.':'','Charts in Patterns count Sefaria only.'].filter(Boolean).join(' ');
+ const er=$('#mxErr');er.hidden=!bad;if(bad)er.innerHTML=`Couldn’t load the ${esc([MX.err.ds?'Dead Sea Scrolls':'',MX.err.gn||MX.err.mdr?'Cairo Geniza':''].filter(Boolean).join(' and '))} results just now. <button type="button" class="nclear" id="mxAgain">Try again</button>`;
+ $('#mxKey').hidden=!A.dss.length;return on}
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
- if(b=q('[data-dsv]')){DS.v=b.dataset.dsv;DS.n=7;drawDs();return}
- if(q('#dsOpen')){DS.open=!DS.open;if(DS.open)track('scrolls-open',{});drawDs();return}
- if(q('#dsAgain')){const v=DS.r;DS.err='';if(!v)DS.key='';drawDs();DS.open=true;drawDs();return}
- if(q('#dsMore')){DS.n+=14;drawDs();return}
- if(b=q('[data-dsmore]')){const s=+b.dataset.dsmore;DS.more[s]=(DS.more[s]||1)+10;drawDs();return}
- if(b=q('[data-dsnear]')){const i=+b.dataset.dsnear;DS.near.has(i)?DS.near.delete(i):DS.near.add(i);drawDs()}});
-document.addEventListener('change',e=>{if(e.target.id==='dsRbI'){DS.rb=e.target.checked;drawDs()}});
-/* every line in the view, not only those on screen */
-async function dsCsv(){if(!DS.r)return null;const side=dsSide(DS.v==='b'?1:0);await dsLoad(side.flatMap(x=>x.hits.map(h=>h.i)));
- return[['Scroll','Text','Found at','Bible verse','Place in the scroll','Line ([ ] filled in by editors, { } crossed out or removed, ◦ unreadable letter)','Word survives'],...side.flatMap(x=>{const c=DS.m.s[x.s];return x.hits.map(h=>{const l=dsLine(h.i);return[c[0],c[1],c[4],l[2],dsWhere(l),dsPlain(l[3]),h.lost?'No, filled in by editors':'All or part']})}),[],['Transcriptions by Martin Abegg and colleagues, ETCBC Dead Sea Scrolls dataset 2.0.10 (https://github.com/ETCBC/dss), CC BY-NC 4.0, reformatted']]}
+ if(b=q('[data-mx]')){MX.src=b.dataset.mx;S.cpage=0;S.page=0;track('source-filter',{source:MX.src});render();const n=$(`[data-mx=${MX.src}]`);if(n)n.focus({preventScroll:true});return}
+ if(q('#mxAgain')){MX.key='';render();return}
+ if(b=q('[data-dsnear]')){const i=+b.dataset.dsnear,show=()=>{render();const n=$(`[data-dsnear="${i}"]`);if(n)n.focus({preventScroll:true})};if(MX.near.has(i)){MX.near.delete(i);show();return}
+  const L=[];for(let k=-3;k<=3;k++)if(i+k>=0&&i+k<DS.m.lines)L.push(i+k);dsLoad(L).then(()=>{MX.near.add(i);show()},()=>{b.textContent='Couldn’t load the lines. Try again'})}});
+document.addEventListener('change',e=>{const k={mxMidI:'mid',mxRbI:'rb'}[e.target.id];if(k){MX[k]=e.target.checked;S.cpage=0;S.page=0;render()}});
 /* ---------- the Hebrew and Aramaic behind an English word ----------
    An English search reads translations only, and most of the library has none. For about 5,600 English words, ready-made files in data/originals/ list the Hebrew and Aramaic words
    that translations render that way: word -> [[name, spellings, % of its translated passages whose English has the word, ticked at first, other English words those passages use]].
@@ -3732,7 +3769,7 @@ function otherCites(ya,l){
 }
 /* a saved example with too many results to map in full maps its most connected passages (C.sample.hubs of them) and everything linked to them, instead of a random sample */
 const hubTxt=()=>`the ${C.sample.hubs} most connected passages and those linked to them`;
-const connRows=()=>visible(S.vis&&C.sample&&!S.collected?C.sample:listBase().rows);
+const connRows=()=>visible(S.vis&&C.sample&&!S.collected?C.sample:listBase().rows).filter(r=>!r.x);
 function connKey(rows){const s=rows.map(r=>r.ref).join('\u0001');let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return rows.length+':'+h}
 function computeConn(rows){
  const byRef=new Map(rows.map(r=>[r.ref,r])),edges=new Map(),allCite=new Map();
@@ -4370,8 +4407,6 @@ const CEXP={
  clusterCard:{name:'usage-clusters',body:['#clusters svg','#clLegend'],csv:()=>{const K=U.clusters;if(!K||!K.pts)return null;return[['Passage','Corpus','Year','Era','Cluster','Cluster words','x','y'],...K.pts.map(p=>{const y=rowYear(p.r),e=eraIdx(y);return[p.r.ref,corpusOf(p.r),y??'',e>=0?ERAS[e].n:'',p.c+1,(K.labels[p.c]||{words:[]}).words.join(' '),p.x.toFixed(3),p.y.toFixed(3)]})]}},
  fmCard:{name:'every-form-in-tanakh',noImg:'The words, their verses and every written form',csv:fmCsv},
  oriCard:{name:'hebrew-and-aramaic',noImg:'The words counted, their passages and the total',csv:oriCsv},
- dsCard:{name:'dead-sea-scrolls',src:()=>'ETCBC Dead Sea Scrolls dataset, Martin Abegg (CC BY-NC 4.0)',noImg:'Every line in this view, with its place in the scroll',csv:dsCsv},
- genCard:{name:'cairo-geniza',src:()=>gnView(gnWord()||{})==='b'?'MiDRASH (CC BY 4.0)':'Princeton Geniza Project (CC BY-NC 4.0)',body:['#gen','#genFoot'],csv:()=>{const G=GN.r,x=gnWord();if(!G||!x)return null;return gnView(x)==='b'?[['Manuscript','Library','Before','Word as read','After','Link'],...G.mid.rows.map(r=>[(GN.t[r.id]||{}).t||r.id,(GN.t[r.id]||{}).lib||'',r.a,r.b,r.c,gnMs(r)]),[],['Machine readings from MiDRASH (https://doi.org/10.5281/zenodo.17734473), CC BY 4.0']]:[['Date','Type','Shelfmark','Description','Transcribed by','Link'],...G.docs.map(d=>[gnDate(d.date),d.type,d.sh,d.de,d.by,gnUrl(d)]),[],['From the Princeton Geniza Project (https://geniza.princeton.edu), CC BY-NC 4.0']]}},
  trCard:{name:'translators',body:['#tr'],csv:trCsv},
  readCard:{name:'upcoming-readings',src:()=>'Hebcal (hebcal.com)',body:['#read','#readFoot'],csv:()=>{const R=readList();return R&&R.rows.length?[['Date','Hebrew date','Reading','Hebrew name','Part','Verse','Link'],...R.rows.flatMap(x=>[...x.by].flatMap(([lab,rs])=>rs.map(r=>[x.d,x.h,x.n,x.he,lab,r.ref,sUrl(r.ref)]))),[],['Calendar from Hebcal (https://www.hebcal.com), CC BY 4.0']]:null}},
  parCard:{name:'torah-portions',body:['#par'],csv:()=>{if(!U.par||U.par.none)return null;return[['Portion','Hebrew','Starts','Verses in portion','Verses that use it','Per 100 verses','Verses'],...PARS.map((p,i)=>[p[0],p[1],`${p[2]} ${p[3]}:${p[4]}`,p[5],U.par.cnt[i],+(U.par.cnt[i]/p[5]*100).toFixed(2),U.par.refs[i].map(r=>r.ref).join('; ')])]}},
@@ -4842,7 +4877,7 @@ function trDrain(){try{while(trQ.length&&window.umami&&typeof umami.track==='fun
 (function loadUmami(){if(!UMAMI.id||location.hostname!==UMAMI.host||trOff())return;trOn=true;const s=document.createElement('script');s.defer=true;s.onload=()=>setTimeout(trDrain,300);s.src=UMAMI.src;s.dataset.websiteId=UMAMI.id;s.dataset.domains=UMAMI.host;s.dataset.excludeHash='true';s.dataset.excludeSearch='true';s.dataset.doNotTrack='true';document.head.append(s)})();
 function trSearch(){const key=S.q+'|'+(S.vis?'visual':'textual');if(key===TR.lastSearch)return;trFlush();TR.lastSearch=key;TR.sent.clear();
  track('search',{mode:S.vis?'visual':'textual',query:S.q.slice(0,60),language:HEB.test(S.q)?'hebrew':/[a-z]/i.test(S.q)?'latin':'other'})}
-const TR_CARDS={trCard:'translators',cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',readCard:'upcoming-readings',dsCard:'dead-sea-scrolls',genCard:'cairo-geniza',ilCard:'ilanot-link',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',askCard:'questions-people-ask',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
+const TR_CARDS={trCard:'translators',cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',readCard:'upcoming-readings',ilCard:'ilanot-link',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',askCard:'questions-people-ask',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
 function trFlush(){const now=performance.now();TR.cards.forEach((c,id)=>{if(c.since!=null){c.ms+=now-c.since;c.since=document.visibilityState==='visible'&&c.on?now:null}
   if(c.ms>=5000&&!TR.sent.has(id)){TR.sent.add(id);track('chart-view',{chart:TR_CARDS[id],seconds:Math.round(c.ms/1000)})}c.ms=0})}
 TR_CARDS.oriCard='hebrew-and-aramaic';TR_CARDS.fmCard='every-form-in-tanakh';TR_CARDS.jeCard='background-1901';
@@ -4864,7 +4899,7 @@ function setMode(m){if(m==='exact'){S.match='exact';S.flow='order'}else if(m==='
 function modeHint(){if(!$('#modeHint'))return;$('#modeHint').textContent=(S.match==='lemma'?'Ignoring vowels and prefixes':'Exact as written')+' · '+(S.flow==='near'?'nearby, within '+S.slop+' words':'as a phrase')}
 function syncOpts(){
  [['match','match'],['flow','flow']].forEach(([n,k])=>document.querySelectorAll(`input[name=${n}]`).forEach(x=>{x.checked=x.value===S[k]}));
- $('#slop').value=S.slop;$('#rank').value=S.rank;modeHint();
+ $('#slop').value=S.slop;$('#rank').value=rk();modeHint();
 }
 document.addEventListener('click',e=>{
  const x=e.target.closest('[data-qex]');if(x){$('#q').value=x.dataset.qex;$('#q').dir=dirOf(x.dataset.qex);S.goRes=true;search(0,true);return}
@@ -4878,9 +4913,9 @@ const SRC=[
  {id:'my',name:'Mi Yodeya',url:'https://judaism.stackexchange.com',what:'Questions and answers about Jewish life and learning, written by the public on the Stack Exchange network.',adds:'Questions that mention your word.',lic:'Posts are CC BY-SA, credited to their authors.'},
  {id:'by',name:'Project Ben-Yehuda',url:'https://benyehuda.org',what:'A free library of Hebrew literature, from medieval poetry to the writers of the modern revival, typed up by volunteers.',adds:'A separate band of modern Hebrew, about 1750 to 1950, on the timeline for single Hebrew words.',lic:'The works used are in the public domain.'},
  {id:'heb',name:'Hebcal',url:'https://www.hebcal.com',what:'A Jewish calendar of holidays, Torah readings and Hebrew dates.',adds:'When the Bible verses a search finds are next read in synagogue.',lic:'CC BY 4.0.'},
- {id:'dss',name:'Dead Sea Scrolls',url:'https://github.com/ETCBC/dss',what:'The Hebrew and Aramaic scrolls found in caves by the Dead Sea, about 2,000 years old, typed out by Martin Abegg and colleagues and shared by the ETCBC in Amsterdam.',adds:'Lines that have your Hebrew word, in their own list on the Passages page, with the parts editors filled in marked.',lic:'CC BY-NC 4.0.'},
- {id:'pgp',name:'Princeton Geniza Project',url:'https://geniza.princeton.edu/en/',what:'Letters, contracts and lists found in the storeroom of a synagogue in old Cairo, typed out and described by scholars.',adds:'Documents that have your word, in the Cairo Geniza list on the Passages page.',lic:'CC BY-NC 4.0.'},
- {id:'mid',name:'MiDRASH',url:'https://doi.org/10.5281/zenodo.17734473',what:'Pages from the Cairo Geniza read by a computer, with some mistakes.',adds:'Manuscripts that have your Hebrew word, in the same list, under “Read by computer”. Their titles come from the National Library of Israel.',lic:'CC BY 4.0. Funded by the European Union (ERC, MiDRASH, 101071829).'},
+ {id:'dss',name:'Dead Sea Scrolls',url:'https://github.com/ETCBC/dss',what:'The Hebrew and Aramaic scrolls found in caves by the Dead Sea, about 2,000 years old, typed out by Martin Abegg and colleagues and shared by the ETCBC in Amsterdam.',adds:'Lines that have your Hebrew word, among the results on the Passages page, with the parts editors filled in marked.',lic:'CC BY-NC 4.0.'},
+ {id:'pgp',name:'Princeton Geniza Project',url:'https://geniza.princeton.edu/en/',what:'Letters, contracts and lists found in the storeroom of a synagogue in old Cairo, typed out and described by scholars.',adds:'Documents that have your word, among the results on the Passages page, labeled Cairo Geniza.',lic:'CC BY-NC 4.0.'},
+ {id:'mid',name:'MiDRASH',url:'https://doi.org/10.5281/zenodo.17734473',what:'Pages from the Cairo Geniza read by a computer, with some mistakes.',adds:'A few examples of manuscripts that have your Hebrew word, if you add them to the results on the Passages page. Their titles come from the National Library of Israel.',lic:'CC BY 4.0. Funded by the European Union (ERC, MiDRASH, 101071829).'},
  {id:'ila',name:'Ilanot Project',url:'https://ilanot.org',what:'A study of the kabbalistic trees that map the sefirot, the angels and the worlds.',adds:'A link to its page when you search for one of the ideas it covers.',lic:'Linked only, nothing is copied.'},
  {id:'je',name:'The Jewish Encyclopedia, 1901–1906',url:'https://archive.org/details/jewishencycloped01sing',what:'A twelve-volume encyclopedia of Jewish history, religion and literature, published in New York more than a century ago.',adds:'For a few hundred common words, how its article begins, under the count, with a link to the scanned page.',lic:'In the public domain.'}];
 const srcOff=new Set(store.get('srcOff',[]));
@@ -4895,7 +4930,7 @@ function srcSync(){const n=SRC.filter(x=>srcOn(x.id)).length;
  document.querySelectorAll('#srcList [data-li]').forEach(l=>l.classList.toggle('off',!srcOn(l.dataset.li)));
  store.set('srcOff',[...srcOff]);fmSrc()}
 /* a switch changed: hide the source’s card, or show it and let it load when it is next near the screen */
-function srcApply(){drawJe();drawDs();drawGen();if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){U[k]=null;LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawIlan();drawBy();lzWatch()}
+function srcApply(){drawJe();if(S.q&&!S.vis&&!S.cmp){S.page=S.cpage=0;MX.src='all';render()}if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){U[k]=null;LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawIlan();drawBy();lzWatch()}
 srcList();
 document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();srcApply();track('source',{id:i.dataset.srcid,on:i.checked})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){const d=$('#srcDlg');if(!d.open)d.showModal();d.scrollTop=0;track('sources',{from:b.dataset.src})}
@@ -4908,7 +4943,7 @@ document.addEventListener('submit',e=>{if(e.target.id!=='gemForm')return;e.preve
 $('#exs').addEventListener('click',e=>{const b=e.target.closest('[data-exq]');if(b)exGo(b.dataset.exq)});
 function exGo(q){$('#q').value=q;$('#q').dir=dirOf(q);
  if(S.filters.length||S.cent!==null){S.filters=[];store.set('filters',S.filters);S.cent=null;store.set('cent',null);rScope();chips()}
- if(S.mode!=='tolerant'||S.rank!=='date'){setMode('tolerant');S.mode='tolerant';store.set('mode',S.mode);S.rank='date';store.set('rank2',S.rank);syncOpts()}
+ if(S.mode!=='tolerant'||S.rank){setMode('tolerant');S.mode='tolerant';store.set('mode',S.mode);S.rank='';store.set('rank3',S.rank);syncOpts()}
  EX.want=q;track('example',{q});S.vis=true;S.cmp=false;S.tf='all';C.note='';S.goRes=true;search(0,true)}
 /* examples were saved with the standard settings, which they switch back to (as a shared link does); their files load quietly once the home screen is idle, unless the visitor's browser asks to save data */
 (()=>{const go=()=>{if(!document.body.classList.contains('landing'))return;let i=0;const ks=Object.keys(EXS).filter(q=>q!=='מראה מקום'),next=()=>{if(i<ks.length)exPack(ks[i++]).then(()=>setTimeout(next,150))};next()};
@@ -4927,8 +4962,8 @@ function goHome(){if(!S.q&&!QT.on)return;qtOff();
 const radios=(name,key)=>{document.querySelectorAll(`input[name=${name}]`).forEach(x=>{x.addEventListener('change',()=>{S[key]=x.value;store.set(key,x.value);modeHint();if(S.q)search(0,true)})})};
 radios('match','match');radios('flow','flow');syncOpts();
 $('#slop').addEventListener('change',e=>{S.slop=Math.min(30,Math.max(1,+e.target.value||10));store.set('slop',S.slop);modeHint();if(S.q&&S.flow==='near')search(0,true)});
-$('#rank').addEventListener('change',e=>{S.rank=e.target.value;store.set('rank2',S.rank);if(S.q)search(0)});
-const clientPaged=()=>S.collected||(S.cent!==null&&S.centRows)||['any','rel','tan','irr'].includes(S.tf);
+$('#rank').addEventListener('change',e=>{S.rank=e.target.value;store.set('rank3',S.rank);if(S.q)search(0)});
+const clientPaged=()=>S.clientPaged;
 $('#prev').addEventListener('click',()=>{if(clientPaged()){S.cpage--;render()}else search(S.page-1);$('#rh').scrollIntoView()});
 $('#next').addEventListener('click',()=>{if(clientPaged()){S.cpage++;render()}else search(S.page+1);$('#rh').scrollIntoView()});
 $('#list').addEventListener('click',e=>{
@@ -4992,7 +5027,7 @@ $('#collectBtn').addEventListener('click',collect);
 $('#copyBtn').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText(toTable('\t'));b.textContent='Copied — paste into your spreadsheet'}catch(x){b.textContent='Copy blocked by the browser'}setTimeout(()=>{closeExp();render()},1600)});
 const closeExp=()=>{$('#exp').open=false};
 document.addEventListener('click',e=>{if(!e.target.closest('#exp'))closeExp()});
-$('#csvBtn').addEventListener('click',()=>{closeExp();download('mareh-makom-'+slug()+'.csv','﻿'+toTable(','),'text/csv;charset=utf-8')});
+$('#csvBtn').addEventListener('click',async e=>{await exReady(e.currentTarget);closeExp();download('mareh-makom-'+slug()+'.csv','﻿'+toTable(','),'text/csv;charset=utf-8')});
 /* ---------- feedback (Web3Forms sends replies to the site's maker) ---------- */
 const FB_KEY='2e97d8e7-41a8-4a6e-834b-92301ffdc0d8';
 const FB={t:+store.get('fbT',0)||0,n:+store.get('fbN',0)||0};
