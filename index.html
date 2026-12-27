@@ -245,7 +245,7 @@ body.tracing main>.results{display:none}
 @media(max-width:640px){.advl li,.advx div{grid-template-columns:minmax(0,1fr)}.advk{padding-top:0}.advv{flex-direction:column}.advx .qex{min-width:0}}
 .qex{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:4px 10px;min-height:36px;font:500 15px/1.2 var(--he);cursor:pointer;unicode-bidi:plaintext}
 .qex:hover{background:rgba(255,255,255,.22)}
-.exs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:12px}
+.exs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:14px}
 .exs>span{color:rgba(255,255,255,.78);font-size:14px;margin-inline-end:2px}
 .exs button{display:inline-flex;align-items:center;min-height:36px;padding:5px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font:500 15px/1.2 "Public Sans",system-ui,sans-serif;cursor:pointer}
 .exs button:hover{background:rgba(255,255,255,.2)}
@@ -313,11 +313,6 @@ body.tracing main>.results{display:none}
   </section>
     <h1>Explore a word or phrase<br>across Jewish textual history</h1>
   <p class="lede">Count, chart and map every result. <br>Narrow them by corpus, book or century. <br>Tag, annotate and export what you need.</p>
-  <form class="q" id="qform" role="search">
-   <input id="q" type="search" autocomplete="off" placeholder="Search any word or phrase in 22 languages" aria-label="Search the Sefaria library">
-   <button class="btn pri" type="submit" id="goText">Find passages</button>
-   <button class="btn vis" type="button" id="goVis">See patterns</button>
-  </form>
   <div class="exs" id="exs" role="group" aria-label="Example searches">
    <span>Try an example:</span>
    <button type="button" data-exq="קול דממה דקה"><b lang="he" dir="rtl">קול דממה דקה</b></button>
@@ -325,6 +320,11 @@ body.tracing main>.results{display:none}
    <button type="button" data-exq="שכינה"><b lang="he" dir="rtl">שכינה</b></button>
    <button type="button" data-exq="lumière"><b lang="fr">lumière</b></button>
   </div>
+  <form class="q" id="qform" role="search">
+   <input id="q" type="search" autocomplete="off" placeholder="Search any word or phrase in 22 languages" aria-label="Search the Sefaria library">
+   <button class="btn pri" type="submit" id="goText">Find passages</button>
+   <button class="btn vis" type="button" id="goVis">See patterns</button>
+  </form>
   <div class="modes" role="group" aria-label="Search options">
    <span id="scopeChips" style="display:contents"></span><button type="button" id="scopeBtn" aria-expanded="false" aria-controls="rg">Search in: <b>whole library</b> ▾</button>
    <button type="button" id="srcBtn" data-src="search" aria-haspopup="dialog">Data sources: <b>all</b></button>
