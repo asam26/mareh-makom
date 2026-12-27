@@ -1,7 +1,7 @@
 /* Mareh Makom for AI assistants: a small MCP server (Streamable HTTP, no sessions, nothing stored).
    Cloudflare's free plan allows about 10 ms of computing per question, so heavy tables are read at startup,
    translations are worked out ahead by build.mjs, and tracing checks only the likeliest passages. */
-import { ED, HEB, QT_MAX, QT_EQ, QT_LV, qtPlain, qtWords, qtWeigh, qtPlan, qtJudge, qtSame, validYear, centKey, centLabel, ERAS, eraIdx, swTotal, onceOf } from './gen/site.js';
+import { ED, HEB, UNS, QT_MAX, QT_EQ, QT_LV, qtPlain, qtWords, qtWeigh, qtPlan, qtJudge, qtSame, validYear, centKey, centLabel, ERAS, eraIdx, swTotal, onceOf } from './gen/site.js';
 import { CENTS, EDITIONS, COMMON } from './gen/data.js';
 import { shard, skel } from './spell.js';
 
@@ -32,6 +32,8 @@ async function readOnce(r) {
 const SRC = ['ref', 'path', 'comp_date', 'version', 'lang'], snip = (h, n = 220) => { const t = qtPlain((Object.values(h.highlight || {})[0] || [])[0]).replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n) + '…' : t };
 const sefaria = ref => 'https://www.sefaria.org/' + encodeURI(ref.replace(/ /g, '_').replace(/:/g, '.')).replace(/\?/g, '%3F');
 const year = d => validYear(Array.isArray(d) ? d[0] : d), yr = y => y == null ? 'undated' : y < 0 ? -y + ' BCE' : y + ' CE';
+/* Sefaria's dates are kept, and books scholars date quite differently carry a warning */
+const unsure = path => { const t = String(path || '').split('/').pop(); return Object.hasOwn(UNS, t) ? { date_warning: `Uncertain. Scholars usually say ${UNS[t][1]}.` } : {} };
 const clean = (s, max) => { if (typeof s !== 'string' || !s.trim()) throw new Told('Please give some text to look up.'); s = s.replace(/\s+/g, ' ').trim(); if (s.length > max) throw new Told(`That is too long: keep it under ${max} characters.`); return s };
 
 async function wordOverTime({ word }) {
@@ -45,14 +47,15 @@ async function wordOverTime({ word }) {
   for (const b of years) { const y = validYear(b.key); if (y == null) continue; dated += b.doc_count; const c = centKey(y), e = eraIdx(y); C.set(c, (C.get(c) || 0) + b.doc_count); E.set(e, (E.get(e) || 0) + b.doc_count) }
   for (const b of paths) { const k = b.key.split('/')[0]; K.set(k, (K.get(k) || 0) + b.doc_count) }
   const total = O ? O.n : swTotal(d), seen = new Set(), first = [];
-  for (const h of early ? early.hits.hits : []) { const s = h._source; if (year(s.comp_date) == null || seen.has(s.ref)) continue; seen.add(s.ref); first.push({ ref: s.ref, date: yr(year(s.comp_date)), excerpt: snip(h), link: sefaria(s.ref) }); if (first.length === 5) break }
+  for (const h of early ? early.hits.hits : []) { const s = h._source; if (year(s.comp_date) == null || seen.has(s.ref)) continue; seen.add(s.ref); first.push({ ref: s.ref, date: yr(year(s.comp_date)), ...unsure(s.path), excerpt: snip(h), link: sefaria(s.ref) }); if (first.length === 5) break }
   return { word: q, passages: total, ...(O && !O.est ? {} : { count_is_estimate: true }), dated_passages: dated,
     by_century: [...C].sort((a, b) => a[0] - b[0]).map(([c, n]) => { const w = (CENTS[c] || [])[he ? 0 : 1] || 0; return { century: centLabel(c), passages: n, per_100k_words: w >= RT_TMIN ? +(n / w * 1e5).toFixed(1) : null } }),
     by_era: [...E].sort((a, b) => a[0] - b[0]).map(([e, n]) => ({ era: ERAS[e].n, years: ERAS[e].r, passages: n })),
     top_corpora: [...K].sort((a, b) => b[1] - a[1]).slice(0, 7).map(([corpus, passages]) => ({ corpus, passages })),
     top_books: paths.slice(0, 7).map(b => ({ book: b.key.split('/').pop(), corpus: b.key.split('/')[0], passages: b.doc_count })),
     earliest_spelled_as_typed: first,
-    how_to_read: `Each passage counts once, however many editions Sefaria has. ${he ? 'Hebrew matching ignores vowels and prefixes and allows spelling variants, so some look-alikes are included: a handful of matches in early centuries may be other words. Trust earliest_spelled_as_typed for when this exact spelling first appears; forms with a prefix or ending can be earlier.' : 'English matches the word exactly, in translations and English works.'} Passages are dated by when their book was composed, not by the passage. per_100k_words corrects for how much writing survives from each century; it is null where too little survives to compare.`,
+    ...(() => { const L = paths.filter(b => Object.hasOwn(UNS, b.key.split('/').pop())).map(b => { const t = b.key.split('/').pop(); return { book: t, passages: b.doc_count, dated_here: yr(UNS[t][0]), scholars_usually_say: UNS[t][1] } }); return L.length ? { books_with_uncertain_dates: L } : {} })(),
+    how_to_read: `Each passage counts once, however many editions Sefaria has. ${he ? 'Hebrew matching ignores vowels and prefixes and allows spelling variants, so some look-alikes are included: a handful of matches in early centuries may be other words. Trust earliest_spelled_as_typed for when this exact spelling first appears; forms with a prefix or ending can be earlier.' : 'English matches the word exactly, in translations and English works.'} Passages are dated by when Sefaria says their book was composed, not by the passage. Where books_with_uncertain_dates or a date_warning appears, tell the person: those books shift the early and medieval counts. per_100k_words corrects for how much writing survives from each century; it is null where too little survives to compare.`,
     full_charts: link };
 }
 
@@ -83,7 +86,7 @@ async function tracePassage({ passage }) {
   const docs = await Promise.all(sends.map(([x, sort]) => search({ query: x.q, field: heb ? 'naive_lemmatizer' : 'exact', slop: x.slop, size: n < 3 ? TRACE_SIZE * 2 : TRACE_SIZE, source_proj: SRC, ...sort }).catch(e => { failed++; err = e; return null })));
   if (failed === sends.length) throw err;
   for (const d of docs) for (const h of d ? d.hits.hits : []) {
-    const s = h._source; let m = by.get(s.ref); if (!m) by.set(s.ref, m = { ref: s.ref, y: year(s.comp_date), corpus: String(s.path).split('/')[0], w: new Set(), t: '', n: 0 });
+    const s = h._source; let m = by.get(s.ref); if (!m) by.set(s.ref, m = { ref: s.ref, y: year(s.comp_date), path: s.path, corpus: String(s.path).split('/')[0], w: new Set(), t: '', n: 0 });
     for (const t of Object.values(h.highlight || {})[0] || []) { let k = 0; for (const x of t.matchAll(/<b>(.*?)<\/b>/g)) { m.w.add(x[1]); k++ } if (k > m.n) { m.n = k; m.t = t } }
   }
   const cand = [...by.values()]; for (const m of cand) { m.s = 0; const got = new Set(); for (const w of m.w) got.add(like(w)); got.delete(-1); for (const i of got) m.s += P[i].w }
@@ -93,12 +96,12 @@ async function tracePassage({ passage }) {
   for (const m of check) {
     /* only the stretch around the shared words is compared, which keeps the work small */
     const i = m.t.indexOf('<b>'), j = m.t.lastIndexOf('</b>'), from = i > 80 ? m.t.indexOf(' ', i - 80) + 1 : 0, to = j + 84 < m.t.length ? m.t.lastIndexOf(' ', j + 84) : m.t.length, t = qtPlain(m.t.slice(Math.min(from, i), Math.max(to, j + 4))).slice(0, 500), r = qtJudge(P, [t]);
-    if (r.ok) rows.push({ ref: m.ref, date: yr(m.y), corpus: m.corpus, match: QT_LV[r.lv], shared: Math.round(r.cov * 100) + '%', excerpt: t.replace(/\s+/g, ' '), link: sefaria(m.ref), y: m.y ?? 1e9 });
+    if (r.ok) rows.push({ ref: m.ref, date: yr(m.y), ...unsure(m.path), corpus: m.corpus, match: QT_LV[r.lv], shared: Math.round(r.cov * 100) + '%', excerpt: t.replace(/\s+/g, ' '), link: sefaria(m.ref), y: m.y ?? 1e9 });
   }
   rows.sort((a, b) => a.y - b.y); for (const r of rows) delete r.y;
   return { passage: P.map(p => p.t).join(' '), ...(all.length > QT_MAX ? { cut_to: `the first ${QT_MAX} words` } : {}), ...(failed ? { incomplete: `${failed} of ${sends.length} searches failed, so some places are missing` } : {}),
     found: rows.length, places: rows,
-    how_to_read: 'A quick look, oldest first: only the likeliest passages were compared, so there are usually more. The link runs the full trace, which checks many more. Dates are when each book was composed. "shared" is how much of your passage was found there, with rare words counting more.',
+    how_to_read: 'A quick look, oldest first: only the likeliest passages were compared, so there are usually more. The link runs the full trace, which checks many more. Dates are when Sefaria says each book was composed; pass on any date_warning. "shared" is how much of your passage was found there, with rare words counting more.',
     full_trace: SITE + '#trace=' + encodeURIComponent(text) };
 }
 

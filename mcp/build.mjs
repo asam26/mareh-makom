@@ -15,8 +15,8 @@ fs.writeFileSync(new URL('site.js', gen), [
   line('const HEB='), 'export const ED={d:null};',
   L.slice(at('const QT_MAX='), at('const qtBody=')).filter(l => !l.startsWith('const QT={')).join('\n'),
   line('const validYear='), line('function centKey('), line('function ord('), line('function centLabel('), line('const ERAS='), line('const eraIdx='),
-  line('const swTotal='), L.slice(at('function onceOf('), at('async function swOnce')).join('\n'),
-  'export{HEB,QT_MAX,QT_EQ,QT_LV,qtPlain,qtWords,qtWeigh,qtPlan,qtJudge,qtSame,validYear,centKey,centLabel,ERAS,eraIdx,swTotal,onceOf};', ''].join('\n'));
+  line('const UNS='), line('const swTotal='), L.slice(at('function onceOf('), at('async function swOnce')).join('\n'),
+  'export{HEB,UNS,QT_MAX,QT_EQ,QT_LV,qtPlain,qtWords,qtWeigh,qtPlan,qtJudge,qtSame,validYear,centKey,centLabel,ERAS,eraIdx,swTotal,onceOf};', ''].join('\n'));
 
 /* words that survive from each century, Hebrew/Aramaic and English, as periodWords() counts them */
 const words = json('data/words.json'), cat = json('data/catalog.json').books, cents = {};
