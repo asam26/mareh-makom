@@ -745,6 +745,30 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 #vElse a{color:var(--ui);font-weight:600}
 #vElse .acc{color:var(--mute);font-size:13px}
 #vElseMsg{margin:8px 0 0;color:var(--act);font-weight:600;min-height:1em}
+/* tap a Hebrew or Aramaic word for its meaning: words in the viewer and the panel under the text */
+.w{cursor:pointer;scroll-margin:52px;border-radius:4px;text-decoration:underline dotted transparent 1px;text-underline-offset:.28em}
+@media(hover:hover){.w:hover{text-decoration-color:var(--act)}}
+.w:focus-visible{outline:2px solid var(--ui);outline-offset:1px}
+.w.on{background:var(--ui);color:var(--card);box-shadow:0 0 0 2px var(--ui)}
+#vbody{min-height:0}
+/* on shorter screens the buttons and note box step aside while a meaning is open, so the text stays in view */
+@media(max-height:950px){#viewer.wd :is(.vbar,.vtag,#vCite,#vElse){display:none}}
+#wdHint{margin:0;padding:8px 16px 0;font-size:14px;color:var(--mute)}
+#vWord{flex:0 1 auto;max-height:46%;min-height:190px;overflow:auto;border-top:2px solid var(--ui);background:var(--soft);padding:0 16px 14px;font-size:15px;overscroll-behavior:contain}
+#vWord:focus{outline:0}
+#vWord[hidden],#wdHint[hidden]{display:none}
+.wdh{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;padding:10px 0 8px;background:var(--soft)}
+.wdh h4{margin:0 auto 0 0;font:700 25px/1.3 var(--he);min-width:0;overflow-wrap:anywhere}
+.wdh .btn{min-height:40px;padding:4px 12px;font-size:14px;flex:none}
+#vWord p{margin:0 0 8px}
+.wdl{list-style:none;margin:0;padding:0}
+.wdl li{padding:9px 0;border-top:1px solid var(--line)}
+.wdl .hw{font:700 20px/1.3 var(--he)}
+.wdl .pos{color:var(--mute);font-size:13px;margin-inline-start:8px}
+.wdl .df{line-height:1.5;margin:2px 0;overflow-wrap:anywhere}
+.wdl .df[dir=rtl]{font-family:var(--he);font-size:18px}
+.wdl .src{font-size:13px;color:var(--mute)}
+.wdl .src a{color:var(--ui);font-weight:600}
 .about dt{font-weight:600;font-size:13px;color:var(--mute);margin-top:6px}
 .about dd{margin:0}
 .vempty{color:var(--mute);padding:40px 8px;text-align:center}
@@ -999,7 +1023,9 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <label for="vNote" class="small muted">Your note on this passage</label>
    <textarea id="vNote" rows="2" placeholder="Why it matters, how it uses the term, follow-ups…"></textarea>
   </div>
+  <p id="wdHint" hidden>Tap a Hebrew or Aramaic word for its meaning.</p>
   <div id="vbody"></div>
+  <div id="vWord" role="region" aria-label="Word meaning" tabindex="-1" hidden></div>
  </aside>
 </main>
 
@@ -1131,8 +1157,10 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <p>No account and no fee. The code is public on <a href="https://github.com/asam26/mareh-makom" target="_blank" rel="noopener">GitHub</a> under the MIT License, so anyone can check how it works or build on it.</p>
   <h3 id="support" tabindex="-1">Support this project</h3>
   <p>You can support Mareh Makom by <a href="#feedback" data-about="feedback">telling us what you think</a>, sharing it with others, or contributing financially. Contributions are greatly appreciated, and all money is used directly to support the technology needed to maintain and build this site. <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="about">Share or contribute</a>.</p>
+  <h3>Word meanings</h3>
+  <p>Open a passage and tap any Hebrew or Aramaic word to see what it means. The entries come from the dictionaries on Sefaria: Jastrow, Brown-Driver-Briggs, a short dictionary based on Strong’s, Klein and Ben-Yehuda. They are looked up by spelling, not by context, so one word can bring up several. When a form has no entry, the closest match is shown and marked as such.</p>
   <h3>Your privacy</h3>
-  <p>Searches go straight from your browser to Sefaria. When you scroll to “People are asking about this”, the search word also goes to Stack Exchange, which runs Mi Yodeya, to find questions about it. The calendar of synagogue readings is Hebcal’s, saved on this site, so Hebcal isn’t sent your search. Titles of Geniza manuscripts read by computer come from the National Library of Israel, which is sent only the manuscripts’ numbers. You can switch either off under Data sources. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
+  <p>Searches, and words you tap for their meaning, go straight from your browser to Sefaria. When you scroll to “People are asking about this”, the search word also goes to Stack Exchange, which runs Mi Yodeya, to find questions about it. The calendar of synagogue readings is Hebcal’s, saved on this site, so Hebcal isn’t sent your search. Titles of Geniza manuscripts read by computer come from the National Library of Israel, which is sent only the manuscripts’ numbers. You can switch either off under Data sources. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
   <h2 class="sec" id="numbers" tabindex="-1">What the numbers mean</h2>
   <p class="muted small">How the site counts, samples and dates what it finds, so you can rely on the results and cite them.</p>
   <h3>What one result is</h3>
@@ -1858,7 +1886,7 @@ async function step(d){
 }
 async function openRef(r){
  track('passage-open',{corpus:corpusOf(r)});
- S.sel=r.ref;render();showViewer();
+ S.sel=r.ref;render();showViewer();wdClose();$('#wdHint').hidden=true;
  $('#vRef').textContent=r.ref;$('#vHe').textContent=r.he;$('#vOpen').href=sUrl(r.ref);
  S.cur={r,d:{},set:markSet(r),view:'passage',passHtml:''};$('#vSection').textContent='Show whole section';$('#vAbout').textContent='About this text';
  $('#vNote').value=noteOf(r.ref);syncViewerTags();syncNav();$('#vbody').scrollTop=0;
@@ -1868,13 +1896,14 @@ async function openRef(r){
   const d=await api('/api/v3/texts/'+encodeURIComponent(r.ref)+'?'+verQuery(r)+'&return_format=text_only');
   if(S.cur.r!==r)return;S.cur.d=d;
   d.versions=(d.versions||[]).filter(v=>flat(v.text));
-  const out=verBlocks(d,r,(v,m)=>{const t=flat(v.text);const dir=v.direction||(v.language==='he'||HEB.test(t)?'rtl':'ltr');return`<div class="ver${m?' matched':''}"><h3>${esc(v.versionTitle||'')} · ${esc(famName(v))}${m?' <span class="mtag">matched your search</span>':''}</h3><div dir="${dir}">${markText(t,S.cur.set)}</div></div>`});
+  const out=verBlocks(d,r,(v,m)=>{const t=flat(v.text);const dir=v.direction||(v.language==='he'||HEB.test(t)?'rtl':'ltr');return`<div class="ver${m?' matched':''}"><h3>${esc(v.versionTitle||'')} · ${esc(famName(v))}${m?' <span class="mtag">matched your search</span>':''}</h3><div dir="${dir}"${wdAttr(v)}>${wdWrap(markText(t,S.cur.set),v)}</div></div>`});
   vb.innerHTML=out.length?out.join(''):'<p class="muted">No text returned for this reference.</p>';
-  S.cur.passHtml=vb.innerHTML;loadMs(r);
+  wdReady();S.cur.passHtml=vb.innerHTML;loadMs(r);
  }catch(e){vb.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>'}
 }
 async function showSection(){
  const c=S.cur;if(!c)return;const btn=$('#vSection'),vb=$('#vbody');
+ wdClose();
  if(c.view==='section'){vb.innerHTML=c.passHtml||'';c.view='passage';btn.textContent='Show whole section';$('#vAbout').textContent='About this text';vb.scrollTop=0;return}
  const sec=c.d.sectionRef||c.r.ref.replace(/[:.]\d+(-\d+)?$/,'');
  const n=+((c.r.ref.match(/(\d+)\s*$/)||[])[1]||0);
@@ -1884,11 +1913,76 @@ async function showSection(){
   if(S.cur!==c)return;
   d.versions=(d.versions||[]).filter(v=>Array.isArray(v.text)?v.text.length:v.text);
   vb.innerHTML='<p class="muted small">'+esc(sec)+'</p>'+verBlocks(d,c.r,(v,m)=>{const segs=Array.isArray(v.text)?v.text:[v.text];const dir=v.direction||(v.language==='he'?'rtl':'ltr');
-   return`<div class="ver${m?' matched':''}"><h3>${esc(v.versionTitle||'')} · ${esc(famName(v))}${m?' <span class="mtag">matched your search</span>':''}</h3>`+segs.map((s,i)=>`<div class="seg${i+1===n?' here':''}" dir="${dir}"><b>${i+1}</b><span>${i+1===n?markText(flat(s),c.set):esc(flat(s).replace(/<[^>]*>/g,''))}</span></div>`).join('')+'</div>'}).join('');
-  c.view='section';btn.textContent='Show passage';$('#vAbout').textContent='About this text';
+   return`<div class="ver${m?' matched':''}"><h3>${esc(v.versionTitle||'')} · ${esc(famName(v))}${m?' <span class="mtag">matched your search</span>':''}</h3>`+segs.map((s,i)=>`<div class="seg${i+1===n?' here':''}" dir="${dir}"><b>${i+1}</b><span${wdAttr(v)}>${wdWrap(i+1===n?markText(flat(s),c.set):esc(flat(s).replace(/<[^>]*>/g,'')),v)}</span></div>`).join('')+'</div>'}).join('');
+  wdReady();c.view='section';btn.textContent='Show passage';$('#vAbout').textContent='About this text';
   const h=vb.querySelector('.seg.here');if(h)h.scrollIntoView({block:'center'});
  }catch(e){vb.innerHTML='<p class="muted">'+esc(netErr(e))+'</p>'}
 }
+/* ---------- tap a word for its meaning ----------
+   Looks the word up in the dictionaries Sefaria hosts (/api/words), as it's tapped. Sefaria finds most inflected forms itself; when it has none, the word is tried again without its prefixes and then its endings, and the panel says so. */
+const WD={c:new Map(),n:0,el:null,all:false,open:new Set(),e:[],used:store.get('wdUsed',false)};
+const WD_DICT={'Jastrow Dictionary':['Jastrow','Talmud, Midrash and Targum, 1903'],'Klein Dictionary':['Klein','Hebrew of all periods, 1987'],'BDB Augmented Strong':['Strong’s','biblical Hebrew, short'],'BDB Dictionary':['Brown-Driver-Briggs','biblical Hebrew, 1906'],'BDB Aramaic Dictionary':['Brown-Driver-Briggs','biblical Aramaic, 1906'],'Ben Yehuda Dictionary':['Ben-Yehuda','in Hebrew']};
+const WD_ORD={bib:['BDB Augmented Strong','BDB Dictionary','BDB Aramaic Dictionary','Klein Dictionary','Jastrow Dictionary'],rab:['Jastrow Dictionary','Klein Dictionary','BDB Augmented Strong','BDB Dictionary','BDB Aramaic Dictionary']};
+const WD_POS={'n-m':'noun, masculine','n-f':'noun, feminine','n':'noun','v':'verb','a':'adjective','adj':'adjective','adv':'adverb','prep':'preposition','conj':'conjunction','inj':'interjection','interjection':'interjection','prt':'particle','pron':'pronoun','n-pr':'name','n-pr-m':'name','n-pr-f':'name','n-pr-loc':'place name','m.n.':'noun, masculine','f.n.':'noun, feminine','adj.':'adjective','adv.':'adverb','prep.':'preposition','conj.':'conjunction','pron.':'pronoun','interj.':'interjection'};
+/* words in already-escaped text: Hebrew letters and marks, with a geresh or gershayim inside or at the end (paseq, sof pasuq and maqaf end a word) */
+const WD_RE=/[א-ת][\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7\u034f\u200dא-ת׳״]*(?:(?:&quot;|&#39;|[”’])[א-ת][\u0591-\u05bd\u05bf\u05c1\u05c2\u05c4\u05c5\u05c7א-ת]*)*(?:&#39;)?/g;
+const wdHeb=v=>{const f=v.languageFamilyName||'';return f?f==='hebrew'||f==='aramaic':v.language==='he'};
+const wdAttr=v=>wdHeb(v)?' class="wt" lang="he"':'';
+const wdWrap=(h,v)=>wdHeb(v)?h.replace(WD_RE,'<span class="w" tabindex="-1">$&</span>'):h;
+/* one Tab stop for each version of the text */
+function wdReady(){document.querySelectorAll('#vbody .ver').forEach(x=>{const w=x.querySelector('.w');if(w)w.tabIndex=0});$('#wdHint').hidden=WD.used||!$('#vbody .w')}
+const wdBare=w=>w.replace(/[^א-ת]/g,'');
+const wdVow=w=>String(w).normalize('NFD').replace(/[^א-ת\u05b0-\u05bc\u05c1\u05c2\u05c7]/g,'');
+const wdText=h=>new DOMParser().parseFromString(String(h||'').replace(/<br\s*\/?>/g,' '),'text/html').body.textContent.replace(/\s+/g,' ').trim();
+const WD_FIN={'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'};
+/* what to try when a form has no entry: a construct ת read as ה, then without prefixes (never leaving a word that starts with ו, which is a vowel there), then without common endings, then a participle such as צועק without its ו */
+function wdTry(w){
+ const fin=s=>s.slice(0,-1)+(WD_FIN[s.slice(-1)]||s.slice(-1)),pre=[],out=[];
+ for(let i=1;i<=3&&w.length-i>=3&&'ושדהבלכמ'.includes(w[i-1])&&w[i]!=='ו';i++)pre.push(w.slice(i));
+ const cons=s=>s.length>3&&s.endsWith('ת')?[s.slice(0,-1)+'ה']:[];
+ out.push(...cons(w));pre.forEach(s=>out.push(s,...cons(s)));
+ [w,...pre].forEach(s=>['יהם','יהן','יכם','ינו','יה','יו','ות','ים','ין','הם','הן','כם','נו','תי','ו','י','ך','ה','א'].forEach(x=>{if(s.endsWith(x)&&s.length-x.length>=3){const b=s.slice(0,-x.length);out.push(...cons(b),fin(b))}}));
+ [w,...pre,...out].forEach(s=>{if(s.length===4&&s[1]==='ו')out.push(s[0]+s.slice(2))});
+ return[...new Set(out)].filter(s=>s!==w).slice(0,14);
+}
+async function wdAsk(w,ref){const d=await api('/api/words/'+encodeURIComponent(w)+(ref?'?lookup_ref='+encodeURIComponent(ref):''));return Array.isArray(d)?d.filter(e=>e&&e.content):[]}
+async function wdFind(raw,ref,live){
+ const ab=/[א-ת][״"”][א-ת]/.test(raw),q=ab||/['׳’]$/.test(raw)?raw.replace(/[״”]/g,'"').replace(/[׳’]/g,"'").replace(/[^א-ת"']/g,''):raw.replace(/[\u0591-\u05af\u05bd]/g,'').replace(/[^א-ת\u05b0-\u05c7]/g,''),b=wdBare(raw);
+ let e=await wdAsk(q,ref);if(e.length||!live())return{e};
+ if(ab)return{e:[],ab};
+ if(q!==b){e=await wdAsk(b,ref);if(e.length||!live())return{e}}
+ if(/'$/.test(q))return{e:[],ab:true};
+ for(const t of wdTry(b)){e=await wdAsk(t);if(e.length)return{e,t};if(!live())break}
+ return{e:[]};
+}
+function wdSenses(c){const out=[];const walk=(l,g)=>(l||[]).forEach(s=>{const t=wdText(s.definition),gr=s.grammar?wdText([s.grammar.verbal_stem,...[].concat(s.grammar.binyan_form||[])].filter(Boolean).join(' ')):'';if(t||gr)out.push([s.number?wdText(s.number).replace(/[.)]$/,'')+')':'',gr,t].filter(Boolean).join(' '));walk(s.senses)});
+ if(c.senses)walk(c.senses);else if(c.definition)out.push(wdText([].concat(c.definition).join(' ')));return out.join(' · ').replace(/[;,]? · /g,' · ')}
+/* closest spelling first (Strong’s vowels are not always reliable, so only its letters count), then the dictionaries that suit the text; bare cross-references last */
+function wdSort(list,raw,path){const o=/^Tanakh\/(?!.*Commentary)/.test(path+'/')?WD_ORD.bib:WD_ORD.rab,v=wdVow(raw),b=wdBare(raw),vow=v!==b,far=e=>vow&&!(o===WD_ORD.bib&&e.parent_lexicon===o[0])?wdVow(e.headword)!==v:wdBare(e.headword)!==b;
+ const rank=e=>{const i=o.indexOf(e.parent_lexicon);return i<0?o.length+(/^heb/.test((e.parent_lexicon_details||{}).to_language||'')?1:0):i};
+ return list.map((e,i)=>({e,i,x:wdSenses(e.content)})).filter(a=>a.x).map(a=>({...a,s:(/^[,;(\s]*(v\.|see|cf\.|same as)\s/i.test(a.x)&&a.x.length<70?1000:0)+(far(a.e)?100:0)+rank(a.e)})).sort((a,b)=>a.s-b.s||a.i-b.i)}
+function wdDraw(){
+ const box=$('#vWord'),R=WD.r,max=WD.all?1e9:7,L=WD.e;
+ const head=`<div class="wdh"><h4 dir="rtl" lang="he">${esc(WD.w)}</h4><button type="button" class="btn" data-wdq>Search for this word</button><button type="button" class="btn" data-wdx aria-label="Close word meaning">Close</button></div>`;
+ if(WD.err)box.innerHTML=head+`<p>${esc(WD.err)}</p>`;
+ else if(!R)box.innerHTML=head+'<p class="muted">Looking it up…</p>';
+ else if(!L.length)box.innerHTML=head+`<p>${R.ab?'This looks like an abbreviation, and the dictionaries don’t explain it.':'The dictionaries have no entry for this form. It may be a name, a rare form or a joined word.'}</p>`;
+ else box.innerHTML=head+(R.t?`<p class="muted">No entry for this exact form. The closest match, <bdi lang="he">${esc(R.t)}</bdi>, leaves off a prefix or changes the spelling, so it may be a different word.</p>`:'')+
+  `<ul class="wdl">${L.slice(0,max).map(({e,x},i)=>{const d=WD_DICT[e.parent_lexicon]||[e.parent_lexicon,''],D=e.parent_lexicon_details||{},he=/^heb/.test(D.to_language||''),m=(e.content.morphology||'').trim(),pos=WD_POS[m]||(m.includes('.')?m:''),long=x.length>260,op=WD.open.has(i),t=long&&!op?x.slice(0,240).replace(/\s+\S*$/,'')+'…':x;
+   return`<li><div><span class="hw" dir="rtl" lang="he">${esc(e.headword)}</span>${pos?`<span class="pos">${esc(pos)}</span>`:''}</div><div class="df" dir="${he?'rtl':'ltr'}">${esc(t)}</div><div class="src">${long?`<button type="button" class="cl" data-wdo="${i}" aria-expanded="${op}">${op?'Show less':'Show all'}</button> · `:''}${D.index_title?`<a href="https://www.sefaria.org/${encodeURI((D.index_title+',_'+e.headword+'.1').replace(/ /g,'_')).replace(/\?/g,'%3F')}" target="_blank" rel="noopener">${esc(d[0])} ↗</a>`:`<b>${esc(d[0])}</b>`}${d[1]?', '+d[1]:''}</div></li>`}).join('')}</ul>`+
+  (L.length>max?`<button type="button" class="btn" data-wdall>Show all ${L.length} entries</button>`:'')+
+  '<p class="muted small" style="margin:10px 0 0">One spelling can be several words, so check which fits here. Dictionaries from Sefaria.</p>';
+}
+async function wdOpen(el){
+ const n=++WD.n,live=()=>n===WD.n,cur=S.cur;if(WD.el)WD.el.classList.remove('on');
+ WD.el=el;el.classList.add('on');WD.w=el.textContent.replace(/[\u0591-\u05af\u05bd\u034f\u200d]/g,'');WD.r=null;WD.err='';WD.all=false;WD.open.clear();WD.e=[];
+ if(!WD.used){WD.used=true;store.set('wdUsed',true)}$('#wdHint').hidden=true;
+ const box=$('#vWord'),was=box.hidden;box.hidden=false;$('#viewer').classList.add('wd');wdDraw();box.scrollTop=0;if(was)el.scrollIntoView({block:'nearest'});
+ const k=WD.w+'|'+cur.r.ref;
+ try{let r=WD.c.get(k);if(!r){r=await wdFind(WD.w,cur.r.ref,live);if(live())WD.c.set(k,r)}if(!live())return;WD.r=r;WD.e=wdSort(r.e,WD.w,cur.r.path||'')}catch(e){if(!live())return;WD.err=netErr(e)}
+ wdDraw();el.scrollIntoView({block:'nearest'});
+}
+function wdClose(focus){WD.n++;const el=WD.el;WD.el=null;$('#vWord').hidden=true;$('#viewer').classList.remove('wd');if(!el)return;el.classList.remove('on');if(focus&&el.isConnected)el.focus({preventScroll:true})}
 /* ---------- how the word is used (Visual Search) ---------- */
 const ERAS=[{n:'Biblical',to:-200,r:'to 200 BCE'},{n:'Second Temple',to:70,r:'200 BCE to 70 CE'},{n:'Tannaim',to:220,r:'70 to 220'},{n:'Amoraim',to:500,r:'220 to 500'},{n:'Geonim',to:1038,r:'500 to 1038'},{n:'Rishonim',to:1563,r:'1038 to 1563'},{n:'Acharonim',to:1900,r:'1563 to 1900'},{n:'Modern',to:1e9,r:'1900 on'}];
 const eraIdx=y=>{if(y==null)return -1;for(let i=0;i<ERAS.length;i++)if(y<ERAS[i].to)return i;return ERAS.length-1};
@@ -2921,7 +3015,7 @@ async function loadMs(r){
   const seen=new Set(),items=d.filter(x=>x&&x.thumbnail_url&&!seen.has(x.image_url)&&seen.add(x.image_url)).slice(0,12);
   const nm=x=>{const m=x.manuscript||{};const t=m.title;return(typeof t==='string'?t:t&&(t.en||t.he))||String(x.manuscript_slug||'').replace(/-/g,' ')};
   const html=`<div class="msbox"><h3>Manuscript images (${items.length})</h3><div class="msrow">${items.map(x=>`<a href="${esc(x.image_url)}" target="_blank" rel="noopener" title="${esc(nm(x))}, ${esc(x.page_id||'')} · open full image"><img src="${esc(x.thumbnail_url)}" alt="${esc(nm(x))}, ${esc(x.page_id||'')}" loading="lazy"><span>${esc(nm(x))}</span></a>`).join('')}</div></div>`;
-  const vb=$('#vbody');if(S.cur.view!=='passage')return;vb.insertAdjacentHTML('beforeend',html);S.cur.passHtml=vb.innerHTML;
+  const vb=$('#vbody');if(S.cur.view!=='passage')return;vb.insertAdjacentHTML('beforeend',html);S.cur.passHtml=vb.innerHTML.replace(/class="w on"/g,'class="w"');
  }catch(e){}
 }
 
@@ -4497,7 +4591,18 @@ $('#vPrev').addEventListener('click',()=>step(-1));
 $('#vNext').addEventListener('click',()=>step(1));
 document.addEventListener('keydown',e=>{if(!$('#viewer').classList.contains('open'))return;
  if(e.key==='Tab'){const f=[...$('#viewer').querySelectorAll('button:not([disabled]),a[href],textarea,select,input,[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);if(f.length){const a=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement===a||!$('#viewer').contains(document.activeElement))){e.preventDefault();z.focus()}else if(!e.shiftKey&&(document.activeElement===z||!$('#viewer').contains(document.activeElement))){e.preventDefault();a.focus()}}return}
- if(e.key==='Escape')closeViewer();else if(!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)}});
+ if(e.key==='Escape'){if($('#vWord').hidden)closeViewer();else wdClose(true)}else if(!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1)}});
+/* words: click or tap, or Tab into the text, arrow keys to move and Enter to open. Selecting text still works */
+$('#vbody').addEventListener('click',e=>{const w=e.target.closest('.w');if(!w)return;const s=getSelection();if(s&&!s.isCollapsed)return;if(w===WD.el)wdClose();else wdOpen(w)});
+$('#vbody').addEventListener('keydown',e=>{const w=e.target.closest('.w');if(!w)return;
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();wdOpen(w);$('#vWord').focus({preventScroll:true});return}
+ const d={ArrowLeft:1,ArrowRight:-1}[e.key];if(!d)return;e.preventDefault();e.stopPropagation();
+ const a=[...w.closest('.ver').querySelectorAll('.w')],t=a[a.indexOf(w)+d];if(t){w.tabIndex=-1;t.tabIndex=0;t.focus()}});
+$('#vWord').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if('wdx' in b.dataset)wdClose(true);
+ else if('wdall' in b.dataset){WD.all=true;wdDraw()}
+ else if(b.dataset.wdo){const i=+b.dataset.wdo,t=$('#vWord').scrollTop;WD.open.has(i)?WD.open.delete(i):WD.open.add(i);wdDraw();$('#vWord').scrollTop=t;const x=$(`[data-wdo="${i}"]`);if(x)x.focus({preventScroll:true})}
+ else if('wdq' in b.dataset){const q=/["'״׳”’]/.test(WD.w)?WD.w:wdBare(WD.w);closeViewer();$('#q').value=q;$('#q').dir='rtl';setMode('tolerant');search(0,true);window.scrollTo({top:0,behavior:'smooth'})}});
 $('#vSection').addEventListener('click',showSection);
 $('#vAbout').addEventListener('click',showAbout);
 $('#vElseBtn').addEventListener('click',()=>toggleElse());
