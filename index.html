@@ -625,6 +625,8 @@ button.ubar{cursor:pointer}button.ubar:hover span{text-decoration:underline}
 #fmWs{list-style:none;margin:16px 0 0;padding:0}#fmWs li{border-top:1px solid var(--line)}#fmWs label{display:grid;grid-template-columns:24px 104px minmax(0,1fr);gap:4px 8px;align-items:baseline;padding:9px 0;min-height:44px;cursor:pointer;font-size:14.5px;line-height:1.45}#fmWs input{width:18px;height:18px;margin:0;align-self:start;margin-top:4px;accent-color:var(--ui)}#fmWs .oriw{font-size:18px}#fmWs .oriw .he{font-size:1.15em}
 @media(max-width:600px){#fmWs label{grid-template-columns:24px minmax(0,1fr)}#fmWs .orid{grid-column:2}#fmCard.shut #fmOpen{margin-inline-start:0}}
 #fmWs .fmf{margin:-4px 0 10px;padding-inline-start:32px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;font-size:14px}.fmf em{font-style:normal;font-size:12.5px;color:var(--mute)}.fmf .he{font-size:1.2em}.fmf .linkbtn{min-height:32px}#fmFoot{margin:10px 0 0}#fmFoot a{color:var(--ui)}
+#jeCard{margin:0 0 16px}#jeCard .cardh{margin-bottom:4px}#jeCard .cexp{display:none}#jeOpen{margin-inline-start:auto;min-height:36px;padding:4px 14px;font-size:14px}#jeCard p{max-width:78ch}#jeText{margin:0;line-height:1.55}#jeText b{font-family:var(--he);font-size:1.1em}#jeMore p{margin:8px 0 0}#jeMore a{color:var(--ui)}#jeMore .jen{padding-inline-start:10px;border-inline-start:3px solid var(--ochre);font-size:14px;color:var(--mute);line-height:1.45}
+@media(max-width:600px){#jeOpen{margin-inline-start:0}}
 #genCard{margin:0 0 16px}#genCard .cardh{margin-bottom:4px}#genCard #genSum{margin:0}#genCard:not(.shut) #genSum{margin-bottom:10px}#genCard.shut #genTog,#genCard.shut .cexp{display:none}#genOpen{margin-inline-start:0;order:9;min-height:36px;padding:4px 14px;font-size:14px}#genCard.shut #genOpen{margin-inline-start:auto}
 #dsCard{margin:0 0 16px}#dsCard .cardh{margin-bottom:4px}#dsCard #dsSum{margin:0}#dsCard:not(.shut) #dsSum{margin-bottom:10px}#dsCard.shut #dsTog,#dsCard.shut .cexp{display:none}#dsOpen{margin-inline-start:0;order:9;min-height:36px;padding:4px 14px;font-size:14px}#dsCard.shut #dsOpen{margin-inline-start:auto}
 .dsn{font-weight:600}.gnq small.dsw{display:inline;margin-inline-start:4px}.dsl{margin-top:7px}.dsl+.dsl{border-top:1px dashed var(--line);padding-top:7px}.dsl .linkbtn,.gnq .dsm{color:var(--ui);font-size:13px;min-height:28px}.gnq .dsm{margin-top:4px;font-weight:600}.dsr{color:var(--mute)}mark .dsr{color:inherit;opacity:.8}.dsu{text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:5px}.dsx{text-decoration:line-through}.dsk{display:block;color:var(--mute)}.dsk.on{color:var(--ink)}
@@ -958,6 +960,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <div id="fmBody" hidden><div id="fmTot"></div><ul id="fmWs"></ul><p class="cnote" id="fmFoot">Small numbers show how often each form is written. Word data adapted from the <a href="https://github.com/openscriptures/morphhb" target="_blank" rel="noopener">Open Scriptures Hebrew Bible</a> and <a href="https://github.com/Clear-Bible/macula-hebrew" target="_blank" rel="noopener">MACULA Hebrew</a>, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p></div></section>
   <section class="chart shut" id="oriCard" aria-labelledby="oriH" hidden><div class="cardh"><h3 id="oriH">In the Hebrew and Aramaic</h3><button type="button" class="btn sm" id="oriOpen" aria-expanded="false" aria-controls="oriBody">Search these too</button></div><p class="muted small" id="oriSum"></p>
    <div id="oriBody" hidden><div id="oriTot" aria-live="polite"></div><ul id="oriWs" aria-label="Words to count"></ul><p class="cnote" style="margin:12px 0 0">Found by software that compared Sefaria’s translations with their originals, so a word can be wrong or missing. A passage found only in the original may have no translation, or be translated with a different word. Each word is searched in its most common spellings.</p></div></section>
+  <section class="chart" id="jeCard" aria-labelledby="jeH" hidden><div class="cardh"><h3 id="jeH">Background, as written in 1901–1906</h3><button type="button" class="btn sm" id="jeOpen" aria-expanded="false" aria-controls="jeMore">Read more</button></div><p id="jeText"></p><div id="jeMore" hidden></div></section>
   <div id="narrowBox" hidden>
    <div class="nhead"><b id="nT">Narrow these results</b><span class="muted small" id="nH"></span></div>
    <div class="findrow"><input id="cfilter" type="search" placeholder="Find a book or category to narrow to, e.g. Mishneh Torah, Midrash, Zohar" aria-label="Find a book or category"><button class="btn" id="catBtn" type="button">Browse catalog</button></div>
@@ -1248,6 +1251,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <p>With “prefixes and variants” on, <bdi class="he" lang="he">חסד</bdi> also finds <bdi class="he" lang="he">בחסד</bdi> and <bdi class="he" lang="he">החסד</bdi>. <bdi class="he" lang="he">חסד AND אמת</bdi> gives about 12,600 results that way and 2,471 with exact words. The method note records which setting you used.</p>
   <h3>Every form in Tanakh</h3>
   <p>Sefaria matches spellings, so <bdi class="he" lang="he">חסד</bdi> misses verses with <bdi class="he" lang="he">חסדו</bdi> or <bdi class="he" lang="he">חסדך</bdi>. For a single Hebrew word, <b>Find every form</b> uses the Open Scriptures Hebrew Bible and MACULA Hebrew instead, where each word of Tanakh is matched to its dictionary word. Then the Tanakh counts are verses that have the word in any form, each counted once, and look-alikes drop out. All other books still use Sefaria’s matches. The verses shown are from the Westminster Leningrad Codex.</p>
+  <p>For a few hundred common words, a <b>Background</b> card under the count shows how The Jewish Encyclopedia (New York, 1901–1906) begins its article. Software read the scanned pages, and Claude, an AI model, corrected these openings by comparing several scans. It is more than a century old, so check anything you rely on against newer work.</p>
   <h3>Trace a passage</h3>
   <p>Paste a quotation and the site sends Sefaria several short searches of its words, then compares every passage they find with yours, word by word. Vowels, prefixes and fuller or shorter spellings don’t count as differences. <b>Same wording</b> has every word, <b>Small changes</b> has most of them, and <b>Part of it</b> shares a phrase. Rarer words count for more. It can miss a loose paraphrase, and a shared phrase doesn’t prove that one text quotes the other.</p>
   <h3>Which charts use a sample</h3>
@@ -1738,7 +1742,7 @@ function render(){
  {const hl=$('#howLink');if(hl)hl.hidden=!(S.q&&S.total)}
  drawCmpTot();drawDs();drawGen();
  $('#countNote').textContent=S.q&&S.total&&oriInc()?`Passages with “${ORI.w}” in the English, or ${oriNames().join(', ')} in the original.`:S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Versions of the same passage are listed together.'):'';
- renderDist();drawSB();drawOri();drawFm();
+ renderDist();drawSB();drawOri();drawFm();drawJe();
  const has=!!(S.q&&(S.total||S.collected));
  $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;{const f=S.filters.length||S.cent!==null,nb=$('#narrowBox');nb.classList.toggle('bare',!!S.vis);nb.hidden=!(S.q&&(f||has&&!S.vis))}renderNarrow();
  $('#rankBox').hidden=!!S.collected;
@@ -2915,6 +2919,22 @@ function drawOri(){
  $('#oriWs').innerHTML=ORI.L.map((x,i)=>{const c=done&&ORI.inc.includes(i)&&oriWordN(X,x);return`<li><label><input type="checkbox" data-orii="${i}" ${ORI.on.has(i)?'checked':''}><span class="oriw">${oriHe(x.f)}</span><span class="orid">${c?`<b>${c.all?'':'at least '}${c.n.toLocaleString()}</b> passage${c.n===1?'':'s'}, ${c.add.toLocaleString()} not found in the English. `:ORI.busy&&ORI.on.has(i)?'Counting… ':''}<span class="muted">Where translated, the English has “${esc(w)}” in ${x.p}% of passages${x.also.length?`; the others often have ${esc(oriL(x.also))}`:''}.</span></span></label></li>`}).join('');
  if(fi!=null){const e=card.querySelector(`[data-orii="${fi}"]`);if(e)e.focus({preventScroll:true})}}
 const oriTot=X=>{const C=oriCount(X,X.D,X.F),en=X.D.en.size;return{en,he:C.once.n-en,est:C.once.est}};
+/* ---------- background: how the Jewish Encyclopedia (1901-1906, public domain) begins its article on the word ----------
+   data/encyclopedia/ holds one file per first letter: search word -> [title, volume, page, opening, more].
+   The openings were read and corrected by hand, so only the words listed there have the card. */
+const JE={f:new Map(),open:false,k:''};
+const jeKey=q=>String(q||'').replace(/[\u0591-\u05c7"“”״'’׳]/g,'').trim().replace(/\s+/g,' ').toLowerCase();
+/* undefined while the file is on its way */
+function jeFind(k){const c=k[0];if(!c||!/[a-zא-ת]/.test(c))return null;
+ if(!JE.f.has(c)){JE.f.set(c,undefined);fetch(`data/encyclopedia/${c<'~'?c:'u0'+c.charCodeAt(0).toString(16)}.json`).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{JE.f.set(c,j);drawJe()}).catch(()=>JE.f.delete(c))}
+ const f=JE.f.get(c);return f&&Object.hasOwn(f,k)?f[k]:null}
+function drawJe(){const c=$('#jeCard'),k=srcOn('je')&&!S.cmp&&nmWhole()?jeKey(S.q):'',x=k?jeFind(k):null;c.hidden=!x;if(!x)return;
+ if(JE.k!==k){JE.k=k;JE.open=false}
+ const [t,v,p,a,b]=x,o=$('#jeOpen');o.textContent=JE.open?'Show less':'Read more';o.setAttribute('aria-expanded',String(JE.open));
+ $('#jeText').innerHTML=`<b>${esc(t)}.</b> ${esc(a)}`;$('#jeMore').hidden=!JE.open;
+ $('#jeMore').innerHTML=`${b?`<p>${esc(b)}</p>`:''}<p><a href="https://archive.org/details/jewishencycloped${String(v).padStart(2,'0')}sing/page/${p}/mode/1up" target="_blank" rel="noopener">Read the full article on the scanned page</a> <span class="muted small">(volume ${v}, page ${p}, Internet Archive)</span></p><p class="jen">This is the start of an article in The Jewish Encyclopedia, published in New York in 1901–1906. It is more than a century old, so its facts, opinions and spelling of Hebrew words may be out of date. Its references to sources are left out here.</p>`}
+$('#jeOpen').addEventListener('click',()=>{JE.open=!JE.open;drawJe();if(JE.open)track('background-open',{})});
+
 /* one word, all its spellings */
 function oriWordN(X,x){const U=new Set();let all=true,add=0;X.ws.forEach((w,j)=>{if(!j||!x.sp.includes(w))return;const t=X.D.T[j];t.K.forEach(k=>U.add(k));if(!t.all)all=false});U.forEach(k=>{if(!X.D.en.has(k))add++});return{n:U.size,add,all}}
 /* charts that can't mix the two languages say so, and switches that would mislead are off */
@@ -4816,7 +4836,7 @@ function trSearch(){const key=S.q+'|'+(S.vis?'visual':'textual');if(key===TR.las
 const TR_CARDS={trCard:'translators',cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',readCard:'upcoming-readings',dsCard:'dead-sea-scrolls',genCard:'cairo-geniza',ilCard:'ilanot-link',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',askCard:'questions-people-ask',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
 function trFlush(){const now=performance.now();TR.cards.forEach((c,id)=>{if(c.since!=null){c.ms+=now-c.since;c.since=document.visibilityState==='visible'&&c.on?now:null}
   if(c.ms>=5000&&!TR.sent.has(id)){TR.sent.add(id);track('chart-view',{chart:TR_CARDS[id],seconds:Math.round(c.ms/1000)})}c.ms=0})}
-TR_CARDS.oriCard='hebrew-and-aramaic';TR_CARDS.fmCard='every-form-in-tanakh';
+TR_CARDS.oriCard='hebrew-and-aramaic';TR_CARDS.fmCard='every-form-in-tanakh';TR_CARDS.jeCard='background-1901';
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const now=performance.now();es.forEach(e=>{const id=e.target.id,c=TR.cards.get(id)||{ms:0,since:null,on:false};c.on=e.isIntersecting&&e.intersectionRatio>=0.5;
   if(c.on&&c.since==null&&document.visibilityState==='visible')c.since=now;if(!c.on&&c.since!=null){c.ms+=now-c.since;c.since=null}TR.cards.set(id,c)})},{threshold:[0,0.5]});
  Object.keys(TR_CARDS).forEach(id=>{const el=$('#'+id);if(el)io.observe(el)})}
@@ -4852,7 +4872,8 @@ const SRC=[
  {id:'dss',name:'Dead Sea Scrolls',url:'https://github.com/ETCBC/dss',what:'The Hebrew and Aramaic scrolls found in caves by the Dead Sea, about 2,000 years old, typed out by Martin Abegg and colleagues and shared by the ETCBC in Amsterdam.',adds:'Lines that have your Hebrew word, in their own list on the Passages page, with the parts editors filled in marked.',lic:'CC BY-NC 4.0.'},
  {id:'pgp',name:'Princeton Geniza Project',url:'https://geniza.princeton.edu/en/',what:'Letters, contracts and lists found in the storeroom of a synagogue in old Cairo, typed out and described by scholars.',adds:'Documents that have your word, in the Cairo Geniza list on the Passages page.',lic:'CC BY-NC 4.0.'},
  {id:'mid',name:'MiDRASH',url:'https://doi.org/10.5281/zenodo.17734473',what:'Pages from the Cairo Geniza read by a computer, with some mistakes.',adds:'Manuscripts that have your Hebrew word, in the same list, under “Read by computer”. Their titles come from the National Library of Israel.',lic:'CC BY 4.0. Funded by the European Union (ERC, MiDRASH, 101071829).'},
- {id:'ila',name:'Ilanot Project',url:'https://ilanot.org',what:'A study of the kabbalistic trees that map the sefirot, the angels and the worlds.',adds:'A link to its page when you search for one of the ideas it covers.',lic:'Linked only, nothing is copied.'}];
+ {id:'ila',name:'Ilanot Project',url:'https://ilanot.org',what:'A study of the kabbalistic trees that map the sefirot, the angels and the worlds.',adds:'A link to its page when you search for one of the ideas it covers.',lic:'Linked only, nothing is copied.'},
+ {id:'je',name:'The Jewish Encyclopedia, 1901–1906',url:'https://archive.org/details/jewishencycloped01sing',what:'A twelve-volume encyclopedia of Jewish history, religion and literature, published in New York more than a century ago.',adds:'For a few hundred common words, how its article begins, under the count, with a link to the scanned page.',lic:'In the public domain.'}];
 const srcOff=new Set(store.get('srcOff',[]));
 function srcOn(id){return id==='sef'||!srcOff.has(id)}
 function srcSw(x){return `<label class="sw"><input type="checkbox" role="switch" data-srcid="${x.id}" ${srcOn(x.id)?'checked':''} aria-label="${x.name}"><span aria-hidden="true">${srcOn(x.id)?'On':'Off'}</span></label>`}
@@ -4865,7 +4886,7 @@ function srcSync(){const n=SRC.filter(x=>srcOn(x.id)).length;
  document.querySelectorAll('#srcList [data-li]').forEach(l=>l.classList.toggle('off',!srcOn(l.dataset.li)));
  store.set('srcOff',[...srcOff]);fmSrc()}
 /* a switch changed: hide the source’s card, or show it and let it load when it is next near the screen */
-function srcApply(){drawDs();drawGen();if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){U[k]=null;LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawIlan();drawBy();lzWatch()}
+function srcApply(){drawJe();drawDs();drawGen();if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){U[k]=null;LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawIlan();drawBy();lzWatch()}
 srcList();
 document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();srcApply();track('source',{id:i.dataset.srcid,on:i.checked})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){const d=$('#srcDlg');if(!d.open)d.showModal();d.scrollTop=0;track('sources',{from:b.dataset.src})}
