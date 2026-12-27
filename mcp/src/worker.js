@@ -1,7 +1,7 @@
 /* Mareh Makom for AI assistants: a small MCP server (Streamable HTTP, no sessions, nothing stored).
    Cloudflare's free plan allows about 10 ms of computing per question, so heavy tables are read at startup,
    translations are worked out ahead by build.mjs, and tracing checks only the likeliest passages. */
-import { ED, HEB, QT_MAX, QT_EQ, QT_LV, qtPlain, qtWords, qtWeigh, qtPlan, qtJudge, validYear, centKey, centLabel, ERAS, eraIdx, swTotal, onceOf } from './gen/site.js';
+import { ED, HEB, QT_MAX, QT_EQ, QT_LV, qtPlain, qtWords, qtWeigh, qtPlan, qtJudge, qtSame, validYear, centKey, centLabel, ERAS, eraIdx, swTotal, onceOf } from './gen/site.js';
 import { CENTS, EDITIONS, COMMON } from './gen/data.js';
 import { shard, skel } from './spell.js';
 
@@ -71,28 +71,32 @@ async function translators({ word }, env) {
     full_charts: link };
 }
 
-const unFin = w => qtPlain(w).replace(/[^\p{L}\p{N}]/gu, '');
 async function tracePassage({ passage }) {
   const text = qtPlain(clean(passage, 1500)), all = qtWords(text); if (all.length < 3) throw new Told('Give at least three words of the passage.');
   const P = all.slice(0, QT_MAX), heb = P.filter(p => HEB.test(p.n)).length * 2 > P.length; qtWeigh(P, FREQ); QT_EQ.clear();
   const plan = qtPlan(P), n = Math.min(plan.length, TRACE_Q), picks = Array.from({ length: n }, (_, i) => plan[n > 1 ? Math.round(i * (plan.length - 1) / (n - 1)) : 0]);
+  /* a much-quoted line fills the best-known results with editions and commentaries, so the likeliest search is also sent oldest first, which brings up where it comes from */
+  const sends = picks.map(x => [x, { sort_method: 'score', sort_fields: ['pagesheetrank'], sort_score_missing: 0.04 }]); sends.push([picks[n >> 1], { sort_method: 'sort', sort_fields: ['comp_date', 'order'], sort_reverse: false }]);
   let failed = 0, err; const by = new Map(), wt = new Map();
-  const weigh = w => { let v = wt.get(w); if (v === undefined) { const f = FREQ.get(w); wt.set(w, v = f ? Math.max(1, Math.log2(5e6 / f)) : 16) } return v };
-  const docs = await Promise.all(picks.map(x => search({ query: x.q, field: heb ? 'naive_lemmatizer' : 'exact', slop: x.slop, size: TRACE_SIZE, source_proj: SRC, sort_method: 'score', sort_fields: ['pagesheetrank'], sort_score_missing: 0.04 }).catch(e => { failed++; err = e; return null })));
-  if (failed === n) throw err;
+  /* a shared word counts for the word of the passage it matches, once, so a verse isn't outranked by rarer forms of the same words */
+  const like = w => { let v = wt.get(w); if (v === undefined) { v = -1; let b = .74; const x = (qtWords(w)[0] || {}).n; if (x) P.forEach((p, i) => { const q = qtSame(p.n, x); if (q > b) { b = q; v = i } }); wt.set(w, v) } return v };
+  const docs = await Promise.all(sends.map(([x, sort]) => search({ query: x.q, field: heb ? 'naive_lemmatizer' : 'exact', slop: x.slop, size: n < 3 ? TRACE_SIZE * 2 : TRACE_SIZE, source_proj: SRC, ...sort }).catch(e => { failed++; err = e; return null })));
+  if (failed === sends.length) throw err;
   for (const d of docs) for (const h of d ? d.hits.hits : []) {
     const s = h._source; let m = by.get(s.ref); if (!m) by.set(s.ref, m = { ref: s.ref, y: year(s.comp_date), corpus: String(s.path).split('/')[0], w: new Set(), t: '', n: 0 });
-    for (const t of Object.values(h.highlight || {})[0] || []) { let k = 0; for (const x of t.matchAll(/<b>(.*?)<\/b>/g)) { m.w.add(unFin(x[1])); k++ } if (k > m.n) { m.n = k; m.t = t } }
+    for (const t of Object.values(h.highlight || {})[0] || []) { let k = 0; for (const x of t.matchAll(/<b>(.*?)<\/b>/g)) { m.w.add(x[1]); k++ } if (k > m.n) { m.n = k; m.t = t } }
   }
-  const cand = [...by.values()]; for (const m of cand) { m.s = 0; for (const w of m.w) m.s += weigh(w) }
+  const cand = [...by.values()]; for (const m of cand) { m.s = 0; const got = new Set(); for (const w of m.w) got.add(like(w)); got.delete(-1); for (const i of got) m.s += P[i].w }
   const rows = [];
-  for (const m of cand.sort((a, b) => b.s - a.s).slice(0, TRACE_CHECK)) {
+  /* likeliest first, then oldest; one place from each chapter or page before a second from the same one */
+  cand.sort((a, b) => b.s - a.s || (a.y ?? 1e9) - (b.y ?? 1e9)); const secs = new Set(), again = [], check = cand.filter(m => { const k = m.ref.replace(/[ :]\d+$/, ''); if (secs.has(k)) { again.push(m); return false } secs.add(k); return true }).concat(again).slice(0, TRACE_CHECK);
+  for (const m of check) {
     /* only the stretch around the shared words is compared, which keeps the work small */
-    const i = m.t.indexOf('<b>'), j = m.t.lastIndexOf('</b>'), t = qtPlain(m.t.slice(Math.max(0, i - 80), j + 84)).replace(/^\S*\s|\s\S*$/g, '').slice(0, 420), r = qtJudge(P, [t]);
+    const i = m.t.indexOf('<b>'), j = m.t.lastIndexOf('</b>'), from = i > 80 ? m.t.indexOf(' ', i - 80) + 1 : 0, to = j + 84 < m.t.length ? m.t.lastIndexOf(' ', j + 84) : m.t.length, t = qtPlain(m.t.slice(Math.min(from, i), Math.max(to, j + 4))).slice(0, 500), r = qtJudge(P, [t]);
     if (r.ok) rows.push({ ref: m.ref, date: yr(m.y), corpus: m.corpus, match: QT_LV[r.lv], shared: Math.round(r.cov * 100) + '%', excerpt: t.replace(/\s+/g, ' '), link: sefaria(m.ref), y: m.y ?? 1e9 });
   }
   rows.sort((a, b) => a.y - b.y); for (const r of rows) delete r.y;
-  return { passage: P.map(p => p.t).join(' '), ...(all.length > QT_MAX ? { cut_to: `the first ${QT_MAX} words` } : {}), ...(failed ? { incomplete: `${failed} of ${n} searches failed, so some places are missing` } : {}),
+  return { passage: P.map(p => p.t).join(' '), ...(all.length > QT_MAX ? { cut_to: `the first ${QT_MAX} words` } : {}), ...(failed ? { incomplete: `${failed} of ${sends.length} searches failed, so some places are missing` } : {}),
     found: rows.length, places: rows,
     how_to_read: 'A quick look, oldest first: only the likeliest passages were compared, so there are usually more. The link runs the full trace, which checks many more. Dates are when each book was composed. "shared" is how much of your passage was found there, with rare words counting more.',
     full_trace: SITE + '#trace=' + encodeURIComponent(text) };
