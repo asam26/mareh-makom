@@ -619,7 +619,7 @@ button.ubar{cursor:pointer}button.ubar:hover span{text-decoration:underline}
 .orin{margin:14px 0 8px;font-size:16px}.orin b{font:700 26px/1.1 var(--he)}.orib{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden}.orib i{background:var(--ui);min-width:3px}.orib i+i{background:var(--ochre)}
 .orik{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14.5px}.orik li:before{content:"";display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--ui);margin-inline-end:7px}.orik li+li:before{background:var(--ochre)}
 #oriWs{list-style:none;margin:16px 0 0;padding:0}#oriWs li{border-top:1px solid var(--line)}#oriWs label{display:grid;grid-template-columns:24px 104px minmax(0,1fr);gap:4px 8px;align-items:baseline;padding:9px 0;min-height:44px;cursor:pointer;font-size:14.5px;line-height:1.45}#oriWs input{width:18px;height:18px;margin:0;align-self:start;margin-top:4px;accent-color:var(--ui)}#oriWs .oriw{font-size:18px}#oriWs .oriw .he{font-size:1.15em}
-#oriLH{margin:18px 0 0;font-size:16px}#oriList{list-style:none;margin:0;padding:0}#oriList li{border-top:1px solid var(--line)}#oriList li:first-child{border-top:0}#oriList .open{display:block;width:100%;text-align:start;border:0;background:none;color:inherit;padding:12px 4px;min-height:44px;cursor:pointer}#oriList .open:hover{background:var(--soft)}
+.orinote{margin:0 0 10px;padding:8px 12px;border-inline-start:3px solid var(--ochre);background:var(--soft);font-size:14px;line-height:1.45}.seg2 button:disabled{opacity:.45;cursor:default}
 @media(max-width:600px){#oriWs label{grid-template-columns:24px minmax(0,1fr)}#oriWs .orid{grid-column:2}#oriCard.shut #oriOpen{margin-inline-start:0}}
 #genCard{margin:0 0 16px}#genCard .cardh{margin-bottom:4px}#genCard #genSum{margin:0}#genCard:not(.shut) #genSum{margin-bottom:10px}#genCard.shut #genTog,#genCard.shut .cexp{display:none}#genOpen{margin-inline-start:0;order:9;min-height:36px;padding:4px 14px;font-size:14px}#genCard.shut #genOpen{margin-inline-start:auto}
 #genFoot a,#ilan a{color:var(--ui)}#genFoot{margin:8px 0 0}#genFoot:empty{display:none}
@@ -948,7 +948,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
   <div class="over"><div class="ovl"><div id="count"></div><a href="#numbers" data-about="numbers" class="howlink" id="howLink" hidden>How these numbers work</a><div class="subseg" id="cntSeg" hidden><span>Count</span><span class="seg2 sm" role="group" aria-label="How to count results"><button type="button" data-cnt="once">Each passage once</button><button type="button" data-cnt="all">Every edition</button></span><span id="cntNote"></span></div><div class="muted small" id="countNote"></div></div><div class="cmpline" id="cmpTot" hidden></div></div>
   <div id="errBox" class="errbox" role="alert" hidden></div>
   <section class="chart shut" id="oriCard" aria-labelledby="oriH" hidden><div class="cardh"><h3 id="oriH">In the Hebrew and Aramaic</h3><button type="button" class="btn sm" id="oriOpen" aria-expanded="false" aria-controls="oriBody">Search these too</button></div><p class="muted small" id="oriSum"></p>
-   <div id="oriBody" hidden><div id="oriTot" aria-live="polite"></div><ul id="oriWs" aria-label="Words to count"></ul><h4 id="oriLH" hidden>Earliest passages found only in the original</h4><ol id="oriList"></ol><p class="muted small" id="oriWait" hidden>Loading passages…</p><button type="button" class="more" id="oriMore" hidden>Show 14 more</button><p class="cnote" style="margin:12px 0 0">Found by software that compared Sefaria’s translations with their originals, so a word can be wrong or missing. A passage found only in the original may have no translation, or be translated with a different word. Each word is searched in its most common spellings.</p></div></section>
+   <div id="oriBody" hidden><div id="oriTot" aria-live="polite"></div><ul id="oriWs" aria-label="Words to count"></ul><p class="cnote" style="margin:12px 0 0">Found by software that compared Sefaria’s translations with their originals, so a word can be wrong or missing. A passage found only in the original may have no translation, or be translated with a different word. Each word is searched in its most common spellings.</p></div></section>
   <div id="narrowBox" hidden>
    <div class="nhead"><b id="nT">Narrow these results</b><span class="muted small" id="nH"></span></div>
    <div class="findrow"><input id="cfilter" type="search" placeholder="Find a book or category to narrow to, e.g. Mishneh Torah, Midrash, Zohar" aria-label="Find a book or category"><button class="btn" id="catBtn" type="button">Browse catalog</button></div>
@@ -1240,7 +1240,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <h3>Which charts use a sample</h3>
   <p>The count, the corpus and book charts and the century timeline always cover every result. Cards that read the passages themselves (common phrases, nearby words, word forms, the chapter strip and groups of similar passages) read a random sample of up to 900 passages, unless you choose <b>Run on all results</b>. Each card says which it used.</p>
   <h3>In the Hebrew and Aramaic</h3>
-  <p>An English search reads translations, and only about a tenth of the library’s Hebrew and Aramaic has one. For about 5,600 English words, <b>In the Hebrew and Aramaic</b>, under the count in Passages, offers the original words behind them and counts both together. Each passage counts once, even when it is found both ways. Software picked the words by comparing openly licensed translations with their originals, so untick any that don’t belong. One Hebrew word often has several meanings: <bdi class="he" lang="he">רוח</bdi> is both spirit and wind. The main count and the charts still count the English alone.</p>
+  <p>An English search reads translations, and only about a tenth of the library’s Hebrew and Aramaic has one. For about 5,600 English words, <b>In the Hebrew and Aramaic</b>, under the count, offers the original words behind them. One tap adds them, and then the count, the list of passages and the charts in Patterns all cover both. Each passage counts once, even when it is found both ways. Software picked the words by comparing openly licensed translations with their originals, so untick any that don’t belong. One Hebrew word often has several meanings: <bdi class="he" lang="he">רוח</bdi> is both spirit and wind. Until you add them, everything counts the English alone. Common phrases, Words nearby and Groups of similar passages always read the English translations only, and views per 100,000 words are off while the originals are in, because a translation and its original differ in length.</p>
   <h3>Compared with other words</h3>
   <p>For Hebrew and English, some cards say how a word compares with others. <b>More common than</b> uses words picked at random from those in at least 20 passages, each searched the same way as yours. The <b>corpus, century and connections</b> comparisons use words about as common as yours, because common words spread out and connect more just by turning up more. The other words are counted the same way as yours, with either setting of the Count switch. These comparisons are left out when a search is narrowed or combines words, since they wouldn’t be fair.</p>
   <p><b>Words nearby</b> and <b>themes</b> can be ranked by their usual rate in the whole library: 20× means a word or topic turns up 20 times more often here than usual.</p>
@@ -1437,6 +1437,7 @@ async function comboRows(b){
    The start of an order code names the book, which data/editions.json turns back into its path, date and usual editions per passage (Hebrew, English),
    so books, corpora and centuries can be corrected too. Words too common for that use each book's usual editions per passage instead, and are marked as estimates */
 let CNT=store.get('cnt','once')==='all'?'all':'once';
+const cntOnce=()=>CNT==='once'||oriInc();/* with the originals added, only passages can be added up, not editions */
 const ED={d:null,p:null,err:0};
 function loadEd(){return ED.p||(ED.p=fetch('data/editions.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{const c=new Map(),p=new Map(),y=new Map(),L=new Set();
   j.b.forEach(([code,path,yr,he,en])=>{const x={path,yr,r:[he,en]};c.set(code,x);p.set(path,x);L.add(code.length)});return ED.d={c,p,L:[...L].sort((a,b)=>b-a)}}).catch(()=>{if(++ED.err<3)ED.p=null;return null}))}
@@ -1456,6 +1457,7 @@ async function swOnce(o){
  const a=o.aggs||[];if(!a.length||+o.start)return api('/api/search-wrapper',o);
  const[d]=await Promise.all([api('/api/search-wrapper',{...o,aggs:[...a,...(a.includes('path')?[]:['path']),'order']}),loadEd()]);d.once=onceOf(d,HEB.test(o.query));return d}
 async function sw(b){
+ if(b.ori)return oriSw(b);
  if(!b.combo){const o={...b};delete o.combo;return swOnce(o)}
  const[c,rows]=await Promise.all([comboCount(b),b.size?comboRows(b):[]]);
  const ag={};(b.aggs||[]).forEach(a=>{if(c.aggs[a])ag[a]=c.aggs[a]});
@@ -1520,6 +1522,7 @@ function body(start,size,filters,stable){
  else if(stable){b.sort_method='sort';b.sort_fields=['order'];delete b.aggs}
  else if(S.rank==='score'){b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04}
  else{b.sort_method='sort';b.sort_fields=S.rank==='order'?['order']:['comp_date','order'];b.sort_reverse=S.rank==='dateRev'}
+ if(oriInc())b.ori=oriSet();
  return b;
 }
 function parse(d){
@@ -1528,14 +1531,14 @@ function parse(d){
  const capped=(h.total&&h.total.relation==='gte')||total>=MAXR;
  const rows=(h.hits||[]).map(x=>{const s=x._source||{};const hl=x.highlight||{};const arr=hl.naive_lemmatizer||hl.exact||Object.values(hl)[0]||[];
   const idm=String(x._id||'').match(/^(.*?) \((.*)\[(\w+)\]\)$/);
-  return{ref:s.ref||(idm?idm[1]:x._id),he:s.heRef||'',path:s.path||(s.categories||[]).join('/'),ver:s.version||(idm?idm[2].trim():''),lang:s.lang||(idm?idm[3]:''),fam:s.languageFamilyName||'',date:s.comp_date,frag:arr.join(' … ')}});
+  return{ref:s.ref||(idm?idm[1]:x._id),he:s.heRef||'',path:s.path||(s.categories||[]).join('/'),ver:s.version||(idm?idm[2].trim():''),lang:s.lang||(idm?idm[3]:''),fam:s.languageFamilyName||'',date:s.comp_date,frag:arr.join(' … '),...(s.order?{ord:s.order}:{})}});
  const ag=d.aggregations||{};const buckets=(ag.path&&ag.path.buckets)||[];const years=(ag.comp_date&&ag.comp_date.buckets)||[];
- const sum=buckets.reduce((a,b)=>a+b.doc_count,0),hits=capped?Math.max(total,sum):total,O=d.once||null,U1=O&&CNT==='once';
+ const sum=buckets.reduce((a,b)=>a+b.doc_count,0),hits=capped?Math.max(total,sum):total,O=d.once||null,U1=O&&(O.ori||CNT==='once');
  return{total:U1?O.n:hits,est:!!(U1&&O.est),rows,buckets:U1?O.path:buckets,years:U1?O.years:years,hits,hb:buckets,hy:years,once:O,capped,combo:d.combo};
 }
 function merge(map,r){
  const k=r.ref;const v={ver:r.ver,lang:r.lang,fam:r.fam};const main=f=>!f||f==='hebrew'||f==='english';
- if(map.has(k)){const m=map.get(k);if(!m.vers.some(x=>x.ver===v.ver))m.vers.push(v);if((!main(m.fam)&&main(r.fam))||(!HEB.test(m.frag)&&HEB.test(r.frag)&&main(r.fam))){m.frag=r.frag;m.fam=r.fam;m.ver=r.ver}if(m.date==null&&r.date!=null)m.date=r.date}
+ if(map.has(k)){const m=map.get(k);if(!m.vers.some(x=>x.ver===v.ver))m.vers.push(v);const h1=HEB.test(m.frag),h2=HEB.test(r.frag);/* with the originals added, a passage found both ways shows its English */if((!main(m.fam)&&main(r.fam))||((oriInc()?h1&&!h2:!h1&&h2)&&main(r.fam))){m.frag=r.frag;m.fam=r.fam;m.ver=r.ver}if(m.date==null&&r.date!=null)m.date=r.date}
  else map.set(k,{...r,vers:[v]});
 }
 const dedupe=rows=>{const m=new Map();rows.forEach(r=>merge(m,r));return[...m.values()]};
@@ -1595,7 +1598,7 @@ function renderTimeline(){soDraw();drawBy();
  const keys=[...counts.keys()];
  if(!keys.length){$('#tl').innerHTML='';if(!S.tlBusy)$('#tlMsg').textContent=S.tlNeed.length?'These passages have no dates yet. Look up their books to chart them.':'No composition dates found for these passages.';return}
  const lo=Math.min(...keys),hi=Math.max(...keys);
- let rt=RATE.tl==='r',rtErr='';if(rt){const ok=rateReady(renderTimeline,1);if(ok==='err'){rt=false;rtErr='Couldn’t load the word counts, so this shows plain counts. Try the switch again in a moment. '}else if(!ok){$('#tl').innerHTML='';$('#tlMsg').textContent='Loading word counts…';return}}
+ let rt=rtOn('tl'),rtErr='';if(rt){const ok=rateReady(renderTimeline,1);if(ok==='err'){rt=false;rtErr='Couldn’t load the word counts, so this shows plain counts. Try the switch again in a moment. '}else if(!ok){$('#tl').innerHTML='';$('#tlMsg').textContent='Loading word counts…';return}}
  const PW=rt?periodWords(false):null,val=k=>rt?rateFor(counts.get(k)||0,PW.get(k)||0,RT_TMIN):counts.get(k)||0;
  const typ=k=>{const x=CT&&CT.get(k);return x?x.mid*dsum:0},dsum=[...counts.values()].reduce((a,b)=>a+b,0);
  let max=0;for(let k=lo;k<=hi;k++){const v=Math.max(val(k)??0,typ(k));if(v>max)max=v}max=max||1;
@@ -1629,7 +1632,8 @@ async function search(page=0,fromInput=false){
  if(fromInput||!S.q)S.q=$('#q').value.trim();if(!S.q)return;qtOff();
  if(inSplit(S.q)){const r=await scopeFromQ(S.q);if(!r)return;S.q=r}else if(fromInput)scopeMsg('');
  const req=++S.req;S.err=null;
- if(page===0&&(EX.want===S.q||EX.on)){await exUse(EX.want===S.q||(EX.on&&EX.on.q===S.q)?S.q:'');if(req!==S.req)return}
+ if(page===0){await oriPrep();if(req!==S.req)return}
+ if(page===0&&(EX.want===S.q||EX.on)){await exUse(!oriInc()&&(EX.want===S.q||(EX.on&&EX.on.q===S.q))?S.q:'');if(req!==S.req)return}
  if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
  if(page===0){trSearch();loadSB();if(fromInput){FB.n++;store.set('fbN',FB.n)}}
  S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
@@ -1657,6 +1661,7 @@ function shareHash(){
  if(S.filters.length)p.set('in',S.filters.join('|'));
  if(S.cent!==null)p.set('c',S.cent);
  if(S.rank!=='date')p.set('sort',S.rank);
+ if(oriInc())p.set('orig',ORI.inc.join('.'));
  if(S.cmp){p.set('view','compare');if(CM.b)p.set('vs',CM.b)}else if(S.vis)p.set('view','visual');
  return '#'+p;
 }
@@ -1667,10 +1672,12 @@ function applyHash(h){
  const inn=p.get('in');S.filters=inn?inn.split('|').filter(Boolean).slice(0,40):[];store.set('filters',S.filters);
  const cc=p.get('c');S.cent=cc==='u'?'u':cc!==null&&/^-?\d{1,2}$/.test(cc)&&+cc>=-35&&+cc<=21?+cc:null;
  const so=p.get('sort');S.rank=['date','dateRev','score'].includes(so)?so:'date';store.set('rank2',S.rank);
+ ORI.want=(p.get('orig')||'').split('.').filter(x=>/^\d{1,2}$/.test(x)).map(Number).slice(0,20);if(!ORI.want.length)ORI.want=null;
  S.vis=p.get('view')==='visual';S.cmp=p.get('view')==='compare';if(S.cmp)CM.b=(p.get('vs')||'').trim().slice(0,120);
  return q;
 }
-function methodSummary(){
+const methodSummary=()=>methodBase()+oriMethod();
+function methodBase(){
  const heb=HEB.test(S.q);const{field,slop}=settings();
  const match=field==='naive_lemmatizer'?'ignoring vowels and prefixes and allowing spelling variants':'matching the words exactly as written';
  const P=QP();
@@ -1716,7 +1723,7 @@ function render(){
  if(S.q&&S.filters.length){const sm=document.createElement('small');sm.textContent='in '+S.filters.map(f=>f.split('/').pop()).join(', ');cnt.append(sm)}
  {const hl=$('#howLink');if(hl)hl.hidden=!(S.q&&S.total)}
  drawCmpTot();drawGen();
- $('#countNote').textContent=S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Versions of the same passage are listed together.'):'';
+ $('#countNote').textContent=S.q&&S.total&&oriInc()?`Passages with “${ORI.w}” in the English, or ${oriNames().join(', ')} in the original.`:S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Versions of the same passage are listed together.'):'';
  renderDist();drawSB();drawOri();
  const has=!!(S.q&&(S.total||S.collected));
  $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;{const f=S.filters.length||S.cent!==null,nb=$('#narrowBox');nb.classList.toggle('bare',!!S.vis);nb.hidden=!(S.q&&(f||has&&!S.vis))}renderNarrow();
@@ -1732,7 +1739,7 @@ function render(){
  const cv=!col&&!tagView&&S.cent!==null&&S.centRows;
  if(tagView||col||cv){const f=visible(tagView?(pr?Object.values(pr.rows):[]):col||S.centRows);pages=Math.max(1,Math.ceil(f.length/100));S.cpage=Math.max(0,Math.min(S.cpage,pages-1));page=S.cpage;rows=f.slice(page*100,page*100+100)}
  else{rows=visible(S.rows);pages=Math.max(1,Math.ceil(Math.min(S.hits,MAXR)/S.size));page=S.page}
- const list=$('#list');list.className=S.view==='kwic'?'kw':'cards';
+ const only=oriOnly(),list=$('#list');list.className=S.view==='kwic'?'kw':'cards';
  if(S.err){list.innerHTML=`<li class="empty err">${esc(S.err.msg)}<button type="button" class="btn" id="retryBtn">Try again</button></li>`}
  else if(!S.q){list.innerHTML='<li class="empty">Enter a word or phrase to search the library.</li>'}
  else if(!rows.length&&S.cent!==null&&!col&&!tagView&&!S.centRows&&S.years.length){list.innerHTML='<li class="empty">Loading every passage from '+esc(S.cent==='u'?'undated works':centLabel(S.cent))+'…</li>'}
@@ -1740,7 +1747,7 @@ function render(){
  else if(S.view==='kwic')list.innerHTML=rows.map((r,i)=>{const k=kwic(r);const d=dirOf(r.frag);const t=tagOf(r.ref);
   return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${esc(r.ref)}${famTag(r)}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button></li>`}).join('');
  else list.innerHTML=rows.map((r,i)=>{const p=r.path.split('/');p.pop();const fd=dirOf(r.frag);const t=tagOf(r.ref);const n=noteOf(r.ref);
-  return `<li class="${S.sel===r.ref?'on':''}${t?' t-'+t:''}"><button type="button" class="open" data-i="${i}"><span class="ref">${esc(r.ref)}</span><span class="heref" dir="rtl">${esc(r.he)}</span><span class="path">${esc(p.join(' › '))}${famTag(r)}</span><span class="frag" dir="${fd}">${fragHtml(r.frag)}</span></button><div class="tagrow">${Object.entries(TAGS).map(([k,l])=>`<button type="button" data-t="${k}" data-i="${i}" aria-pressed="${t===k}">${l}</button>`).join('')}${n?`<span class="notep">Note: ${esc(n)}</span>`:''}</div></li>`}).join('');
+  return `<li class="${S.sel===r.ref?'on':''}${t?' t-'+t:''}"><button type="button" class="open" data-i="${i}"><span class="ref">${esc(r.ref)}</span><span class="heref" dir="rtl">${esc(r.he)}</span><span class="path">${esc(p.join(' › '))}${famTag(r)}${only(r)?' · <span class="ftag">found only in the original</span>':''}</span><span class="frag" dir="${fd}">${fragHtml(r.frag)}</span></button><div class="tagrow">${Object.entries(TAGS).map(([k,l])=>`<button type="button" data-t="${k}" data-i="${i}" aria-pressed="${t===k}">${l}</button>`).join('')}${n?`<span class="notep">Note: ${esc(n)}</span>`:''}</div></li>`}).join('');
  list._rows=rows;
  $('#pageInfo').textContent=S.q?`Page ${page+1} of ${pages.toLocaleString()}`:'';
  $('#prev').disabled=!S.q||page<=0;$('#next').disabled=!S.q||page>=pages-1;
@@ -1757,8 +1764,8 @@ function render(){
  renderConn();
 }
 
-function planJobs(){
- const bk=S.hb;if(!bk.length)return null;
+function planJobs(bk=S.hb){
+ if(!bk.length)return null;
  const inP=(k,p)=>p===''||k===p||k.startsWith(p+'/');
  const cnt=p=>bk.reduce((a,b)=>a+(inP(b.key,p)?b.doc_count:0),0);
  const nodes=[];
@@ -1787,7 +1794,7 @@ async function collect(o={}){
  if(S.busy){S.stop=true;return}
  const jobs=S.hits>MAXR?(planJobs()||[{f:S.filters,c:MAXR,over:true}]):[{f:S.filters,c:S.hits}];
  S.busy=true;S.stop=false;render();
- const map=new Map(),seen=new Set(),got1=()=>CNT==='once'&&S.once?map.size:seen.size;let got=0,failed=null,short=0,over=0;
+ const map=new Map(),seen=new Set(),got1=()=>cntOnce()&&S.once?map.size:seen.size;let got=0,failed=null,short=0,over=0,read=0;
  try{
   for(let n=0;n<jobs.length&&!S.stop;n++){
    const job=jobs[n],lim=Math.min(job.c,MAXR);let start=0,jobGot=0;
@@ -1796,16 +1803,16 @@ async function collect(o={}){
     {const m=jobs.length>1?`Collecting part ${n+1} of ${jobs.length}… ${got1().toLocaleString()} of ${S.total.toLocaleString()} results so far`:`Collecting… ${got1().toLocaleString()} of ${Math.min(S.total,MAXR).toLocaleString()} results`;if(!o.full){status(m);$('#collectMsg').textContent=m}if(C.pipe)progress(C.step+m)}
     const d=parse(await sw(body(start,CPAGE,job.f,true)));
     if(!d.rows.length)break;
-    d.rows.forEach(r=>{merge(map,r);seen.add(r.ref+'\u0001'+r.ver)});jobGot+=d.rows.length;start+=CPAGE;if(o.prog)o.prog(got1());
+    d.rows.forEach(r=>{merge(map,r);seen.add(r.ref+'\u0001'+r.ver)});jobGot+=d.rows.length;read+=d.rows.length;start+=CPAGE;if(o.prog)o.prog(got1());
     if(start<lim||n<jobs.length-1)await sleep(exLive()?0:400);
    }
    if(jobGot<lim&&!S.stop)short+=lim-jobGot;
   }
  }catch(e){failed=netErr(e)}
- got=seen.size;
+ got=oriInc()?read:seen.size;
  if(o.full&&(S.stop||failed)){const st=S.stop;S.busy=false;S.stop=false;render();return{ok:false,failed:!!failed&&!st,got:got1()}}
  if(!S.q){S.busy=false;S.stop=false;render();return} /* the search was cleared while collecting */
- if(map.size){S.collected=[...map.values()];S.cpage=0}
+ if(map.size){S.collected=[...map.values()];if(oriInc())S.collected.sort((a,b)=>a.ord<b.ord?-1:1);S.cpage=0}
  S.cinfo={parts:jobs.length,hits:got,expected:S.hits,over,stopped:S.stop,failed:!!failed};
  const pct=S.hits?Math.min(100,got/S.hits*100):100;
  if(!o.full)status(failed?failed+` Kept the ${got1().toLocaleString()} results collected before the error.`:
@@ -1913,7 +1920,7 @@ function methodNote(){
  const corpus=S.filters.length?'limited to '+S.filters.map(f=>f.split('/').join(' › ')).join('; '):'across the whole Sefaria library';
  const pr=curProj();const c=pr?projCounts(pr):{rel:0,tan:0,irr:0};
  const tagged=c.rel+c.tan+c.irr;
- let t=`Sources were located with Mareh Makom (${site}), which queries the Sefaria library through its public API, on ${S.searchedAt||today()}. The search for "${S.q}" ran ${corpus}, ${methodSummary()}. It ${CNT==='once'&&S.once?`found ${S.est?'about ':''}${cntN(S.total,S.est)} passages, counting each once (${S.hits.toLocaleString()} results across all text versions)`:`returned ${S.hits.toLocaleString()} results across all text versions`}`;
+ let t=`Sources were located with Mareh Makom (${site}), which queries the Sefaria library through its public API, on ${S.searchedAt||today()}. The search for "${S.q}" ran ${corpus}, ${methodSummary()}. It ${cntOnce()&&S.once?`found ${S.est?'about ':''}${cntN(S.total,S.est)} passages, counting each once (${S.hits.toLocaleString()} results across all text versions)`:`returned ${S.hits.toLocaleString()} results across all text versions`}`;
  const ci=S.cinfo;
  if(S.collected&&ci){t+=`; ${ci.hits.toLocaleString()} were collected`+(ci.parts>1?`, in ${ci.parts} queries split by corpus to stay under Sefaria’s 10,000-result limit per query`:'')+`, and merged into ${S.collected.length.toLocaleString()} unique passages.`;if(ci.hits<ci.expected)t+=` ${(ci.expected-ci.hits).toLocaleString()} results were not collected${ci.stopped?' because collection was stopped early':ci.failed?' because of a connection error':ci.over?' because a single book exceeded the limit':''}.`}
  else t+=S.hits>MAXR?'; Sefaria returns at most 10,000 of them per query.':'.';
@@ -2063,7 +2070,7 @@ const mproj=(la,lo)=>[MAPP.tx+MAPP.s*lo*Math.PI/180,MAPP.ty-MAPP.s*Math.log(Math
 const normPl=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
 function geocode(p){if(!p)return null;for(const seg of String(p).split(/[,;/]/)){const n=normPl(seg).trim();if(!n)continue;for(const g of GAZ)if(n.includes(g[0]))return g}return null}
 const U={key:'',tok:0,allB:{booksCard:false,mapCard:false},booksFull:false,tg:store.get('tg','century')==='era'?'era':'century',st:'n',nv:'list',pv:'list',mapEra:0,mapSel:-1,binfo:store.get('binfo',{})||{}};
-const useKey=()=>JSON.stringify([S.q,S.mode,S.match,S.flow,S.slop,S.filters]);
+const useKey=()=>JSON.stringify([S.q,S.mode,S.match,S.flow,S.slop,S.filters,...(oriInc()?[ORI.inc]:[])]);
 const perKey=y=>U.tg==='era'?(y==null?null:eraIdx(y)):(y==null?null:centKey(y));
 const perLabel=k=>U.tg==='era'?ERAS[k].n:centLabel(k).replace(' CE','');
 const perTitle=k=>U.tg==='era'?`${ERAS[k].n} (${ERAS[k].r})`:centLabel(k);
@@ -2103,19 +2110,24 @@ const booksWait=id=>!U.books||(cardAll(id)&&!U.booksFull);
 function allRows(live){if(U.all&&U.all.tok===U.tok)return U.all.p;const tok=U.tok;
  const p=(async()=>{const map=new Map();for(let s=0;s<S.hits;s+=250){if(!live())throw new Error('stale');const d=parse(await sw(body(s,250,undefined,true)));d.rows.forEach(r=>merge(map,r))}return[...map.values()]})();
  U.all={tok,p};p.catch(()=>{if(U.all&&U.all.p===p)U.all=null});return p}
-async function loadSample(live){
- await frRestore();if(frFull())return FR.rows.slice();
- if(S.collected&&!exLive()){const a=[...S.collected];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,1500)}
+async function loadSample(live,en){
+ /* en: only the English word's own results, for charts that can't mix two languages */
+ const E=en?await oriEn():null,hits=E?E.hits:S.hits,only=a=>E?a.filter(oriIsEn):a,B=(...a)=>E?oriOff(()=>body(...a)):body(...a);
+ await frRestore();if(frFull())return only(FR.rows.slice());
+ if(S.collected&&!exLive()){const a=only([...S.collected]);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,1500)}
  const map=new Map();
- if(S.hits<=1000)return(await allRows(live)).slice();
+ if(S.hits<=1000)return only((await allRows(live)).slice());
  if(combo())return comboSample(live);
- const jobs=S.hits>MAXR?(planJobs()||[{f:S.filters,c:MAXR}]):[{f:S.filters,c:S.hits}];const lim=j=>Math.min(j.c,MAXR),tot=jobs.reduce((a,j)=>a+lim(j),0),SZ=25,N=36,used=new Set(),picks=[],R=rand('sample');
- for(let tries=0;picks.length<N&&tries<N*4;tries++){let r=R()*tot,j=jobs[0];for(const x of jobs){if(r<lim(x)){j=x;break}r-=lim(x)}const st=Math.floor(R()*Math.max(1,lim(j)-SZ));const id=jobs.indexOf(j)+':'+Math.floor(st/SZ);if(used.has(id))continue;used.add(id);picks.push([j,st])}
- let i=0,fails=0;const w=async()=>{while(i<picks.length&&live()){const[j,st]=picks[i++];try{const d=parse(await sw(body(st,SZ,j.f,true)));d.rows.forEach(x=>merge(map,x))}catch(e){if(e instanceof TypeError)throw e;fails++}await sleep(60)}};
+ const jobs=hits>MAXR&&planJobs(E?E.bk:S.hb)||[{f:S.filters,c:Math.min(hits,MAXR)}];const lim=j=>Math.min(j.c,MAXR),tot=jobs.reduce((a,j)=>a+lim(j),0),SZ=hits<=1000?250:25,N=36,used=new Set(),picks=[],R=rand('sample');
+ if(hits<=1000)for(const j of jobs)for(let s=0;s<lim(j);s+=SZ)picks.push([j,s]);
+ for(let tries=0;hits>1000&&picks.length<N&&tries<N*4;tries++){let r=R()*tot,j=jobs[0];for(const x of jobs){if(r<lim(x)){j=x;break}r-=lim(x)}const st=Math.floor(R()*Math.max(1,lim(j)-SZ));const id=jobs.indexOf(j)+':'+Math.floor(st/SZ);if(used.has(id))continue;used.add(id);picks.push([j,st])}
+ let i=0,fails=0;const w=async()=>{while(i<picks.length&&live()){const[j,st]=picks[i++];try{const d=parse(await sw(B(st,SZ,j.f,true)));d.rows.forEach(x=>merge(map,x))}catch(e){if(e instanceof TypeError)throw e;fails++}await sleep(60)}};
  await Promise.all([w(),w(),w()]);
  if(!map.size&&fails)throw LASTERR||new Error('HTTP 500 from Sefaria');
  return[...map.values()];
 }
+/* the sample for charts that read passages whatever their language: the word charts' own, unless the originals are in */
+function mixRows(live){if(!oriInc())return Promise.resolve(U.sampleRows||[]);if(U.mix&&U.mix.tok===U.tok&&U.mix.full===frFull())return U.mix.p;const p=loadSample(live);U.mix={tok:U.tok,full:frFull(),p};p.catch(()=>{if(U.mix&&U.mix.p===p)U.mix=null});return p}
 const STOP_HE=new Set('של את על אל לא כי הוא היא הם הן זה זו זאת אשר מה או גם כל עם מן אם אין יש לו לה לך לי לנו להם בו בה בהם כן כך אבל רק עוד היה היו יהיה הזה הזאת האלה אלא שם כמו כדי אחר אחד ולא וכל ועל ואת ואם וכי והוא שהוא שלא דהא הכא היכי מאי הא לא דלא ליה להו נמי אי ואי הוה דף עמוד וגו׳ וגו וכן וכו אפילו בזה הרב בספר ספר עיין שנאמר דכתיב כתב כתוב אמר אמרו אומר תנן תניא דתניא היכי והא ואי רבי זהו ידי יתברך גבי דאי הכי להא ליכא איכא אית'.split(' '));
 const STOP_EN=new Set('the a an and or of to in on at for with by from as is are was were be been it its this that these those his her their he she they them we you i not but so if then than which who whom what when where there here all any some no shall will would should may might can could unto upon into out up down over said say says one also our your my me us him had has have do does did thy thee thou ye'.split(' '));
 function toks(frag){
@@ -2449,6 +2461,8 @@ const WORDS={},RT_MIN=5000,TM_NOTE=()=>`Each color is a corpus (a group of books
 function loadWords(){return WORDS.p||(WORDS.p=fetch('data/words.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{WORDS.b=j.books||{};WORDS.c=j.cats||{};WORDS.err=0;return j}).catch(()=>{WORDS.p=null;WORDS.err=1;return null}))}
 /* size-adjusted switches on other cards: timeline (RATE.tl), rings (RATE.sun), citation flow (RATE.fl) */
 const RATE={tl:store.get('tlr','n')==='r'?'r':'n',sun:store.get('sunr','n')==='r'?'r':'n',fl:store.get('flr','n')==='r'?'r':'n'},RT_TMIN=50000;
+/* off while an English search has its originals added: a translation and its original differ in length */
+const rtOn=k=>RATE[k]==='r'&&!oriInc(),tmV=()=>oriInc()&&(S.rt==='rate'||S.rt==='cmp')?'tm':S.rt;
 /* words in a text's original language: Hebrew and Aramaic, or English for texts Sefaria has (almost) only in English; citations don't depend on the search's language, and translations run longer */
 const wMain=a=>!a?0:a[0]>=RT_MIN?a[0]:a[1];
 /* loads word counts (and the catalog when asked); returns true once ready, or calls redraw when they arrive; 'err' if loading failed */
@@ -2483,8 +2497,8 @@ function drawSun(){
  const box=$('#sun');if(!S.buckets.length){box.innerHTML='';return}
  if(!U.sunT||U.sunT.key!==S.buckets){U.sunT={key:S.buckets,root:sunTree()};if(!U.sunKeep)U.sunRoot=''}
  const T=U.sunT.root,R0=sunFind(T,U.sunRoot||'');U.sunRoot=R0.path;
- document.querySelectorAll('[data-sunr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sunr===RATE.sun));
- let rt=RATE.sun==='r',rtErr='';if(rt){const ok=rateReady(drawSun);if(ok==='err'){rt=false;rtErr=' Couldn’t load the word counts, so this shows plain counts. Try the switch again in a moment.'}else if(!ok){box.innerHTML='<p class="muted small">Loading word counts…</p>';return}}
+ document.querySelectorAll('[data-sunr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sunr===(rtOn('sun')?'r':'n')));
+ let rt=rtOn('sun'),rtErr='';if(rt){const ok=rateReady(drawSun);if(ok==='err'){rt=false;rtErr=' Couldn’t load the word counts, so this shows plain counts. Try the switch again in a moment.'}else if(!ok){box.innerHTML='<p class="muted small">Loading word counts…</p>';return}}
  const li=HEB.test(S.q)?0:1,nw=nd=>!nd.path?Object.keys(WORDS.c).filter(k=>!k.includes('/')).reduce((a,k)=>a+(WORDS.c[k][li]||0),0):((nd.kids.size?WORDS.c[nd.path]:WORDS.b[nd.name])||[])[li]||0;
  const val=nd=>{if(!rt)return nd.n;if(nd.rv===undefined||nd.rli!==li){nd.rw=nw(nd);nd.rv=rateFor(nd.n,nd.rw,RT_MIN);nd.rli=li}return nd.rv};U.sunRt=rt;let skip=0;
  const W=Math.max(260,Math.round(box.clientWidth||600)),D=Math.min(W,W<600?W:520),cx=W/2,cy=D/2,R=D/2-4,r0=R*0.27,LV=3,rw=(R-r0)/LV;
@@ -2510,7 +2524,7 @@ function sunInfo(){const el=$('#tmInfo'),T=U.sunT&&U.sunT.root;if(!T)return;cons
  if(U.sunRt&&nd.rv!=null){el.innerHTML=`<b>${esc(nd.path.split('/').join(' › '))}</b>: ${nd.n.toLocaleString()} results in ${nd.rw.toLocaleString()} words, ${rateFmt(nd.rv)} per 100,000${nd.par&&nd.par.rv!=null&&nd.par.path?` (${esc(nd.par.name)}: ${rateFmt(nd.par.rv)})`:''}. <button type="button" class="more" data-path="${esc(nd.path)}">${on?'Remove this narrowing':'Narrow to this'}</button>`;return}
  el.innerHTML=`<b>${esc(nd.path.split('/').join(' › '))}</b>: ${nd.n.toLocaleString()} results${nd.par&&nd.par.path?` (${par}% of ${esc(nd.par.name)})`:` (${Math.round(nd.n/T.n*100)}% of all)`}. <button type="button" class="more" data-path="${esc(nd.path)}">${on?'Remove this narrowing':'Narrow to this'}</button>`}
 function drawTreemap(){
- const cmpOk=drawCmpCorp(),v=S.rt==='cmp'&&!cmpOk?'tm':S.rt;$('#cmpBtn').hidden=!cmpOk;$('#tmCmp').hidden=v!=='cmp';
+ const cmpOk=drawCmpCorp(),v=S.rt==='cmp'&&!cmpOk?'tm':tmV();$('#cmpBtn').hidden=!cmpOk;$('#tmCmp').hidden=v!=='cmp';
  document.querySelectorAll('[data-rt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rt===v));
  $('#tm').hidden=v!=='tm';$('#tmRate').hidden=v!=='rate';$('#sun').hidden=v!=='sun';$('#tmInfo').hidden=v!=='sun';$('#sunR').hidden=v!=='sun';
  if(v==='rate'){if(S.buckets.length)drawRate();else $('#tmRate').innerHTML='';return}
@@ -2541,7 +2555,7 @@ function renderEraTl(){
  else(S.collected||S.rows).forEach(r=>{const i=eraIdx(rowYear(r));if(i<0)und++;else counts.set(i,(counts.get(i)||0)+1)});
  const keys=[...counts.keys()];if(!keys.length){$('#tl').innerHTML='';$('#tlMsg').textContent='No dated results.';return}
  const P=perRange(keys);
- let rt=RATE.tl==='r',rtErr='';if(rt){const ok=rateReady(renderTimeline,1);if(ok==='err'){rt=false;rtErr='Couldn’t load the word counts, so this shows plain counts. Try the switch again in a moment. '}else if(!ok){$('#tl').innerHTML='';$('#tlMsg').textContent='Loading word counts…';return}}
+ let rt=rtOn('tl'),rtErr='';if(rt){const ok=rateReady(renderTimeline,1);if(ok==='err'){rt=false;rtErr='Couldn’t load the word counts, so this shows plain counts. Try the switch again in a moment. '}else if(!ok){$('#tl').innerHTML='';$('#tlMsg').textContent='Loading word counts…';return}}
  const PW=rt?periodWords(true):null,val=i=>rt?rateFor(counts.get(i)||0,PW.get(i)||0,RT_TMIN):counts.get(i)||0;
  const dsum=[...counts.values()].reduce((a,b)=>a+b,0),typ=i=>{const x=CT&&CT.get(i);return x?x.mid*dsum:0};
  const mx=Math.max(...P.map(val).filter(v=>v!=null),...P.map(typ),0)||1;S.tlRate=rt?[]:null;const thin=rt?P.filter(i=>counts.get(i)&&val(i)==null).length:0;
@@ -2551,7 +2565,7 @@ function renderEraTl(){
   return`<div class="tc${n?'':' zero'}" title="${esc(tip)}"><i${n&&v==null?' class="thin"':CT&&CT.get(i)&&CT.get(i).odd?' class="odd"':''} style="height:${!n?0:v==null?40:Math.max(2,v/mx*100)}%"></i>${typ(i)?`<u style="bottom:${(typ(i)/mx*100).toFixed(1)}%"></u>`:''}</div>`}).join('')}</div><div class="eralab">${P.map(i=>`<span title="${esc(ERAS[i].n)}">${esc(ERAS[i].n.replace('Second Temple','2nd Temple'))}</span>`).join('')}</div>`+(und?`<p class="small muted" style="margin:4px 0 0">Undated: ${und.toLocaleString()}</p>`:'');
  if(rt)say('#tlMsg','More writing survives from some periods than others. Here taller bars mean more results in every 100,000 words, so no period stands out just because more of it survives.'+(thin?' Striped bars have too little text to compare.':''),perMore(PW,'period',thin));else say('#tlMsg',rtErr+'Each bar is a period in Jewish history. Taller bars mean more results in books written then.');
 }
-function syncTg(){document.querySelectorAll('[data-tg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tg===U.tg));document.querySelectorAll('[data-tlr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tlr===RATE.tl));$('#tlH').textContent=S.vis&&U.tg==='era'?'When it appears, by era':'When it appears, by century'}
+function syncTg(){document.querySelectorAll('[data-tg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tg===U.tg));document.querySelectorAll('[data-tlr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tlr===(rtOn('tl')?'r':'n')));$('#tlH').textContent=S.vis&&U.tg==='era'?'When it appears, by era':'When it appears, by century'}
 function renderUse(){
  const box=$('#useBox');const on=!!(S.vis&&S.q&&S.total&&!S.err);box.hidden=!on;if(!on)return;
  soDraw();syncTg();document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===U.st));document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));
@@ -2628,7 +2642,7 @@ function drawBy(){
  if(!BYB.meta||!BYB.f[k]){
   if(BYB.err===k){el.innerHTML=head+'<p class="muted small">Couldn’t load these counts. <button type="button" class="more" id="byAgain">Try again</button></p>';return}
   el.innerHTML=head+'<p class="muted small">Loading…</p>';if(!BYB.p[k])BYB.p[k]=byLoad(k).then(()=>{BYB.err=false}).catch(()=>{BYB.err=k}).finally(()=>{delete BYB.p[k];drawBy()});return}
- const R=byRows(),rt=RATE.tl==='r',M=BYB.meta,credit='<p class="cnote">From <a href="https://benyehuda.org/" target="_blank" rel="noopener">Project Ben-Yehuda</a>, a free library of Hebrew literature. Not part of Sefaria’s results or counts.</p>';
+ const R=byRows(),rt=rtOn('tl'),M=BYB.meta,credit='<p class="cnote">From <a href="https://benyehuda.org/" target="_blank" rel="noopener">Project Ben-Yehuda</a>, a free library of Hebrew literature. Not part of Sefaria’s results or counts.</p>';
  if(!R.length){el.innerHTML=head+`<p class="muted small">Fewer than ${M.floor} paragraphs there have this word.</p>`+credit;return}
  const val=x=>rt?x.v:x.n,mx=Math.max(...R.map(val))||1,num=x=>rt?rateFmt(x.v):x.n.toLocaleString();
  el.innerHTML=head+`<div class="byc" role="img" aria-label="${esc(R.map(x=>`About ${x.y} to ${x.y+50}: ${x.n.toLocaleString()} paragraphs, ${rateFmt(x.v)} per 100,000 words`).join('. '))}">${R.map(x=>`<div title="${esc(`About ${x.y} to ${x.y+50}: ${x.n.toLocaleString()} paragraphs, ${rateFmt(x.v)} per 100,000 words`)}"><b>${num(x)}</b><i style="height:${Math.max(x.n?2:0,val(x)/mx*76).toFixed(0)}px"></i><span>${x.y}–${x.y+50}</span></div>`).join('')}</div>`
@@ -2712,75 +2726,127 @@ const genErr=()=>'Couldn’t load the Geniza files just now.';
    An English search reads translations only, and most of the library has none. For about 5,600 English words, ready-made files in data/originals/ list the Hebrew and Aramaic words
    that translations render that way: word -> [[name, spellings, % of its translated passages whose English has the word, ticked at first, other English words those passages use]].
    Nothing more is sent to Sefaria until the reader asks. Each spelling is then searched as written, because Sefaria's broad Hebrew matching brings back many unrelated words.
-   Sefaria's library-order code is the same for a passage in every language, so passages found both ways count once. */
-const ORI={f:{},p:{},bad:{},sig:'',tok:0,open:false,L:[],on:new Set(),W:new Map(),n:7,rows:[],end:false,busy:0,q:[],run:0};
-const ORI_CC=3,ORI_CAP=9500,ORI_N=60;
-function oriWord(){if(S.cmp||S.vis||!S.q||!S.total||S.err||S.cent!==null||QP().kind!=='plain')return'';const t=String(QP().text||S.q).trim().toLowerCase();return/^[a-z]{3,}$/.test(t)&&nmLang()==='en'?t:''}
-/* at most three requests at a time, whoever asks */
-function oriApi(b){return new Promise((ok,no)=>{const tok=ORI.tok;ORI.q.push(async()=>{if(tok!==ORI.tok)return no(new Error('STALE'));try{ok(await api('/api/search-wrapper',b))}catch(e){no(e)}});oriNext()})}
+   Sefaria's library-order code is the same for a passage in every language, so passages found both ways count once.
+   Once the words are in (ORI.inc), body() marks every search with them and sw() hands it to oriSw(), so the count, the list and the charts all read the same passages. */
+const ORI={f:{},p:{},bad:{},w:'',sig:'',tok:0,open:false,L:[],on:new Set(),inc:null,want:null,mute:false,X:new Map(),C:new Map(),M:null,Mp:null,err:'',busy:false,t:0,q:[],run:0};
+const ORI_CC=4,ORI_CAP=9500,ORI_N=60;
+/* the searched word, when it is a single plain English one: "Mercy", mercy. and MERCY are all mercy */
+function oriBase(){const P=QP();if(!S.q||(P.kind!=='plain'&&P.kind!=='phrase'))return'';const t=String(P.text||S.q).trim().toLowerCase().replace(/[.,;:!?]+$/,'');return/^[a-z]{3,}$/.test(t)?t:''}
+const oriInc=()=>!!ORI.inc&&!ORI.mute&&ORI.w===oriBase();
+/* one of the site's helpers, run on the English alone */
+const oriOff=f=>{const m=ORI.mute;ORI.mute=true;try{return f()}finally{ORI.mute=m}};
+function oriWord(){if(S.cmp||!S.q||S.err||(!S.total&&!oriInc())||S.cent!==null&&!oriInc())return'';const t=oriBase();return t&&nmLang()==='en'?t:''}
+/* at most four requests at a time, whoever asks; dead() drops one that nobody is waiting for any more */
+function oriApi(b,dead){return new Promise((ok,no)=>{ORI.q.push(async()=>{if(dead&&dead())return no(new Error('STALE'));try{ok(await api('/api/search-wrapper',b))}catch(e){no(e)}});oriNext()})}
 function oriNext(){while(ORI.run<ORI_CC&&ORI.q.length){ORI.run++;ORI.q.shift()().finally(()=>{ORI.run--;oriNext()})}}
 const oriBody=(w,fl,start,size,aggs)=>({query:w,type:'text',field:'exact',slop:0,start,size,filters:fl,filter_fields:fl.map(()=>'path'),aggs,source_proj:['ref','heRef','path','version','lang','comp_date','categories','languageFamilyName','order'],sort_method:'sort',sort_fields:['comp_date','order'],sort_reverse:false});
 /* parts of the library small enough for one answer each, as lists of paths: Sefaria names at most 10,000 passages at a time */
 function oriParts(bk){const leaf=[],walk=(L,d)=>{const m=new Map();L.forEach(b=>{const p=b.key.split('/').slice(0,d).join('/');if(!m.has(p))m.set(p,[]);m.get(p).push(b)});
   m.forEach((l,p)=>{const n=l.reduce((a,b)=>a+b.doc_count,0);n<=ORI_CAP||l.length===1&&l[0].key===p?leaf.push([p,n]):walk(l,d+1)})};walk(bk,1);
  const bins=[];leaf.sort((a,b)=>b[1]-a[1]).forEach(([p,n])=>{const b=bins.find(x=>x.n+n<=ORI_CAP&&x.p.length<30);if(b){b.p.push(p);b.n+=n}else bins.push({p:[p],n})});return bins.map(b=>b.p)}
-/* one spelling: every passage that has it, and the earliest ones to show. size 0 is for the English word, whose passages are listed already */
-async function oriSpell(w,size){
- const d=await oriApi(oriBody(w,S.filters,0,size,['path','order'])),ag=d.aggregations||{},o=ag.order,K=new Set();if(!o||!ag.path)throw new Error('NOAGG');
- const add=x=>x.buckets.forEach(b=>K.add(b.key));add(o);let all=!o.sum_other_doc_count;
- if(!all){const R=await Promise.all(oriParts(ag.path.buckets).map(p=>oriApi(oriBody(w,p,0,0,['order']))));all=true;R.forEach(r=>{const x=(r.aggregations||{}).order;if(!x)throw new Error('NOAGG');add(x);if(x.sum_other_doc_count)all=false})}
- const T={w,K,all,rows:[],start:0,done:!size,last:null};if(size)oriTake(T,d,size);return T}
-function oriTake(T,d,size){const hs=(d.hits&&d.hits.hits)||[],r=parse(d).rows;hs.forEach((h,i)=>{r[i].order=(h._source||{}).order||'';T.rows.push(r[i])});T.start+=hs.length;T.last=T.rows[T.rows.length-1]||null;T.done=hs.length<size||T.start>=MAXR}
-/* one original, all its spellings */
-function oriLoad(i){const x=ORI.L[i],tok=ORI.tok;if(x.T||x.busy)return;x.busy=true;x.err='';
- Promise.all(x.sp.map(w=>oriSpell(w,ORI_N))).then(T=>{if(tok!==ORI.tok)return;x.T=T;x.K=new Set();T.forEach(t=>t.K.forEach(k=>x.K.add(k)));x.all=T.every(t=>t.all)},e=>{if(tok===ORI.tok)x.err=netErr(e)}).then(()=>{if(tok!==ORI.tok)return;x.busy=false;ORI.end=false;oriSum();drawOri();oriFill()})}
-function oriEng(){const tok=ORI.tok;if(ORI.E||ORI.Eb)return;ORI.Eb=true;ORI.Er='';oriSpell(ORI.w,0).then(T=>{if(tok===ORI.tok)ORI.E=T},e=>{if(tok===ORI.tok)ORI.Er=netErr(e)}).then(()=>{if(tok!==ORI.tok)return;ORI.Eb=false;oriSum();drawOri();oriFill()})}
-const oriOn=()=>ORI.L.filter((x,i)=>ORI.on.has(i)),oriReady=()=>!!ORI.E&&oriOn().every(x=>x.T);
-/* the total for the words ticked now; no request needed */
-function oriSum(){ORI.R=null;if(!oriReady())return;const E=ORI.E.K,U=new Set(),on=oriOn();on.forEach(x=>x.K.forEach(k=>{if(!E.has(k))U.add(k)}));
- ORI.L.forEach(x=>{if(!x.K)return;let n=0;x.K.forEach(k=>{if(!E.has(k))n++});x.add=n});ORI.R={en:E.size,he:U.size,all:ORI.E.all&&on.every(x=>x.all)}}
-/* the earliest passages only the originals found. Each spelling's answers arrive oldest first, so a row is safe to show once every spelling has been read past it */
-const oriCmp=(a,b)=>(a.date??1e9)-(b.date??1e9)||(a.order<b.order?-1:a.order>b.order?1:0);
-function oriRows(){const E=ORI.E.K,T=oriOn().flatMap(x=>x.T.map(t=>[x,t])),open=T.filter(([,t])=>!t.done&&t.last);let cut=null;open.forEach(([,t])=>{if(!cut||oriCmp(t.last,cut.last)<0)cut=t});
- const m=new Map();T.forEach(([x,t])=>t.rows.forEach(r=>{if(E.has(r.order)||cut&&oriCmp(r,cut.last)>0)return;const y=m.get(r.order);if(y){y.names.add(x.f);merge(new Map([[r.ref,y.r]]),r)}else m.set(r.order,{r:{...r,vers:[{ver:r.ver,lang:r.lang,fam:r.fam}]},names:new Set([x.f])})}));
- return{rows:[...m.values()].sort((a,b)=>oriCmp(a.r,b.r)),cut}}
-async function oriFill(){const tok=ORI.tok;if(!ORI.R||ORI.busy)return;ORI.busy=true;let turns=0;
- try{for(;;){if(tok!==ORI.tok||!ORI.R)break;const{rows,cut}=oriRows();ORI.rows=rows;ORI.end=!cut;if(rows.length>=ORI.n||!cut||turns++>=8)break;drawOri();
-   const d=await oriApi(oriBody(cut.w,S.filters,cut.start,CPAGE,[]));if(tok!==ORI.tok)break;oriTake(cut,d,CPAGE)}}
- catch(e){if(tok===ORI.tok)ORI.end=true}
- if(tok===ORI.tok){ORI.busy=false;drawOri()}}
+/* one spelling (or the English word) in the places given: every passage that has it, its results per book, and its earliest results. Kept, so ticking a word again asks nothing */
+function oriSpell(w,fl){const k=JSON.stringify([w,fl]),c=ORI.C.get(k);if(c)return c.p;const o={fl:JSON.stringify(fl),drop:false},dead=()=>o.drop;
+ o.p=(async()=>{const d=await oriApi(oriBody(w,fl,0,ORI_N,['path','order']),dead),ag=d.aggregations||{},x=ag.order,K=new Set();if(!x||!ag.path)throw new Error('NOAGG');
+  const add=a=>a.buckets.forEach(b=>K.add(b.key));add(x);let all=!x.sum_other_doc_count;
+  if(!all){const R=await Promise.all(oriParts(ag.path.buckets).map(p=>oriApi(oriBody(w,p,0,0,['order']),dead)));all=true;R.forEach(r=>{const a=(r.aggregations||{}).order;if(!a)throw new Error('NOAGG');add(a);if(a.sum_other_doc_count)all=false})}
+  return{w,K,all,bk:ag.path.buckets,hits:(d.hits&&d.hits.hits)||[]}})();
+ if(ORI.C.size>80)ORI.C.forEach((x,j)=>{if(x.fl!==o.fl)ORI.C.delete(j)});ORI.C.set(k,o);o.p.catch(()=>{if(ORI.C.get(k)===o)ORI.C.delete(k)});return o.p}
+/* data/order.json turns the start of an order code into its book and year */
+function oriMap(){return ORI.Mp||(ORI.Mp=fetch('data/order.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{const c=new Map(),L=new Set();j.b.forEach(([k,t,y])=>{c.set(k,[t,y??null]);L.add(k.length)});return ORI.M={c,L:[...L].sort((a,b)=>b-a)}}).catch(()=>{ORI.Mp=null;throw new Error('FILE')}))}
+/* what the search is made of now: the English word, the spellings of the words ticked, and the places */
+function oriSet(on){const ix=on||ORI.inc,k=JSON.stringify([ORI.w,ix,S.filters]);if(ORI.X.has(k))return ORI.X.get(k);
+ const X={k,w:ORI.w,F:[...S.filters],ws:[ORI.w,...new Set(ix.flatMap(i=>ORI.L[i].sp))],s:{},c:{},p:null,D:null};if(ORI.X.size>5)ORI.X.delete(ORI.X.keys().next().value);ORI.X.set(k,X);return X}
+/* every passage once, by book: a passage's code names its book, whichever language found it */
+function oriData(X){if(X.p)return X.p;const p=X.p=(async()=>{const[M,...T]=await Promise.all([oriMap(),...X.ws.map(w=>oriSpell(w,X.F))]);
+  const at=new Map();T.forEach(t=>t.bk.forEach(b=>at.set(b.key.split('/').pop(),b.key)));const B=new Map(),seen=new Set();let bad=0;
+  T.forEach(t=>t.K.forEach(k=>{if(seen.has(k))return;seen.add(k);const l=M.L.find(n=>M.c.has(k.slice(0,n))),c=l&&M.c.get(k.slice(0,l)),path=c&&at.get(c[0]);if(!path){bad++;return}
+   const b=B.get(path);if(!b)B.set(path,{path,y:c[1],n:1,lo:k});else{b.n++;if(k<b.lo)b.lo=k}}));
+  /* if Sefaria has reordered its library since the file was made, passages would land in the wrong books */
+  if(bad>seen.size*.03)throw new Error('ORDER');
+  return X.D={T,B,en:T[0].K,est:T.some(t=>!t.all)}})();
+ p.catch(()=>{if(X.p===p)X.p=null});return p}
+const oriIn=fl=>fl.length?p=>fl.some(f=>p===f||p.startsWith(f+'/')):()=>true;
+/* counts for the places asked for. No request: they come from the lists of passages. n and once count passages, the rest counts results, as Sefaria lists them */
+function oriCount(X,D,fl){const k=JSON.stringify(fl);if(X.c[k])return X.c[k];const has=oriIn(fl),raw=new Map(),per=D.T.map(t=>{let n=0;t.bk.forEach(b=>{if(has(b.key)){n+=b.doc_count;raw.set(b.key,(raw.get(b.key)||0)+b.doc_count)}});return n});
+ const B=[...D.B.values()].filter(b=>has(b.path)),yr=f=>{const m=new Map();B.forEach(b=>{if(b.y!=null)m.set(b.y,(m.get(b.y)||0)+f(b))});return[...m].map(([key,doc_count])=>({key,doc_count})).sort((a,b)=>a.key-b.key)},big=(a,b)=>b.doc_count-a.doc_count;
+ return X.c[k]={per,B,hits:per.reduce((a,b)=>a+b,0),raw:[...raw].map(([key,doc_count])=>({key,doc_count})).sort(big),rawY:yr(b=>raw.get(b.path)||0),
+  once:{n:B.reduce((a,b)=>a+b.n,0),est:D.est,ori:true,path:B.map(b=>({key:b.path,doc_count:b.n})).sort(big),years:yr(b=>b.n)}}}
+const oriSub=(b,w,start,size,fl)=>{const o={...b,query:w,field:'exact',slop:0,start,size,aggs:[],source_proj:[...new Set([...(b.source_proj||[]),'order'])]};delete o.ori;delete o.combo;if(fl){o.filters=fl;o.filter_fields=fl.map(()=>'path')}return o};
+/* rows for reading a part of the library through: each word's own list, one after the other */
+async function oriRead(b,C,ws){let at=+b.start||0,need=+b.size;const jobs=[];C.per.forEach((n,i)=>{if(need>0&&at<n){const k=Math.min(need,n-at);jobs.push(oriSub(b,ws[i],at,k));need-=k;at=0}else at=Math.max(0,at-n)});
+ return(await Promise.all(jobs.map(o=>oriApi(o)))).flatMap(d=>(d.hits&&d.hits.hits)||[])}
+/* rows in the order asked for (date or popularity), merged from each word's own list */
+const oriCmp=(a,b)=>{const x=a.sort,y=b.sort;if(x&&y){for(let i=0;i<x.length;i++)if(x[i]!==y[i])return x[i]<y[i]?-1:1;return 0}return(b._score||0)-(a._score||0)||((a._source.order||'')<(b._source.order||'')?-1:1)};
+async function oriSorted(X,D,b,C){const k=JSON.stringify([b.filters,b.sort_method,b.sort_fields,!!b.sort_reverse]),date=(b.sort_fields||[])[0]==='comp_date',seed=date&&!b.sort_reverse&&JSON.stringify(b.filters)===JSON.stringify(X.F),sg=b.sort_reverse&&b.sort_method==='sort'?-1:1;
+ const st=X.s[k]||(X.s[k]={out:[],seen:new Set(),busy:null,done:false,subs:X.ws.map((w,i)=>{const h=seed?D.T[i].hits:[],n=Math.min(C.per[i],MAXR);return{w,n,buf:[...h],off:h.length,end:h.length>=n}})}),want=(+b.start||0)+(+b.size||0);
+ while(st.busy)await st.busy;
+ if(st.out.length<want&&!st.done)st.busy=(async()=>{try{while(st.out.length<want){
+   await Promise.all(st.subs.filter(x=>!x.buf.length&&!x.end).map(async x=>{const n=Math.min(ORI_N,x.n-x.off),d=await oriApi(oriSub(b,x.w,x.off,n)),h=(d.hits&&d.hits.hits)||[];x.off+=n;x.buf.push(...h);if(h.length<n||x.off>=x.n)x.end=true}));
+   const live=st.subs.filter(x=>x.buf.length);if(!live.length){st.done=true;break}
+   let m=live[0];for(const x of live)if(sg*oriCmp(x.buf[0],m.buf[0])<0)m=x;const h=m.buf.shift();if(!st.seen.has(h._id)){st.seen.add(h._id);st.out.push(h)}}}finally{st.busy=null}})();
+ if(st.busy)await st.busy;return st.out.slice(+b.start||0,want)}
+/* the earliest passage of a corpus is known from the lists, so it takes one request, not one for each spelling */
+async function oriFirst(b,D,C,X){let m=null;C.B.forEach(x=>{if(!m||(x.y??1e9)<(m.y??1e9)||x.y===m.y&&x.lo<m.lo)m=x});if(!m)return[];const i=D.T.findIndex(t=>t.K.has(m.lo)),d=await oriApi(oriSub(b,X.ws[i],0,1,[m.path]));return(d.hits&&d.hits.hits)||[]}
+async function oriSw(b){const X=b.ori,D=await oriData(X),C=oriCount(X,D,b.filters||[]),f=(b.sort_fields||[])[0];
+ const rows=!b.size?[]:f==='order'?await oriRead(b,C,X.ws):b.size===1&&!b.start&&f==='comp_date'&&!b.sort_reverse?await oriFirst(b,D,C,X):await oriSorted(X,D,b,C);
+ return{hits:{total:{value:C.hits,relation:'eq'},hits:rows},aggregations:{path:{buckets:C.raw},comp_date:{buckets:C.rawY}},once:C.once}}
+/* the passages of one century, for the century filter: read book by book, oldest first */
+async function oriCentury(k,live,say){const X=oriSet(),D=await oriData(X),C=oriCount(X,D,S.filters),raw=new Map(C.raw.map(b=>[b.key,b.doc_count])),jobs=[],map=new Map();
+ C.B.filter(b=>centKey(validYear(b.y??NaN))===k).forEach(b=>{const n=raw.get(b.path)||0,j=jobs.find(j=>j.c+n<=PART&&j.f.length<30);if(j){j.f.push(b.path);j.c+=n}else jobs.push({f:[b.path],c:n})});const all=jobs.reduce((a,j)=>a+j.c,0);let got=0;
+ for(const j of jobs)for(let s=0;s<j.c;s+=CPAGE){if(!live())return null;say(got,all);const d=parse(await sw(body(s,CPAGE,j.f,true)));if(!d.rows.length)break;d.rows.forEach(r=>merge(map,r));got+=d.rows.length}
+ return[...map.values()].sort((a,b)=>(a.date??1e9)-(b.date??1e9)||(a.ord<b.ord?-1:1))}
+/* the English word's own results, for the charts that can only read one language */
+const oriEn=()=>{const X=oriSet();return oriData(X).then(D=>{const bk=D.T[0].bk;return{bk,hits:bk.reduce((a,b)=>a+b.doc_count,0),n:D.en.size}})};
+const oriIsEn=r=>!HEB.test((String(r.frag).match(/<b>.*?<\/b>/)||[''])[0]);
 const oriL=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],oriHe=w=>`<bdi class="he" lang="he">${esc(w)}</bdi>`;
+/* a passage in the list that the English search alone would have missed */
+const oriOnly=()=>{const X=oriInc()&&oriSet();return X&&X.D?r=>!!r.ord&&!X.D.en.has(r.ord):()=>false};
+const oriNames=()=>(ORI.inc||[]).map(i=>ORI.L[i].f);
+const oriMethod=()=>oriInc()?`, together with the original Hebrew and Aramaic words ${oriL(oriNames())} (each searched in its common spellings), counting each passage once`:'';
+/* the word list for a word, once its file has arrived: null when there is nothing to offer, undefined while it loads */
+function oriList(w){const c=w[0],F=ORI.f[c];if(F)return Object.prototype.hasOwnProperty.call(F,w)?F[w]:null;return ORI.bad[c]?null:undefined}
+function oriFile(w){const c=w[0];return ORI.p[c]||(ORI.p[c]=fetch(`data/originals/${c}.json`).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{ORI.f[c]=j}).catch(()=>{ORI.bad[c]=true;setTimeout(()=>{delete ORI.bad[c]},3e4)}).finally(()=>{delete ORI.p[c]}))}
+function oriInit(w,L){if(ORI.w!==w)oriDrop();Object.assign(ORI,{w,L:L.map(([f,sp,p,o,also])=>({f,sp,p,o,also})),on:new Set(L.flatMap((x,i)=>x[3]?[i]:[])),open:false,inc:null,err:'',busy:false});ORI.tok++}
+/* leaving a word: forget its lists and any request still waiting */
+function oriDrop(){ORI.C.forEach(o=>{o.drop=true});ORI.C.clear();ORI.X.clear();clearTimeout(ORI.t);ORI.tok++;Object.assign(ORI,{w:'',sig:'',L:[],on:new Set(),inc:null,open:false,err:'',busy:false})}
+/* before a search: a shared link can ask for the words, and another word starts without them */
+async function oriPrep(){const want=ORI.want,w=oriBase();ORI.want=null;if(ORI.w&&ORI.w!==w)oriDrop();if(!want||!w)return;
+ if(oriList(w)===undefined)await oriFile(w);const L=oriList(w);if(!L||oriBase()!==w)return;const on=want.filter(i=>i<L.length);if(!on.length)return;oriInit(w,L);ORI.on=new Set(on);ORI.open=true;ORI.inc=on}
+const oriTicked=()=>[...ORI.on].sort((a,b)=>a-b);
+/* loads the ticked words, then runs the search again with them in. The results on the page stay until the new ones are ready */
+function oriGo(wait){clearTimeout(ORI.t);const tok=++ORI.tok;ORI.err='';const on=oriTicked();if(!ORI.open||String(ORI.inc||'')===String(on)){ORI.busy=false;return drawOri()}
+ if(!on.length){ORI.busy=false;ORI.inc=null;return search(0)}
+ ORI.busy=true;drawOri();ORI.t=setTimeout(async()=>{const X=oriSet(on),F=JSON.stringify(S.filters);ORI.C.forEach(o=>{if(o.fl!==F)o.drop=true});
+  try{await oriData(X)}catch(e){if(tok!==ORI.tok)return;ORI.busy=false;const m=String(e&&e.message);ORI.err=m==='ORDER'?'Sefaria has changed the order of its library, so the two languages can’t be added up right now.':m==='FILE'?'A file this needs didn’t load.':netErr(e);return drawOri()}
+  if(tok!==ORI.tok)return;ORI.busy=false;ORI.inc=on;search(0)},wait||0)}
 function drawOri(){
- const card=$('#oriCard'),w=oriWord(),hide=()=>{card.hidden=true};if(!w)return hide();
- const c=w[0];if(ORI.bad[c])return hide();
- if(!ORI.f[c]){hide();if(!ORI.p[c])ORI.p[c]=fetch(`data/originals/${c}.json`).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{ORI.f[c]=j}).catch(()=>{ORI.bad[c]=true;setTimeout(()=>{delete ORI.bad[c]},3e4)}).finally(()=>{delete ORI.p[c];drawOri()});return}
- const F=ORI.f[c],L=Object.prototype.hasOwnProperty.call(F,w)?F[w]:null;if(!L)return hide();
- const sig=[w,S.base,...S.filters].join('|');
- if(ORI.sig!==sig){const same=ORI.w===w,on=ORI.on,op=ORI.open;ORI.tok++;ORI.q.splice(0).forEach(f=>f());Object.assign(ORI,{sig,w,L:L.map(([f,sp,p,o,also])=>({f,sp,p,o,also})),E:null,Eb:false,Er:'',R:null,rows:[],end:false,busy:false,n:7});
-  ORI.on=same?on:new Set(L.flatMap((x,i)=>x[3]?[i]:[]));ORI.open=same&&op;if(ORI.open)oriGo()}
- card.hidden=false;card.classList.toggle('shut',!ORI.open);$('#oriBody').hidden=!ORI.open;
- {const o=$('#oriOpen');o.textContent=ORI.open?'Hide':ORI.L.length>1?'Search these too':'Search this too';o.setAttribute('aria-expanded',String(ORI.open));if(ORI.open)o.setAttribute('aria-label','Hide the Hebrew and Aramaic');else o.removeAttribute('aria-label')}
- $('#oriSum').innerHTML=ORI.open?`Untick any word that doesn’t belong. The count above stays as it is.`:`This search reads translations, and most of the library has none. Behind “${esc(w)}”: ${ORI.L.slice(0,5).map(x=>oriHe(x.f)).join(', ')}.`;
+ const card=$('#oriCard'),w=oriWord();drawOriNotes();if(!w){card.hidden=true;return}
+ const L=oriList(w);if(!L){card.hidden=true;if(L===undefined)oriFile(w).then(drawOri);return}
+ if(ORI.w!==w)oriInit(w,L);
+ const inc=oriInc(),X=inc&&oriSet(),n0=ORI.L.length;card.hidden=false;card.classList.toggle('shut',!ORI.open);$('#oriBody').hidden=!ORI.open;
+ {const o=$('#oriOpen');o.textContent=ORI.open?n0>1?'Take these out':'Take this out':n0>1?'Search these too':'Search this too';o.setAttribute('aria-expanded',String(ORI.open))}
+ $('#oriSum').innerHTML=ORI.open?inc?'Now part of the count, the passages and the charts. Untick any word that doesn’t belong.':'Untick any word that doesn’t belong.':`This search reads translations, and most of the library has none. Behind “${esc(w)}”: ${ORI.L.slice(0,5).map(x=>oriHe(x.f)).join(', ')}.${S.vis?' Adding them brings their passages into the charts.':''}`;
  if(!ORI.open)return;
- const T=$('#oriTot'),R=ORI.R,on=oriOn(),err=ORI.Er||(on.find(x=>x.err)||{}).err;
- T.innerHTML=err?`<p class="muted small">${esc(err)} <button type="button" class="nclear" data-ori="again">Try again</button></p>`:!on.length?'<p class="muted">Tick a word to add its passages.</p>':!R?`<p class="muted">Counting passages with ${oriL(on.map(x=>oriHe(x.f)))}…</p>`:
-  `<p class="orin"><b>${R.all?'':'At least '}${(R.en+R.he).toLocaleString()}</b> passages in all, each counted once</p><div class="orib" aria-hidden="true"><i style="flex:${R.en||.001}"></i><i style="flex:${R.he||.001}"></i></div><ul class="orik"><li><b>${R.en.toLocaleString()}</b> found in the English</li><li><b>${R.he.toLocaleString()}</b> found only in the original</li></ul>`;
- const act=document.activeElement,fk=act&&act.dataset?['orii','orir'].find(k=>k in act.dataset):'',fi=fk?act.dataset[fk]:null;
- $('#oriWs').innerHTML=ORI.L.map((x,i)=>`<li><label><input type="checkbox" data-orii="${i}" ${ORI.on.has(i)?'checked':''}><span class="oriw">${oriHe(x.f)}</span><span class="orid">${x.K&&x.add!=null?`<b>${x.all?'':'at least '}${x.K.size.toLocaleString()}</b> passage${x.K.size===1?'':'s'}, ${x.add.toLocaleString()} not found in the English. `:x.busy?'Counting… ':''}<span class="muted">Where translated, the English has “${esc(w)}” in ${x.p}% of passages${x.also.length?`; the others often have ${esc(oriL(x.also))}`:''}.</span></span></label></li>`).join('');
- const sh=R&&on.length?ORI.rows.slice(0,ORI.n):[];$('#oriLH').hidden=!sh.length;
- $('#oriList').innerHTML=sh.map((x,i)=>{const p=x.r.path.split('/');p.pop();return`<li><button type="button" class="open" data-orir="${i}"><span class="ref">${esc(x.r.ref)}</span><span class="heref" dir="rtl">${esc(x.r.he)}</span><span class="path">${esc(p.join(' › '))} · has ${[...x.names].map(oriHe).join(', ')}</span><span class="frag" dir="${dirOf(x.r.frag)}">${fragHtml(x.r.frag)}</span></button></li>`}).join('');
- if(fk){const e=card.querySelector(`[data-${fk}="${fi}"]`);if(e)e.focus({preventScroll:true})}
- const m=$('#oriMore');m.hidden=!(sh.length&&(ORI.rows.length>ORI.n||!ORI.end));m.textContent=ORI.busy?'Loading…':'Show 14 more';
- $('#oriWait').hidden=!(R&&R.he&&!sh.length&&ORI.busy)}
-function oriGo(){oriEng();ORI.L.forEach((x,i)=>{if(ORI.on.has(i))oriLoad(i)});oriSum()}
+ const T=$('#oriTot'),done=inc&&X.D;
+ T.innerHTML=ORI.err?`<p class="muted small">${esc(ORI.err)} <button type="button" class="nclear" data-ori="again">Try again</button></p>`:!ORI.on.size?'<p class="muted">Tick a word to add its passages.</p>':ORI.busy||!done?`<p class="muted">Finding every passage with ${oriL(oriTicked().map(i=>oriHe(ORI.L[i].f)))}…</p>`:
+  (R=>`<p class="orin"><b>${R.est?'At least ':''}${(R.en+R.he).toLocaleString()}</b> passages in all, each counted once</p><div class="orib" aria-hidden="true"><i style="flex:${R.en||.001}"></i><i style="flex:${R.he||.001}"></i></div><ul class="orik"><li><b>${R.en.toLocaleString()}</b> found in the English</li><li><b>${R.he.toLocaleString()}</b> found only in the original</li></ul>`)(oriTot(X));
+ const act=document.activeElement,fi=act&&act.dataset?act.dataset.orii:null;
+ $('#oriWs').innerHTML=ORI.L.map((x,i)=>{const c=done&&ORI.inc.includes(i)&&oriWordN(X,x);return`<li><label><input type="checkbox" data-orii="${i}" ${ORI.on.has(i)?'checked':''}><span class="oriw">${oriHe(x.f)}</span><span class="orid">${c?`<b>${c.all?'':'at least '}${c.n.toLocaleString()}</b> passage${c.n===1?'':'s'}, ${c.add.toLocaleString()} not found in the English. `:ORI.busy&&ORI.on.has(i)?'Counting… ':''}<span class="muted">Where translated, the English has “${esc(w)}” in ${x.p}% of passages${x.also.length?`; the others often have ${esc(oriL(x.also))}`:''}.</span></span></label></li>`}).join('');
+ if(fi!=null){const e=card.querySelector(`[data-orii="${fi}"]`);if(e)e.focus({preventScroll:true})}}
+const oriTot=X=>{const C=oriCount(X,X.D,X.F),en=X.D.en.size;return{en,he:C.once.n-en,est:C.once.est}};
+/* one word, all its spellings */
+function oriWordN(X,x){const U=new Set();let all=true,add=0;X.ws.forEach((w,j)=>{if(!j||!x.sp.includes(w))return;const t=X.D.T[j];t.K.forEach(k=>U.add(k));if(!t.all)all=false});U.forEach(k=>{if(!X.D.en.has(k))add++});return{n:U.size,add,all}}
+/* charts that can't mix the two languages say so, and switches that would mislead are off */
+const ORI_EN='This chart reads the English translations only. Words in two languages can’t be ranked or grouped together.',ORI_RT='“Per 100,000 words” is off while the Hebrew and Aramaic words are in. A translation and its original differ in length, so one rate would mislead.';
+const ORI_NOTES={phraseCard:ORI_EN,nearCard:ORI_EN,clusterCard:ORI_EN,tlBox:ORI_RT,tmBox:ORI_RT.replace('words” is off','words” and “Compared” are off'),flowCard:ORI_RT};
+function drawOriNotes(){const on=oriInc()&&S.vis;for(const id in ORI_NOTES){const c=$('#'+id);let p=c.querySelector(':scope>.orinote');if(on&&!p){p=document.createElement('p');p.className='orinote';p.textContent=ORI_NOTES[id];const h=c.querySelector(':scope>.cardh,:scope>.tlhead');h.after(p)}else if(!on&&p)p.remove()}
+ document.querySelectorAll('[data-tlr="r"],[data-sunr="r"],[data-flr="r"],[data-rt="rate"]').forEach(b=>{b.disabled=on})}
 document.addEventListener('click',e=>{const t=e.target;
- if(t.closest('#oriOpen')){ORI.open=!ORI.open;if(ORI.open){track('originals-open',{});oriGo()}drawOri();return}
- if(t.closest('[data-ori="again"]')){ORI.L.forEach(x=>{x.err=''});oriGo();drawOri();return}
- if(t.closest('#oriMore')){if(!ORI.busy){ORI.n+=14;oriFill()}return}
- const r=t.closest('[data-orir]');if(r){const x=ORI.rows[+r.dataset.orir];if(x)openRef(x.r)}});
-document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.orii;if(i==null)return;e.target.checked?ORI.on.add(+i):ORI.on.delete(+i);ORI.n=7;ORI.rows=[];if(e.target.checked)oriLoad(+i);oriSum();drawOri();oriFill()});
-function oriCsv(){const R=ORI.R;if(!R)return null;const n=x=>x.K?x.K.size:'',a=x=>x.add!=null&&x.K?x.add:'';
- return[['Word','Counted','Passages','Not found in the English','Spellings searched','English has the word (% of its translated passages)','Other English words'],[ORI.w,'yes',R.en,'','','',''],...ORI.L.map((x,i)=>[x.f,ORI.on.has(i)?'yes':'no',n(x),a(x),x.sp.join(' '),x.p,x.also.join(', ')]),[],['Total, each passage once',R.en+R.he],['Found in the English',R.en],['Found only in the original',R.he],...(R.all?[]:[['Some words are too common to count in full, so these are minimums']]),['Searched in',S.filters.length?S.filters.join('; '):'the whole library'],['Date',today()]]}
+ if(t.closest('#oriOpen')){ORI.open=!ORI.open;if(ORI.open){track('originals-open',{on:S.vis?'patterns':'passages'});oriGo()}else{clearTimeout(ORI.t);ORI.tok++;ORI.busy=false;ORI.err='';if(ORI.inc){ORI.inc=null;search(0)}else drawOri()}return}
+ if(t.closest('[data-ori="again"]'))oriGo()});
+document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.orii;if(i==null)return;e.target.checked?ORI.on.add(+i):ORI.on.delete(+i);oriGo(500)});
+function oriCsv(){const X=oriInc()&&oriSet();if(!X||!X.D)return null;const R=oriTot(X);
+ return[['Word','Counted','Passages','Not found in the English','Spellings searched','English has the word (% of its translated passages)','Other English words'],[ORI.w,'yes',R.en,'','','',''],...ORI.L.map((x,i)=>{const c=ORI.inc.includes(i)&&oriWordN(X,x);return[x.f,c?'yes':'no',c?c.n:'',c?c.add:'',x.sp.join(' '),x.p,x.also.join(', ')]}),[],['Total, each passage once',R.en+R.he],['Found in the English',R.en],['Found only in the original',R.he],...(R.est?[['Some words are too common to count in full, so these are minimums']]:[]),['Searched in',S.filters.length?S.filters.join('; '):'the whole library'],['Date',today()]]}
 /* ---------- kabbalistic diagrams: a link to the Ilanot Project's page on an idea, for the words it covers (checked by hand) ---------- */
 const IL_P={'sefirah/keter':['Keter, one of the ten sefirot','כתר keter'],'sefirah/hokmah':['Ḥokhmah, one of the ten sefirot','חכמה hokhmah chochmah hokmah'],'sefirah/binah':['Binah, one of the ten sefirot','בינה binah'],'sefirah/daat':['Da‘at, counted among the sefirot','דעת daat'],'sefirah/hesed':['Ḥesed, one of the ten sefirot','חסד hesed chesed'],'sefirah/gevurah':['Gevurah, one of the ten sefirot','גבורה gevurah'],'sefirah/tiferet':['Tif’eret, one of the ten sefirot','תפארת tiferet'],'sefirah/nezah':['Netsaḥ, one of the ten sefirot','נצח netzach netzah nezah'],'sefirah/hod':['Hod, one of the ten sefirot','הוד hod'],'sefirah/yesod':['Yesod, one of the ten sefirot','יסוד yesod'],'sefirah/malkhut':['Malkhut, one of the ten sefirot','מלכות malkhut'],
  'angel/metatron':['the angel Metatron','מטטרון metatron'],'angel/sandalfon':['the angel Sandalfon','סנדלפון sandalfon'],'demon/lilith':['Lilith','לילית lilith'],'demon/samael':['Samael','סמאל samael'],adamkadmon:['Adam Kadmon, the primordial human','"אדם קדמון" "adam kadmon"'],ensof:['Ein Sof, the infinite','"אין סוף" "ein sof"'],shefa:['shefa, the divine flow','שפע shefa'],menorah:['the menorah','מנורה menorah'],chariot:['the divine chariot','מרכבה merkavah chariot'],klippot:['the kelippot, the husks','קליפות קליפה kelippot klippot'],zinnor:['the channels between sefirot','צינור צנור'],hashmal:['ḥashmal','חשמל hashmal chashmal'],treeoflife:['the Tree of Life','"עץ חיים" "עץ החיים" "tree of life"'],treeofknowledge:['the Tree of Knowledge','"עץ הדעת" "tree of knowledge"'],
@@ -2929,7 +2995,7 @@ function trCsv(){const K=trCur();if(!K)return null;const{D}=K,vs=Object.keys(D.v
 const slugTitle=s=>String(s).split('-').map(w=>w?w[0].toUpperCase()+w.slice(1):w).join(' ');
 U.tt=store.get('topicT',{})||{};
 async function loadThemes(live){
- const samp=U.sampleRows||[],top=U.topRows||[];if(!samp.length&&!top.length)return null;
+ const samp=await mixRows(live),top=U.topRows||[];if(!samp.length&&!top.length)return null;
  const secsOf=rows=>{const m=new Map();rows.forEach(r=>{const s=secOf(r.ref);m.set(s,(m.get(s)||0)+1)});return[...m].sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
  const topSecs=secsOf(top).slice(0,20),tset=new Set(topSecs),sampSecs=secsOf(samp).filter(s=>!tset.has(s)).slice(0,30),secs=[...topSecs,...sampSecs];
  const covered=new Set(secs),seen=new Map();[...top,...samp].forEach(r=>{if(covered.has(secOf(r.ref))&&!seen.has(r.ref))seen.set(r.ref,r)});const inSecs=[...seen.values()],refs=new Set(seen.keys());
@@ -2960,7 +3026,7 @@ const SHEET_TTL=30*864e5,SHEETN=store.get('sheetN',{})||{};
 function saveSheetN(){const e=Object.entries(SHEETN).filter(([,x])=>x&&Date.now()-x.at<SHEET_TTL).sort((a,b)=>b[1].at-a[1].at).slice(0,3000);Object.keys(SHEETN).forEach(k=>delete SHEETN[k]);e.forEach(([k,v])=>SHEETN[k]=v);store.set('sheetN',SHEETN)}
 async function loadTaught(live){
  const b=body(0,100);b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04;delete b.aggs;delete b.sort_reverse;
- const d=parse(await sw(b));const heb=HEB.test(S.q),own=r=>heb?(r.fam?r.fam==='hebrew':r.lang!=='en'):(r.fam?r.fam==='english':r.lang==='en');
+ const d=parse(await sw(b));const heb=HEB.test(S.q),own=r=>oriInc()?(!r.fam||r.fam==='hebrew'||r.fam==='english'):heb?(r.fam?r.fam==='hebrew':r.lang!=='en'):(r.fam?r.fam==='english':r.lang==='en');
  const ranked=dedupe(d.rows.filter(own));U.topRows=ranked.slice(0,40);const top=ranked.slice(0,15),out=[];
  const fresh=x=>x&&Date.now()-x.at<SHEET_TTL,need=top.filter(r=>{const x=SHEETN[r.ref];if(fresh(x)){out.push({r,n:x.n});return false}return true});let i=0;
  const w=async()=>{while(i<need.length&&live()){const r=need[i++];try{const s=await api('/api/sheets/ref/'+encodeURI(r.ref.replace(/:/g,'.').replace(/ /g,'_').replace(/[?#]/g,'')));const n=Array.isArray(s)?s.length:Array.isArray(s.sheets)?s.sheets.length:0;out.push({r,n});SHEETN[r.ref]={n,at:Date.now()}}catch(e){if(e instanceof TypeError)throw e}}};
@@ -3185,7 +3251,7 @@ async function loadHeat(live){
  if(S.buckets.length!==1)return null;
  const key=S.buckets[0].key,title=key.split('/').pop();
  await frRestore();let rows=frFull()?FR.rows:S.collected;let partial=false;
- if(!rows){if(S.hits<=2000)rows=await allRows(live);else{rows=U.sampleRows||[];partial=true}}
+ if(!rows){if(S.hits<=2000)rows=await allRows(live);else{rows=await mixRows(live);partial=true}}
  const shape=await api('/api/shape/'+encodeURIComponent(title.replace(/ /g,'_')));const sh=Array.isArray(shape)?shape[0]:shape;
  const ch=sh&&Array.isArray(sh.chapters)&&sh.chapters.every(x=>typeof x==='number')?sh.chapters:null;if(!ch)return{none:true,title};
  const tal=/^\d+[ab]$/.test(String(rows.map(r=>secOf(r.ref).split(' ').pop()).find(Boolean)||''));
@@ -3216,7 +3282,7 @@ async function loadMs(r){
 }
 
 const uErr=k=>`<p class="muted small">${esc(U.err[k])} <button type="button" class="nclear" data-retry="${k}">Try again</button></p>`;
-const USTEPS={tr:[loadTr,v=>{U.tr=v},()=>drawTr()],read:[loadRead,v=>{U.read=v},()=>drawRead()],par:[loadPar,v=>{U.par=v},()=>drawPar()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[loadSample,v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v;U.clZ=null;U.clZs=[]},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],ask:[loadAsk,v=>{U.ask=v},()=>drawAsk()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
+const USTEPS={tr:[loadTr,v=>{U.tr=v},()=>drawTr()],read:[loadRead,v=>{U.read=v},()=>drawRead()],par:[loadPar,v=>{U.par=v},()=>drawPar()],groups:[loadGroups,v=>{U.groups=v},()=>{drawStream();drawFirst()}],books:[loadBooks,()=>{},()=>{drawBooks();drawMap()}],sample:[live=>loadSample(live,oriInc()),v=>{U.sampleRows=v;U.an=analyze(v)},()=>{drawWords();drawThemes();drawClusters()}],clusters:[loadClusters,v=>{U.clusters=v;U.clZ=null;U.clZs=[]},()=>drawClusters()],themes:[loadThemes,v=>{U.themes=v},()=>drawThemes()],taught:[loadTaught,v=>{U.taught=v},()=>drawTaught()],ask:[loadAsk,v=>{U.ask=v},()=>drawAsk()],heat:[loadHeat,v=>{U.heat=v},()=>drawHeat()]};
 async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;delete U.err[k];try{const v=await fn(live);if(live())set(v)}catch(e){if(live())U.err[k]=k==='ask'?askErr(e):k==='read'?readErr(e):k==='tr'?'Couldn’t load the translations just now.':netErr(e)}if(live())draw();drawFR();soDraw();queueHid()}
 async function runUse(){
  if(!S.vis||!S.q||S.err||!S.total){renderUse();return}
@@ -3247,12 +3313,14 @@ function tcSave(){if(!tcDirty)return;tcDirty=0;const e=Object.entries(TC).filter
 const NM={d:null,p:null,err:0,f:{}};
 function loadNorms(){return NM.p||(NM.p=fetch('data/norms.json?v=2').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>NM.d=j).catch(()=>{NM.err++;NM.p=null;return null}))}
 /* true once loaded; otherwise loads and calls redraw when ready (gives up after two failures, and the cards stay as they were) */
-const nmSet=l=>CNT==='once'&&S.once?NM.d[l].once:NM.d[l];
+const nmSet=l=>cntOnce()&&S.once?NM.d[l].once:NM.d[l];
 function nmReady(redraw){if(NM.d)return true;if(NM.err<2)loadNorms().then(d=>{if(d)redraw()});return false}
 const nmName=l=>l==='he'?'Hebrew':'English';
-function nmLang(){if(HEB.test(S.q))return'he';if(!/^[a-z’' "“”-]+$/i.test(S.q))return null;const R=S.collected||S.rows||[],n=R.filter(r=>r.fam?r.fam==='english':r.lang==='en').length;return R.length&&n*2>=R.length?'en':null}
+function nmLang(){if(HEB.test(S.q))return'he';if(oriInc())return'en';if(!/^[a-z’' "“”.,;:!?-]+$/i.test(S.q))return null;const R=S.collected||S.rows||[],n=R.filter(r=>r.fam?r.fam==='english':r.lang==='en').length;return R.length&&n*2>=R.length?'en':null}
 /* the whole library, one word or phrase, with the match setting the scales were made with */
 function nmWhole(){const k=QP().kind;if(!S.q||!S.total||S.err||S.filters.length||S.cent!==null||(k!=='plain'&&k!=='phrase'))return null;const l=nmLang();return l&&(l==='en'||settings().field==='naive_lemmatizer')?l:null}
+/* the scales come from searches in one language, so there is no fair comparison once the originals are added */
+const nmCmp=()=>oriInc()?null:nmWhole();
 /* the switch between counting each passage once and counting every edition. Both counts come with every answer; the cards that ask for more are run again */
 function setCnt(v){
  if(v===CNT)return;CNT=v;store.set('cnt',v);cntSeg();if(!S.q||S.err||!S.hits)return;
@@ -3261,7 +3329,7 @@ function setCnt(v){
  render();renderTimeline();renderConn();renderUse();S.sb=null;loadSB();
  if(S.vis){if(LZ.seen.has('firstCard')||LZ.seen.has('streamCard'))need('groups',U.tok);if(LZ.seen.has('parCard'))need('par',U.tok)}
  }
-function cntSeg(){const b=$('#cntSeg');if(!b)return;b.hidden=!(S.q&&S.once&&!S.err&&S.hits!==S.once.n);b.querySelectorAll('[data-cnt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cnt===CNT));
+function cntSeg(){const b=$('#cntSeg');if(!b)return;b.hidden=!(S.q&&S.once&&!S.err&&S.hits!==S.once.n)||oriInc();b.querySelectorAll('[data-cnt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cnt===CNT));
  $('#cntNote').textContent=b.hidden?'':CNT==='once'?`Each passage counts once, however many editions have it. Counting every edition: ${S.hits.toLocaleString()}.${S.est?' A word this common is estimated.':''}`:`A passage counts again for every edition that has it. Counting each once: ${S.once.est?'about ':''}${cntN(S.once.n,S.once.est)}.`}
 const cntN=(n,est)=>(est?+n.toPrecision(3):n).toLocaleString();
 /* where v falls among words, 1 to 99: q holds the values at the percents in P */
@@ -3273,31 +3341,31 @@ function nmPct(q,P,v){let a=-1,b=q.length;for(let i=0;i<q.length;i++){if(q[i]<v)
 function nmBand(bands,n){let best=null,d=1e9;for(const b of bands){const x=Math.abs(Math.log(b.n/n));if(x<d){d=x;best=b}}return d<=Math.log(2)?best:null}
 const nmSay=(p,more,less,who)=>p>=40&&p<=60?`About average for ${who}`:p>60?`${more} than ${p}% of ${who}`:`${less} than ${100-p}% of ${who}`;
 const nmShare=v=>v>0&&v<.005?'under 1%':Math.round(v*100)+'%';
-function drawCmpTot(){const el=$('#cmpTot');if(!el)return;const l=nmWhole();el.hidden=true;if(!l||QP().terms.length!==1||/\s/.test(QP().terms[0])||!nmReady(drawCmpTot))return;
+function drawCmpTot(){const el=$('#cmpTot');if(!el)return;const l=nmCmp();el.hidden=true;if(!l||QP().terms.length!==1||/\s/.test(QP().terms[0])||!nmReady(drawCmpTot))return;
  const N=NM.d[l],tt=nmSet(l).tot,p=nmPct(tt,NM.d.ptsTot,S.total),mid=tt[NM.d.ptsTot.indexOf(50)];
  el.innerHTML=`<b>${nmSay(p,'More common','Rarer',nmName(l)+' words')}</b><div class="cmptrk" aria-hidden="true"><i style="width:${p}%"></i></div><div class="cmpax"><span>Rarest</span><span>Typical word: ${mid.toLocaleString()} results</span><span>Most common</span></div>`;
  el.title=`Compared with ${N.words.toLocaleString()} ${nmName(l)} words picked at random from those in at least 20 passages, each searched the same way`;el.hidden=false}
 /* connections: the share of passages with a link to another passage in the results, against 1,000 words about as common. Needs every result mapped, with the usual link types */
 function cmpConn(Rp){
  if(C.sample&&!S.collected||S.cinfo&&S.cinfo.hits<S.cinfo.expected*.95||C.hide.size||C.pair||C.win||C.res.missing>C.res.secs*.02)return'';
- const l=nmWhole();if(!l||S.lg.has('auto')||S.lg.size!==LGRP.length-1||!nmReady(()=>{if(C.res&&C.vp&&!$('#lkOut').hidden)drawStats(C.vp)}))return'';
+ const l=nmCmp();if(!l||S.lg.has('auto')||S.lg.size!==LGRP.length-1||!nmReady(()=>{if(C.res&&C.vp&&!$('#lkOut').hidden)drawStats(C.vp)}))return'';
  const n=Rp.rows.length,b=n>=50&&nmBand(NM.d[l].conn,n);if(!b)return'';
  const v=Rp.deg.size/n,p=nmPct(b.q,NM.d.pts,v),mx=Math.max(...b.h),on=Math.min(b.h.length-1,Math.floor(v/.6*b.h.length)),mid=b.q[NM.d.pts.indexOf(50)];
  return`<div class="stat cmpconn"><p>${nmSay(p,'More connected','Less connected',`${nmName(l)} words about this common`)}</p><div class="cmphist" role="img" aria-label="${esc(`${nmShare(v)} of these passages are connected; ${nmShare(mid)} is typical for a word this common`)}">${b.h.map((x,i)=>`<i${i===on?' class="on"':''} style="height:${Math.max(2,x/mx*100).toFixed(0)}%" title="${x} of 1,000 words have ${i*3}% to ${i*3+3}% of their passages connected"></i>`).join('')}</div><div class="cmpax"><span>0% connected</span><span>30%</span><span>60%${v>.6?' or more':''}</span></div><p class="cmpnote">Each column counts words found in ${b.lo.toLocaleString()} to ${b.hi.toLocaleString()} passages. Yours is the red one, at ${nmShare(v)}; a typical one is at ${nmShare(mid)}.</p></div>`}
 /* corpora and centuries: the word's own split next to the usual one */
 const nmOdd=x=>x.p>=90&&x.v>=.02&&x.n>=5?1:x.p<=10&&x.mid>=.05?-1:0;
-function cmpSplit(kind){const l=nmWhole();if(!l||!NM.d)return null;const b=nmBand(nmSet(l).split,S.total);if(!b||S.total<50)return null;const m=new Map();let tot=0;
+function cmpSplit(kind){const l=nmCmp();if(!l||!NM.d)return null;const b=nmBand(nmSet(l).split,S.total);if(!b||S.total<50)return null;const m=new Map();let tot=0;
  if(kind==='c')S.buckets.forEach(x=>{const k=x.key.split('/')[0];m.set(k,(m.get(k)||0)+x.doc_count);tot+=x.doc_count});
  else S.years.forEach(x=>{const y=validYear(x.key);if(y==null)return;const k=String(kind==='e'?eraIdx(y):centKey(y));m.set(k,(m.get(k)||0)+x.doc_count);tot+=x.doc_count});
  if(tot<50)return null;const P=NM.d.pts,i=p=>P.indexOf(p),out=[...new Set([...m.keys(),...Object.keys(b[kind])])].filter(k=>b[kind][k]).map(k=>{const q=b[kind][k],n=m.get(k)||0,v=n/tot;return{k,n,v,q,p:nmPct(q,P,v),mid:q[i(50)],lo:q[i(25)],hi:q[i(75)]}});out.forEach(x=>{x.odd=nmOdd(x)});out.tot=tot;out.band=b;return out}
 function nmFinding(R,name,what){const j=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1],hi=R.filter(x=>x.odd>0).sort((a,b)=>b.p-a.p||b.v-a.v).slice(0,3),lo=R.filter(x=>x.odd<0).sort((a,b)=>b.mid-a.mid).slice(0,2),f=x=>`${esc(name(x.k))} (${nmShare(x.v)}, usually ${x.mid?nmShare(x.mid):'none'})`;
  return hi.length||lo.length?`<b>For a word this common:</b> ${[hi.length?'unusually high in '+j(hi.map(f)):'',lo.length?'unusually low in '+j(lo.map(f)):''].filter(Boolean).join('; ')}.`:`<b>For a word this common:</b> no ${what} stands out.`}
-function drawCmpCorp(){const f=$('#tmFind'),box=$('#tmCmp');f.textContent='';box.innerHTML='';if(!S.vis||!nmWhole()||!nmReady(drawTreemap))return false;const R=cmpSplit('c');if(!R)return false;
+function drawCmpCorp(){const f=$('#tmFind'),box=$('#tmCmp');f.textContent='';box.innerHTML='';if(!S.vis||!nmCmp()||!nmReady(drawTreemap))return false;const R=cmpSplit('c');if(!R)return false;
  f.innerHTML=nmFinding(R,k=>k,'corpus');if(S.rt!=='cmp')return true;
  const a=R.filter(x=>x.n||x.mid>=.02).sort((x,y)=>y.v-x.v),mx=Math.max(...a.map(x=>Math.max(x.v,x.hi)))||1;
  say('#tmNote',`This view shows where your word or phrase breaks the usual pattern. Each bar is a corpus’s share of your results, and the pale band behind it is the usual range for words about as common. ${tapW()} one to see only its results.`,`The band covers the middle half of similarly common ${nmName(nmLang())} words.`);
  box.innerHTML=cap('cmpc',a.map(x=>`<button type="button" class="cmpr${x.odd?' odd':''}" data-path="${esc(x.k)}"${x.n?'':' disabled'} title="${esc(`${x.k}: ${x.n.toLocaleString()} results, ${nmShare(x.v)} of them. Usually ${nmShare(x.mid)}`)}"><span>${esc(x.k)}</span><div class="cb"><u style="left:${(x.lo/mx*100).toFixed(1)}%;width:${Math.max(.5,(x.hi-x.lo)/mx*100).toFixed(1)}%"></u><i style="width:${Math.max(.4,x.v/mx*100).toFixed(1)}%"></i></div><em>${nmShare(x.v)} · ${x.odd>0?`higher than ${x.p}% of words`:x.odd<0?`lower than ${100-x.p}% of words`:'not unusual'}</em></button>`))+'<div class="cmpkey"><span><i style="background:var(--act)"></i>Unusual</span><span><i style="background:var(--ui)"></i>Not unusual</span><span><i style="background:var(--typ)"></i>Middle half of words</span></div>';return true}
-function cmpTime(kind){const f=$('#tlFind');f.textContent='';if(!S.years.length||RATE.tl==='r'||!nmWhole()||!nmReady(renderTimeline))return null;const R=cmpSplit(kind);if(!R)return null;
+function cmpTime(kind){const f=$('#tlFind');f.textContent='';if(!S.years.length||rtOn('tl')||!nmCmp()||!nmReady(renderTimeline))return null;const R=cmpSplit(kind);if(!R)return null;
  f.innerHTML=nmFinding(R,k=>kind==='e'?ERAS[+k].n:'the '+centLabel(+k).replace(' CE',''),kind==='e'?'era':'century')+' <span class="muted">Black lines mark a typical word.</span>';return new Map(R.map(x=>[+x.k,x]))}
 /* words and themes against their usual rate: rank by how often they turn up here and how far that is above usual */
 const RK={v:store.get('rk','x')==='n'?'n':'x',w:{},t:null,err:{}};
@@ -3310,7 +3378,7 @@ const rkScore=(c,e)=>c*Math.log(c/(e+1));
 function rkNear(near,slots,F){const out=new Map(),x=new Map();near.forEach((c,w)=>{if(c<3)return;const e=slots*(F.m.get(w)||F.floor),t=c/e,s=rkScore(c,e);if(t>=1.5&&s>0){out.set(w,1+s);x.set(w,t)}});out.x=x;return out}
 /* a topic has to be on at least 6 of the passages before it can rank by its usual rate; with fewer, one tagged source can put a rare topic on top */
 const TH_MIN=n=>Math.max(6,Math.ceil(n*.02));
-function rkThemes(T){const J=rkTopics(),l=nmLang();if(!J||!l||!T.all)return null;const i=l==='he'?0:1,a=[];T.all.forEach(([t,c])=>{const b=J.t[t];if(!b||c<TH_MIN(T.tagged)||!b[2+i])return;const e=T.tagged*b[2+i]/J.n[i],x=c/e,s=rkScore(c,e);if(x>=1.5&&s>0)a.push([t,c,x,s])});return a.sort((p,q)=>q[3]-p[3]).slice(0,15)}
+function rkThemes(T){const J=rkTopics(),l=nmLang();if(!J||!l||!T.all||oriInc())return null;const i=l==='he'?0:1,a=[];T.all.forEach(([t,c])=>{const b=J.t[t];if(!b||c<TH_MIN(T.tagged)||!b[2+i])return;const e=T.tagged*b[2+i]/J.n[i],x=c/e,s=rkScore(c,e);if(x>=1.5&&s>0)a.push([t,c,x,s])});return a.sort((p,q)=>q[3]-p[3]).slice(0,15)}
 const rkX=x=>x>=1000?'>999×':x>=10?Math.round(x)+'×':x.toFixed(1)+'×';
 function rkSeg(card,on){const s=$(card+' .rankseg');s.hidden=!on;s.querySelectorAll('[data-rk]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rk===RK.v))}
 /* what each view is for, as a hint when a mouse rests on its button; the note under the title says the same once it is picked */
@@ -3368,14 +3436,15 @@ function frHtml(id){
  if(id==='heatCard'&&U.heat&&!U.heat.partial&&!frFull())return'';
  if(FR.run){const R=FR.run,left=Math.max(0,R.req-R.done)*(LAT.v+0.45);return`<div class="frbar"><i style="width:${Math.min(100,R.got/Math.max(1,S.total)*100).toFixed(1)}%"></i></div><span class="frrun">Collecting ${R.got.toLocaleString()} of ${N} results · ${durShort(left)} left</span><button type="button" class="btn plain" data-fr="stop">Stop</button>`}
  if(frFull()){const cl=id==='clusterCard'&&FR.n>CL_CAP,d=new Date(FR.at),td=new Date().toDateString()===d.toDateString();
-  return`<span class="tag ok">All ${FR.n.toLocaleString()} passages</span><span class="frinfo">${cl?`Clusters use ${CL_CAP.toLocaleString()} of them, picked evenly, to keep phones fast. `:''}Collected ${td?'today':d.toLocaleDateString(undefined,{day:'numeric',month:'short'})}.</span>`}
- if(S.hits<=1000)return`<span class="tag ok">Uses all ${N} passages</span>`;
+  return`<span class="tag ok">All ${(oriInc()&&id!=='heatCard'&&U.sampleRows?U.sampleRows.length:FR.n).toLocaleString()} passages${oriInc()&&id!=='heatCard'?' found in the English':''}</span><span class="frinfo">${cl?`Clusters use ${CL_CAP.toLocaleString()} of them, picked evenly, to keep phones fast. `:''}Collected ${td?'today':d.toLocaleDateString(undefined,{day:'numeric',month:'short'})}.</span>`}
+ const eng=oriInc()&&id!=='heatCard',EN=eng&&oriSet().D?oriSet().D.en.size.toLocaleString():'';
+ if(S.hits<=1000)return`<span class="tag ok">Uses all ${eng?EN:N} passages${eng?' found in the English':''}</span>`;
  if(S.hits>FR_CAP)return`<span class="frinfo">Too many results to run on all ${N}. Narrow by corpus, book or century to run on every one.</span>`;
  const P=frPlan();
  if(FR.ask===id){const others=FR_CARDS.filter(c=>{const e=$('#'+c);return e&&!e.hidden&&!FOLD.has(c)}).map(c=>$('#'+c+' h3').textContent);
   return`<p><b>Run on all ${N} results?</b> This collects every result from Sefaria: ${P.req.toLocaleString()} requests, ${durShort(P.secs)}. It runs gently so Sefaria isn’t overloaded, and you can stop at any time.${P.reach<S.hits?` ${(S.hits-P.reach).toLocaleString()} results in single books past Sefaria’s 10,000 limit can’t be reached.`:''}</p><p class="frsub">The same run updates ${andList([...others,'the Passages list'])}. It is kept in this browser for 7 days.</p><div class="row"><button type="button" class="btn go" data-fr="go">Run on all results</button><button type="button" class="btn plain" data-fr="cancel">Cancel</button></div>`}
  const n=U.sampleRows?U.sampleRows.length:0;
- const lead=FR.err?esc(FR.err)+' Still showing the sample.':FR.stopped?'Stopped. Still showing the sample.':n?`From a sample of ${n.toLocaleString()} of the ${N} passages.`:'Uses a sample of the passages.';
+ const lead=FR.err?esc(FR.err)+' Still showing the sample.':FR.stopped?'Stopped. Still showing the sample.':n?`From a sample of ${n.toLocaleString()} of the ${eng?EN:N} passages${eng?' found in the English':''}.`:'Uses a sample of the passages.';
  return`<span class="frinfo">${lead}</span><button type="button" class="btn" data-fr="ask" data-card="${id}"${S.busy?' disabled':''}>${FR.err||FR.stopped?'Try again':`Run on all ${N}`} · ${durShort(P.secs)}</button>`;
 }
 function drawFR(){
@@ -3395,7 +3464,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(!
 });
 /* load each card's data only when the card nears the screen and stays there briefly (not while scrolling past), three steps at a time */
 const LAZY={trCard:['tr'],parCard:['par'],readCard:['read'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],askCard:['ask'],clusterCard:['clusters'],gemCard:[]};
-const UDEPS={clusters:()=>['sample'],themes:()=>['sample','taught'],heat:()=>!S.collected&&S.hits>2000?['sample']:[]};
+const UDEPS={clusters:()=>['sample'],themes:()=>oriInc()?['taught']:['sample','taught'],heat:()=>!S.collected&&S.hits>2000&&!oriInc()?['sample']:[]};
 const LZ={seen:new Set(),run:{},tok:-1,act:0,q:[],io:null,t:{}};
 const uSlot=()=>new Promise(ok=>{if(LZ.act<3){LZ.act++;ok()}else LZ.q.push(ok)});
 const uFree=()=>{const n=LZ.q.shift();if(n)n();else LZ.act--};
@@ -3771,9 +3840,9 @@ function drawCited(R){
 function drawFlow(E){
  const box=$('#flow');C.flowE=E;const Z=C.fz;
  if(Z)E=E.filter(e=>corpusOf(Z.side==='L'?e.s:e.c)===Z.k);
- const zh=$('#flowZ');if(zh)zh.innerHTML=Z?`<button type="button" class="more" data-fzback>← All corpora</button> <span>Inside <b>${esc(Z.k)}</b>: ${Z.side==='L'?'which of its books are cited, and by whom':'which of its books do the citing, and of what'}.</span>`:'<span>'+tapW()+' a name to see its books, or a band to show only those links above.</span>';say('#flowNote',RATE.fl==='r'?'Long texts cite more just by being long. This view evens that out: thicker bands mean more citations in every 100,000 words of the citing texts, on the right.':'The texts on the left are cited by the texts on the right. Thicker bands mean more citations.');
- document.querySelectorAll('[data-flr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.flr===RATE.fl));
- let rt=RATE.fl==='r',rtErr=false;if(rt&&E.length){const ok=rateReady(()=>drawFlow(C.flowE));if(ok==='err'){rt=false;rtErr=true}else if(!ok){box.innerHTML='<p class="muted small">Loading word counts…</p>';return}}
+ const zh=$('#flowZ');if(zh)zh.innerHTML=Z?`<button type="button" class="more" data-fzback>← All corpora</button> <span>Inside <b>${esc(Z.k)}</b>: ${Z.side==='L'?'which of its books are cited, and by whom':'which of its books do the citing, and of what'}.</span>`:'<span>'+tapW()+' a name to see its books, or a band to show only those links above.</span>';say('#flowNote',rtOn('fl')?'Long texts cite more just by being long. This view evens that out: thicker bands mean more citations in every 100,000 words of the citing texts, on the right.':'The texts on the left are cited by the texts on the right. Thicker bands mean more citations.');
+ document.querySelectorAll('[data-flr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.flr===(rtOn('fl')?'r':'n')));
+ let rt=rtOn('fl'),rtErr=false;if(rt&&E.length){const ok=rateReady(()=>drawFlow(C.flowE));if(ok==='err'){rt=false;rtErr=true}else if(!ok){box.innerHTML='<p class="muted small">Loading word counts…</p>';return}}
  if(!E.length){box.innerHTML='<p class="muted small">No connections to chart with the current filters.</p>';return}
  const kL=e=>Z&&Z.side==='L'?bookOf(e.s):corpusOf(e.s),kR=e=>Z&&Z.side==='R'?bookOf(e.c):corpusOf(e.c);
  /* size-adjusted: each band is citations per 100,000 words of the citing corpus (or book, when a citing corpus is opened) */
@@ -3856,7 +3925,7 @@ async function traceBack(ref){
 /* saved maps */
 const slimRow=r=>({ref:r.ref,he:r.he,path:r.path,date:r.date,frag:r.frag,ver:r.ver,fam:r.fam,lang:r.lang,vers:r.vers});
 async function saveMap(){
- if(!C.res||!S.q)return;
+ if(!C.res||!S.q||oriInc())return;
  const sample=!!(C.sample&&!S.collected),src=sample?C.sample:(S.collected||S.rows);if(!src.length)return;
  const id=projId(projKey())+(sample?':s':'');
  await IDB.put('maps',id,{id,query:S.q,settings:{mode:S.mode,match:S.match,flow:S.flow,slop:S.slop,filters:[...S.filters]},sample,hubs:sample&&C.sample.hubs||0,savedAt:new Date().toISOString(),searchedAt:S.searchedAt,total:S.hits,buckets:S.hb,years:S.hy,once:S.once,rows:src.map(slimRow),conns:(C.vp||C.res).edges.length,passages:src.length});
@@ -3866,7 +3935,7 @@ async function renderMaps(){
  $('#mapList').innerHTML=maps.length?maps.map(m=>`<div class="pj"><div><b dir="${dirOf(m.query)}">${esc(m.query)}</b><small>${esc(new Date(m.savedAt).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}))} · ${Number(m.passages).toLocaleString()} passages${m.sample?m.hubs?' (most connected)':' (random sample)':''} · ${Number(m.conns).toLocaleString()} connections${m.settings&&m.settings.filters&&m.settings.filters.length?' · limited to '+esc(m.settings.filters.map(x=>x.split('/').pop()).join(', ')):''}</small></div><div class="pjb"><button class="btn pri" type="button" data-mo="${esc(m.id)}">Open map</button><button class="btn" type="button" data-md="${esc(m.id)}">Delete</button></div></div>`).join(''):'<p class="muted small" style="margin:6px 0">No saved maps yet. Each finished connection map is saved here, so you can reopen it instantly.</p>';
 }
 async function openMap(id){
- const m=await IDB.get('maps',id);if(!m)return;const st=m.settings||{};
+ const m=await IDB.get('maps',id);if(!m)return;const st=m.settings||{};oriDrop();
  ['mode','match','flow'].forEach(k=>{if(typeof st[k]==='string'){S[k]=st[k];store.set(k,S[k])}});
  if(Number.isFinite(+st.slop)){S.slop=+st.slop;store.set('slop',S.slop)}
  S.filters=Array.isArray(st.filters)?[...st.filters]:[];store.set('filters',S.filters);
@@ -4073,9 +4142,9 @@ async function showCat(){
 /* per-card exports: image (PNG/SVG) snapshot with citation, and CSV of the data */
 const CEXP={
  sbCard:{name:'same-book',body:['#sb'],csv:()=>S.sb&&S.sb.res?[['Book','Category path',...S.sb.terms.map(t=>'Results for '+t)],...sbRows().map(r=>[r.t,r.k,...r.n])]:null},
- tlBox:{name:'when-it-appears',src:()=>(byRows()||[]).length?'Project Ben-Yehuda (benyehuda.org)':'',body:['#tl','#tlBy'],csv:()=>{const B=byRows()||[],by=B.length?[[],['Project Ben-Yehuda (approximate dates)','Paragraphs','Words','Paragraphs per 100,000 words'],...B.map(x=>[`${x.y}–${x.y+50}`,x.n,x.w,+x.v.toFixed(2)])]:[];const rows=[...document.querySelectorAll('#tl .tc')].map(b=>{const m=(b.getAttribute('title')||'').match(/^(.*): ([\d,]+)/);return m?[m[1],+m[2].replace(/,/g,'')]:null}).filter(Boolean);const per=U.tg==='era'&&S.vis?'Era':'Century';if(RATE.tl==='r'&&S.tlRate)return[[per,'Results',`${HEB.test(S.q)?'Hebrew and Aramaic':'English'} words surviving (dated books)`,'Results per 100,000 words'],...S.tlRate,...by];return[[per,'Results'],...rows,...by]}},
+ tlBox:{name:'when-it-appears',src:()=>(byRows()||[]).length?'Project Ben-Yehuda (benyehuda.org)':'',body:['#tl','#tlBy'],csv:()=>{const B=byRows()||[],by=B.length?[[],['Project Ben-Yehuda (approximate dates)','Paragraphs','Words','Paragraphs per 100,000 words'],...B.map(x=>[`${x.y}–${x.y+50}`,x.n,x.w,+x.v.toFixed(2)])]:[];const rows=[...document.querySelectorAll('#tl .tc')].map(b=>{const m=(b.getAttribute('title')||'').match(/^(.*): ([\d,]+)/);return m?[m[1],+m[2].replace(/,/g,'')]:null}).filter(Boolean);const per=U.tg==='era'&&S.vis?'Era':'Century';if(rtOn('tl')&&S.tlRate)return[[per,'Results',`${HEB.test(S.q)?'Hebrew and Aramaic':'English'} words surviving (dated books)`,'Results per 100,000 words'],...S.tlRate,...by];return[[per,'Results'],...rows,...by]}},
  firstCard:{name:'earliest-appearance',body:['#first'],csv:()=>U.groups?[['Corpus','Year','Passage','Hebrew reference','Text'],...U.groups.filter(g=>g.first).sort((a,b)=>rowYear(a.first)-rowYear(b.first)).map(g=>[g.name,rowYear(g.first),g.first.ref,g.first.he,plain(g.first.frag)])]:null},
- tmBox:{name:'corpus-and-book',body:['#tm','#sun svg','#tmRate','#tmCmp'],csv:()=>S.rt==='cmp'&&cmpSplit('c')?[['Corpus','Results','Share of results (%)','Typical share for a word this common (%)','Higher than this many of 100 such words'],...cmpSplit('c').sort((a,b)=>b.v-a.v).map(x=>[x.k,x.n,+(x.v*100).toFixed(2),+(x.mid*100).toFixed(2),x.p])]:S.rt==='rate'&&WORDS.b?(R=>[['Corpus','Category path','Book','Results',(R.li?'English':'Hebrew and Aramaic')+' words in Sefaria','Results per 100,000 words'],...R.all.sort((a,b)=>(b.v??-1)-(a.v??-1)).map(x=>[x.corpus,x.key,x.label,x.n,x.w||'',x.v==null?'':+x.v.toFixed(2)])])(rateRows()):S.rt==='sun'&&U.sunRt&&WORDS.b?(R=>[['Corpus','Category path','Book','Results',(R.li?'English':'Hebrew and Aramaic')+' words in Sefaria','Results per 100,000 words'],...R.all.sort((a,b)=>b.n-a.n).map(x=>[x.corpus,x.key,x.label,x.n,x.w||'',x.v==null?'':+x.v.toFixed(2)])])(rateRows()):[['Corpus','Category path','Book','Results'],...[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count).map(b=>[b.key.split('/')[0],b.key,b.key.split('/').pop(),b.doc_count])]},
+ tmBox:{name:'corpus-and-book',body:['#tm','#sun svg','#tmRate','#tmCmp'],csv:()=>tmV()==='cmp'&&cmpSplit('c')?[['Corpus','Results','Share of results (%)','Typical share for a word this common (%)','Higher than this many of 100 such words'],...cmpSplit('c').sort((a,b)=>b.v-a.v).map(x=>[x.k,x.n,+(x.v*100).toFixed(2),+(x.mid*100).toFixed(2),x.p])]:tmV()==='rate'&&WORDS.b?(R=>[['Corpus','Category path','Book','Results',(R.li?'English':'Hebrew and Aramaic')+' words in Sefaria','Results per 100,000 words'],...R.all.sort((a,b)=>(b.v??-1)-(a.v??-1)).map(x=>[x.corpus,x.key,x.label,x.n,x.w||'',x.v==null?'':+x.v.toFixed(2)])])(rateRows()):S.rt==='sun'&&U.sunRt&&WORDS.b?(R=>[['Corpus','Category path','Book','Results',(R.li?'English':'Hebrew and Aramaic')+' words in Sefaria','Results per 100,000 words'],...R.all.sort((a,b)=>b.n-a.n).map(x=>[x.corpus,x.key,x.label,x.n,x.w||'',x.v==null?'':+x.v.toFixed(2)])])(rateRows()):[['Corpus','Category path','Book','Results'],...[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count).map(b=>[b.key.split('/')[0],b.key,b.key.split('/').pop(),b.doc_count])]},
  streamCard:{name:'usage-by-corpus',body:['#stream svg','#stLegend'],csv:()=>{if(!U.stG)return null;const P=U.stP;return[['Period',...U.stG.map(g=>g.name)],...P.map(k=>[perTitle(k),...U.stG.map(g=>g.m.get(k)||0)])]}},
  booksCard:{name:'book-timeline',body:['#books'],csv:()=>{if(booksWait('booksCard'))return null;const{items}=bookItems();return[['Book','Category path','Corpus','Composed from','Composed to','Place','Results'],...items.map(i=>[i.t,i.path,i.corp,i.a,i.z,i.p||'',i.n])]}},
  heatCard:{name:'chapter-map',body:['#heat'],csv:()=>{const H=U.heat;if(!H||H.none)return null;return[[H.tal?'Daf':'Chapter','Passages'],...H.ch.map((len,i)=>len?[H.tal?`${Math.floor(i/2)+1}${i%2?'b':'a'}`:i+1,H.cnt[i]]:null).filter(Boolean)]}},
@@ -4103,7 +4172,7 @@ const CEXP={
  cmMeet:{name:'both-words',body:['#cmMeetL'],csv:()=>cmCsv('meet')}
 };
 function anCsv(key,lab){const A=U.an;if(!A)return null;const F=key==='near'&&A.slots&&nmLang()&&RK.w[nmLang()],rows=[[lab,'Period','Passages in sample',...(F?['Times its usual rate in the library']:[])]];[...A[key]].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).forEach(([w,c])=>rows.push([w,'All periods',c,...(F?[+(c/A.slots/(F.m.get(w)||F.floor)).toFixed(1)]:[])]));A.byEra.forEach((E,i)=>{if(E.n<15)return;[...E[key]].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,25).forEach(([w,c])=>rows.push([w,ERAS[i].n,c]))});return rows}
-function settingsText(){const s=settings();return(s.field==='naive_lemmatizer'?'ignoring vowels and prefixes':'exact as written')+', '+(QP().kind==='and'||s.slop>=WIDE?'every word in the same passage':s.slop?`words within ${s.slop} of each other`:'as a phrase')}
+function settingsText(){const s=settings();return(s.field==='naive_lemmatizer'?'ignoring vowels and prefixes':'exact as written')+', '+(QP().kind==='and'||s.slop>=WIDE?'every word in the same passage':s.slop?`words within ${s.slop} of each other`:'as a phrase')+(oriInc()?`, with the originals ${oriL(oriNames())} added`:'')}
 function citeLines(){const where=S.filters.length?'within '+S.filters.map(f=>f.split('/').join(' › ')).join('; '):'across the whole Sefaria library';
  return[S.cmp&&CM.D?`“${S.q}” (${cmN(CM.D.A.n)} results) compared with “${CM.b}” (${cmN(CM.D.B.n)} results) ${where}, ${settingsText()}`:`Search “${S.q}” ${where}, ${settingsText()} · ${S.total.toLocaleString()} results`,`Mareh Makom · ${location.origin+location.pathname} · Data: Sefaria (sefaria.org) · ${today()}`]}
 function wrapText(t,max){const out=[];let line='';String(t).split(/\s+/).forEach(w=>{if((line+' '+w).trim().length>max&&line){out.push(line);line=w}else line=(line+' '+w).trim()});if(line)out.push(line);return out}
@@ -4258,7 +4327,7 @@ const CMAND=new Set('and or nor et ou und oder y'.split(' ')),CMCITE=new Set('ח
  CMFILL=new Set('les des une que qui est dans pour par sur pas son ses aux plus avec comme tout cette ces cest dit mais mon car selon quil ils elle leur sont nous vous peut fait même celui celle der die das den dem ein eine einer eines einem einen ist mit nicht von auf für sich als auch wird wie aus dass werden sein seine seiner seinen ihr ihre ihm ihn ich mich dich wir uns sie aber denn durch wenn nach wer hat hast deine dein heißt del los las con para una como más pero its about let see being because between against before after same both other such thus therefore made make makes does while within without through now much many more most very people called known went perhaps since behold verse written stated states rabbi rav says means order keep kind way time day things thing man two first second god lord gods'.split(' '));
 const cmN=n=>n.toLocaleString('en-US');
 /* the site's helpers read the current search from S.q; this runs one of them for another word */
-const cmWith=(q,f,ex)=>{const o=[S.q,S.mode,S.match,S.flow];S.q=q;if(ex)[S.mode,S.match,S.flow]=['custom','exact','near'];try{return f()}finally{[S.q,S.mode,S.match,S.flow]=o}};
+const cmWith=(q,f,ex)=>{const o=[S.q,S.mode,S.match,S.flow];S.q=q;if(ex)[S.mode,S.match,S.flow]=['custom','exact','near'];try{return oriOff(f)}finally{[S.q,S.mode,S.match,S.flow]=o}};
 const cmW=t=>`<bdi class="cmw" lang="${HEB.test(t)?'he':'en'}">${esc(t)}</bdi>`;
 const cmA=()=>S.q;
 const cmOne=q=>{const P=parseQ(q);return P.terms.length===1&&!/\s/.test(P.terms[0])};
@@ -4272,7 +4341,7 @@ const cmMemo=(k,f)=>{if(CM.memo.has(k))return CM.memo.get(k);if(CM.memo.size>60)
 const cmN0=m=>[...m.values()].reduce((a,b)=>a+b,0);
 const cmSum0=l=>l.reduce((s,x)=>s+x.doc_count,0);
 /* the search on the page already has the searched word's totals, so they aren't asked for again */
-const cmHave=q=>q===S.q&&S.okKey===useKey()&&S.cent===null&&!S.err&&S.buckets.length>0;
+const cmHave=q=>q===S.q&&!oriInc()&&S.okKey===useKey()&&S.cent===null&&!S.err&&S.buckets.length>0;
 const cmForms=(m,rows)=>rows.forEach(r=>toks(r.frag).forEach(t=>{if(t.hit)m.set(t.w,(m.get(t.w)||0)+1)}));
 /* one word's totals by book and year, its oldest dated result, and some of the forms it matched */
 function cmWord(q,ex){const lemma=cmWith(q,()=>settings().field,ex)==='naive_lemmatizer',make=(bk,years,rows,hb)=>{const fm=new Map();cmForms(fm,rows);return{q,n:cmSum0(bk),bk:new Map(bk.map(x=>[x.key,x.doc_count])),hb:new Map(hb.map(x=>[x.key,x.doc_count])),years,first:rows.find(r=>validYear(r.date)!=null)||rows[0]||null,fm,forms:[],lemma}};
@@ -4400,6 +4469,7 @@ function cmHowD(){const{A,B}=CM.D;
  if(S.filters.length)h+=` Searching only in ${esc(S.filters.map(cmBookN).join(', '))}.`;
  if(S.cent!==null)h+=' The century you picked isn’t used here; Compare always shows every period.';
  if(CM.saved)h+=` A saved example, with Sefaria’s results as of ${new Date(CM.saved+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.`;
+ if(oriInc())h+=' Compare counts the English alone, without the Hebrew and Aramaic words you added.';
  $('#cmHow').innerHTML=h}
 
 /* the What stands out box: plain sentences, each linking to its card; it doesn't change with Count by */
@@ -4663,7 +4733,8 @@ async function loadCentury(k){
  const map=new Map();let want=0,got=0;
  $('#list').classList.add('loading');
  try{
-  for(const job of jobs){
+  if(oriInc()){const R=await oriCentury(k,()=>token===S.centBusy,(a,n)=>{$('#tlMsg').textContent=`Loading every passage from ${k==='u'?'undated works':centLabel(k)}… ${a.toLocaleString()} of ${n.toLocaleString()} results`});if(R)map.set('all',R)}
+  else for(const job of jobs){
    if(token!==S.centBusy)return;
    let years=job.years;
    if(!years){const d=await sw(body(0,0,job.f,'date'));years=(d.aggregations&&d.aggregations.comp_date&&d.aggregations.comp_date.buckets)||[];await sleep(150)}
@@ -4682,7 +4753,7 @@ async function loadCentury(k){
    }
   }
   if(token!==S.centBusy)return;
-  S.centRows=[...map.values()];S.cpage=0;
+  S.centRows=map.get('all')||[...map.values()];S.cpage=0;
  }catch(e){if(token===S.centBusy)S.err={msg:netErr(e),retry:()=>{S.err=null;loadCentury(k)}}}
  if(token!==S.centBusy)return;
  $('#list').classList.remove('loading');render();renderTimeline();
