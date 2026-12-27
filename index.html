@@ -621,6 +621,10 @@ button.ubar{cursor:pointer}button.ubar:hover span{text-decoration:underline}
 #oriWs{list-style:none;margin:16px 0 0;padding:0}#oriWs li{border-top:1px solid var(--line)}#oriWs label{display:grid;grid-template-columns:24px 104px minmax(0,1fr);gap:4px 8px;align-items:baseline;padding:9px 0;min-height:44px;cursor:pointer;font-size:14.5px;line-height:1.45}#oriWs input{width:18px;height:18px;margin:0;align-self:start;margin-top:4px;accent-color:var(--ui)}#oriWs .oriw{font-size:18px}#oriWs .oriw .he{font-size:1.15em}
 .orinote{margin:0 0 10px;padding:8px 12px;border-inline-start:3px solid var(--ochre);background:var(--soft);font-size:14px;line-height:1.45}.seg2 button:disabled{opacity:.45;cursor:default}
 @media(max-width:600px){#oriWs label{grid-template-columns:24px minmax(0,1fr)}#oriWs .orid{grid-column:2}#oriCard.shut #oriOpen{margin-inline-start:0}}
+#fmCard{margin:0 0 16px}#fmCard .cardh{margin-bottom:4px}#fmCard #fmSum{margin:0}#fmCard .he{font-size:1.15em}#fmCard.shut .cexp{display:none}#fmOpen{margin-inline-start:0;order:9;min-height:36px;padding:4px 14px;font-size:14px}#fmCard.shut #fmOpen{margin-inline-start:auto}
+#fmWs{list-style:none;margin:16px 0 0;padding:0}#fmWs li{border-top:1px solid var(--line)}#fmWs label{display:grid;grid-template-columns:24px 104px minmax(0,1fr);gap:4px 8px;align-items:baseline;padding:9px 0;min-height:44px;cursor:pointer;font-size:14.5px;line-height:1.45}#fmWs input{width:18px;height:18px;margin:0;align-self:start;margin-top:4px;accent-color:var(--ui)}#fmWs .oriw{font-size:18px}#fmWs .oriw .he{font-size:1.15em}
+@media(max-width:600px){#fmWs label{grid-template-columns:24px minmax(0,1fr)}#fmWs .orid{grid-column:2}#fmCard.shut #fmOpen{margin-inline-start:0}}
+#fmWs .fmf{margin:-4px 0 10px;padding-inline-start:32px;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;font-size:14px}.fmf em{font-style:normal;font-size:12.5px;color:var(--mute)}.fmf .he{font-size:1.2em}.fmf .linkbtn{min-height:32px}#fmFoot{margin:10px 0 0}#fmFoot a{color:var(--ui)}
 #genCard{margin:0 0 16px}#genCard .cardh{margin-bottom:4px}#genCard #genSum{margin:0}#genCard:not(.shut) #genSum{margin-bottom:10px}#genCard.shut #genTog,#genCard.shut .cexp{display:none}#genOpen{margin-inline-start:0;order:9;min-height:36px;padding:4px 14px;font-size:14px}#genCard.shut #genOpen{margin-inline-start:auto}
 #genFoot a,#ilan a{color:var(--ui)}#genFoot{margin:8px 0 0}#genFoot:empty{display:none}
 .rdq{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}.rdq:first-child{border-top:0}.rdq time{font-size:12.5px;color:var(--mute);line-height:1.3}.rdq time b{display:block;color:var(--ink);font-size:14px}.rdq small{display:block;color:var(--mute);font-size:12.5px}.rdv{border:0;background:none;color:var(--ui);font:inherit;padding:3px 0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
@@ -947,6 +951,8 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
   </div>
   <div class="over"><div class="ovl"><div id="count"></div><a href="#numbers" data-about="numbers" class="howlink" id="howLink" hidden>How these numbers work</a><div class="subseg" id="cntSeg" hidden><span>Count</span><span class="seg2 sm" role="group" aria-label="How to count results"><button type="button" data-cnt="once">Each passage once</button><button type="button" data-cnt="all">Every edition</button></span><span id="cntNote"></span></div><div class="muted small" id="countNote"></div></div><div class="cmpline" id="cmpTot" hidden></div></div>
   <div id="errBox" class="errbox" role="alert" hidden></div>
+  <section class="chart shut" id="fmCard" aria-labelledby="fmH" hidden><div class="cardh"><h3 id="fmH">Every form in Tanakh</h3><button type="button" class="btn sm" id="fmOpen" aria-expanded="false" aria-controls="fmBody">Find every form</button></div><p class="muted small" id="fmSum" aria-live="polite"></p>
+   <div id="fmBody" hidden><div id="fmTot"></div><ul id="fmWs"></ul><p class="cnote" id="fmFoot">Small numbers show how often each form is written. Word data adapted from the <a href="https://github.com/openscriptures/morphhb" target="_blank" rel="noopener">Open Scriptures Hebrew Bible</a> and <a href="https://github.com/Clear-Bible/macula-hebrew" target="_blank" rel="noopener">MACULA Hebrew</a>, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p></div></section>
   <section class="chart shut" id="oriCard" aria-labelledby="oriH" hidden><div class="cardh"><h3 id="oriH">In the Hebrew and Aramaic</h3><button type="button" class="btn sm" id="oriOpen" aria-expanded="false" aria-controls="oriBody">Search these too</button></div><p class="muted small" id="oriSum"></p>
    <div id="oriBody" hidden><div id="oriTot" aria-live="polite"></div><ul id="oriWs" aria-label="Words to count"></ul><p class="cnote" style="margin:12px 0 0">Found by software that compared Sefaria’s translations with their originals, so a word can be wrong or missing. A passage found only in the original may have no translation, or be translated with a different word. Each word is searched in its most common spellings.</p></div></section>
   <div id="narrowBox" hidden>
@@ -1203,7 +1209,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 <dialog id="srcDlg" aria-labelledby="srcH">
  <div>
   <h2 id="srcH" tabindex="-1" autofocus style="outline:none">Data sources</h2>
-  <p>Every search runs on Sefaria, and the counts are Sefaria’s alone. On the Passages page, matches from the Cairo Geniza have their own list above the results. The other sources add to Patterns. Switch one off and what it adds disappears, and your searches are no longer sent there.</p>
+  <p>Every search runs on Sefaria, and the counts are Sefaria’s alone, unless you ask for every form of a word in Tanakh, which uses word data kept on this site. On the Passages page, matches from the Cairo Geniza have their own list above the results. The other sources add to Patterns. Switch one off and what it adds disappears, and your searches are no longer sent there.</p>
   <ul class="srcs" id="srcList"></ul>
   <p class="muted small" style="border-top:1px solid var(--line);padding-top:12px">Your choices are remembered in this browser. Map outlines come from Natural Earth. Mareh Makom is an independent project, not run by any of these organizations.</p>
   <div class="drow"><button class="btn" type="button" id="srcAll" hidden></button><button class="btn pri" type="button" id="srcClose">Done</button></div>
@@ -1235,6 +1241,8 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <p>The line under the count always shows the numbers it used.</p>
   <h3>Word forms change the counts</h3>
   <p>With “prefixes and variants” on, <bdi class="he" lang="he">חסד</bdi> also finds <bdi class="he" lang="he">בחסד</bdi> and <bdi class="he" lang="he">החסד</bdi>. <bdi class="he" lang="he">חסד AND אמת</bdi> gives about 12,600 results that way and 2,471 with exact words. The method note records which setting you used.</p>
+  <h3>Every form in Tanakh</h3>
+  <p>Sefaria matches spellings, so <bdi class="he" lang="he">חסד</bdi> misses verses with <bdi class="he" lang="he">חסדו</bdi> or <bdi class="he" lang="he">חסדך</bdi>. For a single Hebrew word, <b>Find every form</b> uses the Open Scriptures Hebrew Bible and MACULA Hebrew instead, where each word of Tanakh is matched to its dictionary word. Then the Tanakh counts are verses that have the word in any form, each counted once, and look-alikes drop out. All other books still use Sefaria’s matches. The verses shown are from the Westminster Leningrad Codex.</p>
   <h3>Trace a passage</h3>
   <p>Paste a quotation and the site sends Sefaria several short searches of its words, then compares every passage they find with yours, word by word. Vowels, prefixes and fuller or shorter spellings don’t count as differences. <b>Same wording</b> has every word, <b>Small changes</b> has most of them, and <b>Part of it</b> shares a phrase. Rarer words count for more. It can miss a loose paraphrase, and a shared phrase doesn’t prove that one text quotes the other.</p>
   <h3>Which charts use a sample</h3>
@@ -1457,7 +1465,7 @@ async function swOnce(o){
  const a=o.aggs||[];if(!a.length||+o.start)return api('/api/search-wrapper',o);
  const[d]=await Promise.all([api('/api/search-wrapper',{...o,aggs:[...a,...(a.includes('path')?[]:['path']),'order']}),loadEd()]);d.once=onceOf(d,HEB.test(o.query));return d}
 async function sw(b){
- if(b.ori)return oriSw(b);
+ if(b.ori)return oriSw(b);if(b.fm)return fmSw(b);
  if(!b.combo){const o={...b};delete o.combo;return swOnce(o)}
  const[c,rows]=await Promise.all([comboCount(b),b.size?comboRows(b):[]]);
  const ag={};(b.aggs||[]).forEach(a=>{if(c.aggs[a])ag[a]=c.aggs[a]});
@@ -1522,7 +1530,7 @@ function body(start,size,filters,stable){
  else if(stable){b.sort_method='sort';b.sort_fields=['order'];delete b.aggs}
  else if(S.rank==='score'){b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04}
  else{b.sort_method='sort';b.sort_fields=S.rank==='order'?['order']:['comp_date','order'];b.sort_reverse=S.rank==='dateRev'}
- if(oriInc())b.ori=oriSet();
+ if(oriInc())b.ori=oriSet();else if(fmInc())b.fm=fmSet();
  return b;
 }
 function parse(d){
@@ -1632,8 +1640,8 @@ async function search(page=0,fromInput=false){
  if(fromInput||!S.q)S.q=$('#q').value.trim();if(!S.q)return;qtOff();
  if(inSplit(S.q)){const r=await scopeFromQ(S.q);if(!r)return;S.q=r}else if(fromInput)scopeMsg('');
  const req=++S.req;S.err=null;
- if(page===0){await oriPrep();if(req!==S.req)return}
- if(page===0&&(EX.want===S.q||EX.on)){await exUse(!oriInc()&&(EX.want===S.q||(EX.on&&EX.on.q===S.q))?S.q:'');if(req!==S.req)return}
+ if(page===0){await oriPrep();await fmPrep();if(req!==S.req)return}
+ if(page===0&&(EX.want===S.q||EX.on)){await exUse(!oriInc()&&!fmInc()&&(EX.want===S.q||(EX.on&&EX.on.q===S.q))?S.q:'');if(req!==S.req)return}
  if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
  if(page===0){trSearch();loadSB();if(fromInput){FB.n++;store.set('fbN',FB.n)}}
  S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
@@ -1661,7 +1669,7 @@ function shareHash(){
  if(S.filters.length)p.set('in',S.filters.join('|'));
  if(S.cent!==null)p.set('c',S.cent);
  if(S.rank!=='date')p.set('sort',S.rank);
- if(oriInc())p.set('orig',ORI.inc.join('.'));
+ if(oriInc())p.set('orig',ORI.inc.join('.'));if(fmInc())p.set('forms',FM.inc.join('.'));
  if(S.cmp){p.set('view','compare');if(CM.b)p.set('vs',CM.b)}else if(S.vis)p.set('view','visual');
  return '#'+p;
 }
@@ -1672,11 +1680,12 @@ function applyHash(h){
  const inn=p.get('in');S.filters=inn?inn.split('|').filter(Boolean).slice(0,40):[];store.set('filters',S.filters);
  const cc=p.get('c');S.cent=cc==='u'?'u':cc!==null&&/^-?\d{1,2}$/.test(cc)&&+cc>=-35&&+cc<=21?+cc:null;
  const so=p.get('sort');S.rank=['date','dateRev','score'].includes(so)?so:'date';store.set('rank2',S.rank);
+ FM.want=(p.get('forms')||'').split('.').filter(x=>/^\d$/.test(x)).map(Number);if(!FM.want.length)FM.want=null;
  ORI.want=(p.get('orig')||'').split('.').filter(x=>/^\d{1,2}$/.test(x)).map(Number).slice(0,20);if(!ORI.want.length)ORI.want=null;
  S.vis=p.get('view')==='visual';S.cmp=p.get('view')==='compare';if(S.cmp)CM.b=(p.get('vs')||'').trim().slice(0,120);
  return q;
 }
-const methodSummary=()=>methodBase()+oriMethod();
+const methodSummary=()=>methodBase()+oriMethod()+fmMethod();
 function methodBase(){
  const heb=HEB.test(S.q);const{field,slop}=settings();
  const match=field==='naive_lemmatizer'?'ignoring vowels and prefixes and allowing spelling variants':'matching the words exactly as written';
@@ -1723,8 +1732,8 @@ function render(){
  if(S.q&&S.filters.length){const sm=document.createElement('small');sm.textContent='in '+S.filters.map(f=>f.split('/').pop()).join(', ');cnt.append(sm)}
  {const hl=$('#howLink');if(hl)hl.hidden=!(S.q&&S.total)}
  drawCmpTot();drawGen();
- $('#countNote').textContent=S.q&&S.total&&oriInc()?`Passages with “${ORI.w}” in the English, or ${oriNames().join(', ')} in the original.`:S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Versions of the same passage are listed together.'):'';
- renderDist();drawSB();drawOri();
+ $('#countNote').textContent=S.q&&S.total&&oriInc()?`Passages with “${ORI.w}” in the English, or ${oriNames().join(', ')} in the original.`:S.q&&S.total&&fmInc()&&fmHas()?`In Tanakh, every form of ${fmNames().join(', ')}. In other books, Sefaria’s matches for “${S.q}”.`:S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Versions of the same passage are listed together.'):'';
+ renderDist();drawSB();drawOri();drawFm();
  const has=!!(S.q&&(S.total||S.collected));
  $('#collectBox').hidden=!has;$('#vbar2').hidden=!has;{const f=S.filters.length||S.cent!==null,nb=$('#narrowBox');nb.classList.toggle('bare',!!S.vis);nb.hidden=!(S.q&&(f||has&&!S.vis))}renderNarrow();
  $('#rankBox').hidden=!!S.collected;
@@ -1933,7 +1942,7 @@ function methodNote(){
 /* ---------- viewer ---------- */
 const flat=t=>Array.isArray(t)?t.flat(Infinity).filter(x=>x!=null&&x!=='').join(' '):String(t||'');
 function markSet(r){const s=new Set();String(r.frag||'').replace(/<b>(.*?)<\/b>/g,(m,w)=>{w.split(/\s+/).forEach(x=>{const n=norm(x);if(n)s.add(n)});return m});QP().terms.join(' ').split(/\s+/).forEach(x=>{const n=norm(x);if(n)s.add(n)});(r.marks||[]).forEach(x=>{const n=norm(x);if(n)s.add(n)});return s}
-function markText(t,set){return String(t).replace(/<[^>]*>/g,'').split(/(\s+)/).map(tok=>{const n=norm(tok);const hit=n&&(set.has(n)||(HEB.test(n)&&n.length>2&&(set.has(n.slice(1))||set.has(n.slice(2)))));return hit?'<mark>'+esc(tok)+'</mark>':esc(tok)}).join('')}
+function markText(t,set){return String(t).replace(/<[^>]*>/g,'').split(/(\s+|־)/).map(tok=>{const n=norm(tok);const hit=n&&(set.has(n)||(HEB.test(n)&&n.length>2&&(set.has(n.slice(1))||set.has(n.slice(2)))));return hit?'<mark>'+esc(tok)+'</mark>':esc(tok)}).join('')}
 function verQuery(r){
  const q=['version=primary',r&&r.allEn?'version=english%7Call':'version=translation'];
  if(r&&r.ver){const fam=r.fam||(r.lang==='he'?'hebrew':'english');q.push('version='+encodeURIComponent(fam+'|'+r.ver))}
@@ -2070,7 +2079,7 @@ const mproj=(la,lo)=>[MAPP.tx+MAPP.s*lo*Math.PI/180,MAPP.ty-MAPP.s*Math.log(Math
 const normPl=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/ł/g,'l');
 function geocode(p){if(!p)return null;for(const seg of String(p).split(/[,;/]/)){const n=normPl(seg).trim();if(!n)continue;for(const g of GAZ)if(n.includes(g[0]))return g}return null}
 const U={key:'',tok:0,allB:{booksCard:false,mapCard:false},booksFull:false,tg:store.get('tg','century')==='era'?'era':'century',st:'n',nv:'list',pv:'list',mapEra:0,mapSel:-1,binfo:store.get('binfo',{})||{}};
-const useKey=()=>JSON.stringify([S.q,S.mode,S.match,S.flow,S.slop,S.filters,...(oriInc()?[ORI.inc]:[])]);
+const useKey=()=>JSON.stringify([S.q,S.mode,S.match,S.flow,S.slop,S.filters,...(oriInc()?[ORI.inc]:[]),...(fmInc()?['forms',FM.inc]:[])]);
 const perKey=y=>U.tg==='era'?(y==null?null:eraIdx(y)):(y==null?null:centKey(y));
 const perLabel=k=>U.tg==='era'?ERAS[k].n:centLabel(k).replace(' CE','');
 const perTitle=k=>U.tg==='era'?`${ERAS[k].n} (${ERAS[k].r})`:centLabel(k);
@@ -2847,6 +2856,105 @@ document.addEventListener('click',e=>{const t=e.target;
 document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.orii;if(i==null)return;e.target.checked?ORI.on.add(+i):ORI.on.delete(+i);oriGo(500)});
 function oriCsv(){const X=oriInc()&&oriSet();if(!X||!X.D)return null;const R=oriTot(X);
  return[['Word','Counted','Passages','Not found in the English','Spellings searched','English has the word (% of its translated passages)','Other English words'],[ORI.w,'yes',R.en,'','','',''],...ORI.L.map((x,i)=>{const c=ORI.inc.includes(i)&&oriWordN(X,x);return[x.f,c?'yes':'no',c?c.n:'',c?c.add:'',x.sp.join(' '),x.p,x.also.join(', ')]}),[],['Total, each passage once',R.en+R.he],['Found in the English',R.en],['Found only in the original',R.he],...(R.est?[['Some words are too common to count in full, so these are minimums']]:[]),['Searched in',S.filters.length?S.filters.join('; '):'the whole library'],['Date',today()]]}
+/* ---------- every form of a word in Tanakh ----------
+   Sefaria matches spellings, so חסד misses חסדו and חסדך and brings in חסיד. data/bible-words/ holds every word of Tanakh under its dictionary word
+   (Open Scriptures Hebrew Bible and MACULA Hebrew, CC BY 4.0), made ahead of time: f/ spelling -> its words, w/ the words with their verses, t/ the verses, meta.json the books.
+   Once the reader asks (FM.inc), body() marks every search and sw() hands it to fmSw(): Tanakh comes from these files, each verse once, and every other book from Sefaria as before.
+   "Tanakh" in Sefaria's paths is exactly the 39 books; commentaries and Targum have paths of their own, so the two parts never overlap. */
+const FM={c:new Map(),M:null,q:'',L:null,on:new Set(),inc:null,want:null,open:false,mute:false,busy:false,err:'',tok:0,X:new Map(),K:new Map(),all:new Set()};
+const FM_AB='אבגדהוזחטיכלמנסעפצקרשת',FM_VER='Tanach with Nikkud',FM_T=200;
+function fmGet(f){if(!FM.c.has(f)){const p=fetch('data/bible-words/'+f+'.json').then(r=>{if(!r.ok)throw new Error('FILE');return r.json()}).catch(()=>{FM.c.delete(f);throw new Error('FILE')});FM.c.set(f,p)}return FM.c.get(f)}
+/* books with the number of their first verse, and each verse's popularity */
+async function fmMeta(){if(FM.M)return FM.M;const j=await fmGet('meta');let n=0;const B=j.b.map(([t,he,sec,code,y,ch])=>{const o={t,he,path:`Tanakh/${sec}/${t}`,sec,code,y,ch,at:n};n+=ch.reduce((a,b)=>a+b,0);o.end=n;return o});return FM.M={B,r:j.r,n}}
+const fmBook=v=>{const B=FM.M.B;let a=0,b=B.length-1;while(a<b){const m=a+b+1>>1;B[m].at<=v?a=m:b=m-1}return B[a]};
+const fmPlace=v=>{const b=fmBook(v);let n=v-b.at,c=0;while(n>=b.ch[c])n-=b.ch[c++];return{b,c:c+1,v:n+1}};
+const fmCode=v=>{const p=fmPlace(v),z=n=>String(n).padStart(4,'0');return p.b.code+z(p.c)+z(p.v)};
+const fmNum=n=>{let s='';while(n>=100){const h=Math.min(4,Math.floor(n/100));s+='קרשת'[h-1];n-=h*100}if(n===15||n===16)s+=n===15?'טו':'טז';else{if(n>=10)s+='יכלמנסעפצ'[Math.floor(n/10)-1];if(n%10)s+='אבגדהוזחט'[n%10-1]}return s.length>1?s.slice(0,-1)+'״'+s.slice(-1):s+'׳'};
+/* the searched word, when it is a single Hebrew one searched without regard to prefixes */
+function fmBase(){const P=QP();if(!S.q||!srcOn('bw')||(P.kind!=='plain'&&P.kind!=='phrase')||settings().field!=='naive_lemmatizer')return'';const t=String(P.text||S.q).replace(/[\u0591-\u05bd\u05bf-\u05c7]/g,'').trim();return/^[א-ת]{2,}$/.test(t)?t:''}
+const fmInc=()=>!!FM.inc&&!FM.mute&&FM.q===fmBase();
+const fmOff=f=>{const m=FM.mute;FM.mute=true;try{return f()}finally{FM.mute=m}};
+const fmIsT=f=>f==='Tanakh'||f.startsWith('Tanakh/'),fmHas=()=>!S.filters.length||S.filters.some(fmIsT);
+/* the words a spelling can be, likeliest first; [] when Tanakh doesn't have it. Kept with FM.q */
+async function fmList(q){await fmMeta();const F=await fmGet('f/'+FM_AB.indexOf(q[0].replace(/[ךםןףץ]/,c=>'כמנפצ'['ךםןףץ'.indexOf(c)]))),h=Object.prototype.hasOwnProperty.call(F,q)?F[q]:[];
+ return Promise.all(h.map(async([f,i])=>({id:f+'.'+i,...(await fmGet('w/'+f))[i]})))}
+function fmDrop(){FM.tok++;FM.X.clear();FM.K.clear();FM.all.clear();Object.assign(FM,{q:'',L:null,on:new Set(),inc:null,open:false,busy:false,err:''})}
+function fmInit(q,L){fmDrop();Object.assign(FM,{q,L,on:new Set(L.length?[0]:[])})}
+/* the verses of the ticked words, in order, with where the words stand in each; and how many each book has */
+function fmSet(on){const ix=on||FM.inc,k=JSON.stringify([FM.q,ix]);if(FM.X.has(k))return FM.X.get(k);const at=new Map();
+ ix.forEach(i=>{const o=FM.L[i].o;let v=0;for(let j=0;j<o.length;j+=2){v+=o[j];const a=at.get(v);a?a.push(o[j+1]):at.set(v,[o[j+1]])}});
+ const X={k,at,V:[...at.keys()].sort((a,b)=>a-b),c:{},s:{}};if(FM.X.size>7)FM.X.delete(FM.X.keys().next().value);FM.X.set(k,X);return X}
+/* the verses in the places asked for */
+const fmIn=(X,fl)=>{const has=oriIn(fl),B=FM.M.B.filter(b=>has(b.path));return X.V.filter(v=>B.some(b=>v>=b.at&&v<b.end))};
+/* counts for the places asked for: Tanakh from the files, the rest from Sefaria */
+function fmCount(X,b){const fl=b.filters||[],k=JSON.stringify([fl,b.query,b.field,b.slop]);if(X.c[k])return X.c[k];
+ const p=X.c[k]=(async()=>{const V=!fl.length||fl.some(fmIsT)?fmIn(X,fl.filter(fmIsT)):[],out=fl.filter(f=>!fmIsT(f)),d=fl.length&&!out.length?null:await swOnce(fmSub(b,out,0,0,['path','comp_date']));
+  const yr=new Map(FM.M.B.map(x=>[x.path,x.y])),n=new Map();V.forEach(v=>{const p=fmBook(v).path;n.set(p,(n.get(p)||0)+1)});
+  const ag=d&&d.aggregations||{},P=(ag.path&&ag.path.buckets)||[],Y=(ag.comp_date&&ag.comp_date.buckets)||[],big=(a,b)=>b.doc_count-a.doc_count;
+  /* Sefaria's own Tanakh results come out, and the verses go in */
+  const mix=(path,years)=>{const y=new Map(years.map(x=>[x.key,x.doc_count]));path.forEach(x=>{if(fmIsT(x.key)){const k=yr.get(x.key);if(y.has(k))y.set(k,y.get(k)-x.doc_count)}});const o=path.filter(x=>!fmIsT(x.key)),oy=new Map([...y].filter(x=>x[1]>0)),ay=new Map(oy);n.forEach((c,p)=>ay.set(yr.get(p),(ay.get(yr.get(p))||0)+c));
+   return{out:o.reduce((a,x)=>a+x.doc_count,0),oy:[...oy],path:[...o,...[...n].map(([key,doc_count])=>({key,doc_count}))].sort(big),years:[...ay].map(([key,doc_count])=>({key,doc_count})).sort((a,b)=>a.key-b.key)}};
+  const R=mix(P,Y),O=!d?mix([],[]):d.once?mix(d.once.path,d.once.years):null;
+  return{V,out:R.out,oy:R.oy,of:out.length?out:[...new Set(P.map(x=>x.key.split('/')[0]))].filter(x=>x!=='Tanakh'),hits:R.out+V.length,path:R.path,years:R.years,once:O&&{n:O.out+V.length,est:!!(d&&d.once.est),path:O.path,years:O.years}}})();
+ p.catch(()=>{if(X.c[k]===p)delete X.c[k]});return p}
+const fmSub=(b,fl,start,size,aggs)=>{const o={...b,filters:fl,filter_fields:fl.map(()=>'path'),start,size,aggs,source_proj:[...new Set([...(b.source_proj||[]),'pagesheetrank'])]};delete o.fm;delete o.combo;return o};
+async function fmOut(b,C,start,size){size=Math.min(size,C.out-start,MAXR-start);if(size<=0||!C.of.length)return[];const d=await api('/api/search-wrapper',fmSub(b,C.of,start,size,[]));return(d.hits&&d.hits.hits)||[]}
+/* verses as results, in the shape Sefaria gives, with the word's own places marked */
+async function fmHits(X,V){const T=new Map();await Promise.all([...new Set(V.map(v=>Math.floor(v/FM_T)))].map(async f=>T.set(f,await fmGet('t/'+f))));
+ return V.map(v=>{const{b,c,v:n}=fmPlace(v),ref=`${b.t} ${c}:${n}`,on=new Set(X.at.get(v));let i=0;
+  const t=T.get(Math.floor(v/FM_T))[v%FM_T].split(/([ ־])/).map(w=>/^[ ־]$/.test(w)?w:on.has(i++)?w.replace(/[א-ת][^\[\]׃]*/,m=>`<b>${m}</b>`):w).join('');
+  return{_id:`${ref} (${FM_VER} [he])`,_source:{ref,heRef:`${b.he} ${fmNum(c)}:${fmNum(n)}`,path:b.path,version:FM_VER,lang:'he',comp_date:b.y,categories:['Tanakh',b.sec],languageFamilyName:'hebrew',order:fmCode(v)},highlight:{naive_lemmatizer:[t]}}})}
+/* by date or library order, a verse's place in the merged list follows from the counts, so any page can be read directly */
+async function fmPaged(X,b,C){const date=(b.sort_fields||[])[0]==='comp_date',rev=!!b.sort_reverse,s=+b.start||0,e=s+(+b.size),yr=v=>fmBook(v).y;
+ const V=date?[...C.V].sort((a,b)=>(rev?-1:1)*(yr(a)-yr(b)||a-b)):rev?[...C.V].reverse():C.V,bef=new Map();
+ const before=v=>{if(!date)return rev?C.out:0;const y=yr(v);if(!bef.has(y))bef.set(y,C.oy.reduce((a,[k,n])=>a+((rev?k>=y:k<y)?n:0),0));return bef.get(y)};
+ const mine=[];let skip=0;V.forEach((v,j)=>{const p=j+before(v);if(p<s)skip++;else if(p<e)mine.push([p-s,v])});
+ const[H,O]=await Promise.all([fmHits(X,mine.map(x=>x[1])),fmOut(b,C,s-skip,e-s-mine.length)]),out=[];mine.forEach(([p],i)=>{out[p]=H[i]});
+ let i=0;for(let p=0;p<e-s&&i<O.length;p++)if(!out[p])out[p]=O[i++];return out.filter(Boolean)}
+/* by popularity, the two lists are merged from the top. Sefaria's score is a verse's popularity times how well it matches, so that second part is read off its own results */
+async function fmRanked(X,b,C){const want=(+b.start||0)+(+b.size),pop=v=>Math.exp(FM.M.r[v]/10),k=JSON.stringify([b.filters,b.query,b.slop]);
+ const st=X.s[k]||(X.s[k]={V:[...C.V].sort((a,b)=>FM.M.r[b]-FM.M.r[a]||a-b),i:0,buf:[],off:0,f:0,out:[],busy:null});
+ while(st.busy)await st.busy;
+ if(st.out.length<want)st.busy=(async()=>{await null;try{while(st.out.length<want){
+   if(!st.buf.length&&st.off<Math.min(C.out,MAXR)){const n=Math.min(CPAGE,Math.max(ORI_N,want-st.out.length)),h=await fmOut(b,C,st.off,n);st.off=h.length?st.off+n:C.out;st.buf=h;
+    if(!st.f){const q=h.map(x=>x._score/(x._source.pagesheetrank||0)).filter(x=>x>0&&isFinite(x)).sort((a,b)=>a-b);st.f=q[q.length>>1]||7}}
+   const v=st.V[st.i],o=st.buf[0];if(v==null&&!o)break;if(o&&(v==null||(o._score||0)>=pop(v)*(st.f||7)))st.out.push(st.buf.shift());else{st.out.push(v);st.i++}}}finally{st.busy=null}})();
+ if(st.busy)await st.busy;const L=st.out.slice(+b.start||0,want),H=await fmHits(X,L.filter(x=>typeof x==='number'));let i=0;return L.map(x=>typeof x==='number'?H[i++]:x)}
+async function fmSw(b){const X=b.fm;await fmMeta();const C=await fmCount(X,b),rows=!b.size?[]:b.sort_method==='sort'?await fmPaged(X,b,C):await fmRanked(X,b,C);
+ return{hits:{total:{value:C.hits,relation:'eq'},hits:rows},aggregations:{path:{buckets:C.path},comp_date:{buckets:C.years}},once:C.once}}
+/* the Tanakh verses the plain search finds, to say what it misses: one small request. null when it can't be told */
+function fmPlain(){const fl=S.filters.length?S.filters.filter(fmIsT):['Tanakh'],{field,slop}=settings(),b={query:QP().text||S.q,type:'text',field,slop,start:0,size:0,filters:fl,filter_fields:fl.map(()=>'path'),aggs:['order'],source_proj:['ref'],sort_method:'sort',sort_fields:['order']},k=JSON.stringify(b);
+ let o=FM.K.get(k);if(!o){o={K:undefined};FM.K.set(k,o);const tok=FM.tok;api('/api/search-wrapper',b).then(d=>{const a=(d.aggregations||{}).order;o.K=a&&!a.sum_other_doc_count?new Set(a.buckets.map(x=>x.key)):null}).catch(()=>{o.K=null;setTimeout(()=>{if(FM.K.get(k)===o)FM.K.delete(k)},3e4)}).finally(()=>{if(tok===FM.tok)drawFm()})}
+ return o.K}
+/* what the ticked words add to the plain search and what they leave out */
+function fmDiff(on){const V=fmIn(fmSet(on),S.filters.filter(fmIsT)),K=exLive()?null:fmPlain();if(!K)return{n:V.length,K};let f=0;V.forEach(v=>{if(K.has(fmCode(v)))f++});return{n:V.length,K,found:f,add:V.length-f,out:K.size-f}}
+const fmTicked=()=>[...FM.on].sort((a,b)=>a-b),fmH=x=>oriHe(x.h),fmForms=x=>{const a=[];for(let i=0;i<x.f.length;i+=2)a.push([x.f[i],x.f[i+1]]);return a};
+const fmNames=()=>(FM.inc||[]).map(i=>FM.L[i].h),fmVs=n=>`${n.toLocaleString()} verse${n===1?'':'s'}`;
+const fmMethod=()=>fmInc()&&fmHas()?`; in Tanakh, every form of ${oriL(fmNames())} was found with word data from the Open Scriptures Hebrew Bible and MACULA Hebrew instead, counting each verse once`:'';
+/* before a search: a shared link can ask for the forms, and another word starts without them */
+async function fmPrep(){const want=FM.want,q=fmBase();FM.want=null;if(FM.q&&FM.q!==q)fmDrop();if(!want||!q)return;try{const L=await fmList(q);if(fmBase()!==q)return;const on=want.filter(i=>i<L.length);if(!on.length)return;fmInit(q,L);FM.on=new Set(on);FM.open=true;FM.inc=on}catch(e){}}
+function fmGo(){FM.err='';const on=fmTicked(),was=!!FM.inc;if(!FM.open||!on.length){FM.inc=null;return was?search(0):drawFm()}if(String(FM.inc||'')===String(on))return drawFm();FM.inc=on;search(0)}
+function drawFm(){const card=$('#fmCard'),q=S.cmp||S.err&&!fmInc()||S.cent!==null&&!fmInc()||!fmHas()?'':fmBase();if(!q){card.hidden=true;return}
+ if(FM.q!==q||!FM.L){card.hidden=true;if(FM.want||FM.busy===q)return;FM.busy=q;fmList(q).then(L=>{if(FM.busy!==q)return;FM.busy=false;if(fmBase()===q&&FM.q!==q){fmInit(q,L);drawFm()}}).catch(()=>{if(FM.busy===q)FM.busy=false});return}
+ const L=FM.L;if(!L.length){card.hidden=true;return}
+ const on=fmTicked(),D=fmDiff(FM.open?on:[0]),inc=fmInc(),x=L[0];
+ /* nothing to offer: no verses here, or the plain search already has exactly these */
+ if(!FM.open&&(!D.n&&L.length<2||D.K&&!D.add&&!D.out)){card.hidden=true;return}
+ card.hidden=false;card.classList.toggle('shut',!FM.open);$('#fmBody').hidden=!FM.open;{const o=$('#fmOpen');o.textContent=FM.open?'Back to the plain search':'Find every form';o.setAttribute('aria-expanded',String(FM.open))}
+ const where=S.filters.length&&!S.filters.includes('Tanakh')?'the parts of Tanakh you chose':'Tanakh',fs=fmForms(x).map(f=>f[0]).filter(f=>f!==q).slice(0,3);
+ $('#fmSum').innerHTML=FM.open?`Tick the words you mean. ${inc?'The count, the passages and the charts now have':'Then the count, the passages and the charts will have'} every form of them in Tanakh. Other books are searched as before.`:
+  `${fmH(x)}${x.g?` (${esc(x.g)})`:''} is in ${fmVs(D.n)} of ${where}${fs.length?`, in forms such as ${oriL(fs.map(oriHe))}`:''}. ${D.K?(D.add?`This search finds ${D.found?`only ${D.found.toLocaleString()} of them`:'none of them'}`:'This search finds them all')+(D.out?`${D.add?', and':', but also'} ${fmVs(D.out)} with other words that look alike`:'')+'.':'This search looks for the spelling you typed, so it can miss some.'}`;
+ if(!FM.open)return;
+ $('#fmTot').innerHTML=!on.length?'<p class="muted">Tick a word to search for all its forms.</p>':`<p class="orin"><b>${D.n.toLocaleString()}</b> verse${D.n===1?'':'s'} in ${where}, each counted once</p>`+(D.K?`<div class="orib" aria-hidden="true"><i style="flex:${D.found||.001}"></i><i style="flex:${D.add||.001}"></i></div><ul class="orik"><li><b>${D.found.toLocaleString()}</b> the plain search finds</li><li><b>${D.add.toLocaleString()}</b> it misses</li></ul>${D.out?`<p class="muted small">Left out: ${fmVs(D.out)} the plain search finds that ${D.out===1?'has':'have'} other words.</p>`:''}`:'');
+ const act=document.activeElement,fi=act&&act.dataset?act.dataset.fmi:null;
+ $('#fmWs').innerHTML=L.map((x,i)=>{const F=fmForms(x),all=FM.all.has(i),n=all?F.length:7;return`<li><label><input type="checkbox" data-fmi="${i}" ${FM.on.has(i)?'checked':''}><span class="oriw">${fmH(x)}</span><span class="orid"><b>${x.n.toLocaleString()}</b> verse${x.n===1?'':'s'} in all of Tanakh · ${x.a?'Aramaic ':''}${esc(x.p||'word')}${x.g?` · ${esc(x.g)}`:''}</span></label><p class="fmf">${F.slice(0,n).map(([f,c])=>`<span>${oriHe(f)} <em>${c.toLocaleString()}</em></span>`).join('')}${F.length>7?`<button type="button" class="linkbtn" data-fmall="${i}" aria-expanded="${all}">${all?'Show fewer':`Show all ${F.length} forms`}</button>`:''}</p></li>`}).join('');
+ if(fi!=null){const e=card.querySelector(`[data-fmi="${fi}"]`);if(e)e.focus({preventScroll:true})}}
+document.addEventListener('click',e=>{const t=e.target;if(t.closest('#fmOpen')){FM.open=!FM.open;if(FM.open)track('forms-open',{on:S.vis?'patterns':'passages'});fmGo();return}
+ const a=t.closest('[data-fmall]');if(a){const i=+a.dataset.fmall;FM.all.has(i)?FM.all.delete(i):FM.all.add(i);drawFm();const b=$(`[data-fmall="${i}"]`);if(b)b.focus({preventScroll:true})}});
+document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.fmi;if(i==null)return;e.target.checked?FM.on.add(+i):FM.on.delete(+i);fmGo()});
+function fmCsv(){if(!FM.L||!FM.L.length)return null;const on=new Set(FM.open?fmTicked():[]),r=[['Word','Counted','Meaning','Kind','Verses in Tanakh','Written form','Times']];
+ FM.L.forEach((x,i)=>fmForms(x).forEach(([f,c],j)=>r.push([x.h,on.has(i)?'yes':'no',j?'':x.g,j?'':(x.a?'Aramaic ':'')+x.p,j?'':x.n,f,c])));
+ return[...r,[],['Adapted from the Open Scriptures Hebrew Bible (https://github.com/openscriptures/morphhb) and MACULA Hebrew (https://github.com/Clear-Bible/macula-hebrew), CC BY 4.0'],['Date',today()]]}
 /* ---------- kabbalistic diagrams: a link to the Ilanot Project's page on an idea, for the words it covers (checked by hand) ---------- */
 const IL_P={'sefirah/keter':['Keter, one of the ten sefirot','כתר keter'],'sefirah/hokmah':['Ḥokhmah, one of the ten sefirot','חכמה hokhmah chochmah hokmah'],'sefirah/binah':['Binah, one of the ten sefirot','בינה binah'],'sefirah/daat':['Da‘at, counted among the sefirot','דעת daat'],'sefirah/hesed':['Ḥesed, one of the ten sefirot','חסד hesed chesed'],'sefirah/gevurah':['Gevurah, one of the ten sefirot','גבורה gevurah'],'sefirah/tiferet':['Tif’eret, one of the ten sefirot','תפארת tiferet'],'sefirah/nezah':['Netsaḥ, one of the ten sefirot','נצח netzach netzah nezah'],'sefirah/hod':['Hod, one of the ten sefirot','הוד hod'],'sefirah/yesod':['Yesod, one of the ten sefirot','יסוד yesod'],'sefirah/malkhut':['Malkhut, one of the ten sefirot','מלכות malkhut'],
  'angel/metatron':['the angel Metatron','מטטרון metatron'],'angel/sandalfon':['the angel Sandalfon','סנדלפון sandalfon'],'demon/lilith':['Lilith','לילית lilith'],'demon/samael':['Samael','סמאל samael'],adamkadmon:['Adam Kadmon, the primordial human','"אדם קדמון" "adam kadmon"'],ensof:['Ein Sof, the infinite','"אין סוף" "ein sof"'],shefa:['shefa, the divine flow','שפע shefa'],menorah:['the menorah','מנורה menorah'],chariot:['the divine chariot','מרכבה merkavah chariot'],klippot:['the kelippot, the husks','קליפות קליפה kelippot klippot'],zinnor:['the channels between sefirot','צינור צנור'],hashmal:['ḥashmal','חשמל hashmal chashmal'],treeoflife:['the Tree of Life','"עץ חיים" "עץ החיים" "tree of life"'],treeofknowledge:['the Tree of Knowledge','"עץ הדעת" "tree of knowledge"'],
@@ -3320,7 +3428,7 @@ function nmLang(){if(HEB.test(S.q))return'he';if(oriInc())return'en';if(!/^[a-z�
 /* the whole library, one word or phrase, with the match setting the scales were made with */
 function nmWhole(){const k=QP().kind;if(!S.q||!S.total||S.err||S.filters.length||S.cent!==null||(k!=='plain'&&k!=='phrase'))return null;const l=nmLang();return l&&(l==='en'||settings().field==='naive_lemmatizer')?l:null}
 /* the scales come from searches in one language, so there is no fair comparison once the originals are added */
-const nmCmp=()=>oriInc()?null:nmWhole();
+const nmCmp=()=>oriInc()||fmInc()?null:nmWhole();
 /* the switch between counting each passage once and counting every edition. Both counts come with every answer; the cards that ask for more are run again */
 function setCnt(v){
  if(v===CNT)return;CNT=v;store.set('cnt',v);cntSeg();if(!S.q||S.err||!S.hits)return;
@@ -3925,7 +4033,7 @@ async function traceBack(ref){
 /* saved maps */
 const slimRow=r=>({ref:r.ref,he:r.he,path:r.path,date:r.date,frag:r.frag,ver:r.ver,fam:r.fam,lang:r.lang,vers:r.vers});
 async function saveMap(){
- if(!C.res||!S.q||oriInc())return;
+ if(!C.res||!S.q||oriInc()||fmInc())return;
  const sample=!!(C.sample&&!S.collected),src=sample?C.sample:(S.collected||S.rows);if(!src.length)return;
  const id=projId(projKey())+(sample?':s':'');
  await IDB.put('maps',id,{id,query:S.q,settings:{mode:S.mode,match:S.match,flow:S.flow,slop:S.slop,filters:[...S.filters]},sample,hubs:sample&&C.sample.hubs||0,savedAt:new Date().toISOString(),searchedAt:S.searchedAt,total:S.hits,buckets:S.hb,years:S.hy,once:S.once,rows:src.map(slimRow),conns:(C.vp||C.res).edges.length,passages:src.length});
@@ -4156,6 +4264,7 @@ const CEXP={
  taughtCard:{name:'most-taught',body:['#taught'],csv:()=>U.taught?[['Passage','Hebrew reference','Public source sheets','Link'],...U.taught.map(x=>[x.r.ref,x.r.he,x.n,sUrl(x.r.ref)])]:null},
  askCard:{name:'questions-people-ask',noImg:true,csv:()=>U.ask&&U.ask.rows&&U.ask.rows.length?[['Question','Link','Asked by','Author page','Year','Answers','Votes','License'],...U.ask.rows.map(x=>[x.t.replace(/^(?=[=+@-])/,"'"),x.u,x.by.replace(/^(?=[=+@-])/,"'"),x.bu,x.y,x.a,x.s,x.lic])]:null},
  clusterCard:{name:'usage-clusters',body:['#clusters svg','#clLegend'],csv:()=>{const K=U.clusters;if(!K||!K.pts)return null;return[['Passage','Corpus','Year','Era','Cluster','Cluster words','x','y'],...K.pts.map(p=>{const y=rowYear(p.r),e=eraIdx(y);return[p.r.ref,corpusOf(p.r),y??'',e>=0?ERAS[e].n:'',p.c+1,(K.labels[p.c]||{words:[]}).words.join(' '),p.x.toFixed(3),p.y.toFixed(3)]})]}},
+ fmCard:{name:'every-form-in-tanakh',noImg:'The words, their verses and every written form',csv:fmCsv},
  oriCard:{name:'hebrew-and-aramaic',noImg:'The words counted, their passages and the total',csv:oriCsv},
  genCard:{name:'cairo-geniza',src:()=>gnView(gnWord()||{})==='b'?'MiDRASH (CC BY 4.0)':'Princeton Geniza Project (CC BY-NC 4.0)',body:['#gen','#genFoot'],csv:()=>{const G=GN.r,x=gnWord();if(!G||!x)return null;return gnView(x)==='b'?[['Manuscript','Library','Before','Word as read','After','Link'],...G.mid.rows.map(r=>[(GN.t[r.id]||{}).t||r.id,(GN.t[r.id]||{}).lib||'',r.a,r.b,r.c,gnMs(r)]),[],['Machine readings from MiDRASH (https://doi.org/10.5281/zenodo.17734473), CC BY 4.0']]:[['Date','Type','Shelfmark','Description','Transcribed by','Link'],...G.docs.map(d=>[gnDate(d.date),d.type,d.sh,d.de,d.by,gnUrl(d)]),[],['From the Princeton Geniza Project (https://geniza.princeton.edu), CC BY-NC 4.0']]}},
  trCard:{name:'translators',body:['#tr'],csv:trCsv},
@@ -4172,7 +4281,7 @@ const CEXP={
  cmMeet:{name:'both-words',body:['#cmMeetL'],csv:()=>cmCsv('meet')}
 };
 function anCsv(key,lab){const A=U.an;if(!A)return null;const F=key==='near'&&A.slots&&nmLang()&&RK.w[nmLang()],rows=[[lab,'Period','Passages in sample',...(F?['Times its usual rate in the library']:[])]];[...A[key]].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).forEach(([w,c])=>rows.push([w,'All periods',c,...(F?[+(c/A.slots/(F.m.get(w)||F.floor)).toFixed(1)]:[])]));A.byEra.forEach((E,i)=>{if(E.n<15)return;[...E[key]].filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1]).slice(0,25).forEach(([w,c])=>rows.push([w,ERAS[i].n,c]))});return rows}
-function settingsText(){const s=settings();return(s.field==='naive_lemmatizer'?'ignoring vowels and prefixes':'exact as written')+', '+(QP().kind==='and'||s.slop>=WIDE?'every word in the same passage':s.slop?`words within ${s.slop} of each other`:'as a phrase')+(oriInc()?`, with the originals ${oriL(oriNames())} added`:'')}
+function settingsText(){const s=settings();return(s.field==='naive_lemmatizer'?'ignoring vowels and prefixes':'exact as written')+', '+(QP().kind==='and'||s.slop>=WIDE?'every word in the same passage':s.slop?`words within ${s.slop} of each other`:'as a phrase')+(oriInc()?`, with the originals ${oriL(oriNames())} added`:'')+(fmInc()&&fmHas()?', every form in Tanakh':'')}
 function citeLines(){const where=S.filters.length?'within '+S.filters.map(f=>f.split('/').join(' › ')).join('; '):'across the whole Sefaria library';
  return[S.cmp&&CM.D?`“${S.q}” (${cmN(CM.D.A.n)} results) compared with “${CM.b}” (${cmN(CM.D.B.n)} results) ${where}, ${settingsText()}`:`Search “${S.q}” ${where}, ${settingsText()} · ${S.total.toLocaleString()} results`,`Mareh Makom · ${location.origin+location.pathname} · Data: Sefaria (sefaria.org) · ${today()}`]}
 function wrapText(t,max){const out=[];let line='';String(t).split(/\s+/).forEach(w=>{if((line+' '+w).trim().length>max&&line){out.push(line);line=w}else line=(line+' '+w).trim()});if(line)out.push(line);return out}
@@ -4327,7 +4436,7 @@ const CMAND=new Set('and or nor et ou und oder y'.split(' ')),CMCITE=new Set('ח
  CMFILL=new Set('les des une que qui est dans pour par sur pas son ses aux plus avec comme tout cette ces cest dit mais mon car selon quil ils elle leur sont nous vous peut fait même celui celle der die das den dem ein eine einer eines einem einen ist mit nicht von auf für sich als auch wird wie aus dass werden sein seine seiner seinen ihr ihre ihm ihn ich mich dich wir uns sie aber denn durch wenn nach wer hat hast deine dein heißt del los las con para una como más pero its about let see being because between against before after same both other such thus therefore made make makes does while within without through now much many more most very people called known went perhaps since behold verse written stated states rabbi rav says means order keep kind way time day things thing man two first second god lord gods'.split(' '));
 const cmN=n=>n.toLocaleString('en-US');
 /* the site's helpers read the current search from S.q; this runs one of them for another word */
-const cmWith=(q,f,ex)=>{const o=[S.q,S.mode,S.match,S.flow];S.q=q;if(ex)[S.mode,S.match,S.flow]=['custom','exact','near'];try{return oriOff(f)}finally{[S.q,S.mode,S.match,S.flow]=o}};
+const cmWith=(q,f,ex)=>{const o=[S.q,S.mode,S.match,S.flow];S.q=q;if(ex)[S.mode,S.match,S.flow]=['custom','exact','near'];try{return oriOff(()=>fmOff(f))}finally{[S.q,S.mode,S.match,S.flow]=o}};
 const cmW=t=>`<bdi class="cmw" lang="${HEB.test(t)?'he':'en'}">${esc(t)}</bdi>`;
 const cmA=()=>S.q;
 const cmOne=q=>{const P=parseQ(q);return P.terms.length===1&&!/\s/.test(P.terms[0])};
@@ -4341,7 +4450,7 @@ const cmMemo=(k,f)=>{if(CM.memo.has(k))return CM.memo.get(k);if(CM.memo.size>60)
 const cmN0=m=>[...m.values()].reduce((a,b)=>a+b,0);
 const cmSum0=l=>l.reduce((s,x)=>s+x.doc_count,0);
 /* the search on the page already has the searched word's totals, so they aren't asked for again */
-const cmHave=q=>q===S.q&&!oriInc()&&S.okKey===useKey()&&S.cent===null&&!S.err&&S.buckets.length>0;
+const cmHave=q=>q===S.q&&!oriInc()&&!fmInc()&&S.okKey===useKey()&&S.cent===null&&!S.err&&S.buckets.length>0;
 const cmForms=(m,rows)=>rows.forEach(r=>toks(r.frag).forEach(t=>{if(t.hit)m.set(t.w,(m.get(t.w)||0)+1)}));
 /* one word's totals by book and year, its oldest dated result, and some of the forms it matched */
 function cmWord(q,ex){const lemma=cmWith(q,()=>settings().field,ex)==='naive_lemmatizer',make=(bk,years,rows,hb)=>{const fm=new Map();cmForms(fm,rows);return{q,n:cmSum0(bk),bk:new Map(bk.map(x=>[x.key,x.doc_count])),hb:new Map(hb.map(x=>[x.key,x.doc_count])),years,first:rows.find(r=>validYear(r.date)!=null)||rows[0]||null,fm,forms:[],lemma}};
@@ -4470,6 +4579,7 @@ function cmHowD(){const{A,B}=CM.D;
  if(S.cent!==null)h+=' The century you picked isn’t used here; Compare always shows every period.';
  if(CM.saved)h+=` A saved example, with Sefaria’s results as of ${new Date(CM.saved+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.`;
  if(oriInc())h+=' Compare counts the English alone, without the Hebrew and Aramaic words you added.';
+ if(fmInc())h+=' Compare uses the plain search, without the extra forms from Tanakh.';
  $('#cmHow').innerHTML=h}
 
 /* the What stands out box: plain sentences, each linking to its card; it doesn't change with Count by */
@@ -4630,7 +4740,7 @@ function trSearch(){const key=S.q+'|'+(S.vis?'visual':'textual');if(key===TR.las
 const TR_CARDS={trCard:'translators',cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',readCard:'upcoming-readings',genCard:'cairo-geniza',ilCard:'ilanot-link',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',askCard:'questions-people-ask',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
 function trFlush(){const now=performance.now();TR.cards.forEach((c,id)=>{if(c.since!=null){c.ms+=now-c.since;c.since=document.visibilityState==='visible'&&c.on?now:null}
   if(c.ms>=5000&&!TR.sent.has(id)){TR.sent.add(id);track('chart-view',{chart:TR_CARDS[id],seconds:Math.round(c.ms/1000)})}c.ms=0})}
-TR_CARDS.oriCard='hebrew-and-aramaic';
+TR_CARDS.oriCard='hebrew-and-aramaic';TR_CARDS.fmCard='every-form-in-tanakh';
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{const now=performance.now();es.forEach(e=>{const id=e.target.id,c=TR.cards.get(id)||{ms:0,since:null,on:false};c.on=e.isIntersecting&&e.intersectionRatio>=0.5;
   if(c.on&&c.since==null&&document.visibilityState==='visible')c.since=now;if(!c.on&&c.since!=null){c.ms+=now-c.since;c.since=null}TR.cards.set(id,c)})},{threshold:[0,0.5]});
  Object.keys(TR_CARDS).forEach(id=>{const el=$('#'+id);if(el)io.observe(el)})}
@@ -4659,6 +4769,7 @@ document.addEventListener('click',e=>{
 /* data sources: Sefaria is the base of every search; the others add cards. Off = card hidden and no request sent (srcOn(id)) */
 const SRC=[
  {id:'sef',name:'Sefaria',url:'https://www.sefaria.org',what:'A free library of Jewish texts and translations, from Tanakh to modern works.',adds:'Every passage, count and chart, plus topics, source sheets and the links between texts.',lic:'Each passage keeps the license of its version.'},
+ {id:'bw',name:'Open Scriptures Hebrew Bible',url:'https://github.com/openscriptures/morphhb',what:'Every word of Tanakh matched to its dictionary word by volunteers and scholars. Used together with <a href="https://github.com/Clear-Bible/macula-hebrew" target="_blank" rel="noopener">MACULA Hebrew</a>, which builds on it.',adds:'Every form in Tanakh, a card above the results for single Hebrew words, so a search can find all the forms of a word.',lic:'Both CC BY 4.0.'},
  {id:'my',name:'Mi Yodeya',url:'https://judaism.stackexchange.com',what:'Questions and answers about Jewish life and learning, written by the public on the Stack Exchange network.',adds:'Questions that mention your word.',lic:'Posts are CC BY-SA, credited to their authors.'},
  {id:'by',name:'Project Ben-Yehuda',url:'https://benyehuda.org',what:'A free library of Hebrew literature, from medieval poetry to the writers of the modern revival, typed up by volunteers.',adds:'A separate band of modern Hebrew, about 1750 to 1950, on the timeline for single Hebrew words.',lic:'The works used are in the public domain.'},
  {id:'heb',name:'Hebcal',url:'https://www.hebcal.com',what:'A Jewish calendar of holidays, Torah readings and Hebrew dates.',adds:'When the Bible verses a search finds are next read in synagogue.',lic:'CC BY 4.0.'},
@@ -4677,7 +4788,7 @@ function srcSync(){const n=SRC.filter(x=>srcOn(x.id)).length;
  document.querySelectorAll('#srcList [data-li]').forEach(l=>l.classList.toggle('off',!srcOn(l.dataset.li)));
  store.set('srcOff',[...srcOff])}
 /* a switch changed: hide the source’s card, or show it and let it load when it is next near the screen */
-function srcApply(){drawGen();if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){U[k]=null;LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawIlan();drawBy();lzWatch()}
+function srcApply(){drawGen();if(FM.inc&&!srcOn('bw')){fmDrop();if(S.q)search(0)}else if(S.q)drawFm();if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){U[k]=null;LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawIlan();drawBy();lzWatch()}
 srcList();
 document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();srcApply();track('source',{id:i.dataset.srcid,on:i.checked})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){const d=$('#srcDlg');if(!d.open)d.showModal();d.scrollTop=0;track('sources',{from:b.dataset.src})}
