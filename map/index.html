@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Map of the whole library | Mareh Makom</title>
+<meta name="description" content="6,576 Jewish texts and the five million links between them, drawn as a tree in 3D: Tanakh at the roots, the Mishnah and Talmud in the trunk, and the commentaries as branches. Play the centuries and watch it grow.">
+<link rel="canonical" href="https://marehmakom.org/map/">
+<link rel="icon" href="../favicon.ico?v=2" sizes="32x32">
+<link rel="icon" href="../favicon.svg?v=2" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png?v=2">
+<meta name="theme-color" content="#141c2d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mareh Makom">
+<meta property="og:url" content="https://marehmakom.org/map/">
+<meta property="og:title" content="Map of the whole library">
+<meta property="og:description" content="6,576 Jewish texts and the five million links between them, drawn as a tree in 3D: Tanakh at the roots, the Mishnah and Talmud in the trunk, and the commentaries as branches. Play the centuries and watch it grow.">
+<meta property="og:image" content="https://marehmakom.org/map/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A glowing tree made of thousands of points, each a Jewish text">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* hebrew */ @font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/frank-ruhl-libre-hebrew.woff2) format('woff2');unicode-range:U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F}
+/* latin-ext */ @font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/frank-ruhl-libre-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+/* latin */ @font-face{font-family:'Frank Ruhl Libre';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/frank-ruhl-libre-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+/* latin-ext */ @font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/public-sans-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+/* latin */ @font-face{font-family:'Public Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/public-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{--bg:#141c2d;--band:#202a3e;--ink:#f4efe5;--mute:#b6bfd0;--line:#46536d;--act:#f2d58e;--he:"Frank Ruhl Libre","Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 "Public Sans",system-ui,sans-serif;overflow-x:clip}
+nav{max-width:1400px;margin:auto;padding:10px 20px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}nav a{display:inline-flex;align-items:center;gap:8px;min-height:44px}nav a:first-child{color:var(--ink);text-decoration:none;font:700 21px var(--he)}nav .mark{width:28px;height:28px}
+header{padding:6px 20px 12px;max-width:1400px;margin:auto}
+h1{font:700 clamp(28px,4vw,40px)/1.08 var(--he);margin:0 0 6px}
+header p{margin:0;color:var(--mute);max-width:72ch}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;max-width:1400px;margin:auto;border-block:1px solid var(--line)}
+#sky{position:relative;height:min(74vh,760px);min-height:460px;touch-action:pan-y;cursor:grab;outline-offset:-3px}
+#sky.drag{cursor:grabbing}#sky.pick{cursor:pointer}
+#sky canvas{position:absolute;inset:0;width:100%;height:100%}
+#zoom{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}
+button,input{font:inherit;color:inherit}
+button{background:var(--band);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:6px 14px;cursor:pointer}
+button:hover{border-color:var(--act)}:focus-visible{outline:3px solid var(--act);outline-offset:1px}
+#tip{position:absolute;pointer-events:none;background:var(--band);border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:14px;max-width:240px;z-index:2}
+aside{border-left:1px solid var(--line);padding:16px 18px;background:var(--band);height:min(74vh,760px);min-height:460px;overflow:auto}
+aside button{background:var(--bg)}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+input[type=text]{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:6px 12px}
+.sg{list-style:none;margin:4px 0 0;padding:0}.sg button,.rows button{display:flex;width:100%;gap:9px;align-items:center;text-align:start;border:0;background:none;padding:5px 6px;border-radius:8px}
+.sg button:hover,.rows button:hover{background:var(--bg)}
+.dot{flex:none;width:10px;height:10px;border-radius:50%}
+.rows{list-style:none;margin:4px 0 12px;padding:0}.rows span:nth-child(2){flex:1;overflow-wrap:anywhere}.rows em{font-style:normal;color:var(--mute);font-size:14px}
+h2{font:700 24px/1.15 var(--he);margin:16px 0 0;overflow-wrap:anywhere}h2+[lang]{margin:0 0 4px;font:500 20px/1.3 var(--he)}
+h3{font-size:15px;margin:14px 0 2px}aside p{margin:4px 0 10px}.m{color:var(--mute);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap}a{color:var(--act)}
+#how{max-width:1400px;margin:auto;padding:14px 20px 0;display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}#hown{flex:1 1 300px}.seg{display:inline-flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:10px 0 0 10px;margin:0}.seg button:last-child{border-radius:0 10px 10px 0}#how [aria-pressed=true]{background:var(--act);color:#141c2d;border-color:var(--act)}
+#time{max-width:1400px;margin:auto;padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#time label{margin:0;flex:none;min-width:15em;font-size:16px}#yr{flex:1 1 240px;accent-color:var(--act);min-height:44px}
+#key{max-width:1400px;margin:auto;padding:0 20px 14px;display:flex;flex-wrap:wrap;gap:6px}
+#key button{display:flex;align-items:center;gap:8px;font-size:14px;background:none}#key [aria-pressed=false]{opacity:.45;text-decoration:line-through}
+footer{max-width:1400px;margin:auto;padding:14px 20px 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}footer p{max-width:78ch;margin:0 0 8px}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}#sky{height:62vh;min-height:380px}aside{border-left:0;border-top:1px solid var(--line);height:auto;min-height:0}#time label{min-width:0;flex:1 1 100%}}
+</style></head><body>
+<nav><a href="../"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e3b44c" fill-rule="evenodd" d="M18.32 98.00Q18.32 86.10 19.05 77.58Q19.77 69.06 21.46 62.54Q23.15 56.03 26.04 50.08L30.70 40.43Q31.51 38.98 31.11 37.94Q30.70 36.89 29.10 36.73L21.06 35.45Q17.36 34.80 15.11 32.07Q12.85 29.34 12.85 23.23Q12.85 18.56 13.98 14.22Q15.11 9.88 16.47 6.58Q17.84 3.29 18.48 2.00L21.54 2.00L21.54 4.25Q21.54 6.82 22.66 7.95Q23.79 9.08 25.56 9.40L34.08 10.52Q37.62 11.01 39.39 13.10Q41.16 15.19 41.80 18.16Q42.44 21.14 42.44 24.35Q42.44 26.60 42.20 28.61Q41.96 30.62 41.64 32.07L41.80 32.39Q45.02 30.78 47.99 27.57Q50.96 24.35 53.22 19.53Q55.47 14.70 56.59 8.43L58.04 8.43Q59.49 8.43 62.38 9.48Q65.28 10.52 68.41 12.37Q71.55 14.22 73.96 16.47Q78.94 20.81 81.76 27.17Q84.57 33.52 85.86 40.67Q87.15 47.83 87.15 54.58Q87.15 61.02 86.34 69.06Q85.54 77.10 84.41 84.81Q83.29 92.53 82.48 98.00ZM38.65 91.25Q38.65 84.82 39.04 80.22Q39.43 75.62 40.34 72.10Q41.25 68.58 42.81 65.37L45.33 60.16Q45.77 59.38 45.55 58.81Q45.33 58.25 44.46 58.16L40.12 57.47Q38.12 57.12 36.91 55.64Q35.69 54.17 35.69 50.87Q35.69 48.35 36.30 46.01Q36.91 43.66 37.65 41.88Q38.39 40.10 38.73 39.41L40.38 39.41L40.38 40.62Q40.38 42.01 40.99 42.62Q41.60 43.23 42.55 43.40L47.16 44.01Q49.07 44.27 50.02 45.40Q50.98 46.53 51.32 48.13Q51.67 49.74 51.67 51.48Q51.67 52.69 51.54 53.78Q51.41 54.86 51.24 55.64L51.32 55.82Q53.06 54.95 54.67 53.21Q56.27 51.48 57.49 48.87Q58.70 46.27 59.31 42.88L60.09 42.88Q60.88 42.88 62.44 43.44Q64.00 44.01 65.69 45.01Q67.39 46.01 68.69 47.22Q71.38 49.57 72.90 53.00Q74.42 56.43 75.12 60.29Q75.81 64.15 75.81 67.80Q75.81 71.27 75.38 75.62Q74.94 79.96 74.33 84.13Q73.73 88.29 73.29 91.25L49.59 91.25L52.10 77.27L71.82 77.27Q71.99 75.70 72.12 74.23Q72.25 72.75 72.25 71.62Q72.25 67.63 71.03 64.50Q69.82 61.38 67.26 59.55Q64.70 57.73 60.61 57.73Q57.23 57.73 54.84 58.81Q52.45 59.90 51.02 61.25Q49.59 62.59 48.81 63.55Q46.37 66.41 44.94 70.45Q43.51 74.49 42.94 79.65Q42.38 84.82 42.38 91.25Z"/></svg><span>Mareh Makom</span></a><a href="../">Search a word</a></nav>
+<header><h1>Map of the whole library</h1><p id="lead">Each point is a work, and each line is made of links between passages. Loading the map…</p></header>
+<main><div id="sky" tabindex="0" role="group" aria-label="3D map of the library. Arrow keys turn it, plus and minus zoom."><canvas id="gl"></canvas><canvas id="tx"></canvas><div id="tip" hidden></div><div id="zoom"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="sp">Pause</button></div></div>
+<aside><label for="q">Find a work</label><input type="text" id="q" autocomplete="off" placeholder="Zohar, Rashi on Genesis, תהילים"><ul class="sg" id="sg"></ul><div id="info" aria-live="polite"></div></aside></main>
+<div id="how"><span class="seg" role="group" aria-label="How the map is arranged"><button data-m="3" aria-pressed="true">Tree</button><button data-m="1" aria-pressed="false">Families</button><button data-m="0" aria-pressed="false">Galaxy</button><button data-m="2" aria-pressed="false">Rings of time</button></span><button id="mainw" aria-pressed="false">Hide commentaries</button><span class="m" id="hown"></span></div>
+<div id="time"><label for="yr" id="yl">All centuries</label><input type="range" id="yr" min="-1000" max="2030" step="10" value="2030"><button id="grow">Play the centuries</button></div>
+<div id="key" aria-label="Kinds of works. Press one to hide it."></div>
+<footer><p id="src"></p><p><a href="../">Mareh Makom</a> is powered by Sefaria. An independent project, not run by Sefaria. Dates are when Sefaria says each work was written, using the middle of the range. Works with no date are placed by their links only and drawn gray; they are hidden while the year slider is in use. A link means one passage is connected to another: a comment, a citation or a parallel. Small links (under 10 between two works) are left out of the lists unless they are among a work's closest.</p></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),num=n=>n.toLocaleString('en-US');
+const COL={Tanakh:'#8fb3ee',Mishnah:'#f0876a',Talmud:'#6cc0ea',Midrash:'#e9b44c',Halakhah:'#5cc9a4',Kabbalah:'#d99a63',Chasidut:'#d692c6','Jewish Thought':'#b7c85c',Liturgy:'#b0bfcf',Musar:'#ecb3c0',Responsa:'#c9a2f2',Tosefta:'#f3a58e','Second Temple':'#cfe08a',Reference:'#b3aa9e'};
+const MARK=['Genesis','Psalms','Isaiah','Mishnah Berakhot','Berakhot','Bereshit Rabbah','Zohar','Tur','Shulchan Arukh, Orach Chayim','Mishnah Berurah','Guide for the Perplexed','Rashi on Genesis','Tanya','Likutei Moharan','Jerusalem Talmud Berakhot','Sefer HaChinukh','Ramban on Genesis','Kuzari','Shenei Luchot HaBerit','BDB'];
+const ylab=y=>y<0?`${-y} BCE`:`${y} CE`;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const start=async()=>{
+ const D=await(await fetch('map.json')).json(),N=D.n,n=N.length,E=[],adj=N.map(()=>[]);
+ for(let i=0;i<D.e.length;i+=4){const k=E.length;E.push([D.e[i],D.e[i+1],D.e[i+2],D.e[i+3]]);adj[D.e[i]].push(k);adj[D.e[i+1]].push(k)}
+ $('lead').textContent=`Each of the ${num(n)} points is a work, and the lines come from ${num(D.links)} links between passages: comments, citations and parallels.`;
+ $('src').textContent=`Made once from Sefaria's free download of its link data (${D.source.split(', ').slice(1).join(', ')}): ${num(D.links)} links between passages, grouped into ${num(D.pairs)} pairs of works.`;
+ const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255),cols=D.corp.map(c=>hex(COL[c])),GREY=hex('#7d8798');
+ const S={yaw:.6,pitch:-.1,zoom:1,spin:!calm,sel:-1,hov:-1,path:null,mode:3,mainOnly:false,year:2030,off:new Set(),near:null,fit:1};
+ const sky=$('sky'),cv=$('gl'),tx=$('tx'),c2=tx.getContext('2d'),gl=cv.getContext('webgl',{antialias:true,alpha:false});
+ if(!gl){$('lead').textContent='This browser can’t draw 3D, so the map can’t be shown here.';return}
+ const prog=(v,f)=>{const p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([t,s])=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)});gl.linkProgram(p);return p};
+ const HEAD='attribute vec3 p;attribute vec4 c;uniform vec4 r;uniform vec3 v;varying vec4 k;vec4 pj(vec3 q){float X=q.x*r.x+q.z*r.y,Z=-q.x*r.y+q.z*r.x,Y=q.y*r.z-Z*r.w,z=q.y*r.w+Z*r.z,f=2600./(2600.-z);return vec4(X*f*v.x,-Y*f*v.y+v.z,0.,1.);}';
+ const PP=prog(HEAD+'attribute float s;uniform float d;void main(){k=c;gl_Position=pj(p);gl_PointSize=s*d;}','precision mediump float;varying vec4 k;void main(){float d=length(gl_PointCoord-.5)*2.;if(d>1.)discard;float a=smoothstep(1.,.0,d);float core=smoothstep(.42,.3,d);gl_FragColor=vec4(k.rgb,k.a*(core+a*a*.45));}');
+ const LP=prog(HEAD+'void main(){k=c;gl_Position=pj(p);}','precision mediump float;varying vec4 k;void main(){gl_FragColor=k;}');
+ const A=[N.flatMap(a=>[a[4],a[5],a[6]]),D.fam,N.flatMap((_,i)=>[D.ring[i*2],0,D.ring[i*2+1]]),D.tree],pos=new Float32Array(A[3]),col=new Float32Array(n*4),siz=new Float32Array(n);
+ const base=N.map(a=>(a[9]?2.1:3.2)+Math.min(9,Math.sqrt(a[7])/(a[9]?28:15)));
+ const DR=E.filter(e=>e[3]),B={};['pp','pc','ps','lp','lc','wp','wc'].forEach(k=>B[k]=gl.createBuffer());
+ const put=(b,a)=>{gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.DYNAMIC_DRAW)};put(B.pp,pos);
+ const WP=[],WY=[];D.wood.forEach(o=>{for(let j=0;j+7<o.length;j+=4){WP.push(o[j],o[j+1],o[j+2],o[j+4],o[j+5],o[j+6]);WY.push(Math.max(o[j+3],o[j+7]),o.length>12)}});put(B.wp,new Float32Array(WP));let nw=0;
+ let nl=0;const vis=i=>!S.off.has(N[i][2])&&!(S.mainOnly&&N[i][9]&&i!==S.sel&&!(S.path&&S.path.includes(i)))&&(S.year>=2030||N[i][3]!=null&&N[i][3]<=S.year);
+ const paintData=()=>{const F=S.path?new Set(S.path):S.near;
+  if(S.mode===3){const wc=[];nw=WY.length;const dim=F?.22:1;for(let j=0;j<WY.length;j+=2){const on=WY[j]<=S.year,th=WY[j+1],a=on?(th?.42:.2)*dim:0;for(let q=0;q<2;q++)th?wc.push(.72,.53,.36,a):wc.push(.6,.55,.42,a)}put(B.wc,new Float32Array(wc))}else nw=0;
+  N.forEach((a,i)=>{const on=vis(i),lit=!F||F.has(i),c=a[3]==null&&!lit?GREY:a[3]==null?(F?cols[a[2]]:GREY):cols[a[2]];col.set([...c,on?(lit?(a[9]&&!F?.8:.95):.1):0],i*4);siz[i]=base[i]*(F&&lit?1.5:1)*(S.mode===3?(a[9]?2.7:1.7):2.1)});
+  const L=S.path?S.path.slice(1).map((b,i)=>[S.path[i],b,99,1]):S.sel>=0?adj[S.sel].map(k=>E[k]).filter(e=>S.near.has(e[0])&&S.near.has(e[1])):S.mode===3?[]:DR;const lp=[],lc=[];
+  L.forEach(e=>{if(!vis(e[0])||!vis(e[1]))return;const a=S.path?1:S.sel>=0?.5:S.mode===1?(D.root[e[0]]===D.root[e[1]]?.3:.035):S.mode===2?Math.min(.08,.008+Math.sqrt(e[2])/2400):Math.min(.13,.012+Math.sqrt(e[2])/1300);[e[0],e[1]].forEach(i=>{lp.push(pos[i*3],pos[i*3+1],pos[i*3+2]);lc.push(...(S.path?[.95,.84,.56]:cols[N[i][2]]),a)})});
+  nl=lp.length/3;put(B.pc,col);put(B.ps,siz);put(B.lp,new Float32Array(lp));put(B.lc,new Float32Array(lc))};
+ let mo=null,W=0,H=0,dpr=1,K=1,id=0,last=0,vy=0,drag=null;const Q=new Float32Array(n*2),marks=MARK.map(t=>N.findIndex(a=>a[0]===t)).filter(i=>i>=0);
+ const fitK=()=>{K=S.mode===3?Math.min(W/1330,H/1400):S.mode===2?Math.min(W,H)/2300:S.mode===1?Math.min(W/1900,H/1300):Math.min(W/1850,H/1350);S.oy=S.mode===1?H*.07:S.mode===3?-H*.005:0},size=()=>{W=sky.clientWidth;H=sky.clientHeight;dpr=Math.min(2,devicePixelRatio||1);[cv,tx].forEach(c=>{c.width=W*dpr;c.height=H*dpr});c2.setTransform(dpr,0,0,dpr,0,0);fitK();go()};
+ const attr=(p,name,b,k)=>{const l=gl.getAttribLocation(p,name);gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,k,gl.FLOAT,false,0,0)};
+ const draw=()=>{const a=Math.cos(S.yaw),b=Math.sin(S.yaw),c=Math.cos(S.pitch),s=Math.sin(S.pitch),k=K*S.zoom*S.fit;
+  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.078,.11,.176,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);
+  const u=p=>{gl.useProgram(p);gl.uniform4f(gl.getUniformLocation(p,'r'),a,b,c,s);gl.uniform3f(gl.getUniformLocation(p,'v'),2*k/W,2*k/H,-2*S.oy/H)};
+  u(LP);if(nw&&!mo){gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);attr(LP,'p',B.wp,3);attr(LP,'c',B.wc,4);gl.drawArrays(gl.LINES,0,nw);gl.blendFunc(gl.SRC_ALPHA,gl.ONE)}attr(LP,'p',B.lp,3);attr(LP,'c',B.lc,4);gl.drawArrays(gl.LINES,0,nl);
+  gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);u(PP);gl.uniform1f(gl.getUniformLocation(PP,'d'),dpr*Math.min(2.4,Math.sqrt(S.zoom))*(W<600?.72:1));attr(PP,'p',B.pp,3);attr(PP,'c',B.pc,4);attr(PP,'s',B.ps,1);gl.drawArrays(gl.POINTS,0,n);
+  for(let i=0;i<n;i++){const x=pos[i*3],y=pos[i*3+1],z=pos[i*3+2],X=x*a+z*b,Z=-x*b+z*a,Y=y*c-Z*s,f=2600/(2600-(y*s+Z*c));Q[i*2]=W/2+X*f*k;Q[i*2+1]=H/2+S.oy+Y*f*k}
+  c2.clearRect(0,0,W,H);const used=[],P3=(x,y,z)=>{const X=x*a+z*b,Z=-x*b+z*a,Y=y*c-Z*s,f=2600/(2600-(y*s+Z*c));return[W/2+X*f*k,H/2+S.oy+Y*f*k]};
+  const word=(t,x,y,col,fs)=>{c2.font=`600 ${fs}px "Public Sans",sans-serif`;const w=c2.measureText(t).width;x=Math.max(w/2+4,Math.min(W-w/2-4,x));if(y<14||y>H-4||used.some(q=>Math.abs(q[0]-x)<(q[2]+w)/2+6&&Math.abs(q[1]-y)<17))return;used.push([x,y,w]);c2.textAlign='center';c2.lineJoin='round';c2.lineWidth=4;c2.strokeStyle='#141c2d';c2.strokeText(t,x,y);c2.fillStyle=col;c2.fillText(t,x,y)};
+  if(!mo&&S.mode===2){c2.lineWidth=1;D.years.forEach(([y,R])=>{if(y>S.year)return;c2.strokeStyle='rgba(182,191,208,.28)';c2.beginPath();for(let i=0;i<=90;i++){const q=P3(R*Math.cos(i*Math.PI/45),0,R*Math.sin(i*Math.PI/45));i?c2.lineTo(...q):c2.moveTo(...q)}c2.stroke()});D.years.forEach(([y,R])=>{if(y>S.year)return;const g=-Math.PI/2-.0175-S.yaw*0,q=P3(R*Math.cos(g),0,R*Math.sin(g));word(ylab(y),q[0],q[1]+4,'#b6bfd0',12)})}
+  if(!mo&&S.mode===3){c2.font='600 12px "Public Sans",sans-serif';c2.textAlign='left';c2.lineWidth=1;D.lvl.forEach(([y,Y])=>{if(y>S.year)return;const q=P3(0,Y,0);c2.fillStyle='#b6bfd0';c2.fillText(ylab(y),10,q[1]+4);c2.strokeStyle='rgba(182,191,208,.14)';c2.beginPath();c2.moveTo(72,q[1]);c2.lineTo(W*.36,q[1]);c2.stroke()});if(S.sel<0&&!S.path)D.limb.forEach(([i,x,y,z])=>{if(S.off.has(i)||S.year<1600)return;const q=P3(x,y,z);word(D.corp[i],q[0],q[1],COL[D.corp[i]],W<600?12:15)})}
+  if(!mo&&S.mode===1&&S.sel<0&&!S.path)D.famC.forEach(([x,r,z],i)=>{if(S.off.has(i))return;const q=P3(x,-r-24,z);word(D.corp[i],q[0],q[1],COL[D.corp[i]],W<600?13:16)});
+  if(!mo&&S.mode===2&&S.sel<0&&!S.path)D.sec.forEach(([g,w],i)=>{if(S.off.has(i))return;const q=P3(1150*Math.cos(g+w/2),0,1150*Math.sin(g+w/2));word(D.corp[i],q[0],q[1],COL[D.corp[i]],W<600?11:14)});const L=S.path||(S.sel>=0?[S.sel,...S.top]:S.mode===3?marks.filter((_,j)=>[0,1,2,3,4,6,8,10,11,12].includes(j)):marks),lb=mo?[]:S.hov>=0?[S.hov,...L]:L;
+  lb.forEach((i,j)=>{if(!vis(i))return;const t=N[i][0],main=i===S.sel||i===S.hov||S.path;c2.font=`600 ${main?15:W<600?12:13}px "Public Sans",sans-serif`;const w=c2.measureText(t).width,x=Math.max(w/2+4,Math.min(W-w/2-4,Q[i*2])),y=Q[i*2+1]-9;if(Q[i*2]<0||Q[i*2]>W||y<14||y>H-4||used.some(q=>Math.abs(q[0]-x)<(q[2]+w)/2+6&&Math.abs(q[1]-y)<17))return;used.push([x,y,w]);c2.textAlign='center';c2.lineJoin='round';c2.lineWidth=4;c2.strokeStyle='#141c2d';c2.strokeText(t,x,y);c2.fillStyle=main?'#f2d58e':'#f4efe5';c2.fillText(t,x,y)});
+  if(S.sel>=0&&vis(S.sel)){c2.strokeStyle='#f2d58e';c2.lineWidth=2;c2.beginPath();c2.arc(Q[S.sel*2],Q[S.sel*2+1],9,0,7);c2.stroke()}};
+ const step=t=>{const u=Math.min(1,(t-mo.t)/mo.ms),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;for(let i=0;i<pos.length;i++)pos[i]=mo.a[i]+(mo.b[i]-mo.a[i])*e;S.pitch=mo.p0+(mo.p1-mo.p0)*e;K=mo.k0+(mo.k1-mo.k0)*e;put(B.pp,pos);if(u>=1)mo=null;paintData()};
+ const tick=t=>{id=0;const dt=Math.min(50,t-last||16);last=t;if(mo)step(t);const sp=S.spin&&!drag&&S.hov<0;if(sp)S.yaw+=dt*.00007;if(!drag&&Math.abs(vy)>.0004&&!calm){S.yaw+=vy;vy*=.94}else if(!drag)vy=0;if(cv.width)draw();if(sp||vy||mo)go()};
+ const go=()=>{if(!id)id=requestAnimationFrame(tick)};
+ const dot=i=>`<span class="dot" style="background:${COL[D.corp[N[i][2]]]}"></span>`,row=(i,r)=>`<li><button data-i="${i}">${dot(i)}<span>${esc(N[i][0])}</span><em>${r}</em></button></li>`;
+ const when=a=>{const r=a[10];return !r?'date unknown':r[1]==null||r[1]===r[0]?ylab(r[0]):r[0]<0&&r[1]<=0?`${-r[0]} to ${r[1]?-r[1]:1} BCE`:r[0]<0?`${ylab(r[0])} to ${ylab(r[1])}`:`${r[0]} to ${r[1]} CE`};
+ const top=(i,k)=>adj[i].map(e=>[E[e][0]===i?E[e][1]:E[e][0],E[e][2]]).sort((a,b)=>b[1]-a[1]).slice(0,k);
+ const see=()=>{if(innerWidth<=820)sky.scrollIntoView({block:"start",behavior:calm?"auto":"smooth"})};
+ const pick=(i,quiet)=>{S.path=null;if(i>=0&&!quiet)see();try{history.replaceState(null,'',i>=0?'#work='+encodeURIComponent(N[i][0]):location.pathname+location.search)}catch(e){}S.sel=i;$('sg').innerHTML='';$('q').value='';if(i<0){S.near=null;S.top=[];home()}else{const all=top(i,60);S.near=new Set([i,...all.map(x=>x[0])]);S.top=all.slice(0,7).map(x=>x[0]);const a=N[i];
+   $('info').innerHTML=`<h2>${esc(a[0])}</h2><p dir="rtl" lang="he">${esc(a[1])}</p><p class="m">${esc(D.corp[a[2]])}, ${when(a)}</p><p>${num(a[7])} links to passages in ${num(a[8])} other works.</p><h3>Most linked with</h3><ul class="rows">${all.slice(0,7).map(x=>row(x[0],num(x[1]))).join('')}</ul><h3>Find a route from here</h3><label for="to" class="m">To another work</label><input type="text" id="to" autocomplete="off" placeholder="Tanya"><ul class="sg" id="sg2"></ul><div class="row" style="margin-top:12px"><a href="https://www.sefaria.org/${encodeURIComponent(a[0].replace(/ /g,'_'))}" target="_blank" rel="noopener">Read it on Sefaria</a><button id="clr">Show the whole map</button></div>`;
+   $('clr').onclick=()=>pick(-1);$('to').oninput=e=>sugg(e.target.value,$('sg2'),j=>route(i,j))}
+  paintData();go()};
+ const route=(a,b)=>{/* shortest route: strong links between two works count as short steps; dictionaries can't be a stop in between */
+  const dist=new Float64Array(n).fill(1/0),from=new Int32Array(n).fill(-1),done=new Uint8Array(n),R=D.corp.indexOf('Reference'),heap=[[0,a]];dist[a]=0;
+  while(heap.length){let m=0;for(let k=1;k<heap.length;k++)if(heap[k][0]<heap[m][0])m=k;const[d,i]=heap[m];heap[m]=heap[heap.length-1];heap.pop();if(done[i])continue;done[i]=1;if(i===b)break;if(i!==a&&N[i][2]===R)continue;
+   for(const k of adj[i]){const e=E[k],j=e[0]===i?e[1]:e[0],c=d+1+Math.max(0,-Math.log10(e[2]/Math.sqrt(N[i][7]*N[j][7])));if(c<dist[j]){dist[j]=c;from[j]=i;heap.push([c,j])}}}
+  if(from[b]<0){$('info').insertAdjacentHTML('beforeend','<p>No route between these two in this data.</p>');return}
+  const P=[b];while(P[0]!==a)P.unshift(from[P[0]]);see();S.path=P;S.sel=-1;S.near=null;
+  $('info').innerHTML=`<h2>From ${esc(N[a][0])} to ${esc(N[b][0])}</h2><p class="m">The closest route through the links. The number is how many links join each work to the one above it.</p><ul class="rows">${P.map((i,k)=>row(i,k?num(E[adj[i].find(e=>E[e][0]===P[k-1]||E[e][1]===P[k-1])][2]):when(N[i]))).join('')}</ul><button id="clr">Show the whole map</button>`;$('clr').onclick=()=>pick(-1);paintData();go()};
+ const by=t=>N.findIndex(a=>a[0]===t),RT=[['Genesis','Tanya'],['Isaiah','Mishnah Berurah'],['Mishnah Berakhot','Likutei Moharan']].map(p=>p.map(by)).filter(p=>p[0]>=0&&p[1]>=0);
+ const home=()=>{const big=N.map((a,i)=>i).filter(i=>N[i][2]!==D.corp.indexOf('Reference')).sort((x,y)=>N[y][8]-N[x][8]).slice(0,7);
+  $('info').innerHTML=`<h3>Linked with the most other works</h3><ul class="rows">${big.map(i=>row(i,num(N[i][8]))).join('')}</ul><h3>Routes between works</h3><ul class="rows">${RT.map((p,k)=>`<li><button data-r="${k}">${dot(p[0])}<span>${esc(N[p[0]][0])} to ${esc(N[p[1]][0])}</span></button></li>`).join('')}</ul>`};
+ const fold=s=>s.toLowerCase().replace(/[’'"״׳\u0591-\u05c7]/g,''),FN=N.map(a=>[fold(a[0]),fold(a[1])]);
+ const sugg=(v,ul,f)=>{const q=fold(v.trim());if(q.length<2){ul.innerHTML='';return}const h=[];FN.forEach((x,i)=>{const s=x[0]===q||x[1]===q?0:x[0].startsWith(q)||x[1].startsWith(q)?1:x[0].includes(q)||x[1].includes(q)?2:9;if(s<9)h.push([s,-N[i][7],i])});h.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);ul.innerHTML=h.slice(0,7).map(x=>row(x[2],'')).join('')||'<li class="m">No work by that name.</li>';ul.onclick=e=>{const b=e.target.closest('[data-i]');if(b){e.stopPropagation();f(+b.dataset.i)}}};
+ $('q').oninput=e=>sugg(e.target.value,$('sg'),pick);$('q').onkeydown=e=>{if(e.key==='Enter'){const b=$('sg').querySelector('[data-i]');if(b)b.click()}};
+ $('info').addEventListener('click',e=>{const b=e.target.closest('[data-i]'),r=e.target.closest('[data-r]');if(b)pick(+b.dataset.i);else if(r)route(...RT[r.dataset.r])});
+ const cnt=D.corp.map((_,c)=>N.filter(a=>a[2]===c).length);
+ $('key').innerHTML=D.corp.map((c,i)=>`<button aria-pressed="true" data-c="${i}"><span class="dot" style="background:${COL[c]}"></span>${esc(c)} ${num(cnt[i])}</button>`).join('');
+ $('key').onclick=e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=+b.dataset.c,on=S.off.has(c);on?S.off.delete(c):S.off.add(c);b.setAttribute('aria-pressed',on);paintData();go()};
+ let tm=0;const setY=y=>{S.year=y;S.fit=y>=2030||S.mode===1||S.mode===3?1:Math.min(2.4,1+Math.max(0,(1900-y)/1000)**1.3*.8);$('yr').value=y;const k=N.filter((_,i)=>vis(i)).length;$('yl').textContent=y>=2030?(S.mainOnly?`All centuries: ${num(k)} works`:'All centuries'):`Up to ${ylab(y)}: ${num(k)} works`;$('yr').setAttribute('aria-valuetext',$('yl').textContent);paintData();go()};
+ $('yr').oninput=e=>{clearInterval(tm);tm=0;$('grow').textContent='Play the centuries';setY(+e.target.value)};
+ $('grow').onclick=()=>{if(tm){clearInterval(tm);tm=0;$('grow').textContent='Play the centuries';return}if(S.year>=2030)setY(-1000);$('grow').textContent='Stop';tm=setInterval(()=>{const y=S.year+20;setY(Math.min(2030,y));if(y>=2030){clearInterval(tm);tm=0;$('grow').textContent='Play the centuries'}},90)};
+ const NOTE=['The oldest works are at the center and the newest at the edge. Linked works pull toward each other.','Each text sits with its commentaries around it, the oldest closest in. The families are grouped by kind of work.','Seen from above, like the rings of a tree. Each ring is a year, with the oldest works in the middle, and each slice is a kind of work. Gray works have no date and sit outside.','The oldest books are the roots, the Mishnah, Talmud and early midrash are the trunk, and everything after 700 is the crown. Each branch holds one text’s commentaries, and works further out along it are newer. Works with no date lie on the ground.'];
+ const mode=m=>{S.mode=m;document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m===m));$('hown').textContent=NOTE[m];const k0=K;fitK();S.zoom=1;S.fit=1;setY(S.year);const p1=[.55,.62,1.5,-.1][m];mo={t:performance.now(),ms:calm?1:1500,a:pos.slice(),b:A[m],p0:S.pitch,p1,k0,k1:K};K=k0;if(m===2){S.yaw=Math.atan2(Math.sin(S.yaw),Math.cos(S.yaw))}go()};
+ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>mode(+b.dataset.m));$('hown').textContent=NOTE[3];$('mainw').onclick=()=>{S.mainOnly=!S.mainOnly;$('mainw').setAttribute('aria-pressed',S.mainOnly);setY(S.year)};
+ const zoom=z=>{S.zoom=Math.max(.7,Math.min(9,z));go()};$('zi').onclick=()=>zoom(S.zoom*1.35);$('zo').onclick=()=>zoom(S.zoom/1.35);
+ const lab=()=>$('sp').textContent=S.spin?'Pause':'Spin';$('sp').onclick=()=>{S.spin=!S.spin;lab();go()};lab();
+ const at=e=>{const r=sky.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]},hit=(x,y,pad)=>{const F=S.path?new Set(S.path):S.near;let b=-1,bd=pad;for(let i=0;i<n;i++){if(!vis(i)||F&&!F.has(i))continue;const d=Math.hypot(Q[i*2]-x,Q[i*2+1]-y)-Math.min(6,base[i]*.4);if(d<bd){bd=d;b=i}}return b};
+ const tip=(i,x,y)=>{const t=$('tip');if(i<0){t.hidden=true;return}t.innerHTML=`<b>${esc(N[i][0])}</b><br>${esc(D.corp[N[i][2]])}, ${when(N[i])}`;t.hidden=false;t.style.left=Math.max(4,Math.min(W-t.offsetWidth-4,x+14))+'px';t.style.top=Math.max(4,Math.min(H-t.offsetHeight-4,y+14))+'px'};
+ const F=new Map();let pz=null;const span=()=>{const[a,b]=[...F.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])||1};
+ sky.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoom(S.zoom*Math.exp(-e.deltaY*.01))},{passive:false});
+ sky.addEventListener('pointerdown',e=>{if(e.target.closest('button')||e.button)return;const[x,y]=at(e);if(e.pointerType==='touch'){F.set(e.pointerId,[x,y]);if(F.size===2){drag=null;pz={d:span(),z:S.zoom};return}}drag={x,y,x0:x,y0:y};vy=0});
+ sky.addEventListener('pointermove',e=>{const[x,y]=at(e);if(F.has(e.pointerId)){F.set(e.pointerId,[x,y]);if(pz&&F.size===2){zoom(pz.z*span()/pz.d);return}}if(drag){if(!drag.m&&Math.hypot(x-drag.x0,y-drag.y0)<6)return;if(!drag.m){drag.m=1;S.hov=-1;tip(-1);sky.classList.add('drag');try{sky.setPointerCapture(e.pointerId)}catch(_){}}vy=(x-drag.x)*.005/Math.sqrt(S.zoom);S.yaw+=vy;if(e.pointerType==='mouse')S.pitch=Math.max(-1.5,Math.min(1.5,S.pitch+(y-drag.y)*.004));drag.x=x;drag.y=y;go();return}if(e.pointerType!=='mouse')return;const h=e.target.closest('button')?-1:hit(x,y,9);sky.classList.toggle('pick',h>=0);if(h!==S.hov){S.hov=h;go()}tip(h,x,y)});
+ sky.addEventListener('pointerup',e=>{F.delete(e.pointerId);pz=null;const d=drag;drag=null;sky.classList.remove('drag');if(!d||d.m){go();return}const[x,y]=at(e),h=hit(x,y,e.pointerType==='mouse'?9:18);if(h>=0){S.hov=-1;tip(-1);pick(h)}else if(S.sel>=0||S.path)pick(-1)});
+ sky.addEventListener('pointercancel',e=>{F.delete(e.pointerId);pz=null;drag=null;sky.classList.remove('drag')});sky.addEventListener('pointerleave',()=>{if(!drag){S.hov=-1;tip(-1);go()}});
+ sky.addEventListener('keydown',e=>{if(e.target!==sky)return;const m={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(m){e.preventDefault();S.spin=false;lab();S.yaw+=m[0];S.pitch=Math.max(-1.5,Math.min(1.5,S.pitch+m[1]));go()}else if(e.key==='+'||e.key==='=')zoom(S.zoom*1.35);else if(e.key==='-')zoom(S.zoom/1.35)});
+ const fromHash=()=>{const m=/^#work=(.+)/.exec(location.hash);if(!m)return false;let t='';try{t=decodeURIComponent(m[1])}catch(e){}const i=by(t);if(i>=0){pick(i,1);return true}home();$('info').insertAdjacentHTML('afterbegin',`<p>${esc(t)} isn’t on the map. It has no links to other works in this data.</p>`);return true};
+ if(!fromHash()){home();paintData()}addEventListener('hashchange',fromHash);const szo=new ResizeObserver(size);szo.observe(sky);window.__map={mode,S,N,Q,pick,route,by,draw,setY};
+};
+start().catch(e=>{$('lead').textContent='The map couldn’t be loaded. Reload the page to try again.';console.error(e)});
+}
+</script>
+<script>/* anonymous visit counts, as on the main page: no cookies, off for visitors who opted out there */
+(()=>{if(location.hostname!=='marehmakom.org')return;try{if(localStorage.getItem('umami.disabled')==='1')return}catch(e){}const s=document.createElement('script');s.defer=true;s.src='https://cloud.umami.is/script.js';Object.assign(s.dataset,{websiteId:'e3309b73-1b75-4065-a1d1-46c5024966a0',domains:'marehmakom.org',excludeHash:'true',excludeSearch:'true',doNotTrack:'true'});document.head.append(s)})();</script></body></html>
