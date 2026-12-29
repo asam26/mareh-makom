@@ -309,7 +309,7 @@ body.tracing main>.results{display:none}
  <div class="wrap">
   <div class="top">
    <a class="logo" href="#about" data-about=""><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e3b44c" fill-rule="evenodd" d="M18.32 98.00Q18.32 86.10 19.05 77.58Q19.77 69.06 21.46 62.54Q23.15 56.03 26.04 50.08L30.70 40.43Q31.51 38.98 31.11 37.94Q30.70 36.89 29.10 36.73L21.06 35.45Q17.36 34.80 15.11 32.07Q12.85 29.34 12.85 23.23Q12.85 18.56 13.98 14.22Q15.11 9.88 16.47 6.58Q17.84 3.29 18.48 2.00L21.54 2.00L21.54 4.25Q21.54 6.82 22.66 7.95Q23.79 9.08 25.56 9.40L34.08 10.52Q37.62 11.01 39.39 13.10Q41.16 15.19 41.80 18.16Q42.44 21.14 42.44 24.35Q42.44 26.60 42.20 28.61Q41.96 30.62 41.64 32.07L41.80 32.39Q45.02 30.78 47.99 27.57Q50.96 24.35 53.22 19.53Q55.47 14.70 56.59 8.43L58.04 8.43Q59.49 8.43 62.38 9.48Q65.28 10.52 68.41 12.37Q71.55 14.22 73.96 16.47Q78.94 20.81 81.76 27.17Q84.57 33.52 85.86 40.67Q87.15 47.83 87.15 54.58Q87.15 61.02 86.34 69.06Q85.54 77.10 84.41 84.81Q83.29 92.53 82.48 98.00ZM38.65 91.25Q38.65 84.82 39.04 80.22Q39.43 75.62 40.34 72.10Q41.25 68.58 42.81 65.37L45.33 60.16Q45.77 59.38 45.55 58.81Q45.33 58.25 44.46 58.16L40.12 57.47Q38.12 57.12 36.91 55.64Q35.69 54.17 35.69 50.87Q35.69 48.35 36.30 46.01Q36.91 43.66 37.65 41.88Q38.39 40.10 38.73 39.41L40.38 39.41L40.38 40.62Q40.38 42.01 40.99 42.62Q41.60 43.23 42.55 43.40L47.16 44.01Q49.07 44.27 50.02 45.40Q50.98 46.53 51.32 48.13Q51.67 49.74 51.67 51.48Q51.67 52.69 51.54 53.78Q51.41 54.86 51.24 55.64L51.32 55.82Q53.06 54.95 54.67 53.21Q56.27 51.48 57.49 48.87Q58.70 46.27 59.31 42.88L60.09 42.88Q60.88 42.88 62.44 43.44Q64.00 44.01 65.69 45.01Q67.39 46.01 68.69 47.22Q71.38 49.57 72.90 53.00Q74.42 56.43 75.12 60.29Q75.81 64.15 75.81 67.80Q75.81 71.27 75.38 75.62Q74.94 79.96 74.33 84.13Q73.73 88.29 73.29 91.25L49.59 91.25L52.10 77.27L71.82 77.27Q71.99 75.70 72.12 74.23Q72.25 72.75 72.25 71.62Q72.25 67.63 71.03 64.50Q69.82 61.38 67.26 59.55Q64.70 57.73 60.61 57.73Q57.23 57.73 54.84 58.81Q52.45 59.90 51.02 61.25Q49.59 62.59 48.81 63.55Q46.37 66.41 44.94 70.45Q43.51 74.49 42.94 79.65Q42.38 84.82 42.38 91.25Z"/></svg><span class="vh">About </span><span class="lname"><span>Mareh Makom<span class="beta">Beta</span></span><span dir="rtl">מראה מקום</span></span></a>
-   <div class="topmid"><button class="btn" id="projBtn" type="button">My searches</button><a class="btn" id="supBtn" href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="header">Support this project</a></div>
+   <div class="topmid"><button class="btn" id="projBtn" type="button">My searches</button><a class="btn" id="supBtn" href="#about" data-about="">About &amp; support</a></div>
   </div>
   <section id="homeMap" aria-labelledby="hmH">
    <div id="hmBox"></div>
@@ -377,8 +377,8 @@ body.tracing main>.results{display:none}
      <li>Write AND, OR, NOT and NEAR in capitals, with a single word on each side. Use one kind in a search. AND and NEAR take up to four words, OR up to three, and NOT leaves out one word. A phrase in quotes works on its own.</li>
      <li><b>OR and NOT counts are exact.</b> Sefaria counts each word, and Mareh Makom combines them: OR adds the words and takes away the passages that have both, and NOT takes the passages with both away from the first word.</li>
      <li>A <b>passage</b> is one Sefaria segment: a verse, a mishnah, a single comment or a few lines of Talmud. “The same passage” means that segment.</li>
-     <li>Every word follows the Word forms setting. With prefixes and variants on, חסד also finds בחסד and החסד, so counts run much higher: <bdi dir="rtl">חסד AND אמת</bdi> gives about 12,600 results that way and 2,471 exact.</li>
-     <li><b>Results</b> count each edition of a passage separately; the list below merges them into one passage.</li>
+     <li>Every word follows the Word forms setting. With prefixes and variants on, חסד also finds בחסד and החסד, so counts run much higher: <bdi dir="rtl">חסד AND אמת</bdi> gives about 12,000 results that way and 2,300 exact.</li>
+     <li>Each passage counts once, however many editions of it Sefaria has. The <b>Count</b> switch under the total counts every edition instead.</li>
      <li>Searches with AND or NEAR also list the books that use every word, even when the words never meet in one passage.</li>
     </ul>
    </div>
@@ -960,12 +960,13 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     </div>
    </div>
   </div>
-  <div class="over"><div class="ovl"><div id="count"></div><a href="#numbers" data-about="numbers" class="howlink" id="howLink" hidden>How these numbers work</a><div class="subseg" id="cntSeg" hidden><span>Count</span><span class="seg2 sm" role="group" aria-label="How to count results"><button type="button" data-cnt="once">Each passage once</button><button type="button" data-cnt="all">Every edition</button></span><span id="cntNote"></span></div><div class="muted small" id="countNote"></div></div><div class="cmpline" id="cmpTot" hidden></div></div>
+  <div class="over"><div class="ovl"><div id="count"></div><button type="button" class="howlink" id="howLink" aria-expanded="false" aria-controls="howBox" hidden>How these numbers work</button><div class="subseg" id="cntSeg" hidden><span>Count</span><span class="seg2 sm" role="group" aria-label="How to count results"><button type="button" data-cnt="once">Each passage once</button><button type="button" data-cnt="all">Every edition</button></span><span id="cntNote"></span></div><div class="muted small" id="countNote"></div></div><div class="cmpline" id="cmpTot" hidden></div></div>
+  <div id="howBox" hidden></div>
   <div id="errBox" class="errbox" role="alert" hidden></div>
   <section class="chart shut" id="fmCard" aria-labelledby="fmH" hidden><div class="cardh"><h3 id="fmH">Every form in Tanakh</h3><button type="button" class="btn sm" id="fmOpen" aria-expanded="false" aria-controls="fmBody">Find every form</button></div><p class="muted small" id="fmSum" aria-live="polite"></p>
-   <div id="fmBody" hidden><div id="fmTot"></div><ul id="fmWs"></ul><p class="cnote" id="fmFoot">Small numbers show how often each form is written. Word data adapted from the <a href="https://github.com/openscriptures/morphhb" target="_blank" rel="noopener">Open Scriptures Hebrew Bible</a> and <a href="https://github.com/Clear-Bible/macula-hebrew" target="_blank" rel="noopener">MACULA Hebrew</a>, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p></div></section>
+   <div id="fmBody" hidden><div id="fmTot"></div><ul id="fmWs"></ul><p class="cnote" id="fmFoot">Tanakh counts here are verses that have the word in any form, each counted once, and look-alikes drop out. All other books still use Sefaria’s matches. Small numbers show how often each form is written. The verses are from the Westminster Leningrad Codex. Word data adapted from the <a href="https://github.com/openscriptures/morphhb" target="_blank" rel="noopener">Open Scriptures Hebrew Bible</a> and <a href="https://github.com/Clear-Bible/macula-hebrew" target="_blank" rel="noopener">MACULA Hebrew</a>, under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p></div></section>
   <section class="chart shut" id="oriCard" aria-labelledby="oriH" hidden><div class="cardh"><h3 id="oriH">In the Hebrew and Aramaic</h3><button type="button" class="btn sm" id="oriOpen" aria-expanded="false" aria-controls="oriBody">Search these too</button></div><p class="muted small" id="oriSum"></p>
-   <div id="oriBody" hidden><div id="oriTot" aria-live="polite"></div><ul id="oriWs" aria-label="Words to count"></ul><p class="cnote" style="margin:12px 0 0">Found by software that compared Sefaria’s translations with their originals, so a word can be wrong or missing. A passage found only in the original may have no translation, or be translated with a different word. Each word is searched in its most common spellings.</p></div></section>
+   <div id="oriBody" hidden><div id="oriTot" aria-live="polite"></div><ul id="oriWs" aria-label="Words to count"></ul><p class="cnote" style="margin:12px 0 0">Found by software that compared Sefaria’s translations with their originals, so a word can be wrong or missing. A passage found only in the original may have no translation, or be translated with a different word. Each word is searched in its most common spellings.</p><p class="cnote" style="margin:8px 0 0">One Hebrew word often has several meanings: <bdi lang="he">רוח</bdi> is both spirit and wind. Untick any that don’t belong.</p></div></section>
   <section class="chart" id="jeCard" aria-labelledby="jeH" hidden><div class="cardh"><h3 id="jeH">Background, as written in 1901–1906</h3><button type="button" class="btn sm" id="jeOpen" aria-expanded="false" aria-controls="jeMore">Read more</button></div><p id="jeText"></p><div id="jeMore" hidden></div></section>
   <div id="narrowBox" hidden>
    <div class="nhead"><b id="nT">Narrow these results</b><span class="muted small" id="nH"></span></div>
@@ -1165,23 +1166,20 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 #fbPop h3{margin:0 34px 4px 0;font-size:18px}
 #fbPop .fbx{position:absolute;top:10px;right:10px;width:34px;height:34px;border:0;border-radius:999px;background:var(--soft);color:inherit;font-size:18px;line-height:1;cursor:pointer}
 @media(max-width:560px){#fbPop{left:0;right:0;bottom:0;width:100%;max-height:85vh;border-radius:16px 16px 0 0}}
-#supDlg{max-width:min(560px,94vw);width:100%;max-height:90vh;overflow:auto}
-#supDlg p{margin:0 0 10px;line-height:1.55}
-#supDlg h3{font-size:17px;margin:22px 0 8px;color:var(--ui)}
 .share{display:flex;flex-wrap:wrap;gap:6px}
 .share button,.share a{display:inline-flex;align-items:center;min-height:38px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
 .share [hidden]{display:none}
 .share button:hover,.share a:hover{border-color:var(--acc)}
-#supGo{text-decoration:none}
 #aboutDlg{max-width:min(680px,94vw);width:100%;max-height:90vh;overflow:auto}
 #aboutDlg h2{margin-bottom:4px}
-#aboutDlg h2.sec{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
 #aboutDlg h3{font-size:17px;margin:20px 0 6px;color:var(--ui)}
 #aboutDlg p{margin:0 0 8px;line-height:1.55}
 #aboutDlg a{color:inherit}
-#aboutDlg .eq{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:10px 14px;border-radius:10px;background:var(--soft);margin:6px 0 10px;font-size:15px}
-#aboutDlg .eq b{font-weight:600}
-#aboutDlg blockquote{margin:6px 0 10px;padding:10px 14px;border-left:3px solid var(--acc);background:var(--soft);border-radius:0 10px 10px 0;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+#aboutDlg h2,#aboutDlg h3{outline:none}#aboutDlg .lead{font-size:17px}#aboutDlg .fbx{position:sticky;top:0;float:right;margin:-8px -8px 0 8px;width:44px;height:44px;border:0;background:var(--soft);color:inherit;font-size:20px;line-height:1;cursor:pointer;border-radius:999px;z-index:1}
+#aboutDlg .can{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}#aboutDlg .can dt{font-weight:600}#aboutDlg .can dd{margin:2px 0 0;font-size:15px;line-height:1.5}@media(max-width:560px){#aboutDlg .can{grid-template-columns:minmax(0,1fr)}}
+#aboutDlg .sup{margin-top:24px;padding:16px 18px;border-radius:12px;background:var(--soft)}#aboutDlg .sup .fine{margin:10px 0 0}#aboutDlg .sup a.btn{display:inline-flex;align-items:center;text-decoration:none}#aboutDlg .sup .btn,#aboutDlg .sup .share>*{background:var(--card)}#aboutDlg #fbAbout{margin-top:12px}#aboutDlg #fbAbout textarea,#aboutDlg #fbAbout .fbe,#aboutDlg #fbAbout .opt button:not([aria-pressed=true]){background:var(--card)}#aboutDlg #fbAbout .btn.pri{background:var(--acc)}
+#howBox{margin:0 0 16px;padding:12px 16px;border-radius:12px;background:var(--soft);max-width:78ch}#howBox dl{margin:0;display:grid;gap:10px}#howBox dt{font-weight:600;font-size:15px}#howBox dd{margin:1px 0 0;font-size:15px;line-height:1.5}#howBox .linkbtn{color:var(--ui)}
+#tlUns a,#srcPriv a{color:var(--ui)}#srcPriv{margin:14px 0}#srcPriv p{font-size:14px}
 #aboutDlg .he{font-family:var(--he);font-size:1.1em}
 /* compared with other words */
 .cmpline{margin:6px 0 2px;max-width:30rem}@media(min-width:701px){.over .cmpline{flex:0 0 min(25rem,46%);text-align:right}}.cmpline b{font-weight:600;font-size:15px}.cmptrk{position:relative;height:8px;border-radius:4px;background:var(--typ);margin:5px 0 3px}.cmptrk i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--ui)}.cmpax{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--mute)}
@@ -1191,7 +1189,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 .cmpr{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) minmax(0,15em);gap:10px;align-items:center;width:100%;min-height:30px;border:0;background:none;padding:0;font:inherit;font-size:14px;color:inherit;text-align:start;cursor:pointer}.cmpr:hover span{text-decoration:underline}.cmpr .cb{position:relative;height:14px}.cmpr .cb u{position:absolute;top:0;bottom:0;background:var(--typ);border-radius:3px}.cmpr .cb i{position:absolute;left:0;top:4px;bottom:4px;background:var(--ui);border-radius:0 3px 3px 0}.cmpr em{font-style:normal;font-size:13px;color:var(--mute)}.cmpr.odd em{color:var(--ink);font-weight:600}.cmpr.odd .cb i{background:var(--act)}
 .cmpkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--mute);margin:6px 0 0}.cmpkey i{display:inline-block;width:13px;height:9px;border-radius:2px;margin-inline-end:5px}
 @media(max-width:599px){#tmBox .seg2.sm button{padding:3px 7px}.cmpr{grid-template-columns:minmax(0,1fr) auto;gap:1px 10px;padding:4px 0}.cmpr .cb{grid-column:1/-1;order:3}.cmpr em{text-align:end}}
-.howlink{display:inline-block;font-size:14px;color:var(--ui);text-decoration:underline}
+.howlink{border:0;background:none;padding:0;min-height:28px;cursor:pointer;display:inline-block;font-size:14px;color:var(--ui);text-decoration:underline}
 </style>
 <script>/* Safari before 17.5 doesn't know light-dark(): there, rewrite each style block with the light or dark side of every pair */
 (function(){try{if(CSS.supports('color','light-dark(#000,#fff)'))return}catch(e){return}
@@ -1200,7 +1198,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
  window.ldApply=f=>{const dk=f?f==='dark':mq.matches;els.forEach((x,i)=>{x.textContent=src[i].replace(re,(m,a,b)=>(dk?b:a).trim())})};
  ldApply();try{mq.addEventListener('change',()=>ldApply())}catch(e){mq.addListener(()=>ldApply())}})();</script>
 <div id="slowNote" role="status" hidden>Sefaria is answering slowly right now. Still working on it…</div>
-<footer><div class="wrap"><a href="#about" data-about="" style="color:inherit;font-weight:600">About</a> · <button type="button" class="linkbtn" data-src="footer" style="font-weight:600">Data sources</button> · <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="footer" style="color:inherit;font-weight:600">Support this project</a> · Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
+<footer><div class="wrap"><a href="#about" data-about="" style="color:inherit;font-weight:600">About</a> · <button type="button" class="linkbtn" data-src="footer" style="font-weight:600">Data sources</button> · <a href="#support" data-about="support" style="color:inherit;font-weight:600">Support this project</a> · Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
 
 <dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
  <form method="dialog">
@@ -1218,81 +1216,58 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
  </form>
 </dialog>
 
-<dialog id="supDlg" aria-labelledby="supH">
- <div>
-  <h2 id="supH">Support this project</h2>
-  <p>Mareh Makom is free and open source. You can help by telling us what you think, sharing it with others, or contributing toward the cost of running and building it.</p>
-  <h3>Tell us what you think</h3>
-  <div id="fbSup"></div>
-  <h3>Share Mareh Makom</h3>
-  <div class="share" id="shareRow"><button type="button" data-share="native" hidden>Share…</button><button type="button" data-share="copy">Copy link</button><a data-share="email" href="mailto:?subject=Mareh%20Makom&amp;body=Explore%20a%20word%20or%20phrase%20across%20Jewish%20textual%20history%3A%20https%3A%2F%2Fmarehmakom.org%2F">Email</a><a data-share="whatsapp" href="https://wa.me/?text=Explore%20a%20word%20or%20phrase%20across%20Jewish%20textual%20history%3A%20https%3A%2F%2Fmarehmakom.org%2F" target="_blank" rel="noopener">WhatsApp</a></div>
-  <h3>Contribute</h3>
-  <p>Financial contributions are greatly appreciated. All money is used directly to support the technology needed to maintain and build this site.</p>
-  <p class="muted small">Payments are handled securely by Stripe. Contributions go to Seven Species LLC, which runs the site, and aren’t tax-deductible.</p>
-  <div class="drow"><button class="btn" type="button" id="supNo">Close</button><a class="btn pri" id="supGo" href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener">Contribute through Stripe</a></div>
- </div>
-</dialog>
 <dialog id="srcDlg" aria-labelledby="srcH">
  <div>
   <h2 id="srcH" tabindex="-1" autofocus style="outline:none">Data sources</h2>
   <p>Every search runs on Sefaria, and the charts count Sefaria’s results alone. For single words, the Passages page also lists matches from the Dead Sea Scrolls and the Cairo Geniza, each labeled with its source and counted separately. The other sources add to Patterns. Switch one off and what it adds disappears, and your searches are no longer sent there.</p>
   <ul class="srcs" id="srcList"></ul>
+  <details class="cmore" id="srcPriv"><summary>What is sent where</summary>
+   <p>Searches, and words you tap for their meaning, go straight from your browser to Sefaria.</p>
+   <p>When you scroll to “People are asking about this”, the search word also goes to Stack Exchange, which runs Mi Yodeya, to find questions about it.</p>
+   <p>Titles of Geniza manuscripts read by computer come from the National Library of Israel, which is sent only the manuscripts’ numbers. The calendar of synagogue readings is saved on this site, so Hebcal isn’t sent your search.</p>
+   <p>Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched.</p>
+  </details>
   <p class="muted small" style="border-top:1px solid var(--line);padding-top:12px">If you ask for every form of a word in Tanakh, those counts come from word data kept on this site instead of Sefaria. Your choices are remembered in this browser. Map outlines come from Natural Earth. Mareh Makom is an independent project, not run by any of these organizations.</p>
   <div class="drow"><button class="btn" type="button" id="srcAll" hidden></button><button class="btn pri" type="button" id="srcClose">Done</button></div>
  </div>
 </dialog>
 <dialog id="aboutDlg" aria-labelledby="aboutH">
  <div>
-  <h2 id="aboutH">About Mareh Makom</h2>
-  <p>Mareh Makom is a free, open-source tool for exploring a word or phrase across Jewish textual history. It counts, charts and maps every result in Sefaria’s library, lets you narrow them by corpus, book or century, and lets you tag, annotate and export what you need.</p>
-  <h3>Built on Sefaria</h3>
-  <p>Powered by Sefaria and <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" target="_blank" rel="noopener">listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" target="_blank" rel="noopener">Sefaria API</a>, and each passage keeps the license of its version. <button type="button" class="linkbtn" data-src="about">See all data sources</button>.</p>
-  <h3>Free and open source</h3>
-  <p>No account and no fee. The code is public on <a href="https://github.com/asam26/mareh-makom" target="_blank" rel="noopener">GitHub</a> under the MIT License, so anyone can check how it works or build on it.</p>
-  <h3 id="support" tabindex="-1">Support this project</h3>
-  <p>You can support Mareh Makom by <a href="#feedback" data-about="feedback">telling us what you think</a>, sharing it with others, or contributing financially. Contributions are greatly appreciated, and all money is used directly to support the technology needed to maintain and build this site. <a href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener" data-support="about">Share or contribute</a>.</p>
-  <h3>Word meanings</h3>
-  <p>Open a passage and tap any Hebrew or Aramaic word to see what it means. The entries come from the dictionaries on Sefaria: Jastrow, Brown-Driver-Briggs, a short dictionary based on Strong’s, Klein and Ben-Yehuda. They are looked up by spelling, not by context, so one word can bring up several. When a form has no entry, the closest match is shown and marked as such.</p>
-  <h3>Your privacy</h3>
-  <p>Searches, and words you tap for their meaning, go straight from your browser to Sefaria. When you scroll to “People are asking about this”, the search word also goes to Stack Exchange, which runs Mi Yodeya, to find questions about it. The calendar of synagogue readings is Hebcal’s, saved on this site, so Hebcal isn’t sent your search. Titles of Geniza manuscripts read by computer come from the National Library of Israel, which is sent only the manuscripts’ numbers. You can switch either off under Data sources. Saved searches, tags and notes stay in your browser and are never uploaded. Visits are counted anonymously with <a href="https://umami.is" target="_blank" rel="noopener">Umami</a>, with no cookies and nothing that identifies you.</p>
-  <h2 class="sec" id="numbers" tabindex="-1">What the numbers mean</h2>
-  <p class="muted small">How the site counts, samples and dates what it finds, so you can rely on the results and cite them.</p>
-  <h3>What one result is</h3>
-  <p>A result is one passage: a verse, a mishnah, a single comment or a few lines of Talmud. For single words, the list of passages can also have lines from the Dead Sea Scrolls and documents from the Cairo Geniza. The buttons above the list count each source separately, and the charts count Sefaria only. It counts once, however many editions of it Sefaria has, and so do the corpus, book, century and era charts. Sefaria’s own totals count every edition, which makes texts with many editions, such as Tanakh and Talmud, look bigger. The <b>Count</b> switch under the total shows those instead. For a few very common words, marked “about”, the count is an estimate based on how many editions each book usually has.</p>
-  <h3>The counts are exact</h3>
-  <p>Every count comes from Sefaria’s own search, not an estimate. Sefaria hands over at most 10,000 results per search, so for bigger searches Mareh Makom adds up Sefaria’s count for each book to get the full total, and <b>Collect every result</b> gathers them corpus by corpus.</p>
-  <h3>OR and NOT</h3>
-  <p>Sefaria can’t search with OR or NOT, so the site asks for each word and for the passages that have both, then does the arithmetic:</p>
-  <div class="eq"><b>OR</b><span><bdi class="he" lang="he">חסד</bdi> + <bdi class="he" lang="he">רחמים</bdi> − passages with both</span><b>NOT</b><span><bdi class="he" lang="he">חסד</bdi> − passages with both</span></div>
-  <p>The line under the count always shows the numbers it used.</p>
-  <h3>Word forms change the counts</h3>
-  <p>With “prefixes and variants” on, <bdi class="he" lang="he">חסד</bdi> also finds <bdi class="he" lang="he">בחסד</bdi> and <bdi class="he" lang="he">החסד</bdi>. <bdi class="he" lang="he">חסד AND אמת</bdi> gives about 12,600 results that way and 2,471 with exact words. The method note records which setting you used.</p>
-  <h3>Every form in Tanakh</h3>
-  <p>Sefaria matches spellings, so <bdi class="he" lang="he">חסד</bdi> misses verses with <bdi class="he" lang="he">חסדו</bdi> or <bdi class="he" lang="he">חסדך</bdi>. For a single Hebrew word, <b>Find every form</b> uses the Open Scriptures Hebrew Bible and MACULA Hebrew instead, where each word of Tanakh is matched to its dictionary word. Then the Tanakh counts are verses that have the word in any form, each counted once, and look-alikes drop out. All other books still use Sefaria’s matches. The verses shown are from the Westminster Leningrad Codex.</p>
-  <p>For a few hundred common words, a <b>Background</b> card under the count shows how The Jewish Encyclopedia (New York, 1901–1906) begins its article. Software read the scanned pages, and Claude, an AI model, corrected these openings by comparing several scans. It is more than a century old, so check anything you rely on against newer work.</p>
-  <h3>Trace a passage</h3>
-  <p>Paste a quotation and the site sends Sefaria several short searches of its words, then compares every passage they find with yours, word by word. Vowels, prefixes and fuller or shorter spellings don’t count as differences. <b>Same wording</b> has every word, <b>Small changes</b> has most of them, and <b>Part of it</b> shares a phrase. Rarer words count for more. It can miss a loose paraphrase, and a shared phrase doesn’t prove that one text quotes the other.</p>
-  <h3>Which charts use a sample</h3>
-  <p>The count, the corpus and book charts and the century timeline always cover every result. Cards that read the passages themselves (common phrases, nearby words, word forms, the chapter strip and groups of similar passages) read a random sample of up to 900 passages, unless you choose <b>Run on all results</b>. Each card says which it used.</p>
-  <h3>In the Hebrew and Aramaic</h3>
-  <p>An English search reads translations, and only about a tenth of the library’s Hebrew and Aramaic has one. For about 5,600 English words, <b>In the Hebrew and Aramaic</b>, under the count, offers the original words behind them. One tap adds them, and then the count, the list of passages and the charts in Patterns all cover both. Each passage counts once, even when it is found both ways. Software picked the words by comparing openly licensed translations with their originals, so untick any that don’t belong. One Hebrew word often has several meanings: <bdi class="he" lang="he">רוח</bdi> is both spirit and wind. Until you add them, everything counts the English alone. Common phrases, Words nearby and Groups of similar passages always read the English translations only, and views per 100,000 words are off while the originals are in, because a translation and its original differ in length.</p>
-  <h3>Compared with other words</h3>
-  <p>For Hebrew and English, some cards say how a word compares with others. <b>More common than</b> uses words picked at random from those in at least 20 passages, each searched the same way as yours. The <b>corpus, century and connections</b> comparisons use words about as common as yours, because common words spread out and connect more just by turning up more. The other words are counted the same way as yours, with either setting of the Count switch. These comparisons are left out when a search is narrowed or combines words, since they wouldn’t be fair.</p>
-  <p><b>Words nearby</b> and <b>themes</b> can be ranked by their usual rate in the whole library: 20× means a word or topic turns up 20 times more often here than usual.</p>
-  <h3>How translators render a word</h3>
-  <p>For a single Hebrew word, this card lines up the English translations of the Bible and the Mishnah on Sefaria. Software matched each Hebrew word to its English ahead of time, so read the percentages as close, not exact, and open a passage before you rely on it. The Hebrew word forms for the Bible come from the <a href="https://github.com/openscriptures/morphhb" target="_blank" rel="noopener">Open Scriptures Hebrew Bible</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>).</p>
-  <h3>Dates and places belong to books</h3>
-  <p>A passage is dated by its book’s date of composition in Sefaria’s catalog, not by the passage itself. A commentary gets its own author’s date, not the date of the text it explains. Books with no date show as Undated and drop out when you pick a century. Books with no place drop out of the map.</p>
-  <p>A few books have dates in Sefaria that scholars would question. The site keeps Sefaria’s dates, so its charts match Sefaria, and marks these books as uncertain: several minor tractates (<a href="https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/derekh-erez" target="_blank" rel="noopener">Derekh Eretz</a>, <a href="https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/kallah" target="_blank" rel="noopener">Kallah</a> and <a href="https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/minor-tractates" target="_blank" rel="noopener">six short ones</a>), the <a href="https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/zohar" target="_blank" rel="noopener">Zohar</a>, <a href="https://www.jewishvirtuallibrary.org/kanah-and-peliyah-books-of" target="_blank" rel="noopener">Sefer HaKanah</a> and <a href="https://en.wikipedia.org/wiki/Bahir" target="_blank" rel="noopener">Sefer HaBahir</a>. The list isn’t complete.</p>
-  <h3>The numbers can change</h3>
-  <p>Sefaria keeps adding texts and correcting its catalog, so the same search can give different numbers a few months later. Always note the date you searched.</p>
-  <h3>How to cite a result</h3>
-  <p><b>Method note</b>, next to Export, writes a ready paragraph with the search, its settings, the count, the date and a link that runs the search again. Chart downloads carry a shorter version underneath. It begins like this:</p>
-  <blockquote>Sources were located with Mareh Makom (https://marehmakom.org/), which queries the Sefaria library through its public API, on 16 December 2026. The search for “<bdi class="he" lang="he">חסד</bdi>” ran across the whole Sefaria library … It found 2,315 passages, counting each once (2,471 results across all text versions) … Search link: https://marehmakom.org/#q=…</blockquote>
-  <h2 class="sec" id="feedback" tabindex="-1">Tell us what you think</h2>
-  <p>Mareh Makom is in beta, and your feedback decides what comes next.</p>
-  <div id="fbAbout"></div>
-  <p class="muted small" style="margin-top:18px">Link to this page: marehmakom.org/#about · © 2026 Seven Species LLC</p>
+  <button type="button" class="fbx" id="aboutX" aria-label="Close">×</button>
+  <h2 id="aboutH" tabindex="-1" autofocus>About Mareh Makom</h2>
+  <p class="lead">A <i>mareh makom</i> (<bdi class="he" lang="he">מראה מקום</bdi>) is a source reference, the note that tells you where a line comes from. This site finds those sources for any word or phrase. It shows where the word appears in Jewish texts, how its use changes over the centuries, and how the texts that use it cite one another.</p>
+  <p>It’s free, needs no account, and is made for anyone who works with these texts: scholars, teachers, students and curious readers.</p>
+  <h3>What you can do here</h3>
+  <dl class="can">
+   <div><dt>Find every passage</dt><dd>Search a word or phrase in 22 languages, from Tanakh to modern works. Single words can also turn up lines from the Dead Sea Scrolls and papers from the Cairo Geniza.</dd></div>
+   <div><dt>See the patterns</dt><dd>Charts and maps show when and where it was used, the words and themes around it, and which passages quote which.</dd></div>
+   <div><dt>Compare and trace</dt><dd>Put two words side by side, or paste a quotation to find where it reappears, even when the wording differs.</dd></div>
+   <div><dt>Keep what you find</dt><dd>Tag and annotate passages, export lists and charts, and copy a method note that is ready to cite.</dd></div>
+  </dl>
+  <h3>Where the texts come from</h3>
+  <p>Searches run on <a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria</a>’s free library, through its public API. Other open collections add to it, such as the Dead Sea Scrolls, the Princeton Geniza Project and Project Ben-Yehuda. <button type="button" class="linkbtn" data-src="about">See all data sources</button></p>
+  <p>Powered by Sefaria and <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" target="_blank" rel="noopener">listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria.</p>
+  <h3 id="numbers" tabindex="-1">How far to trust it</h3>
+  <p>Counts are exact, apart from a few very common words marked “about”. Dates and places are the ones Sefaria gives each book, and scholars dispute some of them. Some charts read a sample of the passages, and a few features rely on software that makes mistakes. Each one says so where it applies.</p>
+  <p>Use the site to find sources, then read the passage itself before you rely on it. After a search, <b>How these numbers work</b>, under the count, explains your results.</p>
+  <h3>Private and open</h3>
+  <p>Your saved searches, tags and notes stay in your browser. Searches go straight from your browser to Sefaria, and a few cards ask other services. <button type="button" class="linkbtn" data-src="privacy">See what is sent where</button></p>
+  <p>The code is public on <a href="https://github.com/asam26/mareh-makom" target="_blank" rel="noopener">GitHub</a> under the MIT License, so anyone can check how it works or build on it.</p>
+  <section class="sup" aria-labelledby="support">
+   <h2 id="support" tabindex="-1">Support this project</h2>
+   <p>You can help by telling us what you think, sharing it with others, or contributing toward the cost of running and building it.</p>
+   <h3 id="feedback" tabindex="-1">Tell us what you think</h3>
+   <p>Mareh Makom is in beta, and your feedback decides what comes next.</p>
+   <button type="button" class="btn" id="fbOpen" aria-expanded="false" aria-controls="fbAbout">Give feedback</button>
+   <div id="fbAbout" hidden></div>
+   <h3>Share Mareh Makom</h3>
+   <div class="share" id="shareRow"><button type="button" data-share="native" hidden>Share…</button><button type="button" data-share="copy">Copy link</button><a data-share="email" href="mailto:?subject=Mareh%20Makom&amp;body=Explore%20a%20word%20or%20phrase%20across%20Jewish%20textual%20history%3A%20https%3A%2F%2Fmarehmakom.org%2F">Email</a><a data-share="whatsapp" href="https://wa.me/?text=Explore%20a%20word%20or%20phrase%20across%20Jewish%20textual%20history%3A%20https%3A%2F%2Fmarehmakom.org%2F" target="_blank" rel="noopener">WhatsApp</a></div>
+   <h3>Contribute</h3>
+   <p>Financial contributions are greatly appreciated. All money is used directly to support the technology needed to maintain and build this site.</p>
+   <a class="btn" id="supGo" href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener">Contribute through Stripe</a>
+   <p class="muted small fine">Payments are handled securely by Stripe. Contributions go to Seven Species LLC, which runs the site, and aren’t tax-deductible.</p>
+  </section>
+  <p class="muted small" style="margin-top:16px">Link to this page: marehmakom.org/#about · © 2026 Seven Species LLC</p>
   <div class="drow"><button class="btn pri" type="button" id="aboutClose">Close</button></div>
  </div>
 </dialog>
@@ -1300,7 +1275,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 <dialog id="methodDlg">
  <form method="dialog">
   <h2>Method note</h2>
-  <p class="muted small">Paste this into a footnote or methods section so others can repeat the search.</p>
+  <p class="muted small">Paste this into a footnote or methods section so others can repeat the search. It has the date because Sefaria keeps adding texts, so the same search can give different numbers later.</p>
   <textarea id="methodText" rows="9" readonly style="width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);font-size:15px;line-height:1.5"></textarea>
   <div class="drow"><button class="btn" value="close" type="submit">Close</button><button class="btn pri" id="methodCopy" type="button">Copy note</button></div>
  </form>
@@ -1590,13 +1565,14 @@ const bookOf=r=>{const p=String(r.path||'').split('/').filter(Boolean);return p.
 const rowYear=r=>{const y=validYear(r.date);if(y!==null)return y;const d=S.dates[bookOf(r)];return d==null?null:validYear(d)};
 function centKey(y){if(y===null||y===undefined)return 'u';return y>0?Math.floor((y-1)/100):-(Math.floor((-y-1)/100)+1)}
 function ord(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
-/* books whose dates in Sefaria are far from what scholars usually say. Sefaria's dates stay in every count and chart (Andrew's choice, Dec 2026); these add a warning. [the year Sefaria's search uses, the usual scholarly date]. Sources are on the About page. The MCP server reads this line too */
+/* books whose dates in Sefaria are far from what scholars usually say. Sefaria's dates stay in every count and chart (Andrew's choice, Dec 2026); these add a warning. [the year Sefaria's search uses, the usual scholarly date]. Sources are in UNS_SRC, linked under the timeline. The MCP server reads this line too */
 const UNS={"Tractate Derekh Eretz Rabbah":[-100,"the 9th or 10th century"],"Tractate Derekh Eretz Zuta":[-100,"the 9th or 10th century"],"Tractate Kallah Rabbati":[-100,"the 8th or 9th century"],"Tractate Kallah":[-100,"the 8th century, though this is disputed"],"Tractate Avadim":[-100,"anywhere from before 400 to about 1000, and scholars disagree"],"Tractate Gerim":[-100,"anywhere from before 400 to about 1000, and scholars disagree"],"Tractate Mezuzah":[-100,"anywhere from before 400 to about 1000, and scholars disagree"],"Tractate Sefer Torah":[-100,"anywhere from before 400 to about 1000, and scholars disagree"],"Tractate Tefillin":[-100,"anywhere from before 400 to about 1000, and scholars disagree"],"Tractate Tzitzit":[-100,"anywhere from before 400 to about 1000, and scholars disagree"],"Zohar":[1100,"about 1270 to 1300"],"Zohar Chadash":[1100,"about 1270 to 1300"],"Tikkunei Zohar":[1100,"around 1300"],"Sefer HaKanah":[100,"the late 14th century"],"Sefer HaBahir":[200,"the late 12th or early 13th century"]};
+const UNS_SRC=[[/Derekh Eretz/,'https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/derekh-erez'],[/Kallah/,'https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/kallah'],[/^Tractate/,'https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/minor-tractates'],[/Zohar/,'https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/zohar'],[/HaKanah/,'https://www.jewishvirtuallibrary.org/kanah-and-peliyah-books-of'],[/HaBahir/,'https://en.wikipedia.org/wiki/Bahir']],unsSrc=t=>UNS_SRC.find(x=>x[0].test(t))[1];
 const unsOf=r=>r&&Object.prototype.hasOwnProperty.call(UNS,bookOf(r))?UNS[bookOf(r)]:null,unsT=r=>{const u=unsOf(r);return u?`Uncertain date. Scholars usually say ${u[1]}.`:''},unsH=r=>{const t=unsT(r);return t?`<span class="uns">${esc(t)}</span>`:''};
 /* under the timeline: how many of the results sit in those books */
 function drawUns(){const el=$('#tlUns');if(!el)return;const L=S.tl?(S.buckets||[]).map(b=>({t:b.key.split('/').pop(),n:b.doc_count})).filter(x=>Object.prototype.hasOwnProperty.call(UNS,x.t)).sort((a,b)=>b.n-a.n):[];el.hidden=!L.length;if(!L.length){el.innerHTML='';return}
  const n=L.reduce((a,x)=>a+x.n,0),op=!!el.querySelector('details[open]');
- el.innerHTML=`<details class="cmore"${op?' open':''}><summary>${n.toLocaleString()} result${n===1?' is':'s are'} from ${L.length===1?'a book with an uncertain date':`${L.length} books with uncertain dates`}</summary><p>The chart uses Sefaria’s dates. For these books, scholars usually give a different one.</p><ul>${L.map(x=>`<li><b>${esc(x.t)}</b> (${x.n.toLocaleString()}): charted at ${esc(yLabel(UNS[x.t][0]))}. Scholars usually say ${esc(UNS[x.t][1])}.</li>`).join('')}</ul></details>`}
+ el.innerHTML=`<details class="cmore"${op?' open':''}><summary>${n.toLocaleString()} result${n===1?' is':'s are'} from ${L.length===1?'a book with an uncertain date':`${L.length} books with uncertain dates`}</summary><p>The chart uses Sefaria’s dates. For these books, scholars usually give a different one. The list isn’t complete.</p><ul>${L.map(x=>`<li><b>${esc(x.t)}</b> (${x.n.toLocaleString()}): charted at ${esc(yLabel(UNS[x.t][0]))}. Scholars usually say ${esc(UNS[x.t][1])} (<a href="${unsSrc(x.t)}" target="_blank" rel="noopener">source</a>).</li>`).join('')}</ul></details>`}
 function centLabel(k){return k>=0?ord(k+1)+' c. CE':ord(-k)+' c. BCE'}
 function undatedBooks(){
  const rows=S.collected||S.rows;
@@ -1656,7 +1632,7 @@ function renderTimeline(){soDraw();drawBy();drawUns();
  if(S.tlBusy)return;
  const tot=useAgg?[...counts.values()].reduce((a,b)=>a+b,0)+und:rows.length,dated=tot-und;
  $('#tlMsg').textContent=S.cent!==null?(useAgg?(S.centRows?`Showing all ${S.centRows.length.toLocaleString()} passages from ${S.cent==='u'?'undated works':centLabel(S.cent)}. Click the column again to clear.`:`Loading every passage from ${S.cent==='u'?'undated works':centLabel(S.cent)}…`):`Showing ${S.cent==='u'?'undated passages':centLabel(S.cent)} only; click again to clear.`):'';
- if(S.cent!==null)say('#tlMsg',$('#tlMsg').textContent);else if(rt)say('#tlMsg',`More writing survives from some centuries than others. Here taller bars mean more results in every 100,000 words, so no century stands out just because more of it survives.${thin?' Striped bars have too little text to compare.':''} ${tapW()} a bar to see only its results.`,perMore(PW,'century',thin));else say('#tlMsg',`${rtErr}Each bar is a century. Taller bars mean more results in books written then. ${tapW()} a bar to see only its results.`);
+ if(S.cent!==null)say('#tlMsg',$('#tlMsg').textContent);else if(rt)say('#tlMsg',`More writing survives from some centuries than others. Here taller bars mean more results in every 100,000 words, so no century stands out just because more of it survives.${thin?' Striped bars have too little text to compare.':''} ${tapW()} a bar to see only its results.`,perMore(PW,'century',thin));else say('#tlMsg',`${rtErr}Each bar is a century. Taller bars mean more results in books written then. ${tapW()} a bar to see only its results.`,DATED);
 }
 /* ---------- search ---------- */
 /* while a search loads, the button that started it reads Loading… (keeps its width so nothing jumps) */
@@ -1768,8 +1744,7 @@ function render(){
  const cnt=$('#count');cnt.textContent=S.q?(S.err&&!S.total?'Search didn’t finish':(S.est?'about ':'')+cntN(mxT,S.est)+(mxT===1?' result':' results')):'';cntSeg();
  {const eb=$('#errBox'),on=!!(S.err&&S.vis);eb.hidden=!on;eb.innerHTML=on?`<span>${esc(S.err.msg)}</span><button type="button" class="btn" data-errretry="">Try again</button>`:''}
  if(S.q&&S.filters.length){const sm=document.createElement('small');sm.textContent='in '+S.filters.map(f=>f.split('/').pop()).join(', ');cnt.append(sm)}
- {const hl=$('#howLink');if(hl)hl.hidden=!(S.q&&S.total)}
- drawCmpTot();
+ drawCmpTot();drawHow();
  $('#countNote').textContent=S.q&&S.total&&oriInc()?`Passages with “${ORI.w}” in the English, or ${oriNames().join(', ')} in the original.`:S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Versions of the same passage are listed together.'):'';
  renderDist();drawSB();drawOri();drawFm();drawJe();
  const has=!!(S.q&&(S.total||S.collected||mx));
@@ -2525,7 +2500,8 @@ function periodWords(era){const li=HEB.test(S.q)?0:1,fl=S.filters.length&&PL.ite
  for(const t in WORDS.b){const w=WORDS.b[t][li]||0;if(!w)continue;if(fl){const p=PL.at.get(t);if(!p||!fl.some(f=>p===f||p.startsWith(f+'/')))continue}all+=w;const x=CAT.b[t],y=x&&x[0]&&x[0].length?validYear(x[0][0]):null;if(y==null)continue;dated+=w;const key=era?eraIdx(y):centKey(y);m.set(key,(m.get(key)||0)+w)}
  m.share=all?dated/all:0;m.li=li;m.sc=!!fl;return WORDS.per[k]=m}
 /* the folded details of the Per 100,000 words view */
-const perMore=(PW,what,thin)=>{const L=PW.li?'English':'Hebrew and Aramaic';return`Results for every 100,000 ${L} words from each ${what}${PW.sc?', in the texts you narrowed to':''}. The word counts cover the books Sefaria dates, ${Math.round(PW.share*100)}% of ${PW.sc?'those':'its '+L} words, by when each was begun.${S.filters.length&&!PW.sc?' They cover the whole library, not only the texts you narrowed to.':''}${thin?` Striped bars have under ${RT_TMIN.toLocaleString()} words.`:''}`};
+const DATED='A passage is dated by its book in Sefaria’s catalog, and a commentary by its own author, not by the text it explains. Books with no date show as Undated.';
+const perMore=(PW,what,thin)=>{const L=PW.li?'English':'Hebrew and Aramaic';return`${DATED} Results for every 100,000 ${L} words from each ${what}${PW.sc?', in the texts you narrowed to':''}. The word counts cover the books Sefaria dates, ${Math.round(PW.share*100)}% of ${PW.sc?'those':'its '+L} words, by when each was begun.${S.filters.length&&!PW.sc?' They cover the whole library, not only the texts you narrowed to.':''}${thin?` Striped bars have under ${RT_TMIN.toLocaleString()} words.`:''}`};
 function rateFor(n,w,min){return w>=min?n/w*100000:null}
 function rateRows(){const li=HEB.test(S.q)?0:1,top=new Map();S.buckets.forEach(b=>{const k=b.key.split('/')[0];top.set(k,(top.get(k)||0)+b.doc_count)});
  const per=(x,w)=>{x.w=w;x.v=w>=RT_MIN?x.n/w*100000:null;return x};
@@ -2615,7 +2591,7 @@ function renderEraTl(){
   const tip=rt?(v==null?`${lab}: ${n.toLocaleString()}, but only ${w.toLocaleString()} words survive from it, too few to compare`:`${lab}: ${n.toLocaleString()} in ${w.toLocaleString()} words · ${rateFmt(v)} per 100,000 words`):`${lab}: ${n.toLocaleString()}`;
   if(rt)S.tlRate.push([lab,n,w,v==null?'':+v.toFixed(2)]);
   return`<div class="tc${n?'':' zero'}" title="${esc(tip)}"><i${n&&v==null?' class="thin"':CT&&CT.get(i)&&CT.get(i).odd?' class="odd"':''} style="height:${!n?0:v==null?40:Math.max(2,v/mx*100)}%"></i>${typ(i)?`<u style="bottom:${(typ(i)/mx*100).toFixed(1)}%"></u>`:''}</div>`}).join('')}</div><div class="eralab">${P.map(i=>`<span title="${esc(ERAS[i].n)}">${esc(ERAS[i].n.replace('Second Temple','2nd Temple'))}</span>`).join('')}</div>`+(und?`<p class="small muted" style="margin:4px 0 0">Undated: ${und.toLocaleString()}</p>`:'');
- if(rt)say('#tlMsg','More writing survives from some periods than others. Here taller bars mean more results in every 100,000 words, so no period stands out just because more of it survives.'+(thin?' Striped bars have too little text to compare.':''),perMore(PW,'period',thin));else say('#tlMsg',rtErr+'Each bar is a period in Jewish history. Taller bars mean more results in books written then.');
+ if(rt)say('#tlMsg','More writing survives from some periods than others. Here taller bars mean more results in every 100,000 words, so no period stands out just because more of it survives.'+(thin?' Striped bars have too little text to compare.':''),perMore(PW,'period',thin));else say('#tlMsg',rtErr+'Each bar is a period in Jewish history. Taller bars mean more results in books written then.',DATED);
 }
 function syncTg(){document.querySelectorAll('[data-tg]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tg===U.tg));document.querySelectorAll('[data-tlr]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tlr===(rtOn('tl')?'r':'n')));$('#tlH').textContent=S.vis&&U.tg==='era'?'When it appears, by era':'When it appears, by century'}
 function renderUse(){
@@ -2981,7 +2957,7 @@ function drawJe(){const c=$('#jeCard'),k=srcOn('je')&&!S.cmp&&nmWhole()?jeKey(S.
  if(JE.k!==k){JE.k=k;JE.open=false}
  const [t,v,p,a,b]=x,o=$('#jeOpen');o.textContent=JE.open?'Show less':'Read more';o.setAttribute('aria-expanded',String(JE.open));
  $('#jeText').innerHTML=`<b>${esc(t)}.</b> ${esc(a)}`;$('#jeMore').hidden=!JE.open;
- $('#jeMore').innerHTML=`${b?`<p>${esc(b)}</p>`:''}<p><a href="https://archive.org/details/jewishencycloped${String(v).padStart(2,'0')}sing/page/${p}/mode/1up" target="_blank" rel="noopener">Read the full article on the scanned page</a> <span class="muted small">(volume ${v}, page ${p}, Internet Archive)</span></p><p class="jen">This is the start of an article in The Jewish Encyclopedia, published in New York in 1901–1906. It is more than a century old, so its facts, opinions and spelling of Hebrew words may be out of date. Its references to sources are left out here.</p>`}
+ $('#jeMore').innerHTML=`${b?`<p>${esc(b)}</p>`:''}<p><a href="https://archive.org/details/jewishencycloped${String(v).padStart(2,'0')}sing/page/${p}/mode/1up" target="_blank" rel="noopener">Read the full article on the scanned page</a> <span class="muted small">(volume ${v}, page ${p}, Internet Archive)</span></p><p class="jen">This is the start of an article in The Jewish Encyclopedia, published in New York in 1901–1906. It is more than a century old, so its facts, opinions and spelling of Hebrew words may be out of date. Its references to sources are left out here. Software read the scanned pages, and Claude, an AI model, corrected this opening by comparing several scans.</p>`}
 $('#jeOpen').addEventListener('click',()=>{JE.open=!JE.open;drawJe();if(JE.open)track('background-open',{})});
 
 /* one word, all its spellings */
@@ -3581,6 +3557,22 @@ function setCnt(v){
  render();renderTimeline();renderConn();renderUse();S.sb=null;loadSB();
  if(S.vis){if(LZ.seen.has('firstCard')||LZ.seen.has('streamCard'))need('groups',U.tok);if(LZ.seen.has('parCard'))need('par',U.tok)}
  }
+/* How these numbers work: opens under the count and explains only what bears on this search */
+let HOW=false;
+function howRows(){const he=HEB.test(S.q),s=settings(),one=QP().terms.length===1,L=[];
+ L.push(['What is counted',`Each result is one passage: a verse, a mishnah, a single comment or a few lines of Talmud. ${CNT==='all'?'You’ve chosen to count it again for every edition Sefaria has, which makes texts with many editions, such as Tanakh and Talmud, look bigger.':'It counts once, however many editions of it Sefaria has.'}`]);
+ L.push(S.est?['Why it says “about”','This word is very common, so the count is an estimate based on how many editions each book usually has.']:['How exact it is',S.hits>MAXR?'The count is exact. Sefaria hands over at most 10,000 results per search, so the site adds up Sefaria’s count for each book. <b>Collect every result</b> gathers them all.':'The count is exact and comes from Sefaria’s own search.']);
+ if(he)L.push(['Which forms of the word',(s.field==='naive_lemmatizer'?'Prefixes, vowels and spelling variants are included, so <bdi lang="he">חסד</bdi> also finds <bdi lang="he">בחסד</bdi> and <bdi lang="he">החסד</bdi>.':'Only the exact spelling is counted.')+' You can change this in Advanced search.']);
+ else if(!oriInc())L.push(['Translations only','This search reads translations, and most of the library doesn’t have one, so it finds far less than a Hebrew search.']);
+ if(!S.vis&&mxWord()&&mxOn())L.push(['Other sources',`The total also has matches from the ${he?'Dead Sea Scrolls and the ':''}Cairo Geniza. The buttons above the list count each source separately, and the charts in Patterns count Sefaria only.`]);
+ if(!$('#cmpTot').hidden)L.push(['More common or rarer','Your word is compared with words picked at random from those in at least 20 passages, each searched the same way.']);
+ if(S.vis)L.push(['Samples','The time, corpus and book charts cover every result. Cards that read the passages themselves, such as Common phrases and Words nearby, use a random sample of up to 900 unless you choose <b>Run on all results</b>. Each card says which it used.']);
+ L.push(['Dates and places','A passage takes the date and place of its book in Sefaria’s catalog. A commentary gets its own author’s date, not the date of the text it explains. Books with no date drop out when you pick a century.']);
+ L.push(['Citing it','Sefaria keeps adding texts, so the same search can give different numbers later. <button type="button" class="linkbtn" id="howNote">Copy a method note</button> with the search, its settings, the count and today’s date.']);
+ return L}
+function drawHow(){const l=$('#howLink'),b=$('#howBox'),on=!!(S.q&&S.total);l.hidden=!on;b.hidden=!on||!HOW;l.setAttribute('aria-expanded',String(on&&HOW));b.innerHTML=b.hidden?'':`<dl>${howRows().map(([t,d])=>`<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`}
+$('#howLink').addEventListener('click',()=>{HOW=!HOW;drawHow();if(HOW)track('about',{part:'numbers'})});
+$('#howBox').addEventListener('click',e=>{if(e.target.closest('#howNote'))$('#methodBtn').click()});
 function cntSeg(){const b=$('#cntSeg');if(!b)return;b.hidden=!(S.q&&S.once&&!S.err&&S.hits!==S.once.n)||oriInc();b.querySelectorAll('[data-cnt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cnt===CNT));
  $('#cntNote').textContent=b.hidden?'':CNT==='once'?`Each passage counts once, however many editions have it. Counting every edition: ${S.hits.toLocaleString()}.${S.est?' A word this common is estimated.':''}`:`A passage counts again for every edition that has it. Counting each once: ${S.once.est?'about ':''}${cntN(S.once.n,S.once.est)}.`}
 const cntN=(n,est)=>(est?+n.toPrecision(3):n).toLocaleString();
@@ -3615,7 +3607,7 @@ function nmFinding(R,name,what){const j=a=>a.length<2?a.join(''):a.slice(0,-1).j
 function drawCmpCorp(){const f=$('#tmFind'),box=$('#tmCmp');f.textContent='';box.innerHTML='';if(!S.vis||!nmCmp()||!nmReady(drawTreemap))return false;const R=cmpSplit('c');if(!R)return false;
  f.innerHTML=nmFinding(R,k=>k,'corpus');if(S.rt!=='cmp')return true;
  const a=R.filter(x=>x.n||x.mid>=.02).sort((x,y)=>y.v-x.v),mx=Math.max(...a.map(x=>Math.max(x.v,x.hi)))||1;
- say('#tmNote',`This view shows where your word or phrase breaks the usual pattern. Each bar is a corpus’s share of your results, and the pale band behind it is the usual range for words about as common. ${tapW()} one to see only its results.`,`The band covers the middle half of similarly common ${nmName(nmLang())} words.`);
+ say('#tmNote',`This view shows where your word or phrase breaks the usual pattern. Each bar is a corpus’s share of your results, and the pale band behind it is the usual range for words about as common. ${tapW()} one to see only its results.`,`Common words spread out more just by turning up more, so yours is compared only with ${nmName(nmLang())} words about as common, counted the same way. The band covers the middle half of them. This view is left out when a search is narrowed or combines words, because it wouldn’t be fair.`);
  box.innerHTML=cap('cmpc',a.map(x=>`<button type="button" class="cmpr${x.odd?' odd':''}" data-path="${esc(x.k)}"${x.n?'':' disabled'} title="${esc(`${x.k}: ${x.n.toLocaleString()} results, ${nmShare(x.v)} of them. Usually ${nmShare(x.mid)}`)}"><span>${esc(x.k)}</span><div class="cb"><u style="left:${(x.lo/mx*100).toFixed(1)}%;width:${Math.max(.5,(x.hi-x.lo)/mx*100).toFixed(1)}%"></u><i style="width:${Math.max(.4,x.v/mx*100).toFixed(1)}%"></i></div><em>${nmShare(x.v)} · ${x.odd>0?`higher than ${x.p}% of words`:x.odd<0?`lower than ${100-x.p}% of words`:'not unusual'}</em></button>`))+'<div class="cmpkey"><span><i style="background:var(--act)"></i>Unusual</span><span><i style="background:var(--ui)"></i>Not unusual</span><span><i style="background:var(--typ)"></i>Middle half of words</span></div>';return true}
 function cmpTime(kind){const f=$('#tlFind');f.textContent='';if(!S.years.length||rtOn('tl')||!nmCmp()||!nmReady(renderTimeline))return null;const R=cmpSplit(kind);if(!R)return null;
  f.innerHTML=nmFinding(R,k=>kind==='e'?ERAS[+k].n:'the '+centLabel(+k).replace(' CE',''),kind==='e'?'era':'century')+' <span class="muted">Black lines mark a typical word.</span>';return new Map(R.map(x=>[+x.k,x]))}
@@ -4936,7 +4928,7 @@ function srcSync(){const n=SRC.filter(x=>srcOn(x.id)).length;
 function srcApply(){drawJe();if(S.q&&!S.vis&&!S.cmp){S.page=S.cpage=0;MX.src='all';render()}if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){U[k]=null;LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawIlan();drawBy();lzWatch()}
 srcList();
 document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();srcApply();track('source',{id:i.dataset.srcid,on:i.checked})});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){const d=$('#srcDlg');if(!d.open)d.showModal();d.scrollTop=0;track('sources',{from:b.dataset.src})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){const d=$('#srcDlg');if(!d.open)d.showModal();d.scrollTop=0;if(b.dataset.src==='privacy'){const p=$('#srcPriv');p.open=true;p.scrollIntoView({block:'center'})}track('sources',{from:b.dataset.src})}
  if(e.target.closest('#srcScope')){$('#srcDlg').close();if($('#rg').hidden)$('#scopeBtn').click();$('#rg').scrollIntoView({block:'center'})}});
 $('#srcClose').addEventListener('click',()=>$('#srcDlg').close());
 $('#srcAll').addEventListener('click',()=>{const only=SRC.filter(x=>srcOn(x.id)).length===1;SRC.slice(1).forEach(x=>only?srcOff.delete(x.id):srcOff.add(x.id));srcSync();srcApply()});
@@ -5044,8 +5036,8 @@ function fbHtml(where){return`<form class="fb" data-fb="${where}" novalidate>
  <p class="ferr" role="alert" hidden></p>
  <div class="drow">${where==='pop'?'<button class="btn" type="button" data-fbno="1">No thanks</button>':''}<button class="btn pri" type="submit">${where==='pop'?'Send':'Send feedback'}</button></div>
 </form>`}
-function fbThanks(where){return`<p class="small" style="margin:0">${where==='pop'?'':'<b>Thank you!</b> '}Your feedback is on its way.${where==='pop'?' You won’t be asked again, and the form stays at the bottom of the About page if you think of anything else.':''}</p>`}
-function fbInit(){$('#fbAbout').innerHTML=fbHtml('about');$('#fbSup').innerHTML=fbHtml('sup');$('#fbPopBody').innerHTML=fbHtml('pop')}
+function fbThanks(where){return`<p class="small" style="margin:0">${where==='pop'?'':'<b>Thank you!</b> '}Your feedback is on its way.${where==='pop'?' You won’t be asked again, and the form stays on the About page if you think of anything else.':''}</p>`}
+function fbInit(){$('#fbAbout').innerHTML=fbHtml('about');$('#fbPopBody').innerHTML=fbHtml('pop')}
 document.addEventListener('click',e=>{const b=e.target.closest('.fb .opt button');if(!b)return;const g=b.parentElement,on=b.getAttribute('aria-pressed')!=='true';g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));if(on)b.setAttribute('aria-pressed','true')});
 document.addEventListener('submit',async e=>{const f=e.target.closest('form.fb');if(!f)return;e.preventDefault();
  const where=f.dataset.fb,pick=k=>{const b=f.querySelector(`[data-k="${k}"] [aria-pressed=true]`);return b?b.textContent:''};
@@ -5055,7 +5047,7 @@ document.addEventListener('submit',async e=>{const f=e.target.closest('form.fb')
  if(email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('That email doesn’t look right. Leave it empty to stay anonymous.');return}
  if(f.botcheck.checked)return;
  say('');btn.disabled=true;const lab=btn.textContent;btn.textContent='Sending…';
- const data={access_key:FB_KEY,subject:'Mareh Makom feedback'+(useful?' · '+useful:''),from_name:'Mareh Makom feedback',useful:useful||'(not answered)',uses_it_for:use||'(not answered)',message:msg||'(no note)',sent_from:{pop:'popup',sup:'Support window'}[where]||'About page',botcheck:false};
+ const data={access_key:FB_KEY,subject:'Mareh Makom feedback'+(useful?' · '+useful:''),from_name:'Mareh Makom feedback',useful:useful||'(not answered)',uses_it_for:use||'(not answered)',message:msg||'(no note)',sent_from:where==='pop'?'popup':'About page',botcheck:false};
  if(email)data.email=email;
  try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
   if(!r.ok||j.success===false)throw new Error(j.message||('HTTP '+r.status));
@@ -5087,18 +5079,18 @@ function fbMaybe(){if(store.get('fbSeen',false)||store.get('fbDone',false)||!$('
  $('#fbPop').hidden=false;store.set('fbSeen',true);track('feedback-ask')}
 setInterval(()=>{if(document.visibilityState!=='visible')return;FB.t+=15;store.set('fbT',FB.t);fbMaybe()},15000);
 fbInit();
-function openAbout(sec){const d=$('#aboutDlg');if(!d)return;if(!d.open)d.showModal();d.scrollTop=0;if(sec){const h=$('#'+sec);if(h){d.scrollTop=h.offsetTop-12;h.focus({preventScroll:true})}}track('about',{part:sec||'top'})}
+function fbShow(on){$('#fbAbout').hidden=!on;$('#fbOpen').hidden=on;$('#fbOpen').setAttribute('aria-expanded',String(on))}
+$('#fbOpen').addEventListener('click',()=>{fbShow(true);const b=$('#fbAbout button');if(b)b.focus({preventScroll:true})});
+function openAbout(sec){const d=$('#aboutDlg');if(!d)return;if(!d.open)d.showModal();d.scrollTop=0;if(sec==='feedback')fbShow(true);if(sec){const h=$('#'+sec);if(h){d.scrollTop+=h.getBoundingClientRect().top-d.getBoundingClientRect().top-12;h.focus({preventScroll:true})}}track('about',{part:sec||'top'})}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-about]');if(!a)return;e.preventDefault();openAbout(a.dataset.about)});
-$('#aboutClose').addEventListener('click',()=>$('#aboutDlg').close());
-let supFrom='';document.addEventListener('click',e=>{const a=e.target.closest('[data-support]');if(!a)return;e.preventDefault();supFrom=a.dataset.support;const d=$('#supDlg');if(!d.open)d.showModal();track('support',{from:supFrom})});
-$('#supNo').addEventListener('click',()=>$('#supDlg').close());
+['#aboutClose','#aboutX'].forEach(x=>$(x).addEventListener('click',()=>$('#aboutDlg').close()));
 const SHARE_URL='https://marehmakom.org/',SHARE_TXT='Explore a word or phrase across Jewish textual history';
 if(navigator.share){const b=$('#shareRow [data-share=native]'),ua=navigator.userAgent;b.textContent=/iPhone|iPad|iPod|Macintosh/.test(ua)?'AirDrop & more':/Android/.test(ua)?'Quick Share & more':'Share…';b.hidden=false}
 $('#shareRow').addEventListener('click',async e=>{const b=e.target.closest('[data-share]');if(!b)return;const via=b.dataset.share;track('share',{via});
  if(via==='native'){e.preventDefault();try{await navigator.share({title:'Mareh Makom',text:SHARE_TXT,url:SHARE_URL})}catch(x){}}
  else if(via==='copy'){e.preventDefault();try{await navigator.clipboard.writeText(SHARE_URL);b.textContent='Link copied'}catch(x){b.textContent=SHARE_URL}setTimeout(()=>{b.textContent='Copy link'},2500)}});
-$('#supGo').addEventListener('click',()=>{track('support-go',{from:supFrom});$('#supDlg').close()});
-$('#aboutDlg').addEventListener('close',()=>{if(/^#(about|numbers)$/.test(location.hash))try{history.replaceState(null,'',location.pathname)}catch(e){}});
+$('#supGo').addEventListener('click',()=>{track('support-go',{from:'about'})});
+$('#aboutDlg').addEventListener('close',()=>{if(/^#(about|numbers|support|feedback)$/.test(location.hash))try{history.replaceState(null,'',location.pathname)}catch(e){}});
 $('#methodBtn').addEventListener('click',()=>{$('#methodText').value=methodNote();$('#methodDlg').showModal()});
 $('#methodCopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#methodText').value);e.target.textContent='Copied'}catch(x){$('#methodText').select();e.target.textContent='Press Cmd+C'}setTimeout(()=>e.target.textContent='Copy note',1800)});
 $('#taggedCsv').addEventListener('click',()=>{closeExp();const p=curProj();if(p)download('mareh-makom-tagged-'+slug()+'.csv',projCsv(p),'text/csv;charset=utf-8')});
@@ -5319,7 +5311,7 @@ $('#langList').addEventListener('click',async e=>{
 setMode(S.mode);chips();
 const phMQ=window.matchMedia?window.matchMedia('(max-width:480px)'):null;const setPh=()=>{$('#q').placeholder=phMQ&&phMQ.matches?'Search in 22 languages':'Search any word or phrase in 22 languages'};setPh();if(phMQ&&phMQ.addEventListener)phMQ.addEventListener('change',setPh);
 let start='';try{start=applyHash(location.hash.slice(1))}catch(e){}
-if(/^#(about|numbers)$/.test(location.hash))openAbout(location.hash==='#numbers'?'numbers':'');
+if(/^#(about|numbers|support|feedback)$/.test(location.hash))openAbout(location.hash==='#about'?'':location.hash.slice(1));
 setMode(S.mode);syncOpts();chips();
 $('#q').value=start;$('#q').dir=HEB.test(start)?'rtl':'ltr';
 /* ---------- trace a passage ----------
@@ -5500,6 +5492,7 @@ function qtDraw(){
  const top=[...R].sort((a,b)=>b.j.cov-a.j.cov)[0];if(!QT.heb&&near.length)h+=`<p class="qtnote">Translations differ from one another, so the original wording finds far more. <button type="button" class="linkbtn" data-qt="orig">Trace the Hebrew or Aramaic of ${esc(top.ref)}</button></p>`;QT.top=top;
  const st=qtSteady();
  h+=`<div class="qtg${st?'':' one'}"><div class="chart"><h3>When it appears</h3><p class="cnote">Each bar is a century, by the date of the book. ${tapW()} one to see only its passages.</p>${qtDrawTime()}</div>${st?`<div class="chart"><h3>How steady the wording is</h3><p class="cnote">From the ${st.n.toLocaleString()} passages with most of the wording. A full bar means every one of them has the word; words in red are often changed or left out.</p>${qtDrawWords(st)}</div>`:''}</div>`;
+ h+=`<details class="cmore" id="qtHow"${$('#qtHow[open]')?' open':''}><summary>How tracing works</summary><p>The site sends Sefaria several short searches of your words, then compares every passage they find with yours, word by word. Vowels, prefixes and fuller or shorter spellings don’t count as differences, and rarer words count for more. <b>Same wording</b> has every word, <b>Small changes</b> has most of them, and <b>Part of it</b> shares a phrase. It can miss a loose paraphrase, and a shared phrase doesn’t prove that one text quotes the other.</p></details>`;
  const L=qtPick('lv'),ln=k=>L.filter(r=>k==='all'||r.j.lv===k).length,cs=new Map();qtPick('corp').forEach(r=>cs.set(corpusOf(r),(cs.get(corpusOf(r))||0)+1));if(QT.corp&&!cs.has(QT.corp))cs.set(QT.corp,0);
  const rows=QT.list=qtList();
  h+=`<div class="qtctl"><span class="seg2 sm" role="group" aria-label="How close the wording is">${['all','same','close','part'].map(k=>`<button type="button" data-qt="lv:${k}" aria-pressed="${QT.lv===k}">${k==='all'?'All':QT_LV[k]} <small>${ln(k).toLocaleString()}</small></button>`).join('')}</span>
