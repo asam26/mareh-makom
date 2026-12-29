@@ -96,6 +96,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 #hmTip{overflow:hidden;text-overflow:ellipsis}#hmTip b{font-weight:600;color:rgba(255,255,255,.92)}
 #homeMap .dot h2{display:none}#homeMap .dot #hmTip{grid-column:1/3}
 #hmGo{position:relative;grid-column:3;justify-self:end;border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px;cursor:pointer}
+#hmAll{position:relative;display:block;width:max-content;margin:8px auto 0;font:600 14px/1.4 "Public Sans",system-ui,sans-serif;color:#f2d58e;text-underline-offset:3px;text-decoration-color:rgba(242,213,142,.5)}#hmAll:hover{text-decoration-color:currentColor}#hmAll::after{content:"";position:absolute;inset:-4px -10px -10px}
 #hmGo:hover,#hmGo:focus-visible{color:#f2d58e;text-decoration-color:currentColor}
 #hmGo::after{content:"";position:absolute;inset:-11px -8px}
 @media(max-width:659px){#homeMap .hmf{font-size:12px;grid-template-columns:minmax(0,1fr) auto}#homeMap .dot #hmTip{grid-column:1}#hmGo{grid-column:2}#homeMap .hmf:not(.dot) #hmTip{display:none}}
@@ -314,6 +315,7 @@ body.tracing main>.results{display:none}
   <section id="homeMap" aria-labelledby="hmH">
    <div id="hmBox"></div>
    <div class="hmf"><h2 id="hmH"><bdi lang="he" dir="rtl">מראה מקום</bdi> passages citing one another</h2><span id="hmTip"></span><button type="button" id="hmGo" aria-label="See all charts for מראה מקום">See all charts</button></div>
+   <a id="hmAll" href="map/">See the whole library in 3D</a>
   </section>
     <h1>Explore a word or phrase<br>across Jewish textual history</h1>
   <p class="lede">Count, chart and map every result. <br>Narrow them by corpus, book or century. <br>Tag, annotate and export what you need.</p>
@@ -1108,6 +1110,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <button class="btn" id="vCopy" type="button">Copy text</button>
    <button class="btn" id="vTrace" type="button" title="Find where this wording appears. Select a line first to trace only that.">Trace this passage</button>
    <a class="btn" id="vOpen" href="https://www.sefaria.org" target="_blank" rel="noopener">Open on Sefaria ↗</a>
+   <a class="btn" id="vMap" href="map/" target="_blank" rel="noopener">See this book on the map</a>
    <button class="btn" id="vCiteBtn" type="button" aria-expanded="false" aria-controls="vCite">Who cites this?</button>
    <button class="btn" id="vElseBtn" type="button" aria-expanded="false" aria-controls="vElse">Check elsewhere</button>
   </div>
@@ -1198,7 +1201,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
  window.ldApply=f=>{const dk=f?f==='dark':mq.matches;els.forEach((x,i)=>{x.textContent=src[i].replace(re,(m,a,b)=>(dk?b:a).trim())})};
  ldApply();try{mq.addEventListener('change',()=>ldApply())}catch(e){mq.addListener(()=>ldApply())}})();</script>
 <div id="slowNote" role="status" hidden>Sefaria is answering slowly right now. Still working on it…</div>
-<footer><div class="wrap"><a href="#about" data-about="" style="color:inherit;font-weight:600">About</a> · <button type="button" class="linkbtn" data-src="footer" style="font-weight:600">Data sources</button> · <a href="#support" data-about="support" style="color:inherit;font-weight:600">Support this project</a> · Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
+<footer><div class="wrap"><a href="#about" data-about="" style="color:inherit;font-weight:600">About</a> · <a href="map/" style="color:inherit;font-weight:600">Map of the library</a> · <button type="button" class="linkbtn" data-src="footer" style="font-weight:600">Data sources</button> · <a href="#support" data-about="support" style="color:inherit;font-weight:600">Support this project</a> · Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
 
 <dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
  <form method="dialog">
@@ -1991,7 +1994,7 @@ async function step(d){
 async function openRef(r){
  track('passage-open',{corpus:corpusOf(r)});
  S.sel=r.ref;render();showViewer();wdClose();$('#wdHint').hidden=true;
- $('#vRef').textContent=r.ref;$('#vHe').textContent=r.he;$('#vOpen').href=sUrl(r.ref);
+ $('#vRef').textContent=r.ref;$('#vHe').textContent=r.he;$('#vOpen').href=sUrl(r.ref);{const b=bookOf(r);$('#vMap').href='map/#work='+encodeURIComponent(String(r.ref).startsWith(b)?b:String(r.ref).replace(/\s+[\d:a-b.\-–]+$/,''))}
  S.cur={r,d:{},set:markSet(r),view:'passage',passHtml:''};$('#vSection').textContent='Show whole section';$('#vAbout').textContent='About this text';
  $('#vNote').value=noteOf(r.ref);syncViewerTags();syncNav();$('#vbody').scrollTop=0;
  if(!$('#vElse').hidden)renderElse();prefetchHeTitle(r);if(!$('#vCite').hidden)renderCite();
