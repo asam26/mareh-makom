@@ -211,6 +211,28 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
 #qtEx button{border:0;background:none;padding:6px 0;color:#fff;text-decoration:underline;text-underline-offset:3px;font:600 18px/1.3 var(--he)}
 #qtHint{margin:0 0 12px}#qtHint .linkbtn{color:var(--ui);font-weight:600}
 body.tracing main>.results{display:none}
+#ckBox{max-width:760px;margin-top:14px;padding:14px 16px 16px;border-radius:12px;background:rgba(255,255,255,.1)}
+#ckBox label{display:block;font-weight:600;margin-bottom:8px}
+#ckIn{display:block;width:100%;min-height:150px;padding:10px 14px;border-radius:10px;border:0;background:#fbf7ef;color:#2b2420;font:17px/1.5 "Public Sans",var(--he),system-ui,sans-serif;color-scheme:light;resize:vertical}
+#ckMsg{margin:8px 0 0;font-weight:600;color:#fff}
+#ckEx button{border:0;background:none;padding:6px 0;min-height:40px;color:#fff;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#ckOut{scroll-margin-top:8px;padding-bottom:26px}#ckOut .sech{align-items:center}#ckH{outline:0}#ckOut .linkbtn{color:var(--ui);font-weight:600}
+.ckwait{padding:6px 0 16px}
+.ckst{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13.5px;font-weight:600;border:1px solid var(--line);color:var(--mute);white-space:nowrap}.ckst i{font-style:normal}
+.ckst.ok{background:var(--ui);border-color:var(--ui);color:light-dark(#fff,#1a1714)}.ckst.chg{border-color:var(--ui);color:var(--ui)}.ckst.else{background:var(--mark);border-color:var(--mark);color:var(--ink)}.ckst.none{border-color:var(--vis);color:var(--vis)}
+.cknote{margin:0 0 10px;max-width:80ch}.ckrefs ul{margin:4px 0 0;padding-inline-start:20px}
+.ckg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;margin:16px 0;align-items:start}.ckg.one{grid-template-columns:minmax(0,80ch)}
+.ckg h3{font-size:17px;margin:0 0 8px}.ckans{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);line-height:1.65;overflow-wrap:anywhere}.ckans p{margin:0 0 12px}
+.ckm{color:inherit;text-decoration:none;border-bottom:3px solid var(--line);padding:1px 0}.ckm:hover{background:var(--soft)}.ckm sup{font-size:11.5px;font-weight:700;margin-inline-start:3px;line-height:0;white-space:nowrap}
+.ckm.ok{border-color:var(--ui)}.ckm.chg{border-bottom-style:dashed;border-color:var(--ui)}.ckm.else{background:var(--mark);border-color:var(--ochre)}.ckm.none{border-bottom-style:dotted;border-color:var(--vis)}.ckm.none sup{color:var(--vis)}
+.ckr{color:var(--ui)}.ckr.bad{color:var(--vis);text-decoration:underline dotted;text-underline-offset:3px}
+.ckl{list-style:none;margin:0;padding:0;display:grid;gap:12px}.ckc{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);scroll-margin:12px;overflow-wrap:anywhere}.ckc:focus{outline:2px solid var(--ui);outline-offset:1px}
+.ckh{display:flex;align-items:center;gap:8px;margin-bottom:8px}.ckn{min-width:24px;font-variant-numeric:tabular-nums}
+.ckc blockquote{margin:0 0 8px;padding-inline-start:12px;border-inline-start:3px solid var(--line);font-weight:600}.ckc>p{margin:0 0 10px}
+.cksrc{padding:10px 12px;border-radius:10px;background:var(--soft);margin-bottom:10px}.cksrc h4{margin:0 0 4px;font-size:14px}.cksrc p{margin:0 0 4px;max-height:220px;overflow:auto}.cksrc small{color:var(--mute)}.cksrc u{text-decoration:underline dotted;text-decoration-color:var(--vis);text-decoration-thickness:2px;text-underline-offset:4px}
+.cksrc mark{color:var(--ink)}.ckc [dir=rtl]{font-family:var(--he);font-size:1.12em}.ckb{display:flex;flex-wrap:wrap;gap:8px}.ckb .btn{min-height:40px;padding:6px 12px;font-size:14px}
+@media(max-width:820px){.ckg{grid-template-columns:minmax(0,1fr)}.ckans{position:static;max-height:none}}
+.ckpv{margin:8px 0 0;font-size:14px;color:#dfe3ea}
 #qtOut{scroll-margin-top:8px;padding-bottom:26px}
 #qtOut .sech{align-items:center}#qtH{outline:0}
 #qtOut .linkbtn,#qtOut .linkbtn:hover{color:var(--ui);font-weight:600;text-align:start}
@@ -355,12 +377,20 @@ body.tracing main>.results{display:none}
    <button type="button" id="srcBtn" data-src="search" aria-haspopup="dialog">Data sources: <b>all</b></button>
    <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Advanced search</button>
    <button type="button" id="qtBtn" aria-expanded="false" aria-controls="qtBox">Trace a passage</button>
+   <button type="button" id="ckBtn" aria-expanded="false" aria-controls="ckBox">Check an AI answer</button>
   </div>
   <div id="qtBox" hidden>
    <label for="qtIn">Paste a quotation to find where it appears, even when the wording differs</label>
    <textarea id="qtIn" rows="3" dir="auto" spellcheck="false" enterkeyhint="go" placeholder="A line of 3 to 80 words. Hebrew or Aramaic finds the most."></textarea>
    <p id="qtMsg" role="alert" hidden></p>
    <div class="qtrow"><button type="button" class="btn pri" id="qtGo">Trace it</button><span id="qtEx">Try: <button type="button" data-qtx="כל המקיים נפש אחת מישראל מעלה עליו הכתוב כאילו קיים עולם מלא"><bdi lang="he">כל המקיים נפש אחת מישראל…</bdi></button></span></div>
+  </div>
+  <div id="ckBox" hidden>
+   <label for="ckIn">Paste an answer from ChatGPT, Claude or another assistant to see which of its quotations can be found</label>
+   <textarea id="ckIn" rows="6" dir="auto" spellcheck="false" placeholder="The whole answer, with its quotations and references"></textarea>
+   <p id="ckMsg" role="alert" hidden></p>
+   <div class="qtrow"><button type="button" class="btn pri" id="ckGo">Check its sources</button><span id="ckEx"><button type="button" id="ckTry">Try a sample answer</button></span></div>
+   <p class="ckpv">The text goes to Sefaria to be checked. This site keeps none of it.</p>
   </div>
   <p class="qnote" id="scopeNote" hidden aria-live="polite"></p>
   <div id="rg" hidden>
@@ -1117,6 +1147,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
   </div>
  </section>
  <section id="qtOut" aria-labelledby="qtH" hidden></section>
+ <section id="ckOut" aria-labelledby="ckH" hidden></section>
  <div id="runBar" hidden role="status"><span id="runMsg"></span><button class="btn" id="runView" type="button">View map</button><button class="btn" id="runStop" type="button">Stop</button></div>
  <div id="scrim" hidden></div>
  <aside id="viewer" role="dialog" aria-modal="true" aria-label="Passage viewer" aria-hidden="true">
@@ -1818,7 +1849,7 @@ function kwic(r){
 }
 const tagBtns=(t,i)=>Object.entries(TAGS).map(([k,l])=>`<button type="button" data-t="${k}" data-i="${i}" aria-pressed="${t===k}">${l}</button>`).join('');
 function render(){
- if(S.q)qtOff();document.body.classList.toggle('landing',!S.q&&!QT.on);
+ if(S.q)qtOff();document.body.classList.toggle('landing',!S.q&&!QT.on&&!CK.on);
  $('#qtHint').hidden=!(S.q&&['plain','phrase'].includes(QP().kind)&&S.q.split(/\s+/).length>4);
  if(!S.vis&&!S.cmp)mxLoad();const mx=drawMx(),mxA=mx?mxAll():null,mxT=mx?{all:S.total+mxA.all.length,sef:S.total,gen:mxA.gen.length,dss:mxA.dss.length}[MX.src]:S.total;
  const cnt=$('#count');cnt.textContent=S.q?(S.err&&!S.total?'Search didn’t finish':(S.est?'about ':'')+cntN(mxT,S.est)+(mxT===1?' result':' results')):'';cntSeg();
@@ -5178,7 +5209,7 @@ $('#goVis').addEventListener('click',()=>{const typed=!!$('#q').value.trim();if(
 $('#q').addEventListener('input',e=>{e.target.dir=HEB.test(e.target.value)?'rtl':'ltr';if(!e.target.value&&!e.inputType)goHome()});
 /* the X in the search box (or Escape, or Enter on an empty box) clears that search: its results go and the home page is back. Backspacing to type another word doesn't, so the results stay until the next search. Browsers differ: Safari's X sends an input event with no inputType, Chrome's also a search event */
 $('#q').addEventListener('search',()=>{if(!$('#q').value.trim())goHome()});
-function goHome(){if(!S.q&&!QT.on)return;qtOff();
+function goHome(){if(!S.q&&!QT.on&&!CK.on)return;qtOff();
  S.req++;S.q='';S.err=null;S.stop=true;if(C.pipe)C.stop=true;S.vis=false;S.cmp=false;S.goRes=false;EX.want='';
  S.total=S.hits=0;S.once=null;S.est=false;S.hb=[];S.hy=[];S.rows=[];S.buckets=[];S.years=[];S.combo=null;S.collected=null;S.cinfo=null;S.cent=null;S.centRows=null;S.centBusy++;C.sample=null;S.tf='all';
  try{history.replaceState(null,'',location.pathname)}catch(e){}
@@ -5639,7 +5670,7 @@ function qtJoin(P,rows){
 }
 const qtBody=(x,heb,start)=>({query:x.q,type:'text',field:heb?'naive_lemmatizer':'exact',slop:x.slop,start,size:x.all?500:200,filters:[],filter_fields:[],source_proj:['ref','heRef','path','version','lang','comp_date','categories','languageFamilyName'],sort_method:'score',sort_fields:['pagesheetrank'],sort_score_missing:0.04});
 function qtMsg(t){const m=$('#qtMsg');m.textContent=t||'';m.hidden=!t}
-function qtOpen(on,focus){const b=$('#qtBox');b.hidden=!on;$('#qtBtn').setAttribute('aria-expanded',String(on));if(on&&focus)$('#qtIn').focus()}
+function qtOpen(on,focus){const b=$('#qtBox');b.hidden=!on;$('#qtBtn').setAttribute('aria-expanded',String(on));if(on)ckOpen(false);if(on&&focus)$('#qtIn').focus()}
 /* a text to trace: at once if it's short enough, otherwise into the box, to pick a line from */
 function qtFrom(text){
  const t=qtPlain(text).replace(/\s+/g,' ').trim(),n=qtWords(t).length;closeViewer();
@@ -5649,11 +5680,11 @@ function qtFrom(text){
 }
 const qtDir=()=>{const i=$('#qtIn');i.dir=!i.value||HEB.test(i.value)?'rtl':'ltr';if(!i.value)i.dir='auto'};
 /* leave the tracer: a new search or the home page takes over */
-function qtOff(){if(!QT.on)return;QT.on=false;QT.run++;QT.busy=false;document.body.classList.remove('tracing');$('#qtOut').hidden=true;$('#vtag').hidden=false}
+function qtOff(){ckOff();CK.back=false;if(!QT.on)return;QT.on=false;QT.run++;QT.busy=false;document.body.classList.remove('tracing');$('#qtOut').hidden=true;$('#vtag').hidden=false}
 async function qtRun(text){
  const all=qtWords(text=qtPlain(text).replace(/\s+/g,' ').trim());
  if(all.length<3){qtOpen(true,true);qtMsg(all.length?'Paste at least three words. For one or two words, use the search box above.':'Paste a passage first.');return}
- qtMsg('');qtOpen(false);
+ qtMsg('');qtOpen(false);if(CK.on){ckOff();CK.back=true}
  const back=S.q?{h:shareHash(),q:S.q}:QT.on?QT.back:null;if(S.q){goHome();$('#q').value=''}
  const id=++QT.run,P=all.slice(0,QT_MAX),heb=P.filter(p=>HEB.test(p.n)).length*2>P.length;
  Object.assign(QT,{on:true,text,P,heb,rows:[],back,busy:true,done:0,plan:[],fail:0,more:0,cut:all.length-P.length,lv:'all',corp:'',cent:null,shown:QT_PAGE,word:-1,at:today(),err:null});
@@ -5715,7 +5746,7 @@ function qtDrawWords(st){
 function qtDraw(){
  const o=$('#qtOut');document.body.classList.toggle('tracing',QT.on);o.hidden=!QT.on;if(!QT.on)return;
  const dir=dirOf(QT.text),P=QT.P,shown=QT.cut?QT.text.slice(0,P[P.length-1].i+P[P.length-1].t.length)+' …':QT.text;
- let h=`<div class="sech"><h2 id="qtH" tabindex="-1">Where this passage appears</h2><div class="tools"><button type="button" class="btn" data-qt="edit">Change the passage</button>${QT.back?`<button type="button" class="btn" data-qt="back">Back to <bdi>“${esc(QT.back.q.length>24?QT.back.q.slice(0,24)+'…':QT.back.q)}”</bdi></button>`:''}</div></div><blockquote class="qtq" dir="${dir}">${esc(shown)}</blockquote>${QT.cut?`<p class="muted small">Only the first ${QT_MAX} words were traced.</p>`:''}`;
+ let h=`<div class="sech"><h2 id="qtH" tabindex="-1">Where this passage appears</h2><div class="tools"><button type="button" class="btn" data-qt="edit">Change the passage</button>${CK.back?'<button type="button" class="btn" data-qt="ck">Back to the answer</button>':''}${QT.back?`<button type="button" class="btn" data-qt="back">Back to <bdi>“${esc(QT.back.q.length>24?QT.back.q.slice(0,24)+'…':QT.back.q)}”</bdi></button>`:''}</div></div><blockquote class="qtq" dir="${dir}">${esc(shown)}</blockquote>${QT.cut?`<p class="muted small">Only the first ${QT_MAX} words were traced.</p>`:''}`;
  if(QT.busy){o.innerHTML=h+'<div id="qtWait" role="status"><span></span><div class="qtbar"><i></i></div></div>';qtWait();return}
  const R=QT.rows,n=R.length,retry='<button type="button" class="btn" data-qt="again">Try again</button>';
  if(!n){o.innerHTML=h+(QT.fail?`<p class="empty err">${esc(netErr(QT.err))} ${retry}</p>`:`<p class="empty">No passage in Sefaria’s library shares enough of this wording. Try a shorter, more distinctive line${QT.heb?'':', or its Hebrew or Aramaic wording, since translations differ from one another'}.</p>`);return}
@@ -5764,6 +5795,7 @@ $('#qtOut').addEventListener('click',async e=>{
  if(a==='first'){openRef(QT.first);return}
  if(a==='edit'){$('#qtIn').value=QT.text;qtDir();qtMsg('');qtOpen(true,true);$('#qtBox').scrollIntoView({block:'center'});return}
  if(a==='again'){qtRun(QT.text);return}
+ if(a==='ck'){ckBack();return}
  if(a==='back'){const q=applyHash(QT.back.h.slice(1));setMode(S.mode);syncOpts();chips();$('#q').value=q;$('#q').dir=dirOf(q);search(0,true);return}
  if(a==='orig'){b.disabled=true;b.textContent='Loading…';const id=QT.run;try{const d=await api('/api/v3/texts/'+encodeURIComponent(QT.top.ref)+'?version=primary&return_format=text_only');if(id===QT.run)qtFrom(qtOrig(d))}catch(x){if(id===QT.run){b.disabled=false;b.textContent=netErr(x)}}return}
  if(a==='csv'){const q=x=>'"'+String(x??'').replace(/"/g,'""')+'"';track('export',{what:'trace-csv'});
@@ -5772,6 +5804,255 @@ $('#qtOut').addEventListener('click',async e=>{
  if(a==='lv'){QT.lv=v;QT.shown=QT_PAGE}else if(a==='cent'){const c=v==='u'?'u':+v;QT.cent=QT.cent===c?null:c;QT.shown=QT_PAGE}else if(a==='word')QT.word=QT.word===+v?-1:+v;else if(a==='more')QT.shown+=QT_PAGE;
  qtDraw();const f=$('#qtOut').querySelector(`[data-qt="${k}"]`);if(f)f.focus({preventScroll:true});
 });
+/* ---------- check an AI answer ----------
+   Paste an answer from ChatGPT, Claude or another assistant. The site picks out its quotations, asks Sefaria which references it names,
+   reads each quotation against the passage named beside it (then the passages around that), and only if it isn't there traces it through
+   the library. It says where wording was found and what differs. It can't say whether the answer understood its sources. */
+const CK={on:false,run:0,raw:'',T:'',Q:[],C:[],busy:false,err:null,short:0,cut:0,rest:0,at:'',c:new Map()};
+/* how much of a quotation has to match: less at the passage the answer names, where unrelated sentences reach at most .3 */
+const CK_LEN=30000,CK_MAX=25,CK_OK=.6,CK_AT=.42;
+const CK_ST={ok:['Found','✓'],chg:['Found, wording differs','≈'],else:['Found somewhere else','↷'],none:['Not found','?'],err:['Not checked','!']};
+/* the answer without its markdown, and where its block quotations are */
+function ckClean(raw){
+ let T='';const blocks=[];let cur=null;
+ raw.replace(/\r\n?/g,'\n').replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g,'').replace(/\u00a0/g,' ').split('\n').forEach(l=>{
+  const m=l.match(/^\s*((?:>\s?)+)(.*)$/);let t=m?m[2]:l;
+  t=t.replace(/^\s{0,3}#{1,6}\s+/,'').replace(/!?\[([^\]\n]*)\]\((?:[^()\n]|\([^()\n]*\))*\)/g,'$1').replace(/\*\*|__|`/g,'').replace(/(^|[^\p{L}\p{N}*])\*(?=\S)|(\S)\*(?![\p{L}\p{N}*])/gu,'$1$2').replace(/(^|[^\p{L}\p{N}_])_(?=\S)|(\S)_(?![\p{L}\p{N}_])/gu,'$1$2');
+  const s=T.length;T+=t+'\n';
+  if(m&&t.trim()){if(!cur)blocks.push(cur={s,e:0});cur.e=s+t.length}else cur=null});
+ return{T:T.replace(/\n+$/,''),blocks};
+}
+const ckHe=s=>{const w=qtWords(s);return w.filter(x=>HEB.test(x.n)).length*2>w.length};
+const ckMin=s=>ckHe(s)?3:4;
+/* the quotations: text in quotation marks, block quotations, and in an English answer any run of Hebrew. cites are the references Sefaria read, so that they aren't taken for quotations */
+function ckQuotes(T,blocks,cites){
+ const out=[];let short=0;const L='[\\p{L}\\p{M}]';
+ const hits=(s,e)=>out.some(q=>s<q.e&&e>q.s);
+ const add=(s,e)=>{while(s<e&&/[\s"“”„'‘’«».,;:!?…()\[\]–—-]/.test(T[s]))s++;while(e>s&&/[\s"“”„'‘’«».,;:!?…(\[–—-]/.test(T[e-1]))e--;
+  const t=T.slice(s,e),n=qtWords(t).length;if(!n||hits(s,e))return 0;if(cites.some(c=>c.s<e&&c.e>s&&(Math.min(c.e,e)-Math.max(c.s,s))>.6*(e-s)))return 0;
+  if(n<ckMin(t)){if(n>1)short++;return 0}out.push({s,e,t,n});return n};
+ let at=0;T.split('\n').forEach(p=>{const o=at;at+=p.length+1;if(!p.trim())return;
+  for(const re of[/“([^“”]+)”/g,/„([^„“”]+)[“”]/g,/«([^«»]+)»/g])for(const m of p.matchAll(re))add(o+m.index+1,o+m.index+m[0].length-1);
+  /* straight marks pair up along the paragraph; one between two letters is part of a word, as in רש"י */
+  const q=[];for(let i=0;i<p.length;i++)if(p[i]==='"'&&!(new RegExp(L,'u').test(p[i-1]||'')&&new RegExp(L,'u').test(p[i+1]||'')))q.push(i);
+  for(let i=0;i<q.length;){const a=q[i],b=q[i+1];if(b===undefined)break;if(/\s/.test(p[a+1]||' ')){i++;continue}add(o+a+1,o+b);i+=2}
+  for(const m of p.matchAll(/(^|[^\p{L}\p{N}])‘((?:[^‘’]|’(?=\p{L}))+)’/gu)){const s=o+m.index+m[1].length+1;add(s,s+m[2].length)}
+  for(const m of p.matchAll(/(^|[\s(\[—–])'((?:[^'\n]|'(?=\p{L}))+)'(?![\p{L}\p{N}])/gu)){const s=o+m.index+m[1].length+1;add(s,s+m[2].length)}
+ });
+ /* a block quotation counts whole, unless quotation marks already picked it out. Hebrew and its translation under it are two quotations, and a line that starts with a dash is its source */
+ blocks.forEach(b=>{let at=b.s,run=null;const end=()=>{if(run)add(run.s,run.e);run=null};
+  T.slice(b.s,b.e).split('\n').forEach(l=>{const s=at,e=at+l.length;at=e+1;if(!l.trim()||/^\s*[—–(\[-]/.test(l)||hits(s,e)||cites.some(c=>c.s<e&&c.e>s&&c.e-c.s>.6*l.trim().length)){end();return}
+   const h=ckHe(l);if(run&&run.h!==h)end();if(run)run.e=e;else run={s,e,h}});end()});
+ {const w=qtWords(T),la=w.filter(x=>!HEB.test(x.n)).length;if(la>4&&la>w.length*.2)for(const m of T.matchAll(/[\u05d0-\u05ea][\u0590-\u05ff .,:;!?'"’”׳״…–-]*[\u0590-\u05ff]/g)){const n=qtWords(m[0]).length;if(n>=4)add(m.index,m.index+m[0].length)}}
+ return{Q:out.sort((a,b)=>a.s-b.s),short};
+}
+/* the references named in the answer, as Sefaria's own reference finder reads them. It takes one language at a time, so Hebrew ones get their own pass */
+async function ckRefs(T){
+ const cps=Array.from(T),pos=[0];for(const c of cps)pos.push(pos[pos.length-1]+c.length);const flatT=cps.map(c=>c.length>1?' ':c).join('');
+ const one=async t=>{const d=await api('/api/find-refs?with_text=0',{text:{title:'',body:t}});
+  for(let i=0;i<40;i++){const x=await api('/api/async/'+encodeURIComponent(d.task_id));if(x.ready){if(x.state&&x.state!=='SUCCESS')break;return x.result.body.results}await sleep(i<6?400:1000)}throw new Error('TIMEOUT')};
+ const heb=HEB.test(T),lat=/\p{Script=Latin}/u.test(T),L=[];
+ if(lat)L.push(one(heb?flatT.replace(/[\u0590-\u05ff]/g,' '):flatT));if(heb)L.push(one(lat?flatT.replace(/[^\u0590-\u05ff\n\s\d.,:;()[\]'"-]/g,' '):flatT));
+ const out=[];(await Promise.all(L)).flat().filter(x=>!x.linkFailed||/\p{L}{3}/u.test(x.text)&&(/\p{Script=Latin}/u.test(x.text)?/\d/.test(x.text):/\s[\u05d0-\u05ea'"׳״]{1,5}$|\d/.test(x.text)&&/\s/.test(x.text.trim()))).sort((a,b)=>a.linkFailed-b.linkFailed||a.startChar-b.startChar).forEach(x=>{const s=pos[x.startChar],e=pos[x.endChar];
+  if(!out.some(c=>s<c.e&&e>c.s))out.push({s,e,t:T.slice(s,e),refs:x.linkFailed?null:x.refs})});
+ return out.sort((a,b)=>a.s-b.s);
+}
+/* a passage from Sefaria, asked for once per check */
+function ckText(ref,heb){const k=(heb?'h|':'e|')+ref;if(!CK.c.has(k))CK.c.set(k,api('/api/v3/texts/'+encodeURIComponent(ref)+'?version='+(heb?'hebrew':'english')+'|all').catch(e=>{if(!/HTTP 404/.test(e.message))CK.c.delete(k);throw e}));return CK.c.get(k)}
+/* the quotation split where it leaves words out, so each piece is looked for on its own */
+function ckP(t,F){const P=qtWords(t).slice(0,240);qtWeigh(P,F);const cut=[0];for(const m of t.matchAll(/…|\.\s?\.\s?\.|\[\s*\]/g)){const i=P.findIndex(p=>p.i>m.index);if(i-cut[cut.length-1]>=3&&P.length-i>=3)cut.push(i)}return{P,cut:[...cut,P.length]}}
+/* every word there and nothing added between them is the same wording; anything else is a change worth seeing, down to a missing "not" */
+function ckJudge(q,f){
+ const W=qtWords(f),got=new Map(),parts=[];if(!W.length)return null;
+ for(let k=0;k<q.cut.length-1;k++){const a=q.cut[k],r=qtAlign(q.P.slice(a,q.cut[k+1]),W);if(!r.pairs.length)continue;const pairs=r.pairs.map(p=>[p[0]+a,p[1],p[2]]);pairs.forEach(p=>got.set(p[0],p[2]));parts.push({f,W,pairs,score:r.score})}
+ if(!parts.length)return null;const j=qtScore(q.P,got,parts);
+ j.exact=q.P.every((_,i)=>got.get(i)>=.9)&&parts.every(x=>{const a=x.pairs;return a[a.length-1][1]-a[0][1]+1===a.length});return j;
+}
+const ckBetter=(a,b)=>!b||a.j.exact&&!b.j.exact||a.j.exact===b.j.exact&&a.j.info>b.j.info;
+/* the quotation against every edition of a passage in its language. Bold in the Steinsaltz Talmud is the translation itself and the rest is explanation, so it is read both ways */
+function ckAgainst(q,d){
+ let best=null;
+ (d.versions||[]).slice(0,40).forEach(v=>{const seg=[];const walk=(t,path)=>{if(Array.isArray(t))t.forEach((x,i)=>walk(x,[...path,i+1]));else if(t)seg.push([String(t).replace(/<br\s*\/?>|&(?!amp|lt|gt)#?\w+;/g,' ').replace(/&amp;/g,'&'),path])};walk(v.text,[]);
+  const ways=[s=>qtPlain(s)];if(seg.some(s=>/<b>/.test(s[0])))ways.push(s=>[...s.matchAll(/<b>(.*?)<\/b>/gs)].map(m=>qtPlain(m[1])).join(' '));
+  ways.forEach(way=>{let f='';const at=[];seg.forEach(([t,p])=>{const x=way(t).replace(/\s+/g,' ').trim();if(!x)return;at.push([f.length,p]);f+=x+' '});if(f.length>4e5)return;
+   const j=ckJudge(q,f.trim());if(!j)return;const x={j,v};if(!ckBetter(x,best))return;
+   const p0=j.parts.map(x=>x.W[x.pairs[0][1]].i),p1=j.parts.map(x=>x.W[x.pairs[x.pairs.length-1][1]].i),seg1=i=>{let r=at[0];for(const a of at)if(a[0]<=i)r=a;return r[1]};
+   const a=seg1(Math.min(...p0)),b=seg1(Math.max(...p1));let ref=d.ref;
+   if(a.length&&!d.isSpanning&&!/\d[ab]?-\d/.test(ref)){ref+=(/\d[ab]?$/.test(ref)?':':' ')+a.join(':');if(a.length===1&&b[0]>a[0])ref+='-'+b[0]}
+   best={...x,ref}})});
+ return best&&{...best,he:d.heRef||'',path:[...(d.categories||[]),d.indexTitle].filter(Boolean).join('/'),heb:q.heb};
+}
+const ckGood=(x,min=CK_OK)=>!!x&&x.j.cov>=min&&x.j.got.size>=3;
+/* the library, in two rounds of short searches. The place the answer names, or its book, wins over others as close; then the oldest */
+async function ckTrace(q,run,book){
+ const P=q.P.slice(0,QT_MAX),all=qtPlan(P),n=all.length,pick=k=>Array.from({length:Math.min(k,n)},(_,i)=>all[Math.round(i*(n-1)/Math.max(1,Math.min(k,n)-1))]),first=pick(5),rounds=[first,pick(12).filter(x=>!first.includes(x))];
+ const found=new Map();let fail=0,sent=0,rows=[];
+ for(const r of rounds){const todo=[...r];
+  await Promise.all([0,1].map(async()=>{while(todo.length&&run===CK.run){const x=todo.shift();sent++;try{const d=await api('/api/search-wrapper',{...qtBody(x,q.heb,0),size:200});
+   (d.hits&&d.hits.hits||[]).forEach(h=>{const r=parse({hits:{hits:[h]}}).rows[0];let f=found.get(r.ref+'|'+r.ver);if(!f)found.set(r.ref+'|'+r.ver,f={r,fr:new Set()});const hl=h.highlight||{};(hl.naive_lemmatizer||hl.exact||Object.values(hl)[0]||[]).forEach(t=>f.fr.add(qtPlain(t)))})}catch(e){fail++;CK.err=e}}}));
+  if(run!==CK.run)return null;
+  rows=[...found.values()].map(f=>({r:f.r,j:qtJudge(P,[...f.fr])})).filter(x=>x.j.ok).sort((a,b)=>b.j.cov-a.j.cov);
+  if(rows.length&&rows[0].j.cov>=.9)break}
+ if(fail&&fail===sent)throw CK.err||new Error('HTTP 500');
+ if(!rows.length)return{fail};
+ const top=rows[0].j.cov,yr=r=>rowYear(r)??1e9,near=rows.filter(x=>x.j.cov>=top-.08).sort((a,b)=>(bookOf(b.r)===book)-(bookOf(a.r)===book)||yr(a.r)-yr(b.r)||b.j.cov-a.j.cov);
+ /* excerpts can be cut short, so the best few are read in full */
+ let best=null;for(const x of near.slice(0,3)){try{const g=ckAgainst(q,await ckText(x.r.ref,q.heb));if(g){g.date=x.r.date;if(ckGood(g)&&(!best||ckBetter(g,best)&&g.j.info>best.j.info*1.05))best=g;else best=best||g;if(best.j.exact)break}}catch(e){fail++;CK.err=e}if(run!==CK.run)return null}
+ return{fail,best,n:new Set(rows.filter(x=>x.j.cov>=CK_OK).map(x=>x.r.ref)).size};
+}
+/* the references nearest a quotation, likeliest first: in brackets or after a dash just behind it, then the closest one in the paragraph, then the lines around it */
+function ckNear(T,q,C,Q){
+ const right=(o,c)=>c.s>=o.e&&/^["”’'».,;:!?\s]*[(\[—–-][^)\]\n]{0,40}$/.test(T.slice(o.e,c.s)),pair=o=>HEB.test(o.t)!==HEB.test(q.t)&&Math.min(Math.abs(o.s-q.e),Math.abs(q.s-o.e))<40;
+ return C.filter(c=>(c.refs||/\d/.test(c.t))&&!(c.s>=q.s&&c.e<=q.e)).map(c=>{const aft=c.s>=q.e,gap=aft?T.slice(q.e,c.s):T.slice(c.e,q.s),nl=(gap.match(/\n+/g)||[]).length;
+  if(nl>2||gap.length>500)return null;let pen=nl>1?60:0;const others=Q.filter(o=>o!==q&&!pair(o));
+  if(!right(q,c)){if(aft&&/[.!?]["”’']?\s/.test(gap.slice(1)))pen+=80;pen+=100*others.filter(o=>aft?o.s>=q.e&&o.e<=c.s:o.s>=c.e&&o.e<=q.s).length;if(others.some(o=>right(o,c)&&Math.abs(c.s-o.e)<60))pen+=150}else pen=-250;
+  return{c,d:gap.length+nl*30+pen,own:pen<120}}).filter(Boolean).sort((a,b)=>a.d-b.d);
+}
+async function ckOne(q,run,F){
+ q.heb=ckHe(q.t);Object.assign(q,ckP(q.t,F));{const N=ckNear(CK.T,q,CK.C,CK.Q);q.cite=N[0]&&N[0].own?N[0].c:null;q.near=N.slice(0,3).map(x=>x.c)}
+ const refs=[...new Set(q.near.flatMap(c=>c.refs||[]))].slice(0,4);let bad=0;
+ const look=async ref=>{try{const d=await ckText(ref,q.heb);return{d,x:ckAgainst(q,d)}}catch(e){if(!/HTTP 404/.test(e.message)){bad++;CK.err=e}return{}}};
+ const at=[];for(const ref of refs){const g=await look(ref);if(run!==CK.run)return;at.push(g);if(ckGood(g.x,CK_AT)&&ckBetter(g.x,q.hit)){q.hit=g.x;if(g.x.j.exact)break}}
+ if(q.hit){q.st=q.hit.j.exact?'ok':'chg';return}
+ q.seen=at[0]&&at[0].x&&q.cite&&q.cite.refs&&q.cite.refs[0]===refs[0]?at[0].x:null;
+ /* numbering differs between editions, so the rest of the chapter, or the pages before and after */
+ const d0=at[0]&&at[0].d;if(d0)for(const ref of d0.sectionRef&&d0.sectionRef!==d0.ref?[d0.sectionRef]:[d0.next,d0.prev].filter(Boolean)){const g=await look(ref);if(run!==CK.run)return;if(ckGood(g.x)){q.hit=g.x;q.st='else';return}}
+ const t=await ckTrace(q,run,d0&&d0.indexTitle);if(!t||run!==CK.run)return;
+ if(ckGood(t.best)){q.hit=t.best;q.also=t.n;q.st=q.cite?'else':t.best.j.exact?'ok':'chg';return}
+ if(t.best&&t.best.j.cov>=.35&&!q.seen)q.close=t.best;
+ q.fail=t.fail+bad;q.st=q.fail?'err':'none';
+}
+/* a reference that isn't beside a quotation still has to exist. Sefaria's own words say why when it doesn't */
+async function ckRef(c,run){
+ const ref=c.refs?c.refs[0]:c.t.replace(/\s+/g,' ').trim();
+ if(!c.refs&&!/[\d\u05d0-\u05ea]/.test(ref)){c.st='skip';return}
+ try{const u=url('/api/v3/texts/'+encodeURIComponent(ref)+'?version=primary'),r=await fx(u,{headers:keyed(u)});if(run!==CK.run)return;
+  if(r.ok){const d=await r.json();c.refs=c.refs||[d.ref];c.st=(d.versions||[]).length||(d.available_versions||[]).length?'ok':'none';c.d=d;return}
+  let m='';try{m=String((await r.json()).error||'')}catch(e){}
+  c.st=r.status>=500||r.status===429?'err':/ends at|out of bounds|no text|doesn.t exist/i.test(m)||c.refs?'none':'unread';c.why=/ends at/i.test(m)?m:'';
+ }catch(e){c.st='err'}
+}
+function ckOff(){if(!CK.on)return;CK.on=false;CK.run++;CK.busy=false;document.body.classList.remove('tracing');$('#ckOut').hidden=true;$('#vtag').hidden=false}
+/* back from tracing one of its quotations: the finished check is still here, an unfinished one starts again */
+function ckBack(){qtOff();if(CK.done){CK.on=true;$('#vtag').hidden=true;try{history.replaceState(null,'',location.pathname)}catch(e){}render();ckDraw();$('#ckOut').scrollIntoView({block:'start'})}else ckRun(CK.raw)}
+function ckMsg(t){const m=$('#ckMsg');m.textContent=t||'';m.hidden=!t}
+function ckOpen(on,focus){$('#ckBox').hidden=!on;$('#ckBtn').setAttribute('aria-expanded',String(on));if(on){qtOpen(false);if(focus)$('#ckIn').focus()}}
+async function ckRun(raw){
+ raw=String(raw||'');if(qtWords(raw).length<4){ckOpen(true,true);ckMsg('Paste the answer first, with its quotations.');return}
+ ckMsg('');ckOpen(false);if(S.q){goHome();$('#q').value=''}qtOff();
+ const run=++CK.run,cut=raw.length>CK_LEN,{T,blocks}=ckClean(raw.slice(0,CK_LEN));
+ Object.assign(CK,{on:true,raw,T,Q:[],C:[],busy:true,done:false,err:null,short:0,cut,rest:0,at:today(),c:new Map(),stage:'refs',reffail:false});
+ $('#vtag').hidden=true;try{history.replaceState(null,'',location.pathname)}catch(e){}render();ckDraw();
+ requestAnimationFrame(()=>$('#ckOut').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
+ const[F,C]=await Promise.all([cmFreq(),ckRefs(T).catch(e=>{CK.err=e;return null})]);if(run!==CK.run)return;
+ CK.reffail=!C;CK.C=C||[];const{Q,short}=ckQuotes(T,blocks,CK.C);CK.short=short;CK.rest=Math.max(0,Q.length-CK_MAX);CK.Q=Q.slice(0,CK_MAX);CK.stage='quotes';
+ track('check-answer',{quotes:Q.length,refs:CK.C.length});ckDraw();
+ /* the same words quoted twice are looked up once */
+ const same=new Map(),todo=CK.Q.filter(q=>{const k=qtWords(q.t).map(w=>w.n).join(' ')+'|'+(((ckNear(T,q,CK.C,CK.Q)[0]||{c:{}}).c.refs||''));if(same.has(k)){q.twin=same.get(k);return false}same.set(k,q);return true});
+ const refs=CK.C.slice(0,60);
+ await Promise.all([...[0,1].map(async()=>{while(todo.length&&run===CK.run){const q=todo.shift();try{await ckOne(q,run,F)}catch(e){CK.err=e;q.st='err'}if(run===CK.run)ckDraw()}}),
+  (async()=>{for(const c of refs){if(run!==CK.run)return;await ckRef(c,run)}})()]);
+ if(run!==CK.run)return;CK.Q.forEach(q=>{if(q.twin){const{s,e,t,twin}=q;Object.assign(q,twin,{s,e,t,twin})}});
+ CK.busy=false;CK.done=true;ckDraw();
+}
+const ckN=(n,s)=>`${n.toLocaleString()} ${s}${n===1?'':'s'}`;
+const ckRow=x=>({ref:x.ref,he:x.he,path:x.path,ver:x.v.versionTitle,lang:x.v.language,fam:x.v.languageFamilyName,date:x.date,frag:x.j.parts.map(p=>qtMark(p,true)).join(' … ')});
+const ckFrag=x=>x.j.parts.map(p=>qtMark(p)).join(' … ');
+/* the words of the quotation that the passage doesn't have, or has in another form */
+const ckGone=(q,x)=>q.P.filter((_,i)=>!(x.j.got.get(i)>=.9)).map(p=>p.t);
+/* the passage's own words that the quotation leaves out between the ones it keeps */
+const ckLeft=x=>x.j.parts.flatMap(p=>{const hit=new Set(p.pairs.map(a=>a[1])),a=p.pairs[0][1],z=p.pairs[p.pairs.length-1][1];return p.W.slice(a,z+1).filter((_,i)=>!hit.has(a+i))});
+const CK_NOT=/^(not|no|never|nor|neither|without|cannot|לא|ולא|שלא|אין|ואין|אל|ואל|בלא|בלי)$/;
+const ckBdi=t=>`<bdi dir="${dirOf(t)}">${esc(t)}</bdi>`;
+const ckList=L=>{const a=L.filter((t,i)=>L.findIndex(u=>u.toLowerCase()===t.toLowerCase())===i);return a.slice(0,7).map(t=>`“${t}”`).join(', ')+(a.length>7?` and ${a.length-7} more`:'')};
+/* what was found, in one or two sentences. Used on the card and in the copied report */
+function ckSay(q){
+ const x=q.hit,at=q.cite?q.cite.refs?q.cite.refs[0]:q.cite.t:'',real=q.cite&&q.cite.refs&&q.cite.st!=='none',gone=x?ckGone(q,x):[],left=x?ckLeft(x):[],no=left.find(w=>CK_NOT.test(w.n)&&!q.P.some((p,i)=>CK_NOT.test(p.n)&&!(x.j.got.get(i)>=.9)));
+ const diff=x&&!x.j.exact?(no?` The passage has “${no.t}” where the quotation leaves it out, which can reverse the meaning.`:'')+(gone.length?` In the quotation but not the passage: ${ckList(gone)}.`:'')+(left.length&&left.length<8?` In the passage but not the quotation: ${ckList(left.map(w=>w.t))}.`:''):'';
+ if(q.st==='ok')return at?`The same wording is in ${x.ref}, as the answer says.`:`The same wording is in ${x.ref}. The answer gives no reference beside it.`;
+ if(q.st==='chg')return(at?`${x.j.cov<CK_OK?'Some':'Most'} of this wording is in ${x.ref}, where the answer puts it.`:`Most of this wording is in ${x.ref}. The answer gives no reference beside it.`)+diff;
+ if(q.st==='else')return`${x.j.exact?'This wording':'Most of this wording'} is in ${x.ref}, but the reference beside it is ${at}${real?'':', which Sefaria doesn’t have'}.`+diff;
+ if(q.st==='err')return'Sefaria didn’t answer every search for this one, so it isn’t settled either way.';
+ const tr=q.heb?'':' It may be the assistant’s own translation, a translation Sefaria doesn’t have, or made up.';
+ if(q.seen)return`${at} is a real passage, but this wording isn’t in it${q.heb?'':' in any English translation Sefaria has'}, or found elsewhere in the library.${tr}`;
+ if(at&&!real)return`This wording wasn’t found in Sefaria’s library, and Sefaria doesn’t have the reference beside it, ${at}.${tr}`;
+ if(at)return`This wording wasn’t found at ${at} or elsewhere in Sefaria’s library.${tr}`;
+ return`This wording wasn’t found in Sefaria’s library, and the answer gives no reference beside it that could be checked.${tr}`;
+}
+const ckCount=()=>{const n={ok:0,chg:0,else:0,none:0,err:0};CK.Q.forEach(q=>{if(q.st)n[q.st]++});return n};
+const ckBadRefs=()=>CK.C.filter(c=>c.st==='none'||c.st==='unread');
+/* the answer as pasted, with each quotation and doubtful reference marked in place */
+function ckMarked(){
+ const T=CK.T,L=[...CK.Q.map((q,i)=>({s:q.s,e:q.e,q,i})),...CK.C.filter(c=>c.st&&c.st!=='skip'&&!CK.Q.some(q=>c.s<q.e&&c.e>q.s)).map(c=>({s:c.s,e:c.e,c}))].sort((a,b)=>a.s-b.s);let out='',at=0;
+ L.forEach(m=>{if(m.s<at)return;out+=esc(T.slice(at,m.s));const t=esc(T.slice(m.s,m.e));at=m.e;
+  if(m.q){const st=m.q.st;out+=`<a href="#" role="button" class="ckm ${st||'wait'}" data-ck="go:${m.i}" title="${st?CK_ST[st][0]:'Checking'}"><bdi>${t}</bdi><sup>${m.i+1}${st?' '+CK_ST[st][1]:''}</sup></a>`}
+  else if(m.c.st==='ok')out+=`<a href="${esc(sUrl(m.c.refs[0]))}" target="_blank" rel="noopener" class="ckr">${t}</a>`;
+  else out+=m.c.st==='err'?t:`<span class="ckr bad">${t}<sup>?</sup></span>`});
+ return(out+esc(T.slice(at))).split(/\n{2,}/).map(p=>`<p dir="auto">${p.replace(/\n/g,'<br>')}</p>`).join('');
+}
+function ckCard(q,i){
+ const x=q.hit||q.seen||q.close,st=q.st,show=x&&(q.hit||x.j.cov>=.15);
+ if(!st)return`<li id="ckq${i}" class="ckc" tabindex="-1"><div class="ckh"><b class="ckn">${i+1}</b><span class="ckst wait">Checking…</span></div><blockquote dir="${dirOf(q.t)}">${esc(q.t)}</blockquote></li>`;
+ const lead=q.hit?x.ref:q.seen?`What ${x.ref} says, where it comes closest`:x?`The closest passage found, ${x.ref}, shares only some of its words`:'';
+ return`<li id="ckq${i}" class="ckc ${st}" tabindex="-1"><div class="ckh"><b class="ckn">${i+1}</b><span class="ckst ${st}"><i aria-hidden="true">${CK_ST[st][1]}</i> ${CK_ST[st][0]}</span></div>
+ <blockquote dir="${dirOf(q.t)}">${esc(q.t)}</blockquote><p>${esc(ckSay(q)).replace(/“([^”]*)”/g,(m,t)=>`“<bdi>${t}</bdi>”`)}</p>
+ ${show?`<div class="cksrc"><h4>${esc(lead)}</h4><p dir="${q.heb?'rtl':'ltr'}">${ckFrag(x)}</p><small>${esc(x.v.versionTitle||'')}</small></div>`:''}
+ <div class="ckb">${x?`<button type="button" class="btn" data-ck="open:${i}">Open the passage</button>`:''}<button type="button" class="btn" data-ck="trace:${i}">Trace this quotation</button></div></li>`;
+}
+function ckDraw(){
+ const o=$('#ckOut');document.body.classList.toggle('tracing',CK.on||QT.on);o.hidden=!CK.on;if(!CK.on)return;
+ const Q=CK.Q,n=ckCount(),done=Q.filter(q=>q.st||q.twin).length,fo=document.activeElement&&o.contains(document.activeElement)&&document.activeElement.dataset.ck;
+ let h=`<div class="sech"><h2 id="ckH" tabindex="-1">Quotations in this answer</h2><div class="tools"><button type="button" class="btn" data-ck="edit">Check another answer</button>${!CK.busy&&Q.length?'<button type="button" class="btn" data-ck="report">Copy a report</button>':''}</div></div>`;
+ if(CK.busy)h+=`<div class="ckwait" role="status"><span>${CK.stage==='refs'?'Finding the quotations and references…':`Checking against Sefaria’s library: ${done} of ${ckN(Q.length,'quotation')} done…`}</span><div class="qtbar"><i style="width:${CK.stage==='refs'?4:Math.max(6,done/Math.max(1,Q.length)*100).toFixed(0)}%"></i></div></div>`;
+ const bad=ckBadRefs();
+ if(!CK.busy){
+  if(Q.length)h+=`<p class="qtsum"><b>${ckN(Q.length,'quotation')} checked.</b> ${['ok','chg','else','none','err'].filter(k=>n[k]).map(k=>`<span class="ckst ${k}"><i aria-hidden="true">${CK_ST[k][1]}</i> ${CK_ST[k][0]}: ${n[k]}</span>`).join(' ')}</p>`;
+  else h+='<p class="empty">No quotations to check. The site looks for text in quotation marks, block quotations, and Hebrew inside an English answer, of at least four words (three in Hebrew). If the answer quotes without marking it, add quotation marks around the words and check again.</p>';
+  if(CK.reffail)h+=`<p class="qtnote">Sefaria didn’t return the references in this answer, so the quotations were looked for across the whole library instead. <button type="button" class="linkbtn" data-ck="again">Try again</button></p>`;
+  else if(n.err)h+=`<p class="qtnote">${esc(netErr(CK.err))} <button type="button" class="linkbtn" data-ck="again">Check again</button></p>`;
+  if(bad.length)h+=`<div class="qtnote ckrefs"><b>References to look at</b><ul>${bad.map(c=>`<li>${ckBdi(c.t)}: ${c.st==='none'?`Sefaria has no such passage.${c.why?' '+esc(c.why):''}`:'Sefaria couldn’t read this reference. The place may not exist, or the book may go by another name there.'}</li>`).join('')}</ul></div>`;
+  h+='<p class="cknote">Found means the words are real, not that the answer explains them correctly. Not found means this site couldn’t find them in Sefaria’s library, which doesn’t prove they were made up.</p>';
+  const more=[CK.short?`${ckN(CK.short,'shorter quoted phrase')} skipped, since a few words turn up almost anywhere.`:'',CK.rest?`Only the first ${CK_MAX} quotations were checked; ${CK.rest} more ${CK.rest===1?'was':'were'} left.`:'',CK.cut?`Only the first ${CK_LEN.toLocaleString()} characters were read.`:''].filter(Boolean);if(more.length)h+=`<p class="muted small">${more.join(' ')}</p>`}
+ if(CK.stage!=='refs'){h+=`<div class="ckg${Q.length?'':' one'}"><section class="ckans" aria-label="The answer, marked"><h3>The answer, marked</h3>${ckMarked()}</section>${Q.length?`<section aria-label="Each quotation"><h3>Each quotation</h3><p class="cmpkey qtkey"><span><mark>Marked</mark> words are in the quotation.</span><span><u>Underlined</u> words are different or added.</span></p><ol class="ckl">${Q.map(ckCard).join('')}</ol></section>`:''}</div>`;
+  h+=`<details class="cmore" id="ckHow"${$('#ckHow[open]')?' open':''}><summary>How checking works</summary><p>The answer goes to Sefaria’s reference finder, which reads the places it names. Each quotation is compared, word by word, with every edition Sefaria has of the passage named beside it, then with the rest of that chapter or the pages around it. If it isn’t there, a few short searches look for it across the library, the way Trace a passage does. Vowels, prefixes and fuller or shorter Hebrew spellings don’t count as differences. The site keeps nothing you paste. Hebrew and Aramaic are checked best; an English quotation can only be matched to the translations Sefaria has.</p></details>`}
+ o.innerHTML=h;if(fo){const b=o.querySelector(`[data-ck="${fo}"]`);if(b)b.focus({preventScroll:true})}
+}
+function ckReport(){
+ const n=ckCount(),bad=ckBadRefs();
+ return[`Quotations checked with Mareh Makom (${location.origin+location.pathname}) against Sefaria’s library, ${CK.at}.`,`${ckN(CK.Q.length,'quotation')}: ${['ok','chg','else','none','err'].filter(k=>n[k]).map(k=>`${n[k]} ${CK_ST[k][0].toLowerCase()}`).join('; ')}.`,'',
+  ...CK.Q.flatMap((q,i)=>[`${i+1}. ${CK_ST[q.st][0].toUpperCase()}: “${q.t.replace(/\s+/g,' ')}”`,'   '+ckSay(q),...(q.hit?['   '+sUrl(q.hit.ref)]:[]),'']),
+  ...(bad.length?['References to look at:',...bad.map(c=>`- ${c.t}: ${c.st==='none'?'Sefaria has no such passage. '+(c.why||''):'Sefaria couldn’t read this reference.'}`.trim()),'']:[]),
+  'Found means the words are real, not that the answer explains them correctly. Not found does not prove that a quotation was made up.'].join('\n');
+}
+/* pasting from a chat window: its block quotations come as formatting, which a text box would drop, so they get their > back */
+function ckHtml(html){
+ const doc=new DOMParser().parseFromString(html,'text/html');if(!doc.querySelector('blockquote'))return'';
+ const walk=n=>{if(n.nodeType===3)return n.data.replace(/\s+/g,' ');if(n.nodeType!==1||/^(STYLE|SCRIPT|BUTTON|SVG|HEAD)$/i.test(n.tagName))return'';if(n.tagName==='BR')return'\n';
+  const t=[...n.childNodes].map(walk).join('');if(n.tagName==='BLOCKQUOTE')return'\n\n'+t.trim().split(/\n+/).map(l=>'> '+l.trim()).join('\n')+'\n\n';return/^(P|DIV|LI|H[1-6]|UL|OL|TR|SECTION|ARTICLE)$/.test(n.tagName)?'\n'+t+'\n':t};
+ return walk(doc.body).replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+const CK_EX=`Judaism places great weight on every single life. The Mishnah teaches, “Whoever destroys a single soul, he is considered as if he destroyed an entire world” (Sanhedrin 37a).
+
+The Torah commands ואהבת לרעך כמוך אני יהוה (Leviticus 19:18), and Hillel summed it up: “What is hateful to you, never do to any other person” (Shabbat 31a).
+
+Rabbi Akiva said, “Beloved is man, for he was created in the image” (Berakhot 5b). The Talmud adds, “A person who saves a stranger has planted a garden in heaven” (Berakhot 99a).`;
+$('#ckBtn').addEventListener('click',()=>{const on=$('#ckBox').hidden;ckMsg('');ckOpen(on,true)});
+$('#qtBtn').addEventListener('click',()=>{if(!$('#qtBox').hidden)ckOpen(false)});
+$('#ckIn').addEventListener('input',()=>ckMsg(''));
+$('#ckIn').addEventListener('paste',e=>{const t=e.clipboardData&&ckHtml(e.clipboardData.getData('text/html')||'');if(!t)return;e.preventDefault();e.target.setRangeText(t,e.target.selectionStart,e.target.selectionEnd,'end');ckMsg('')});
+$('#ckIn').addEventListener('keydown',e=>{if(e.key==='Escape'){ckOpen(false);$('#ckBtn').focus()}else if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();ckRun(e.target.value)}});
+$('#ckGo').addEventListener('click',()=>ckRun($('#ckIn').value));
+$('#ckTry').addEventListener('click',()=>{$('#ckIn').value=CK_EX;ckRun(CK_EX)});
+$('#ckOut').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-ck]');if(!b)return;e.preventDefault();const[a,v]=b.dataset.ck.split(':'),q=CK.Q[+v];
+ if(a==='go'){const c=$('#ckq'+v);c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});c.focus({preventScroll:true});return}
+ if(a==='open'){openRef(ckRow(q.hit||q.seen||q.close));return}
+ if(a==='trace'){qtFrom(q.t);return}
+ if(a==='edit'){$('#ckIn').value=CK.raw;ckMsg('');ckOpen(true,true);$('#ckIn').select();$('#ckBox').scrollIntoView({block:'center'});return}
+ if(a==='again'){ckRun(CK.raw);return}
+ if(a==='report'){const t=ckReport();track('export',{what:'check-report'});try{await navigator.clipboard.writeText(t);b.textContent='Copied';setTimeout(()=>{b.textContent='Copy a report'},1800)}catch(x){$('#methodText').value=t;$('#methodDlg').showModal()}}
+});
+$('#ckOut').addEventListener('keydown',e=>{if(e.key===' '&&e.target.matches('a[data-ck]')){e.preventDefault();e.target.click()}});
 /* home page map: a small version of Citations across time, drawn from data/home-map.json, a saved real search, so it asks Sefaria for nothing. Its space is kept from the start, so the search box doesn't jump; if the file can't load, the page is simply without it. It stays above the headline after a search. */
 const HMQ='מראה מקום',HM={d:null,G:null,pos:[],on:null,pin:null};
 const hmHe=t=>HEB.test(t)?`<bdi lang="he" dir="rtl">${esc(t)}</bdi>`:esc(t);
@@ -5804,7 +6085,7 @@ function hmDraw(){const d=HM.d,box=$('#hmBox');if(!d||!box.clientWidth)return;co
  /* the same as tapping an example: its saved copy loads as the pointer comes near, and it opens on Patterns */
  const get=()=>exPack(HMQ);box.addEventListener('pointerover',get,{once:true});box.addEventListener('focusin',get,{once:true});
  $('#hmGo').addEventListener('click',()=>{track('home-map',{go:1});exGo(HMQ)})}
-render();if(start)search(0,true);else if(location.hash.startsWith('#trace=')){let t='';try{t=decodeURIComponent(location.hash.slice(7))}catch(e){}if(t.trim())qtFrom(t)}
+render();if(start)search(0,true);else if(location.hash.startsWith('#trace=')){let t='';try{t=decodeURIComponent(location.hash.slice(7))}catch(e){}if(t.trim())qtFrom(t)}else if(location.hash==='#check')ckOpen(true,true);else if(location.hash==='#trace')qtOpen(true,true)
 }
 </script>
 </body>
