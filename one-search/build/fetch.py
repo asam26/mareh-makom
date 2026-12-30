@@ -21,17 +21,23 @@ def get(url,path=None,part=None):
         try:
             r=urllib.request.Request(quote(unquote(url),safe=':/?=&'),headers={'User-Agent':'text-fetch/1.0',**({'Range':f'bytes=0-{part}'} if part else {})})
             b=urllib.request.urlopen(r,timeout=120).read();break
-        except Exception:
-            if k==4:raise
+        except Exception as e:
+            if k==4 or getattr(e,'code',0)==404:raise
             time.sleep(3*2**k)
     if not p:return b
     open(p+'.part','wb').write(b);os.replace(p+'.part',p)
 def field(s,k):
     m=re.search(rf'"{k}": "([^"]*)"',s);return m[1] if m else ''
-def edition(a):
-    i,x=a;s=get(x['json_url'],part=1999).decode('utf8','ignore');lic=field(s,'license')
-    if lic not in OPEN or field(s,'actualLanguage') not in('he',''):return None
+def edition(a,lang='he',ok=OPEN):
+    i,x=a
+    try:s=get(x['json_url'],part=1999).decode('utf8','ignore')
+    except urllib.error.HTTPError as e:   # a few listed editions have no file
+        if e.code==404:return None
+        raise
+    lic=field(s,'license')
+    if lic not in ok or field(s,'actualLanguage') not in(lang,''):return None
     get(x['json_url'],f'ov/{i}.json');return [i,x['title'],x['versionTitle'],lic]
+def english(a):return edition(a,'en',OPEN|{'CC-BY-NC','CC-BY-NC-SA'})
 if __name__=='__main__':
     get('https://raw.githubusercontent.com/Sefaria/Sefaria-Export/master/books.json','b.json')
     get('https://raw.githubusercontent.com/Dicta-Israel-Center-for-Text-Analysis/Dicta-Library-Download/main/books.json','db.json')
@@ -43,6 +49,13 @@ if __name__=='__main__':
         for n in range(1,11)[:LIMIT]:get(f'https://huggingface.co/datasets/NHLOCAL/project-ben-yehuda/resolve/main/data/pby_dataset-part-{n:05}.parquet',f'by/p{n:02}')
     if INDEX:
         ben_yehuda()
+        E=[(i,x) for i,x in enumerate(L('b.json')['books']) if x['language']=='English' and x['versionTitle']!='merged']
+        with ThreadPoolExecutor(24) as t:en=[r for r in t.map(english,E) if r];json.dump(en,open(os.path.join(S,'english.json'),'w'))
+        print(len(en),'of',len(E),'English translations are open');assert len(en)>2000
+        if not os.path.exists(S+'/iip'):   # Inscriptions of Israel/Palestine
+            import subprocess,shutil
+            subprocess.run(['git','clone','-q','--depth','1','https://github.com/Brown-University-Library/iip-texts',S+'/iip-texts'],check=True,env={**os.environ,'GIT_LFS_SKIP_SMUDGE':'1'})
+            shutil.copytree(S+'/iip-texts/epidoc-files',S+'/iip');shutil.rmtree(S+'/iip-texts')
         get('https://www.sefaria.org/api/index','index.json')
         P=[s['path'] for s in L('b.json')['special_files'] if s['path'].startswith('schemas/')]
         def outline(p):

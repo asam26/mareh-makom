@@ -41,3 +41,6 @@ jobs:
         run: |
           npx --yes wrangler@4 pages project create "$SITE_NAME" --production-branch main || echo "The site is already there."
           npx --yes wrangler@4 pages deploy site --project-name "$SITE_NAME" --branch main --commit-dirty=true
+      - name: Search the live site
+        if: steps.token.outputs.ok
+        run: sleep 30; node one-search/build/check.js "https://$SITE_NAME.pages.dev"
