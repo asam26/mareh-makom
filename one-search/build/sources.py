@@ -139,6 +139,12 @@ def read_midrash(b):
         if len(HEB.findall(t))>=8:out.append((name,t,''))
     return out
 
+# ---- Dicta library: which volumes are used ----
+# printed in 1930 or earlier (the year of this copy). Left out: volumes with no single print year, and authors known to have died after 1955
+DICTA_YEAR=1930
+DICTA_LATE={'Rabbi Yaakov Yitzchok Ruderman','Rabbi Yitzchak Isaac Krasilshchikov','Rabbi Pinchas Epstein','Moshe Rosen','Rabbi Tzadka Hutzin'}
+def dicta(D):return [i for i,x in enumerate(D) if isinstance(x['printYear'],int) and x['printYear']<=DICTA_YEAR and x['authorEnglish'] not in DICTA_LATE]
+
 # ---- Inscriptions of Israel/Palestine (Brown University), SOURCES/iip/*.xml ----
 TEI='{http://www.tei-c.org/ns/1.0}'
 def inscription(d):

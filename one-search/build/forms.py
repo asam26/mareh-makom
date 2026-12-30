@@ -21,7 +21,7 @@ def vocabulary():
     V=collections.Counter()
     for f in glob.glob(OUT+'/*/i/*.bin'):
         s=f.split('/')[-3]
-        if s in('midrash','english','englishnc'):continue   # read by computer: its misreadings are not words
+        if s in('midrash','dicta','english','englishnc'):continue   # read by computer: its misreadings are not words
         b=gzip.open(f).read();n=struct.unpack('<I',b[:4])[0]
         for w,x in json.loads(b[4:4+n]).items():
             if 'א'<=w[0]<='ת':V[w]+=x[2]

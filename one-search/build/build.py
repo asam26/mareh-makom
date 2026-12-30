@@ -1,7 +1,7 @@
 """Builds the combined search as plain files, so it can be hosted with no server.
 
   python3 build.py SOURCES OUT demo|full                          several sources in one set of files
-  python3 build.py SOURCES OUT sefaria|scrolls|geniza|midrash|benyehuda|inscriptions|english|englishnc
+  python3 build.py SOURCES OUT sefaria|scrolls|geniza|midrash|benyehuda|inscriptions|english|englishnc|dicta
                                                                      one source on its own (see sources.py)
 
 SOURCES holds what fetch.py downloaded. OUT gets:
@@ -22,11 +22,11 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import sources
 SRC,OUT,SIZE=sys.argv[1],sys.argv[2],sys.argv[3]
 FULL=SIZE in('full','sefaria')
 ONE=SIZE not in('full','demo')
-FILES={'full':6000,'sefaria':5000,'midrash':3000,'scrolls':256,'geniza':512,'benyehuda':1024,'inscriptions':64,'englishnc':500,'english':900}.get(SIZE,1024)  # word files
-TEXT_RAW={'full':400_000,'sefaria':400_000,'midrash':500_000,'benyehuda':450_000,'english':400_000,'englishnc':400_000}.get(SIZE,110_000)  # characters in each text file; all sources together stay under 20,000 files
+FILES={'full':6000,'sefaria':5000,'midrash':3000,'scrolls':256,'geniza':512,'benyehuda':1024,'inscriptions':64,'englishnc':500,'english':900,'dicta':3000}.get(SIZE,1024)  # word files
+TEXT_RAW={'full':400_000,'sefaria':400_000,'midrash':500_000,'benyehuda':450_000,'english':400_000,'englishnc':400_000,'dicta':400_000}.get(SIZE,110_000)  # characters in each text file; all sources together stay under 20,000 files
 TOKENS=SIZE in('scrolls','geniza','midrash','inscriptions')   # texts with editors' marks, see sources.py
 ENGLISH=SIZE in('english','englishnc')   # the page and engine.js split these the same way: sources.LATIN
-COLS={'sefaria':['conn'],'scrolls':['x'],'geniza':['y'],'inscriptions':['y'],'english':['x'],'englishnc':['x']}.get(SIZE,[])
+COLS={'sefaria':['conn'],'scrolls':['x'],'geniza':['y'],'inscriptions':['y'],'english':['x'],'englishnc':['x'],'dicta':['x']}.get(SIZE,[])
 PARTS=48                            # working partitions, not part of the output
 BIG=300_000                         # a word whose positions take more bytes gets its own file
 DIED_BY=time.gmtime().tm_year-71     # Ben-Yehuda authors: 70 full years since their death
@@ -136,6 +136,9 @@ def books():
     if SIZE=='geniza':return sources.geniza_books()
     if SIZE=='midrash':return sources.midrash_books(SRC)
     if SIZE=='inscriptions':return [dict(s='I',t='Inscriptions of Israel/Palestine',k='Inscriptions')]
+    if SIZE=='dicta':
+        dup={i:g for a,q,i,g,t in near('dicta-copies.json') if a>=.5};D=load('db.json')
+        return [dict(s='D',t=x['displayName'],e=x['displayNameEnglish'],a=x['authorEnglish'],k=KIND.get(x['categoryEnglish'],x['categoryEnglish']),p=x['printYear'],key=x['fileName'],file=i,dup=dup.get(i)) for i in sources.dicta(D) for x in [D[i]]]
     if ENGLISH:
         cat=near('../../data/catalog.json')['books'];info=load('b.json')['books'];E=[]
         for i,t,v,lic in load('english.json'):
@@ -178,7 +181,7 @@ def pack(j):
             D.append((p,t,*((z[1][4:5] or [x for x in z[1][2:3] if x]) if z else [])));lens.append(min(255,len(w)))
             for x in w:
                 if x not in names:names[x]=len(names)
-            if COLS:extra.append(z[1][2] if SIZE=='scrolls' else z[1][3] if SIZE in('geniza','inscriptions') else b['title']+p if ENGLISH else p)
+            if COLS:extra.append(z[1][2] if SIZE=='scrolls' else z[1][3] if SIZE in('geniza','inscriptions') else b['title']+p if ENGLISH else 0 if SIZE=='dicta' else p)
         ids=np.fromiter((names[x] for p in ps for x in p[2]),np.uint32);L=np.fromiter((len(p[2]) for p in ps),np.int64,len(ps))
         doc=np.repeat(np.arange(len(ps),dtype=np.uint32)+base,L);st=np.repeat(np.cumsum(L)-L,L);pos=(np.arange(len(ids))-st).astype(np.uint16)
         if SIZE=='scrolls':pos=pos*2+np.fromiter((l for p in ps for l in p[3]),np.uint16)   # the last bit marks a word filled in by editors
@@ -245,6 +248,12 @@ def index(a):
 def shingles(t):
     a=[zlib.crc32(w.encode()) for w in words(t)]
     return [hash((a[i],a[i+1],a[i+2],a[i+3])) for i in range(len(a)-3)]
+def built(x):
+    """passages of a Sefaria book as they stand in the finished Sefaria index"""
+    T=x['texts']
+    for k in range(np.searchsorted(T,x['first'],'right')-1,np.searchsorted(T,x['end'],'left')):
+        for i,r in enumerate(json.loads(gzip.open(f'{OUT}/../sefaria/t/{k}.bin').read())):
+            if x['first']<=T[k]+i<x['end']:yield int(T[k])+i,r[1]
 def copies(a):
     """passages of one volume (or one extra edition) that repeat a Sefaria passage"""
     b,targets=a;out=[]
@@ -253,15 +262,15 @@ def copies(a):
         return [(b['first']+i,m[p]) for i,(p,*_) in enumerate(read(b)) if p in m]
     H={}
     for x in targets:
-        for i,(p,t,w) in enumerate(read(x)):
-            for h in shingles(t):H.setdefault(h,x['first']+i)
+        for n,t in built(x) if 'texts' in x else ((x['first']+i,y[1]) for i,y in enumerate(read(x))):
+            for h in shingles(t):H.setdefault(h,n)
     for i,(p,t,w) in enumerate(read(b)):
         h=shingles(t);v=collections.Counter(H[x] for x in h if x in H)
         if h and sum(v.values())>=len(h)/2:out.append((b['first']+i,v.most_common(1)[0][0]))
     return out
 
 TO=''
-def columns(B,J,n):
+def columns(B,J,n,cp):
     """the extra numbers for each passage, 32 bits each"""
     global TO
     if not COLS:return []
@@ -279,6 +288,9 @@ def columns(B,J,n):
         json.dump({b['t']+X[i]:i for b,e in zip(B,B[1:]+[dict(first=n)]) if not b['alt'] for i in range(b['first'],e['first'])},open(OUT+'/../places.json','w'))
         json.dump({b['t']:b['first'] for b in B if not b['alt']},open(OUT+'/books.json','w'),ensure_ascii=False,separators=(',',':'))
         json.dump({b['t']:{X[i][1:]:i for i in range(b['first'],e['first'])} for b,e in zip(B,B[1:]) if not b['alt'] and b['cats'][0]=='Tanakh' and len(b['cats'])==2},open(OUT+'/../tanakh.json','w'))
+    elif SIZE=='dicta':
+        for i,v in cp.items():c[i]=v+1
+        TO='sefaria'
     elif ENGLISH:   # translations of Sefaria passages; build Sefaria first
         T=json.load(open(OUT+'/../places.json'))
         for i,p in enumerate(X):c[i]=T.get(p,-1)+1
@@ -321,16 +333,22 @@ if __name__=='__main__':
         if b['s']=='S':
             if b['alt']==0:first[b['t']]=b;fam[b['fam']].append(b)
     W=[(b,[first[b['t']]]) for b in B if b['s']=='S' and b['alt']]+[(b,fam[b['dup']]) for b in B if b.get('dup') and fam.get(b['dup'])]
+    if SIZE=='dicta':   # volumes that repeat a Sefaria book: passage by passage, against the finished Sefaria index
+        M=json.load(open(OUT+'/../sefaria/meta.json'));T=np.array(M['texts'])
+        for x,e in zip(M['books'],[b['first'] for b in M['books'][1:]]+[M['passages']]):
+            if not x.get('alt') and e>x['first']:fam[x['t'].split(' on ')[0].split(', ')[0]].append(dict(first=x['first'],end=e,texts=T))
+        W=[(b,fam[b['dup']]) for b in B if b['dup'] and fam.get(b['dup'])];print(len(W),'volumes repeat a Sefaria book')
     cp={}
     with Pool(4,maxtasksperchild=20) as p:
         for r in p.imap_unordered(copies,W):cp.update(r)
-    lens=np.concatenate(lens);say('copies',len(cp))
+    lens=np.concatenate(lens);say('copies',len(cp));twin=cp
+    if SIZE=='dicta':cp={}   # these point into Sefaria's index, not into this one
     keys=np.array(sorted(cp),np.uint32);vals=np.array([cp[k] for k in keys.tolist()],np.uint32)
-    more=columns(B,J,n)
+    more=columns(B,J,n,twin)
     for k in range(0,n,65536):
         a,e=np.searchsorted(keys,[k,k+65536]);m=min(65536,n-k)
         open(f'{OUT}/d/{k>>16}.bin','wb').write(gzip.compress(np.uint32(m).tobytes()+(np.uint32(e-a).tobytes() if COLS else b'')+lens[k:k+m].tobytes()+b'\0'*(-m%4)+(keys[a:e]-k).astype(np.uint32).tobytes()+vals[a:e].tobytes()+b''.join(c[k:k+m].tobytes() for c in more),7))
     keep=('s','t','e','a','k','y','p','d','key','ed','l','alt','first')
-    json.dump({**({'cols':COLS} if COLS else {}),**({'tokens':2 if SIZE=='inscriptions' else 1} if TOKENS else {}),**({'latin':1} if ENGLISH else {}),**({'filled':1} if SIZE=='scrolls' else {}),**({'to':TO} if TO else {}),'words':nw,'passages':n,'files':FILES,'texts':tf,'books':[{k:b[k] for k in keep if b.get(k) not in(None,'',0) or k=='first'} for b in B]},open(OUT+'/meta.json','w'),ensure_ascii=False,separators=(',',':'))
+    json.dump({**({'cols':COLS} if COLS else {}),**({'tokens':2 if SIZE=='inscriptions' else 1} if TOKENS else {}),**({'latin':1} if ENGLISH else {}),**({'scan':1} if SIZE=='dicta' else {}),**({'filled':1} if SIZE=='scrolls' else {}),**({'to':TO} if TO else {}),'words':nw,'passages':n,'files':FILES,'empty':[k for k in range(FILES) if not os.path.exists(f'{OUT}/i/{k}.bin')],'texts':tf,'books':[{k:b[k] for k in keep if b.get(k) not in(None,'',0) or k=='first'} for b in B]},open(OUT+'/meta.json','w'),ensure_ascii=False,separators=(',',':'))
     import shutil;shutil.rmtree(TMP)
     say('done');print({d:(len(os.listdir(f'{OUT}/{d}')),round(sum(os.path.getsize(f'{OUT}/{d}/{x}') for x in os.listdir(f'{OUT}/{d}'))/1e6,1)) for d in 'iwtd'},'meta',os.path.getsize(OUT+'/meta.json')/1e6,'MB')

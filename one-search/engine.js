@@ -31,7 +31,8 @@ async function openSearch(base,get){
  /* extra numbers for each passage, when this source has them: conn (later works that link to it), x (Sefaria passage + 1 that it is a copy of), y (year) */
  const cols=M.cols||[],num=(v,k,n)=>v.cols[k]?v.cols[k].getUint32(4*(n&65535),true):0;
  /* one word file -> {head, body} */
- const wordFile=k=>file(`i/${k}.bin`,b=>{const h=new DataView(b.buffer,b.byteOffset).getUint32(0,true);return{head:JSON.parse(new TextDecoder().decode(b.subarray(4,4+h))),body:b.subarray(4+h)}}).catch(e=>{if(e.message==='missing file')return{head:{},body:new Uint8Array()};throw e});
+ const none=M.empty&&new Set(M.empty),nothing={head:{},body:new Uint8Array()};   /* numbers with no word file */
+ const wordFile=async k=>none&&none.has(k)?nothing:file(`i/${k}.bin`,b=>{const h=new DataView(b.buffer,b.byteOffset).getUint32(0,true);return{head:JSON.parse(new TextDecoder().decode(b.subarray(4,4+h))),body:b.subarray(4+h)}}).catch(e=>{if(!none&&e.message==='missing file')return nothing;throw e});
  /* positions of one written word: passage*65536+position, in order */
  const decode=(b,out,lost)=>{let i=0,doc=0;const v=()=>{let r=0,s=0,x;do{x=b[i++];r+=(x&127)*2**s;s+=7}while(x&128);return r};while(i<b.length){doc+=v();let n=v(),p=0;while(n--){p+=v();if(!lost)out.push(doc*65536+p);else{const x=doc*65536+(p>>1);out.push(x);if(p&1)lost.add(x)}}}};
  /* the same word written without some of its inner vav and yod, as the Bible often does: תרדוף, תרדף */
@@ -84,9 +85,10 @@ async function openSearch(base,get){
    differs: the page holds a passage that Sefaria words differently at this spot, often a misreading, so it doesn't share the passage's connections.
    A copy of a Sefaria passage joins that passage's result, or stands for it when Sefaria's own wording differs. */
 async function openAll(base,get){
- const one=p=>get?get(p):fetch(base+p).then(async r=>{if(!r.ok)throw Error(r.status===404?'missing file':'network');return new Uint8Array(await r.arrayBuffer())});
- const L=JSON.parse(new TextDecoder().decode(await one('sources.json'))),E={};
- await Promise.all(L.map(async s=>{E[s.id]=await openSearch('',p=>one(s.folder+'/'+p))}));
+ const one=p=>get?get(p):fetch(/^https:/.test(p)?p:base+p).then(async r=>{if(!r.ok)throw Error(r.status===404?'missing file':'network');return new Uint8Array(await r.arrayBuffer())});
+ const L=JSON.parse(new TextDecoder().decode(await one('sources.json'))),E={},missing=[];
+ /* a source that can't be reached is left out and named in missing, so the others still work */
+ await Promise.all(L.map(async s=>{try{E[s.id]=await openSearch('',p=>one(s.folder+'/'+p))}catch(e){if(s.id==='sefaria')throw e;missing.push(s)}}));for(const s of missing)L.splice(L.indexOf(s),1);
  async function search(q,o={}){
   const t0=Date.now(),use=L.filter(s=>o.sources?o.sources.includes(s.id):!s.off),R=await Promise.all(use.map(s=>E[s.id].search(q,o))),out=[],G=new Map(),count={},by={};let filled=0,forms=[];for(const r of R)for(const w in r.by)by[w]=(by[w]||0)+r.by[w];
   const main=use.findIndex(s=>s.id==='sefaria');
@@ -96,12 +98,12 @@ async function openAll(base,get){
   if(main>=0)for(const h of R[main].hits)if(h.copyOf===undefined){const x={...say('sefaria',h),c:h.c,score:h.score,y:E.sefaria.book(h.n).y,copies:h.copies.map(n=>({src:'sefaria',n}))};G.set(h.c,x);out.push(x)}
   use.forEach((s,i)=>{if(i!==main)for(const h of R[i].hits){if(h.filled&&!o.filled)continue;const t=h.x&&(E[s.id].meta.to==='sefaria'||E[s.id].meta.links)&&E.sefaria?h.x-1:-1,g=t>=0&&G.get(t);
    if(g){g.copies.push(say(s.id,h));continue}
-   const x={...say(s.id,h),score:h.score,y:h.y||E[s.id].book(h.n).y||null,copies:[]};if(t>=0){if(h.link&&main>=0)x.differs=1;else{x.c=t;G.set(t,x)}}out.push(x)}});
+   const x={...say(s.id,h),score:h.score,y:h.y||E[s.id].book(h.n).y||null,copies:[]};if(t>=0){if((h.link||E[s.id].meta.scan)&&main>=0){x.differs=1;x.near=t}else{x.c=t;G.set(t,x)}}out.push(x)}});
   await Promise.all(out.map(async x=>{x.conn=x.c===undefined?null:await E.sefaria.connections(x.c)}));
   return{hits:out,count,by,filled,forms,ms:Date.now()-t0}}
  /* other forms of a word, commonest first (build/forms.py), for the option also:{word:[forms]} */
  const formFile=new Map();async function forms(w){if(!isHe(w))return plurals(w);const k=crc(w)%128;if(!formFile.has(k))formFile.set(k,one(`forms/${k}.bin`).then(gunzip).then(b=>JSON.parse(new TextDecoder().decode(b))).catch(e=>{formFile.delete(k);throw e}));const f=await formFile.get(k);return Object.hasOwn(f,w)?f[w]:[]}
- return{sources:L,engines:E,search,forms,passage:(s,n)=>E[s].passage(n),stat:()=>Object.values(E).reduce((a,e)=>({bytes:a.bytes+e.stat.bytes,files:a.files+e.stat.files}),{bytes:0,files:0})}}
+ return{sources:L,missing,engines:E,search,forms,passage:(s,n)=>E[s].passage(n),stat:()=>Object.values(E).reduce((a,e)=>({bytes:a.bytes+e.stat.bytes,files:a.files+e.stat.files}),{bytes:0,files:0})}}
 /* most connected first; texts with no connection data are spread evenly through the list, best match first among themselves */
 function order(H,by){const best=(a,b)=>b.score-a.score||a.n-b.n;if(by==='best')return[...H].sort(best);if(by==='old')return[...H].sort((a,b)=>(a.y??9999)-(b.y??9999)||a.n-b.n);
  const A=H.filter(x=>x.conn!==null).sort((a,b)=>b.conn-a.conn||best(a,b)),B=H.filter(x=>x.conn===null).sort(best),out=[];let i=0,j=0;while(i<A.length||j<B.length)out.push(j>=B.length||i<A.length&&i*(B.length+1)<=(j+1)*A.length?A[i++]:B[j++]);return out}
