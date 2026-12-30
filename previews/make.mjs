@@ -31,6 +31,8 @@ const word=w=>{const mx=Math.max(...w.cent.map(c=>c[1])),L=w.cent;
  return shell(`<div class="mid"><div class="txt"><div class="he fit" lang="he">${esc(w.he)}</div><div class="en">${esc(w.en)}</div><p class="gl">${esc(w.gloss)}</p></div><div><div class="bars">${L.map(([k,v])=>`<i${k===w.hi?' class="hi"':''} style="height:${(v/mx*100).toFixed(1)}%"></i>`).join('')}</div><div class="ax"><span>${cen(L[0][0])}</span><span>${cen(L[L.length-1][0])}</span></div></div></div>${foot(`<b>${w.total.toLocaleString('en-US')}</b> passages, by century`)}`)};
 /* tools with an address of their own, so that a link to one shows what it does. Each small page opens the tool on the home page */
 const PAGES={
+ /* own: the page is written by hand, so only its picture is made here */
+ connect:{own:true,html:()=>shell(`<div class="mid"><div class="txt"><h1>Use Mareh Makom in Claude</h1><p class="gl">Ask about words and quotations across Jewish texts</p></div><div class="sam"><p>How has the word <span lang="he" style="border:0;font-family:F;font-size:31px">שכינה</span> been used over the centuries?</p><p>Which later works quote Leviticus 19:18?</p></div></div>${foot('Free, using Sefaria’s library')}`)},
  check:{hash:'check',title:'Check an AI answer’s sources',desc:'Paste an answer from ChatGPT, Claude or another assistant and see which of its quotations from Jewish texts can be found, which differ, and which can’t.',alt:'Check an AI answer’s sources: one quotation marked found, one marked not found',
   html:()=>shell(`<div class="mid"><div class="txt"><h1>Check an AI answer’s sources</h1><p class="gl">See which quotations can be found, and which can’t</p></div><div class="sam"><p><span>“Justice, justice shall you pursue”</span><em>✓ Found in Deuteronomy 16:20</em></p><p><span class="q">“A person who saves a stranger has planted a garden in heaven”</span><em>? Not found</em></p></div></div>${foot('Free, using Sefaria’s library')}`)},
  trace:{hash:'trace',title:'Trace a passage through Jewish texts',desc:'Paste a quotation and find where it appears across Jewish texts, even when the wording differs, from its earliest source on.',alt:'Trace a passage: a Hebrew quotation with its shared words marked',
@@ -69,7 +71,7 @@ async function shoot(jobs){
 export const wordPictures=(words,dir=root)=>shoot(words.map(w=>[word(w),new URL(`words/${w.slug}/preview.jpg`,dir)]));
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const only=process.argv.slice(2),want=k=>!only.length||only.includes(k),data=new URL('words/build/data/',root),jobs=[];
- for(const[k,p]of Object.entries(PAGES))if(want(k)){fs.mkdirSync(new URL(k+'/',root),{recursive:true});fs.writeFileSync(new URL(k+'/index.html',root),page(k,p));jobs.push([p.html(),new URL(k+'/preview.jpg',root)])}
+ for(const[k,p]of Object.entries(PAGES))if(want(k)){fs.mkdirSync(new URL(k+'/',root),{recursive:true});if(!p.own)fs.writeFileSync(new URL(k+'/index.html',root),page(k,p));jobs.push([p.html(),new URL(k+'/preview.jpg',root)])}
  const words=fs.existsSync(data)?fs.readdirSync(data).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(new URL(f,data),'utf8'))).filter(w=>want(w.slug)):[];
  await shoot(jobs);if(words.length)await wordPictures(words);
 }
