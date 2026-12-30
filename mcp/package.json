@@ -1,0 +1,10 @@
+{
+  "name": "mareh-makom-mcp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test/run.mjs",
+    "deploy": "node build.mjs && npx wrangler@4 deploy"
+  }
+}

@@ -1,0 +1,279 @@
+{
+ "slug": "shechina",
+ "q": "שכינה",
+ "he": "שכינה",
+ "en": "Shechina",
+ "also": "Also spelled Shekhinah, Shechinah or Shekinah",
+ "gloss": "God’s presence, felt as dwelling among people",
+ "title": "Shechina (שכינה) in Jewish texts: meaning and history",
+ "description": "What Shechina means, when the word appears across Jewish texts, which books use it most, its common phrases, and the passages teachers use today.",
+ "intro": [
+  "Shechina comes from the Hebrew root שכן, “to dwell”. It is the name the rabbis gave to God’s presence as something close by: resting on people who study together, joining Israel in exile, sheltering a newcomer under its wings.",
+  "Later, in Kabbalah, the Shechina became one of the most important names in Jewish mysticism: the last of the ten sefirot, the aspects of God, and usually spoken of as feminine."
+ ],
+ "found": [
+  [
+   "The Bible never uses it",
+   "A search of Tanakh brings up only three verses, and all three are look-alikes: “its neighbors” ([[Jeremiah 49:18]]), a man named Shecaniah ([[Nehemiah 6:18]]) and “his dwelling” in Aramaic ([[Ezra 7:15]]). The idea grows from verses about God dwelling among Israel, such as [[Exodus 25:8]], but the word itself comes later."
+  ],
+  [
+   "Kabbalah made it its own",
+   "Kabbalah has 19% of the passages. For a word this common, 3% is typical. Books of Jewish law go the other way: 7%, where 19% is typical."
+  ],
+  [
+   "The 16th century stands out",
+   "That century has 19% of the dated passages, against a usual 13%. More than a quarter of them come from a single work, Ohr HaChammah, a very long commentary on the Zohar."
+  ]
+ ],
+ "centNote": "The tallest bars come late partly because far more books survive from recent centuries. More than half of the passages are in books written since 1700.",
+ "hi": 16,
+ "usual": {
+  "Kabbalah": 3,
+  "Chasidut": 7,
+  "Midrash": 4,
+  "Halakhah": 19
+ },
+ "phrases": [
+  [
+   "פני שכינה",
+   "The face of the Shechina. To “receive” it is to come into God’s presence.",
+   1851
+  ],
+  [
+   "כנפי השכינה",
+   "The wings of the Shechina. Coming under them often means joining the Jewish people.",
+   1353
+  ],
+  [
+   "מחנה שכינה",
+   "The camp of the Shechina: the innermost of the three camps in the desert, around the Tabernacle.",
+   912
+  ],
+  [
+   "השראת השכינה",
+   "The resting of the Shechina on a person or a place.",
+   643
+  ],
+  [
+   "גלות השכינה",
+   "The exile of the Shechina, which shares Israel’s exile.",
+   451
+  ],
+  [
+   "נסתלקה שכינה",
+   "The Shechina departed.",
+   361
+  ],
+  [
+   "שכינה מדברת",
+   "The Shechina speaks.",
+   329
+  ]
+ ],
+ "taught": [
+  [
+   "Sotah 14a:3",
+   "Can a person really walk after the Shechina, when God is called a devouring fire?",
+   224
+  ],
+  [
+   "Pirkei Avot 3:2",
+   "When two people sit and share words of Torah, the Shechina is with them.",
+   174
+  ],
+  [
+   "Bava Metzia 84a:14",
+   "Rabbi Yochanan tells Reish Lakish, once a bandit, what he gained: he was brought under the wings of the Shechina.",
+   155
+  ],
+  [
+   "Shabbat 31a:9",
+   "Three converts say that Hillel’s patience brought them under the wings of the Shechina.",
+   149
+  ],
+  [
+   "Berakhot 17a:12",
+   "In the World to Come, the righteous sit with crowns on their heads and enjoy the radiance of the Shechina.",
+   100
+  ],
+  [
+   "Shabbat 30b:5",
+   "The Shechina rests on a person not through sadness or laziness, but through the joy of a mitzvah.",
+   92
+  ],
+  [
+   "Shabbat 127a:13",
+   "Welcoming guests is greater than receiving the face of the Shechina.",
+   89
+  ]
+ ],
+ "counted": "A search for one spelling also finds look-alikes, such as words for “neighbor” and “neighborhood”. They are a small share here.",
+ "asOf": "29 December 2026",
+ "iso": "2026-12-29",
+ "total": 32817,
+ "cent": [
+  [
+   0,
+   26
+  ],
+  [
+   1,
+   64
+  ],
+  [
+   2,
+   170
+  ],
+  [
+   3,
+   18
+  ],
+  [
+   4,
+   94
+  ],
+  [
+   5,
+   281
+  ],
+  [
+   6,
+   19
+  ],
+  [
+   7,
+   29
+  ],
+  [
+   8,
+   51
+  ],
+  [
+   9,
+   13
+  ],
+  [
+   10,
+   50
+  ],
+  [
+   11,
+   1810
+  ],
+  [
+   12,
+   920
+  ],
+  [
+   13,
+   1696
+  ],
+  [
+   14,
+   378
+  ],
+  [
+   15,
+   1061
+  ],
+  [
+   16,
+   5902
+  ],
+  [
+   17,
+   1949
+  ],
+  [
+   18,
+   6234
+  ],
+  [
+   19,
+   5684
+  ],
+  [
+   20,
+   4321
+  ],
+  [
+   21,
+   824
+  ]
+ ],
+ "undated": 1223,
+ "corpora": [
+  [
+   "Tanakh Commentary",
+   6812
+  ],
+  [
+   "Chasidut",
+   6113
+  ],
+  [
+   "Kabbalah",
+   6091
+  ],
+  [
+   "Midrash",
+   2608
+  ],
+  [
+   "Talmud Commentary",
+   2499
+  ],
+  [
+   "Jewish Thought",
+   2473
+  ],
+  [
+   "Halakhah",
+   2182
+  ],
+  [
+   "Musar",
+   1250
+  ],
+  [
+   "Mishnah Commentary",
+   919
+  ],
+  [
+   "Responsa",
+   648
+  ],
+  [
+   "Reference",
+   467
+  ],
+  [
+   "Liturgy",
+   369
+  ],
+  [
+   "Talmud",
+   264
+  ],
+  [
+   "Tosefta",
+   64
+  ],
+  [
+   "Targum",
+   33
+  ],
+  [
+   "Second Temple",
+   14
+  ],
+  [
+   "Mishnah",
+   8
+  ],
+  [
+   "Tanakh",
+   3
+  ]
+ ]
+}

@@ -1,0 +1,8 @@
+[{"id":"sefaria","folder":"sefaria","name":"Sefaria","credit":"Texts from Sefaria, openly licensed editions only","url":"https://www.sefaria.org"},
+ {"id":"dss","folder":"scrolls","name":"Dead Sea Scrolls","credit":"Dead Sea Scrolls text: Martin Abegg and ETCBC, CC BY-NC 4.0","url":"https://github.com/ETCBC/dss"},
+ {"id":"pgp","folder":"geniza","name":"Cairo Geniza","credit":"Princeton Geniza Project, CC BY-NC 4.0","url":"https://geniza.princeton.edu"},
+ {"id":"mid","folder":"midrash","name":"Cairo Geniza, read by computer","credit":"MiDRASH automatic transcriptions, CC BY 4.0","url":"https://zenodo.org/records/17734473","off":1},
+ {"id":"by","folder":"benyehuda","name":"Ben-Yehuda","credit":"Hebrew literature from Project Ben-Yehuda, authors dead at least 70 years","url":"https://benyehuda.org"},
+ {"id":"iip","folder":"inscriptions","name":"Inscriptions","credit":"Inscriptions of Israel/Palestine, Brown University, CC BY-NC 4.0","url":"https://doi.org/10.26300/pz1d-st89"},
+ {"id":"en","folder":"english","name":"English translations","credit":"English translations from Sefaria, openly licensed","url":"https://www.sefaria.org"},
+ {"id":"ennc","folder":"englishnc","group":"en","name":"English translations","credit":"English translations from Sefaria under non-commercial licenses","url":"https://www.sefaria.org"}]

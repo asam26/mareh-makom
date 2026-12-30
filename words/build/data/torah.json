@@ -1,0 +1,277 @@
+{
+ "slug": "torah",
+ "q": "תורה",
+ "he": "תורה",
+ "en": "Torah",
+ "also": "Also spelled Tora",
+ "gloss": "Teaching: the Five Books of Moses, and all of Jewish learning",
+ "title": "Torah (תורה) in Jewish texts: meaning and history",
+ "description": "What Torah means, when the word appears across Jewish texts, which books use it most, its common phrases, and the passages teachers use today.",
+ "intro": [
+  "Torah means “teaching” or “instruction”. Most often it names the Five Books of Moses, the scroll read aloud in synagogue.",
+  "It is also used much more widely. The rabbis speak of a Written Torah, the Bible, and an Oral Torah, the explanations and debates passed down beside it. In that sense a new insight shared today is Torah too."
+ ],
+ "found": [
+  [
+   "In the Bible it can be one rule",
+   "The word is in 214 verses of Tanakh, counting every form. Sometimes it means a single instruction, as in “this is the torah of the burnt offering” ([[Leviticus 6:2]]), and sometimes the whole teaching of Moses ([[Deuteronomy 33:4]])."
+  ],
+  [
+   "The two Torahs keep pace",
+   "The phrase for the Oral Torah is in 4,381 passages and the phrase for the Written Torah in 4,191."
+  ],
+  [
+   "It belongs to everyone",
+   "No single group of books dominates. Law, Talmud commentary and Bible commentary together have just under half of the passages, and the rest are spread over every other kind of Jewish writing."
+  ]
+ ],
+ "centNote": "Later centuries have taller bars partly because more of their books survive. About six in ten passages are in books written since 1700.",
+ "hi": [],
+ "usual": {},
+ "phrases": [
+  [
+   "דברי תורה",
+   "Words of Torah: learning, or a short teaching shared aloud.",
+   15466
+  ],
+  [
+   "מתן תורה",
+   "The giving of the Torah at Sinai.",
+   6677
+  ],
+  [
+   "תורה שבעל פה",
+   "The Oral Torah.",
+   4381
+  ],
+  [
+   "תורה שבכתב",
+   "The Written Torah.",
+   4191
+  ],
+  [
+   "תלמוד תורה",
+   "The study of Torah.",
+   3798
+  ],
+  [
+   "משנה תורה",
+   "Mishneh Torah, Maimonides’ code of law. It is also a name for Deuteronomy.",
+   3218
+  ],
+  [
+   "קבלת התורה",
+   "Receiving the Torah, Israel’s side of what happened at Sinai.",
+   3148
+  ]
+ ],
+ "taught": [
+  [
+   "Pirkei Avot 1:1",
+   "Moses received the Torah at Sinai and passed it on, generation by generation.",
+   396
+  ],
+  [
+   "Shabbat 31a:6",
+   "The whole Torah on one foot: do not do to others what you hate.",
+   362
+  ],
+  [
+   "Shabbat 88a:5",
+   "God holds the mountain over Israel until they accept the Torah.",
+   337
+  ],
+  [
+   "Pirkei Avot 1:2",
+   "The world stands on three things: Torah, worship and acts of kindness.",
+   333
+  ],
+  [
+   "Pirkei Avot 2:16",
+   "You do not have to finish the work, but you may not walk away from it.",
+   262
+  ],
+  [
+   "Pirkei Avot 1:12",
+   "Be like Aaron: love peace, love people and bring them close to Torah.",
+   223
+  ],
+  [
+   "Mishnah Peah 1:1",
+   "The study of Torah is among the things with no fixed limit.",
+   217
+  ]
+ ],
+ "counted": "The word is so common that the total is an estimate. About one match in fifteen is a look-alike, mostly הותרה, “was permitted”.",
+ "exact": false,
+ "phrExact": false,
+ "est": true,
+ "asOf": "30 December 2026",
+ "iso": "2026-12-30",
+ "total": 288140,
+ "cent": [
+  [
+   0,
+   265
+  ],
+  [
+   1,
+   446
+  ],
+  [
+   2,
+   1209
+  ],
+  [
+   3,
+   93
+  ],
+  [
+   4,
+   1229
+  ],
+  [
+   5,
+   3041
+  ],
+  [
+   6,
+   51
+  ],
+  [
+   7,
+   244
+  ],
+  [
+   8,
+   579
+  ],
+  [
+   9,
+   94
+  ],
+  [
+   10,
+   653
+  ],
+  [
+   11,
+   9658
+  ],
+  [
+   12,
+   9015
+  ],
+  [
+   13,
+   16353
+  ],
+  [
+   14,
+   6122
+  ],
+  [
+   15,
+   8684
+  ],
+  [
+   16,
+   29446
+  ],
+  [
+   17,
+   11660
+  ],
+  [
+   18,
+   49413
+  ],
+  [
+   19,
+   63181
+  ],
+  [
+   20,
+   53600
+  ],
+  [
+   21,
+   9626
+  ]
+ ],
+ "undated": 13478,
+ "corpora": [
+  [
+   "Halakhah",
+   55046
+  ],
+  [
+   "Talmud Commentary",
+   46004
+  ],
+  [
+   "Tanakh Commentary",
+   37495
+  ],
+  [
+   "Chasidut",
+   32426
+  ],
+  [
+   "Jewish Thought",
+   27325
+  ],
+  [
+   "Responsa",
+   21879
+  ],
+  [
+   "Mishnah Commentary",
+   20026
+  ],
+  [
+   "Midrash",
+   14239
+  ],
+  [
+   "Kabbalah",
+   11636
+  ],
+  [
+   "Musar",
+   7700
+  ],
+  [
+   "Talmud",
+   5009
+  ],
+  [
+   "Reference",
+   4979
+  ],
+  [
+   "Liturgy",
+   2610
+  ],
+  [
+   "Tosefta",
+   1231
+  ],
+  [
+   "Second Temple",
+   265
+  ],
+  [
+   "Mishnah",
+   154
+  ],
+  [
+   "Tanakh",
+   93
+  ],
+  [
+   "Targum",
+   23
+  ]
+ ]
+}
