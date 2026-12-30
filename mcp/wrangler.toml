@@ -3,6 +3,10 @@ main = "src/worker.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
+# makes src/gen and public first, whichever wrangler command is run (Cloudflare uses a different one for pull requests)
+[build]
+command = "node build.mjs"
+
 [assets]
 directory = "public"
 binding = "ASSETS"

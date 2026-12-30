@@ -5,6 +5,6 @@
   "scripts": {
     "build": "node build.mjs",
     "test": "node test/run.mjs",
-    "deploy": "node build.mjs && npx wrangler@4 deploy"
+    "deploy": "npx wrangler@4 deploy"
   }
 }
