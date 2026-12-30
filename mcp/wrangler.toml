@@ -7,3 +7,6 @@ workers_dev = true
 directory = "public"
 binding = "ASSETS"
 run_worker_first = true
+
+# lets Cloudflare make a test copy for each pull request
+[previews]

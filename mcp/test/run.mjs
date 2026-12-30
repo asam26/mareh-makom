@@ -13,7 +13,8 @@ const start = async () => { const before = new Set(pids()); const mf = new Minif
 const pids = () => { try { return execSync('pgrep -x workerd').toString().trim().split('\n') } catch (e) { return [] } };
 const connect = async url => { const c = new Client({ name: 'test', version: '1' }); await c.connect(new StreamableHTTPClientTransport(new URL('/mcp', url))); return c };
 let base = 0; const CASES = JSON.parse(fs.readFileSync(here + 'test/cases.json')), show = process.argv.includes('--show');
-for (const [name, args] of CASES) {
+const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
+for (const [name, args] of CASES.filter(c => !only || only.split(',').includes(c[0]))) {
   const { mf, url, pid } = await start(), c = await connect(url); if (name === CASES[0][0] && args === CASES[0][1]) console.log('tools', (await c.listTools()).tools.map(t => t.name).join(', '));
   { const a = cpu(pid); for (let i = 0; i < 5; i++) await c.ping(); await new Promise(o => setTimeout(o, 60)); base = (cpu(pid) - a) / 5 }
   const t = []; let r, n; for (let i = 0; i < 8; i++) { calls = 0; const a = cpu(pid); r = await c.callTool({ name, arguments: args }); await new Promise(o => setTimeout(o, 60)); t.push(cpu(pid) - a); n = calls }
