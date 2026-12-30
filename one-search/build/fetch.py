@@ -49,6 +49,8 @@ if __name__=='__main__':
         for n in range(1,11)[:LIMIT]:get(f'https://huggingface.co/datasets/NHLOCAL/project-ben-yehuda/resolve/main/data/pby_dataset-part-{n:05}.parquet',f'by/p{n:02}')
     if INDEX:
         ben_yehuda()
+        import sources;D=L('db.json')
+        with ThreadPoolExecutor(8) as t:list(t.map(lambda a:get(a[1]['textFileURL'],f'all/{a[0]}.zip'),[(i,D[i]) for i in sources.dicta(D)]))
         E=[(i,x) for i,x in enumerate(L('b.json')['books']) if x['language']=='English' and x['versionTitle']!='merged']
         with ThreadPoolExecutor(24) as t:en=[r for r in t.map(english,E) if r];json.dump(en,open(os.path.join(S,'english.json'),'w'))
         print(len(en),'of',len(E),'English translations are open');assert len(en)>2000

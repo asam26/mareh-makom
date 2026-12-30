@@ -28,19 +28,28 @@ jobs:
       - uses: actions/setup-python@v6
         if: steps.token.outputs.ok
         with: {python-version: '3.13'}
+      - name: Find or make the two sites
+        if: steps.token.outputs.ok
+        id: sites
+        env: {CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}'}
+        run: |
+          for n in "$SITE_NAME" "$SITE_NAME-2"; do npx --yes wrangler@4 pages project create "$n" --production-branch main || echo "$n is already there."; done
+          at() { curl -sSf -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$1" | jq -er .result.subdomain; }
+          one=$(at "$SITE_NAME"); two=$(at "$SITE_NAME-2"); echo "$one $two"
+          echo "one=https://$one" >> "$GITHUB_OUTPUT"; echo "two=https://$two" >> "$GITHUB_OUTPUT"
       - name: Build
         if: steps.token.outputs.ok
         working-directory: one-search/build
         run: |
           pip install --quiet numpy numba pyarrow
-          bash index.sh "$RUNNER_TEMP/sources" "$RUNNER_TEMP/index" "$RUNNER_TEMP/site"
+          bash index.sh "$RUNNER_TEMP/sources" "$RUNNER_TEMP/index" "$RUNNER_TEMP/site" "$RUNNER_TEMP/site2" "${{ steps.sites.outputs.two }}"
       - name: Upload
         if: steps.token.outputs.ok
         env: {CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}'}
         working-directory: ${{ runner.temp }}
         run: |
-          npx --yes wrangler@4 pages project create "$SITE_NAME" --production-branch main || echo "The site is already there."
+          npx --yes wrangler@4 pages deploy site2 --project-name "$SITE_NAME-2" --branch main --commit-dirty=true
           npx --yes wrangler@4 pages deploy site --project-name "$SITE_NAME" --branch main --commit-dirty=true
       - name: Search the live site
         if: steps.token.outputs.ok
-        run: sleep 30; node one-search/build/check.js "https://$SITE_NAME.pages.dev"
+        run: sleep 30; node one-search/build/check.js "${{ steps.sites.outputs.one }}"
