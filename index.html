@@ -1931,7 +1931,7 @@ function render(){
  const cv=!col&&!tagView&&S.cent!==null&&S.centRows;
  const own=mx&&mxOwn();
  S.clientList=!!(tagView||col||cv||own||S.cent!==null);
- if(tagView||col||cv||own){let f=visible(tagView?(pr?Object.values(pr.rows):[]):own?mxA[MX.src].map(mxRow):rkRows(col||S.centRows));if(mx&&!own&&MX.src==='all'){const X=visible(mxA.all.map(mxRow)),L=f;f=[];let j=0;L.forEach((r,i)=>{f.push(r);if(mxEven(rk())&&i%2&&j<X.length)f.push(X[j++])});f=[...f,...X.slice(j)]}const z=own&&MX_NEW.includes(MX.src)?25:100;pages=Math.max(1,Math.ceil(f.length/z));S.cpage=Math.max(0,Math.min(S.cpage,pages-1));page=S.cpage;rows=f.slice(page*z,page*z+z)}
+ if(tagView||col||cv||own){let f=visible(tagView?(pr?Object.values(pr.rows):[]):own?mxA[MX.src].map(mxRow):rkRows(col||S.centRows));if(mx&&!own&&MX.src==='all'){const X=visible(mxA.all.map(mxRow)),L=f;f=[];let j=0;L.forEach((r,i)=>{f.push(r);if(mxEven(rk())&&i%2&&j<X.length)f.push(X[j++])});f=[...f,...X.slice(j)]}const z=own&&(MX_NEW.includes(MX.src)||MX.src==='gen'&&MX.ixm&&MX.mid)?25:100;pages=Math.max(1,Math.ceil(f.length/z));S.cpage=Math.max(0,Math.min(S.cpage,pages-1));page=S.cpage;rows=f.slice(page*z,page*z+z)}
  else{let P=mxPlan(S.page);if(S.page>=P.pages){S.page=0;P=mxPlan(0)}const R=S.q&&!S.err?mxPage(P):[];pages=P.pages;page=S.page;rows=visible(R||S.rows);if(!R){const q=S.q;queueMicrotask(()=>{if(S.q===q&&!S.vis&&!S.cmp&&!list.classList.contains('loading'))mxFetch(S.page)})}}
  if(!S.vis&&!S.cmp)mxNeed(rows);if(mx&&MX.mid)gnTitles([...new Set(rows.filter(r=>r.mr).map(r=>r.ms||r.ref.slice(11)))].map(id=>({id})));
  const only=oriOnly(),lab=mx||rows.some(r=>r.x);list.className=S.view==='kwic'?'kw':'cards';
