@@ -17,7 +17,7 @@
    "url": "https://www.nli.org.il/he/discover/manuscripts/hebrew-manuscripts/itempage?vid=MANUSCRIPTS&docId=PNX_MANUSCRIPTS990036202030205171-1"
   },
   "amulet": {
-   "name": "Kabbalistic tree made as an amulet",
+   "name": "Kabbalistic tree made as an amulet, copied by Nissim ben Hayyim Segira after Isaac Coppio",
    "date": "19th century",
    "holder": "National Library of Israel, Gross Family Collection",
    "credit": "Gross Family Collection, Tel Aviv, and the National Library of Israel, “Ktiv” Project.",
@@ -41,7 +41,7 @@
    "url": "https://www.nli.org.il/he/discover/manuscripts/hebrew-manuscripts/itempage?vid=MANUSCRIPTS&docId=PNX_MANUSCRIPTS990000447910205171"
   },
   "poppers1895": {
-   "name": "Great Tree by Meir Poppers",
+   "name": "Great Tree by Meir Poppers, copied by Israel Binyamin Lempert",
    "date": "1895",
    "holder": "National Library of Israel",
    "credit": "National Library of Israel, “Ktiv” Project.",
@@ -71,6 +71,86 @@
    "credit": "British Library, Or 6835, folio 238r, via OPenn.",
    "lic": "Marked public domain by the library",
    "url": "https://openn.library.upenn.edu/Data/0047/html/or_6835.html#a238r"
+  },
+  "bl6835b": {
+   "name": "A kabbalistic treatise",
+   "date": "16th century or later",
+   "holder": "British Library",
+   "credit": "British Library, Or 6835, folio 71v, via OPenn.",
+   "lic": "Marked public domain by the library",
+   "url": "https://openn.library.upenn.edu/Data/0047/html/or_6835.html#a71v"
+  },
+  "poppers1876": {
+   "name": "Great Tree by Meir Poppers, copied by Judah Leib ben Asher Anshel Katz",
+   "date": "1876",
+   "holder": "National Library of Israel, Gross Family Collection",
+   "credit": "Gross Family Collection, Tel Aviv, and the National Library of Israel, “Ktiv” Project. Ms. Heb. 4°9792. Digitisation by Ardon Bar-Hama.",
+   "lic": "Marked “free use license” by the library",
+   "url": "https://www.nli.org.il/he/discover/manuscripts/hebrew-manuscripts/itempage?vid=MANUSCRIPTS&docId=PNX_MANUSCRIPTS990033789540205171"
+  },
+  "coppio1806": {
+   "name": "Great Tree by Isaac Coppio, copied by Solomon Mordecai ben Aaron ben Moses",
+   "date": "1806",
+   "holder": "National Library of Israel",
+   "credit": "National Library of Israel, “Ktiv” Project. Ms. Heb. 4°6067.",
+   "lic": "Marked public domain by the library",
+   "url": "https://www.nli.org.il/he/discover/manuscripts/hebrew-manuscripts/itempage?vid=MANUSCRIPTS&docId=PNX_MANUSCRIPTS990000433220205171"
+  },
+  "miniature": {
+   "name": "Miniature kabbalistic scroll",
+   "date": "19th century",
+   "holder": "National Library of Israel",
+   "credit": "National Library of Israel, “Ktiv” Project.",
+   "lic": "Marked public domain by the library",
+   "url": "https://www.nli.org.il/he/discover/manuscripts/hebrew-manuscripts/itempage?vid=MANUSCRIPTS&docId=PNX_MANUSCRIPTS990026893690205171"
+  },
+  "shiviti1793": {
+   "name": "Shiviti by Abraham ben Joseph Alnaqar",
+   "date": "1793",
+   "holder": "National Library of Israel",
+   "credit": "National Library of Israel.",
+   "lic": "Marked public domain by the library",
+   "url": "https://www.nli.org.il/he/sheets/NNL_ALEPH990012134920205171/NLI"
+  },
+  "eagle1865": {
+   "name": "Printed amulet against plague and fire",
+   "date": "about 1865",
+   "holder": "National Library of Israel",
+   "credit": "National Library of Israel.",
+   "lic": "Marked public domain by the library",
+   "url": "https://www.nli.org.il/he/sheets/NNL_ARCHIVE_AL990040719160205171/NLI"
+  },
+  "senoy": {
+   "name": "Amulet with the names Senoy, Sansenoy and Semangelof",
+   "date": "1700 to 1740",
+   "holder": "National Library of Israel",
+   "credit": "National Library of Israel, amulet collection.",
+   "lic": "Marked public domain by the library",
+   "url": "https://www.nli.org.il/en/archives/NNL_ARCHIVE_AL990040578260205171/NLI"
+  },
+  "penn698a": {
+   "name": "Treatise on amulets and practical kabbalah",
+   "date": "about 1860 to 1899",
+   "holder": "University of Pennsylvania Libraries",
+   "credit": "University of Pennsylvania Libraries, CAJS Rar Ms 698, folio 3r, via OPenn.",
+   "lic": "Marked public domain by the library",
+   "url": "https://openn.library.upenn.edu/Data/0002/html/cajs_rarms698.html#a3r"
+  },
+  "penn698b": {
+   "name": "Treatise on amulets and practical kabbalah",
+   "date": "about 1860 to 1899",
+   "holder": "University of Pennsylvania Libraries",
+   "credit": "University of Pennsylvania Libraries, CAJS Rar Ms 698, folio 8v, via OPenn.",
+   "lic": "Marked public domain by the library",
+   "url": "https://openn.library.upenn.edu/Data/0002/html/cajs_rarms698.html#a8v"
+  },
+  "penn790": {
+   "name": "Amulet book",
+   "date": "about 1875 to 1899",
+   "holder": "University of Pennsylvania Libraries",
+   "credit": "University of Pennsylvania Libraries, CAJS Rar Ms 790, folio 5v, via OPenn.",
+   "lic": "Marked public domain by the library",
+   "url": "https://openn.library.upenn.edu/Data/0002/html/cajs_rarms790.html#a5v"
   }
  },
  "pictures": {
@@ -185,6 +265,153 @@
    "alt": "Rings of letter combinations built on the four-letter Name of God.",
    "w": 640,
    "h": 691
+  },
+  "tsimtsum": {
+   "ms": "poppers1850",
+   "cap": "A circle inside a square, with the letters of the Name at the corners. The heading describes a world folding in half, “and this is <bdi lang=\"he\">צמצום</bdi>”, leaving an empty place called the primordial air.",
+   "alt": "A circle inside a square, with the letters of the Name at the corners. The heading describes a world folding in half, “and this is צמצום”, leaving an empty place called the primordial air.",
+   "w": 640,
+   "h": 566
+  },
+  "primordial-head": {
+   "ms": "holiness",
+   "cap": "A crowned head. The words below the crown read “the crown of Adam Kadmon”, <bdi lang=\"he\">כתר דאדם קדמון</bdi>, the primordial human.",
+   "alt": "A crowned head. The words below the crown read “the crown of Adam Kadmon”, כתר דאדם קדמון, the primordial human.",
+   "w": 637,
+   "h": 760
+  },
+  "ein-sof": {
+   "ms": "coppio1806",
+   "cap": "A ring of large letters opens with words from the Zohar, <bdi lang=\"he\">בריש הורמנותא דמלכא</bdi>. The writing also names Ein Sof, the infinite, and Adam Kadmon.",
+   "alt": "A ring of large letters opens with words from the Zohar, בריש הורמנותא דמלכא. The writing also names Ein Sof, the infinite, and Adam Kadmon.",
+   "w": 640,
+   "h": 620
+  },
+  "circles-line": {
+   "ms": "coppio1806",
+   "cap": "Circles within circles, crossed by the straight line of Adam Kadmon. The center is marked as this lower world.",
+   "alt": "Circles within circles, crossed by the straight line of Adam Kadmon. The center is marked as this lower world.",
+   "w": 640,
+   "h": 618
+  },
+  "spheres": {
+   "ms": "poppers1876",
+   "cap": "The heavens as rings: the sphere of the zodiac, then Saturn, Jupiter, Mars, the sun, Venus, Mercury and the moon. Fire, air, water and earth are inside them.",
+   "alt": "The heavens as rings: the sphere of the zodiac, then Saturn, Jupiter, Mars, the sun, Venus, Mercury and the moon. Fire, air, water and earth are inside them.",
+   "w": 640,
+   "h": 677
+  },
+  "seven-heavens": {
+   "ms": "poppers1876",
+   "cap": "The world of Yetsirah. Beside the angels, its circles carry names of the heavens, among them <bdi lang=\"he\">ערבות</bdi>, <bdi lang=\"he\">מכון</bdi>, <bdi lang=\"he\">מעון</bdi>, <bdi lang=\"he\">זבול</bdi> and <bdi lang=\"he\">שחקים</bdi>.",
+   "alt": "The world of Yetsirah. Beside the angels, its circles carry names of the heavens, among them ערבות, מכון, מעון, זבול and שחקים.",
+   "w": 404,
+   "h": 760
+  },
+  "husks-1876": {
+   "ms": "poppers1876",
+   "cap": "Two linked trees. The one on the left belongs to the husks, <bdi lang=\"he\">קליפות</bdi>, with Samael at its center and Lilith at its foot.",
+   "alt": "Two linked trees. The one on the left belongs to the husks, קליפות, with Samael at its center and Lilith at its foot.",
+   "w": 626,
+   "h": 760
+  },
+  "firmament": {
+   "ms": "kurdistan",
+   "cap": "A round firmament. The words describe it as “like the awesome ice”, a phrase from Ezekiel’s vision, above Metatron, prince of the presence.",
+   "alt": "A round firmament. The words describe it as “like the awesome ice”, a phrase from Ezekiel’s vision, above Metatron, prince of the presence.",
+   "w": 640,
+   "h": 630
+  },
+  "zodiac": {
+   "ms": "kurdistan",
+   "cap": "Twelve circles named for the signs of the zodiac, below seven circles named for the planets, the sun and the moon.",
+   "alt": "Twelve circles named for the signs of the zodiac, below seven circles named for the planets, the sun and the moon.",
+   "w": 487,
+   "h": 760
+  },
+  "elements": {
+   "ms": "kurdistan",
+   "cap": "Three linked rings, marked fire (<bdi lang=\"he\">אש</bdi>), air (<bdi lang=\"he\">רוח</bdi>) and water (<bdi lang=\"he\">מים</bdi>).",
+   "alt": "Three linked rings, marked fire (אש), air (רוח) and water (מים).",
+   "w": 640,
+   "h": 529
+  },
+  "abyss": {
+   "ms": "kurdistan",
+   "cap": "The world, <bdi lang=\"he\">תבל</bdi>, at the center, with the directions around it. A verse from Psalm 42 runs around it: “Deep calls to deep”, <bdi lang=\"he\">תהום אל תהום קורא</bdi>.",
+   "alt": "The world, תבל, at the center, with the directions around it. A verse from Psalm 42 runs around it: “Deep calls to deep”, תהום אל תהום קורא.",
+   "w": 640,
+   "h": 625
+  },
+  "shiviti": {
+   "ms": "shiviti1793",
+   "cap": "Psalm 67 written in the shape of a menorah, with the word <bdi lang=\"he\">שויתי</bdi>, “I have set”, from Psalm 16.",
+   "alt": "Psalm 67 written in the shape of a menorah, with the word שויתי, “I have set”, from Psalm 16.",
+   "w": 528,
+   "h": 760
+  },
+  "eagle-hand": {
+   "ms": "eagle1865",
+   "cap": "A bird-headed figure with an eye and a hand. The printed heading offers protection from plague and fire.",
+   "alt": "A bird-headed figure with an eye and a hand. The printed heading offers protection from plague and fire.",
+   "w": 492,
+   "h": 760
+  },
+  "senoy": {
+   "ms": "senoy",
+   "cap": "The names of three angels, <bdi lang=\"he\">סנוי סנסנוי וסמנגלף</bdi>, with the words “Adam and Eve, Lilith out”.",
+   "alt": "The names of three angels, סנוי סנסנוי וסמנגלף, with the words “Adam and Eve, Lilith out”.",
+   "w": 640,
+   "h": 491
+  },
+  "mini-faces": {
+   "ms": "miniature",
+   "cap": "Small trees side by side, each labeled as one of the divine “faces”, <bdi lang=\"he\">פרצופים</bdi>: Father, Mother, Ze‘ir Anpin, Leah, Rachel, Jacob and others.",
+   "alt": "Small trees side by side, each labeled as one of the divine “faces”, פרצופים: Father, Mother, Ze‘ir Anpin, Leah, Rachel, Jacob and others.",
+   "w": 334,
+   "h": 760
+  },
+  "mini-amulet": {
+   "ms": "miniature",
+   "cap": "The writing says this holy tree helps with everything, from winning favor to a hard birth, the evil eye and plague, when it is put in a silver case and worn.",
+   "alt": "The writing says this holy tree helps with everything, from winning favor to a hard birth, the evil eye and plague, when it is put in a silver case and worn.",
+   "w": 508,
+   "h": 760
+  },
+  "palm": {
+   "ms": "coppio",
+   "cap": "A hand marked for palm reading, with the line of life, <bdi lang=\"he\">קו החיים</bdi>, and lines of wisdom, fortune and honor.",
+   "alt": "A hand marked for palm reading, with the line of life, קו החיים, and lines of wisdom, fortune and honor.",
+   "w": 640,
+   "h": 684
+  },
+  "patriarchs": {
+   "ms": "bl6835b",
+   "cap": "Circles that pair the sefirot with people: Abraham with Hesed, Isaac with Gevurah, Jacob with Tiferet, and David, king of Israel, with Malkhut.",
+   "alt": "Circles that pair the sefirot with people: Abraham with Hesed, Isaac with Gevurah, Jacob with Tiferet, and David, king of Israel, with Malkhut.",
+   "w": 628,
+   "h": 760
+  },
+  "planet-wheels": {
+   "ms": "penn698a",
+   "cap": "Wheels of the planets. The large one gives the signs of the zodiac tied to each planet.",
+   "alt": "Wheels of the planets. The large one gives the signs of the zodiac tied to each planet.",
+   "w": 456,
+   "h": 760
+  },
+  "raphael": {
+   "ms": "penn698b",
+   "cap": "A square of numbers inside a circle, called the seal of the sun and the seal of Raphael. An alphabet named for the angel is written out with it.",
+   "alt": "A square of numbers inside a circle, called the seal of the sun and the seal of Raphael. An alphabet named for the angel is written out with it.",
+   "w": 626,
+   "h": 760
+  },
+  "hexagram": {
+   "ms": "penn790",
+   "cap": "A six-pointed star inside a ring that names Adam and Eve and tells Lilith to stay out.",
+   "alt": "A six-pointed star inside a ring that names Adam and Eve and tells Lilith to stay out.",
+   "w": 640,
+   "h": 514
   }
  }
 }
