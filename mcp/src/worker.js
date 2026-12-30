@@ -2,10 +2,10 @@
    Cloudflare's free plan allows about 10 ms of computing per question, so heavy tables are read at startup,
    translations are worked out ahead by build.mjs, and tracing checks only the likeliest passages. */
 import { ED, HEB, UNS, QT_MAX, QT_EQ, QT_LV, qtPlain, qtWords, qtWeigh, qtPlan, qtJudge, qtSame, validYear, centKey, centLabel, ERAS, eraIdx, swTotal, onceOf, GN_PX } from './gen/site.js';
-import { CENTS, EDITIONS, COMMON } from './gen/data.js';
+import { CENTS, EDITIONS, COMMON, DATES } from './gen/data.js';
 import { shard, skel } from './spell.js';
 import { geniza, scrolls, tanakh } from './sources.js';
-import { SITE, Told, clean, sefaria } from './util.js';
+import { SITE, Told, clean, sefaria, startAt, page } from './util.js';
 
 const SEARCH = 'https://www.sefaria.org/api/search-wrapper';
 const RT_TMIN = 50000, TRACE_Q = 4, TRACE_SIZE = 25, TRACE_CHECK = 10;
@@ -22,19 +22,33 @@ async function search(b, read = r => r.json()) {
     await new Promise(ok => setTimeout(ok, 1500));
   }
 }
-/* the count by passage comes as up to 10,000 groups (800 KB), biggest first. Reading them all would use most of the time allowed,
-   so everything after the first group of one is cut before reading and worked out from the totals: onceOf() needs only how many there are */
+/* the count by passage comes last in Sefaria's answer, as up to 10,000 groups (800 KB), biggest first. Reading them all would use most of the time allowed,
+   so reading stops after the first group of one, and the rest is worked out from the totals: onceOf() needs only how many there are */
 async function readOnce(r) {
-  let t = await r.text(); const o = t.search(/"order":\s*\{/), b = o < 0 ? -1 : t.indexOf('"buckets"', o), one = /"doc_count":\s*1\s*\}/g; if (b < 0) return JSON.parse(t);
-  one.lastIndex = b; const m = one.exec(t), end = m && t.indexOf(']', m.index); if (!m || end < 0) return JSON.parse(t);
-  const d = JSON.parse(t.slice(0, m.index + m[0].length) + t.slice(end)), a = d.aggregations, all = a.path.buckets.reduce((n, x) => n + x.doc_count, 0);
-  a.order.sum_other_doc_count = Math.max(0, all - a.order.buckets.reduce((n, x) => n + x.doc_count, 0)); return d;
+  const R = r.body.getReader(), D = new TextDecoder(); let t = '', end = '', on = false;
+  for (;;) {
+    const { done, value } = await R.read(); if (done) return JSON.parse(t);
+    const c = D.decode(value, { stream: true }), w = end + c; let i = 0; if (!on) { i = w.search(/"order":\s*\{/); on = i >= 0 }
+    const m = on && /"doc_count":\s*1\s*\}/.exec(i ? w.slice(i) : w); if (!m) { t += c; end = w.slice(-40); continue }
+    t += w.slice(end.length, i + m.index + m[0].length) + ']}}}'; R.cancel().catch(() => {});
+    const d = JSON.parse(t), a = d.aggregations, all = a.path.buckets.reduce((n, x) => n + x.doc_count, 0);
+    a.order.sum_other_doc_count = Math.max(0, all - a.order.buckets.reduce((n, x) => n + x.doc_count, 0)); return d;
+  }
 }
 const SRC = ['ref', 'path', 'comp_date', 'version', 'lang'], snip = (h, n = 220) => { const t = qtPlain((Object.values(h.highlight || {})[0] || [])[0]).replace(/\s+/g, ' ').trim(); return t.length > n ? t.slice(0, n) + '…' : t };
 const year = d => validYear(Array.isArray(d) ? d[0] : d), yr = y => y == null ? 'undated' : y < 0 ? -y + ' BCE' : y + ' CE';
+/* a book is placed by the first year it could be from, and shown with the whole stretch Sefaria gives */
+const span = (a, b) => b == null || a === b ? yr(a) : a < 0 && b > 0 ? `${yr(a)} to ${yr(b)}` : a < 0 ? `${-a} to ${-b} BCE` : `${a} to ${b} CE`;
+const when = (path, y) => { const t = String(path || '').split('/').pop(), r = Object.hasOwn(DATES, t) ? DATES[t] : null; return y != null && r && r[0] === y ? span(...r) : yr(y) };
 /* Sefaria's dates are kept, and books scholars date quite differently carry a warning */
 const unsure = path => { const t = String(path || '').split('/').pop(); return Object.hasOwn(UNS, t) ? { date_warning: `Uncertain. Scholars usually say ${UNS[t][1]}.` } : {} };
 
+/* how many passages surely belong to each century, and how many could: a book dated 1100 to 1400 is sure of none and could be in four */
+const FROM_TO = new Map(Object.entries(DATES).map(([t, r]) => [t, [r[0], r[1] ?? r[0]].map(y => centKey(validYear(y) ?? 1))])), titleOf = k => k.slice(k.lastIndexOf('/') + 1), corpusOf = k => { const i = k.indexOf('/'); return i < 0 ? k : k.slice(0, i) };
+function reach(paths) {
+  const few = {}, many = {}; for (const b of paths) { const r = FROM_TO.get(titleOf(b.key)); if (!r) continue; const [x, y] = r, n = b.doc_count; if (x === y) few[x] = (few[x] || 0) + n; for (let c = x; c <= y; c++) many[c] = (many[c] || 0) + n }
+  return (c, n) => ({ at_least: Math.min(few[c] || 0, n), at_most: Math.max(many[c] || 0, n) });
+}
 async function wordOverTime({ word }) {
   const q = clean(word, 120).replace(/[\u0591-\u05c7]/g, '').replace(/["“”„]/g, ''), he = HEB.test(q);
   const b = { query: q, field: he ? 'naive_lemmatizer' : 'exact', slop: 10, sort_method: 'sort', sort_fields: ['comp_date', 'order'], sort_reverse: false, source_proj: SRC };
@@ -44,17 +58,17 @@ async function wordOverTime({ word }) {
   if (!swTotal(d)) return { word: q, passages: 0, note: 'No passages found in Sefaria’s library. Try another spelling, or the Hebrew.', full_charts: link };
   const paths = O ? O.path : d.aggregations.path.buckets, years = O ? O.years : d.aggregations.comp_date.buckets, C = new Map(), E = new Map(), K = new Map(); let dated = 0;
   for (const b of years) { const y = validYear(b.key); if (y == null) continue; dated += b.doc_count; const c = centKey(y), e = eraIdx(y); C.set(c, (C.get(c) || 0) + b.doc_count); E.set(e, (E.get(e) || 0) + b.doc_count) }
-  for (const b of paths) { const k = b.key.split('/')[0]; K.set(k, (K.get(k) || 0) + b.doc_count) }
-  const total = O ? O.n : swTotal(d), seen = new Set(), first = [];
-  for (const h of early ? early.hits.hits : []) { const s = h._source; if (year(s.comp_date) == null || seen.has(s.ref)) continue; seen.add(s.ref); first.push({ ref: s.ref, date: yr(year(s.comp_date)), ...unsure(s.path), excerpt: snip(h), link: sefaria(s.ref) }); if (first.length === 5) break }
+  for (const b of paths) { const k = corpusOf(b.key); K.set(k, (K.get(k) || 0) + b.doc_count) }
+  const range = reach(paths), total = O ? O.n : swTotal(d), seen = new Set(), first = [];
+  for (const h of early ? early.hits.hits : []) { const s = h._source; if (year(s.comp_date) == null || seen.has(s.ref)) continue; seen.add(s.ref); first.push({ ref: s.ref, date: when(s.path, year(s.comp_date)), ...unsure(s.path), excerpt: snip(h), link: sefaria(s.ref) }); if (first.length === 5) break }
   return { word: q, passages: total, ...(O && !O.est ? {} : { count_is_estimate: true }), dated_passages: dated,
-    by_century: [...C].sort((a, b) => a[0] - b[0]).map(([c, n]) => { const w = (CENTS[c] || [])[he ? 0 : 1] || 0; return { century: centLabel(c), passages: n, per_100k_words: w >= RT_TMIN ? +(n / w * 1e5).toFixed(1) : null } }),
+    by_century: [...C].sort((a, b) => a[0] - b[0]).map(([c, n]) => { const w = (CENTS[c] || [])[he ? 0 : 1] || 0; return { century: centLabel(c), passages: n, ...range(c, n), per_100k_words: w >= RT_TMIN ? +(n / w * 1e5).toFixed(1) : null } }),
     by_era: [...E].sort((a, b) => a[0] - b[0]).map(([e, n]) => ({ era: ERAS[e].n, years: ERAS[e].r, passages: n })),
     top_corpora: [...K].sort((a, b) => b[1] - a[1]).slice(0, 7).map(([corpus, passages]) => ({ corpus, passages })),
     top_books: paths.slice(0, 7).map(b => ({ book: b.key.split('/').pop(), corpus: b.key.split('/')[0], passages: b.doc_count })),
     earliest_spelled_as_typed: first,
     ...(() => { const L = paths.filter(b => Object.hasOwn(UNS, b.key.split('/').pop())).map(b => { const t = b.key.split('/').pop(); return { book: t, passages: b.doc_count, dated_here: yr(UNS[t][0]), scholars_usually_say: UNS[t][1] } }); return L.length ? { books_with_uncertain_dates: L } : {} })(),
-    how_to_read: `Each passage counts once, however many editions Sefaria has. ${he ? 'Hebrew matching ignores vowels and prefixes and allows spelling variants, so some look-alikes are included: a handful of matches in early centuries may be other words. Trust earliest_spelled_as_typed for when this exact spelling first appears; forms with a prefix or ending can be earlier.' : 'English matches the word exactly, in translations and English works.'} Passages are dated by when Sefaria says their book was composed, not by the passage. Where books_with_uncertain_dates or a date_warning appears, tell the person: those books shift the early and medieval counts. per_100k_words corrects for how much writing survives from each century; it is null where too little survives to compare.`,
+    how_to_read: `Each passage counts once, however many editions Sefaria has. ${he ? 'Hebrew matching ignores vowels and prefixes and allows spelling variants, so some look-alikes are included: a handful of matches in early centuries may be other words. Trust earliest_spelled_as_typed for when this exact spelling first appears; forms with a prefix or ending can be earlier.' : 'English matches the word exactly, in translations and English works.'} Passages are dated by when Sefaria says their book was composed, not by the passage, and many books have a stretch of possible years. passages puts each book at the first of its years; at_least counts only books that must be from that century, and at_most every book that could be. Where they are far apart, the century is uncertain: say so and give the range. Where books_with_uncertain_dates or a date_warning appears, tell the person: those books shift the early and medieval counts. per_100k_words corrects for how much writing survives from each century; it is null where too little survives to compare.`,
     full_charts: link };
 }
 
@@ -98,12 +112,54 @@ async function listPassages({ word, from_year, to_year, within, start }) {
   const G = []; for (const h of H) { const g = G[G.length - 1]; if (g && g[0]._source.ref === h._source.ref) g.push(h); else G.push([h]) }
   if (from + size < N && G.length > 1) G.pop(); const show = G.slice(0, LIST), used = show.reduce((n, g) => n + g.length, 0), next = from + used, bare = q.split(' ').length === 1 ? q : null, books = new Map();
   const rows = show.map(g => { const x = g.map(h => around(h)), o = x.find(e => bare && e.words.includes(bare)) || x[0], m = g[0]._source, w = he && bare && !o.words.some(v => v === bare || v.endsWith(bare) && GN_PX.includes(v.slice(0, -bare.length))) ? o.words[0] : null, u = unsure(m.path), t = m.path.split('/').pop(); if (u.date_warning) books.set(t, u.date_warning);
-    return { ref: m.ref, date: yr(year(m.comp_date)), corpus: m.path.split('/')[0], ...(w ? { matched_instead: w } : {}), excerpt: o.excerpt, link: sefaria(m.ref) } });
+    return { ref: m.ref, date: when(m.path, year(m.comp_date)), corpus: m.path.split('/')[0], ...(w ? { matched_instead: w } : {}), excerpt: o.excerpt, link: sefaria(m.ref) } });
   const whole = !from && next >= N;
   return { ...asked, ...(from ? {} : { passages: whole ? rows.length : total, ...(whole || O && !O.est ? {} : { count_is_estimate: true }) }), listed_here: rows.length, passages_listed: rows,
     ...(next < N ? { more: `There are more. Ask again with start: ${next}.`, next_start: next } : { end_of_list: true }),
     ...(books.size ? { books_with_uncertain_dates: Object.fromEntries(books) } : {}),
-    how_to_read: `Oldest first, each passage once however many editions Sefaria has. Dates are when Sefaria says the book was composed; pass on books_with_uncertain_dates. **Stars** mark the word.${he ? ' Hebrew matching ignores vowels and prefixes and lets in look-alikes: where matched_instead appears, the passage has that form, which may be a related form or a different word. Say so rather than counting it as certain.' : ''} Passages in works with no date are not listed.`, full_list };
+    how_to_read: `Oldest first, each passage once however many editions Sefaria has. Dates are when Sefaria says the book was composed, often a stretch of years; the list goes by the first of them. Pass on books_with_uncertain_dates. **Stars** mark the word.${he ? ' Hebrew matching ignores vowels and prefixes and lets in look-alikes: where matched_instead appears, the passage has that form, which may be a related form or a different word. Say so rather than counting it as certain.' : ''} Passages in works with no date are not listed.`, full_list };
+}
+
+async function compareWords({ word, other_word }) {
+  const W = [word, other_word].map(w => clean(w, 120).replace(/[\u0591-\u05c7]/g, '').replace(/["“”„]/g, '')), he = HEB.test(W[0]); if (he !== HEB.test(W[1])) throw new Told('Give both words in the same language. Hebrew finds far more than English, so the two can’t be compared.');
+  if (W[0] === W[1]) throw new Told('Give two different words.');
+  const R = await Promise.all(W.map(async q => { const d = await search({ query: q, field: he ? 'naive_lemmatizer' : 'exact', slop: 10, size: 0, aggs: ['path', 'comp_date', 'order'], sort_method: 'sort', sort_fields: ['comp_date', 'order'], sort_reverse: false, source_proj: ['ref'] }, readOnce), O = onceOf(d, he), paths = O ? O.path : d.aggregations?.path?.buckets || [], C = new Map(), K = new Map();
+    for (const b of O ? O.years : d.aggregations?.comp_date?.buckets || []) { const y = validYear(b.key); if (y != null) C.set(centKey(y), (C.get(centKey(y)) || 0) + b.doc_count) }
+    for (const b of paths) { const k = corpusOf(b.key); K.set(k, (K.get(k) || 0) + b.doc_count) }
+    return { q, total: O ? O.n : swTotal(d), est: !O || O.est, C, K, paths, range: reach(paths) } }));
+  const link = `${SITE}#${new URLSearchParams({ q: W[0], view: 'compare', vs: W[1] })}`, none = R.filter(r => !r.total); if (none.length) return { words: W, note: `No passages found for ${none.map(r => r.q).join(' or ')}. Try another spelling.`, full_charts: link };
+  const both = f => Object.fromEntries(R.map(r => [r.q, f(r)])), pct = (n, r) => +(n / r.total * 100).toFixed(1), keys = m => [...new Set(R.flatMap(r => [...r[m].keys()]))], unsureBooks = Object.keys(UNS).filter(t => R.some(r => r.paths.some(b => b.key.endsWith('/' + t))));
+  return { words: W, passages: both(r => r.total), ...(R.some(r => r.est) ? { counts_are_estimates_for: R.filter(r => r.est).map(r => r.q) } : {}),
+    by_century: keys('C').sort((a, b) => a - b).map(c => { const w = (CENTS[c] || [])[he ? 0 : 1] || 0; return { century: centLabel(c), ...both(r => { const n = r.C.get(c) || 0; return { passages: n, ...r.range(c, n), per_100k_words: w >= RT_TMIN ? +(n / w * 1e5).toFixed(1) : null } }) } }),
+    by_type_of_text: keys('K').map(k => ({ corpus: k, ...both(r => ({ passages: r.K.get(k) || 0, percent_of_its_passages: pct(r.K.get(k) || 0, r) })) })).sort((a, b) => W.reduce((n, q) => n + b[q].passages - a[q].passages, 0)),
+    ...(unsureBooks.length ? { books_with_uncertain_dates: Object.fromEntries(unsureBooks.map(t => [t, UNS[t][1]])) } : {}),
+    how_to_read: `Each passage counts once, however many editions Sefaria has. Compare centuries by per_100k_words, which corrects for how much writing survives (null where too little does), and types of text by percent_of_its_passages, which corrects for one word being commoner. Books are placed at the first year they could be from; at_least and at_most show how far a count could move, so don’t call a difference between centuries real when those ranges overlap widely. ${he ? 'Hebrew matching ignores vowels and prefixes and lets in look-alikes, which can favor one word. ' : ''}books_with_uncertain_dates gives what scholars usually say.`, full_charts: link };
+}
+
+/* who quotes a passage: the links Sefaria keeps between texts, sorted into earlier and later by the years each book could be from */
+const LINKS = 3e6;
+async function whoQuotes({ ref, include_commentaries, start }) {
+  const q = clean(ref, 120), from = startAt(start); if (!/\d|[\u05d0-\u05ea]/.test(q)) throw new Told('Give one passage, such as Leviticus 19:18, Pirkei Avot 1:14 or Shabbat 31a:6.');
+  const path = sefaria(q).slice(23), get = u => fetch('https://www.sefaria.org' + u, { signal: AbortSignal.timeout(25000) });
+  const [r, x] = await Promise.all([get(`/api/links${path}?with_text=0`).catch(() => null), from ? null : get(`/api/v3/texts${path}?version=primary&return_format=text_only`).then(r => r.ok ? r.json() : null).catch(() => null)]);
+  if (!r) throw new Told('Sefaria did not answer in time. Please try again in a minute.');
+  let t = ''; if (r.ok) { const R = r.body.getReader(), D = new TextDecoder(); for (;;) { const { done, value } = await R.read(); if (done) break; t += D.decode(value, { stream: true }); if (t.length > LINKS) { R.cancel().catch(() => {}); throw new Told('Too many links to read at once. Give a single verse or paragraph instead of a chapter or page.') } } } else await r.body?.cancel();
+  if (r.status === 429 || r.status >= 500) throw new Told('Sefaria is busy right now. Please try again in a minute.');
+  let L; try { L = JSON.parse(t) } catch (e) {} if (!Array.isArray(L)) throw new Told(`Sefaria doesn’t know the passage “${q}”. Give it as Sefaria does, such as Leviticus 19:18, Pirkei Avot 1:14 or Shabbat 31a:6.`);
+  const name = x?.ref || q; let book = x?.indexTitle || ''; for (let s = L[0]?.anchorRef || name; !book && s; s = s.replace(/[\s,:]*[^\s,:]*$/, '')) if (Object.hasOwn(DATES, s)) book = s;
+  const own = Object.hasOwn(DATES, book) ? DATES[book] : null, a = own && own[0], z = own && (own[1] ?? own[0]), G = new Map(); let same = 0;
+  for (const l of L) { const w = l.index_title; if (!w || w === book) { same++; continue } let g = G.get(w); if (!g) { const d = Array.isArray(l.compDate) && validYear(l.compDate[0]) != null ? l.compDate : null; G.set(w, g = { w, corpus: l.category === 'Quoting Commentary' ? 'Commentary on another text' : l.category, d, com: true, auto: true, refs: new Set() }) } g.refs.add(l.sourceRef || l.ref); if (l.category !== 'Commentary') g.com = false; if (!/_auto/.test(l.type || '')) g.auto = false }
+  const all = [...G.values()], place = g => !g.d || a == null ? 'undated' : g.d[0] > z ? 'later' : (g.d[1] ?? g.d[0]) < a ? 'earlier' : 'overlap', P = { later: [], earlier: [], overlap: [], undated: [] }; for (const g of all) P[place(g)].push(g);
+  const first = (x, y) => (x.d ? x.d[0] : 1e9) - (y.d ? y.d[0] : 1e9), show = g => { const f = [...g.refs][0]; return { work: g.w, date: g.d ? span(g.d[0], g.d[1]) : 'undated', ...unsure(g.w), corpus: g.corpus, places: g.refs.size, example_place: f, link: sefaria(f), ...(g.auto ? { found_by_software: true } : {}) } };
+  const quoting = P.later.filter(g => include_commentaries || !g.com).sort(first), C = new Map(); for (const g of quoting) { const c = centKey(g.d[0]); C.set(c, (C.get(c) || 0) + 1) }
+  const he = [].concat(x?.versions?.[0]?.text ?? []).flat(9).join(' ').replace(/\s+/g, ' ').trim();
+  return { passage: name, ...(own ? { date: span(...own), ...unsure(book) } : { date: 'undated, so nothing can be called earlier or later' }), ...(he ? { text: he.length > 300 ? he.slice(0, 300) + '…' : he } : {}),
+    ...(from ? {} : { works_that_link_to_it: { later: P.later.length, of_these_commentaries_on_it: P.later.filter(g => g.com).length, earlier: P.earlier.length, about_the_same_time_or_unclear: P.overlap.length, undated: P.undated.length },
+      later_works_by_century: [...C].sort((a, b) => a[0] - b[0]).map(([c, works]) => ({ century: centLabel(c), works })) }),
+    later_works: quoting.slice(from, from + LIST / 2).map(show), ...(quoting.length ? page(quoting.length, from, LIST / 2) : {}),
+    ...(from ? {} : { earlier_works: P.earlier.sort(first).slice(0, 10).map(show), same_time_or_unclear: P.overlap.sort(first).slice(0, 10).map(show) }),
+    how_to_read: 'Works linked to this passage in Sefaria’s library, one line for each, earliest first by the first year it could be from. Most links mark a quotation or citation, but some only mark a related passage, so open the place before saying that one quotes the other. The links were gathered by people and software and are far from complete: a missing work proves nothing. "later" means the whole stretch of years given for the work comes after this passage’s own. Commentaries written on the passage itself are only counted unless include_commentaries is true. To follow an idea onward, ask again with an example_place from the list. Pass on any date_warning.',
+    ...(he ? { find_unmarked_quotations: SITE + '#trace=' + encodeURIComponent(qtPlain(he).replace(/[\u05be\u05c0]/g, ' ').replace(/[\u0591-\u05c7]/g, '').split(/\s+/).slice(0, QT_MAX).join(' ')) } : { site: SITE }), on_sefaria: sefaria(name) };
 }
 
 const VERS = { jps17: 'JPS 1917', jps85: 'JPS 1985', jps23: 'JPS gender-sensitive (2023)', koren: 'Koren Jerusalem Bible', metsudah: 'Metsudah (Torah and some other books)', silver: 'Silverstein, following Rashi (Torah and Writings)', cjps: 'The Contemporary Torah, JPS 2006 (Torah)', kulp: 'Mishnah Yomit, Joshua Kulp', davidson: 'William Davidson Edition, Steinsaltz', commun: 'Sefaria community translation', silverm: 'Silverstein, following Bartenura', eight: 'Eighteen Treatises', open: 'Open Mishnah' };
@@ -143,12 +199,12 @@ async function tracePassage({ passage }) {
   for (const m of check) {
     /* only the stretch around the shared words is compared, which keeps the work small */
     const i = m.t.indexOf('<b>'), j = m.t.lastIndexOf('</b>'), from = i > 80 ? m.t.indexOf(' ', i - 80) + 1 : 0, to = j + 84 < m.t.length ? m.t.lastIndexOf(' ', j + 84) : m.t.length, t = qtPlain(m.t.slice(Math.min(from, i), Math.max(to, j + 4))).slice(0, 500), r = qtJudge(P, [t]);
-    if (r.ok) rows.push({ ref: m.ref, date: yr(m.y), ...unsure(m.path), corpus: m.corpus, match: QT_LV[r.lv], shared: Math.round(r.cov * 100) + '%', excerpt: t.replace(/\s+/g, ' '), link: sefaria(m.ref), y: m.y ?? 1e9 });
+    if (r.ok) rows.push({ ref: m.ref, date: when(m.path, m.y), ...unsure(m.path), corpus: m.corpus, match: QT_LV[r.lv], shared: Math.round(r.cov * 100) + '%', excerpt: t.replace(/\s+/g, ' '), link: sefaria(m.ref), y: m.y ?? 1e9 });
   }
   rows.sort((a, b) => a.y - b.y); for (const r of rows) delete r.y;
   return { passage: P.map(p => p.t).join(' '), ...(all.length > QT_MAX ? { cut_to: `the first ${QT_MAX} words` } : {}), ...(failed ? { incomplete: `${failed} of ${sends.length} searches failed, so some places are missing` } : {}),
     found: rows.length, places: rows,
-    how_to_read: 'A quick look, oldest first: only the likeliest passages were compared, so there are usually more. The link runs the full trace, which checks many more. Dates are when Sefaria says each book was composed; pass on any date_warning. "shared" is how much of your passage was found there, with rare words counting more.',
+    how_to_read: 'A quick look, oldest first: only the likeliest passages were compared, so there are usually more. The link runs the full trace, which checks many more. Dates are when Sefaria says each book was composed, often a stretch of years, and the order goes by the first of them. Pass on any date_warning. "shared" is how much of your passage was found there, with rare words counting more.',
     full_trace: SITE + '#trace=' + encodeURIComponent(text) };
 }
 
@@ -159,6 +215,8 @@ const TOOLS = [
   { run: listPassages, name: 'list_passages', title: 'The passages behind a number', annotations: RO, description: 'Lists the actual passages behind a count from word_over_time, oldest first, so a claim can be checked: for example every 13th-century passage with שכינה, or the Talmud passages with תשובה. Gives each reference, date, excerpt and link, 40 at a time. Always give the person the full_list link.', inputSchema: { type: 'object', properties: { word: { type: 'string', description: 'The word or short phrase, spelled as for word_over_time.' }, from_year: { type: 'integer', description: 'First year, minus for BCE. The 13th century CE is 1201 to 1300; the 2nd century BCE is -200 to -101.' }, to_year: { type: 'integer', description: 'Last year, minus for BCE.' }, within: { type: 'string', description: 'Only this corpus or book, named as in word_over_time, such as Kabbalah or Zohar.' }, start: START }, required: ['word'] } },
   { run: translators, name: 'how_translators_render', title: 'How translators render a word', annotations: RO, description: 'How English translations of the Hebrew Bible and the Mishnah render one Hebrew word: the English words each translation chooses and how often, and the verses where translators differ most. Always give the person the full_charts link.', inputSchema: str('word', 'One Hebrew word in Hebrew letters, such as חסד. The dictionary form works best.') },
   { run: tracePassage, name: 'trace_passage', title: 'Where a passage reappears', annotations: RO, description: 'Where a quotation reappears across Jewish texts, oldest first, even when the wording differs a little. Returns the closest matches it can check quickly, not all of them. Hebrew or Aramaic works far better than English. Always give the person the full_trace link, which runs the complete trace.', inputSchema: str('passage', `The quotation, 3 to ${QT_MAX} words, in its original language.`) },
+  { run: compareWords, name: 'compare_two_words', title: 'Two words compared', annotations: RO, description: 'Compares how two words or phrases are used in Jewish texts, such as חסד and רחמים: passages in each century, corrected for how much writing survives, and in each type of text. Both in the same language. Always give the person the full_charts link.', inputSchema: { type: 'object', properties: { word: { type: 'string', description: 'The first word or short phrase.' }, other_word: { type: 'string', description: 'The second, in the same language.' } }, required: ['word', 'other_word'] } },
+  { run: whoQuotes, name: 'who_quotes', title: 'Who quotes a passage', annotations: RO, description: 'Follows a passage onward: which later works quote, cite or link to it, earliest first, by century, and which earlier works it links back to. Takes a reference, such as Leviticus 19:18; for the words of a quotation use trace_passage. Always give the person the marehmakom.org link.', inputSchema: { type: 'object', properties: { ref: { type: 'string', description: 'One verse or paragraph, named as on Sefaria, such as Leviticus 19:18, Pirkei Avot 1:14 or Shabbat 31a:6.' }, include_commentaries: { type: 'boolean', description: 'Also list commentaries written on the passage itself. No by default.' }, start: START }, required: ['ref'] } },
   { run: tanakh, name: 'every_form_in_tanakh', title: 'Every form of a word in Tanakh', annotations: RO, description: 'Every verse of the Hebrew Bible that has a word in any of its forms (חסד also finds חסדו and חסדיך but not חסיד), from hand-checked word data rather than spelling. Gives exact verse counts, the written forms, counts by book and the verses, 25 at a time. More complete and accurate than word_over_time for the Bible. Always give the person the full_charts link.', inputSchema: { type: 'object', properties: { word: { type: 'string', description: 'One Hebrew word in Hebrew letters, in any form.' }, dictionary_word: { type: 'string', description: 'Only when a spelling can be more than one word: the id of the one meant, from could_also_be.' }, book: { type: 'string', description: 'Only this book of Tanakh, such as Psalms.' }, start: START }, required: ['word'] } },
   { run: scrolls, name: 'search_dead_sea_scrolls', title: 'The Dead Sea Scrolls', annotations: RO, description: 'Lines of the Dead Sea Scrolls that have a Hebrew or Aramaic word, with the scroll, column and line. Marks which words survive and which modern editors filled in, and keeps copies of biblical books apart from other writings. Always give the person the site link.', inputSchema: { type: 'object', properties: { word: { type: 'string', description: 'One word in Hebrew letters.' }, kind: { type: 'string', enum: ['all', 'other writings', 'bible copies'], description: 'Which scrolls to list. All by default.' }, include_filled_in: { type: 'boolean', description: 'Also list lines where the word itself is lost and was filled in by editors. No by default.' }, start: START }, required: ['word'] } },
   { run: geniza, name: 'search_cairo_geniza', title: 'The Cairo Geniza', annotations: RO, description: 'Documents from the Cairo Geniza that have a word: letters, contracts and lists transcribed or described by scholars (Princeton Geniza Project), with date, shelfmark, excerpt and link, plus counts and examples from manuscripts read by a computer (MiDRASH). Always give the person the site link.', inputSchema: { type: 'object', properties: { word: { type: 'string', description: 'One word. Hebrew letters search the transcriptions (Hebrew, Aramaic, Judaeo-Arabic); English searches descriptions and translations.' }, start: START }, required: ['word'] } }];
@@ -166,7 +224,7 @@ const TOOLS = [
 const VERSIONS = ['2025-11-25', '2025-06-18', '2025-03-26'];
 async function answer(m, env) {
   const ok = result => ({ jsonrpc: '2.0', id: m.id, result }), bad = (code, message) => ({ jsonrpc: '2.0', id: m.id ?? null, error: { code, message } });
-  if (m.method === 'initialize') { const v = m.params?.protocolVersion; return ok({ protocolVersion: VERSIONS.includes(v) ? v : VERSIONS[0], capabilities: { tools: {} }, serverInfo: { name: 'mareh-makom', title: 'Mareh Makom', version: '0.2.0', websiteUrl: SITE }, instructions: 'Mareh Makom traces words and passages through Jewish textual history, using Sefaria’s public API. It is an independent project, not run by Sefaria. To read or quote full texts, use Sefaria’s own MCP. Share the marehmakom.org link in each answer.' }) }
+  if (m.method === 'initialize') { const v = m.params?.protocolVersion; return ok({ protocolVersion: VERSIONS.includes(v) ? v : VERSIONS[0], capabilities: { tools: {} }, serverInfo: { name: 'mareh-makom', title: 'Mareh Makom', version: '0.3.0', websiteUrl: SITE }, instructions: 'Mareh Makom traces words and passages through Jewish textual history, using Sefaria’s public API. It is an independent project, not run by Sefaria. To read or quote full texts, use Sefaria’s own MCP. Share the marehmakom.org link in each answer.' }) }
   if (m.method === 'ping') return ok({});
   if (m.method === 'tools/list') return ok({ tools: TOOLS.map(({ run, ...t }) => t) });
   if (m.method === 'tools/call') {

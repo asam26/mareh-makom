@@ -29,7 +29,9 @@ for (const t in words.books) { const x = cat[t], y = x && x[0] && x[0].length ? 
 const ed = json('data/editions.json').b, cm = json('data/common.json');
 const pm = json('data/geniza/p/meta.json'), mm = json('data/geniza/m/meta.json'), sm = json('data/scrolls/meta.json'), wm = json('data/bible-words/meta.json');
 const src = { p: { docs: pm.docs, transcribed: pm.transcribed, per: pm.per, h: pm.h, e: pm.e }, m: { floor: mm.floor, pages: mm.pages, manuscripts: mm.manuscripts, parts: mm.parts }, s: { per: sm.per, lines: sm.lines, h: sm.h, s: sm.s }, b: wm.b };
-fs.writeFileSync(new URL('data.js', gen), `export const OWN=JSON.parse(${JSON.stringify(JSON.stringify(src))});\nexport const CENTS=${JSON.stringify(cents)};\nexport const EDITIONS=JSON.parse(${JSON.stringify(JSON.stringify(ed))});\nexport const COMMON=JSON.parse(${JSON.stringify(JSON.stringify({ he: cm.he, en: cm.en }))});\n`);
+/* when each book was written, as Sefaria gives it: a year, or the first and last it could be */
+const dates = {}; for (const t in cat) { const y = cat[t][0]; if (y && y.length) dates[t] = y.length > 1 && y[1] !== y[0] ? [y[0], y[1]] : [y[0]] }
+fs.writeFileSync(new URL('data.js', gen), `export const DATES=JSON.parse(${JSON.stringify(JSON.stringify(dates))});\nexport const OWN=JSON.parse(${JSON.stringify(JSON.stringify(src))});\nexport const CENTS=${JSON.stringify(cents)};\nexport const EDITIONS=JSON.parse(${JSON.stringify(JSON.stringify(ed))});\nexport const COMMON=JSON.parse(${JSON.stringify(JSON.stringify({ he: cm.he, en: cm.en }))});\n`);
 
 /* translations: everything drawTr() works out, done ahead */
 const out = new URL('public/', here); fs.rmSync(out, { recursive: true, force: true }); for (const d of ['r', 's']) fs.mkdirSync(new URL(d + '/', out), { recursive: true });
