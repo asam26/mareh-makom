@@ -239,8 +239,9 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
 #qtHint{margin:0 0 12px}#qtHint .linkbtn{color:var(--ui);font-weight:600}
 body.tracing main>.results{display:none}
 #ckBox{max-width:760px;margin-top:14px;padding:14px 16px 16px;border-radius:12px;background:rgba(255,255,255,.1)}
-#ckBox label{display:block;font-weight:600;margin-bottom:8px}
-#ckIn{display:block;width:100%;min-height:150px;padding:10px 14px;border-radius:10px;border:0;background:#fbf7ef;color:#2b2420;font:17px/1.5 "Public Sans",var(--he),system-ui,sans-serif;color-scheme:light;resize:vertical}
+#ckBox section+section{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.25)}#ckBox h2{margin:0 0 6px;font:700 20px/1.25 var(--he);color:#fff}#ckBox section>p{max-width:64ch}#ckBox section>p:not([id],.ckpv){margin:0 0 12px}
+#ckBox label{display:block;margin-bottom:8px}.aig{display:inline-flex;align-items:center;min-height:40px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+#ckIn{display:block;width:100%;min-height:116px;padding:10px 14px;border-radius:10px;border:0;background:#fbf7ef;color:#2b2420;font:17px/1.5 "Public Sans",var(--he),system-ui,sans-serif;color-scheme:light;resize:vertical}
 #ckMsg{margin:8px 0 0;font-weight:600;color:#fff}
 #ckEx button{border:0;background:none;padding:6px 0;min-height:40px;color:#fff;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 #ckOut{scroll-margin-top:8px;padding-bottom:26px}#ckOut .sech{align-items:center}#ckH{outline:0}#ckOut .linkbtn{color:var(--ui);font-weight:600}
@@ -403,7 +404,7 @@ body.tracing main>.results{display:none}
    <button type="button" id="srcBtn" data-src="search" aria-haspopup="dialog">Data sources: <b>all</b></button>
    <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Advanced search</button>
    <button type="button" id="qtBtn" aria-expanded="false" aria-controls="qtBox">Trace a passage</button>
-   <button type="button" id="ckBtn" aria-expanded="false" aria-controls="ckBox">Check an AI answer</button>
+   <button type="button" id="ckBtn" aria-expanded="false" aria-controls="ckBox">AI tools</button>
   </div>
   <div id="qtBox" hidden>
    <label for="qtIn">Paste a quotation to find where it appears, even when the wording differs</label>
@@ -411,12 +412,20 @@ body.tracing main>.results{display:none}
    <p id="qtMsg" role="alert" hidden></p>
    <div class="qtrow"><button type="button" class="btn pri" id="qtGo">Trace it</button><span id="qtEx">Try: <button type="button" data-qtx="כל המקיים נפש אחת מישראל מעלה עליו הכתוב כאילו קיים עולם מלא"><bdi lang="he">כל המקיים נפש אחת מישראל…</bdi></button></span></div>
   </div>
-  <div id="ckBox" hidden>
+  <div id="ckBox" role="group" aria-label="AI tools" hidden><!-- one section for each AI tool -->
+   <section aria-labelledby="ckT">
+   <h2 id="ckT">Check an AI answer</h2>
    <label for="ckIn">Paste an answer from ChatGPT, Claude or another assistant to see which of its quotations can be found</label>
    <textarea id="ckIn" rows="6" dir="auto" spellcheck="false" placeholder="The whole answer, with its quotations and references"></textarea>
    <p id="ckMsg" role="alert" hidden></p>
    <div class="qtrow"><button type="button" class="btn pri" id="ckGo">Check its sources</button><span id="ckEx"><button type="button" id="ckTry">Try a sample answer</button></span></div>
    <p class="ckpv">The text goes to Sefaria to be checked. This site keeps none of it.</p>
+   </section>
+   <section aria-labelledby="ckC">
+   <h2 id="ckC">Use Mareh Makom in Claude</h2>
+   <p>Connect it once, and Claude can look up words, passages and quotations here while it answers you. It’s free and needs no <span style="white-space:nowrap">sign-in</span>. The connection is an MCP server, now in testing.</p>
+   <a class="aig" href="connect/">See how to connect it</a>
+   </section>
   </div>
   <p class="qnote" id="scopeNote" hidden aria-live="polite"></p>
   <div id="rg" hidden>
@@ -6413,7 +6422,7 @@ const CK_EX=`Judaism places great weight on every single life. The Mishnah teach
 The Torah commands ואהבת לרעך כמוך אני יהוה (Leviticus 19:18), and Hillel summed it up: “What is hateful to you, never do to any other person” (Shabbat 31a).
 
 Rabbi Akiva said, “Beloved is man, for he was created in the image” (Berakhot 5b). The Talmud adds, “A person who saves a stranger has planted a garden in heaven” (Berakhot 99a).`;
-$('#ckBtn').addEventListener('click',()=>{const on=$('#ckBox').hidden;ckMsg('');ckOpen(on,true)});
+$('#ckBtn').addEventListener('click',()=>{const on=$('#ckBox').hidden;ckMsg('');ckOpen(on)});
 $('#qtBtn').addEventListener('click',()=>{if(!$('#qtBox').hidden)ckOpen(false)});
 $('#ckIn').addEventListener('input',()=>ckMsg(''));
 $('#ckIn').addEventListener('paste',e=>{const t=e.clipboardData&&ckHtml(e.clipboardData.getData('text/html')||'');if(!t)return;e.preventDefault();e.target.setRangeText(t,e.target.selectionStart,e.target.selectionEnd,'end');ckMsg('')});
@@ -6462,7 +6471,7 @@ function hmDraw(){const d=HM.d,box=$('#hmBox');if(!d||!box.clientWidth)return;co
  /* the same as tapping an example: its saved copy loads as the pointer comes near, and it opens on Patterns */
  const get=()=>exPack(HMQ);box.addEventListener('pointerover',get,{once:true});box.addEventListener('focusin',get,{once:true});
  $('#hmGo').addEventListener('click',()=>{track('home-map',{go:1});exGo(HMQ)})}
-render();if(start)search(0,true);else if(location.hash.startsWith('#trace=')){let t='';try{t=decodeURIComponent(location.hash.slice(7))}catch(e){}if(t.trim())qtFrom(t)}else if(location.hash==='#check')ckOpen(true,true);else if(location.hash==='#trace')qtOpen(true,true)
+render();if(start)search(0,true);else if(location.hash.startsWith('#trace=')){let t='';try{t=decodeURIComponent(location.hash.slice(7))}catch(e){}if(t.trim())qtFrom(t)}else if(location.hash==='#check')ckOpen(true,true);else if(location.hash==='#ai-tools')ckOpen(true);else if(location.hash==='#trace')qtOpen(true,true)
 }
 </script>
 </body>
