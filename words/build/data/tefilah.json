@@ -1,0 +1,279 @@
+{
+ "slug": "tefilah",
+ "q": "תפילה",
+ "he": "תפילה",
+ "en": "Tefilah",
+ "also": "Also spelled Tefillah or Tefila. In older books, תפלה",
+ "gloss": "Prayer: speaking to God, alone or with others",
+ "title": "Tefilah (תפילה) in Jewish texts: meaning and history",
+ "description": "What Tefilah means, when the word appears across Jewish texts, which books use it most, its common phrases, and the passages teachers use today.",
+ "intro": [
+  "Tefilah is the Hebrew word for prayer. In the Bible it is usually personal: someone in trouble, or someone grateful, speaks to God in their own words.",
+  "For the rabbis, “the tefilah” often means one prayer in particular, the Amidah, said standing three times a day. Much of what they wrote is about how to say it, when, and with what attention."
+ ],
+ "found": [
+  [
+   "In the Bible, look in Psalms",
+   "The word is in 71 verses of Tanakh, counting every form, and 30 of them are in Psalms. Isaiah gives the most taught Bible verse: “My house shall be called a house of prayer for all peoples” ([[Isaiah 56:7]])."
+  ],
+  [
+   "Three prayers, three ancestors",
+   "The Talmud links morning prayer to Abraham, afternoon prayer to Isaac and evening prayer to Jacob. All three passages are among the seven that teachers use most."
+  ],
+  [
+   "Chasidut put it at the center",
+   "Chasidic books have 19% of the passages, where 7% is typical for a word this common."
+  ]
+ ],
+ "centNote": "The 19th century has 26% of the dated passages, against a usual 21%. Large practical guides to daily law, such as Kaf HaChayim and Mishnah Berurah, are a big part of that.",
+ "hi": [
+  19
+ ],
+ "usual": {
+  "Chasidut": 7,
+  "Musar": 2,
+  "Liturgy": 1
+ },
+ "phrases": [
+  [
+   "שומע תפלה",
+   "Who hears prayer, a blessing in the weekday Amidah.",
+   2276
+  ],
+  [
+   "שעת התפלה",
+   "The time of prayer.",
+   1186
+  ],
+  [
+   "גאולה לתפלה",
+   "Going straight from the blessing about redemption into the Amidah.",
+   1033
+  ],
+  [
+   "בית תפלה",
+   "A house of prayer.",
+   452
+  ],
+  [
+   "תפלה קצרה",
+   "A short prayer, for someone in danger or in a hurry.",
+   433
+  ],
+  [
+   "שערי תפלה",
+   "The gates of prayer.",
+   217
+  ],
+  [
+   "תפלה בציבור",
+   "Prayer with a community.",
+   187
+  ]
+ ],
+ "taught": [
+  [
+   "Avodah Zarah 8a:7",
+   "Adam sees the days getting shorter, fears the world is ending, and fasts and prays.",
+   161
+  ],
+  [
+   "Unetaneh Tokef 4",
+   "The High Holiday prayer: repentance, prayer and charity soften the harsh decree.",
+   127
+  ],
+  [
+   "Berakhot 26b:7",
+   "Jacob began the evening prayer.",
+   127
+  ],
+  [
+   "Berakhot 26b:6",
+   "Isaac began the afternoon prayer.",
+   127
+  ],
+  [
+   "Rosh Hashanah 17b:5",
+   "God shows Moses the order of prayer, wrapped like a prayer leader.",
+   118
+  ],
+  [
+   "Berakhot 26b:5",
+   "Abraham began the morning prayer.",
+   116
+  ],
+  [
+   "Pirkei Avot 2:13",
+   "Do not let your prayer become routine.",
+   108
+  ]
+ ],
+ "counted": "The count includes both common spellings, תפילה and תפלה.",
+ "exact": false,
+ "phrExact": false,
+ "est": false,
+ "asOf": "30 December 2026",
+ "iso": "2026-12-30",
+ "total": 48283,
+ "cent": [
+  [
+   0,
+   50
+  ],
+  [
+   1,
+   108
+  ],
+  [
+   2,
+   115
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   169
+  ],
+  [
+   5,
+   271
+  ],
+  [
+   6,
+   13
+  ],
+  [
+   7,
+   22
+  ],
+  [
+   8,
+   104
+  ],
+  [
+   9,
+   24
+  ],
+  [
+   10,
+   87
+  ],
+  [
+   11,
+   1567
+  ],
+  [
+   12,
+   1122
+  ],
+  [
+   13,
+   2799
+  ],
+  [
+   14,
+   913
+  ],
+  [
+   15,
+   968
+  ],
+  [
+   16,
+   4945
+  ],
+  [
+   17,
+   2807
+  ],
+  [
+   18,
+   9521
+  ],
+  [
+   19,
+   12260
+  ],
+  [
+   20,
+   7760
+  ],
+  [
+   21,
+   1015
+  ]
+ ],
+ "undated": 1642,
+ "corpora": [
+  [
+   "Halakhah",
+   13175
+  ],
+  [
+   "Chasidut",
+   9131
+  ],
+  [
+   "Talmud Commentary",
+   5517
+  ],
+  [
+   "Tanakh Commentary",
+   4207
+  ],
+  [
+   "Kabbalah",
+   3066
+  ],
+  [
+   "Responsa",
+   2535
+  ],
+  [
+   "Jewish Thought",
+   2477
+  ],
+  [
+   "Mishnah Commentary",
+   1898
+  ],
+  [
+   "Musar",
+   1636
+  ],
+  [
+   "Midrash",
+   1563
+  ],
+  [
+   "Liturgy",
+   1293
+  ],
+  [
+   "Reference",
+   996
+  ],
+  [
+   "Talmud",
+   444
+  ],
+  [
+   "Tosefta",
+   244
+  ],
+  [
+   "Second Temple",
+   43
+  ],
+  [
+   "Tanakh",
+   31
+  ],
+  [
+   "Mishnah",
+   27
+  ]
+ ]
+}

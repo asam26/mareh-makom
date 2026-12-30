@@ -1,0 +1,284 @@
+{
+ "slug": "emunah",
+ "q": "אמונה",
+ "he": "אמונה",
+ "en": "Emunah",
+ "also": "Also spelled Emuna",
+ "gloss": "Faith, trust and faithfulness",
+ "title": "Emunah (אמונה) in Jewish texts: meaning and history",
+ "description": "What Emunah means, when the word appears across Jewish texts, which books use it most, its common phrases, and the passages teachers use today.",
+ "intro": [
+  "Emunah is usually translated “faith”, but its root, אמן, is about being firm and reliable. The word “amen” comes from the same root.",
+  "In the Bible, emunah is mostly something you show: being steady, honest and true to your word. Later thinkers also used it for belief in God, and wrote whole books about what to believe and why."
+ ],
+ "found": [
+  [
+   "It starts with steady hands",
+   "The word is in 49 verses of Tanakh, counting every form. In the first, Moses holds up his arms during a battle, and his hands stay emunah, “steady”, until sunset ([[Exodus 17:12]])."
+  ],
+  [
+   "Philosophers and Chasidim made it central",
+   "Jewish thought has 19% of the passages, where 6% is typical for a word this common. Chasidut has 21%, where 7% is typical."
+  ],
+  [
+   "It is a word of recent centuries",
+   "The 19th century has 28% of the dated passages, against a usual 21%. About a fifth of those come from one work, Likutei Halakhot, by a student of Rabbi Nachman of Breslov. The 21st century is also high."
+  ]
+ ],
+ "centNote": "Later centuries have taller bars partly because more of their books survive. Here they are higher than usual even so.",
+ "hi": [
+  19,
+  21
+ ],
+ "usual": {
+  "Jewish Thought": 6,
+  "Chasidut": 7,
+  "Mishnah Commentary": 6
+ },
+ "phrases": [
+  [
+   "אמונה שלמה",
+   "Complete faith, the phrase that opens each of the Thirteen Principles.",
+   904
+  ],
+  [
+   "אמת ואמונה",
+   "“True and faithful”, the blessing after the evening Shema.",
+   830
+  ],
+  [
+   "צדיק באמונתו יחיה",
+   "“The righteous shall live by their faith”, from Habakkuk.",
+   356
+  ],
+  [
+   "מחוסרי אמנה",
+   "People who do not keep their word in business.",
+   355
+  ],
+  [
+   "אמונה ובטחון",
+   "Faith and trust in God.",
+   276
+  ],
+  [
+   "יסוד האמונה",
+   "The foundation of faith.",
+   235
+  ],
+  [
+   "נתת באמונה",
+   "“Did you do business honestly?”, the first question asked in heaven.",
+   169
+  ]
+ ],
+ "taught": [
+  [
+   "Exodus 17:12",
+   "Moses’ hands stay steady until the sun goes down.",
+   224
+  ],
+  [
+   "Shabbat 31a:11",
+   "The first question a person is asked in heaven: were you honest in business?",
+   196
+  ],
+  [
+   "Deuteronomy 32:4",
+   "God is called a rock, just and faithful.",
+   112
+  ],
+  [
+   "Ramban on Exodus 13:16:1",
+   "How the wonders of the Exodus answer people whose faith went wrong.",
+   80
+  ],
+  [
+   "Lamentations 3:23",
+   "God’s kindness is new every morning, and God’s faithfulness is great.",
+   64
+  ],
+  [
+   "Isaiah 11:5",
+   "The future king wears justice and faithfulness like a belt.",
+   61
+  ],
+  [
+   "Ramban on Deuteronomy 22:6:1",
+   "Why the Torah says to send away the mother bird.",
+   54
+  ]
+ ],
+ "counted": "About one match in six is a close relative or a look-alike, such as אמנה, “agreement”. The list of most taught passages leaves out three of those.",
+ "exact": false,
+ "phrExact": false,
+ "est": false,
+ "asOf": "30 December 2026",
+ "iso": "2026-12-30",
+ "total": 24308,
+ "cent": [
+  [
+   0,
+   58
+  ],
+  [
+   1,
+   68
+  ],
+  [
+   2,
+   70
+  ],
+  [
+   3,
+   0
+  ],
+  [
+   4,
+   40
+  ],
+  [
+   5,
+   83
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   7,
+   8
+  ],
+  [
+   8,
+   22
+  ],
+  [
+   9,
+   11
+  ],
+  [
+   10,
+   76
+  ],
+  [
+   11,
+   873
+  ],
+  [
+   12,
+   678
+  ],
+  [
+   13,
+   1093
+  ],
+  [
+   14,
+   533
+  ],
+  [
+   15,
+   891
+  ],
+  [
+   16,
+   2127
+  ],
+  [
+   17,
+   815
+  ],
+  [
+   18,
+   3470
+  ],
+  [
+   19,
+   6447
+  ],
+  [
+   20,
+   4906
+  ],
+  [
+   21,
+   846
+  ]
+ ],
+ "undated": 1191,
+ "corpora": [
+  [
+   "Chasidut",
+   5048
+  ],
+  [
+   "Jewish Thought",
+   4543
+  ],
+  [
+   "Tanakh Commentary",
+   3626
+  ],
+  [
+   "Halakhah",
+   2874
+  ],
+  [
+   "Talmud Commentary",
+   1665
+  ],
+  [
+   "Kabbalah",
+   1656
+  ],
+  [
+   "Responsa",
+   1209
+  ],
+  [
+   "Musar",
+   782
+  ],
+  [
+   "Midrash",
+   739
+  ],
+  [
+   "Mishnah Commentary",
+   735
+  ],
+  [
+   "Reference",
+   711
+  ],
+  [
+   "Liturgy",
+   429
+  ],
+  [
+   "Talmud",
+   128
+  ],
+  [
+   "Second Temple",
+   74
+  ],
+  [
+   "Tosefta",
+   49
+  ],
+  [
+   "Tanakh",
+   35
+  ],
+  [
+   "Mishnah",
+   4
+  ],
+  [
+   "Targum",
+   1
+  ]
+ ]
+}

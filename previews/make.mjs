@@ -28,7 +28,7 @@ h1{font:700 68px/1.12 F;text-wrap:balance}
 const foot=l=>`<div class="foot"><span>${l}</span><span>marehmakom.org</span></div>`;
 const cen=k=>k?k+(k%100>10&&k%100<14?'th':['th','st','nd','rd'][k%10]||'th')+' c.':'BCE';
 const word=w=>{const mx=Math.max(...w.cent.map(c=>c[1])),L=w.cent;
- return shell(`<div class="mid"><div class="txt"><div class="he fit" lang="he">${esc(w.he)}</div><div class="en">${esc(w.en)}</div><p class="gl">${esc(w.gloss)}</p></div><div><div class="bars">${L.map(([k,v])=>`<i${k===w.hi?' class="hi"':''} style="height:${(v/mx*100).toFixed(1)}%"></i>`).join('')}</div><div class="ax"><span>${cen(L[0][0])}</span><span>${cen(L[L.length-1][0])}</span></div></div></div>${foot(`<b>${w.total.toLocaleString('en-US')}</b> passages, by century`)}`)};
+ return shell(`<div class="mid"><div class="txt"><div class="he fit" lang="he">${esc(w.he)}</div><div class="en">${esc(w.en)}</div><p class="gl">${esc(w.gloss)}</p></div><div><div class="bars">${L.map(([k,v])=>`<i${[].concat(w.hi??[]).includes(k)?' class="hi"':''} style="height:${(v/mx*100).toFixed(1)}%"></i>`).join('')}</div><div class="ax"><span>${cen(L[0][0])}</span><span>${cen(L[L.length-1][0])}</span></div></div></div>${foot(`${w.est?'About ':''}<b>${(w.est?Math.round(w.total/1000)*1000:w.total).toLocaleString('en-US')}</b> passages, by century`)}`)};
 /* tools with an address of their own, so that a link to one shows what it does. Each small page opens the tool on the home page */
 const PAGES={
  /* own: the page is written by hand, so only its picture is made here */

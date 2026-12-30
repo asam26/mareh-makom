@@ -1,0 +1,283 @@
+{
+ "slug": "teshuva",
+ "q": "תשובה",
+ "he": "תשובה",
+ "en": "Teshuva",
+ "also": "Also spelled Teshuvah or Tshuvah",
+ "gloss": "Return: turning back from wrong, or an answer to a question",
+ "title": "Teshuva (תשובה) in Jewish texts: meaning and history",
+ "description": "What Teshuva means, when the word appears across Jewish texts, which books use it most, its common phrases, and the passages teachers use today.",
+ "intro": [
+  "Teshuva comes from the root שוב, “to return”. In religious life it means repentance: seeing that you did wrong, stopping, putting it right and coming back to who you should be.",
+  "The same word means “answer”. For more than a thousand years rabbis have replied in writing to questions about Jewish law, and each reply is called a teshuva."
+ ],
+ "found": [
+  [
+   "Two meanings share one word",
+   "Collections of rabbis’ answers, called responsa, have 25% of the passages, where 8% is typical. Many of those mean “answer”, not repentance, so read the totals with both meanings in mind."
+  ],
+  [
+   "The Bible has the idea, not this use",
+   "The noun is in only eight verses of Tanakh, and none is about repentance. Five mean the turn of the year ([[II Samuel 11:1]]), two mean answers ([[Job 21:34]]) and one is Samuel’s return home ([[I Samuel 7:17]]). For repentance the Bible uses the verb “return”, as in [[Hosea 14:2]]."
+  ],
+  [
+   "Maimonides is taught most",
+   "Six of the seven passages teachers use most come from one short work, the Laws of Repentance in Maimonides’ Mishneh Torah."
+  ]
+ ],
+ "centNote": "The 15th century stands out for a word this common, with 5% of the dated passages against a usual 3%, much of it from books of responsa. The tallest bars come later, partly because more recent books survive.",
+ "hi": [
+  15
+ ],
+ "usual": {
+  "Responsa": 8,
+  "Talmud Commentary": 19,
+  "Mishnah Commentary": 6
+ },
+ "phrases": [
+  [
+   "לעשות תשובה",
+   "To do teshuva, to repent.",
+   1898
+  ],
+  [
+   "חזר בתשובה",
+   "Came back in repentance. Today it often describes someone who becomes religiously observant.",
+   1659
+  ],
+  [
+   "בעל תשובה",
+   "A person who has repented or returned.",
+   1585
+  ],
+  [
+   "בתשובה סימן",
+   "“In responsum number …”, how legal writers cite a rabbi’s answer.",
+   1135
+  ],
+  [
+   "תשובה שלמה",
+   "Complete repentance.",
+   1030
+  ],
+  [
+   "שערי תשובה",
+   "The gates of repentance, also the name of a famous book by Rabbeinu Yonah.",
+   956
+  ],
+  [
+   "תשובה ומעשים טובים",
+   "Repentance and good deeds.",
+   594
+  ]
+ ],
+ "taught": [
+  [
+   "Mishnah Yoma 8:9",
+   "Yom Kippur does not cover wrongs against another person until you make peace with them.",
+   204
+  ],
+  [
+   "Mishneh Torah, Repentance 3:4",
+   "The shofar as an alarm: wake up, look at what you do, and return.",
+   197
+  ],
+  [
+   "Mishneh Torah, Repentance 1:1",
+   "A person who repents must say aloud what they did wrong.",
+   184
+  ],
+  [
+   "Mishneh Torah, Repentance 2:1",
+   "Complete teshuva is facing the same temptation again and choosing differently.",
+   177
+  ],
+  [
+   "Mishneh Torah, Repentance 2:2",
+   "What teshuva is: leaving the wrong behind and deciding not to repeat it.",
+   140
+  ],
+  [
+   "Mishneh Torah, Repentance 2:9",
+   "Neither teshuva nor Yom Kippur covers a wrong to someone else until it is put right.",
+   140
+  ],
+  [
+   "Mishneh Torah, Repentance 2:4",
+   "How a person who repents changes the way they live.",
+   130
+  ]
+ ],
+ "counted": "The count covers both meanings of the word, since they are spelled the same.",
+ "exact": false,
+ "phrExact": false,
+ "est": false,
+ "asOf": "30 December 2026",
+ "iso": "2026-12-30",
+ "total": 81193,
+ "cent": [
+  [
+   0,
+   16
+  ],
+  [
+   1,
+   129
+  ],
+  [
+   2,
+   121
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   4,
+   120
+  ],
+  [
+   5,
+   234
+  ],
+  [
+   6,
+   24
+  ],
+  [
+   7,
+   53
+  ],
+  [
+   8,
+   54
+  ],
+  [
+   9,
+   39
+  ],
+  [
+   10,
+   120
+  ],
+  [
+   11,
+   1538
+  ],
+  [
+   12,
+   1634
+  ],
+  [
+   13,
+   4475
+  ],
+  [
+   14,
+   2255
+  ],
+  [
+   15,
+   4236
+  ],
+  [
+   16,
+   11901
+  ],
+  [
+   17,
+   5059
+  ],
+  [
+   18,
+   14085
+  ],
+  [
+   19,
+   16578
+  ],
+  [
+   20,
+   12677
+  ],
+  [
+   21,
+   2448
+  ]
+ ],
+ "undated": 3389,
+ "corpora": [
+  [
+   "Responsa",
+   20615
+  ],
+  [
+   "Halakhah",
+   16702
+  ],
+  [
+   "Chasidut",
+   9147
+  ],
+  [
+   "Tanakh Commentary",
+   8210
+  ],
+  [
+   "Talmud Commentary",
+   6599
+  ],
+  [
+   "Jewish Thought",
+   5893
+  ],
+  [
+   "Kabbalah",
+   3700
+  ],
+  [
+   "Musar",
+   2726
+  ],
+  [
+   "Mishnah Commentary",
+   2566
+  ],
+  [
+   "Midrash",
+   2438
+  ],
+  [
+   "Reference",
+   934
+  ],
+  [
+   "Liturgy",
+   923
+  ],
+  [
+   "Talmud",
+   325
+  ],
+  [
+   "Tosefta",
+   305
+  ],
+  [
+   "Second Temple",
+   98
+  ],
+  [
+   "Mishnah",
+   10
+  ],
+  [
+   "Tanakh",
+   1
+  ],
+  [
+   "Targum",
+   1
+  ]
+ ]
+}

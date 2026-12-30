@@ -1,0 +1,277 @@
+{
+ "slug": "shalom",
+ "q": "שלום",
+ "he": "שלום",
+ "en": "Shalom",
+ "also": "Also spelled Sholom",
+ "gloss": "Peace, well-being and wholeness, and a greeting",
+ "title": "Shalom (שלום) in Jewish texts: meaning and history",
+ "description": "What Shalom means, when the word appears across Jewish texts, which books use it most, its common phrases, and the passages teachers use today.",
+ "intro": [
+  "Shalom comes from the root שלם, “whole” or “complete”. It means peace between people or nations, but also that someone is safe and well.",
+  "That is why it works as a greeting. To say shalom is to wish someone well, and to ask after a person’s shalom is to ask how they are."
+ ],
+ "found": [
+  [
+   "It asks “are they all right?”",
+   "The word is in 209 verses of Tanakh, and often it means well-being, not the end of a war. Jacob sends Joseph to see about the shalom of his brothers, and of the sheep ([[Genesis 37:14]])."
+  ],
+  [
+   "Peace can shape the law",
+   "Books of law and rabbis’ answers have 29% of the passages. One reason is the phrase “for the sake of peace”, which explains rules made so that people can live well together, such as supporting the poor of every nation ([[Gittin 61a:5]])."
+  ],
+  [
+   "Prayers end with it",
+   "The daily Amidah closes with a blessing for peace, and so does the Grace after Meals. “Who makes peace” is in 1,135 passages."
+  ]
+ ],
+ "centNote": "Later centuries have taller bars partly because more of their books survive. More than half of the passages are in books written since 1700.",
+ "hi": [],
+ "usual": {},
+ "phrases": [
+  [
+   "דרכי שלום",
+   "The ways of peace: a reason given for rules that keep good relations.",
+   1674
+  ],
+  [
+   "עושה שלום",
+   "Who makes peace, a line that ends many prayers.",
+   1135
+  ],
+  [
+   "שים שלום",
+   "“Grant peace”, the last blessing of the morning Amidah.",
+   728
+  ],
+  [
+   "שלום בית",
+   "Peace at home, between partners and in a family.",
+   374
+  ],
+  [
+   "ברית שלום",
+   "A covenant of peace, first given to Pinchas.",
+   362
+  ],
+  [
+   "שלום עליכם",
+   "“Peace be upon you”, a greeting and a Friday night song.",
+   185
+  ],
+  [
+   "רודף שלום",
+   "One who pursues peace, as Aaron did.",
+   143
+  ]
+ ],
+ "taught": [
+  [
+   "Mishnah Sanhedrin 4:5",
+   "Everyone comes from one person, so that no one can say “my ancestor was greater than yours”.",
+   312
+  ],
+  [
+   "Pirkei Avot 1:12",
+   "Be like Aaron: love peace and pursue it.",
+   223
+  ],
+  [
+   "Mishnah Peah 1:1",
+   "Making peace between people is rewarded in this world and the next.",
+   217
+  ],
+  [
+   "Pirkei Avot 1:18",
+   "The world stands on justice, truth and peace.",
+   189
+  ],
+  [
+   "Genesis 37:14",
+   "Jacob asks Joseph to see whether his brothers are well.",
+   161
+  ],
+  [
+   "Leviticus 26:6",
+   "God promises peace in the land, and sleep without fear.",
+   150
+  ],
+  [
+   "Gittin 61a:5",
+   "Support the poor, visit the sick and bury the dead of other nations too, for the sake of peace.",
+   145
+  ]
+ ],
+ "counted": "This page counts שלום exactly as written. A looser search also brings in common look-alikes, such as the words for “pay” and “whole”. So forms such as השלום and בשלום are left out of the total. Some matches are names, such as Ima Shalom, and one of those is left out of the most taught list.",
+ "exact": true,
+ "phrExact": true,
+ "est": false,
+ "asOf": "30 December 2026",
+ "iso": "2026-12-30",
+ "total": 31974,
+ "cent": [
+  [
+   0,
+   255
+  ],
+  [
+   1,
+   152
+  ],
+  [
+   2,
+   203
+  ],
+  [
+   3,
+   14
+  ],
+  [
+   4,
+   207
+  ],
+  [
+   5,
+   316
+  ],
+  [
+   6,
+   22
+  ],
+  [
+   7,
+   40
+  ],
+  [
+   8,
+   70
+  ],
+  [
+   9,
+   13
+  ],
+  [
+   10,
+   94
+  ],
+  [
+   11,
+   1457
+  ],
+  [
+   12,
+   1114
+  ],
+  [
+   13,
+   1733
+  ],
+  [
+   14,
+   847
+  ],
+  [
+   15,
+   1100
+  ],
+  [
+   16,
+   3465
+  ],
+  [
+   17,
+   1106
+  ],
+  [
+   18,
+   5947
+  ],
+  [
+   19,
+   7116
+  ],
+  [
+   20,
+   4728
+  ],
+  [
+   21,
+   417
+  ]
+ ],
+ "undated": 1558,
+ "corpora": [
+  [
+   "Halakhah",
+   4608
+  ],
+  [
+   "Responsa",
+   4598
+  ],
+  [
+   "Tanakh Commentary",
+   4319
+  ],
+  [
+   "Chasidut",
+   3318
+  ],
+  [
+   "Talmud Commentary",
+   2932
+  ],
+  [
+   "Liturgy",
+   2054
+  ],
+  [
+   "Midrash",
+   2038
+  ],
+  [
+   "Kabbalah",
+   1842
+  ],
+  [
+   "Jewish Thought",
+   1835
+  ],
+  [
+   "Mishnah Commentary",
+   1504
+  ],
+  [
+   "Reference",
+   1000
+  ],
+  [
+   "Musar",
+   909
+  ],
+  [
+   "Talmud",
+   445
+  ],
+  [
+   "Second Temple",
+   236
+  ],
+  [
+   "Tosefta",
+   168
+  ],
+  [
+   "Tanakh",
+   121
+  ],
+  [
+   "Mishnah",
+   35
+  ],
+  [
+   "Targum",
+   12
+  ]
+ ]
+}

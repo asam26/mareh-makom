@@ -1,0 +1,281 @@
+{
+ "slug": "mashiach",
+ "q": "משיח",
+ "he": "משיח",
+ "en": "Mashiach",
+ "also": "Also spelled Moshiach or Messiah",
+ "gloss": "The anointed one: the future king who will bring redemption",
+ "title": "Mashiach (משיח) in Jewish texts: meaning and history",
+ "description": "What Mashiach means, when the word appears across Jewish texts, which books use it most, its common phrases, and the passages teachers use today.",
+ "intro": [
+  "Mashiach means “anointed”. In ancient Israel, kings and high priests were marked for office by pouring oil on them. The English word “messiah” comes from this Hebrew word.",
+  "Over time the word came to mean one person above all: a future king from the family of David who will gather the exiles and bring an age of peace."
+ ],
+ "found": [
+  [
+   "In the Bible it is a living leader",
+   "The word is in 38 verses of Tanakh, usually for a king or a priest already in office. David refuses to harm Saul because he is God’s mashiach ([[I Samuel 24:7]]), and Isaiah even gives the title to Cyrus, king of Persia ([[Isaiah 45:1]])."
+  ],
+  [
+   "The priest is mentioned as often as the king",
+   "The phrase כהן משיח, the anointed priest, is in 2,599 passages. מלך המשיח, King Messiah, is in 2,616."
+  ],
+  [
+   "More story than law",
+   "Midrash has 9% of the passages, where 4% is typical for a word this common. Books of Jewish law have 8%, where 19% is typical."
+  ]
+ ],
+ "centNote": "Later centuries have taller bars partly because more of their books survive. More than half of the passages are in books written since 1700.",
+ "hi": [],
+ "usual": {
+  "Midrash": 4,
+  "Halakhah": 19,
+  "Responsa": 7
+ },
+ "phrases": [
+  [
+   "מלך המשיח",
+   "King Messiah, the future king.",
+   2616
+  ],
+  [
+   "כהן משיח",
+   "The anointed priest, a name for the high priest.",
+   2599
+  ],
+  [
+   "משוח מלחמה",
+   "The priest anointed to speak to the army before a war.",
+   1089
+  ],
+  [
+   "ביאת המשיח",
+   "The coming of the messiah.",
+   969
+  ],
+  [
+   "ימות המשיח",
+   "The days of the messiah, the age that he brings.",
+   924
+  ],
+  [
+   "חבלי משיח",
+   "The birth pangs of the messiah: the hard times said to come just before.",
+   317
+  ],
+  [
+   "משיח צדקך",
+   "“Your righteous messiah”, from the prayers.",
+   139
+  ]
+ ],
+ "taught": [
+  [
+   "Bereshit Rabbah 8:1",
+   "The spirit hovering over the water at creation is the spirit of King Messiah.",
+   164
+  ],
+  [
+   "Sanhedrin 98a:16",
+   "When will the messiah come? Go and ask him: he sits with the poor at the gates of Rome.",
+   107
+  ],
+  [
+   "Pesach Haggadah, Magid, Story of the Five Rabbis 2",
+   "The Exodus will still be remembered in the days of the messiah.",
+   88
+  ],
+  [
+   "Mishneh Torah, Kings and Wars 11:1",
+   "Maimonides on what the messiah will do: restore the kingdom, build the Temple and gather the exiles.",
+   62
+  ],
+  [
+   "Mishnah Berakhot 1:5",
+   "The Mishnah behind that part of the Haggadah.",
+   58
+  ],
+  [
+   "Pesachim 54a:8",
+   "The messiah’s name is one of seven things made before the world.",
+   53
+  ],
+  [
+   "Mishneh Torah, Kings and Wars 12:2",
+   "The days of the messiah will differ from today only in freedom from foreign rule.",
+   51
+  ]
+ ],
+ "counted": "About one in five matches are other words from the same root, such as “anoint” and “smeared with oil”. The list of most taught passages leaves out two of those, Leviticus 7:12 and Numbers 7:1.",
+ "exact": false,
+ "phrExact": false,
+ "est": false,
+ "asOf": "30 December 2026",
+ "iso": "2026-12-30",
+ "total": 21010,
+ "cent": [
+  [
+   0,
+   135
+  ],
+  [
+   1,
+   103
+  ],
+  [
+   2,
+   140
+  ],
+  [
+   3,
+   65
+  ],
+  [
+   4,
+   148
+  ],
+  [
+   5,
+   332
+  ],
+  [
+   6,
+   17
+  ],
+  [
+   7,
+   29
+  ],
+  [
+   8,
+   40
+  ],
+  [
+   9,
+   6
+  ],
+  [
+   10,
+   44
+  ],
+  [
+   11,
+   1283
+  ],
+  [
+   12,
+   1047
+  ],
+  [
+   13,
+   845
+  ],
+  [
+   14,
+   291
+  ],
+  [
+   15,
+   910
+  ],
+  [
+   16,
+   2128
+  ],
+  [
+   17,
+   858
+  ],
+  [
+   18,
+   2870
+  ],
+  [
+   19,
+   4787
+  ],
+  [
+   20,
+   3656
+  ],
+  [
+   21,
+   350
+  ]
+ ],
+ "undated": 926,
+ "corpora": [
+  [
+   "Tanakh Commentary",
+   4218
+  ],
+  [
+   "Chasidut",
+   3138
+  ],
+  [
+   "Talmud Commentary",
+   2482
+  ],
+  [
+   "Jewish Thought",
+   2293
+  ],
+  [
+   "Midrash",
+   1958
+  ],
+  [
+   "Halakhah",
+   1676
+  ],
+  [
+   "Kabbalah",
+   1399
+  ],
+  [
+   "Mishnah Commentary",
+   997
+  ],
+  [
+   "Reference",
+   627
+  ],
+  [
+   "Liturgy",
+   536
+  ],
+  [
+   "Musar",
+   476
+  ],
+  [
+   "Responsa",
+   424
+  ],
+  [
+   "Talmud",
+   416
+  ],
+  [
+   "Targum",
+   184
+  ],
+  [
+   "Tosefta",
+   98
+  ],
+  [
+   "Tanakh",
+   44
+  ],
+  [
+   "Mishnah",
+   35
+  ],
+  [
+   "Second Temple",
+   9
+  ]
+ ]
+}

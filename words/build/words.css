@@ -33,6 +33,7 @@ section{margin-top:44px}
 .pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .found{display:grid;gap:18px 28px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .found p{margin:0}
+.found a{white-space:nowrap}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
 .cols{display:flex;gap:2px;height:230px;margin:26px 0 14px}
 .cols>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
@@ -54,6 +55,7 @@ ul,ol{list-style:none;margin:0;padding:0}
 .phr p,.tau p{margin:0}
 .phr a{font-size:23px;line-height:1.3;text-align:left}
 .tau a{font-weight:600}
+.phr a.en{font-size:17px;font-weight:600;margin-right:6px}
 .phr small,.tau small{text-align:right}
 .how p{max-width:70ch;margin:0;font-size:15px;color:var(--mute)}
 .more a{display:inline-block;margin:0 20px 8px 0}
