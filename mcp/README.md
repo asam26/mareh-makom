@@ -6,6 +6,7 @@ A small MCP server that lets an assistant such as Claude ask Mareh Makom a few t
 - `list_passages`: the passages behind one of those numbers, oldest first, 40 at a time, for any stretch of years, corpus or book. Sefaria is asked for the years the batch falls in, so a list of any length can be read to its end.
 - `compare_two_words`: two words side by side, by century and by type of text.
 - `who_quotes`: later works that quote or link to a passage, earliest first, and the earlier ones it draws on, from Sefaria's links.
+- `check_quotation`: does a cited place exist, is the wording there, and if not, where is it? The site's own comparison, one quotation at a time. "Not found" never means invented, and "found" never means understood correctly.
 - `every_form_in_tanakh`: every verse with a word in any of its forms, from the site's Bible word data.
 - `search_dead_sea_scrolls`: scroll lines with a word, marking what survives and what editors filled in.
 - `search_cairo_geniza`: documents transcribed or described by scholars, plus a few examples from manuscripts read by a computer.
