@@ -1,0 +1,190 @@
+{
+ "manuscripts": {
+  "poppers1850": {
+   "name": "Great Tree by Meir Poppers",
+   "date": "about 1850",
+   "holder": "National Library of Israel, Gross Family Collection",
+   "credit": "Gross Family Collection, Tel Aviv, and the National Library of Israel, “Ktiv” Project.",
+   "lic": "Marked “free use license” by the library",
+   "url": "https://www.nli.org.il/he/manuscripts/NNL_ALEPH990038356670205171/NLI"
+  },
+  "coppio": {
+   "name": "Great Tree by Isaac Coppio",
+   "date": "18th century",
+   "holder": "National Library of Israel, Gross Family Collection",
+   "credit": "Gross Family Collection, Tel Aviv, and the National Library of Israel, “Ktiv” Project. Ms. Heb. 4°9789.",
+   "lic": "Marked “free use license” by the library",
+   "url": "https://www.nli.org.il/he/discover/manuscripts/hebrew-manuscripts/itempage?vid=MANUSCRIPTS&docId=PNX_MANUSCRIPTS990036202030205171-1"
+  },
+  "amulet": {
+   "name": "Kabbalistic tree made as an amulet",
+   "date": "19th century",
+   "holder": "National Library of Israel, Gross Family Collection",
+   "credit": "Gross Family Collection, Tel Aviv, and the National Library of Israel, “Ktiv” Project.",
+   "lic": "Marked “free use license” by the library",
+   "url": "https://www.nli.org.il/he/discover/manuscripts/hebrew-manuscripts/itempage?vid=MANUSCRIPTS&docId=PNX_MANUSCRIPTS990038357180205171"
+  },
+  "holiness": {
+   "name": "The Tree of Holiness",
+   "date": "18th century",
+   "holder": "National Library of Israel, Gross Family Collection",
+   "credit": "Gross Family Collection, Tel Aviv, and the National Library of Israel, “Ktiv” Project. Ms. Heb. 4°9787.",
+   "lic": "Marked “free use license” by the library",
+   "url": "https://www.nli.org.il/he/discover/manuscripts/hebrew-manuscripts/itempage?vid=MANUSCRIPTS&docId=PNX_MANUSCRIPTS990036202560205171"
+  },
+  "kurdistan": {
+   "name": "Tree of the sefirot copied by Joshua ben David of Kurdistan",
+   "date": "17th century",
+   "holder": "National Library of Israel",
+   "credit": "National Library of Israel, “Ktiv” Project. Ms. Heb. 4°1257.",
+   "lic": "Marked public domain by the library",
+   "url": "https://www.nli.org.il/he/discover/manuscripts/hebrew-manuscripts/itempage?vid=MANUSCRIPTS&docId=PNX_MANUSCRIPTS990000447910205171"
+  },
+  "poppers1895": {
+   "name": "Great Tree by Meir Poppers",
+   "date": "1895",
+   "holder": "National Library of Israel",
+   "credit": "National Library of Israel, “Ktiv” Project.",
+   "lic": "Marked public domain by the library",
+   "url": "https://www.nli.org.il/en/manuscripts/NNL_ALEPH990034566640205171/NLI"
+  },
+  "rylands": {
+   "name": "Ets Hayim (Tree of Life) by Hayyim Vital",
+   "date": "17th century",
+   "holder": "John Rylands Library, Manchester",
+   "credit": "University of Manchester Library, Hebrew MS 32, folio 10b, via OPenn.",
+   "lic": "Marked public domain by the library",
+   "url": "https://openn.library.upenn.edu/Data/0021/html/HebrewMss32.html#a10b"
+  },
+  "bl27009": {
+   "name": "A collection of kabbalistic texts, Italy",
+   "date": "15th century",
+   "holder": "British Library",
+   "credit": "British Library, Add MS 27009, folio 56v, via OPenn.",
+   "lic": "Marked public domain by the library",
+   "url": "https://openn.library.upenn.edu/Data/0047/html/add_ms_27009.html#a56v"
+  },
+  "bl6835": {
+   "name": "A kabbalistic treatise",
+   "date": "16th century or later",
+   "holder": "British Library",
+   "credit": "British Library, Or 6835, folio 238r, via OPenn.",
+   "lic": "Marked public domain by the library",
+   "url": "https://openn.library.upenn.edu/Data/0047/html/or_6835.html#a238r"
+  }
+ },
+ "pictures": {
+  "tree-worlds": {
+   "ms": "poppers1850",
+   "cap": "Smaller trees of ten circles branch off a large one. Each circle carries the name of one of the sefirot.",
+   "alt": "Smaller trees of ten circles branch off a large one. Each circle carries the name of one of the sefirot.",
+   "w": 450,
+   "h": 760
+  },
+  "tree-faces": {
+   "ms": "coppio",
+   "cap": "The tree marked <bdi lang=\"he\">עץ החיים</bdi>, the Tree of Life, below two smaller trees named for Father and Mother.",
+   "alt": "The tree marked עץ החיים, the Tree of Life, below two smaller trees named for Father and Mother.",
+   "w": 567,
+   "h": 760
+  },
+  "beriah": {
+   "ms": "coppio",
+   "cap": "The world of Beri’ah, headed <bdi lang=\"he\">עולם הבריאה</bdi>. Its angel, the heading says, is Akatriel.",
+   "alt": "The world of Beri’ah, headed עולם הבריאה. Its angel, the heading says, is Akatriel.",
+   "w": 640,
+   "h": 677
+  },
+  "yetzirah": {
+   "ms": "coppio",
+   "cap": "The world of Yetsirah and its seven palaces (<bdi lang=\"he\">היכלות</bdi>). Its angel, the heading says, is Metatron.",
+   "alt": "The world of Yetsirah and its seven palaces (היכלות). Its angel, the heading says, is Metatron.",
+   "w": 640,
+   "h": 552
+  },
+  "asiyah": {
+   "ms": "coppio",
+   "cap": "The world of Asiyah, with palaces of holiness on the right and of impurity on the left. Its angel, the heading says, is Sandalfon.",
+   "alt": "The world of Asiyah, with palaces of holiness on the right and of impurity on the left. Its angel, the heading says, is Sandalfon.",
+   "w": 640,
+   "h": 443
+  },
+  "husks": {
+   "ms": "coppio",
+   "cap": "On the left, a tree of impurity with Samael near its center and Lilith at its foot. The channel leading to it is marked as flowing to the husks, <bdi lang=\"he\">קליפות</bdi>.",
+   "alt": "On the left, a tree of impurity with Samael near its center and Lilith at its foot. The channel leading to it is marked as flowing to the husks, קליפות.",
+   "w": 640,
+   "h": 686
+  },
+  "circles": {
+   "ms": "coppio",
+   "cap": "Adam Kadmon, the primordial human, drawn as circles within circles with a straight line entering from above.",
+   "alt": "Adam Kadmon, the primordial human, drawn as circles within circles with a straight line entering from above.",
+   "w": 543,
+   "h": 760
+  },
+  "amulet": {
+   "ms": "amulet",
+   "cap": "A single column of circles, from Keter down to Malkhut, below a frame of nested lines.",
+   "alt": "A single column of circles, from Keter down to Malkhut, below a frame of nested lines.",
+   "w": 300,
+   "h": 760
+  },
+  "hands": {
+   "ms": "holiness",
+   "cap": "A tree whose channels are filled with writing, with a hand on each side of its foot.",
+   "alt": "A tree whose channels are filled with writing, with a hand on each side of its foot.",
+   "w": 534,
+   "h": 760
+  },
+  "angels": {
+   "ms": "kurdistan",
+   "cap": "Here the circles of the tree carry the names of angels, among them Michael, Gabriel and Uriel.",
+   "alt": "Here the circles of the tree carry the names of angels, among them Michael, Gabriel and Uriel.",
+   "w": 640,
+   "h": 705
+  },
+  "names": {
+   "ms": "poppers1850",
+   "cap": "The world of Beri’ah. Most circles pair one of the sefirot with a name of God.",
+   "alt": "The world of Beri’ah. Most circles pair one of the sefirot with a name of God.",
+   "w": 498,
+   "h": 760
+  },
+  "arikh": {
+   "ms": "poppers1850",
+   "cap": "A round face labeled as the wisdom of Arikh Anpin, “the long face”. The two small circles below it are Father (<bdi lang=\"he\">אבא</bdi>) and Mother (<bdi lang=\"he\">אמא</bdi>).",
+   "alt": "A round face labeled as the wisdom of Arikh Anpin, “the long face”. The two small circles below it are Father (אבא) and Mother (אמא).",
+   "w": 593,
+   "h": 760
+  },
+  "yetzirah-1895": {
+   "ms": "poppers1895",
+   "cap": "The world of Yetsirah, its circles filled with the names of angels. Metatron is in the top one.",
+   "alt": "The world of Yetsirah, its circles filled with the names of angels. Metatron is in the top one.",
+   "w": 640,
+   "h": 638
+  },
+  "ets-hayim": {
+   "ms": "rylands",
+   "cap": "A small sketch in the margin of the text: Adam Kadmon as circles, with a line entering from Ein Sof, the infinite, at the top.",
+   "alt": "A small sketch in the margin of the text: Adam Kadmon as circles, with a line entering from Ein Sof, the infinite, at the top.",
+   "w": 640,
+   "h": 729
+  },
+  "name-wheel": {
+   "ms": "bl27009",
+   "cap": "Three rings of letters. The words in the middle call it the circle of the explicit Name, <bdi lang=\"he\">שם המפורש</bdi>.",
+   "alt": "Three rings of letters. The words in the middle call it the circle of the explicit Name, שם המפורש.",
+   "w": 640,
+   "h": 662
+  },
+  "letter-wheel": {
+   "ms": "bl6835",
+   "cap": "Rings of letter combinations built on the four-letter Name of God.",
+   "alt": "Rings of letter combinations built on the four-letter Name of God.",
+   "w": 640,
+   "h": 691
+  }
+ }
+}
