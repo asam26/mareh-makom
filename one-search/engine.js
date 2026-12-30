@@ -109,7 +109,8 @@ function order(H,by){const best=(a,b)=>b.score-a.score||a.n-b.n;if(by==='best')r
  const A=H.filter(x=>x.conn!==null).sort((a,b)=>b.conn-a.conn||best(a,b)),B=H.filter(x=>x.conn===null).sort(best),out=[];let i=0,j=0;while(i<A.length||j<B.length)out.push(j>=B.length||i<A.length&&i*(B.length+1)<=(j+1)*A.length?A[i++]:B[j++]);return out}
 /* split a passage into plain and marked parts; at = word ranges */
 /* texts with editors' marks (meta.tokens) are split at spaces instead; a hole keeps its place, a line marker has none */
-const tokens=t=>[...t.matchAll(/\S+/g)].filter(m=>m[0][0]!=='/'&&/[\p{L}…◦]/u.test(m[0]));
-function mark(text,at,tok,latin){const W=tok?tokens(text):latin?[...text.matchAll(new RegExp(LATIN,'g'))]:[...text.matchAll(/[א-ת](?:[\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c7"'״׳]*[א-ת])*/g)],out=[];let i=0;for(const[a,b]of[...at].sort((x,y)=>x[0]-y[0])){if(!W[a]||!W[b])continue;const s=W[a].index;let e=W[b].index+W[b][0].length;while(/[\u05b0-\u05c7]/.test(text[e]||''))e++;if(s<i)continue;out.push([text.slice(i,s),0],[text.slice(s,e),1]);i=e}out.push([text.slice(i),0]);return out}
+/* only Hebrew words are counted, except in the inscriptions (2), as in build/sources.py */
+const tokens=(t,tok)=>[...t.matchAll(/\S+/g)].filter(m=>m[0][0]!=='/'&&(tok===2?/[\p{L}…◦]/u:/[א-ת…◦]/).test(m[0]));
+function mark(text,at,tok,latin){const W=tok?tokens(text,tok):latin?[...text.matchAll(new RegExp(LATIN,'g'))]:[...text.matchAll(/[א-ת](?:[\u05b0-\u05bd\u05bf\u05c1\u05c2\u05c7"'״׳]*[א-ת])*/g)],out=[];let i=0;for(const[a,b]of[...at].sort((x,y)=>x[0]-y[0])){if(!W[a]||!W[b])continue;const s=W[a].index;let e=W[b].index+W[b][0].length;while(/[\u05b0-\u05c7]/.test(text[e]||''))e++;if(s<i)continue;out.push([text.slice(i,s),0],[text.slice(s,e),1]);i=e}out.push([text.slice(i),0]);return out}
 const X={openSearch,openAll,order,mark,tokens,splitWords};if(typeof module!=='undefined'&&module.exports)module.exports=X;else Object.assign(root,X)
 })(globalThis);

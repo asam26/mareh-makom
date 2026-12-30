@@ -1,6 +1,6 @@
 # One search, every source
 
-A search engine over ready-made files. The visitor's browser does the searching, so there is no server, database or monthly bill. This folder holds a demo collection; nothing on the main site links to it yet.
+A search engine over ready-made files. The visitor's browser does the searching, so there is no server, database or monthly bill. This folder holds a demo collection; nothing on the main site links to it. The full index it grew into (below) is searched by the Passages page.
 
 - `index.html` the demo page. `engine.js` the search itself (also runs in Node).
 - `data/` the demo collection, made by `build/build.py`.

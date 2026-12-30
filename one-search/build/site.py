@@ -16,7 +16,9 @@ json.dump(S,open(f'{SITE}/{V}/sources.json','w',encoding='utf8'),ensure_ascii=Fa
 # without a 404 page Cloudflare answers every missing file with the front page, and the search expects a real "not found"
 for d in(SITE,SITE2):open(d+'/404.html','w').write('<!DOCTYPE html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Not found</title><p>Not found. <a href="https://marehmakom.org/">Mareh Makom</a>')
 open(SITE2+'/index.html','w').write('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Search files</title><p>Files for the test search of <a href="https://marehmakom.org/">Mareh Makom</a>. Texts: <a href="https://library.dicta.org.il">Dicta library</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.')
-open(SITE2+'/_headers','w').write(open(HERE+'/site/_headers').read().replace('/*\n','/*\n  Access-Control-Allow-Origin: *\n',1))
+shutil.copy(HERE+'/site/_headers',SITE2)
+# where the newest index is, for marehmakom.org
+json.dump({'v':V},open(SITE+'/now.json','w'))
 shutil.copy(HERE+'/../engine.js',SITE);shutil.copy(HERE+'/site/_headers',SITE)
 os.makedirs(SITE+'/fonts')
 for f in os.listdir(HERE+'/../../fonts'):
