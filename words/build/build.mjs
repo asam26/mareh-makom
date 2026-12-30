@@ -12,7 +12,7 @@ const find=(q,v='')=>`../../#q=${encodeURIComponent(q)}${v}`;
 const ord=k=>k+(k%100>10&&k%100<14?'th':['th','st','nd','rd'][k%10]||'th');
 const mark=fs.readFileSync(new URL('index.html',root),'utf8').match(/<svg class="mark".*?<\/svg>/)[0];
 const css=fs.readFileSync(new URL('words.css',here),'utf8').trim();
-const page=(up,path,title,desc,ld,body)=>`<!DOCTYPE html>
+const page=(up,path,title,desc,ld,body,pic='preview.png',alt='Mareh Makom: explore a word or phrase across Jewish textual history')=>`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -28,7 +28,10 @@ const page=(up,path,title,desc,ld,body)=>`<!DOCTYPE html>
 <meta property="og:url" content="${site}${path}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
-<meta property="og:image" content="${site}preview.png">
+<meta property="og:image" content="${site}${pic}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(alt)}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <style>
@@ -69,14 +72,12 @@ function word(w){
 <section><h2>Most taught today</h2><p class="note">The passages with this word that appear in the most public source sheets on Sefaria.</p><ol class="tau">${w.taught.map(([r,t,c])=>`<li><a href="${sef(r)}">${esc(r)}</a><p>${esc(t)}</p><small>${n(c)} source sheets</small></li>`).join('')}</ol></section>
 <section class="how"><h2>How this was counted</h2><p>The counts come from Sefaria’s search on ${w.asOf}, ignoring vowels and prefixes. Each passage counts once, however many editions have it. ${esc(w.counted)} Dates are when Sefaria says each book was written, and some are debated. The numbers can change as Sefaria adds texts. <a href="../../#numbers">More about the numbers</a></p></section>
 ${others.length?`<section><h2>More words</h2><p class="more">${others.map(x=>`<a href="../${x.slug}/"><bdi lang="he" dir="rtl">${x.he}</bdi> ${esc(x.en)}</a>`).join('')}</p></section>`:''}
-<div class="go end"><p>Trace any word or phrase the same way</p><div><a class="btn pri" href="../../">Search Mareh Makom</a></div></div>`)}
+<div class="go end"><p>Trace any word or phrase the same way</p><div><a class="btn pri" href="../../">Search Mareh Makom</a></div></div>`,`words/${w.slug}/preview.jpg`,`${w.he}, ${w.en}: ${w.gloss}. Passages by century, ${n(w.total)} in all`)}
 for(const w of W){fs.mkdirSync(new URL(`words/${w.slug}/`,root),{recursive:true});fs.writeFileSync(new URL(`words/${w.slug}/index.html`,root),word(w))}
 fs.writeFileSync(new URL('words/index.html',root),page('../','words/','Hebrew words through Jewish history · Mareh Makom','Short guides to Hebrew words: what each one means, when it appears across Jewish texts, and which books use it most.',{'@context':'https://schema.org','@type':'CollectionPage',name:'Hebrew words through Jewish history',url:site+'words/'},
 `<nav aria-label="Breadcrumb" class="crumb"><a href="../">Mareh Makom</a> › Words</nav><h1><span>Hebrew words through Jewish history</span></h1><ul class="phr">${W.map(w=>`<li><a href="${w.slug}/" lang="he" dir="rtl">${w.he}</a><p><b>${esc(w.en)}.</b> ${esc(w.gloss)}.</p><small>${n(w.total)} passages</small></li>`).join('')}</ul>`));
-const day=W.map(w=>w.iso).sort().pop();
-fs.writeFileSync(new URL('sitemap.xml',root),`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[['',day],['words/',day],...W.map(w=>[`words/${w.slug}/`,w.iso])].map(([p,d])=>`  <url><loc>${site}${p}</loc><lastmod>${d}</lastmod></url>`).join('\n')}
-</urlset>
-`);
+/* the sitemap's other pages are kept as they are */
+const day=W.map(w=>w.iso).sort().pop(),sm=new URL('sitemap.xml',root),old=fs.readFileSync(sm,'utf8').split('\n').filter(l=>!l.includes(site+'words/'));
+old.splice(old.indexOf('</urlset>'),0,...[['words/',day],...W.map(w=>[`words/${w.slug}/`,w.iso])].map(([p,d])=>`  <url><loc>${site}${p}</loc><lastmod>${d}</lastmod></url>`));
+fs.writeFileSync(sm,old.join('\n'));
 console.log(W.length+' word pages');

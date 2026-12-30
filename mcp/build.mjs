@@ -1,7 +1,8 @@
 /* Makes the Worker's generated files from the site itself, so the two count and compare the same way:
    src/gen/site.js  functions copied out of ../index.html
    src/gen/data.js  small tables, read when the Worker starts (not on each question)
-   public/r/, public/s/  one small file per dictionary word, and spelling lookups, from ../data/renderings */
+   public/r/, public/s/  one small file per dictionary word, and spelling lookups, from ../data/renderings
+   public/geniza, scrolls, words/  the site's own Geniza, scroll and Tanakh files, copied, with documents and verses laid out so that a few are quick to read */
 import fs from 'node:fs';
 const here = new URL('.', import.meta.url), site = new URL('../', here);
 const read = p => fs.readFileSync(new URL(p, site), 'utf8'), json = p => JSON.parse(read(p));
@@ -15,8 +16,12 @@ fs.writeFileSync(new URL('site.js', gen), [
   line('const HEB='), 'export const ED={d:null};',
   L.slice(at('const QT_MAX='), at('const qtBody=')).filter(l => !l.startsWith('const QT={')).join('\n'),
   line('const validYear='), line('function centKey('), line('function ord('), line('function centLabel('), line('const ERAS='), line('const eraIdx='),
-  line('const UNS='), line('const swTotal='), L.slice(at('function onceOf('), at('async function swOnce')).join('\n'),
-  'export{HEB,UNS,QT_MAX,QT_EQ,QT_LV,qtPlain,qtWords,qtWeigh,qtPlan,qtJudge,qtSame,validYear,centKey,centLabel,ERAS,eraIdx,swTotal,onceOf};', ''].join('\n'));
+  line('const UNS='), line('const swTotal='),
+  /* checking a quotation, from the site's own check */
+  line('const CK_LEN='), line('const ckHe='), line('function ckP('), L.slice(at('function ckJudge('), at('const ckBetter=')).join('\n'), line('const ckBetter='), line('const ckGood='), line('const ckGone='), line('const ckLeft='), line('const CK_NOT='),
+  line('const GN={'), line('const gnFold='), line('function gnLine('), line('const gnForms='), L.slice(at('function gnCut('), at('const gnShort=')).join('\n'), line('const gnShort='), line('function gnDate('),
+  line('const BYB={'), line('function byFile('), line('const dsPlain='), L.slice(at('function dsWhere('), at('function dsWhere(') + 2).join('\n'), L.slice(at('function onceOf('), at('async function swOnce')).join('\n'),
+  'export{CK_OK,CK_AT,CK_NOT,ckHe,ckP,ckJudge,ckBetter,ckGood,ckGone,ckLeft,HEB,UNS,QT_MAX,QT_EQ,QT_LV,qtPlain,qtWords,qtWeigh,qtPlan,qtJudge,qtSame,validYear,centKey,centLabel,ERAS,eraIdx,swTotal,onceOf,GN_PX,gnFold,gnLine,gnForms,gnFind,gnShort,gnDate,byFile,dsPlain,dsWhere};', ''].join('\n'));
 
 /* words that survive from each century, Hebrew/Aramaic and English, as periodWords() counts them */
 const words = json('data/words.json'), cat = json('data/catalog.json').books, cents = {};
@@ -24,7 +29,11 @@ const vy = y => { y = Number(y); return y !== 0 && isFinite(y) && y > -3500 && y
 const ck = y => y > 0 ? Math.floor((y - 1) / 100) : -(Math.floor((-y - 1) / 100) + 1);
 for (const t in words.books) { const x = cat[t], y = x && x[0] && x[0].length ? vy(x[0][0]) : null; if (y == null) continue; const c = cents[ck(y)] ||= [0, 0]; words.books[t].forEach((n, i) => c[i] += n || 0) }
 const ed = json('data/editions.json').b, cm = json('data/common.json');
-fs.writeFileSync(new URL('data.js', gen), `export const CENTS=${JSON.stringify(cents)};\nexport const EDITIONS=JSON.parse(${JSON.stringify(JSON.stringify(ed))});\nexport const COMMON=JSON.parse(${JSON.stringify(JSON.stringify({ he: cm.he, en: cm.en }))});\n`);
+const pm = json('data/geniza/p/meta.json'), mm = json('data/geniza/m/meta.json'), sm = json('data/scrolls/meta.json'), wm = json('data/bible-words/meta.json');
+const src = { p: { docs: pm.docs, transcribed: pm.transcribed, per: pm.per, h: pm.h, e: pm.e }, m: { floor: mm.floor, pages: mm.pages, manuscripts: mm.manuscripts, parts: mm.parts }, s: { per: sm.per, lines: sm.lines, h: sm.h, s: sm.s }, b: wm.b };
+/* when each book was written, as Sefaria gives it: a year, or the first and last it could be */
+const dates = {}; for (const t in cat) { const y = cat[t][0]; if (y && y.length) dates[t] = y.length > 1 && y[1] !== y[0] ? [y[0], y[1]] : [y[0]] }
+fs.writeFileSync(new URL('data.js', gen), `export const DATES=JSON.parse(${JSON.stringify(JSON.stringify(dates))});\nexport const OWN=JSON.parse(${JSON.stringify(JSON.stringify(src))});\nexport const CENTS=${JSON.stringify(cents)};\nexport const EDITIONS=JSON.parse(${JSON.stringify(JSON.stringify(ed))});\nexport const COMMON=JSON.parse(${JSON.stringify(JSON.stringify({ he: cm.he, en: cm.en }))});\n`);
 
 /* translations: everything drawTr() works out, done ahead */
 const out = new URL('public/', here); fs.rmSync(out, { recursive: true, force: true }); for (const d of ['r', 's']) fs.mkdirSync(new URL(d + '/', out), { recursive: true });
@@ -46,4 +55,14 @@ for (const f of dir('f')) for (const [w, hit] of Object.entries(json('data/rende
 }
 for (const s in sk) put('~' + s, sk[s][0]);
 for (const s in shards) fs.writeFileSync(new URL(`s/${s}.json`, out), JSON.stringify(shards[s]));
-console.log(Object.keys(head).length + ' words, ' + Object.keys(shards).length + ' lookup files');
+
+/* the site's own files. The folders are copied as they are, except the documents and the verses, which go fifty to a file */
+for (const [a, b] of [['geniza/p/h', 'geniza/h'], ['geniza/p/e', 'geniza/e'], ['geniza/m', 'geniza/m'], ['scrolls/h', 'scrolls/h'], ['scrolls/t', 'scrolls/t'], ['bible-words/f', 'words/f'], ['bible-words/w', 'words/w']]) fs.cpSync(new URL('data/' + a, site), new URL(b, out), { recursive: true });
+fs.rmSync(new URL('geniza/m/meta.json', out)); fs.mkdirSync(new URL('geniza/d', out));
+/* one document to a line, so only the ones shown are read */
+for (const f of fs.readdirSync(new URL('data/geniza/p/d', site))) fs.writeFileSync(new URL('geniza/d/' + f.replace('.json', '.txt'), out), json('data/geniza/p/d/' + f).map(d => JSON.stringify(d)).join('\n')); fs.mkdirSync(new URL('words/t', out));
+const T = fs.readdirSync(new URL('data/bible-words/t', site)).sort((a, b) => parseInt(a) - parseInt(b)).flatMap(f => json('data/bible-words/t/' + f));
+if (T.length !== wm.r.length) throw new Error('verses missing: ' + T.length);
+for (let i = 0; i < T.length; i += 50) fs.writeFileSync(new URL(`words/t/${i / 50}.json`, out), JSON.stringify(T.slice(i, i + 50)));
+const files = fs.readdirSync(out, { recursive: true, withFileTypes: true }).filter(e => e.isFile()).length; if (files > 19000) throw new Error('Cloudflare allows 20,000 files; this makes ' + files);
+console.log(files + ' files, ' + Object.keys(head).length + ' words, ' + Object.keys(shards).length + ' lookup files');
