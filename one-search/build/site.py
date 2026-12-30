@@ -6,7 +6,7 @@ Stops if the site would not fit Cloudflare's free plan: 20,000 files, 25 MiB eac
 import os,shutil,sys,time
 OUT,SITE=sys.argv[1:3];HERE=os.path.dirname(os.path.abspath(__file__));V='v'+time.strftime('%Y%m%d%H%M',time.gmtime())
 shutil.rmtree(SITE,ignore_errors=True);os.makedirs(f'{SITE}/{V}')
-for s in('sefaria','scrolls','geniza','midrash','benyehuda'):
+for s in('sefaria','scrolls','geniza','midrash','benyehuda','inscriptions','english','englishnc','forms'):
     shutil.copytree(f'{OUT}/{s}',f'{SITE}/{V}/{s}',copy_function=os.link if os.environ.get('LINK') else shutil.move)
 shutil.copy(HERE+'/sources.json',f'{SITE}/{V}/');shutil.copy(HERE+'/../engine.js',SITE);shutil.copy(HERE+'/site/_headers',SITE)
 os.makedirs(SITE+'/fonts')

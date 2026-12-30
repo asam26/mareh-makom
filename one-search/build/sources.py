@@ -5,13 +5,21 @@ folder and its row in sources.json. Token rule for these texts (TOKENS): split a
 editors' marks are dropped; a word with an unreadable letter, or a stretch of lost text, keeps its place but matches
 nothing, so a phrase is never found across a hole; "/12" marks the start of line 12 and takes no place.
 """
-import collections,glob,json,os,re
+import collections,glob,json,os,re,unicodedata
+from xml.etree import ElementTree
 HERE=os.path.dirname(os.path.abspath(__file__));DATA=os.path.join(HERE,'..','..','data')
 load=lambda p:json.load(open(os.path.join(DATA,p),encoding='utf8'))
 HEB=re.compile('[א-ת]');NOT=re.compile('[^א-ת]')
 MIDRASH='Transcriptions.txt'
 
-def tokens(t):
+LETTER="A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f\u1e00-\u1eff\u0370-\u03ff\u1f00-\u1fff"
+LATIN=re.compile(f"[{LETTER}][{LETTER}\u0300-\u036f]*(?:['’][{LETTER}\u0300-\u036f]+)*")
+def plain(w):
+    """an English, Latin or Greek word as it is looked up: small letters, no accents, no 's"""
+    w=re.sub('[\u0300-\u036f]','',unicodedata.normalize('NFD',w)).lower().replace('’',"'").replace('ς','σ').replace('ϲ','σ')
+    return re.sub("'","",re.sub("'s$","",w))
+
+def tokens(t,every=False):
     """-> words ('' for a hole), and 1 for each word filled in entirely by editors"""
     W=[];L=[];inside=False
     for x in t.split():
@@ -19,12 +27,12 @@ def tokens(t):
         for c in x:
             if c=='[':inside=True
             elif c==']':inside=False
-            elif 'א'<=c<='ת':any_=True;full=full and inside
+            elif 'א'<=c<='ת' or every and c.isalpha():any_=True;full=full and inside
         if x[0]=='/':continue
         if '…' in x or '◦' in x:
             # letters joined to a hole are part of a broken word
             W.append('');L.append(0)
-        elif any_:W.append(NOT.sub('',x));L.append(int(full))
+        elif any_:W.append(NOT.sub('',x) or plain(''.join(c for c in x if c.isalpha() or '\u0300'<=c<='\u036f')));L.append(int(full))
     return W,L
 
 # ---- the Bible's verses, numbered through Tanakh ----
@@ -130,6 +138,49 @@ def read_midrash(b):
         t=' '.join(' / '.join(l for l in (' '.join(l.split()) for l in t.split('\n')) if l).split())
         if len(HEB.findall(t))>=8:out.append((name,t,''))
     return out
+
+# ---- Inscriptions of Israel/Palestine (Brown University), SOURCES/iip/*.xml ----
+TEI='{http://www.tei-c.org/ns/1.0}'
+def inscription(d):
+    """one reading of the stone: editors' letters in [ ], holes as …, "/3" at the start of line 3"""
+    out=[];line=1
+    def go(e):
+        nonlocal line
+        t=e.tag.replace(TEI,'') if isinstance(e.tag,str) else '';kids=list(e)
+        if t in('am','figDesc','figure','note','head','') :pass
+        elif t=='lb':
+            line+=1;out.append('' if (e.get('break') or '')[:1]=='n' else f' /{line} ')
+        elif t in('gap','space'):out.append(' … ' if e.get('reason')=='lost' or t=='space' else '…')
+        elif t=='choice':
+            k=[x for x in kids if x.tag in(TEI+'corr',TEI+'reg')] or kids[:1]
+            for x in k[:1]:go(x)
+        elif t=='g' and not (e.text or '').strip().isalpha():pass
+        else:
+            q=t=='supplied'
+            if q:out.append('[')
+            out.append(e.text or '')
+            for x in kids:go(x);out.append(x.tail or '')
+            if q:out.append(']')
+    go(d);t=''.join(out).replace('\u05be',' ')
+    t=re.sub('[\u0591-\u05c7\u200b-\u200f\ufeff]','',t)
+    return re.sub(r'(?:… )+…','…',' '.join(t.split()))
+def inner(e):return (' ' if e.tag==TEI+'lb' and e.get('break')!='no' else '')+(e.text or '')+''.join(inner(k)+(k.tail or '') for k in e)
+_iip=None
+def inscriptions(src):
+    global _iip
+    if _iip is None:
+        _iip=[]
+        for f in sorted(glob.glob(os.path.join(src,'iip','*.xml'))):
+            try:r=ElementTree.parse(f).getroot()
+            except ElementTree.ParseError:continue
+            one=lambda p:next((' '.join(''.join(x.itertext()).split()) for x in r.iter(TEI+p) if ''.join(x.itertext()).strip()),'')
+            d=next(r.iter(TEI+'date'),None);Y=[int(d.get(k)) for k in('notBefore','notAfter') if d is not None and re.fullmatch(r'-?\d+',d.get(k) or '')]
+            D=[x for x in r.iter(TEI+'div')]
+            text=next((x for x in D if x.get('subtype')=='transcription'),None);en=next((x for x in D if x.get('type')=='translation'),None)
+            en=re.sub(r'(?<=\w)-(?=\w)',' - ',' '.join(inner(en).split())) if en is not None else ''
+            info=next((x for x in r.iter(TEI+'msItem')),None);info=' '.join(''.join(info.itertext()).split()) if info is not None else ''
+            _iip.append(dict(id=os.path.basename(f)[:-4],where=re.sub(r'[\d.,\s]+$','',one('settlement')) or one('region'),y=sum(Y)//len(Y) if Y else 0,info=info,text=(inscription(text) if text is not None else '')+(' /en … '+en if re.search('[A-Za-z]',en) else '')))
+    return _iip
 
 # ---- how many later works link to each Sefaria passage (data/links/works.txt) ----
 def works():
