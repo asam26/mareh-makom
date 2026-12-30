@@ -1,0 +1,43 @@
+# Builds the search index (one-search/) and puts it on its own Cloudflare Pages site, away from the main site and the MCP.
+# Needs one repository secret, CLOUDFLARE_API_TOKEN, allowed to do one thing: Account > Cloudflare Pages > Edit.
+# Free: standard GitHub runners cost nothing for a public repository, and the site fits Cloudflare's free plan.
+name: Search index test site
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['one-search/engine.js', 'one-search/build/**', '.github/workflows/search-index.yml']
+permissions:
+  contents: read
+concurrency: {group: search-index, cancel-in-progress: false}
+env:
+  SITE_NAME: mareh-makom-search
+  CLOUDFLARE_ACCOUNT_ID: 6a61d461584a18e26f33649b71532593   # an address, not a secret
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Look for the Cloudflare token
+        id: token
+        env: {TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}'}
+        run: if [ -n "$TOKEN" ]; then echo ok=1 >> "$GITHUB_OUTPUT"; else echo "::notice::No CLOUDFLARE_API_TOKEN secret yet, so nothing was built."; fi
+      - uses: actions/checkout@v6
+        if: steps.token.outputs.ok
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        if: steps.token.outputs.ok
+        with: {python-version: '3.13'}
+      - name: Build
+        if: steps.token.outputs.ok
+        working-directory: one-search/build
+        run: |
+          pip install --quiet numpy numba pyarrow
+          bash index.sh "$RUNNER_TEMP/sources" "$RUNNER_TEMP/index" "$RUNNER_TEMP/site"
+      - name: Upload
+        if: steps.token.outputs.ok
+        env: {CLOUDFLARE_API_TOKEN: '${{ secrets.CLOUDFLARE_API_TOKEN }}'}
+        working-directory: ${{ runner.temp }}
+        run: |
+          npx --yes wrangler@4 pages project create "$SITE_NAME" --production-branch main || echo "The site is already there."
+          npx --yes wrangler@4 pages deploy site --project-name "$SITE_NAME" --branch main --commit-dirty=true

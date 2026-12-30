@@ -1,7 +1,7 @@
 """Builds the combined search as plain files, so it can be hosted with no server.
 
   python3 build.py SOURCES OUT demo|full                          several sources in one set of files
-  python3 build.py SOURCES OUT sefaria|scrolls|geniza|midrash      one source on its own (see sources.py)
+  python3 build.py SOURCES OUT sefaria|scrolls|geniza|midrash|benyehuda   one source on its own (see sources.py)
 
 SOURCES holds what fetch.py downloaded. OUT gets:
   meta.json  books (first passage number, source, title, dates...) and file boundaries
@@ -21,8 +21,8 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import sources
 SRC,OUT,SIZE=sys.argv[1],sys.argv[2],sys.argv[3]
 FULL=SIZE in('full','sefaria')
 ONE=SIZE not in('full','demo')
-FILES={'full':6000,'sefaria':5000,'midrash':3000,'scrolls':256,'geniza':512}.get(SIZE,1024)  # word files
-TEXT_RAW={'full':400_000,'sefaria':200_000,'midrash':200_000}.get(SIZE,110_000)  # characters in each text file
+FILES={'full':6000,'sefaria':5000,'midrash':3000,'scrolls':256,'geniza':512,'benyehuda':1024}.get(SIZE,1024)  # word files
+TEXT_RAW={'full':400_000,'sefaria':240_000,'midrash':300_000,'benyehuda':300_000}.get(SIZE,110_000)  # characters in each text file; all sources together stay under 20,000 files
 TOKENS=SIZE in('scrolls','geniza','midrash')   # texts with editors' marks, see sources.py
 COLS={'sefaria':['conn'],'scrolls':['x'],'geniza':['y']}.get(SIZE,[])
 PARTS=48                            # working partitions, not part of the output
@@ -106,10 +106,25 @@ def read(b):
 def modern(i):
     """an edition that is a translation (such as the Bible in today's Hebrew), so its words are not the passage's own"""
     h=open(os.path.join(SRC,f'ov/{i}.json'),encoding='utf8').read(3000);return bool(re.search(r'"isSource": ?false',h))
+def ben_yehuda(fs):
+    """works by authors dead at least 70 full years; living, later or unknown authors stay out"""
+    import pyarrow.parquet as pq
+    B=[]
+    dates={v[0]:v[1] for v in near('ben-yehuda-author-dates.json').values()}
+    for f in fs:
+        for r,m in enumerate(pq.read_table(os.path.join(SRC,'by',f),columns=['metadata']).column('metadata').to_pylist()):
+            m=json.loads(m) if isinstance(m,str) else m
+            if m['translators'] or m['original_language']:continue
+            ls=[dates.get(x.strip(),'') for x in (m['authors'] or '').split(';')]
+            if not all(re.search(r'-\d{4}$',x) and int(x[-4:])<=DIED_BY for x in ls):continue   # living, later or unknown authors stay out
+            l=ls[0];z=re.match(r'(\d{4})-(\d{4})',l)
+            B.append(dict(s='B',t=m['title'],a=m['authors'],k=GENRE.get((m.get('genre') or '').split('.')[-1],'Other'),y=(int(z[1])+20+int(z[2]))//2 if z else None,d=l,key=m['pby_id'],file=f,row=r))
+    return B
 def books():
     if SIZE=='scrolls':return sources.scroll_books()
     if SIZE=='geniza':return sources.geniza_books()
     if SIZE=='midrash':return sources.midrash_books(SRC)
+    if SIZE=='benyehuda':return ben_yehuda([f'p{n:02}' for n in range(1,11)])
     B=[];cat=near('../../data/catalog.json')['books'];ed=collections.defaultdict(list);info=load('b.json')['books']
     for i,t,v,lic in load('open.json'):
         p=os.path.join(SRC,f'ov/{i}.json')
@@ -132,18 +147,8 @@ def books():
     if ONE:return B
     for i in vols:
         x=D[i];B.append(dict(s='D',t=x['displayName'],e=x['displayNameEnglish'],a=x['authorEnglish'],k=KIND.get(x['categoryEnglish'],x['categoryEnglish']),y=None,p=x['printYear'],key=x['fileName'],file=i,dup=dup.get(i)))
-    import pyarrow.parquet as pq
-    dates={v[0]:v[1] for v in near('ben-yehuda-author-dates.json').values()}
     fs=sorted(f for f in os.listdir(os.path.join(SRC,'by')) if f.startswith('p'))
-    for f in fs if FULL else ['p05']:
-        for r,m in enumerate(pq.read_table(os.path.join(SRC,'by',f),columns=['metadata']).column('metadata').to_pylist()):
-            m=json.loads(m) if isinstance(m,str) else m
-            if m['translators'] or m['original_language']:continue
-            ls=[dates.get(x.strip(),'') for x in (m['authors'] or '').split(';')]
-            if not all(re.search(r'-\d{4}$',x) and int(x[-4:])<=DIED_BY for x in ls):continue   # living, later or unknown authors stay out
-            l=ls[0];z=re.match(r'(\d{4})-(\d{4})',l)
-            B.append(dict(s='B',t=m['title'],a=m['authors'],k=GENRE.get((m.get('genre') or '').split('.')[-1],'Other'),y=(int(z[1])+20+int(z[2]))//2 if z else None,d=l,key=m['pby_id'],file=f,row=r))
-    return B
+    return B+ben_yehuda(fs if FULL else ['p05'])
 
 # ---- step 1: read, number and pack passages; write word records ----
 def pack(j):
