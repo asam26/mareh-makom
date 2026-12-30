@@ -1,0 +1,277 @@
+{
+ "slug": "chesed",
+ "q": "חסד",
+ "he": "חסד",
+ "en": "Chesed",
+ "also": "Also spelled Hesed or Chessed",
+ "gloss": "Kindness, love and loyalty that go beyond what is owed",
+ "title": "Chesed (חסד) in Jewish texts: meaning and history",
+ "description": "What Chesed means, when the word appears across Jewish texts, which books use it most, its common phrases, and the passages teachers use today.",
+ "intro": [
+  "Chesed has no exact match in English. Translators use “kindness”, “steadfast love”, “mercy” and “lovingkindness”. In the Bible it often describes loyalty inside a relationship: between friends, within a family, or between God and Israel.",
+  "The rabbis turned it into something to do. Gemilut chasadim, acts of kindness, covers visiting the sick, welcoming guests, comforting mourners and burying the dead."
+ ],
+ "found": [
+  [
+   "The Psalms are full of it",
+   "Chesed is in 239 verses of Tanakh, counting every form of the word, and more than half of them are in Psalms. One psalm, [[Psalms 136]], repeats it in all 26 verses."
+  ],
+  [
+   "The mystics took it up",
+   "Chasidut and Kabbalah together have 46% of the passages. There, Chesed is also one of the ten sefirot, the aspects of God: the side that gives, balanced by Gevurah, which holds back."
+  ],
+  [
+   "It is wider than charity",
+   "The Talmud says acts of kindness are greater than charity in three ways: they can be done in person and not only with money, for the rich as well as the poor, and for the dead as well as the living ([[Sukkah 49b:11]])."
+  ]
+ ],
+ "centNote": "Later centuries have taller bars partly because more of their books survive. About six in ten passages are in books written since 1700.",
+ "hi": [],
+ "usual": {},
+ "phrases": [
+  [
+   "גמילות חסדים",
+   "Acts of kindness, done for another person.",
+   4648
+  ],
+  [
+   "מדת החסד",
+   "The quality of kindness, one of the ways God acts in the world.",
+   4352
+  ],
+  [
+   "חסד ואמת",
+   "Kindness and truth, a biblical pair. It is also a name for kindness done for the dead.",
+   1858
+  ],
+  [
+   "נוצר חסד",
+   "Keeping kindness, from the list of God’s qualities in Exodus 34.",
+   1066
+  ],
+  [
+   "חפץ חסד",
+   "One who delights in kindness.",
+   905
+  ],
+  [
+   "עולם חסד יבנה",
+   "“The world is built on kindness”, from Psalm 89.",
+   900
+  ],
+  [
+   "רב חסד",
+   "Abounding in kindness, also from Exodus 34.",
+   548
+  ]
+ ],
+ "taught": [
+  [
+   "Exodus 34:6",
+   "God is called compassionate, slow to anger and abounding in chesed.",
+   477
+  ],
+  [
+   "Exodus 34:7",
+   "God keeps chesed for thousands of generations.",
+   434
+  ],
+  [
+   "Exodus 20:6",
+   "In the Ten Commandments, chesed goes to the thousandth generation of those who love God.",
+   281
+  ],
+  [
+   "Ruth 1:8",
+   "Naomi blesses her daughters-in-law for the chesed they showed the dead and her.",
+   243
+  ],
+  [
+   "Micah 6:8",
+   "What God asks: do justice, love chesed and walk humbly.",
+   242
+  ],
+  [
+   "Mishnah Peah 1:1",
+   "Acts of kindness are among the things with no fixed limit.",
+   217
+  ],
+  [
+   "Genesis 24:14",
+   "Abraham’s servant looks for a wife for Isaac by a sign of generosity at the well.",
+   204
+  ]
+ ],
+ "counted": "This page counts חסד exactly as written. A looser search also brings in חסיד, “pious”, a different word. So forms such as החסד and חסדים are left out of the total.",
+ "exact": true,
+ "phrExact": false,
+ "est": false,
+ "asOf": "30 December 2026",
+ "iso": "2026-12-30",
+ "total": 26817,
+ "cent": [
+  [
+   0,
+   116
+  ],
+  [
+   1,
+   98
+  ],
+  [
+   2,
+   63
+  ],
+  [
+   3,
+   2
+  ],
+  [
+   4,
+   79
+  ],
+  [
+   5,
+   75
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   7,
+   41
+  ],
+  [
+   8,
+   20
+  ],
+  [
+   9,
+   5
+  ],
+  [
+   10,
+   43
+  ],
+  [
+   11,
+   907
+  ],
+  [
+   12,
+   560
+  ],
+  [
+   13,
+   805
+  ],
+  [
+   14,
+   267
+  ],
+  [
+   15,
+   572
+  ],
+  [
+   16,
+   4041
+  ],
+  [
+   17,
+   1406
+  ],
+  [
+   18,
+   6217
+  ],
+  [
+   19,
+   5259
+  ],
+  [
+   20,
+   4375
+  ],
+  [
+   21,
+   547
+  ]
+ ],
+ "undated": 1312,
+ "corpora": [
+  [
+   "Chasidut",
+   6421
+  ],
+  [
+   "Kabbalah",
+   5786
+  ],
+  [
+   "Tanakh Commentary",
+   3837
+  ],
+  [
+   "Liturgy",
+   2189
+  ],
+  [
+   "Jewish Thought",
+   2045
+  ],
+  [
+   "Halakhah",
+   1365
+  ],
+  [
+   "Musar",
+   1141
+  ],
+  [
+   "Talmud Commentary",
+   1138
+  ],
+  [
+   "Midrash",
+   1018
+  ],
+  [
+   "Reference",
+   575
+  ],
+  [
+   "Mishnah Commentary",
+   537
+  ],
+  [
+   "Responsa",
+   448
+  ],
+  [
+   "Talmud",
+   110
+  ],
+  [
+   "Second Temple",
+   89
+  ],
+  [
+   "Tanakh",
+   79
+  ],
+  [
+   "Tosefta",
+   22
+  ],
+  [
+   "Targum",
+   14
+  ],
+  [
+   "Mishnah",
+   3
+  ]
+ ]
+}

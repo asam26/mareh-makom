@@ -1,0 +1,277 @@
+{
+ "slug": "galut",
+ "q": "גלות",
+ "he": "גלות",
+ "en": "Galut",
+ "also": "Also spelled Galus or Golus",
+ "gloss": "Exile: living away from home, as a people or a person",
+ "title": "Galut (גלות) in Jewish texts: meaning and history",
+ "description": "What Galut means, when the word appears across Jewish texts, which books use it most, its common phrases, and the passages teachers use today.",
+ "intro": [
+  "Galut means exile. First it was an event, when Babylonia carried the people of Judah away. Later it became the name for a whole condition: Jewish life without the Temple and far from the land of Israel.",
+  "Jewish writers also use it for something inside a person. A soul, or even understanding itself, can be in exile."
+ ],
+ "found": [
+  [
+   "In the Bible it can mean the people",
+   "The noun is in only 14 verses of Tanakh, and it often means the exiles themselves, as in “the galut of Judah” ([[Jeremiah 24:5]]). Ezekiel also counts his years by it ([[Ezekiel 40:1]])."
+  ],
+  [
+   "Egypt became the first exile",
+   "None of those 14 verses is about slavery in Egypt. Yet later writers call it galut more than any other: “the exile of Egypt” is in 1,082 passages, and “the exile of Babylon” in 579."
+  ],
+  [
+   "Chasidut turned it inward",
+   "Chasidic books have 23% of the passages. Next to the exile of the nation, they speak of the exile of the soul and the exile of understanding."
+  ]
+ ],
+ "centNote": "Later centuries have taller bars partly because more of their books survive. About six in ten passages are in books written since 1700.",
+ "hi": [],
+ "usual": {},
+ "phrases": [
+  [
+   "גלות מצרים",
+   "The exile in Egypt.",
+   1082
+  ],
+  [
+   "גלות בבל",
+   "The exile in Babylon.",
+   579
+  ],
+  [
+   "גלות השכינה",
+   "The exile of the Shechina, God’s presence, which goes into exile with Israel.",
+   451
+  ],
+  [
+   "חייב גלות",
+   "Must go into exile: the law for someone who kills by accident and flees to a city of refuge.",
+   255
+  ],
+  [
+   "גלות אדום",
+   "The exile of Edom, a name for the long exile that began under Rome.",
+   125
+  ],
+  [
+   "גלות מכפרת",
+   "“Exile atones.”",
+   86
+  ],
+  [
+   "גלות יון",
+   "The exile under Greece, when the danger came at home.",
+   63
+  ]
+ ],
+ "taught": [
+  [
+   "Pirkei Avot 1:11",
+   "Teachers, be careful with your words: a mistake could lead to exile and harm your students.",
+   79
+  ],
+  [
+   "Jeremiah 1:3",
+   "The book dates itself up to the exile of Jerusalem.",
+   71
+  ],
+  [
+   "Bereshit Rabbah 2:4",
+   "The first words of creation read as a map of the empires that ruled Israel.",
+   43
+  ],
+  [
+   "Pirkei Avot 5:9",
+   "Which wrongs bring exile to the world.",
+   41
+  ],
+  [
+   "Judges 18:30",
+   "A family of priests serves the tribe of Dan until the land goes into exile.",
+   34
+  ],
+  [
+   "Berakhot 8a:5",
+   "Someone who avoids the synagogue in town is a bad neighbor, and brings exile on himself.",
+   28
+  ],
+  [
+   "Sukkah 52b:7",
+   "Four things God regrets having made. Exile is the first.",
+   21
+  ]
+ ],
+ "counted": "This page counts גלות exactly as written. A looser search also brings in גל, “heap” or “wave”. So forms such as הגלות and בגלות are left out, and the true total is higher.",
+ "exact": true,
+ "phrExact": false,
+ "est": false,
+ "asOf": "30 December 2026",
+ "iso": "2026-12-30",
+ "total": 7173,
+ "cent": [
+  [
+   0,
+   42
+  ],
+  [
+   1,
+   18
+  ],
+  [
+   2,
+   21
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   15
+  ],
+  [
+   5,
+   42
+  ],
+  [
+   6,
+   2
+  ],
+  [
+   7,
+   7
+  ],
+  [
+   8,
+   1
+  ],
+  [
+   9,
+   2
+  ],
+  [
+   10,
+   11
+  ],
+  [
+   11,
+   268
+  ],
+  [
+   12,
+   277
+  ],
+  [
+   13,
+   267
+  ],
+  [
+   14,
+   74
+  ],
+  [
+   15,
+   352
+  ],
+  [
+   16,
+   982
+  ],
+  [
+   17,
+   323
+  ],
+  [
+   18,
+   1393
+  ],
+  [
+   19,
+   1742
+  ],
+  [
+   20,
+   990
+  ],
+  [
+   21,
+   158
+  ]
+ ],
+ "undated": 185,
+ "corpora": [
+  [
+   "Tanakh Commentary",
+   1902
+  ],
+  [
+   "Chasidut",
+   1678
+  ],
+  [
+   "Talmud Commentary",
+   622
+  ],
+  [
+   "Jewish Thought",
+   577
+  ],
+  [
+   "Kabbalah",
+   543
+  ],
+  [
+   "Midrash",
+   420
+  ],
+  [
+   "Halakhah",
+   386
+  ],
+  [
+   "Reference",
+   245
+  ],
+  [
+   "Mishnah Commentary",
+   201
+  ],
+  [
+   "Musar",
+   200
+  ],
+  [
+   "Liturgy",
+   139
+  ],
+  [
+   "Responsa",
+   132
+  ],
+  [
+   "Talmud",
+   53
+  ],
+  [
+   "Targum",
+   31
+  ],
+  [
+   "Second Temple",
+   20
+  ],
+  [
+   "Tanakh",
+   16
+  ],
+  [
+   "Tosefta",
+   5
+  ],
+  [
+   "Mishnah",
+   3
+  ]
+ ]
+}

@@ -1,0 +1,282 @@
+{
+ "slug": "tzedakah",
+ "q": "צדקה",
+ "he": "צדקה",
+ "en": "Tzedakah",
+ "also": "Also spelled Tzedaka, Tzedakka or Zedakah",
+ "gloss": "Charity, understood as doing what is right",
+ "title": "Tzedakah (צדקה) in Jewish texts: meaning and history",
+ "description": "What Tzedakah means, when the word appears across Jewish texts, which books use it most, its common phrases, and the passages teachers use today.",
+ "intro": [
+  "Tzedakah comes from the root צדק, “justice”. In English, charity suggests a gift. Tzedakah suggests a duty: giving to people in need because it is right.",
+  "In the Bible the word is broader. It usually means righteousness: acting justly toward other people and before God. The rabbis used it more and more for giving to the poor, and that is what most people mean by it today."
+ ],
+ "found": [
+  [
+   "In the Bible it means righteousness",
+   "The word is in 150 verses of Tanakh, counting every form. Abraham’s trust in God is counted as tzedakah ([[Genesis 15:6]]), and he is chosen so that his family will do “tzedakah and justice” ([[Genesis 18:19]])."
+  ],
+  [
+   "It runs through the prayers",
+   "Prayers and other liturgy have 5% of the passages, where 1% is typical for a word this common. On the High Holidays, tzedakah is named with repentance and prayer as what softens a harsh decree."
+  ],
+  [
+   "The 19th century stands out",
+   "That century has 26% of the dated passages, against a usual 21%. Two very large works lead it: Likutei Halakhot, a Chasidic work, and Arukh HaShulchan, a code of Jewish law."
+  ]
+ ],
+ "centNote": "Later centuries have taller bars partly because more of their books survive. About six in ten passages are in books written since 1700.",
+ "hi": [
+  19
+ ],
+ "usual": {
+  "Liturgy": 1,
+  "Musar": 2
+ },
+ "phrases": [
+  [
+   "משפט וצדקה",
+   "Justice and righteousness, a pair the prophets often use.",
+   1240
+  ],
+  [
+   "צדקה וחסד",
+   "Charity and kindness.",
+   859
+  ],
+  [
+   "גבאי צדקה",
+   "The people who collect and hand out a community’s charity.",
+   780
+  ],
+  [
+   "שמש צדקה",
+   "The “sun of righteousness” that brings healing, from Malachi.",
+   588
+  ],
+  [
+   "מצות צדקה",
+   "The commandment of giving.",
+   563
+  ],
+  [
+   "צדקה לעניים",
+   "Charity to the poor.",
+   563
+  ],
+  [
+   "צדקה תרומם גוי",
+   "“Righteousness lifts up a nation”, from Proverbs.",
+   170
+  ]
+ ],
+ "taught": [
+  [
+   "Genesis 18:19",
+   "Abraham is chosen to teach his children to do tzedakah and justice.",
+   351
+  ],
+  [
+   "Mishneh Torah, Repentance 3:4",
+   "Why people give more tzedakah between Rosh Hashanah and Yom Kippur.",
+   197
+  ],
+  [
+   "Genesis 15:6",
+   "Abraham trusts God, and it is counted as tzedakah.",
+   167
+  ],
+  [
+   "Mishneh Torah, Gifts to the Poor 10:7",
+   "Maimonides’ eight levels of giving. The highest is helping someone support themselves.",
+   133
+  ],
+  [
+   "Mishneh Torah, Repentance 2:4",
+   "Giving tzedakah is one of the ways a person shows they have changed.",
+   130
+  ],
+  [
+   "Unetaneh Tokef 4",
+   "The High Holiday prayer: repentance, prayer and tzedakah soften the harsh decree.",
+   127
+  ],
+  [
+   "Yoma 86b:3",
+   "How great repentance is: it changes the way past sins are counted.",
+   92
+  ]
+ ],
+ "counted": "A few matches are look-alikes, mostly the name צדקיה (Zedekiah), and the list of most taught passages leaves out one of them, Genesis 38:26.",
+ "exact": false,
+ "phrExact": false,
+ "est": false,
+ "asOf": "30 December 2026",
+ "iso": "2026-12-30",
+ "total": 25419,
+ "cent": [
+  [
+   0,
+   213
+  ],
+  [
+   1,
+   47
+  ],
+  [
+   2,
+   114
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   4,
+   106
+  ],
+  [
+   5,
+   252
+  ],
+  [
+   6,
+   17
+  ],
+  [
+   7,
+   38
+  ],
+  [
+   8,
+   52
+  ],
+  [
+   9,
+   15
+  ],
+  [
+   10,
+   97
+  ],
+  [
+   11,
+   950
+  ],
+  [
+   12,
+   802
+  ],
+  [
+   13,
+   1265
+  ],
+  [
+   14,
+   563
+  ],
+  [
+   15,
+   804
+  ],
+  [
+   16,
+   2734
+  ],
+  [
+   17,
+   1069
+  ],
+  [
+   18,
+   4723
+  ],
+  [
+   19,
+   6223
+  ],
+  [
+   20,
+   3707
+  ],
+  [
+   21,
+   550
+  ]
+ ],
+ "undated": 1077,
+ "corpora": [
+  [
+   "Halakhah",
+   4424
+  ],
+  [
+   "Tanakh Commentary",
+   3933
+  ],
+  [
+   "Chasidut",
+   3034
+  ],
+  [
+   "Talmud Commentary",
+   2717
+  ],
+  [
+   "Responsa",
+   1992
+  ],
+  [
+   "Jewish Thought",
+   1870
+  ],
+  [
+   "Midrash",
+   1688
+  ],
+  [
+   "Mishnah Commentary",
+   1308
+  ],
+  [
+   "Liturgy",
+   1172
+  ],
+  [
+   "Musar",
+   1056
+  ],
+  [
+   "Kabbalah",
+   804
+  ],
+  [
+   "Reference",
+   747
+  ],
+  [
+   "Talmud",
+   284
+  ],
+  [
+   "Tosefta",
+   140
+  ],
+  [
+   "Second Temple",
+   99
+  ],
+  [
+   "Tanakh",
+   92
+  ],
+  [
+   "Targum",
+   51
+  ],
+  [
+   "Mishnah",
+   8
+  ]
+ ]
+}
