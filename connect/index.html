@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Mareh Makom in Claude · Mareh Makom</title>
+<meta name="description" content="Connect Claude to Mareh Makom, then ask how a word is used across Jewish texts, who quotes a verse, or whether a quotation is real. Free, with no sign-in.">
+<link rel="canonical" href="https://marehmakom.org/connect/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="theme-color" content="#26344f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mareh Makom">
+<meta property="og:url" content="https://marehmakom.org/connect/">
+<meta property="og:title" content="Use Mareh Makom in Claude">
+<meta property="og:description" content="Connect Claude to Mareh Makom, then ask how a word is used across Jewish texts, who quotes a verse, or whether a quotation is real. Free, with no sign-in.">
+<meta property="og:image" content="https://marehmakom.org/connect/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Use Mareh Makom in Claude: two sample questions about Jewish texts">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:'Frank Ruhl Libre';font-weight:400 700;font-display:swap;src:url(../fonts/frank-ruhl-libre-hebrew.woff2) format('woff2');unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:'Frank Ruhl Libre';font-weight:400 700;font-display:swap;src:url(../fonts/frank-ruhl-libre-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:'Public Sans';font-weight:400 700;font-display:swap;src:url(../fonts/public-sans-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F}
+:root{color-scheme:light dark;--bg:#f3ecdf;--card:#fbf7ef;--ink:#2b2420;--mute:#6b6056;--line:#ded3c0;--ui:#2d5c9e;--acc:#2d5c9e;--hi:#a8452c;--he:"Frank Ruhl Libre","Times New Roman",serif}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1714;--card:#24201b;--ink:#efe7da;--mute:#ada294;--line:#3a332b;--ui:#8fb0e6;--acc:#3f6cb0;--hi:#e3866a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Public Sans",system-ui,sans-serif}
+a{color:var(--ui)}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+[lang=he]{font-family:var(--he);font-size:1.12em}
+.wrap{max-width:760px;margin:0 auto;padding-inline:20px}
+header{background:#26344f;color:#fff;padding-block:14px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.mark{width:48px;height:48px;flex:none}
+.lname{display:flex;flex-direction:column;font:700 20px/1.1 var(--he);white-space:nowrap}
+.lname [dir=rtl]{color:#e3b44c;text-align:left;font-size:23px}
+.hs{color:#fff;font-weight:600;font-size:15px;padding:11px 0;text-align:right}
+h1{font:700 40px/1.15 var(--he);margin:36px 0 12px;text-wrap:balance}
+h2{font:700 27px/1.25 var(--he);margin:44px 0 12px}
+h3{font-size:17px;line-height:1.35;margin:24px 0 4px}
+p{margin:0 0 12px}
+.lead{font-size:19px}
+.note{color:var(--mute);font-size:15px}
+.addr{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0 4px}
+code{font:600 16px/1.5 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+button{font:600 15px/1.2 "Public Sans",system-ui,sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;cursor:pointer}
+.pri{background:var(--acc);border:1px solid var(--acc);color:#fff}
+.cp{background:none;border:0;color:var(--ui);flex:none;padding-inline:10px;margin-inline-end:-10px;min-width:74px;text-align:right}
+.steps{padding-inline-start:26px;margin:0}
+.steps li{padding:0 0 18px 6px}
+.steps li::marker{font:700 21px/1 var(--he);color:var(--hi)}
+.qs{list-style:none;margin:0;padding:0}
+.qs li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:4px 0}
+footer{border-top:1px solid var(--line);margin-top:52px;padding:20px 0 40px;font-size:14px;color:var(--mute)}
+footer a{color:inherit}
+@media(max-width:640px){h1{font-size:34px}.addr button{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../"><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e3b44c" fill-rule="evenodd" d="M18.32 98.00Q18.32 86.10 19.05 77.58Q19.77 69.06 21.46 62.54Q23.15 56.03 26.04 50.08L30.70 40.43Q31.51 38.98 31.11 37.94Q30.70 36.89 29.10 36.73L21.06 35.45Q17.36 34.80 15.11 32.07Q12.85 29.34 12.85 23.23Q12.85 18.56 13.98 14.22Q15.11 9.88 16.47 6.58Q17.84 3.29 18.48 2.00L21.54 2.00L21.54 4.25Q21.54 6.82 22.66 7.95Q23.79 9.08 25.56 9.40L34.08 10.52Q37.62 11.01 39.39 13.10Q41.16 15.19 41.80 18.16Q42.44 21.14 42.44 24.35Q42.44 26.60 42.20 28.61Q41.96 30.62 41.64 32.07L41.80 32.39Q45.02 30.78 47.99 27.57Q50.96 24.35 53.22 19.53Q55.47 14.70 56.59 8.43L58.04 8.43Q59.49 8.43 62.38 9.48Q65.28 10.52 68.41 12.37Q71.55 14.22 73.96 16.47Q78.94 20.81 81.76 27.17Q84.57 33.52 85.86 40.67Q87.15 47.83 87.15 54.58Q87.15 61.02 86.34 69.06Q85.54 77.10 84.41 84.81Q83.29 92.53 82.48 98.00ZM38.65 91.25Q38.65 84.82 39.04 80.22Q39.43 75.62 40.34 72.10Q41.25 68.58 42.81 65.37L45.33 60.16Q45.77 59.38 45.55 58.81Q45.33 58.25 44.46 58.16L40.12 57.47Q38.12 57.12 36.91 55.64Q35.69 54.17 35.69 50.87Q35.69 48.35 36.30 46.01Q36.91 43.66 37.65 41.88Q38.39 40.10 38.73 39.41L40.38 39.41L40.38 40.62Q40.38 42.01 40.99 42.62Q41.60 43.23 42.55 43.40L47.16 44.01Q49.07 44.27 50.02 45.40Q50.98 46.53 51.32 48.13Q51.67 49.74 51.67 51.48Q51.67 52.69 51.54 53.78Q51.41 54.86 51.24 55.64L51.32 55.82Q53.06 54.95 54.67 53.21Q56.27 51.48 57.49 48.87Q58.70 46.27 59.31 42.88L60.09 42.88Q60.88 42.88 62.44 43.44Q64.00 44.01 65.69 45.01Q67.39 46.01 68.69 47.22Q71.38 49.57 72.90 53.00Q74.42 56.43 75.12 60.29Q75.81 64.15 75.81 67.80Q75.81 71.27 75.38 75.62Q74.94 79.96 74.33 84.13Q73.73 88.29 73.29 91.25L49.59 91.25L52.10 77.27L71.82 77.27Q71.99 75.70 72.12 74.23Q72.25 72.75 72.25 71.62Q72.25 67.63 71.03 64.50Q69.82 61.38 67.26 59.55Q64.70 57.73 60.61 57.73Q57.23 57.73 54.84 58.81Q52.45 59.90 51.02 61.25Q49.59 62.59 48.81 63.55Q46.37 66.41 44.94 70.45Q43.51 74.49 42.94 79.65Q42.38 84.82 42.38 91.25Z"/></svg><span class="lname"><span>Mareh Makom</span><span lang="he" dir="rtl">מראה מקום</span></span></a><a class="hs" href="../">Search any word</a></div></header>
+<main class="wrap">
+<h1>Use Mareh Makom in Claude</h1>
+<p class="lead">Connect the two once, and Claude can look things up on Mareh Makom while it answers you: how a word is used across Jewish texts, who quotes a verse, or whether a quotation is really there.</p>
+<p>It’s free and needs no sign-in. This is a test version, and we’d like to hear how it works for you.</p>
+
+<h2 id="address">The address</h2>
+<div class="addr"><code>https://mareh-makom-mcp.andrew-6a6.workers.dev/mcp</code><button type="button" class="pri" data-copy="https://mareh-makom-mcp.andrew-6a6.workers.dev/mcp">Copy address</button></div>
+<p class="note">This address is for Claude. Opening it in a browser shows nothing useful.</p>
+
+<h2 id="steps">Connect it in three steps</h2>
+<ol class="steps">
+<li><b>Open Claude’s connectors.</b> On a computer, sign in to Claude and go to <a href="https://claude.ai/customize/connectors" target="_blank" rel="noopener">Customize, then Connectors</a>. Choose to add a custom connector. You may need to click “Add” or “+” first.</li>
+<li><b>Paste the address above and add it.</b> If Claude asks for a name, use “Mareh Makom”. If it asks how to sign in, choose no sign-in.</li>
+<li><b>Start a new chat and ask a question.</b> The first few times, Claude may ask whether it can use Mareh Makom.</li>
+</ol>
+<p>Once it’s connected, it should also work in Claude’s phone app.</p>
+<p><b>If your account comes from a university or employer,</b> you may not be able to add it yourself. Someone who manages Claude there adds it first, and then you click “Connect” on the same page.</p>
+<p><b>If Claude answers without using it,</b> begin your question with “Use Mareh Makom”. You can also click the “+” by the message box, choose “Connectors”, and check that it’s turned on.</p>
+<p class="note">Claude’s free plan allows one custom connector. Claude’s help pages have <a href="https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp" target="_blank" rel="noopener">more about adding connectors</a>. Other assistants that accept an “MCP server” address may work too, but we haven’t tested them.</p>
+
+<h2 id="ask">Questions to try</h2>
+<p>Ask in your own words. Hebrew and Aramaic words work best in Hebrew letters.</p>
+<h3>A word over the centuries</h3><ul class="qs"><li><span>How has the word <bdi lang="he">שכינה</bdi> been used over the centuries?</span><button type="button" class="cp" data-copy="How has the word שכינה been used over the centuries?" aria-label="Copy this question">Copy</button></li><li><span>List the 13th-century passages with <bdi lang="he">שכינה</bdi>.</span><button type="button" class="cp" data-copy="List the 13th-century passages with שכינה." aria-label="Copy this question">Copy</button></li><li><span>Compare <bdi lang="he">חסד</bdi> and <bdi lang="he">רחמים</bdi> over time and by type of text.</span><button type="button" class="cp" data-copy="Compare חסד and רחמים over time and by type of text." aria-label="Copy this question">Copy</button></li></ul><h3>Tanakh and its translations</h3><ul class="qs"><li><span>Find every form of <bdi lang="he">חסד</bdi> in Psalms.</span><button type="button" class="cp" data-copy="Find every form of חסד in Psalms." aria-label="Copy this question">Copy</button></li><li><span>How do English translations of Tanakh render <bdi lang="he">חסד</bdi>?</span><button type="button" class="cp" data-copy="How do English translations of Tanakh render חסד?" aria-label="Copy this question">Copy</button></li></ul><h3>Manuscripts</h3><ul class="qs"><li><span>Where does <bdi lang="he">יחד</bdi> appear in the Dead Sea Scrolls?</span><button type="button" class="cp" data-copy="Where does יחד appear in the Dead Sea Scrolls?" aria-label="Copy this question">Copy</button></li><li><span>Which Cairo Geniza documents mention pepper?</span><button type="button" class="cp" data-copy="Which Cairo Geniza documents mention pepper?" aria-label="Copy this question">Copy</button></li></ul><h3>Quotations</h3><ul class="qs"><li><span>Which later works quote Leviticus 19:18?</span><button type="button" class="cp" data-copy="Which later works quote Leviticus 19:18?" aria-label="Copy this question">Copy</button></li><li><span>Where does <bdi lang="he">צדק צדק תרדף</bdi> reappear in later texts?</span><button type="button" class="cp" data-copy="Where does צדק צדק תרדף reappear in later texts?" aria-label="Copy this question">Copy</button></li><li><span>Check this quotation: “What is hateful to you, do not do to another,” Shabbat 31a.</span><button type="button" class="cp" data-copy="Check this quotation: “What is hateful to you, do not do to another,” Shabbat 31a." aria-label="Copy this question">Copy</button></li></ul>
+
+<h2 id="trust">Before you rely on an answer</h2>
+<p><b>Open the passages.</b> Claude can misread a source or claim more than it shows. Its answers should come with links, so check the text yourself before you cite it.</p>
+<p><b>Counts include some look-alikes.</b> Searches in Hebrew ignore vowels and prefixes, so a few passages may have a different word.</p>
+<p><b>Many dates are uncertain.</b> They are the ones Sefaria gives each book, often a range of years, and scholars dispute some of them.</p>
+<p><b>“Not found” doesn’t mean invented.</b> A quotation may be a paraphrase, or come from a translation that Sefaria doesn’t have.</p>
+<p><b>It finds passages and shows short excerpts.</b> To read a full text, follow the link to Sefaria.</p>
+<p>If Claude says that Sefaria is busy, wait a minute and ask again.</p>
+
+<h2 id="privacy">What is sent where</h2>
+<p>Claude sends Mareh Makom only what it needs to look up, such as a word, a quotation or a reference. That goes to our server, which runs on Cloudflare, and most lookups go on to Sefaria. We don’t save your questions, and we can’t see your chat or who you are. Claude keeps your chats under its own privacy settings.</p>
+
+<h2 id="feedback">Tell us how it went</h2>
+<p>What did you ask, and was the answer right? <a href="../#feedback">Give feedback on Mareh Makom</a>.</p>
+</main>
+<footer><div class="wrap"><a href="../">Search Mareh Makom</a> · <a href="../#about">About</a> · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom">Powered by Sefaria</a>. An independent project, not run by Sefaria or by Anthropic, which makes Claude.<br>Dead Sea Scrolls: Martin Abegg and the <a href="https://github.com/ETCBC/dss">ETCBC</a>. Cairo Geniza: <a href="https://geniza.princeton.edu/en/">Princeton Geniza Project</a> and <a href="https://doi.org/10.5281/zenodo.17734473">MiDRASH</a>. Tanakh word data: Open Scriptures Hebrew Bible and MACULA Hebrew.<br>© 2026 Seven Species LLC</div></footer>
+<div role="status" id="said" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<script>
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const was=b.dataset.was||(b.dataset.was=b.textContent);let ok=true;
+ try{await navigator.clipboard.writeText(b.dataset.copy)}catch(x){const t=document.createElement('textarea');t.value=b.dataset.copy;t.style.cssText='position:fixed;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(y){ok=false}t.remove();b.focus()}
+ b.textContent=ok?'Copied':'Not copied';document.getElementById('said').textContent=ok?'Copied':'It could not be copied. Select the text instead.';clearTimeout(b.t);b.t=setTimeout(()=>{b.textContent=was},1800)});
+</script>
+<script>if(location.hostname==='marehmakom.org'){let off=false;try{off=localStorage.getItem('umami.disabled')==='1'}catch(e){}if(!off){const s=document.createElement('script');s.defer=true;s.src='https://cloud.umami.is/script.js';s.dataset.websiteId='e3309b73-1b75-4065-a1d1-46c5024966a0';s.dataset.domains='marehmakom.org';s.dataset.excludeHash='true';s.dataset.excludeSearch='true';s.dataset.doNotTrack='true';document.head.append(s)}}</script>
+</body>
+</html>

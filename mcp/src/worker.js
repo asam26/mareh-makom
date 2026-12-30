@@ -195,7 +195,9 @@ async function checkQuotation({ quotation, ref }) {
   if (got.big) throw new Told('That reference is too long to check. Give the verse, paragraph or page.');
   const place = !cited ? {} : d ? { cited_place: d.ref, place_exists: true, link: sefaria(d.ref) } : got.busy ? { cited_place: cited, place_exists: 'not checked, Sefaria did not answer' } : { cited_place: cited, place_exists: false, why: /ends at|out of bounds|no text|doesn.t exist/i.test(got.gone) ? got.gone : 'Sefaria has no work by this name, or could not read the reference. It may be spelled another way, or be a book Sefaria doesn’t have.' };
   const cutTo = (t, n) => t.length > n ? t.slice(0, n).replace(/\s\S*$/, '') + '…' : t;
-  const say = x => { const gone = ckGone(q, x), left = ckLeft(x), no = left.find(w => CK_NOT.test(w.n) && !q.P.some((p, i) => CK_NOT.test(p.n) && !(x.j.got.get(i) >= .9))), own = gone.find(t => CK_NOT.test(flat(t)));
+  const say = x => { const gone = ckGone(q, x), left = ckLeft(x), no = left.find(w => CK_NOT.test(w.n) && !q.P.some((p, i) => CK_NOT.test(p.n) && !(x.j.got.get(i) >= .9))), P0 = x.j.parts[0],
+      /* “It is not your duty to finish” also says no: a “not” within a few words of the match counts, wherever it stands */
+      near = P0.W.slice(Math.max(0, P0.pairs[0][1] - 6), P0.pairs.at(-1)[1] + 7).some(w => CK_NOT.test(w.n)), own = !near && gone.find(t => CK_NOT.test(flat(t)));
     const p = x.j.parts[0], i = p.W[p.pairs[0][1]].i, z = p.W[p.pairs.at(-1)[1]], j = z.i + z.t.length, long = x.t.length > 500;
     return { share_of_wording: Math.round(x.j.cov * 100) + '%', edition: x.v.versionTitle, passage: (long ? around({ highlight: { a: [x.t.slice(0, i) + '<b>' + x.t.slice(i, j) + '</b>' + x.t.slice(j)] } }, 60).excerpt : x.t),
       ...(x.j.exact ? {} : { ...(gone.length ? { in_quotation_not_passage: gone.slice(0, 12) } : {}), ...(left.length ? { in_passage_not_quotation: left.map(w => w.t).slice(0, 12) } : {}), ...(no || own ? { warning: `The ${no ? 'passage' : 'quotation'} has “${no ? no.t : own}” where the ${no ? 'quotation' : 'passage'} does not, which can reverse the meaning.` } : {}) }) } };

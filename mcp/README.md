@@ -1,6 +1,6 @@
 # Mareh Makom for AI assistants (test)
 
-A small MCP server that lets an assistant such as Claude ask Mareh Makom a few things. It leaves finding and quoting texts to Sefaria's own MCP.
+A small MCP server that lets an assistant such as Claude ask Mareh Makom a few things. It leaves finding and quoting texts to Sefaria's own MCP. How to connect it, with questions to try: `connect/` ([marehmakom.org/connect](https://marehmakom.org/connect/)). That page isn't linked from the home page or listed in `sitemap.xml` while the server is a test; do both when it's ready to share.
 
 - `word_over_time`: a word's passages by century and era, corrected for how much writing survives, with top corpora, top books and the earliest passages.
 - `list_passages`: the passages behind one of those numbers, oldest first, 40 at a time, for any stretch of years, corpus or book. Sefaria is asked for the years the batch falls in, so a list of any length can be read to its end.
