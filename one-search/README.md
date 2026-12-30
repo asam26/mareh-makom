@@ -23,3 +23,22 @@ The full collection is too big for this repository; see the pull request for its
 - Copies are marked, never removed. A copy is folded under the passage it repeats when both match.
 - "With prefixes" finds a word with the usual letters in front (ה, ו, ב, ל and so on). It does not yet find plurals or other forms.
 - Hebrew only for now.
+
+## The index with each source in its own files
+
+`openAll` in `engine.js` searches several folders at once and merges the results. Each source is built on its own and can be removed by deleting its folder and its row in `sources.json`.
+
+    # SOURCES also needs index.json (https://www.sefaria.org/api/index), schemas/ (from the sefaria-export bucket)
+    # and Transcriptions.txt (https://zenodo.org/records/17734473, unzipped)
+    python3 build/build.py SOURCES OUT/sefaria sefaria     # first: the scrolls point to its passage numbers
+    python3 build/build.py SOURCES OUT/scrolls scrolls     # from data/scrolls
+    python3 build/build.py SOURCES OUT/geniza geniza       # from data/geniza/p
+    python3 build/build.py SOURCES OUT/midrash midrash     # Geniza pages read by computer
+    cp build/sources.json OUT/
+
+Built Dec 30, 2026: 341.5 million words, 18,048 files, 1.8 GB, largest file 2.8 MB. Not hosted yet.
+
+- A Bible scroll is cut at each verse and joins that verse's result. Other scrolls are cut at each column or fragment, so a phrase is found across lines.
+- A phrase is never found across a hole in a scroll or a torn page. Scroll words filled in by editors are left out unless `filled` is set.
+- Sefaria passages carry the number of later works that link to them (`data/links/works.txt`).
+- Editions that Sefaria marks as translations, such as the Bible in modern Hebrew, are left out when the original is there.
