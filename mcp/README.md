@@ -4,11 +4,15 @@ A small MCP server that lets an assistant such as Claude ask Mareh Makom a few t
 
 - `word_over_time`: a word's passages by century and era, corrected for how much writing survives, with top corpora, top books and the earliest passages.
 - `list_passages`: the passages behind one of those numbers, oldest first, 40 at a time, for any stretch of years, corpus or book. Sefaria is asked for the years the batch falls in, so a list of any length can be read to its end.
+- `compare_two_words`: two words side by side, by century and by type of text.
+- `who_quotes`: later works that quote or link to a passage, earliest first, and the earlier ones it draws on, from Sefaria's links.
 - `every_form_in_tanakh`: every verse with a word in any of its forms, from the site's Bible word data.
 - `search_dead_sea_scrolls`: scroll lines with a word, marking what survives and what editors filled in.
 - `search_cairo_geniza`: documents transcribed or described by scholars, plus a few examples from manuscripts read by a computer.
 - `how_translators_render`: the English words each translation of the Bible and the Mishnah uses for a Hebrew word, and the verses where they differ most.
 - `trace_passage`: the closest places a quotation reappears, oldest first. A quick look at about 10 places; the link runs the full trace on the site.
+
+Dates are Sefaria's: a book is placed at the first year it could be from, and answers show the whole stretch of years, how far each century's count could move, and a warning where scholars date a book quite differently.
 
 Every answer links to marehmakom.org. Nothing is stored and there are no accounts.
 
