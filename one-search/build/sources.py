@@ -105,10 +105,15 @@ def hand(t):
     return re.sub(r'(?:… )+…','…',' '.join(t.split()))
 def year(d):
     m=re.match(r'~?(\d{3,4})',d or '');return int(m[1]) if m else 0
+def typed(r):
+    return len(HEB.findall(r[5] or ''))>=8
+def geniza_ids():
+    """each passage's place in data/geniza/p, the site's own list of these documents"""
+    per=load('geniza/p/meta.json')['per'];return [int(b['file'][:-5])*per+i for b in geniza_books() for i,r in enumerate(load('geniza/p/d/'+b['file'])) if typed(r)]
 def read_geniza(b):
     out=[]
     for r in load('geniza/p/d/'+b['file']):
-        if len(HEB.findall(r[5] or ''))>=8:
+        if typed(r):
             out.append((r[2],hand(r[5]),'',year(r[3]),[r[0],r[1],r[3],(r[4] or '')[:240]]))
     return out
 

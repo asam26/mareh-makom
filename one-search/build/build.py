@@ -9,6 +9,9 @@ SOURCES holds what fetch.py downloaded. OUT gets:
   i/N.bin    word positions, grouped by each word's last three letters, gzipped
   w/N.bin    the same for one very common word
   t/N.bin    passages as [place, text], gzipped
+  c/N.bin    Sefaria: [code, reference] of each Bible, Mishnah and Talmud passage, 4,096 to a file (0 for other books). Dicta: {passage: code of the
+             Sefaria passage it repeats}, 8,192 to a file. The code is Sefaria's own, so another page can match these to Sefaria's search results
+             Princeton Geniza: c/0.bin is each document's place in the site's own list, data/geniza/p
   d/N.bin    for each 65,536 passages: length, and which passage it is a copy of
 A source on its own can carry more numbers for each passage in d/N.bin (meta.json "cols"): conn, how many later works
 link to it; x, the Sefaria passage it is a copy of; y, its year.
@@ -270,12 +273,20 @@ def copies(a):
     return out
 
 TO=''
+def save(p,x):
+    os.makedirs(os.path.dirname(f'{OUT}/{p}'),exist_ok=True);open(f'{OUT}/{p}','wb').write(gzip.compress(json.dumps(x,ensure_ascii=False,separators=(',',':')).encode(),7))
+def dicta_books():
+    """the Sefaria books that some Dicta volume repeats"""
+    global _db
+    if '_db' not in globals():_db={g for a,q,i,g,t in near('dicta-copies.json') if a>=.5}
+    return _db
 def columns(B,J,n,cp):
     """the extra numbers for each passage, 32 bits each"""
     global TO
     if not COLS:return []
     X=[x for i in range(len(J)) for x in json.load(open(f'{TMP}/x{i}'))];c=np.zeros(n,np.uint32)
     if COLS==['y']:c[:]=np.array(X,np.int64).astype(np.uint32)   # years before 1 CE wrap round; engine.js reads them back
+    if SIZE=='geniza':I=sources.geniza_ids();assert len(I)==n;save('c/0.bin',I)
     elif SIZE=='sefaria':
         import sefaria_codes
         W=sources.works();code=sefaria_codes.reader(SRC);used=0
@@ -284,12 +295,26 @@ def columns(B,J,n,cp):
             for i in range(b['first'],e['first']):
                 v=W.get(code(b['t']+X[i]),0);c[i]=v;used+=v>0
         print(used,'of',len(W),'counted passages found')
+        core=[None]*n;codes={}
+        for b,e in zip(B,B[1:]+[dict(first=n)]):
+            top=b['k'] in('Tanakh','Mishnah','Talmud') and ' on ' not in b['t']
+            for i in range(b['first'],e['first']):
+                if top:core[i]=[code(b['t']+X[i]) or '',b['t']+X[i]]
+        for k in range(0,n,4096):
+            if any(core[k:k+4096]):save(f'c/{k//4096}.bin',[x or 0 for x in core[k:k+4096]])
+        # for Dicta's copies; stays out of the site
+        json.dump({i:code(b['t']+X[i]) for b,e in zip(B,B[1:]+[dict(first=n)]) if not b['alt'] and b['fam'] in dicta_books() for i in range(b['first'],e['first'])},open(OUT+'/../codes.json','w'))
         # the numbers other sources point to; these stay out of the site
         json.dump({b['t']+X[i]:i for b,e in zip(B,B[1:]+[dict(first=n)]) if not b['alt'] for i in range(b['first'],e['first'])},open(OUT+'/../places.json','w'))
         json.dump({b['t']:b['first'] for b in B if not b['alt']},open(OUT+'/books.json','w'),ensure_ascii=False,separators=(',',':'))
         json.dump({b['t']:{X[i][1:]:i for i in range(b['first'],e['first'])} for b,e in zip(B,B[1:]) if not b['alt'] and b['cats'][0]=='Tanakh' and len(b['cats'])==2},open(OUT+'/../tanakh.json','w'))
     elif SIZE=='dicta':
-        for i,v in cp.items():c[i]=v+1
+        C=json.load(open(OUT+'/../codes.json'));D={}
+        for i,v in cp.items():
+            c[i]=v+1
+            if C.get(str(v)):D.setdefault(i>>13,{})[i&8191]=C[str(v)]
+        for k in range((n>>13)+1):save(f'c/{k}.bin',D.get(k,{}))
+        print(sum(map(len,D.values())),'of',len(cp),'repeated passages have a Sefaria code')
         TO='sefaria'
     elif ENGLISH:   # translations of Sefaria passages; build Sefaria first
         T=json.load(open(OUT+'/../places.json'))
