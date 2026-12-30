@@ -96,7 +96,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 #hmTip{overflow:hidden;text-overflow:ellipsis}#hmTip b{font-weight:600;color:rgba(255,255,255,.92)}
 #homeMap .dot h2{display:none}#homeMap .dot #hmTip{grid-column:1/3}
 #hmGo{position:relative;grid-column:3;justify-self:end;border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:3px;cursor:pointer}
-#hmAll{position:relative;display:block;width:max-content;margin:8px auto 0;font:600 14px/1.4 "Public Sans",system-ui,sans-serif;color:#f2d58e;text-underline-offset:3px;text-decoration-color:rgba(242,213,142,.5)}#hmAll:hover{text-decoration-color:currentColor}#hmAll::after{content:"";position:absolute;inset:-4px -10px -10px}
+#hmAll{position:relative;grid-column:1/-1;justify-self:end;font:600 14px/1.4 "Public Sans",system-ui,sans-serif;color:#f2d58e;text-underline-offset:3px;text-decoration-color:rgba(242,213,142,.5)}#hmAll:hover{text-decoration-color:currentColor}#hmAll::after{content:"";position:absolute;inset:-6px -10px -10px}
 #hmGo:hover,#hmGo:focus-visible{color:#f2d58e;text-decoration-color:currentColor}
 #hmGo::after{content:"";position:absolute;inset:-11px -8px}
 @media(max-width:659px){#homeMap .hmf{font-size:12px;grid-template-columns:minmax(0,1fr) auto}#homeMap .dot #hmTip{grid-column:1}#hmGo{grid-column:2}#homeMap .hmf:not(.dot) #hmTip{display:none}}
@@ -112,7 +112,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 header{background:var(--band);color:#fff;padding-block:18px 36px}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:38px}
 .topmid #projBtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:42px;padding:8px 16px}
-.topmid{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.topmid{display:grid;grid-template-columns:auto auto;gap:10px 8px;align-items:center}
 .topmid #supBtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.45);min-height:42px;padding:8px 16px;text-decoration:none}
 .topmid #supBtn:hover,.topmid #supBtn:focus-visible{border-color:#e9b44c}
 .logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:700;line-height:1.1}
@@ -351,12 +351,11 @@ body.tracing main>.results{display:none}
  <div class="wrap">
   <div class="top">
    <a class="logo" href="#about" data-about=""><svg class="mark" viewBox="0 0 100 100" aria-hidden="true"><path fill="#e3b44c" fill-rule="evenodd" d="M18.32 98.00Q18.32 86.10 19.05 77.58Q19.77 69.06 21.46 62.54Q23.15 56.03 26.04 50.08L30.70 40.43Q31.51 38.98 31.11 37.94Q30.70 36.89 29.10 36.73L21.06 35.45Q17.36 34.80 15.11 32.07Q12.85 29.34 12.85 23.23Q12.85 18.56 13.98 14.22Q15.11 9.88 16.47 6.58Q17.84 3.29 18.48 2.00L21.54 2.00L21.54 4.25Q21.54 6.82 22.66 7.95Q23.79 9.08 25.56 9.40L34.08 10.52Q37.62 11.01 39.39 13.10Q41.16 15.19 41.80 18.16Q42.44 21.14 42.44 24.35Q42.44 26.60 42.20 28.61Q41.96 30.62 41.64 32.07L41.80 32.39Q45.02 30.78 47.99 27.57Q50.96 24.35 53.22 19.53Q55.47 14.70 56.59 8.43L58.04 8.43Q59.49 8.43 62.38 9.48Q65.28 10.52 68.41 12.37Q71.55 14.22 73.96 16.47Q78.94 20.81 81.76 27.17Q84.57 33.52 85.86 40.67Q87.15 47.83 87.15 54.58Q87.15 61.02 86.34 69.06Q85.54 77.10 84.41 84.81Q83.29 92.53 82.48 98.00ZM38.65 91.25Q38.65 84.82 39.04 80.22Q39.43 75.62 40.34 72.10Q41.25 68.58 42.81 65.37L45.33 60.16Q45.77 59.38 45.55 58.81Q45.33 58.25 44.46 58.16L40.12 57.47Q38.12 57.12 36.91 55.64Q35.69 54.17 35.69 50.87Q35.69 48.35 36.30 46.01Q36.91 43.66 37.65 41.88Q38.39 40.10 38.73 39.41L40.38 39.41L40.38 40.62Q40.38 42.01 40.99 42.62Q41.60 43.23 42.55 43.40L47.16 44.01Q49.07 44.27 50.02 45.40Q50.98 46.53 51.32 48.13Q51.67 49.74 51.67 51.48Q51.67 52.69 51.54 53.78Q51.41 54.86 51.24 55.64L51.32 55.82Q53.06 54.95 54.67 53.21Q56.27 51.48 57.49 48.87Q58.70 46.27 59.31 42.88L60.09 42.88Q60.88 42.88 62.44 43.44Q64.00 44.01 65.69 45.01Q67.39 46.01 68.69 47.22Q71.38 49.57 72.90 53.00Q74.42 56.43 75.12 60.29Q75.81 64.15 75.81 67.80Q75.81 71.27 75.38 75.62Q74.94 79.96 74.33 84.13Q73.73 88.29 73.29 91.25L49.59 91.25L52.10 77.27L71.82 77.27Q71.99 75.70 72.12 74.23Q72.25 72.75 72.25 71.62Q72.25 67.63 71.03 64.50Q69.82 61.38 67.26 59.55Q64.70 57.73 60.61 57.73Q57.23 57.73 54.84 58.81Q52.45 59.90 51.02 61.25Q49.59 62.59 48.81 63.55Q46.37 66.41 44.94 70.45Q43.51 74.49 42.94 79.65Q42.38 84.82 42.38 91.25Z"/></svg><span class="vh">About </span><span class="lname"><span>Mareh Makom<span class="beta">Beta</span></span><span dir="rtl">מראה מקום</span></span></a>
-   <div class="topmid"><button class="btn" id="projBtn" type="button">My searches</button><a class="btn" id="supBtn" href="#about" data-about="">About &amp; support</a></div>
+   <div class="topmid"><button class="btn" id="projBtn" type="button">My searches</button><a class="btn" id="supBtn" href="#about" data-about="">About &amp; support</a><a id="hmAll" href="map/">See the whole library in 3D</a></div>
   </div>
   <section id="homeMap" aria-labelledby="hmH">
    <div id="hmBox"></div>
    <div class="hmf"><h2 id="hmH"><bdi lang="he" dir="rtl">מראה מקום</bdi> passages citing one another</h2><span id="hmTip"></span><button type="button" id="hmGo" aria-label="See all charts for מראה מקום">See all charts</button></div>
-   <a id="hmAll" href="map/">See the whole library in 3D</a>
   </section>
     <h1>Explore a word or phrase<br>across Jewish textual history</h1>
   <p class="lede">Count, chart and map every result. <br>Narrow them by corpus, book or century. <br>Tag, annotate and export what you need.</p>
@@ -904,6 +903,8 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 .results.cmp>:not(.sech):not(#cmBox),.results.cmp #rankBox{display:none!important}
 .rtabs button#tabC[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
 @media(max-width:560px){.rtabs button{padding-inline:4px;font-size:21px}}
+#rank button{white-space:nowrap}@media(max-width:560px){#hmAll{justify-self:start}#rankBox{flex:1 1 100%}#rank{display:flex;flex:1 1 100%}#rank button{flex:1 1 auto;padding:6px 3px;font-size:12.5px}}
+.cnn{font-weight:600;color:var(--ink);white-space:nowrap}
 #cmBox{padding-top:4px}
 .cmpick{background:var(--soft);border-radius:14px;padding:14px;margin:0 0 12px}
 .cmrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px;align-items:end}
@@ -976,12 +977,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
   <div class="sech"><h2 id="rh" class="vh">Passages</h2>
    <div class="rtabs" role="tablist" aria-label="Show results as"><button type="button" role="tab" id="tabP" aria-selected="true">Passages</button><button type="button" role="tab" id="tabV" aria-selected="false" tabindex="-1">Patterns</button><button type="button" role="tab" id="tabC" aria-selected="false" tabindex="-1">Compare</button></div>
    <div class="tools" id="rankBox">
-    <label class="small" for="rank">Ranked by</label>
-    <select id="rank">
-     <option value="date">Oldest first</option>
-     <option value="dateRev">Newest first</option>
-     <option value="score">Best match</option>
-    </select>
+    <div class="seg2" id="rank" role="group" aria-label="Order of the passages"><button type="button" data-rank="conn" aria-pressed="true">Most connected</button><button type="button" data-rank="date" aria-pressed="false">Oldest first</button><button type="button" data-rank="dateRev" aria-pressed="false">Newest first</button><button type="button" data-rank="score" aria-pressed="false">Best match</button></div>
    </div>
   </div>
   <div id="cmBox" hidden>
@@ -1252,7 +1248,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
  window.ldApply=f=>{const dk=f?f==='dark':mq.matches;els.forEach((x,i)=>{x.textContent=src[i].replace(re,(m,a,b)=>(dk?b:a).trim())})};
  ldApply();try{mq.addEventListener('change',()=>ldApply())}catch(e){mq.addListener(()=>ldApply())}})();</script>
 <div id="slowNote" role="status" hidden>Sefaria is answering slowly right now. Still working on it…</div>
-<footer><div class="wrap"><a href="#about" data-about="" style="color:inherit;font-weight:600">About</a> · <a href="map/" style="color:inherit;font-weight:600">Map of the library</a> · <button type="button" class="linkbtn" data-src="footer" style="font-weight:600">Data sources</button> · <a href="#support" data-about="support" style="color:inherit;font-weight:600">Support this project</a> · Powered by Sefaria · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria. Texts and search come from the public <a href="https://developers.sefaria.org" style="color:inherit">Sefaria API</a>. Each passage keeps the license of its version; check the version on <a href="https://www.sefaria.org" style="color:inherit">sefaria.org</a> before quoting.<br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
+<footer><div class="wrap"><a href="#about" data-about="" style="color:inherit;font-weight:600">About</a> · <a href="map/" style="color:inherit;font-weight:600">Map of the library</a> · <button type="button" class="linkbtn" data-src="footer" style="font-weight:600">Data sources</button> · <a href="#support" data-about="support" style="color:inherit;font-weight:600">Support this project</a> · <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" style="color:inherit">Listed in the Powered by Sefaria gallery</a><br>Visits are counted anonymously with <a href="https://umami.is" style="color:inherit">Umami</a>: no cookies and nothing that identifies you, only which features are used and what is searched. <button type="button" id="trOpt" class="linkbtn" aria-pressed="false">Don’t count my visits</button> · <button type="button" id="connBtn" class="linkbtn">Connection settings</button><br>© 2026 Seven Species LLC. Mareh Makom<sup class="tm">™</sup> is a project of Seven Species<sup class="tm">™</sup>.</div></footer>
 
 <dialog id="projDlg" style="max-width:min(680px,94vw);width:100%">
  <form method="dialog">
@@ -1523,7 +1519,7 @@ function onceOf(d,he){
  return{n:bad?G.length+rest:path.reduce((a,b)=>a+b.doc_count,0),est,path,years:fix((ag.comp_date&&ag.comp_date.buckets)||[],yx)}}
 async function swOnce(o){
  const a=o.aggs||[];if(!a.length||+o.start)return api('/api/search-wrapper',o);
- const[d]=await Promise.all([api('/api/search-wrapper',{...o,aggs:[...a,...(a.includes('path')?[]:['path']),'order']}),loadEd()]);d.once=onceOf(d,HEB.test(o.query));return d}
+ const p=api('/api/search-wrapper',{...o,aggs:[...a,...(a.includes('path')?[]:['path']),'order']});cnKeep(o,p);const[d]=await Promise.all([p,loadEd()]);d.once=onceOf(d,HEB.test(o.query));return d}
 async function sw(b){
  if(b.ori)return oriSw(b);if(b.fm)return fmSw(b);
  if(!b.combo){const o={...b};delete o.combo;return swOnce(o)}
@@ -1601,7 +1597,7 @@ function parse(d){
  const capped=(h.total&&h.total.relation==='gte')||total>=MAXR;
  const rows=(h.hits||[]).map(x=>{const s=x._source||{};const hl=x.highlight||{};const arr=hl.naive_lemmatizer||hl.exact||Object.values(hl)[0]||[];
   const idm=String(x._id||'').match(/^(.*?) \((.*)\[(\w+)\]\)$/);
-  return{ref:s.ref||(idm?idm[1]:x._id),he:s.heRef||'',path:s.path||(s.categories||[]).join('/'),ver:s.version||(idm?idm[2].trim():''),lang:s.lang||(idm?idm[3]:''),fam:s.languageFamilyName||'',date:s.comp_date,frag:arr.join(' … '),...(s.order?{ord:s.order}:{})}});
+  return{ref:s.ref||(idm?idm[1]:x._id),he:s.heRef||'',path:s.path||(s.categories||[]).join('/'),ver:s.version||(idm?idm[2].trim():''),lang:s.lang||(idm?idm[3]:''),fam:s.languageFamilyName||'',date:s.comp_date,frag:arr.join(' … '),...((o=>o?{ord:o}:{})(s.order||(Array.isArray(x.sort)?x.sort.find(v=>/^A\d/.test(v)):'')))}});
  const ag=d.aggregations||{};const buckets=(ag.path&&ag.path.buckets)||[];const years=(ag.comp_date&&ag.comp_date.buckets)||[];
  const sum=buckets.reduce((a,b)=>a+b.doc_count,0),hits=capped?Math.max(total,sum):total,O=d.once||null,U1=O&&(O.ori||CNT==='once');
  return{total:U1?O.n:hits,est:!!(U1&&O.est),rows,buckets:U1?O.path:buckets,years:U1?O.years:years,hits,hb:buckets,hy:years,once:O,capped,combo:d.combo};
@@ -1760,9 +1756,9 @@ async function search(page=0,fromInput=false){
  try{history.replaceState(null,'',shareHash())}catch(e){}
  busy(page===0);$('#list').classList.add('loading');$('#narrowBox').classList.add('loading');$('#count').textContent=S.filters.length?'Updating…':$('#count').textContent;
  try{
-  const look=page===0&&!S.vis&&!S.cmp&&mxLoad(),r0=rk(),d=parse(await sw(body(0,S.size)));if(look)await Promise.race([look,sleep(1500)]);
+  const look=page===0&&!S.vis&&!S.cmp&&mxLoad(),r0=rk(),con=r0==='conn',p0=sw(body(0,con?0:S.size));if(con)cnGet(0,S.size).catch(()=>{});const d=parse(await p0);if(look)await Promise.race([look,sleep(1500)]);
   if(req!==S.req)return;
-  S.rows=mxMark(d.rows,0);S.got={rk:r0,a:0,b:S.size};if(page===0||!S.buckets.length&&d.buckets.length)S.buckets=d.buckets;
+  S.rows=con?[]:mxMark(d.rows,0);S.got=con?null:{rk:r0,a:0,b:S.size};if(page===0||!S.buckets.length&&d.buckets.length)S.buckets=d.buckets;
   if(page===0)S.combo=d.combo||null;
   if(page===0){S.okKey=useKey();S.okRows=r0==='date'&&d.rows.length?d.rows.slice(0,40):null;S.years=d.years||[];S.capped=d.capped;S.total=d.total;S.est=d.est;S.hits=d.hits;S.hb=d.hb;S.hy=d.hy;S.once=d.once;S.cinfo=null}
   busy(false);$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();autoTimeline();
@@ -1802,7 +1798,7 @@ function applyHash(h){
  if(S.mode==='custom'){const m=p.get('match'),f=p.get('flow'),w=+p.get('within');if(m==='exact'||m==='lemma'){S.match=m;store.set('match',m)}if(f==='order'||f==='near'||f==='any'){S.flow=f;store.set('flow',f)}if(w>=1&&w<=30){S.slop=w;store.set('slop',w)}}
  const inn=p.get('in');S.filters=inn?inn.split('|').filter(Boolean).slice(0,40):[];store.set('filters',S.filters);
  const cc=p.get('c');S.cent=cc==='u'?'u':cc!==null&&/^-?\d{1,2}$/.test(cc)&&+cc>=-35&&+cc<=21?+cc:null;
- const so=p.get('sort');S.rank=['date','dateRev','score'].includes(so)?so:'';store.set('rank3',S.rank);
+ const so=p.get('sort');S.rank=RANKS.includes(so)?so:'';store.set('rank3',S.rank);
  FM.want=(p.get('forms')||'').split('.').filter(x=>/^\d$/.test(x)).map(Number);if(!FM.want.length)FM.want=null;
  ORI.want=(p.get('orig')||'').split('.').filter(x=>/^\d{1,2}$/.test(x)).map(Number).slice(0,20);if(!ORI.want.length)ORI.want=null;
  S.vis=p.get('view')==='visual';CSL.want=S.vis?p.get('charts'):null;S.cmp=p.get('view')==='compare';if(S.cmp)CM.b=(p.get('vs')||'').trim().slice(0,120);
@@ -1857,13 +1853,14 @@ function render(){
  if(S.q&&S.filters.length){const sm=document.createElement('small');sm.textContent='in '+S.filters.map(f=>f.split('/').pop()).join(', ');cnt.append(sm)}
  drawCmpTot();drawHow();
  $('#countNote').textContent=S.q&&S.total&&oriInc()?`Passages with “${ORI.w}” in the English, or ${oriNames().join(', ')} in the original.`:S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Versions of the same passage are listed together.'):'';
+ if(S.q&&S.total&&!S.vis&&!S.cmp&&!mxTagV()&&rk()==='conn'&&!(mx&&(MX.src==='gen'||MX.src==='dss'))){const n=$('#countNote');n.textContent=[n.textContent,'Most connected first: ordered by how many different later works link to each passage in Sefaria’s library.'].filter(Boolean).join(' ')}
  renderDist();drawSB();drawOri();drawFm();drawJe();
  const has=!!(S.q&&(S.total||S.collected||mx));
  $('#collectBox').hidden=!has||!S.total||mx&&(MX.src==='gen'||MX.src==='dss');$('#vbar2').hidden=!has;{const f=S.filters.length||S.cent!==null,nb=$('#narrowBox');nb.classList.toggle('bare',!!S.vis);nb.hidden=!(S.q&&(f||has&&!S.vis))}renderNarrow();
- $('#rankBox').hidden=!!S.collected;
+ $('#rankBox').hidden=false;rkSync();
  const col=S.collected;
  const ci=S.cinfo;
- $('#collectMsg').textContent=col?`${col.length.toLocaleString()} unique passages${ci&&ci.hits>col.length?`, from ${ci.hits.toLocaleString()} results${ci.hits<ci.expected?` (of ${ci.expected.toLocaleString()})`:''} across all editions`:''}, listed in library order. Use Export to download or copy the full list.`:S.total>MAXR?`Showing one page. Collecting all ${S.total.toLocaleString()} results takes about ${estMin(S.hits)} min and splits the search by corpus.`:`Showing one page. Collect every result for a complete list of passages you can export.`;
+ $('#collectMsg').textContent=col?`${col.length.toLocaleString()} unique passages${ci&&ci.hits>col.length?`, from ${ci.hits.toLocaleString()} results${ci.hits<ci.expected?` (of ${ci.expected.toLocaleString()})`:''} across all editions`:''}. Use Export to download or copy the full list.`:S.total>MAXR?`Showing one page. Collecting all ${S.total.toLocaleString()} results takes about ${estMin(S.hits)} min and splits the search by corpus.`:`Showing one page. Collect every result for a complete list of passages you can export.`;
  $('#collectBtn').textContent=S.busy?'Stop':'Collect every result';
  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.view));
  $('#tf').value=S.tf;
@@ -1871,18 +1868,20 @@ function render(){
  const pr=curProj();const tagView=['any','rel','tan','irr'].includes(S.tf);
  const cv=!col&&!tagView&&S.cent!==null&&S.centRows;
  const own=mx&&(MX.src==='gen'||MX.src==='dss');
- if(tagView||col||cv||own){let f=visible(tagView?(pr?Object.values(pr.rows):[]):own?mxA[MX.src].map(mxRow):col||S.centRows);if(mx&&!own&&MX.src==='all'){const X=visible(mxA.all.map(mxRow)),L=f;f=[];let j=0;L.forEach((r,i)=>{f.push(r);if(rk()==='score'&&i%2&&j<X.length)f.push(X[j++])});f=[...f,...X.slice(j)]}pages=Math.max(1,Math.ceil(f.length/100));S.cpage=Math.max(0,Math.min(S.cpage,pages-1));page=S.cpage;rows=f.slice(page*100,page*100+100)}
+ S.clientList=!!(tagView||col||cv||own||S.cent!==null);
+ if(tagView||col||cv||own){let f=visible(tagView?(pr?Object.values(pr.rows):[]):own?mxA[MX.src].map(mxRow):rkRows(col||S.centRows));if(mx&&!own&&MX.src==='all'){const X=visible(mxA.all.map(mxRow)),L=f;f=[];let j=0;L.forEach((r,i)=>{f.push(r);if(mxEven(rk())&&i%2&&j<X.length)f.push(X[j++])});f=[...f,...X.slice(j)]}pages=Math.max(1,Math.ceil(f.length/100));S.cpage=Math.max(0,Math.min(S.cpage,pages-1));page=S.cpage;rows=f.slice(page*100,page*100+100)}
  else{let P=mxPlan(S.page);if(S.page>=P.pages){S.page=0;P=mxPlan(0)}const R=S.q&&!S.err?mxPage(P):[];pages=P.pages;page=S.page;rows=visible(R||S.rows);if(!R){const q=S.q;queueMicrotask(()=>{if(S.q===q&&!S.vis&&!S.cmp&&!list.classList.contains('loading'))mxFetch(S.page)})}}
  if(!S.vis&&!S.cmp)mxNeed(rows);if(mx&&MX.mid)gnTitles(rows.filter(r=>r.mr).map(r=>({id:r.ref.slice(11)})));
  const only=oriOnly(),lab=mx||rows.some(r=>r.x);list.className=S.view==='kwic'?'kw':'cards';
  if(S.err){list.innerHTML=`<li class="empty err">${esc(S.err.msg)}<button type="button" class="btn" id="retryBtn">Try again</button></li>`}
  else if(!S.q){list.innerHTML='<li class="empty">Enter a word or phrase to search the library.</li>'}
+ else if(!rows.length&&!S.clientList&&rk()==='conn'&&S.total&&!S.got){list.innerHTML='<li class="empty">Putting the most connected passages first…</li>'}
  else if(!rows.length&&S.cent!==null&&!col&&!tagView&&!S.centRows&&S.years.length){list.innerHTML='<li class="empty">Loading every passage from '+esc(S.cent==='u'?'undated works':centLabel(S.cent))+'…</li>'}
  else if(!rows.length){list.innerHTML='<li class="empty">'+(tagView?'Nothing tagged here yet. Tag passages with the buttons under each result.':S.tf!=='all'||S.cent!==null?'No passages here match the current tag or century filter.':'No passages on this page match. Try Advanced search to ignore vowels and prefixes, a different spelling, or a wider corpus.')+'</li>'}
  else if(S.view==='kwic')list.innerHTML=rows.map((r,i)=>{if(r.x)return mxLine(r);const k=kwic(r);const d=dirOf(r.frag);const t=tagOf(r.ref);
-  return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${lab?mxTag('sef')+' · ':''}${esc(r.ref)}${famTag(r)}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button></li>`}).join('');
+  return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${lab?mxTag('sef')+' · ':''}${esc(r.ref)}${famTag(r)}${(c=>c?' · '+c:'')(cnTag(r))}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button></li>`}).join('');
  else list.innerHTML=rows.map((r,i)=>{if(r.x)return mxCard(r,i,tagBtns);const p=r.path.split('/');p.pop();const fd=dirOf(r.frag);const t=tagOf(r.ref);const n=noteOf(r.ref);
-  return `<li class="${S.sel===r.ref?'on':''}${t?' t-'+t:''}"><button type="button" class="open" data-i="${i}">${lab?mxTag('sef'):''}<span class="ref">${esc(r.ref)}</span><span class="heref" dir="rtl">${esc(r.he)}</span><span class="path">${esc(p.join(' › '))}${famTag(r)}${only(r)?' · <span class="ftag">found only in the original</span>':''}</span><span class="frag" dir="${fd}">${fragHtml(r.frag)}</span></button><div class="tagrow">${tagBtns(t,i)}${n?`<span class="notep">Note: ${esc(n)}</span>`:''}</div></li>`}).join('');
+  return `<li class="${S.sel===r.ref?'on':''}${t?' t-'+t:''}"><button type="button" class="open" data-i="${i}">${lab?mxTag('sef'):''}<span class="ref">${esc(r.ref)}</span><span class="heref" dir="rtl">${esc(r.he)}</span><span class="path">${esc(p.join(' › '))}${famTag(r)}${(c=>c?' · '+c:'')(cnTag(r))}${only(r)?' · <span class="ftag">found only in the original</span>':''}</span><span class="frag" dir="${fd}">${fragHtml(r.frag)}</span></button><div class="tagrow">${tagBtns(t,i)}${n?`<span class="notep">Note: ${esc(n)}</span>`:''}</div></li>`}).join('');
  list._rows=rows;
  $('#pageInfo').textContent=S.q?`Page ${page+1} of ${pages.toLocaleString()}`:'';
  $('#prev').disabled=!S.q||page<=0;$('#next').disabled=!S.q||page>=pages-1;
@@ -1961,7 +1960,7 @@ function listBase(){
  const tagView=['any','rel','tan','irr'].includes(S.tf),pr=curProj();
  if(tagView)return{rows:pr?Object.values(pr.rows):[],kind:'tagged'};
  if(S.collected)return{rows:S.collected,kind:'collected'};
- if(S.cent!==null&&S.centRows)return{rows:S.centRows,kind:'century'};
+ if(S.cent!==null&&S.centRows)return{rows:rkRows(S.centRows),kind:'century'};
  return{rows:S.rows,kind:'page'};
 }
 /* what is listed, other sources included. Texts not loaded yet are {load} rows: exReady() fetches them first */
@@ -2018,7 +2017,7 @@ function renderProjects(){
 }
 function openProj(id){
  const p=S.projects[id];if(!p)return;const st=p.settings||{};
- ['mode','match','flow','rank'].forEach(k=>{if(typeof st[k]==='string'){S[k]=k==='rank'&&!['date','dateRev','score'].includes(st[k])?'':st[k];store.set(k==='rank'?'rank3':k,S[k])}});
+ ['mode','match','flow','rank'].forEach(k=>{if(typeof st[k]==='string'){S[k]=k==='rank'&&!RANKS.includes(st[k])?'':st[k];store.set(k==='rank'?'rank3':k,S[k])}});
  if(Number.isFinite(+st.slop)){S.slop=+st.slop;store.set('slop',S.slop)}
  S.filters=Array.isArray(st.filters)?[...st.filters]:[];store.set('filters',S.filters);
  $('#q').value=p.query;$('#q').dir=dirOf(p.query);
@@ -2968,21 +2967,68 @@ function dsWhere(l){const f=l[0],m=/^f(\d+)([ivx]*)$/.exec(f);
  return(/^\d+$/.test(f)?`Column ${f}`:m?`Fragment ${m[1]}${m[2]?`, column ${m[2]}`:''}`:/^f/.test(f)?`Fragment${/[_+|]/.test(f)?'s':''} ${f.slice(1).replace(/_/g,'–')}`:f?`Part ${f.replace(/_/g,'–')}`:'')+`${f?', line ':'Line '}${l[1]}`}
 /* ---------- one list from every source ----------
    Sefaria's results come from its search, 50 at a time. The scrolls and the Geniza are looked up here, so the whole list of their matches is known at once, and each one gets a place among Sefaria's results:
-   in date order after the results at least as old, in best-match order one for every six of Sefaria's (which are often editions of the same few passages, listed once), the two sources taking turns. c[j] is how many of Sefaria's results come before the j-th of them, so its place
+   in date order after the results at least as old, in the other orders (most connected, best match) one for every six of Sefaria's (which are often editions of the same few passages, listed once), the two sources taking turns. c[j] is how many of Sefaria's results come before the j-th of them, so its place
    in the whole list is c[j]+j, and any page can be put together from one request to Sefaria. Totals from Sefaria (S.total, the charts) never include them. */
 const MX={src:'all',mid:false,rb:false,key:'',word:'',yr:null,R:new Map(),memo:null,busy:false,tried:'',near:new Set(),wait:null};
 const MX_N={sef:'Sefaria',gen:'Cairo Geniza',dss:'Dead Sea Scrolls'},MX_PER=100;
 const mxWord=()=>{const x=S.cent===null&&!S.filters.length?gnWord():null;return x&&(gnHas(x)||x.l==='he'&&srcOn('dss'))?x:null};
 const mxTagV=()=>['any','rel','tan','irr'].includes(S.tf);
-/* the order in use. Until the reader picks one: best match where sources are mixed, oldest first everywhere else (Patterns and Compare always, which their saved examples count on) */
-const rk=()=>S.rank||(!S.vis&&!S.cmp&&mxWord()?'score':'date');
+/* the order in use. Until the reader picks another: most connected first on Passages, oldest first in Patterns and Compare, which their saved examples count on */
+const rk=()=>S.rank||(!S.vis&&!S.cmp?'conn':'date'),RANKS=['date','dateRev','score'];
+/* the orders with no dates in them, where the scrolls and the Geniza are spread through the list */
+const mxEven=o=>o==='score'||o==='conn',rkSync=()=>{const o=rk();document.querySelectorAll('#rank [data-rank]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.rank===o);b.hidden=b.dataset.rank==='score'&&!!S.collected})};
+/* passages already loaded (one century, or every result), in the order in use */
+const rkRows=L=>{const o=rk(),y=(a,d)=>rowYear(a)??d;if(o==='conn'){if(!CN.m){cnLoad().then(mxSoon,()=>{});return L}return[...L].sort((a,b)=>cnOf(b)-cnOf(a))}
+ return o==='date'?[...L].sort((a,b)=>y(a,1e9)-y(b,1e9)):o==='dateRev'?[...L].sort((a,b)=>y(b,-1e9)-y(a,-1e9)):L};
+/* ---------- most connected ----------
+   How many different later works link to each passage, counted ahead of time from Sefaria's free list of links (data/links/works.txt, see README). Sefaria can't sort by it, so the order is worked out here:
+   Sefaria answers a search with the library-order codes of the passages that have the word, 10,000 at most, and can look among passages named by their codes. When the codes of every passage come back, they are
+   sorted here. For a commoner word, Sefaria is asked which of the 3,000 most connected passages of the library have it, then the next 3,000, until the page is full, so the list is in true order either way.
+   Then the passages on the page are fetched by code. */
+const CN={m:null,p:null,top:null,when:'',st:null,agg:new Map()},CN_N=3000;
+function cnLoad(){return CN.p||(CN.p=fetch('data/links/works.txt').then(r=>{if(!r.ok)throw new Error('FILE');return r.text()}).then(t=>{
+  const L=t.split('\n'),m=new Map(),by=[];CN.when=L[0];let p='';
+  for(let i=1;i<L.length;i++){const sp=L[i].indexOf(' ');p=p.slice(0,parseInt(L[i][0],36))+L[i].slice(1,sp);let n=0;
+   for(const x of L[i].slice(sp+1).matchAll(/([0-9a-z]*)(?:\.|,([0-9a-z]+);)/g)){n+=x[1]?parseInt(x[1],36):1;const c=p+String(n).padStart(4,'0'),v=x[2]?parseInt(x[2],36):1;m.set(c,v);(by[v]=by[v]||[]).push(c)}}
+  CN.top=[];for(let v=by.length-1;v>0;v--)if(by[v])for(const c of by[v])CN.top.push(c);CN.m=m}).catch(e=>{CN.p=null;throw e}))}
+const cnOf=r=>CN.m&&r.ord?CN.m.get(r.ord)||0:0,cnSay=n=>n?`${n.toLocaleString()} later work${n===1?'':'s'}`:'no later works';
+const cnTag=r=>CN.m&&r.ord&&!mxTagV()?`<span class="cnn">${cnSay(cnOf(r))}</span>`:'';
+/* the codes Sefaria gives for a search; counting a search asks for the same thing, so that answer is used when there is one (an example's saved answer keeps only part of them, so it has its own) */
+const cnKey=b=>JSON.stringify([b.query,b.field,b.slop,b.filters]),cnKeep=(o,p)=>{if(CN.agg.size>11)CN.agg.delete(CN.agg.keys().next().value);const k=cnKey(o);CN.agg.set(k,p);p.catch(()=>CN.agg.delete(k))};
+const cnBody=(b,codes,o)=>{const x={...b,start:0,size:0,aggs:[],source_proj:['ref'],...o};if(codes){x.filters=[...b.filters,...codes];x.filter_fields=[...b.filters.map(()=>'path'),...codes.map(()=>'order')]}['combo','ori','fm','sort_score_missing'].forEach(k=>delete x[k]);return x};
+async function cnAsk(b,codes){const k=cnKey(b),d=await(!codes&&!exLive()&&CN.agg.get(k)||api('/api/search-wrapper',cnBody(b,codes,{aggs:['order']}))),o=(d.aggregations||{}).order||{};return{c:(o.buckets||[]).map(x=>x.key),rest:o.sum_other_doc_count||0}}
+/* the searches a query is made of: any of q, none of neg, and verses found in the site's own files (fix: code -> verse) */
+async function cnParts(){const b=body(0,0),P=b.combo;b.sort_method='sort';b.sort_fields=['order'];b.sort_reverse=false;
+ if(b.ori){const X=b.ori;await oriData(X);return{q:X.ws.map(w=>oriSub(b,w,0,0)),neg:[],fix:new Map()}}
+ if(b.fm){const X=b.fm;await fmMeta();const C=await fmCount(X,b);return{X,q:C.of.length?[fmSub(b,C.of,0,0,[])]:[],neg:[],fix:new Map(C.V.map(v=>[fmCode(v),v]))}}
+ if(P)return{q:(P.kind==='or'?P.terms:[P.terms[0]]).map(w=>subBody(b,[w])),neg:P.kind==='not'?[subBody(b,P.terms.slice(0,2))]:[],fix:new Map()};
+ return{q:[b],neg:[],fix:new Map()}}
+function cnState(){const k=JSON.stringify([useKey(),S.filters,oriInc()?ORI.inc:0,fmInc()?FM.inc:0]);if(!CN.st||CN.st.k!==k)CN.st={k,P:null,out:[],seen:new Set(),at:0,done:false,R:new Map(),busy:null,first:null};return CN.st}
+async function cnGrow(st,want){
+ while(st.busy)await st.busy;if(st.done||st.out.length>=want)return;
+ st.busy=(async()=>{await cnLoad();const P=st.P=st.P||await cnParts(),ask=async(codes)=>{const[a,n]=await Promise.all([Promise.all(P.q.map(b=>cnAsk(b,codes))),Promise.all(P.neg.map(b=>cnAsk(b,codes)))]),no=new Set(n.flatMap(x=>x.c)),c=new Set(a.flatMap(x=>x.c));
+    P.fix.forEach((v,k)=>c.add(k));no.forEach(k=>c.delete(k));return{c,all:[...a,...n].every(x=>!x.rest)}},put=c=>{if(!st.seen.has(c)){st.seen.add(c);st.out.push(c)}};
+  st.first=st.first||await ask();const F=st.first,num=c=>CN.m.get(c)||0;
+  if(F.all){[...F.c].sort((a,b)=>num(b)-num(a)||(a<b?-1:1)).forEach(put);st.done=true;return}
+  while(st.out.length<want&&st.at<CN.top.length){const G=[0,1].map(i=>CN.top.slice(st.at+i*CN_N,st.at+(i+1)*CN_N)).filter(g=>g.length),A=await Promise.all(G.map(g=>ask(g)));G.forEach((g,i)=>g.forEach(c=>{if(A[i].c.has(c))put(c)}));st.at+=2*CN_N}
+  /* past the last passage with a link: the rest as Sefaria gave them */
+  if(st.out.length<want){[...F.c].sort().forEach(put);st.done=true}})();
+ try{await st.busy}finally{st.busy=null}}
+/* results a to b of the list, with their texts */
+async function cnGet(a,b){const st=cnState();await cnGrow(st,b);const L=st.out.slice(a,b),need=L.filter(c=>!st.R.has(c)),P=st.P;
+ if(need.length){const got=new Map(),add=h=>{const o=h._source.order;if(o)(got.get(o)||got.set(o,[]).get(o)).push(h)},own=need.filter(c=>P.fix.has(c)),o={size:300,source_proj:['ref','heRef','path','version','lang','comp_date','categories','languageFamilyName','order']},rest=need.filter(c=>!P.fix.has(c));
+  await Promise.all([own.length?fmHits(P.X,own.map(c=>P.fix.get(c))).then(H=>H.forEach(add)):0,...(rest.length?P.q:[]).map(async q=>{for(let s=0;;s+=o.size){const d=await api('/api/search-wrapper',{...cnBody(q,rest,o),start:s}),H=(d.hits&&d.hits.hits)||[];H.forEach(add);if(H.length<o.size)break}})]);
+  need.forEach(c=>st.R.set(c,got.get(c)||[]))}
+ const rows=[];L.forEach((c,i)=>{const seen=new Set();parse({hits:{hits:st.R.get(c).filter(h=>!seen.has(h._id)&&seen.add(h._id))}}).rows.forEach(r=>{r.hi=a+i;rows.push(r)})});return dedupe(rows)}
+/* how many passages the list holds */
+const cnTotal=()=>{const st=CN.st;return st&&st.done&&st===cnState()?st.out.length:Math.min(MAXR,S.once?S.once.n:S.hits)};
 /* looks up the word in each source, once; draws again if it finishes after the page */
 function mxLoad(){const x=mxWord();if(!x)return null;const key=[x.l,x.w,srcOn('dss'),srcOn('pgp'),srcOn('mid')].join();
  if(MX.key!==key){if(MX.word!==x.w)Object.assign(MX,{word:x.w,src:'all',mid:false,rb:false,near:new Set()});Object.assign(MX,{key,ds:null,gn:null,mdr:null,err:{},R:new Map(),memo:null});GN.tok++;
   const go=(on,k,f)=>on?f().then(v=>{if(MX.key===key)MX[k]=v},()=>{if(MX.key===key)MX.err[k]=1}):0,he=x.l==='he';
   MX.wait=Promise.all([go(he&&srcOn('dss'),'ds',()=>dsFind(x.w)),go(srcOn('pgp'),'gn',()=>gnPgp(x)),go(he&&srcOn('mid'),'mdr',()=>gnMid(x))]).then(()=>{if(MX.key===key){MX.memo=null;MX.done=key;mxSoon()}})}
- if(rk()!=='score'&&!MX.yr&&!MX.yrP)MX.yrP=gnGet('p/years.json',1).then(y=>{MX.yr=y},()=>{MX.yr=[]}).then(()=>{MX.memo=null;mxSoon()});
- return Promise.all([MX.wait,rk()!=='score'?MX.yrP:0])}
+ if(!mxEven(rk())&&!MX.yr&&!MX.yrP)MX.yrP=gnGet('p/years.json',1).then(y=>{MX.yr=y},()=>{MX.yr=[]}).then(()=>{MX.memo=null;mxSoon()});
+ return Promise.all([MX.wait,mxEven(rk())?0:MX.yrP])}
 let mxT=0;const mxSoon=()=>{if(mxT)return;mxT=1;requestAnimationFrame(()=>{mxT=0;if(!S.vis&&!S.cmp&&!$('#list').classList.contains('loading'))render()})};
 /* every match outside Sefaria that is switched on, in the order in use */
 function mxAll(){
@@ -2991,28 +3037,29 @@ function mxAll(){
  const dss=turns((MX.ds||[]).flatMap(b=>b.hits.filter(h=>MX.rb||!h.lost).map(h=>({x:'dss',k:'d'+h.i,s:b.s,h,y:-100})))),gen=(MX.gn||[]).map(i=>({x:'gen',k:'g'+i,i,y:MX.yr&&MX.yr[i]||1100}));
  if(MX.mid&&MX.mdr)MX.mdr.rows.forEach((r,i)=>gen.splice(Math.min(gen.length,i*3+1),0,{x:'gen',k:'m'+r.id,m:r,y:1100}));
  const by=o==='dateRev'?(a,b)=>b.y-a.y:(a,b)=>a.y-b.y;let all=[];
- if(o==='score')for(let i=0;i<Math.max(dss.length,gen.length);i++){if(dss[i])all.push(dss[i]);if(gen[i])all.push(gen[i])}
+ if(mxEven(o))for(let i=0;i<Math.max(dss.length,gen.length);i++){if(dss[i])all.push(dss[i]);if(gen[i])all.push(gen[i])}
  else{dss.sort(by);gen.sort(by);all=[...dss,...gen].sort(by)}
  return MX.memo={k,dss,gen,all}}
 const mxOn=()=>{if(!mxWord())return false;const A=mxAll();return!!(A.all.length||MX.mdr&&MX.mdr.rows.length||(MX.ds||[]).length)};
-const mxHits=()=>Math.min(S.hits,MAXR);
+const mxHits=()=>rk()==='conn'?cnTotal():Math.min(S.hits,MAXR);
 /* what page p holds: which of Sefaria's results (start, n) and which others (from, to) */
 function mxPlan(p){
  const A=MX.src==='all'&&mxWord()?mxAll().all:[],H=mxHits(),o=rk(),lo=p*S.size,hi=lo+S.size;let c;
- if(o==='score')c=j=>Math.min(6*(j+1),H);
+ if(mxEven(o))c=j=>Math.min(6*(j+1),H);
  else{const Y=(S.hy||[]).map(b=>[+b.key,b.doc_count]).sort((a,b)=>a[0]-b[0]),C=new Map();c=j=>{const y=A[j].y;if(!C.has(y))C.set(y,Math.min(H,Y.reduce((n,b)=>n+((o==='dateRev'?b[0]>y:b[0]<=y)?b[1]:0),0)));return C.get(y)}}
  let a=0,z=A.length;while(a<z){const m=(a+z)>>1;c(m)+m<lo?a=m+1:z=m}const from=a;z=A.length;while(a<z){const m=(a+z)>>1;c(m)+m<hi?a=m+1:z=m}
  const start=Math.min(H,lo-from);return{A,c,from,to:a,start,n:Math.max(0,Math.min(H-start,S.size-(a-from))),pages:Math.max(1,Math.ceil((H+A.length)/S.size))}}
 /* a page of the list; null when Sefaria's part of it still has to be fetched */
 function mxPage(P){const g=S.got;if(!g||g.rk!==rk()||P.n&&(P.start<g.a||P.start+P.n>g.b))return null;
  const R=P.n?S.rows.filter(r=>r.hi>=P.start&&r.hi<P.start+P.n):[],o=[],k=P.to-P.from;let j=P.from;
- /* best match: spread evenly over the passages on the page */
- if(rk()==='score'){R.forEach((r,i)=>{while(j<P.to&&Math.floor((j-P.from+1)*R.length/(k+1))<=i&&i)o.push(mxRow(P.A[j++]));o.push(r)});while(j<P.to)o.push(mxRow(P.A[j++]));return o}
+ /* most connected and best match: spread evenly over the passages on the page */
+ if(mxEven(rk())){R.forEach((r,i)=>{while(j<P.to&&Math.floor((j-P.from+1)*R.length/(k+1))<=i&&i)o.push(mxRow(P.A[j++]));o.push(r)});while(j<P.to)o.push(mxRow(P.A[j++]));return o}
  for(const r of R){while(j<P.to&&P.c(j)<=r.hi)o.push(mxRow(P.A[j++]));o.push(r)}while(j<P.to)o.push(mxRow(P.A[j++]));return o}
 /* fetches Sefaria's part of a page without starting the search over, so counts, charts and maps stay as they are */
 async function mxFetch(p){
  const P=mxPlan(p),req=++S.req,r=rk();S.err=null;S.page=p;$('#list').classList.add('loading');
- try{if(P.n){const b=body(P.start,p?P.n:S.size);delete b.aggs;b.aggs=[];const d=parse(await sw(b));if(req!==S.req)return;S.rows=mxMark(d.rows,b.start);S.got={rk:r,a:b.start,b:b.start+b.size}}else S.got={rk:r,a:P.start,b:P.start}}
+ try{if(P.n&&r==='conn'){const b=P.start+(p?P.n:S.size),R=await cnGet(P.start,b);if(req!==S.req)return;S.rows=R;S.got={rk:r,a:P.start,b}}
+  else if(P.n){const b=body(P.start,p?P.n:S.size);delete b.aggs;b.aggs=[];const d=parse(await sw(b));if(req!==S.req)return;S.rows=mxMark(d.rows,b.start);S.got={rk:r,a:b.start,b:b.start+b.size}}else S.got={rk:r,a:P.start,b:P.start}}
  catch(e){if(req!==S.req)return;S.err={msg:netErr(e),retry:()=>mxFetch(p)}}
  $('#list').classList.remove('loading');render()}
 const mxMark=(rows,start)=>{rows.forEach((r,i)=>{r.hi=start+i});return dedupe(rows)};
@@ -3035,26 +3082,27 @@ function mxNeed(rows){const n=rows.filter(r=>r.load).map(r=>r.load);if(!n.length
 function mxKeep(r){if(r.x!=='dss'&&r.x!=='gen')return{};const o={x:r.x};['ti','si','sub','nt','de','u','dt','sr'].forEach(k=>{if(r[k])o[k]=String(r[k])});if(!/^https:\/\//.test(o.u||''))delete o.u;if(r.mr)o.mr=1;
  if(Array.isArray(r.raw)&&typeof r.raw[0]==='string'&&Array.isArray(r.raw[1]))o.raw=[r.raw[0],r.raw[1].map(Number)];return o}
 const mxTag=(k,nt)=>`<span class="mxt mx-${k}"><i></i>${MX_N[k]}${nt?` <small>· ${esc(nt)}</small>`:''}</span>`;
+/* they have no links to count, so in that order each one says so */
+const mxNt=r=>[r.nt,rk()==='conn'&&!mxTagV()?'no connection data':''].filter(Boolean).join(', ');
 const mxText=r=>r.raw?dsHtml(r.raw[0],r.raw[1]):fragHtml(r.frag);
 function mxCard(r,i,tags){
  if(r.load)return`<li class="empty">${MX.busy||MX.tried!==MX.key+r.load.k?'Loading…':'Couldn’t load this text just now.'}</li>`;
  const t=tagOf(r.ref),nr=r.li!=null&&MX.near.has(r.li),d=dirOf(r.frag),link=r.x==='gen'&&r.u,T=link?'a':'div',ar=nr?dsAround(r.li,r.s):null;
- return`<li class="mxr${t?' t-'+t:''}"><${T} class="open"${link?` href="${esc(r.u)}" target="_blank" rel="noopener"`:''}>${mxTag(r.x,r.nt)}<span class="ref"><bdi>${esc(r.ti||r.ref)}</bdi></span>${r.si?`<span class="heref"><bdi>${esc(r.si)}</bdi></span>`:''}<span class="path">${esc(r.sub||'')}</span>${r.de?`<span class="mxde">${esc(r.de)}</span>`:''}${r.frag?`<span class="frag" dir="${d}"${d==='rtl'?' lang="he"':''}>${ar?ar.map(k=>`<span class="dsk${k===r.li?' on':''}">${dsHtml(dsLine(k)[3],k===r.li?r.raw[1]:null)}</span>`).join(''):mxText(r)}</span>`:''}</${T}>${r.li!=null?`<button type="button" class="linkbtn mxn" data-dsnear="${r.li}" aria-expanded="${nr}">${nr?'Only this line':'Lines around it'}</button>`:''}<div class="tagrow">${tags(t,i)}</div></li>`}
+ return`<li class="mxr${t?' t-'+t:''}"><${T} class="open"${link?` href="${esc(r.u)}" target="_blank" rel="noopener"`:''}>${mxTag(r.x,mxNt(r))}<span class="ref"><bdi>${esc(r.ti||r.ref)}</bdi></span>${r.si?`<span class="heref"><bdi>${esc(r.si)}</bdi></span>`:''}<span class="path">${esc(r.sub||'')}</span>${r.de?`<span class="mxde">${esc(r.de)}</span>`:''}${r.frag?`<span class="frag" dir="${d}"${d==='rtl'?' lang="he"':''}>${ar?ar.map(k=>`<span class="dsk${k===r.li?' on':''}">${dsHtml(dsLine(k)[3],k===r.li?r.raw[1]:null)}</span>`).join(''):mxText(r)}</span>`:''}</${T}>${r.li!=null?`<button type="button" class="linkbtn mxn" data-dsnear="${r.li}" aria-expanded="${nr}">${nr?'Only this line':'Lines around it'}</button>`:''}<div class="tagrow">${tags(t,i)}</div></li>`}
 function mxLine(r){
  if(r.load)return mxCard(r);const t=tagOf(r.ref),h=mxText(r),a=h.indexOf('<mark>'),z=h.lastIndexOf('</mark>'),link=r.x==='gen'&&r.u,T=link?'a':'div',d=a<0?'ltr':dirOf(r.frag);
- return`<li class="kw${t?' t-'+t:''}"><${T} class="kwrow"${link?` href="${esc(r.u)}" target="_blank" rel="noopener"`:''} dir="${d}"><span class="kpre"><span>${a<0?'':h.slice(0,a)}</span></span><span class="kkey">${a<0?esc(gnShort(r.de||r.ref,40)):h.slice(a+6,z).replace(/<\/?mark>/g,'')}</span><span class="kpost"><span>${a<0?'':h.slice(z+7)}</span></span><span class="kref">${mxTag(r.x)} · <bdi>${esc(r.si?r.ti+' ('+r.si+')':r.ti||r.ref)}</bdi>${r.dt?' · '+esc(r.dt):''}${r.nt?' · '+esc(r.nt):''}${t?' · '+TAGS[t]:''}</span></${T}></li>`}
+ return`<li class="kw${t?' t-'+t:''}"><${T} class="kwrow"${link?` href="${esc(r.u)}" target="_blank" rel="noopener"`:''} dir="${d}"><span class="kpre"><span>${a<0?'':h.slice(0,a)}</span></span><span class="kkey">${a<0?esc(gnShort(r.de||r.ref,40)):h.slice(a+6,z).replace(/<\/?mark>/g,'')}</span><span class="kpost"><span>${a<0?'':h.slice(z+7)}</span></span><span class="kref">${mxTag(r.x)} · <bdi>${esc(r.si?r.ti+' ('+r.si+')':r.ti||r.ref)}</bdi>${r.dt?' · '+esc(r.dt):''}${mxNt(r)?' · '+esc(mxNt(r)):''}${t?' · '+TAGS[t]:''}</span></${T}></li>`}
 /* the source buttons above the list and the credits below it */
 function drawMx(){
- const x=!S.vis&&!S.cmp&&!mxTagV()&&S.q&&!S.err?mxWord():null,B=$('#mxBox'),F=$('#mxFoot'),rank=$('#rank'),on=!!x&&mxOn(),bad=!!x&&(MX.err.ds||MX.err.gn||MX.err.mdr);
- {const o=rank.querySelector('[value=score]');o.textContent=on?'Best match, sources mixed':'Best match';rank.value=rk()}
+ const x=!S.vis&&!S.cmp&&!mxTagV()&&S.q&&!S.err?mxWord():null,B=$('#mxBox'),F=$('#mxFoot'),on=!!x&&mxOn(),bad=!!x&&(MX.err.ds||MX.err.gn||MX.err.mdr);
  B.hidden=!on&&!bad;F.hidden=!on;if(B.hidden)return on;
  const A=mxAll(),n={sef:S.total,gen:A.gen.length,dss:A.dss.length},sum=n.sef+n.gen+n.dss;
  $('#mxSrc').innerHTML=[['all','All sources',sum],['sef',MX_N.sef,n.sef],...(gnHas(x)?[['gen',MX_N.gen,n.gen]]:[]),...(x.l==='he'&&srcOn('dss')?[['dss',MX_N.dss,n.dss]]:[])].map(([k,l,c])=>`<button type="button" data-mx="${k}" aria-pressed="${MX.src===k}">${l}<em>${k==='sef'||k==='all'?(S.est?'about ':'')+cntN(c,S.est):c.toLocaleString()}</em></button>`).join('');
  const lost=(MX.ds||[]).reduce((a,b)=>a+b.hits.filter(h=>h.lost).length,0),M=MX.mdr,opt=(id,on,t)=>{const l=$(id);l.hidden=!t;l.querySelector('input').checked=on;l.querySelector('span').textContent=t||''};
  opt('#mxMid',MX.mid,M&&M.rows.length?`Add ${M.rows.length} example${M.rows.length===1?'':'s'} read by a computer, from about ${M.n.toLocaleString()} Geniza manuscripts`:'');
  opt('#mxRb',MX.rb,lost?`Add ${lost.toLocaleString()} scroll line${lost===1?'':'s'} where editors filled in the word`:'');
- const o=rk(),dt=o!=='score'&&MX.src!=='sef'?[A.dss.length&&MX.src!=='gen'?'The scrolls are placed at about 100 BCE.':'',A.gen.length&&MX.src!=='dss'?'Geniza papers with no date are placed at about 1100, when most were written.':'']:[];
- $('#mxNote').textContent=[...dt,S.collected&&MX.src==='all'&&A.all.length?o==='score'?'The full list has the other sources mixed in among Sefaria’s results.':'In the full list, the other sources come after Sefaria’s results.':'','Charts in Patterns count Sefaria only.'].filter(Boolean).join(' ');
+ const o=rk(),dt=!mxEven(o)&&MX.src!=='sef'?[A.dss.length&&MX.src!=='gen'?'The scrolls are placed at about 100 BCE.':'',A.gen.length&&MX.src!=='dss'?'Geniza papers with no date are placed at about 1100, when most were written.':'']:[];
+ $('#mxNote').textContent=[...dt,S.collected&&MX.src==='all'&&A.all.length?mxEven(o)?'The full list has the other sources mixed in among Sefaria’s results.':'In the full list, the other sources come after Sefaria’s results.':'','Charts in Patterns count Sefaria only.'].filter(Boolean).join(' ');
  const er=$('#mxErr');er.hidden=!bad;if(bad)er.innerHTML=`Couldn’t load the ${esc([MX.err.ds?'Dead Sea Scrolls':'',MX.err.gn||MX.err.mdr?'Cairo Geniza':''].filter(Boolean).join(' and '))} results just now. <button type="button" class="nclear" id="mxAgain">Try again</button>`;
  $('#mxKey').hidden=!A.dss.length;return on}
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
@@ -5154,7 +5202,7 @@ function setMode(m){if(m==='exact'){S.match='exact';S.flow='order'}else if(m==='
 function modeHint(){if(!$('#modeHint'))return;$('#modeHint').textContent=(S.match==='lemma'?'Ignoring vowels and prefixes':'Exact as written')+' · '+(S.flow==='near'?'nearby, within '+S.slop+' words':'as a phrase')}
 function syncOpts(){
  [['match','match'],['flow','flow']].forEach(([n,k])=>document.querySelectorAll(`input[name=${n}]`).forEach(x=>{x.checked=x.value===S[k]}));
- $('#slop').value=S.slop;$('#rank').value=rk();modeHint();
+ $('#slop').value=S.slop;rkSync();modeHint();
 }
 document.addEventListener('click',e=>{
  const x=e.target.closest('[data-qex]');if(x){$('#q').value=x.dataset.qex;$('#q').dir=dirOf(x.dataset.qex);S.goRes=true;search(0,true);return}
@@ -5163,7 +5211,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-sbretry]')){if(S.sb)S.sb.err='x';S.sb=null;loadSB()}});
 /* data sources: Sefaria is the base of every search; the others add cards. Off = card hidden and no request sent (srcOn(id)) */
 const SRC=[
- {id:'sef',name:'Sefaria',url:'https://www.sefaria.org',what:'A free library of Jewish texts and translations, from Tanakh to modern works.',adds:'Every passage, count and chart, plus topics, source sheets and the links between texts.',lic:'Each passage keeps the license of its version.'},
+ {id:'sef',name:'Sefaria',url:'https://www.sefaria.org',what:'A free library of Jewish texts and translations, from Tanakh to modern works.',adds:'Every passage, count and chart, plus topics, source sheets and the links between texts.',lic:'Each passage keeps the license of its version; check the version on sefaria.org before quoting.'},
  {id:'bw',name:'Open Scriptures Hebrew Bible',url:'https://github.com/openscriptures/morphhb',what:'Every word of Tanakh matched to its dictionary word by volunteers and scholars. Used together with <a href="https://github.com/Clear-Bible/macula-hebrew" target="_blank" rel="noopener">MACULA Hebrew</a>, which builds on it.',adds:'Every form in Tanakh, a card above the results for single Hebrew words, so a search can find all the forms of a word.',lic:'Both CC BY 4.0.'},
  {id:'my',name:'Mi Yodeya',url:'https://judaism.stackexchange.com',what:'Questions and answers about Jewish life and learning, written by the public on the Stack Exchange network.',adds:'Questions that mention your word.',lic:'Posts are CC BY-SA, credited to their authors.'},
  {id:'by',name:'Project Ben-Yehuda',url:'https://benyehuda.org',what:'A free library of Hebrew literature, from medieval poetry to the writers of the modern revival, typed up by volunteers.',adds:'A separate band of modern Hebrew, about 1750 to 1950, on the timeline for single Hebrew words.',lic:'The works used are in the public domain.'},
@@ -5217,7 +5265,7 @@ function goHome(){if(!S.q&&!QT.on&&!CK.on)return;qtOff();
 const radios=(name,key)=>{document.querySelectorAll(`input[name=${name}]`).forEach(x=>{x.addEventListener('change',()=>{S[key]=x.value;store.set(key,x.value);modeHint();if(S.q)search(0,true)})})};
 radios('match','match');radios('flow','flow');syncOpts();
 $('#slop').addEventListener('change',e=>{S.slop=Math.min(30,Math.max(1,+e.target.value||10));store.set('slop',S.slop);modeHint();if(S.q&&S.flow==='near')search(0,true)});
-$('#rank').addEventListener('change',e=>{S.rank=e.target.value;store.set('rank3',S.rank);if(S.q)search(0)});
+$('#rank').addEventListener('click',e=>{const b=e.target.closest('[data-rank]');if(!b||b.dataset.rank===rk())return;S.rank=RANKS.includes(b.dataset.rank)?b.dataset.rank:'';store.set('rank3',S.rank);rkSync();if(!S.q)return;if(S.collected||S.cent!==null&&S.centRows){S.cpage=0;try{history.replaceState(null,'',shareHash())}catch(e){}render()}else search(0)});
 const clientPaged=()=>S.clientPaged;
 $('#prev').addEventListener('click',()=>{if(clientPaged()){S.cpage--;render()}else search(S.page-1);$('#rh').scrollIntoView()});
 $('#next').addEventListener('click',()=>{if(clientPaged()){S.cpage++;render()}else search(S.page+1);$('#rh').scrollIntoView()});
