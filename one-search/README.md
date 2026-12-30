@@ -28,17 +28,16 @@ The full collection is too big for this repository; see the pull request for its
 
 `openAll` in `engine.js` searches several folders at once and merges the results. Each source is built on its own and can be removed by deleting its folder and its row in `sources.json`.
 
-    # SOURCES also needs index.json (https://www.sefaria.org/api/index), schemas/ (from the sefaria-export bucket)
-    # and Transcriptions.txt (https://zenodo.org/records/17734473, unzipped)
-    python3 build/build.py SOURCES OUT/sefaria sefaria     # first: the scrolls point to its passage numbers
-    python3 build/build.py SOURCES OUT/scrolls scrolls     # from data/scrolls
-    python3 build/build.py SOURCES OUT/geniza geniza       # from data/geniza/p
-    python3 build/build.py SOURCES OUT/midrash midrash     # Geniza pages read by computer
-    cp build/sources.json OUT/
+    pip install numpy numba pyarrow
+    bash build/index.sh SOURCES OUT SITE     # download, build, match, check and put together: about 25 minutes
 
-Built Dec 30, 2026: 341.5 million words, 18,048 files, 1.8 GB, largest file 2.8 MB. Not hosted yet.
+- `build/build.py` makes each source's folder (Sefaria first: the others point to its passage numbers), `build/links.py` matches Geniza pages to passages, `build/check.js` looks the result over, `build/site.py` adds the test page in `build/site/`.
+- `.github/workflows/search-index.yml` does all of it on GitHub and uploads the site to Cloudflare Pages, on its own address, whenever these files change on main or when someone presses "Run workflow". It needs the repository secret `CLOUDFLARE_API_TOKEN` (Account > Cloudflare Pages > Edit, nothing else) and does nothing without it.
+
+Built Dec 30, 2026: about 409 million words, about 18,500 files, 2.1 GB, largest file 3 MB. The main site doesn't use it yet.
 
 - A Bible scroll is cut at each verse and joins that verse's result. Other scrolls are cut at each column or fragment, so a phrase is found across lines.
 - A phrase is never found across a hole in a scroll or a torn page. Scroll words filled in by editors are left out unless `filled` is set.
 - Sefaria passages carry the number of later works that link to them (`data/links/works.txt`).
 - Editions that Sefaria marks as translations, such as the Bible in modern Hebrew, are left out when the original is there.
+- Geniza pages are matched only to the Bible, Mishnah and Talmud. A page that likely holds the passage joins its result and shares its connections; one that only quotes it links to it. If the page and Sefaria read differently at the word searched for, nothing is shared, since the computer may have misread the page. Checked by hand Dec 30, 2026: 146 of 148 matches right, the other 2 a parallel passage.

@@ -55,6 +55,10 @@ async function openSearch(base,get){
   const FL=new Set(M.filled?[...TT.values()].flatMap(t=>[...t.lost]):[]);
   const K=new Set();for(const n of H.keys())K.add(n>>>16);const bl=new Map(await Promise.all([...K].map(async k=>[k,await blocks(k)])));
   const hits=new Map();for(const[n,at]of H){const len=Math.max(40,bl.get(n>>>16).len[n&65535]),tf=o.mode==='all'?1:at.length;const v=bl.get(n>>>16);hits.set(n,{n,c:v.copy.get(n&65535)??n,at,...(M.filled?{filled:at.some(([a,b])=>{for(let i=a;i<=b;i++)if(FL.has(n*65536+i))return 1;return 0})}:{}),x:num(v,'x',n),y:num(v,'y',n),score:(core(book(n))?1.6:1)*2.2*tf/(tf+1.2*(.25+.75*len/60)),copies:[]})}
+  /* a page matched to a Sefaria passage (build/links.py). If it holds the passage, words standing in it count as a likely copy */
+  if(M.links){const at=[...hits.values()],K=new Map(await Promise.all([...new Set(at.map(h=>Math.floor(h.n/M.links)))].map(async k=>[k,await file(`l/${k}.bin`,b=>JSON.parse(new TextDecoder().decode(b)))])));
+   for(const h of at){const v=K.get(Math.floor(h.n/M.links))[h.n%M.links];if(!v)continue;let w=0,p=0,first=1/0,last=0,here=null,near=null;for(let i=1;i<v.length;i+=3){w+=v[i];p+=v[i+2];first=Math.min(first,p);last=Math.max(last,p);if(here===null&&h.at.some(([a,b])=>b>=w&&a<w+v[i+1]))here=p;if(near===null||w<=h.at[0][0])near=p;w+=v[i+1]}
+    h.link={holds:v[0]===2,first,last,at:here??near,inside:here!==null};if(h.link.holds&&here!==null)h.x=here+1}}
   /* one result per passage: the Sefaria text if it matched, otherwise the first edition or scan that did */
   let folded=0;const lead=new Map();for(const n of hits.keys()){const c=bl.get(n>>>16).copy.get(n&65535);if(c===undefined)continue;const to=hits.has(c)?c:lead.get(c);if(to===undefined){lead.set(c,n);continue}hits.get(to).copies.push(n);hits.get(n).copyOf=to;folded++}
   return{hits:[...hits.values()],folded,words:w,forms:w.map(x=>TT.get(x).forms),ms:Date.now()-t0}}
@@ -63,7 +67,9 @@ async function openSearch(base,get){
  return{meta:M,book,search,passage,connections,stat}}
 
 /* Every source at once. sources.json lists them: [{id,folder,name,credit,url,off}]. A source is taken away by deleting its row and folder.
-   Results: {src,n,at,score,conn,copies:[{src,n,at,filled}]}. conn is null for a text that is not matched to a Sefaria passage.
+   Results: {src,n,at,score,conn,link,copies:[{src,n,at,filled,link}]}. conn is null for a text that is not matched to a Sefaria passage.
+   link {holds,first,last,at,inside}: a Geniza page likely holds, or quotes, Sefaria passages first to last; only one that holds it shares its connections.
+   differs: the page holds a passage that Sefaria words differently at this spot, often a misreading, so it doesn't share the passage's connections.
    A copy of a Sefaria passage joins that passage's result, or stands for it when Sefaria's own wording differs. */
 async function openAll(base,get){
  const one=p=>get?get(p):fetch(base+p).then(async r=>{if(!r.ok)throw Error(r.status===404?'missing file':'network');return new Uint8Array(await r.arrayBuffer())});
@@ -74,11 +80,11 @@ async function openAll(base,get){
   const main=use.findIndex(s=>s.id==='sefaria');
   use.forEach((s,i)=>{const H=R[i].hits;count[s.id]=0;if(i===main)forms=R[i].forms;
    for(const h of H){if(h.filled&&!o.filled){filled++;continue}if(s.id!=='sefaria')count[s.id]++;else if(h.copyOf===undefined)count.sefaria++}});
-  const say=(s,h)=>({src:s,n:h.n,at:h.at,...(h.filled?{filled:1}:{})});
+  const say=(s,h)=>({src:s,n:h.n,at:h.at,...(h.filled?{filled:1}:{}),...(h.link?{link:h.link}:{})});
   if(main>=0)for(const h of R[main].hits)if(h.copyOf===undefined){const x={...say('sefaria',h),c:h.c,score:h.score,y:E.sefaria.book(h.n).y,copies:h.copies.map(n=>({src:'sefaria',n}))};G.set(h.c,x);out.push(x)}
-  use.forEach((s,i)=>{if(i!==main)for(const h of R[i].hits){if(h.filled&&!o.filled)continue;const t=h.x&&E[s.id].meta.to==='sefaria'&&E.sefaria?h.x-1:-1,g=t>=0&&G.get(t);
+  use.forEach((s,i)=>{if(i!==main)for(const h of R[i].hits){if(h.filled&&!o.filled)continue;const t=h.x&&(E[s.id].meta.to==='sefaria'||E[s.id].meta.links)&&E.sefaria?h.x-1:-1,g=t>=0&&G.get(t);
    if(g){g.copies.push(say(s.id,h));continue}
-   const x={...say(s.id,h),score:h.score,y:h.y||E[s.id].book(h.n).y||null,copies:[]};if(t>=0){x.c=t;G.set(t,x)}out.push(x)}});
+   const x={...say(s.id,h),score:h.score,y:h.y||E[s.id].book(h.n).y||null,copies:[]};if(t>=0){if(h.link&&main>=0)x.differs=1;else{x.c=t;G.set(t,x)}}out.push(x)}});
   await Promise.all(out.map(async x=>{x.conn=x.c===undefined?null:await E.sefaria.connections(x.c)}));
   return{hits:out,count,filled,forms,ms:Date.now()-t0}}
  return{sources:L,engines:E,search,passage:(s,n)=>E[s].passage(n),stat:()=>Object.values(E).reduce((a,e)=>({bytes:a.bytes+e.stat.bytes,files:a.files+e.stat.files}),{bytes:0,files:0})}}
