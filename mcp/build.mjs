@@ -17,9 +17,11 @@ fs.writeFileSync(new URL('site.js', gen), [
   L.slice(at('const QT_MAX='), at('const qtBody=')).filter(l => !l.startsWith('const QT={')).join('\n'),
   line('const validYear='), line('function centKey('), line('function ord('), line('function centLabel('), line('const ERAS='), line('const eraIdx='),
   line('const UNS='), line('const swTotal='),
+  /* checking a quotation, from the site's own check */
+  line('const CK_LEN='), line('const ckHe='), line('function ckP('), L.slice(at('function ckJudge('), at('const ckBetter=')).join('\n'), line('const ckBetter='), line('const ckGood='), line('const ckGone='), line('const ckLeft='), line('const CK_NOT='),
   line('const GN={'), line('const gnFold='), line('function gnLine('), line('const gnForms='), L.slice(at('function gnCut('), at('const gnShort=')).join('\n'), line('const gnShort='), line('function gnDate('),
   line('const BYB={'), line('function byFile('), line('const dsPlain='), L.slice(at('function dsWhere('), at('function dsWhere(') + 2).join('\n'), L.slice(at('function onceOf('), at('async function swOnce')).join('\n'),
-  'export{HEB,UNS,QT_MAX,QT_EQ,QT_LV,qtPlain,qtWords,qtWeigh,qtPlan,qtJudge,qtSame,validYear,centKey,centLabel,ERAS,eraIdx,swTotal,onceOf,GN_PX,gnFold,gnLine,gnForms,gnFind,gnShort,gnDate,byFile,dsPlain,dsWhere};', ''].join('\n'));
+  'export{CK_OK,CK_AT,CK_NOT,ckHe,ckP,ckJudge,ckBetter,ckGood,ckGone,ckLeft,HEB,UNS,QT_MAX,QT_EQ,QT_LV,qtPlain,qtWords,qtWeigh,qtPlan,qtJudge,qtSame,validYear,centKey,centLabel,ERAS,eraIdx,swTotal,onceOf,GN_PX,gnFold,gnLine,gnForms,gnFind,gnShort,gnDate,byFile,dsPlain,dsWhere};', ''].join('\n'));
 
 /* words that survive from each century, Hebrew/Aramaic and English, as periodWords() counts them */
 const words = json('data/words.json'), cat = json('data/catalog.json').books, cents = {};
