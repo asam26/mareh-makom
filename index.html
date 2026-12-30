@@ -686,6 +686,7 @@ button.ubar{cursor:pointer}button.ubar:hover span{text-decoration:underline}
 #mxBox{margin:0 0 14px}#mxSrc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}#mxSrc button{min-height:40px;padding:5px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:14.5px}#mxSrc button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff;font-weight:600}#mxSrc em{font-style:normal;font-variant-numeric:tabular-nums;margin-inline-start:6px;opacity:.8}#mxNote{margin:0}#mxErr{margin:0 0 6px}#mxBox .dsrb{margin:0 0 4px}
 :root{--mxs:light-dark(#2d5c9e,#8fb0e6);--mxg:light-dark(#8a5a08,#e3b44c);--mxd:light-dark(#a03f27,#e3866a)}.mxt{display:block;font-size:13px;font-weight:600;margin-bottom:2px}.mxt i{display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-inline-end:6px}.mxt small{font-size:13px;font-weight:400;color:var(--mute)}.mx-sef{color:var(--mxs)}.mx-gen{color:var(--mxg)}.mx-dss{color:var(--mxd)}.kref .mxt{display:inline;font-size:inherit}.kref{direction:ltr}
 #list a.open,#list a.kwrow{color:inherit;text-decoration:none}#list a.open .ref{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}#list div.open:hover,#list div.kwrow:hover{background:none}.mxde{display:block;font-size:14.5px;margin:0 0 4px}#list .mxn{color:var(--ui);font-size:13px;min-height:28px;margin:0 14px 8px}.kkey .dsr{color:inherit;opacity:.75}
+.dscp{padding:0 14px 8px}li.kw .dscp{padding:0 4px 8px;max-width:640px}#list .dscp .linkbtn{color:var(--ui);font-size:13px;min-height:28px}.dsc{border-inline-start:3px solid var(--mxd);padding-inline-start:10px;margin:6px 0 12px}.dsc .frag{display:block}.dscw{display:block}
 #mxFoot{margin:16px 0 0}#mxFoot a{color:var(--ui)}
 #ilan a{color:var(--ui)}
 .rdq{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.4}.rdq:first-child{border-top:0}.rdq time{font-size:12.5px;color:var(--mute);line-height:1.3}.rdq time b{display:block;color:var(--ink);font-size:14px}.rdq small{display:block;color:var(--mute);font-size:12.5px}.rdv{border:0;background:none;color:var(--ui);font:inherit;padding:3px 0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap}
@@ -1880,9 +1881,9 @@ function render(){
  else if(!rows.length&&S.cent!==null&&!col&&!tagView&&!S.centRows&&S.years.length){list.innerHTML='<li class="empty">Loading every passage from '+esc(S.cent==='u'?'undated works':centLabel(S.cent))+'…</li>'}
  else if(!rows.length){list.innerHTML='<li class="empty">'+(tagView?'Nothing tagged here yet. Tag passages with the buttons under each result.':S.tf!=='all'||S.cent!==null?'No passages here match the current tag or century filter.':'No passages on this page match. Try Advanced search to ignore vowels and prefixes, a different spelling, or a wider corpus.')+'</li>'}
  else if(S.view==='kwic')list.innerHTML=rows.map((r,i)=>{if(r.x)return mxLine(r);const k=kwic(r);const d=dirOf(r.frag);const t=tagOf(r.ref);
-  return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${lab?mxTag('sef')+' · ':''}${esc(r.ref)}${famTag(r)}${(c=>c?' · '+c:'')(cnTag(r))}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button></li>`}).join('');
+  return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${lab?(mx?mxSef(r).replace('</span><span class="mxt',' · </span><span class="mxt'):mxTag('sef'))+' · ':''}${esc(r.ref)}${famTag(r)}${(c=>c?' · '+c:'')(cnTag(r))}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button>${mx?mxCp(r):''}</li>`}).join('');
  else list.innerHTML=rows.map((r,i)=>{if(r.x)return mxCard(r,i,tagBtns);const p=r.path.split('/');p.pop();const fd=dirOf(r.frag);const t=tagOf(r.ref);const n=noteOf(r.ref);
-  return `<li class="${S.sel===r.ref?'on':''}${t?' t-'+t:''}"><button type="button" class="open" data-i="${i}">${lab?mxTag('sef'):''}<span class="ref">${esc(r.ref)}</span><span class="heref" dir="rtl">${esc(r.he)}</span><span class="path">${esc(p.join(' › '))}${famTag(r)}${(c=>c?' · '+c:'')(cnTag(r))}${only(r)?' · <span class="ftag">found only in the original</span>':''}</span><span class="frag" dir="${fd}">${fragHtml(r.frag)}</span></button><div class="tagrow">${tagBtns(t,i)}${n?`<span class="notep">Note: ${esc(n)}</span>`:''}</div></li>`}).join('');
+  return `<li class="${S.sel===r.ref?'on':''}${t?' t-'+t:''}"><button type="button" class="open" data-i="${i}">${lab?mx?mxSef(r):mxTag('sef'):''}<span class="ref">${esc(r.ref)}</span><span class="heref" dir="rtl">${esc(r.he)}</span><span class="path">${esc(p.join(' › '))}${famTag(r)}${(c=>c?' · '+c:'')(cnTag(r))}${only(r)?' · <span class="ftag">found only in the original</span>':''}</span><span class="frag" dir="${fd}">${fragHtml(r.frag)}</span></button>${mx?mxCp(r):''}<div class="tagrow">${tagBtns(t,i)}${n?`<span class="notep">Note: ${esc(n)}</span>`:''}</div></li>`}).join('');
  list._rows=rows;
  $('#pageInfo').textContent=S.q?`Page ${page+1} of ${pages.toLocaleString()}`:'';
  $('#prev').disabled=!S.q||page<=0;$('#next').disabled=!S.q||page>=pages-1;
@@ -1969,8 +1970,9 @@ function exportRows(){const b=listBase();if(!S.vis&&!S.cmp&&b.kind!=='tagged'&&m
 async function exReady(b){const n=exportRows().filter(r=>r.load).map(r=>r.load);if(!n.length)return;const t=b.innerHTML;b.textContent='Loading the texts…';try{await mxFill(n)}finally{b.innerHTML=t}}
 function toTable(sep){
  const q=v=>{v=String(v??'');return sep===','?'"'+v.replace(/"/g,'""')+'"':v.replace(/[\t\n]/g,' ')};
- const head=['Ref','Hebrew ref','Category path','Composed (year)','Tag','Note','Versions','Snippet','Link','Source','Date as listed'];
- return[head,...exportRows().filter(r=>!r.load).map(r=>[r.ref,r.he,r.path,rowYear(r)??'',TAGS[tagOf(r.ref)]||'',noteOf(r.ref),r.vers.map(v=>v.ver).join('; '),plain(r.frag),...rowSrc(r)])].map(a=>a.map(q).join(sep)).join('\n');
+ const head=['Ref','Hebrew ref','Category path','Composed (year)','Tag','Note','Versions','Snippet','Link','Source','Date as listed','Dead Sea Scrolls copies'];
+ const cp=!S.vis&&!S.cmp&&!mxTagV()&&mxOn()?mxAll().V:null;
+ return[head,...exportRows().filter(r=>!r.load).map(r=>[r.ref,r.he,r.path,rowYear(r)??'',TAGS[tagOf(r.ref)]||'',noteOf(r.ref),r.vers.map(v=>v.ver).join('; '),plain(r.frag),...rowSrc(r),r.cp||(t=>t?mxSig(t):'')(!r.x&&cp&&cp.get(r.ref))])].map(a=>a.map(q).join(sep)).join('\n');
 }
 const rowSrc=r=>r.x?[r.u||'',r.sr||MX_N[r.x],r.dt||'']:[sUrl(r.ref),'Sefaria',''];
 const sUrl=ref=>'https://www.sefaria.org/'+encodeURI(String(ref).replace(/:/g,'.').replace(/ /g,'_'));
@@ -2950,8 +2952,20 @@ async function dsGet(u,j){if(DS.f[u])return DS.f[u];const r=await fetch(DS.dir+u
 /* every line that has the word: with or without a prefix, or any form of it when what was typed is a dictionary form */
 async function dsFind(w){DS.m=DS.m||await dsGet('meta.json',1);const M=DS.m,k=byFile(w),L=M.h.includes(k)?gnLine(await dsGet(`h/${k}.txt`),w,' '):'';let i=0,s=0;const R=new Map();
  if(L)for(const h of L.split(',')){const[d,...p]=h.split('.');i+=parseInt(d,36);while(s+1<M.s.length&&M.s[s+1][3]<=i)s++;
-  const at=p.map(x=>parseInt(x,36)),o={i,at:at.map(x=>Math.floor(x/3)),lost:at.every(x=>x%3===2)};if(!R.has(s))R.set(s,{s,hits:[]});R.get(s).hits.push(o)}
+  const at=p.map(x=>parseInt(x,36)),o={i,at:at.map(x=>Math.floor(x/3)),gone:at.map(x=>x%3===2),lost:at.every(x=>x%3===2)};if(!R.has(s))R.set(s,{s,hits:[]});R.get(s).hits.push(o)}
  return[...R.values()]}
+/* The verse of Tanakh a word in a Bible copy belongs to (-1: none): v.txt has an entry wherever the verse changes, see tools in the README */
+async function dsVerses(){if(DS.v)return;const[t]=await Promise.all([dsGet('v.txt'),fmMeta()]),L=[];let i=0,p=-1;
+ for(const e of t.trim().split(',')){const[a,k,d]=e.split('.');i+=parseInt(a,36);const v=d==='-'?-1:d===undefined?p+1:d[0]==='~'?p-parseInt(d.slice(1),36):p+parseInt(d,36);if(v>=0)p=v;L.push([i,parseInt(k,36),v])}DS.v=L}
+const dsVerse=(i,k)=>{const L=DS.v;let a=0,z=L.length;while(a<z){const m=(a+z)>>1;if(L[m][0]<i||L[m][0]===i&&L[m][1]<=k)a=m+1;else z=m}return a?L[a-1][2]:-1};
+/* The matches as the list shows them: every copy of a Bible verse under that verse, everything else line by line. Then Sefaria is asked which of those verses its own results hold (in), since those are listed there, and only there */
+async function dsItems(w){const R=await dsFind(w),V=new Map(),out=[];
+ if(R.some(b=>DS.m.s[b.s][2]))await dsVerses();
+ for(const b of R)for(const h of b.hits){const by=new Map();if(DS.m.s[b.s][2])h.at.forEach((k,j)=>{const v=dsVerse(h.i,k);if(!by.has(v))by.set(v,[]);by.get(v).push(j)});else by.set(-1,h.at.map((_,j)=>j));
+  by.forEach((J,v)=>{const o={i:h.i,s:b.s,at:J.map(j=>h.at[j]),lost:J.every(j=>h.gone[j])};if(v<0){out.push({s:b.s,hits:[o]});return}let x=V.get(v);if(!x){const p=fmPlace(v);V.set(v,x={s:b.s,v,ref:`${p.b.t} ${p.c}:${p.v}`,he:`${p.b.he} ${fmNum(p.c)}:${fmNum(p.v)}`,path:p.b.path,ord:fmCode(v),in:false,hits:[]});out.push(x)}x.hits.push(o)})}
+ V.forEach(x=>x.hits.sort((a,b)=>a.lost-b.lost));
+ if(V.size){const P=await cnParts(),C=[...V.values()].map(x=>x.ord),has=new Set(P.fix.keys());for(let i=0;i<C.length;i+=CN_N)(await Promise.all(P.q.map(b=>cnAsk(b,C.slice(i,i+CN_N))))).forEach(a=>a.c.forEach(c=>has.add(c)));V.forEach(x=>{x.in=has.has(x.ord)})}
+ return out}
 const dsLine=i=>{const c=DS.t[Math.floor(i/DS.m.per)];return c&&c[i%DS.m.per]};
 async function dsLoad(ids){const F=[...new Set(ids.map(i=>Math.floor(i/DS.m.per)))].filter(f=>!DS.t[f]);for(let k=0;k<F.length;k+=12)await Promise.all(F.slice(k,k+12).map(async f=>{DS.t[f]=await dsGet(`t/${f}.json`,1)}))}
 /* the lines next to one, in the same column or fragment */
@@ -2969,8 +2983,9 @@ function dsWhere(l){const f=l[0],m=/^f(\d+)([ivx]*)$/.exec(f);
 /* ---------- one list from every source ----------
    Sefaria's results come from its search, 50 at a time. The scrolls and the Geniza are looked up here, so the whole list of their matches is known at once, and each one gets a place among Sefaria's results:
    in date order after the results at least as old, in the other orders (most connected, best match) one for every six of Sefaria's (which are often editions of the same few passages, listed once), the two sources taking turns. c[j] is how many of Sefaria's results come before the j-th of them, so its place
-   in the whole list is c[j]+j, and any page can be put together from one request to Sefaria. Totals from Sefaria (S.total, the charts) never include them. */
-const MX={src:'all',mid:false,rb:false,key:'',word:'',yr:null,R:new Map(),memo:null,busy:false,tried:'',near:new Set(),wait:null};
+   in the whole list is c[j]+j, and any page can be put together from one request to Sefaria. Totals from Sefaria (S.total, the charts) never include them.
+   A Bible verse is listed once however many scrolls copy it. When Sefaria's results have it, the copies are shown on Sefaria's row (V in mxAll) and it is left out of all. */
+const MX={src:'all',mid:false,rb:false,key:'',word:'',yr:null,R:new Map(),memo:null,busy:false,tried:'',near:new Set(),op:new Set(),wait:null};
 const MX_N={sef:'Sefaria',gen:'Cairo Geniza',dss:'Dead Sea Scrolls'},MX_PER=100;
 const mxWord=()=>{const x=S.cent===null&&!S.filters.length?gnWord():null;return x&&(gnHas(x)||x.l==='he'&&srcOn('dss'))?x:null};
 const mxTagV=()=>['any','rel','tan','irr'].includes(S.tf);
@@ -3024,23 +3039,24 @@ async function cnGet(a,b){const st=cnState();await cnGrow(st,b);const L=st.out.s
 /* how many passages the list holds */
 const cnTotal=()=>{const st=CN.st;return st&&st.done&&st===cnState()?st.out.length:Math.min(MAXR,S.once?S.once.n:S.hits)};
 /* looks up the word in each source, once; draws again if it finishes after the page */
-function mxLoad(){const x=mxWord();if(!x)return null;const key=[x.l,x.w,srcOn('dss'),srcOn('pgp'),srcOn('mid')].join();
- if(MX.key!==key){if(MX.word!==x.w)Object.assign(MX,{word:x.w,src:'all',mid:false,rb:false,near:new Set()});Object.assign(MX,{key,ds:null,gn:null,mdr:null,err:{},R:new Map(),memo:null});GN.tok++;
+function mxLoad(){const x=mxWord();if(!x)return null;const key=[x.l,x.w,srcOn('dss'),srcOn('pgp'),srcOn('mid'),useKey()].join();
+ if(MX.key!==key){if(MX.word!==x.w)Object.assign(MX,{word:x.w,src:'all',mid:false,rb:false,near:new Set(),op:new Set()});Object.assign(MX,{key,ds:null,gn:null,mdr:null,err:{},R:new Map(),memo:null});GN.tok++;
   const go=(on,k,f)=>on?f().then(v=>{if(MX.key===key)MX[k]=v},()=>{if(MX.key===key)MX.err[k]=1}):0,he=x.l==='he';
-  MX.wait=Promise.all([go(he&&srcOn('dss'),'ds',()=>dsFind(x.w)),go(srcOn('pgp'),'gn',()=>gnPgp(x)),go(he&&srcOn('mid'),'mdr',()=>gnMid(x))]).then(()=>{if(MX.key===key){MX.memo=null;MX.done=key;mxSoon()}})}
+  MX.wait=Promise.all([go(he&&srcOn('dss'),'ds',()=>dsItems(x.w)),go(srcOn('pgp'),'gn',()=>gnPgp(x)),go(he&&srcOn('mid'),'mdr',()=>gnMid(x))]).then(()=>{if(MX.key===key){MX.memo=null;MX.done=key;mxSoon()}})}
  if(!mxEven(rk())&&!MX.yr&&!MX.yrP)MX.yrP=gnGet('p/years.json',1).then(y=>{MX.yr=y},()=>{MX.yr=[]}).then(()=>{MX.memo=null;mxSoon()});
  return Promise.all([MX.wait,mxEven(rk())?0:MX.yrP])}
 let mxT=0;const mxSoon=()=>{if(mxT)return;mxT=1;requestAnimationFrame(()=>{mxT=0;if(!S.vis&&!S.cmp&&!$('#list').classList.contains('loading'))render()})};
 /* every match outside Sefaria that is switched on, in the order in use */
 function mxAll(){
- const o=rk(),k=[MX.key,o,MX.mid,MX.rb,!!MX.ds,!!MX.gn,!!MX.mdr,!!MX.yr].join();if(MX.memo&&MX.memo.k===k)return MX.memo;
+ const o=rk(),k=[MX.key,o,MX.mid,MX.rb,!!MX.ds,!!MX.gn,!!MX.mdr,!!MX.yr,!!CN.m].join();if(MX.memo&&MX.memo.k===k)return MX.memo;
  const turns=a=>{const n={};return a.map((x,i)=>{n[x.s]=(n[x.s]||0)+1;return[n[x.s],i,x]}).sort((p,q)=>p[0]-q[0]||p[1]-q[1]).map(p=>p[2])};
- const dss=turns((MX.ds||[]).flatMap(b=>b.hits.filter(h=>MX.rb||!h.lost).map(h=>({x:'dss',k:'d'+h.i,s:b.s,h,y:-100})))),gen=(MX.gn||[]).map(i=>({x:'gen',k:'g'+i,i,y:MX.yr&&MX.yr[i]||1100}));
+ const V=new Map(),all0=turns((MX.ds||[]).flatMap(b=>{const hits=b.hits.filter(h=>MX.rb||!h.lost);if(!hits.length)return[];const t={x:'dss',k:b.ref?`v${b.v}.${hits.length}`:'d'+hits[0].i,s:hits[0].s,h:hits[0],hits,y:-100,b:b.ref?b:null};if(b.ref)V.set(b.ref,t);return[t]})),
+  dss=o==='conn'?all0.map((t,i)=>[t.b?cnOf(t.b):-1,i,t]).sort((p,q)=>q[0]-p[0]||p[1]-q[1]).map(p=>p[2]):all0,own=dss.filter(t=>!(t.b&&t.b.in)),gen=(MX.gn||[]).map(i=>({x:'gen',k:'g'+i,i,y:MX.yr&&MX.yr[i]||1100}));
  if(MX.mid&&MX.mdr)MX.mdr.rows.forEach((r,i)=>gen.splice(Math.min(gen.length,i*3+1),0,{x:'gen',k:'m'+r.id,m:r,y:1100}));
  const by=o==='dateRev'?(a,b)=>b.y-a.y:(a,b)=>a.y-b.y;let all=[];
- if(mxEven(o))for(let i=0;i<Math.max(dss.length,gen.length);i++){if(dss[i])all.push(dss[i]);if(gen[i])all.push(gen[i])}
- else{dss.sort(by);gen.sort(by);all=[...dss,...gen].sort(by)}
- return MX.memo={k,dss,gen,all}}
+ if(mxEven(o))for(let i=0;i<Math.max(own.length,gen.length);i++){if(own[i])all.push(own[i]);if(gen[i])all.push(gen[i])}
+ else{dss.sort(by);gen.sort(by);all=[...own,...gen].sort(by)}
+ return MX.memo={k,dss,gen,all,V}}
 const mxOn=()=>{if(!mxWord())return false;const A=mxAll();return!!(A.all.length||MX.mdr&&MX.mdr.rows.length||(MX.ds||[]).length)};
 const mxHits=()=>rk()==='conn'?cnTotal():Math.min(S.hits,MAXR);
 /* what page p holds: which of Sefaria's results (start, n) and which others (from, to) */
@@ -3065,12 +3081,16 @@ async function mxFetch(p){
  $('#list').classList.remove('loading');render()}
 const mxMark=(rows,start)=>{rows.forEach((r,i)=>{r.hi=start+i});return dedupe(rows)};
 /* one match as a row like Sefaria's, so tags, exports and both layouts treat it the same; {load} until its text is here */
+const mxScr=t=>[...new Set(t.hits.map(h=>h.s))],mxSig=t=>mxScr(t).map(s=>DS.m.s[s][0]).join('; '),mxNS=n=>`${n} Dead Sea Scroll${n===1?'':'s'}`;
 function mxRow(t){
  let r=MX.R.get(t.k);if(r)return r;
- if(t.x==='dss'){const l=dsLine(t.h.i);if(!l)return{x:'dss',load:t,ref:''};const c=DS.m.s[t.s],cd=c[0]==='CD',wh=dsWhere(l);
+ if(t.x==='dss'){const l=dsLine(t.h.i);if(!l)return{x:'dss',load:t,ref:''};if(t.b){const b=t.b,one=t.hits.length===1;
+   r={x:'dss',v:t,ref:b.ref,ti:b.ref,si:b.he,sub:b.path.split('/').join(' › '),nt:[t.h.lost?'word filled in by editors':''].filter(Boolean).join(', '),in:b.in?1:0,ord:b.ord,cp:mxSig(t),raw:[l[3],t.h.at],u:sUrl(b.ref),path:MX_N.dss+'/Bible copies/'+b.path.split('/').pop(),...(one?{li:t.h.i,s:t.s}:{})}}
+  else{const c=DS.m.s[t.s],cd=c[0]==='CD',wh=dsWhere(l);
   r={x:'dss',ref:`${c[0]}, ${wh}`,ti:l[2]||c[1]||'Unnamed text',si:c[0],sub:[l[2]?c[1]:'',cd?'copied in the Middle Ages, found in the Cairo Geniza':c[4],wh].filter(Boolean).join(' · '),
    nt:[c[2]?'copy of a book of the Bible':'',t.h.lost?'word filled in by editors':''].filter(Boolean).join(', '),raw:[l[3],t.h.at],li:t.h.i,s:t.s,u:'https://github.com/ETCBC/dss',
-   path:MX_N.dss+'/'+(c[2]?'Bible copies':'Other writings')+'/'+(c[1]||c[0]),frag:l[3].split(' ').map((w,i)=>t.h.at.includes(i)?`<b>${dsPlain(w)}</b>`:dsPlain(w)).join(' '),dt:'',sr:'ETCBC Dead Sea Scrolls dataset, Martin Abegg (CC BY-NC 4.0)'}}
+   path:MX_N.dss+'/'+(c[2]?'Bible copies':'Other writings')+'/'+(c[1]||c[0])}}
+  Object.assign(r,{frag:l[3].split(' ').map((w,i)=>t.h.at.includes(i)?`<b>${dsPlain(w)}</b>`:dsPlain(w)).join(' '),dt:'',sr:'ETCBC Dead Sea Scrolls dataset, Martin Abegg (CC BY-NC 4.0)'})}
  else if(t.m){const m=t.m,T=GN.t[m.id];r={x:'gen',mr:1,ref:'Manuscript '+m.id,ti:T&&T.t||'Manuscript '+m.id,sub:[T&&T.lib,'No date'].filter(Boolean).join(' · '),nt:'read by a computer, may contain mistakes',u:gnMs(m),path:MX_N.gen+'/Read by computer',frag:`… ${m.a} <b>${m.b}</b> ${m.c} …`,dt:'',sr:'MiDRASH (CC BY 4.0)'}}
  else{const D=GN.d[Math.floor(t.i/GN.p.per)];if(!D)return{x:'gen',load:t,ref:''};const d=gnDoc(D[t.i%GN.p.per]),x=mxWord(),he=x.l==='he',inDe=!he&&gnFind(d.de,x,90),q=inDe||gnFind(he?d.tx:d.tr,x,he?45:70);
   r={x:'gen',ref:`${d.sh} (PGP ${d.id})`,ti:`${d.type} · ${d.sh}`,sub:gnDate(d.date)+(he&&d.by?' · transcribed by '+d.by:''),nt:!he&&q&&!inDe?'in an English translation':'',de:inDe?'':gnShort(d.de||'',170),u:gnUrl(d),path:MX_N.gen+'/'+d.type.replace(/\//g,' or '),frag:q,dt:gnDate(d.date),sr:'Princeton Geniza Project (CC BY-NC 4.0)'}}
@@ -3080,35 +3100,45 @@ async function mxFill(ts){const D=[],G=[];ts.forEach(t=>{if(t.x==='dss')D.push(t
  const a=await Promise.allSettled([D.length?dsLoad(D):0,G.length?gnLoad(G):0]);return a.every(x=>x.status==='fulfilled')}
 function mxNeed(rows){const n=rows.filter(r=>r.load).map(r=>r.load);if(!n.length||MX.busy)return;const id=MX.key+n[0].k;if(MX.tried===id)return;MX.busy=true;mxFill(n).then(ok=>{MX.tried=ok?'':id;MX.busy=false;mxSoon()})}
 /* only the fields a tagged row needs to be shown again later; also cleans rows from a backup file */
-function mxKeep(r){if(r.x!=='dss'&&r.x!=='gen')return{};const o={x:r.x};['ti','si','sub','nt','de','u','dt','sr'].forEach(k=>{if(r[k])o[k]=String(r[k])});if(!/^https:\/\//.test(o.u||''))delete o.u;if(r.mr)o.mr=1;
+function mxKeep(r){if(r.x!=='dss'&&r.x!=='gen')return{};const o={x:r.x};['ti','si','sub','nt','de','u','dt','sr','cp'].forEach(k=>{if(r[k])o[k]=String(r[k])});if(!/^https:\/\//.test(o.u||''))delete o.u;if(r.mr)o.mr=1;if(r.in)o.in=1;
  if(Array.isArray(r.raw)&&typeof r.raw[0]==='string'&&Array.isArray(r.raw[1]))o.raw=[r.raw[0],r.raw[1].map(Number)];return o}
 const mxTag=(k,nt)=>`<span class="mxt mx-${k}"><i></i>${MX_N[k]}${nt?` <small>· ${esc(nt)}</small>`:''}</span>`;
 /* they have no links to count, so in that order each one says so */
-const mxNt=r=>[r.nt,rk()==='conn'&&!mxTagV()?'no connection data':''].filter(Boolean).join(', ');
+const mxNt=r=>[r.nt,r.cp&&!r.in&&!mxTagV()?'Sefaria’s results for this word don’t have this verse':'',rk()==='conn'&&!mxTagV()&&!r.cp?'no connection data':''].filter(Boolean).join(', ');
+/* the labels of a verse: Sefaria when its results have it, and how many scrolls copy it */
+const mxTags=r=>r.cp?(r.in?mxTag('sef'):'')+mxChip(r.cp.split('; ').length,mxNt(r)):mxTag(r.x,mxNt(r)),mxChip=(n,nt)=>`<span class="mxt mx-dss"><i></i>${mxNS(n)}${nt?` <small>· ${esc(nt)}</small>`:''}</span>`;
+/* the scroll copies of a verse in one of Sefaria's rows */
+const mxHas=r=>r.x?r.v||null:mxAll().V.get(r.ref)||null,mxSef=r=>{const t=mxHas(r);return mxTag('sef')+(t?mxChip(mxScr(t).length):'')};
+/* the button that opens them, and each copy with its own wording */
+function mxCp(r){const t=mxHas(r);if(!t||r.x&&t.hits.length===1)return'';const n=mxScr(t).length,on=MX.op.has(r.ref),M=DS.m;
+ return`<div class="dscp"><button type="button" class="linkbtn" data-dsv="${esc(r.ref)}" aria-expanded="${on}">${on?'Hide':'Show'} the ${n===1?'scroll copy':n+' scroll copies'}</button>${on?mxScr(t).map(s=>{const c=M.s[s];return`<div class="dsc"><b><bdi>${esc(c[0])}</bdi></b>${c[4]?` <span class="muted small">${esc(c[4])}</span>`:''}${t.hits.filter(h=>h.s===s).map(h=>{const l=dsLine(h.i);if(!l)return'';const nr=MX.near.has(h.i);
+  return`<span class="muted small dscw">${esc(dsWhere(l))}${h.lost?' · word filled in by editors':''}</span><span class="frag" dir="rtl" lang="he">${nr?dsAround(h.i,s).map(k=>`<span class="dsk${k===h.i?' on':''}">${dsHtml(dsLine(k)[3],k===h.i?h.at:null)}</span>`).join(''):dsHtml(l[3],h.at)}</span><button type="button" class="linkbtn" data-dsnear="${h.i}" aria-expanded="${nr}">${nr?'Only this line':'Lines around it'}</button>`}).join('')}</div>`}).join(''):''}</div>`}
 const mxText=r=>r.raw?dsHtml(r.raw[0],r.raw[1]):fragHtml(r.frag);
 function mxCard(r,i,tags){
  if(r.load)return`<li class="empty">${MX.busy||MX.tried!==MX.key+r.load.k?'Loading…':'Couldn’t load this text just now.'}</li>`;
  const t=tagOf(r.ref),nr=r.li!=null&&MX.near.has(r.li),d=dirOf(r.frag),link=r.x==='gen'&&r.u,T=link?'a':'div',ar=nr?dsAround(r.li,r.s):null;
- return`<li class="mxr${t?' t-'+t:''}"><${T} class="open"${link?` href="${esc(r.u)}" target="_blank" rel="noopener"`:''}>${mxTag(r.x,mxNt(r))}<span class="ref"><bdi>${esc(r.ti||r.ref)}</bdi></span>${r.si?`<span class="heref"><bdi>${esc(r.si)}</bdi></span>`:''}<span class="path">${esc(r.sub||'')}</span>${r.de?`<span class="mxde">${esc(r.de)}</span>`:''}${r.frag?`<span class="frag" dir="${d}"${d==='rtl'?' lang="he"':''}>${ar?ar.map(k=>`<span class="dsk${k===r.li?' on':''}">${dsHtml(dsLine(k)[3],k===r.li?r.raw[1]:null)}</span>`).join(''):mxText(r)}</span>`:''}</${T}>${r.li!=null?`<button type="button" class="linkbtn mxn" data-dsnear="${r.li}" aria-expanded="${nr}">${nr?'Only this line':'Lines around it'}</button>`:''}<div class="tagrow">${tags(t,i)}</div></li>`}
+ return`<li class="mxr${t?' t-'+t:''}"><${T} class="open"${link?` href="${esc(r.u)}" target="_blank" rel="noopener"`:''}>${mxTags(r)}<span class="ref"><bdi>${esc(r.ti||r.ref)}</bdi></span>${r.si?`<span class="heref"><bdi>${esc(r.si)}</bdi></span>`:''}<span class="path">${esc(r.sub||'')}${r.cp&&MX.src==='dss'&&rk()==='conn'?(c=>c?' · '+c:'')(cnTag(r)):''}${r.li!=null&&r.cp?' · '+esc(`${r.cp}, ${dsWhere(dsLine(r.li))}`):''}</span>${r.de?`<span class="mxde">${esc(r.de)}</span>`:''}${r.frag?`<span class="frag" dir="${d}"${d==='rtl'?' lang="he"':''}>${ar?ar.map(k=>`<span class="dsk${k===r.li?' on':''}">${dsHtml(dsLine(k)[3],k===r.li?r.raw[1]:null)}</span>`).join(''):mxText(r)}</span>`:''}</${T}>${r.li!=null?`<button type="button" class="linkbtn mxn" data-dsnear="${r.li}" aria-expanded="${nr}">${nr?'Only this line':'Lines around it'}</button>`:''}${r.v?mxCp(r):''}<div class="tagrow">${tags(t,i)}</div></li>`}
 function mxLine(r){
  if(r.load)return mxCard(r);const t=tagOf(r.ref),h=mxText(r),a=h.indexOf('<mark>'),z=h.lastIndexOf('</mark>'),link=r.x==='gen'&&r.u,T=link?'a':'div',d=a<0?'ltr':dirOf(r.frag);
- return`<li class="kw${t?' t-'+t:''}"><${T} class="kwrow"${link?` href="${esc(r.u)}" target="_blank" rel="noopener"`:''} dir="${d}"><span class="kpre"><span>${a<0?'':h.slice(0,a)}</span></span><span class="kkey">${a<0?esc(gnShort(r.de||r.ref,40)):h.slice(a+6,z).replace(/<\/?mark>/g,'')}</span><span class="kpost"><span>${a<0?'':h.slice(z+7)}</span></span><span class="kref">${mxTag(r.x)} · <bdi>${esc(r.si?r.ti+' ('+r.si+')':r.ti||r.ref)}</bdi>${r.dt?' · '+esc(r.dt):''}${mxNt(r)?' · '+esc(mxNt(r)):''}${t?' · '+TAGS[t]:''}</span></${T}></li>`}
+ return`<li class="kw${t?' t-'+t:''}"><${T} class="kwrow"${link?` href="${esc(r.u)}" target="_blank" rel="noopener"`:''} dir="${d}"><span class="kpre"><span>${a<0?'':h.slice(0,a)}</span></span><span class="kkey">${a<0?esc(gnShort(r.de||r.ref,40)):h.slice(a+6,z).replace(/<\/?mark>/g,'')}</span><span class="kpost"><span>${a<0?'':h.slice(z+7)}</span></span><span class="kref">${r.cp?mxTags({...r,nt:''}).replace(/<small>.*?<\/small>/g,'').replace('</span><span class="mxt',' · </span><span class="mxt'):mxTag(r.x)} · <bdi>${esc(r.cp?r.ref:r.si?r.ti+' ('+r.si+')':r.ti||r.ref)}</bdi>${r.dt?' · '+esc(r.dt):''}${mxNt(r)?' · '+esc(mxNt(r)):''}${t?' · '+TAGS[t]:''}</span></${T}>${r.v?mxCp(r):''}</li>`}
 /* the source buttons above the list and the credits below it */
 function drawMx(){
  const x=!S.vis&&!S.cmp&&!mxTagV()&&S.q&&!S.err?mxWord():null,B=$('#mxBox'),F=$('#mxFoot'),on=!!x&&mxOn(),bad=!!x&&(MX.err.ds||MX.err.gn||MX.err.mdr);
  B.hidden=!on&&!bad;F.hidden=!on;if(B.hidden)return on;
- const A=mxAll(),n={sef:S.total,gen:A.gen.length,dss:A.dss.length},sum=n.sef+n.gen+n.dss;
+ const A=mxAll(),n={sef:S.total,gen:A.gen.length,dss:A.dss.length},sum=n.sef+A.all.length,W=[...A.V.values()],both=W.filter(t=>t.b.in).length,cps=W.reduce((a,t)=>a+mxScr(t).length,0);
  $('#mxSrc').innerHTML=[['all','All sources',sum],['sef',MX_N.sef,n.sef],...(gnHas(x)?[['gen',MX_N.gen,n.gen]]:[]),...(x.l==='he'&&srcOn('dss')?[['dss',MX_N.dss,n.dss]]:[])].map(([k,l,c])=>`<button type="button" data-mx="${k}" aria-pressed="${MX.src===k}">${l}<em>${k==='sef'||k==='all'?(S.est?'about ':'')+cntN(c,S.est):c.toLocaleString()}</em></button>`).join('');
- const lost=(MX.ds||[]).reduce((a,b)=>a+b.hits.filter(h=>h.lost).length,0),M=MX.mdr,opt=(id,on,t)=>{const l=$(id);l.hidden=!t;l.querySelector('input').checked=on;l.querySelector('span').textContent=t||''};
+ const lost=new Set((MX.ds||[]).flatMap(b=>b.hits.filter(h=>h.lost).map(h=>h.i))).size,M=MX.mdr,opt=(id,on,t)=>{const l=$(id);l.hidden=!t;l.querySelector('input').checked=on;l.querySelector('span').textContent=t||''};
  opt('#mxMid',MX.mid,M&&M.rows.length?`Add ${M.rows.length} example${M.rows.length===1?'':'s'} read by a computer, from about ${M.n.toLocaleString()} Geniza manuscripts`:'');
  opt('#mxRb',MX.rb,lost?`Add ${lost.toLocaleString()} scroll line${lost===1?'':'s'} where editors filled in the word`:'');
  const o=rk(),dt=!mxEven(o)&&MX.src!=='sef'?[A.dss.length&&MX.src!=='gen'?'The scrolls are placed at about 100 BCE.':'',A.gen.length&&MX.src!=='dss'?'Geniza papers with no date are placed at about 1100, when most were written.':'']:[];
- $('#mxNote').textContent=[...dt,S.collected&&MX.src==='all'&&A.all.length?mxEven(o)?'The full list has the other sources mixed in among Sefaria’s results.':'In the full list, the other sources come after Sefaria’s results.':'','Charts in Patterns count Sefaria only.'].filter(Boolean).join(' ');
+ $('#mxNote').textContent=[W.length&&MX.src!=='gen'?`A Bible verse counts once, however many scrolls copy it: ${cps.toLocaleString()} scroll cop${cps===1?'y':'ies'} of ${W.length.toLocaleString()} verse${W.length===1?'':'s'}, ${both===W.length?W.length===1?'also in Sefaria’s results':'all also in Sefaria’s results':`${both.toLocaleString()} of them also in Sefaria’s results`}.`:'',...dt,S.collected&&MX.src==='all'&&A.all.length?mxEven(o)?'The full list has the other sources mixed in among Sefaria’s results.':'In the full list, the other sources come after Sefaria’s results.':'','Charts in Patterns count Sefaria only.'].filter(Boolean).join(' ');
  const er=$('#mxErr');er.hidden=!bad;if(bad)er.innerHTML=`Couldn’t load the ${esc([MX.err.ds?'Dead Sea Scrolls':'',MX.err.gn||MX.err.mdr?'Cairo Geniza':''].filter(Boolean).join(' and '))} results just now. <button type="button" class="nclear" id="mxAgain">Try again</button>`;
  $('#mxKey').hidden=!A.dss.length;return on}
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(b=q('[data-mx]')){MX.src=b.dataset.mx;S.cpage=0;S.page=0;track('source-filter',{source:MX.src});render();const n=$(`[data-mx=${MX.src}]`);if(n)n.focus({preventScroll:true});return}
  if(q('#mxAgain')){MX.key='';render();return}
+ if(b=q('[data-dsv]')){const f=b.dataset.dsv,t=mxAll().V.get(f),show=()=>{render();const n=[...document.querySelectorAll('[data-dsv]')].find(x=>x.dataset.dsv===f);if(n)n.focus({preventScroll:true})};if(!t)return;if(MX.op.has(f)){MX.op.delete(f);show();return}
+  b.textContent='Loading…';dsLoad(t.hits.map(h=>h.i)).then(()=>{MX.op.add(f);show()},()=>{b.textContent='Couldn’t load the copies. Try again'});return}
  if(b=q('[data-dsnear]')){const i=+b.dataset.dsnear,show=()=>{render();const n=$(`[data-dsnear="${i}"]`);if(n)n.focus({preventScroll:true})};if(MX.near.has(i)){MX.near.delete(i);show();return}
   const L=[];for(let k=-3;k<=3;k++)if(i+k>=0&&i+k<DS.m.lines)L.push(i+k);dsLoad(L).then(()=>{MX.near.add(i);show()},()=>{b.textContent='Couldn’t load the lines. Try again'})}});
 document.addEventListener('change',e=>{const k={mxMidI:'mid',mxRbI:'rb'}[e.target.id];if(k){MX[k]=e.target.checked;S.cpage=0;S.page=0;render()}});
