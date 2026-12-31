@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mareh Makom: search a word across Jewish texts</title>
-<meta name="description" content="Explore a word or phrase across Jewish textual history. Count, chart and map every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
+<meta name="description" content="Explore a word or phrase across Jewish history. Count, chart and map every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
 <meta name="google-site-verification" content="qFSFPNahJgDud4vaHt0QYQNItlwrr94UpGjkJSYSTtc">
 <link rel="canonical" href="https://marehmakom.org/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Mareh Makom","alternateName":["מראה מקום","marehmakom.org"],"url":"https://marehmakom.org/"}</script>
@@ -17,14 +17,14 @@
 <meta property="og:site_name" content="Mareh Makom">
 <meta property="og:url" content="https://marehmakom.org/">
 <meta property="og:title" content="Mareh Makom · מראה מקום">
-<meta property="og:description" content="Explore a word or phrase across Jewish textual history. Count, chart and map every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
+<meta property="og:description" content="Explore a word or phrase across Jewish history. Count, chart and map every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
 <meta property="og:image" content="https://marehmakom.org/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mareh Makom: explore a word or phrase across Jewish textual history">
+<meta property="og:image:alt" content="Mareh Makom: explore a word or phrase across Jewish history">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Mareh Makom · מראה מקום">
-<meta name="twitter:description" content="Explore a word or phrase across Jewish textual history. Count, chart and map every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
+<meta name="twitter:description" content="Explore a word or phrase across Jewish history. Count, chart and map every result. Narrow them by corpus, book or century. Tag, annotate and export what you need.">
 <meta name="twitter:image" content="https://marehmakom.org/preview.png">
 <link rel="preconnect" href="https://www.sefaria.org" crossorigin>
 <link rel="preload" href="fonts/public-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -128,9 +128,10 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 #hmGo::after{content:"";position:absolute;inset:-11px -8px}
 @media(max-width:659px){#homeMap .hmf{font-size:12px;grid-template-columns:minmax(0,1fr) auto}#homeMap .dot #hmTip{grid-column:1}#hmGo{grid-column:2}#homeMap .hmf:not(.dot) #hmTip{display:none}}
 @media(max-width:350px){#homeMap .hmf{font-size:11px;gap:8px}}
+@media(max-width:380px){html body header h1{font-size:calc((100vw - 32px)/11.5)}}
 @media(max-width:899px){#hmBox{height:145px}html body h1{margin-top:14px}html body .lede{margin:2px 0 20px;font-size:16.8px;line-height:1.4}}
 @media(min-width:900px){html body header{padding-block:28px 48px}html body h1{margin-top:20px;margin-bottom:12px}
- html body .lede{max-width:none;margin:0 0 24px;font-size:clamp(19.4px,2.84vw,31px);line-height:1.3}body .lede br{display:none}html body .modes{margin-top:16px}html body .langs{margin-top:18px}}
+ html body .lede{max-width:none;margin:0 0 24px;font-size:clamp(16.8px,2.46vw,26.8px);line-height:1.35}body .lede br{display:none}html body .modes{margin-top:16px}html body .langs{margin-top:18px}}
 /* the search area: what to do, one box with one button, its settings, then examples */
 .does{display:flex;gap:0 26px;margin:0 0 12px}
 .does button{border:0;border-bottom:3px solid transparent;background:none;color:rgba(255,255,255,.78);font:600 17px/1.25 "Public Sans",system-ui,sans-serif;padding:8px 0 7px;min-height:44px;cursor:pointer}
@@ -403,7 +404,7 @@ body.tracing main>.results{display:none}
    <div id="hmBox"></div>
    <div class="hmf"><h2 id="hmH"><bdi lang="he" dir="rtl">מראה מקום</bdi> passages citing one another</h2><span id="hmTip"></span><button type="button" id="hmGo" aria-label="See all charts for מראה מקום">See all charts</button></div>
   </section>
-    <h1>Explore a word or phrase<br>across Jewish textual history</h1>
+    <h1>Explore a word or phrase<br>across Jewish history</h1>
   <p class="lede">Search 30 centuries and half a billion words</p>
   <script>/* the tagline is as wide as the headline's longest line, whatever either says; the sizes in the style sheet are only the starting point */
   (()=>{const h=document.querySelector('header h1'),l=document.querySelector('header .lede');if(!h||!l)return;
@@ -1401,7 +1402,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
    <button type="button" class="btn" id="fbOpen" aria-expanded="false" aria-controls="fbAbout">Give feedback</button>
    <div id="fbAbout" hidden></div>
    <h3>Share Mareh Makom</h3>
-   <div class="share" id="shareRow"><button type="button" data-share="native" hidden>Share…</button><button type="button" data-share="copy">Copy link</button><a data-share="email" href="mailto:?subject=Mareh%20Makom&amp;body=Explore%20a%20word%20or%20phrase%20across%20Jewish%20textual%20history%3A%20https%3A%2F%2Fmarehmakom.org%2F">Email</a><a data-share="whatsapp" href="https://wa.me/?text=Explore%20a%20word%20or%20phrase%20across%20Jewish%20textual%20history%3A%20https%3A%2F%2Fmarehmakom.org%2F" target="_blank" rel="noopener">WhatsApp</a></div>
+   <div class="share" id="shareRow"><button type="button" data-share="native" hidden>Share…</button><button type="button" data-share="copy">Copy link</button><a data-share="email" href="mailto:?subject=Mareh%20Makom&amp;body=Explore%20a%20word%20or%20phrase%20across%20Jewish%20history%3A%20https%3A%2F%2Fmarehmakom.org%2F">Email</a><a data-share="whatsapp" href="https://wa.me/?text=Explore%20a%20word%20or%20phrase%20across%20Jewish%20history%3A%20https%3A%2F%2Fmarehmakom.org%2F" target="_blank" rel="noopener">WhatsApp</a></div>
    <h3>Contribute</h3>
    <p>Financial contributions are greatly appreciated. All money is used directly to support the technology needed to maintain and build this site.</p>
    <a class="btn" id="supGo" href="https://buy.stripe.com/aFadR96e026y1hQ5Nl48000" target="_blank" rel="noopener">Contribute through Stripe</a>
@@ -5993,7 +5994,7 @@ $('#fbOpen').addEventListener('click',()=>{fbShow(true);const b=$('#fbAbout butt
 function openAbout(sec){const d=$('#aboutDlg');if(!d)return;if(!d.open)d.showModal();d.scrollTop=0;if(sec==='feedback')fbShow(true);if(sec){const h=$('#'+sec);if(h){d.scrollTop+=h.getBoundingClientRect().top-d.getBoundingClientRect().top-12;h.focus({preventScroll:true})}}track('about',{part:sec||'top'})}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-about]');if(!a)return;e.preventDefault();openAbout(a.dataset.about)});
 ['#aboutClose','#aboutX'].forEach(x=>$(x).addEventListener('click',()=>$('#aboutDlg').close()));
-const SHARE_URL='https://marehmakom.org/',SHARE_TXT='Explore a word or phrase across Jewish textual history';
+const SHARE_URL='https://marehmakom.org/',SHARE_TXT='Explore a word or phrase across Jewish history';
 if(navigator.share){const b=$('#shareRow [data-share=native]'),ua=navigator.userAgent;b.textContent=/iPhone|iPad|iPod|Macintosh/.test(ua)?'AirDrop & more':/Android/.test(ua)?'Quick Share & more':'Share…';b.hidden=false}
 $('#shareRow').addEventListener('click',async e=>{const b=e.target.closest('[data-share]');if(!b)return;const via=b.dataset.share;track('share',{via});
  if(via==='native'){e.preventDefault();try{await navigator.share({title:'Mareh Makom',text:SHARE_TXT,url:SHARE_URL})}catch(x){}}
