@@ -128,6 +128,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 #hmGo::after{content:"";position:absolute;inset:-11px -8px}
 @media(max-width:659px){#homeMap .hmf{font-size:12px;grid-template-columns:minmax(0,1fr) auto}#homeMap .dot #hmTip{grid-column:1}#hmGo{grid-column:2}#homeMap .hmf:not(.dot) #hmTip{display:none}}
 @media(max-width:350px){#homeMap .hmf{font-size:11px;gap:8px}}
+@media(min-width:1100px){header h1{white-space:nowrap}header h1 br{display:none}html body header .lede{font-size:24px}}/* wide screens: the headline on one line, the tagline smaller than it */
 @media(max-width:380px){html body header h1{font-size:calc((100vw - 32px)/11.5)}}
 @media(max-width:899px){#hmBox{height:145px}html body h1{margin-top:14px}html body .lede{margin:2px 0 20px;font-size:16.8px;line-height:1.4}}
 @media(min-width:900px){html body header{padding-block:28px 48px}html body h1{margin-top:20px;margin-bottom:12px}
@@ -404,12 +405,12 @@ body.tracing main>.results{display:none}
    <div id="hmBox"></div>
    <div class="hmf"><h2 id="hmH"><bdi lang="he" dir="rtl">מראה מקום</bdi> passages citing one another</h2><span id="hmTip"></span><button type="button" id="hmGo" aria-label="See all charts for מראה מקום">See all charts</button></div>
   </section>
-    <h1>Explore a word or phrase<br>across Jewish history</h1>
+    <h1>Explore a word or phrase <br>across Jewish history</h1>
   <p class="lede">Search 30 centuries and half a billion words</p>
-  <script>/* the tagline is as wide as the headline's longest line, whatever either says; the sizes in the style sheet are only the starting point */
+  <script>/* where the headline takes two lines (under 1100px), the tagline is as wide as its longest line, whatever either says; the sizes in the style sheet are only the starting point. On one line the style sheet's size stays */
   (()=>{const h=document.querySelector('header h1'),l=document.querySelector('header .lede');if(!h||!l)return;
   const wide=e=>{const r=document.createRange();r.selectNodeContents(e);const b=[...r.getClientRects()];return b.length?Math.max(...b.map(x=>x.right))-Math.min(...b.map(x=>x.left)):0};
-  const fit=()=>{const w=wide(h);if(!w)return;l.style.whiteSpace='nowrap';l.style.fontSize='20px';const n=wide(l),px=20*w/n;if(px<14){l.style.whiteSpace=l.style.fontSize='';return}l.style.fontSize=(Math.floor(px*100)/100)+'px'};
+  const fit=()=>{const w=wide(h);if(!w)return;if(matchMedia('(min-width:1100px)').matches){l.style.whiteSpace=l.style.fontSize='';return}l.style.whiteSpace='nowrap';l.style.fontSize='20px';const n=wide(l),px=20*w/n;if(px<14){l.style.whiteSpace=l.style.fontSize='';return}l.style.fontSize=(Math.floor(px*100)/100)+'px'};
   fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(h);if(document.fonts)document.fonts.ready.then(fit)})()</script>
   <div class="does" role="group" aria-label="What to look up"><button type="button" id="wdBtn" aria-pressed="true">Word or phrase</button><button type="button" id="qtBtn" aria-pressed="false" aria-label="Trace a quotation"><span class="lg">Trace a quotation</span><span class="sm">Quotation</span></button><button type="button" id="ckBtn" aria-pressed="false" aria-label="Check an AI answer"><span class="lg">Check an AI answer</span><span class="sm">AI answer</span></button></div>
   <form class="q" id="qform" role="search">
