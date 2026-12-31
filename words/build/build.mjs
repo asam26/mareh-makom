@@ -1,8 +1,24 @@
 /* Makes words/<slug>/index.html, words/index.html and ../sitemap.xml from words/build/data/*.json.
-   Run: node words/build/build.mjs. The pages are plain HTML, so search engines can read all of it. */
+   Run: node words/build/build.mjs. The pages are plain HTML, so search engines can read all of it.
+   After a person has reviewed a page: node words/build/build.mjs --reviewed <slug> <YYYY-MM-DD> ["who"]. See README.md. */
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 const here=new URL('.',import.meta.url),root=new URL('../../',here),site='https://marehmakom.org/';
 const W=fs.readdirSync(new URL('data/',here)).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(new URL('data/'+f,here),'utf8')));
+/* A review covers the exact words the person read. "text" is a fingerprint of every field in the data file, new ones included,
+   leaving out plain numbers and the fields named here, so any later change to the words ends the review. */
+const COUNTS=['by','review','cent','undated','total','est','corpora','usual','hi','asOf','iso'];
+const print=w=>createHash('sha256').update(JSON.stringify(w,(k,v)=>COUNTS.includes(k)?undefined:typeof v==='number'?0:v)).digest('hex').slice(0,12);
+const [flag,slug,date,who="the site’s creator"]=process.argv.slice(2);
+if(flag){
+ const w=W.find(x=>x.slug===slug);
+ if(flag!=='--reviewed'||!w||!/^\d{4}-\d\d-\d\d$/.test(date||'')||isNaN(Date.parse(date)))throw Error('Use: --reviewed <slug> <YYYY-MM-DD> ["who"]');
+ w.review={by:who,date,text:print(w)};
+ fs.writeFileSync(new URL(`data/${slug}.json`,here),JSON.stringify(w,null,1)+'\n');
+}
+const rev=w=>w.review&&w.review.text===print(w)?w.review:null;
+for(const w of W)if(w.review&&!rev(w))console.warn(`${w.slug}: the text changed after its review, so the page says "not reviewed"`);
+const dayOf=d=>new Date(d+'T00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const he=s=>esc(s).replace(/[\u0590-\u05ff]+(?: [\u0590-\u05ff]+)*/g,m=>`<bdi lang="he" dir="rtl">${m}</bdi>`);
 const sef=r=>'https://www.sefaria.org/'+encodeURI(r.replace(/ (?=[\d]+[ab]?(:|$))/,'.').replace(/ /g,'_').replace(/:/g,'.'));
@@ -59,7 +75,7 @@ function word(w){
 <h1><bdi lang="he" dir="rtl">${w.he}</bdi> <span>${esc(w.en)}</span></h1>
 <p class="gloss">${esc(w.gloss)}</p>
 <p class="also">${esc(w.also)}</p>
-<p class="ai"><a href="../../#ai">Written by AI</a> Claude, an AI model, wrote the explanations on this page. No scholar has checked them. The passages and counts come from Sefaria.</p>
+<p class="ai">${rev(w)?`<a class="rv" href="../../#ai">Written by AI, reviewed</a> Claude, an AI model, wrote the explanations on this page. Reviewed by ${esc(rev(w).by)} on ${dayOf(rev(w).date)}.`:`<a href="../../#ai">Written by AI, not reviewed</a> Claude, an AI model, wrote the explanations on this page. No person has reviewed them.`} The passages and counts come from Sefaria.</p>
 <div class="intro">${w.intro.map(p=>`<p>${link(p)}</p>`).join('')}</div>
 <div class="go"><p>${tot(w,1)} passages in Sefaria’s library match this word</p><div><a class="btn pri" href="${find(w.q,x)}">Read the passages</a><a class="btn" href="${find(w.q,x+'&view=visual')}">See all the charts</a></div></div>
 <section><h2>What stands out</h2><div class="found">${w.found.map(([t,p])=>`<div><h3>${esc(t)}</h3><p>${link(p)}</p></div>`).join('')}</div></section>
@@ -78,7 +94,7 @@ ${others.length?`<section><h2>More words</h2><p class="more">${others.map(x=>`<a
 <div class="go end"><p>Trace any word or phrase the same way</p><div><a class="btn pri" href="../../">Search Mareh Makom</a></div></div>`,`words/${w.slug}/preview.jpg`,`${w.he}, ${w.en}: ${w.gloss}. Passages by century, ${tot(w).toLowerCase()} in all`)}
 for(const w of W){fs.mkdirSync(new URL(`words/${w.slug}/`,root),{recursive:true});fs.writeFileSync(new URL(`words/${w.slug}/index.html`,root),word(w))}
 fs.writeFileSync(new URL('words/index.html',root),page('../','words/','Hebrew words through Jewish history · Mareh Makom','Short guides to Hebrew words: what each one means, when it appears across Jewish texts, and which books use it most.',{'@context':'https://schema.org','@type':'CollectionPage',name:'Hebrew words through Jewish history',url:site+'words/'},
-`<nav aria-label="Breadcrumb" class="crumb"><a href="../">Mareh Makom</a> › Words</nav><h1><span>Hebrew words through Jewish history</span></h1><p class="ai"><a href="../#ai">Written by AI</a> Claude, an AI model, wrote the explanations on these pages. No scholar has checked them. The passages and counts come from Sefaria.</p><ul class="phr">${W.map(w=>`<li><a href="${w.slug}/" lang="he" dir="rtl">${w.he}</a><p><a class="en" href="${w.slug}/">${esc(w.en)}</a> ${esc(w.gloss)}</p><small>${tot(w)} passages</small></li>`).join('')}</ul>`));
+`<nav aria-label="Breadcrumb" class="crumb"><a href="../">Mareh Makom</a> › Words</nav><h1><span>Hebrew words through Jewish history</span></h1><p class="ai">${W.some(rev)?"":`<a href="../#ai">Written by AI, not reviewed</a> `}Claude, an AI model, wrote the explanations on these pages. ${W.some(rev)?"The ones marked “Reviewed” have been reviewed by a person, named on the page.":"No person has reviewed them yet."} The passages and counts come from Sefaria.</p><ul class="phr">${W.map(w=>`<li><a href="${w.slug}/" lang="he" dir="rtl">${w.he}</a><p><a class="en" href="${w.slug}/">${esc(w.en)}</a> ${esc(w.gloss)}${rev(w)?' <b class="rv">Reviewed</b>':''}</p><small>${tot(w)} passages</small></li>`).join('')}</ul>`));
 /* the sitemap's other pages are kept as they are */
 const day=W.map(w=>w.iso).sort().pop(),sm=new URL('sitemap.xml',root),old=fs.readFileSync(sm,'utf8').split('\n').filter(l=>!l.includes(site+'words/'));
 old.splice(old.indexOf('</urlset>'),0,...[['words/',day],...W.map(w=>[`words/${w.slug}/`,w.iso])].map(([p,d])=>`  <url><loc>${site}${p}</loc><lastmod>${d}</lastmod></url>`));
