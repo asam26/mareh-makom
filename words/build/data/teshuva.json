@@ -9,7 +9,8 @@
  "title": "Teshuva (תשובה) in Jewish texts: meaning and history",
  "description": "What Teshuva means, when the word appears across Jewish texts, which books use it most, its common phrases, and the passages teachers use today.",
  "intro": [
-  "Teshuva comes from the root שוב, “to return”. In religious life it means repentance: seeing that you did wrong, stopping, putting it right and coming back to who you should be.",
+  "Teshuva comes from the root שוב, “to return”. In religious life it means repentance: seeing that you did wrong, stopping, putting it right and coming back to who you should be. The ten days from Rosh Hashanah to Yom Kippur are called עשרת ימי תשובה, the ten days of teshuva.",
+  "The Bible has the idea, in the prophets’ call to return to God ([[Hosea 14:2]]), but the noun becomes the usual name for repentance only later, above all in the writings of the early rabbis. They asked what repentance can and cannot repair. In the 12th century Maimonides gave it its own section of Jewish law, and in the 20th Rav Kook described it as something at work through a whole life.",
   "The same word means “answer”. For more than a thousand years rabbis have replied in writing to questions about Jewish law, and each reply is called a teshuva."
  ],
  "found": [
@@ -280,5 +281,96 @@
    "Targum",
    1
   ]
+ ],
+ "sources": [
+  {
+   "ref": "I Samuel 7:17",
+   "when": "Bible",
+   "title": "Going home",
+   "he": "וּתְשֻׁבָתוֹ הָרָמָתָה כִּי־שָׁם בֵּיתוֹ",
+   "mark": [
+    "ותשבתו"
+   ],
+   "en": "And his return was to Ramah, for there was his house",
+   "credit": "JPS, 1917",
+   "note": "The word at its plainest. The prophet Samuel travels from town to town as a judge, and his “teshuva” is the trip back to his own house."
+  },
+  {
+   "ref": "Hosea 14:2-3",
+   "when": "Bible",
+   "title": "Come back to God",
+   "he": "שׁוּבָה יִשְׂרָאֵל עַד יְהֹוָה אֱלֹהֶיךָ כִּי כָשַׁלְתָּ בַּעֲוֺנֶךָ׃ … קְחוּ עִמָּכֶם דְּבָרִים וְשׁוּבוּ אֶל־יְהֹוָה",
+   "mark": [
+    "שובה",
+    "ושובו"
+   ],
+   "en": "Return, O Israel, unto the LORD thy God; For thou hast stumbled in thine iniquity. … Take with you words, And return unto the LORD",
+   "credit": "JPS, 1917",
+   "note": "The verb, not yet the noun. Returning is now something you do toward God, and what you bring is words. This passage is read in synagogue on the Shabbat before Yom Kippur."
+  },
+  {
+   "ref": "Mishnah Yoma 8:9",
+   "when": "About 200",
+   "title": "What it cannot do alone",
+   "he": "הָאוֹמֵר, אֶחֱטָא וְאָשׁוּב, אֶחֱטָא וְאָשׁוּב, אֵין מַסְפִּיקִין בְּיָדוֹ לַעֲשׂוֹת תְּשׁוּבָה. … עֲבֵרוֹת שֶׁבֵּין אָדָם לַחֲבֵרוֹ, אֵין יוֹם הַכִּפּוּרִים מְכַפֵּר, עַד שֶׁיְּרַצֶּה אֶת חֲבֵרוֹ.",
+   "mark": [
+    "תשובה"
+   ],
+   "en": "With regard to one who says: I will sin and then I will repent, I will sin and I will repent, Heaven does not provide him the opportunity to repent … for transgressions between a person and another, Yom Kippur does not atone until he appeases the other person.",
+   "credit": "William Davidson Edition",
+   "note": "Now the noun means repentance, and it has limits. You cannot plan on it in advance, and a wrong to someone else has to be put right with that person."
+  },
+  {
+   "ref": "Yoma 86b:3",
+   "when": "About 500",
+   "title": "It can change the past",
+   "he": "גְּדוֹלָה תְּשׁוּבָה שֶׁזְּדוֹנוֹת נַעֲשׂוֹת לוֹ כִּזְכִיּוֹת … כָּאן מֵאַהֲבָה, כָּאן מִיִּרְאָה",
+   "mark": [
+    "תשובה"
+   ],
+   "en": "Great is repentance, as one’s intentional sins are counted for him as merits … when one repents out of love, his sins become like merits; there, when one repents out of fear, his sins are counted as unwitting transgressions.",
+   "credit": "William Davidson Edition",
+   "note": "The Talmud goes further. Repentance can reach back and change what a wrong counts for, and how far depends on why you return: out of love or out of fear."
+  },
+  {
+   "ref": "Teshuvot HaGeonim 53:1",
+   "when": "800 to 1000",
+   "title": "An answer by letter",
+   "he": "וששאלתם מי שמת והניח אלמנה ולא הניח שליש כתובתה מי קוברו תשובה מקופה של צדקה:",
+   "mark": [
+    "תשובה"
+   ],
+   "en": "And you asked: a man died and left a widow, and did not leave even a third of what her marriage contract owed her. Who buries him? Teshuva: the charity fund.",
+   "credit": "",
+   "note": "The other meaning. The heads of the Babylonian academies answered questions sent from far away, and “teshuva” marks where the reply begins. Answers like this one grew into a whole branch of Jewish law.",
+   "ai": true
+  },
+  {
+   "ref": "Mishneh Torah, Repentance 2:1",
+   "when": "About 1180",
+   "title": "The test of real change",
+   "he": "אי זו היא תשובה גמורה? זה שבא לידו דבר שעבר בו, ואפשר בידו לעשותו, ופירש ולא עשה מפני התשובה, לא מיראה ולא מכשלון כח.",
+   "mark": [
+    "תשובה",
+    "התשובה"
+   ],
+   "en": "What is perfect repentance? It is so when an opportunity presents itself for repeating an offence once committed, and the offender, while able to commit the offence, nevertheless refrains from doing so, because he is penitent and not out of fear or failure of vigour.",
+   "credit": "Moses Hyamson",
+   "note": "Maimonides turns the idea into law and gives it a test: the same chance comes again, and this time you choose differently."
+  },
+  {
+   "ref": "Orot HaTeshuvah 2:2-4",
+   "when": "1925",
+   "title": "All at once, or little by little",
+   "he": "התשובה מתחלקת לשני חלקים: תשובה פתאומית, ותשובה הדרגית.",
+   "mark": [
+    "התשובה",
+    "תשובה",
+    "ותשובה"
+   ],
+   "en": "… teshuvah can be divided into two categories: Immediate Teshuvah and Gradual Teshuvah.",
+   "credit": "Sefaria community translation",
+   "note": "Rav Kook, the first Ashkenazi chief rabbi of British-ruled Palestine, describes two ways people change: a sudden flash that remakes someone, and a slow, steady improvement of a whole life."
+  }
  ]
 }

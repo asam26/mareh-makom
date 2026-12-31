@@ -50,6 +50,9 @@ ${body}
 </body>
 </html>
 `;
+/* the sources: short quotations in date order, checked against Sefaria's text when they were added */
+const bare=s=>s.replace(/[^\u05d0-\u05ea]/g,''),marked=(h,m)=>h.split(' ').map(x=>m.includes(bare(x))?`<mark>${esc(x)}</mark>`:esc(x)).join(' ');
+const sources=w=>`<section><h2>The word through time</h2><p class="note">${w.sources.length} short sources, oldest first. The word is marked in each one.</p><ol class="src">${w.sources.map(s=>`<li><p class="when">${esc(s.when)}</p><div><h3>${esc(s.title)}</h3><p class="sh" lang="he" dir="rtl">${marked(s.he,s.mark)}</p><p class="se">${esc(s.en)}</p><p class="ref"><a href="${sef(s.ref)}">${esc(s.ref)}</a> <span>${s.ai?'Translated by Claude, an AI model':'Translation: '+esc(s.credit)}</span></p><p class="sn">${esc(s.note)}</p></div></li>`).join('')}</ol></section>`;
 const cn=k=>k?ord(k)+' century':'Before the 1st century';
 function word(w){
  const mx=Math.max(...w.cent.map(c=>c[1])),cs=w.corpora.slice(0,7),cm=cs[0][1],rest=w.corpora.length-7;
@@ -63,6 +66,7 @@ function word(w){
 <div class="intro">${w.intro.map(p=>`<p>${link(p)}</p>`).join('')}</div>
 <div class="go"><p>${tot(w,1)} passages in Sefaria’s library match this word</p><div><a class="btn pri" href="${find(w.q,x)}">Read the passages</a><a class="btn" href="${find(w.q,x+'&view=visual')}">See all the charts</a></div></div>
 <section><h2>What stands out</h2><div class="found">${w.found.map(([t,p])=>`<div><h3>${esc(t)}</h3><p>${link(p)}</p></div>`).join('')}</div></section>
+${w.sources?.length?sources(w):''}
 <section class="card"><h2>When it appears</h2>
 <p class="note">Each bar is a century. Taller bars mean more passages in books written then.${hi.length?` The red ${hi.length>1?'bars are':'bar is'} unusually high for a word this common.`:''}</p>
 <div class="cols" role="img" aria-label="Passages by century, from ${n(w.cent[0][1])} before the 1st century to a peak of ${n(mx)}. The numbers are in the table below.">${w.cent.map(([k,v])=>`<div title="${cn(k)}: ${n(v)} passages"${hi.includes(k)?' class="hi"':''}><i style="--h:${(v/mx).toFixed(4)}">${hi.includes(k)&&v>=(w.cent[k-1]?.[1]||0)&&v>=(w.cent[k+1]?.[1]||0)?`<em>${n(v)}</em>`:v===mx?`<em class="pk">${n(v)}</em>`:''}</i><span>${k===0?'BCE':[5,10,16,21].includes(k)?ord(k):''}</span></div>`).join('')}</div>
