@@ -156,7 +156,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .does button{border:0;border-bottom:3px solid transparent;background:none;color:rgba(255,255,255,.78);font:600 17px/1.25 "Public Sans",system-ui,sans-serif;padding:8px 0 7px;min-height:44px;cursor:pointer}
 .does .sm{display:none}.does button:hover{color:#fff}.does button[aria-pressed=true]{color:#fff;border-bottom-color:#e9b44c}
 .does button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-header:is([data-m=q],[data-m=c]) :is(#qform,.modes,#scopeNote,#rg,#langBox,#opts,#exs){display:none!important}
+header:is([data-m=q],[data-m=c]) :is(#qform,.modes,#scopeNote,#rg,#srcBox,#langBox,#opts,#exs){display:none!important}
 html body form.q .btn{flex:0 0 auto;padding-inline:30px}
 html body .modes{margin-top:8px;gap:4px}
 html body .modes>button{border-color:transparent;padding-inline:12px;color:rgba(255,255,255,.9)}
@@ -194,8 +194,12 @@ html body .results>.sech{border-bottom:0;padding-bottom:0}html body .results>.se
 .avd p{margin:0 0 14px;font-size:14px;line-height:1.45}
 .avk{list-style:none;margin:4px 0 12px;padding:0;display:grid;gap:8px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,24em),1fr))}.avk li{display:grid;grid-template-columns:9.6em minmax(0,1fr);gap:12px;align-items:center;font-size:14px;line-height:1.35}html body header #opts .avk .qex{font-family:var(--he);font-size:16px;padding:7px 8px}
 html body #opts{margin-top:16px;padding:0;background:none;border-radius:0}.avd summary::after{margin-inline-start:0!important}.avd summary{width:fit-content}
-#langBox{margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.1);font-size:14px;line-height:1.45}#langBox[hidden]{display:none}#langBox label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}#langBox p{margin:10px 0 0;max-width:80ch}
+#srcBox,#langBox{max-width:680px}#langBox{margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.1);font-size:14px;line-height:1.45}#langBox[hidden],#srcBox[hidden]{display:none}#langBox label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}#langBox p{margin:10px 0 0;max-width:80ch}
 @media(max-width:359px){html body header .modes button{padding-inline:4px!important;font-size:13.5px!important;font-weight:500!important}}
+#srcBox{margin-top:14px;padding:14px 16px 10px;border-radius:12px;background:rgba(255,255,255,.1);font-size:14px;line-height:1.45}#srcBox h5{margin:0 0 4px;font-size:15px;font-weight:600}#srcBox p{margin:10px 0 0}
+#srcMenu{list-style:none;margin:0;padding:0}#srcMenu li,#srcMenu .sw{display:flex;align-items:center;justify-content:space-between;gap:16px}#srcMenu li{min-height:52px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.18)}#srcMenu .sw{flex:1;min-height:44px;cursor:pointer}#srcMenu b{font-weight:500;font-size:16px;line-height:1.3}#srcMenu small{display:block;font-size:13.5px;font-weight:400;color:rgba(255,255,255,.8)}#srcMenu em{font-style:normal;font-size:14px;white-space:nowrap}
+#srcMenu .sw input{background:rgba(255,255,255,.35)!important}#srcMenu .sw input:checked{background:#fff!important}#srcMenu .sw input:checked::after{background:#26334f}#srcMenu .sw input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.srcgo{display:flex;flex-wrap:wrap;gap:0 24px}.srcgo button{border:0;background:none;padding:0;min-height:44px;color:#fff;font:500 15px/1.3 "Public Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 #langSel{font:500 16px/1.2 "Public Sans",system-ui,sans-serif;min-height:44px;width:min(100%,340px);padding:8px 12px;border-radius:10px;border:0;background:#fff;color:#1b1815}#langWks:not(:empty){margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.18);max-height:280px;overflow:auto}#langWks h4{margin:0 0 6px;font-size:15px}#langWks a{color:#fff}
 </style>
 </head>
@@ -437,7 +441,7 @@ body.tracing main>.results{display:none}
   </form>
   <div class="modes" role="group" aria-label="Search options">
    <span id="scopeChips" style="display:contents"></span><button type="button" id="scopeBtn" aria-expanded="false" aria-controls="rg">Whole library ▾</button>
-   <button type="button" id="srcBtn" data-src="search" aria-haspopup="dialog">All sources ▾</button>
+   <button type="button" id="srcBtn" aria-expanded="false" aria-controls="srcBox">All sources ▾</button>
    <button type="button" id="langBtn" aria-expanded="false" aria-controls="langBox">Languages ▾</button>
   </div>
   <div id="qtBox" hidden>
@@ -465,6 +469,12 @@ body.tracing main>.results{display:none}
    <h5>Or pick a corpus</h5>
    <div class="qk"><button type="button" data-rgp="Tanakh">Tanakh</button><button type="button" data-rgp="Mishnah">Mishnah</button><button type="button" data-rgp="Talmud">Talmud</button><button type="button" data-rgp="Midrash">Midrash</button><button type="button" data-rgp="Halakhah">Halakhah</button><button type="button" data-rgp="Kabbalah">Kabbalah</button><button type="button" data-rgp="Chasidut">Chasidut</button></div>
    <p id="rgHelp">Type a book, a section such as Talmud or Rashi, or a century such as 12th century. Hebrew titles work too.</p>
+  </div>
+  <div id="srcBox" hidden>
+   <h5>Texts you’re searching</h5>
+   <ul id="srcMenu"></ul>
+   <p id="srcMore"></p>
+   <p class="srcgo"><button type="button" id="srcAll2"></button><button type="button" data-src="search">About all the data sources</button></p>
   </div>
   <div id="langBox" hidden>
    <label for="langSel">See what you can search in each language</label>
@@ -6029,19 +6039,26 @@ function srcList(){$('#srcList').innerHTML=SRC.map(x=>`<li data-li="${x.id}"><h3
  srcSync()}
 function srcSync(){const n=SRC.filter(x=>srcOn(x.id)).length;
  $('#srcBtn').innerHTML=(n===SRC.length?'All sources':n===1?'Sefaria only':n+' of '+SRC.length+' sources')+' ▾';
- $('#srcAll').hidden=SRC.length<3;$('#srcAll').textContent=n===1?'Turn all on':'Use Sefaria only';
+ $('#srcAll').hidden=SRC.length<3;$('#srcAll').textContent=$('#srcAll2').textContent=n===1?'Turn all on':'Use Sefaria only';
  document.querySelectorAll('[data-srcid]').forEach(i=>{const on=srcOn(i.dataset.srcid);i.checked=on;const t=i.parentElement.querySelector('span');if(t)t.textContent=on?'On':'Off'});
  document.querySelectorAll('#srcList [data-li]').forEach(l=>l.classList.toggle('off',!srcOn(l.dataset.li)));
  store.set('srcOff',[...srcOff]);fmSrc()}
 /* a switch changed: hide the source’s card, or show it and let it load when it is next near the screen */
 function srcApply(){if(onW())renderUse();if(S.q&&!S.vis&&!S.cmp){S.page=S.cpage=0;MX.src='all';render()}if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){U[k]=null;LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawIlan();drawBy();lzWatch()}
+/* the menu under the search box: the collections that add passages to the results. The rest add cards, and are switched in the Data sources pop-up */
+const SRC_TX=['by','dic','iip','dss','pgp','mid'],SRC_SAY={by:'modern Hebrew literature',dic:'rabbinic books, read by a computer',iip:'about 5,100 of them',dss:'about 2,000 years old',pgp:'Cairo Geniza letters and lists',mid:'Geniza pages read by a computer, added when you ask'};
+$('#srcMenu').innerHTML='<li><b>Sefaria<small>the main library</small></b><em>Always on</em></li>'+SRC_TX.map(id=>{const x=SRC.find(x=>x.id===id);return `<li><label class="sw"><b>${x.name}<small>${SRC_SAY[id]}</small></b><input type="checkbox" role="switch" data-srcid="${id}"></label></li>`}).join('');
+$('#srcMore').textContent=`${SRC.length-1-SRC_TX.length} more sources add pictures, recordings, definitions and other cards.`;
 srcList();
+/* the menus under the search box open one at a time */
+const MENUS=[['#srcBtn','#srcBox'],['#langBtn','#langBox']],menuSet=(b,x,on)=>{$(x).hidden=!on;$(b).setAttribute('aria-expanded',String(on))};
+MENUS.forEach(([b,x])=>{$(b).addEventListener('click',()=>{const on=$(x).hidden;MENUS.forEach(([c,y])=>menuSet(c,y,on&&c===b))});$(x).addEventListener('keydown',e=>{if(e.key==='Escape'){menuSet(b,x,false);$(b).focus()}})});
+$('#scopeBtn').addEventListener('click',()=>MENUS.forEach(([b,x])=>menuSet(b,x,false)));
 document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();srcApply();track('source',{id:i.dataset.srcid,on:i.checked})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){const d=$('#srcDlg');if(!d.open)d.showModal();d.scrollTop=0;if(b.dataset.src==='privacy'){const p=$('#srcPriv');p.open=true;p.scrollIntoView({block:'center'})}track('sources',{from:b.dataset.src})}
  if(e.target.closest('#srcScope')){$('#srcDlg').close();if($('#rg').hidden)$('#scopeBtn').click();$('#rg').scrollIntoView({block:'center'})}});
 $('#srcClose').addEventListener('click',()=>$('#srcDlg').close());
-$('#srcAll').addEventListener('click',()=>{const only=SRC.filter(x=>srcOn(x.id)).length===1;SRC.slice(1).forEach(x=>only?srcOff.delete(x.id):srcOff.add(x.id));srcSync();srcApply()});
-$('#langBtn').addEventListener('click',()=>{const o=$('#langBox');o.hidden=!o.hidden;$('#langBtn').setAttribute('aria-expanded',String(!o.hidden))});
+['#srcAll','#srcAll2'].forEach(b=>$(b).addEventListener('click',()=>{const only=SRC.filter(x=>srcOn(x.id)).length===1;SRC.slice(1).forEach(x=>only?srcOff.delete(x.id):srcOff.add(x.id));srcSync();srcApply()}));
 $('#qform').addEventListener('submit',e=>{e.preventDefault();if(!$('#q').value.trim()){goHome();return}if(!S.q||S.cmp)[S.vis,S.wd]=store.get('tab',[false,false]);S.cmp=false;if(S.vis){S.tf='all';C.note=''}S.goRes=true;search(0,true)});
 document.addEventListener('submit',e=>{if(e.target.id!=='gemForm')return;e.preventDefault();GEM.typed=$('#gemIn').value.trim();drawGem()});
 $('#exs').addEventListener('click',e=>{const b=e.target.closest('[data-exq]');if(b)exGo(b.dataset.exq)});
