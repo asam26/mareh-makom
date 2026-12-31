@@ -1,10 +1,7 @@
-# Notes where each half second starts in Rabbi Be'eri's MP3 files (see hear-build/bytes.py). Free, and run by hand or when the script changes on its own branch.
+# Notes where each half second starts in Rabbi Be'eri's MP3 files (see hear-build/bytes.py). Free, and run by hand on a branch.
 name: Hear it byte positions
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-9qwgh2]
-    paths: ['hear-build/bytes.py']
 permissions:
   contents: read
 jobs:
@@ -15,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with: {persist-credentials: false}
-      - run: python3 hear-build/bytes.py ${{ matrix.n }} 4 hear-build/files-all.tsv out
+      - run: python3 hear-build/bytes.py ${{ matrix.n }} 4 hear-build/files.tsv out
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: 'bytes-${{ matrix.n }}', path: out/, retention-days: 7}
