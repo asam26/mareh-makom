@@ -32,6 +32,12 @@ def fill(j,bk,ch):
         for k,a in P:
             v,w,_=F[k];j['v'].setdefault(v,{})[w]=[a[1],a[2]];S['filled in']+=1
         S['still missing']+=e-i-len(P);i=e
+def gap(j,bk,ch):
+    """one missing word between two known ones: it has the time between them, when that is long enough to say it"""
+    if len(j['n'])!=len(N[bk][ch-1]):return
+    F=[(str(vi+1),str(i)) for vi,n in enumerate(j['n']) for i in range(n)];G=[j['v'].get(v,{}).get(i) for v,i in F]
+    for i in range(1,len(G)-1):
+        if G[i] is None and G[i-1] and G[i+1] and .3<=G[i+1][0]-G[i-1][1]<=2.5:j['v'].setdefault(F[i][0],{})[F[i][1]]=[G[i-1][1],G[i+1][0]];S['from the gap']+=1
 def enc(W,t0):
     """[start, end] of each word, or None -> gaps and lengths; keeps words in order"""
     o=[];p=t0
@@ -51,7 +57,7 @@ for (v,bk,ch),j in sorted(best.items(),key=lambda x:x[0]):
     if j['match']<.6 or j['file'] not in BY:S[v+' chapter dropped']+=1;print('drop',j['file'],j['match'],j['file'] in BY);continue
     B=BY[j['file']];pos=[B['b'][0]]
     for x in B['b'][1:]:pos.append(pos[-1]+x)
-    fill(j,bk,ch);V={};Wd=[]
+    fill(j,bk,ch);gap(j,bk,ch);V={};Wd=[]
     for vi,n in enumerate(j['n'],1):
         t=j['v'].get(str(vi),{});Wd.append([t.get(str(i)) for i in range(n)])
     for vi,W in enumerate(Wd,1):

@@ -3755,7 +3755,7 @@ function drawWord(){
  const act=document.activeElement,f=act&&act.dataset?act.dataset.twi:null;
  P.innerHTML=!ok?'<p class="muted">Finding the Hebrew for your word…</p>':TW.typed?`<p>A word you typed. <button type="button" class="linkbtn" data-twback>Back to “<bdi>${esc(S.q)}</bdi>”</button></p>`:
   TW.src==='en'?`<p>${many?`Hebrew and Aramaic words behind “${esc(oriBase())}”. Choose the one to describe here.`:`The Hebrew or Aramaic word behind “${esc(oriBase())}”.`}</p>${many?bs():''}<p class="small">Found by software that compared translations with their originals, so a word can be wrong or missing.</p>`:
-  TW.src==='ph'?`<p>These cards describe one word at a time. Gematria adds up all of them.</p>${bs()}`:
+  TW.src==='ph'?`<p>These cards describe one word at a time.${onS()?'':' Gematria adds up all of them.'}</p>${bs()}`:
   TW.src==='none'?`<p>${(jelList()||[]).length?'The other cards describe a Hebrew or Aramaic word. Type one to see them.':'These cards describe a Hebrew or Aramaic word, and we don’t have one for this search. Type one to see it.'}</p>`:'';
  if(f!=null){const b=P.querySelector(`[data-twi="${f}"]`);if(b)b.focus({preventScroll:true})}
  $('#twLab').textContent=TW.src==='none'&&!TW.typed?'Hebrew word':'Look at another Hebrew word';
