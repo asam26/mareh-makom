@@ -151,6 +151,70 @@
    "credit": "University of Pennsylvania Libraries, CAJS Rar Ms 790, folio 5v, via OPenn.",
    "lic": "Marked public domain by the library",
    "url": "https://openn.library.upenn.edu/Data/0002/html/cajs_rarms790.html#a5v"
+  },
+  "golden": {
+   "name": "The Golden Haggadah, Barcelona",
+   "date": "14th century",
+   "holder": "British Library",
+   "credit": "British Library, Add MS 27210, folio {f}, via OPenn.",
+   "lic": "Marked public domain by the library",
+   "url": "https://openn.library.upenn.edu/Data/0047/html/add_ms_27210.html#a{f}"
+  },
+  "barcelona": {
+   "name": "The Barcelona Haggadah",
+   "date": "14th century",
+   "holder": "British Library",
+   "credit": "British Library, Add MS 14761, folio {f}, via OPenn.",
+   "lic": "Marked public domain by the library",
+   "url": "https://openn.library.upenn.edu/Data/0047/html/add_ms_14761.html#a{f}"
+  },
+  "sister": {
+   "name": "The Sister Haggadah, Barcelona",
+   "date": "14th century",
+   "holder": "British Library",
+   "credit": "British Library, Or 2884, folio {f}, via OPenn.",
+   "lic": "Marked public domain by the library",
+   "url": "https://openn.library.upenn.edu/Data/0047/html/or_2884.html#a{f}"
+  },
+  "miscellany": {
+   "name": "The North French Miscellany",
+   "date": "about 1277 to 1324",
+   "holder": "British Library",
+   "credit": "British Library, Add MS 11639, folio {f}, via OPenn.",
+   "lic": "Marked public domain by the library",
+   "url": "https://openn.library.upenn.edu/Data/0047/html/add_ms_11639.html#a{f}"
+  },
+  "leipnik": {
+   "name": "The Leipnik Haggadah, by Joseph ben David of Leipnik, Altona",
+   "date": "1740",
+   "holder": "British Library",
+   "credit": "British Library, Sloane MS 3173, folio {f}, via OPenn.",
+   "lic": "Marked public domain by the library",
+   "url": "https://openn.library.upenn.edu/Data/0047/html/sloane_ms_3173.html#a{f}"
+  },
+  "ketubah": {
+   "name": "Marriage contract, Modena",
+   "date": "1757",
+   "holder": "British Library",
+   "credit": "British Library, Or 6706, folio {f}, via OPenn.",
+   "lic": "Marked public domain by the library",
+   "url": "https://openn.library.upenn.edu/Data/0047/html/or_6706.html#a{f}"
+  },
+  "esther": {
+   "name": "Esther scroll, Germany",
+   "date": "17th century",
+   "holder": "British Library",
+   "credit": "British Library, Or 1047, folio {f}, via OPenn.",
+   "lic": "Marked public domain by the library",
+   "url": "https://openn.library.upenn.edu/Data/0047/html/or_1047.html#a{f}"
+  },
+  "rylands7": {
+   "name": "The Rylands Ashkenazi Haggadah, Ulm",
+   "date": "15th century",
+   "holder": "John Rylands Library, Manchester",
+   "credit": "The University of Manchester Library, Hebrew MS 7, folio {f}, via OPenn.",
+   "lic": "Licensed CC BY 4.0",
+   "url": "https://openn.library.upenn.edu/Data/0021/html/HebrewMss7.html#a{f}"
   }
  },
  "pictures": {
@@ -412,6 +476,591 @@
    "alt": "A six-pointed star inside a ring that names Adam and Eve and tells Lilith to stay out.",
    "w": 640,
    "h": 514
+  },
+  "naming": {
+   "ms": "golden",
+   "f": "2v",
+   "s": 1,
+   "cap": "Adam names the animals. The words above it read <bdi lang=\"he\">אדם קורא שמות</bdi>, “Adam calls names”.",
+   "alt": "Adam names the animals. The words above it read אדם קורא שמות, “Adam calls names”.",
+   "w": 618,
+   "h": 700
+  },
+  "babel": {
+   "ms": "golden",
+   "f": "3r",
+   "s": 1,
+   "cap": "The Tower of Babel going up. The words above it name “the generation of the division”, <bdi lang=\"he\">דור הפלגה</bdi>.",
+   "alt": "The Tower of Babel going up. The words above it name “the generation of the division”, דור הפלגה.",
+   "w": 606,
+   "h": 700
+  },
+  "furnace": {
+   "ms": "golden",
+   "f": "3r",
+   "s": 1,
+   "cap": "King Nimrod has Abraham thrown into a furnace, a story told in the midrash.",
+   "alt": "King Nimrod has Abraham thrown into a furnace, a story told in the midrash.",
+   "w": 570,
+   "h": 700
+  },
+  "sodom": {
+   "ms": "golden",
+   "f": "4v",
+   "s": 1,
+   "cap": "Sodom falls in ruins while Lot leads his daughters away. His wife stands behind them as a pillar of salt.",
+   "alt": "Sodom falls in ruins while Lot leads his daughters away. His wife stands behind them as a pillar of salt.",
+   "w": 613,
+   "h": 700
+  },
+  "ladder": {
+   "ms": "golden",
+   "f": "4v",
+   "s": 1,
+   "cap": "Jacob sleeps while angels go up and down the ladder. The words below quote Genesis 28: <bdi lang=\"he\">סולם מוצב ארצה</bdi>.",
+   "alt": "Jacob sleeps while angels go up and down the ladder. The words below quote Genesis 28: סולם מוצב ארצה.",
+   "w": 619,
+   "h": 700
+  },
+  "joseph-dreams": {
+   "ms": "golden",
+   "f": "5r",
+   "s": 1,
+   "cap": "Joseph dreams of the sheaves, the sun and the moon. The words above it read <bdi lang=\"he\">חלומות יוסף</bdi>, “Joseph’s dreams”.",
+   "alt": "Joseph dreams of the sheaves, the sun and the moon. The words above it read חלומות יוסף, “Joseph’s dreams”.",
+   "w": 610,
+   "h": 700
+  },
+  "wrestling": {
+   "ms": "golden",
+   "f": "5r",
+   "s": 1,
+   "cap": "Jacob wrestles by the river Jabbok, here with an angel, while his family looks on. The words quote Genesis 32: <bdi lang=\"he\">ויאבק איש עמו</bdi>.",
+   "alt": "Jacob wrestles by the river Jabbok, here with an angel, while his family looks on. The words quote Genesis 32: ויאבק איש עמו.",
+   "w": 586,
+   "h": 700
+  },
+  "pharaoh-dream": {
+   "ms": "golden",
+   "f": "7r",
+   "s": 1,
+   "cap": "Pharaoh dreams of the cows and the ears of grain. The words above it read <bdi lang=\"he\">חלום פרעה</bdi>.",
+   "alt": "Pharaoh dreams of the cows and the ears of grain. The words above it read חלום פרעה.",
+   "w": 593,
+   "h": 700
+  },
+  "blessing": {
+   "ms": "golden",
+   "f": "8v",
+   "s": 1,
+   "cap": "Jacob, ill in bed, crosses his hands to bless Joseph’s sons, Ephraim and Manasseh.",
+   "alt": "Jacob, ill in bed, crosses his hands to bless Joseph’s sons, Ephraim and Manasseh.",
+   "w": 602,
+   "h": 700
+  },
+  "basket": {
+   "ms": "golden",
+   "f": "9r",
+   "s": 1,
+   "cap": "Baby Moses is found in the river. His sister watches from the shore as the women reach for the basket.",
+   "alt": "Baby Moses is found in the river. His sister watches from the shore as the women reach for the basket.",
+   "w": 618,
+   "h": 700
+  },
+  "bush": {
+   "ms": "golden",
+   "f": "10v",
+   "s": 1,
+   "cap": "Moses at the burning bush. An angel leans out of the flames, and he takes off his shoe.",
+   "alt": "Moses at the burning bush. An angel leans out of the flames, and he takes off his shoe.",
+   "w": 595,
+   "h": 700
+  },
+  "frogs": {
+   "ms": "golden",
+   "f": "12v",
+   "s": 1,
+   "cap": "Frogs climb over Pharaoh, his oven and his dishes. The words above it read <bdi lang=\"he\">ותעל הצפרדע</bdi>, “and the frog came up”.",
+   "alt": "Frogs climb over Pharaoh, his oven and his dishes. The words above it read ותעל הצפרדע, “and the frog came up”.",
+   "w": 599,
+   "h": 700
+  },
+  "miriam": {
+   "ms": "golden",
+   "f": "15r",
+   "s": 1,
+   "cap": "Miriam and the women make music and dance after crossing the sea, one of them with a square drum.",
+   "alt": "Miriam and the women make music and dance after crossing the sea, one of them with a square drum.",
+   "w": 580,
+   "h": 700
+  },
+  "leaven": {
+   "ms": "golden",
+   "f": "15r",
+   "s": 1,
+   "cap": "A family cleans the house and searches for leaven before Passover.",
+   "alt": "A family cleans the house and searches for leaven before Passover.",
+   "w": 605,
+   "h": 700
+  },
+  "lamb": {
+   "ms": "golden",
+   "f": "15r",
+   "s": 1,
+   "cap": "Preparing for Passover: lambs are slaughtered, and a man works at a boiling pot.",
+   "alt": "Preparing for Passover: lambs are slaughtered, and a man works at a boiling pot.",
+   "w": 612,
+   "h": 700
+  },
+  "priest": {
+   "ms": "leipnik",
+   "f": "1r",
+   "s": 1,
+   "cap": "Aaron the high priest, in his robes and breastplate, on the title page of a Haggadah.",
+   "alt": "Aaron the high priest, in his robes and breastplate, on the title page of a Haggadah.",
+   "w": 343,
+   "h": 700
+  },
+  "order": {
+   "ms": "leipnik",
+   "f": "2r",
+   "s": 1,
+   "cap": "The steps of the seder in small scenes, from <bdi lang=\"he\">קדש</bdi> and <bdi lang=\"he\">ורחץ</bdi> to <bdi lang=\"he\">הלל</bdi> and <bdi lang=\"he\">נרצה</bdi>.",
+   "alt": "The steps of the seder in small scenes, from קדש and ורחץ to הלל and נרצה.",
+   "w": 473,
+   "h": 700
+  },
+  "bnei-brak": {
+   "ms": "leipnik",
+   "f": "5v",
+   "s": 1,
+   "cap": "The rabbis at the seder in Bnei Brak, among them Rabbi Akiva, who talked about the Exodus all night.",
+   "alt": "The rabbis at the seder in Bnei Brak, among them Rabbi Akiva, who talked about the Exodus all night.",
+   "w": 640,
+   "h": 610
+  },
+  "four-sons": {
+   "ms": "leipnik",
+   "f": "6v",
+   "s": 1,
+   "cap": "The four sons of the Haggadah. The wise one holds a book, and the wicked one is dressed as a soldier.",
+   "alt": "The four sons of the Haggadah. The wise one holds a book, and the wicked one is dressed as a soldier.",
+   "w": 640,
+   "h": 630
+  },
+  "idols": {
+   "ms": "leipnik",
+   "f": "7v",
+   "s": 1,
+   "cap": "Idols on the hills and by the river, beside the words “in the beginning our ancestors worshiped idols” (<bdi lang=\"he\">עובדי עבודה זרה</bdi>).",
+   "alt": "Idols on the hills and by the river, beside the words “in the beginning our ancestors worshiped idols” (עובדי עבודה זרה).",
+   "w": 640,
+   "h": 646
+  },
+  "guests": {
+   "ms": "leipnik",
+   "f": "8v",
+   "s": 1,
+   "cap": "Abraham serves three winged guests at a table under the tree, and Sarah looks out from the doorway.",
+   "alt": "Abraham serves three winged guests at a table under the tree, and Sarah looks out from the doorway.",
+   "w": 640,
+   "h": 646
+  },
+  "plagues-1": {
+   "ms": "leipnik",
+   "f": "14v",
+   "s": 1,
+   "cap": "The first five plagues, each with its name: <bdi lang=\"he\">דם, צפרדע, כינים, ערוב, דבר</bdi>.",
+   "alt": "The first five plagues, each with its name: דם, צפרדע, כינים, ערוב, דבר.",
+   "w": 438,
+   "h": 700
+  },
+  "plagues-2": {
+   "ms": "leipnik",
+   "f": "15r",
+   "s": 1,
+   "cap": "The last five plagues, each with its name: <bdi lang=\"he\">שחין, ברד, ארבה, חושך, מכת בכורות</bdi>.",
+   "alt": "The last five plagues, each with its name: שחין, ברד, ארבה, חושך, מכת בכורות.",
+   "w": 441,
+   "h": 700
+  },
+  "sea": {
+   "ms": "leipnik",
+   "f": "16r",
+   "s": 1,
+   "cap": "The Israelites stand on the shore as Pharaoh’s army drowns in the sea.",
+   "alt": "The Israelites stand on the shore as Pharaoh’s army drowns in the sea.",
+   "w": 640,
+   "h": 640
+  },
+  "sinai": {
+   "ms": "leipnik",
+   "f": "17v",
+   "s": 1,
+   "cap": "Moses kneels on Mount Sinai under a blaze of light, and the people wait among their tents.",
+   "alt": "Moses kneels on Mount Sinai under a blaze of light, and the people wait among their tents.",
+   "w": 640,
+   "h": 650
+  },
+  "temple": {
+   "ms": "leipnik",
+   "f": "34r",
+   "s": 1,
+   "cap": "The Temple in its courtyard, with a city around it, beside the song “May he rebuild his house soon”.",
+   "alt": "The Temple in its courtyard, with a city around it, beside the song “May he rebuild his house soon”.",
+   "w": 640,
+   "h": 652
+  },
+  "one-kid": {
+   "ms": "leipnik",
+   "f": "38r",
+   "s": 1,
+   "cap": "The song <bdi lang=\"he\">חד גדיא</bdi>, “One Little Goat”: the goat, and the cat and dog that come after it.",
+   "alt": "The song חד גדיא, “One Little Goat”: the goat, and the cat and dog that come after it.",
+   "w": 467,
+   "h": 700
+  },
+  "angel-death": {
+   "ms": "leipnik",
+   "f": "39v",
+   "s": 1,
+   "cap": "The Angel of Death, <bdi lang=\"he\">מלאך המות</bdi>, as a winged skeleton, from the song “One Little Goat”.",
+   "alt": "The Angel of Death, מלאך המות, as a winged skeleton, from the song “One Little Goat”.",
+   "w": 640,
+   "h": 697
+  },
+  "havdalah": {
+   "ms": "barcelona",
+   "f": "24v",
+   "s": 1,
+   "cap": "What to do when the seder falls on Saturday night. At the bottom, near the word <bdi lang=\"he\">הבדלה</bdi>, a man lifts a cup and a child holds a light.",
+   "alt": "What to do when the seder falls on Saturday night. At the bottom, near the word הבדלה, a man lifts a cup and a child holds a light.",
+   "w": 515,
+   "h": 700
+  },
+  "bread": {
+   "ms": "barcelona",
+   "f": "28v",
+   "s": 1,
+   "cap": "A family at the seder table, below the words <bdi lang=\"he\">הא לחמא עניא</bdi>, “This is the bread of affliction”. The leader seems to rest a tray on a child’s head.",
+   "alt": "A family at the seder table, below the words הא לחמא עניא, “This is the bread of affliction”. The leader seems to rest a tray on a child’s head.",
+   "w": 530,
+   "h": 700
+  },
+  "slaves": {
+   "ms": "barcelona",
+   "f": "30v",
+   "s": 1,
+   "cap": "Forced labor in Egypt: men build a tower and carry loads, around the words <bdi lang=\"he\">עבדים היינו</bdi>, “We were slaves”.",
+   "alt": "Forced labor in Egypt: men build a tower and carry loads, around the words עבדים היינו, “We were slaves”.",
+   "w": 531,
+   "h": 700
+  },
+  "gamliel": {
+   "ms": "barcelona",
+   "f": "59v",
+   "s": 1,
+   "cap": "Rabban Gamliel, on a high seat with a book, teaches a row of students.",
+   "alt": "Rabban Gamliel, on a high seat with a book, teaches a row of students.",
+   "w": 453,
+   "h": 700
+  },
+  "matzah": {
+   "ms": "barcelona",
+   "f": "61r",
+   "s": 1,
+   "cap": "A matzah drawn as a great decorated wheel, with musicians under it. The words read <bdi lang=\"he\">מצה זו</bdi>, “this matzah”.",
+   "alt": "A matzah drawn as a great decorated wheel, with musicians under it. The words read מצה זו, “this matzah”.",
+   "w": 504,
+   "h": 700
+  },
+  "maror": {
+   "ms": "barcelona",
+   "f": "62v",
+   "s": 1,
+   "cap": "The bitter herb as a tall leafy plant, with the words <bdi lang=\"he\">מרור זה</bdi>, “this bitter herb”.",
+   "alt": "The bitter herb as a tall leafy plant, with the words מרור זה, “this bitter herb”.",
+   "w": 548,
+   "h": 700
+  },
+  "hallel": {
+   "ms": "barcelona",
+   "f": "65v",
+   "s": 1,
+   "cap": "A reader on a raised platform and a line of people facing it, beside the word <bdi lang=\"he\">הללויה</bdi>.",
+   "alt": "A reader on a raised platform and a line of people facing it, beside the word הללויה.",
+   "w": 452,
+   "h": 700
+  },
+  "exodus": {
+   "ms": "barcelona",
+   "f": "66v",
+   "s": 1,
+   "cap": "The Israelites leave Egypt on foot and on horseback, below the word <bdi lang=\"he\">בצאת</bdi>, “When Israel went out”.",
+   "alt": "The Israelites leave Egypt on foot and on horseback, below the word בצאת, “When Israel went out”.",
+   "w": 620,
+   "h": 700
+  },
+  "synagogue": {
+   "ms": "sister",
+   "f": "17v",
+   "s": 1,
+   "cap": "A synagogue with hanging lamps. A reader stands on a high wooden platform, and the people gather below.",
+   "alt": "A synagogue with hanging lamps. A reader stands on a high wooden platform, and the people gather below.",
+   "w": 582,
+   "h": 700
+  },
+  "seder": {
+   "ms": "sister",
+   "f": "18r",
+   "s": 1,
+   "cap": "A household at the seder on the first night of Passover, with small animals under the table.",
+   "alt": "A household at the seder on the first night of Passover, with small animals under the table.",
+   "w": 605,
+   "h": 700
+  },
+  "menorah-aaron": {
+   "ms": "miscellany",
+   "f": "114r",
+   "s": 1,
+   "cap": "Aaron pours oil into the lamps of the menorah. The words below begin <bdi lang=\"he\">זה המנורה ואהרן</bdi>.",
+   "alt": "Aaron pours oil into the lamps of the menorah. The words below begin זה המנורה ואהרן.",
+   "w": 537,
+   "h": 700
+  },
+  "solomon-reads": {
+   "ms": "miscellany",
+   "f": "116r",
+   "s": 1,
+   "cap": "King Solomon, <bdi lang=\"he\">שלמה המלך</bdi>, reading from a book.",
+   "alt": "King Solomon, שלמה המלך, reading from a book.",
+   "w": 464,
+   "h": 700
+  },
+  "david-harp": {
+   "ms": "miscellany",
+   "f": "117v",
+   "s": 1,
+   "cap": "King David plays the harp: <bdi lang=\"he\">זה דוד המנגן בנבל</bdi>.",
+   "alt": "King David plays the harp: זה דוד המנגן בנבל.",
+   "w": 440,
+   "h": 700
+  },
+  "judith": {
+   "ms": "miscellany",
+   "f": "121r",
+   "s": 1,
+   "cap": "Judith speaks before a man on a throne, and then cuts off the head of Holofernes. Both scenes are labeled <bdi lang=\"he\">זה יהודית</bdi>.",
+   "alt": "Judith speaks before a man on a throne, and then cuts off the head of Holofernes. Both scenes are labeled זה יהודית.",
+   "w": 579,
+   "h": 700
+  },
+  "tree-life": {
+   "ms": "miscellany",
+   "f": "122r",
+   "s": 1,
+   "cap": "The Tree of Life with an angel at each corner, <bdi lang=\"he\">זה עץ החיים</bdi>. The words mention the turning sword that guards it.",
+   "alt": "The Tree of Life with an angel at each corner, זה עץ החיים. The words mention the turning sword that guards it.",
+   "w": 640,
+   "h": 678
+  },
+  "hananiah": {
+   "ms": "miscellany",
+   "f": "259v",
+   "s": 1,
+   "cap": "Hananiah, Mishael and Azariah stand before Nebuchadnezzar, and then in the furnace. The words say the fourth figure is the angel Gabriel.",
+   "alt": "Hananiah, Mishael and Azariah stand before Nebuchadnezzar, and then in the furnace. The words say the fourth figure is the angel Gabriel.",
+   "w": 640,
+   "h": 546
+  },
+  "esther": {
+   "ms": "miscellany",
+   "f": "260v",
+   "s": 1,
+   "cap": "King Ahasuerus holds out his golden scepter to Queen Esther.",
+   "alt": "King Ahasuerus holds out his golden scepter to Queen Esther.",
+   "w": 640,
+   "h": 551
+  },
+  "signs": {
+   "ms": "miscellany",
+   "f": "516v",
+   "s": 1,
+   "cap": "A great wheel in rings of red and blue. The words below say the signs of the zodiac are in it.",
+   "alt": "A great wheel in rings of red and blue. The words below say the signs of the zodiac are in it.",
+   "w": 635,
+   "h": 700
+  },
+  "sun-moon": {
+   "ms": "miscellany",
+   "f": "517r",
+   "s": 1,
+   "cap": "The sun, the moon and the stars inside a circle: <bdi lang=\"he\">זה שמש וירח וכוכבים</bdi>.",
+   "alt": "The sun, the moon and the stars inside a circle: זה שמש וירח וכוכבים.",
+   "w": 574,
+   "h": 700
+  },
+  "great-bird": {
+   "ms": "miscellany",
+   "f": "517v",
+   "s": 1,
+   "cap": "The giant bird called <bdi lang=\"he\">בר יוכני</bdi> in the Talmud, with its egg.",
+   "alt": "The giant bird called בר יוכני in the Talmud, with its egg.",
+   "w": 583,
+   "h": 700
+  },
+  "judgment": {
+   "ms": "miscellany",
+   "f": "518r",
+   "s": 1,
+   "cap": "The judgment of Solomon. One mother kneels before the king, and a man raises a sword over the child.",
+   "alt": "The judgment of Solomon. One mother kneels before the king, and a man raises a sword over the child.",
+   "w": 640,
+   "h": 698
+  },
+  "leviathan": {
+   "ms": "miscellany",
+   "f": "518v",
+   "s": 1,
+   "cap": "Leviathan, curled into a circle: <bdi lang=\"he\">זה לויתן</bdi>.",
+   "alt": "Leviathan, curled into a circle: זה לויתן.",
+   "w": 549,
+   "h": 700
+  },
+  "wild-ox": {
+   "ms": "miscellany",
+   "f": "519r",
+   "s": 1,
+   "cap": "The wild ox of legend, <bdi lang=\"he\">שור הבר</bdi>.",
+   "alt": "The wild ox of legend, שור הבר.",
+   "w": 625,
+   "h": 700
+  },
+  "aaron-staff": {
+   "ms": "miscellany",
+   "f": "519v",
+   "s": 1,
+   "cap": "Aaron’s staff in bloom, among the twelve staffs of the tribes.",
+   "alt": "Aaron’s staff in bloom, among the twelve staffs of the tribes.",
+   "w": 566,
+   "h": 700
+  },
+  "samson": {
+   "ms": "miscellany",
+   "f": "520r",
+   "s": 1,
+   "cap": "Samson sits on the lion and tears its mouth open: <bdi lang=\"he\">זה שמשון הרוכב על הארי</bdi>.",
+   "alt": "Samson sits on the lion and tears its mouth open: זה שמשון הרוכב על הארי.",
+   "w": 616,
+   "h": 700
+  },
+  "eve": {
+   "ms": "miscellany",
+   "f": "520v",
+   "s": 1,
+   "cap": "Adam and Eve, the Tree of Knowledge, and the snake, drawn with a human face.",
+   "alt": "Adam and Eve, the Tree of Knowledge, and the snake, drawn with a human face.",
+   "w": 609,
+   "h": 700
+  },
+  "ark": {
+   "ms": "miscellany",
+   "f": "521r",
+   "s": 1,
+   "cap": "Noah in the ark, with the dove at the roof.",
+   "alt": "Noah in the ark, with the dove at the roof.",
+   "w": 640,
+   "h": 698
+  },
+  "binding": {
+   "ms": "miscellany",
+   "f": "521v",
+   "s": 1,
+   "cap": "The binding of Isaac. A hand reaches from the sky to stop the knife, and the ram waits in a bush. The words begin <bdi lang=\"he\">זה עקידת יצחק</bdi>.",
+   "alt": "The binding of Isaac. A hand reaches from the sky to stop the knife, and the ram waits in a bush. The words begin זה עקידת יצחק.",
+   "w": 609,
+   "h": 700
+  },
+  "cherubim": {
+   "ms": "miscellany",
+   "f": "522r",
+   "s": 1,
+   "cap": "The cherubim spread their wings over the cover of the ark, with the golden table below. The words begin <bdi lang=\"he\">זה הכרובים</bdi>.",
+   "alt": "The cherubim spread their wings over the cover of the ark, with the golden table below. The words begin זה הכרובים.",
+   "w": 616,
+   "h": 700
+  },
+  "goliath": {
+   "ms": "miscellany",
+   "f": "523v",
+   "s": 1,
+   "cap": "David, with his sheep, slings a stone at Goliath, who is dressed as a knight.",
+   "alt": "David, with his sheep, slings a stone at Goliath, who is dressed as a knight.",
+   "w": 563,
+   "h": 700
+  },
+  "raised-hands": {
+   "ms": "miscellany",
+   "f": "525v",
+   "s": 1,
+   "cap": "Aaron and Hur hold up the hands of Moses.",
+   "alt": "Aaron and Hur hold up the hands of Moses.",
+   "w": 479,
+   "h": 700
+  },
+  "mordecai": {
+   "ms": "miscellany",
+   "f": "527v",
+   "s": 1,
+   "cap": "Haman leads Mordecai on the king’s horse.",
+   "alt": "Haman leads Mordecai on the king’s horse.",
+   "w": 496,
+   "h": 700
+  },
+  "tablets": {
+   "ms": "miscellany",
+   "f": "741v",
+   "s": 1,
+   "cap": "A bearded man in a crowd carries two stone tablets, as Moses did.",
+   "alt": "A bearded man in a crowd carries two stone tablets, as Moses did.",
+   "w": 579,
+   "h": 700
+  },
+  "rock": {
+   "ms": "miscellany",
+   "f": "743r",
+   "s": 1,
+   "cap": "A bearded man strikes a rock and water streams out, as in the story of Moses.",
+   "alt": "A bearded man strikes a rock and water streams out, as in the story of Moses.",
+   "w": 640,
+   "h": 640
+  },
+  "ketubah": {
+   "ms": "ketubah",
+   "f": "1r",
+   "s": 1,
+   "cap": "A decorated marriage contract. The words at the top come from Jeremiah and the wedding blessings: <bdi lang=\"he\">קול ששון וקול שמחה, קול חתן וקול כלה</bdi>.",
+   "alt": "A decorated marriage contract. The words at the top come from Jeremiah and the wedding blessings: קול ששון וקול שמחה, קול חתן וקול כלה.",
+   "w": 593,
+   "h": 700
+  },
+  "purim": {
+   "ms": "esther",
+   "f": "1r",
+   "s": 1,
+   "cap": "Musicians in jesters’ hats, and a king and queen writing, from the top of an Esther scroll.",
+   "alt": "Musicians in jesters’ hats, and a king and queen writing, from the top of an Esther scroll.",
+   "w": 640,
+   "h": 207
+  },
+  "messiah": {
+   "ms": "rylands7",
+   "f": "33a",
+   "s": 1,
+   "cap": "The Messiah rides toward a city gate on a donkey, led by an angel, above the words “Pour out your wrath”.",
+   "alt": "The Messiah rides toward a city gate on a donkey, led by an angel, above the words “Pour out your wrath”.",
+   "w": 640,
+   "h": 199
   }
  }
 }
