@@ -3066,8 +3066,8 @@ function xbBuild(){
  A.dss.forEach(t=>{if(t.b||t.bo&&t.bo.k==='Bible copies'||!own(t))return;put('dss',XB_C.dss,'Scrolls other than Bible copies',-100,-100,W.dss)});
  A.iip.forEach(t=>{const y=t.h.y||null;put('iip',XB_C.iip,'Inscriptions of Israel/Palestine',y,y,W.iip)});
  XB.rows=[...m.values()];XB.pk=null;xbSum();
- const E=MX.err,ix=E.ix||[],one=mxWord0().one;XB.fail=[['by','by',ix.includes('by')],['dic','dicta',ix.includes('dicta')],['gen','pgp',one?E.gn:ix.includes('pgp')],['dss','dss',one?E.ds:ix.includes('dss')],['iip','iip',ix.includes('iip')]].filter(x=>x[2]).map(x=>x[0]);
- XB.src=['dic','by','gen','dss','iip'].filter(k=>srcOn(k==='gen'?'pgp':k)&&!XB.fail.includes(k));XB.w=null}
+ const E=MX.err,ix=E.ix||[],{one,ix:iq}=mxWord0();XB.fail=[['by','by',ix.includes('by')],['dic','dicta',ix.includes('dicta')],['gen','pgp',one?E.gn:ix.includes('pgp')],['dss','dss',one?E.ds:ix.includes('dss')],['iip','iip',ix.includes('iip')]].filter(x=>x[2]).map(x=>x[0]);
+ XB.src=['dic','by','gen','dss','iip'].filter(k=>srcOn(k==='gen'?'pgp':k)&&!XB.fail.includes(k)&&(iq||k==='gen'||k==='dss'));XB.w=null}
 /* words of the sources in the charts: from each time, and in each corpus */
 function xbWords(){if(XB.w)return XB.w;const L=[],c={},add=(k,a,z,w)=>{L.push([a,z,w]);c[k]=(c[k]||0)+w};XB.src.forEach(s=>s==='dic'?Object.values(XB.f.dicta).forEach(v=>add(XB.f.corpora[v[0]],v[1],v[2],v[3])):XB.f.words[s].forEach(([y,w])=>add(XB_C[s],y,y,w)));return XB.w={L,c,k:XB.src.join('')}}
 const xbCorpW=k=>xa().length?xbWords().c[k]||0:0;
@@ -3190,8 +3190,8 @@ function dsWhere(l){const f=l[0],m=/^f(\d+)([ivx]*)$/.exec(f);
    Texts Sefaria's search doesn't have, and phrases in the scrolls and the Geniza, are looked up in ready-made files on a site of our own (one-search/, see its README). Nothing is typed there: the browser asks for
    the numbered files that hold the word. now.json names the newest build, whose files are all in one folder; an older folder is gone once a new one is up, so after a failure everything is asked for again once. */
 const IX={base:'https://mareh-makom-search.pages.dev/',p:null,f:new Map()},IX_K={pgp:'gen',mid:'gen',dss:'dss',by:'by',dicta:'dic',iip:'iip'},IX_MAX=500;
-/* the search as the index understands it; it follows Advanced the way Sefaria's does */
-function ixQ(){const P=QP();if(!S.q||P.bad||!['plain','phrase','and','near'].includes(P.kind)||oriInc()||fmInc())return null;const s=settings(),m=P.kind==='and'||P.kind==='near';
+/* the search as the index understands it; it follows Advanced the way Sefaria's does. Forms added from Tanakh change only Tanakh, and originals added to an English word only Sefaria's part, so these sources go on looking up the word as typed. null: nothing it can look up, such as a word of two English letters */
+function ixQ(){const P=QP();if(!S.q||P.bad||!['plain','phrase','and','near'].includes(P.kind))return null;const s=settings(),m=P.kind==='and'||P.kind==='near';
  if(m&&P.terms.some(t=>/[\s־]/.test(t.trim())))return null;const t=m?P.terms.join(' '):String(P.text||S.q),n=t.trim().split(/[\s־]+/).length,l=HEB.test(t)?'he':'en';if(l==='he'?!/[א-ת]{2}/.test(t.replace(/["'״׳\u0591-\u05bd\u05bf-\u05c7]/g,'')):!/[\p{L}]{3}/u.test(t))return null;
  return{q:t,w:t.trim(),l,mode:n<2||!s.slop?'phrase':s.slop>=WIDE?'all':'near',near:s.slop||10,exact:s.field!=='naive_lemmatizer'&&l==='he',spell:n>2&&s.field==='naive_lemmatizer'}}
 /* which of its sources to search. One word is looked up in the scrolls and the Geniza in this site's own files; the index only adds which passages those Geniza pages hold */
@@ -3303,7 +3303,7 @@ function mxLoad(){const x=mxWord();if(!x)return null;const key=[x.l,x.w,srcOn('d
  if(MX.key!==key){if(MX.word!==x.w)Object.assign(MX,{word:x.w,src:'all',mid:false,rb:false,near:new Set(),op:new Set()});Object.assign(MX,{key,ds:null,gn:null,mdr:null,ix:null,ixm:null,ixBusy:false,ixmBusy:false,err:{},bad:new Set(),R:new Map(),memo:null});GN.tok++;
   const go=(on,k,f)=>on&&x.one?f().then(v=>{if(MX.key===key)MX[k]=v},()=>{if(MX.key===key)MX.err[k]=1}):0,he=x.l==='he';
   MX.wait=Promise.all([go(he&&srcOn('dss'),'ds',()=>dsItems(x.w)),go(srcOn('pgp'),'gn',()=>gnPgp(x)),go(he&&srcOn('mid'),'mdr',()=>gnMid(x))]).then(()=>{if(MX.key===key){MX.memo=null;MX.done=key;mxSoon()}});
-  const L=ixSrc(x);if(L.length){MX.ixBusy=true;ixAll(x,L).then(({R,bad})=>{if(MX.key!==key)return;MX.ix=R;MX.ixBusy=false;MX.err.ix=x.one?bad.filter(i=>i!=='pgp'):bad;MX.memo=null;mxSoon()})}}
+  const L=x.ix?ixSrc(x):[];if(L.length){MX.ixBusy=true;ixAll(x,L).then(({R,bad})=>{if(MX.key!==key)return;MX.ix=R;MX.ixBusy=false;MX.err.ix=x.one?bad.filter(i=>i!=='pgp'):bad;MX.memo=null;mxSoon()})}}
  if(MX.mid&&!MX.ixm&&!MX.ixmBusy&&x.ix&&x.l==='he'){MX.ixmBusy=true;const k=MX.key;ixAll(x,['mid']).then(({R})=>{if(MX.key===k){MX.ixm=R.mid||[];MX.err.mid=!R.mid;MX.ixmBusy=false;MX.memo=null;MX.R.clear();mxSoon()}})}
  if((!mxEven(rk())||S.vis)&&!MX.yr&&!MX.yrP)MX.yrP=gnGet('p/years.json',1).then(y=>{MX.yr=y},()=>{MX.yr=[]}).then(()=>{MX.memo=null;mxSoon()});
  return Promise.all([MX.wait,mxEven(rk())?0:MX.yrP])}
