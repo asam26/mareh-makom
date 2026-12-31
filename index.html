@@ -150,26 +150,26 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 @media(max-width:380px){html body header h1{font-size:calc((100vw - 32px)/11.5)}}
 @media(max-width:899px){#hmBox{height:145px}html body h1{margin-top:14px}html body .lede{margin:2px 0 20px;font-size:16.8px;line-height:1.4}}
 @media(min-width:900px){html body header{padding-block:28px 48px}html body h1{margin-top:20px;margin-bottom:12px}
- html body .lede{max-width:none;margin:0 0 24px;font-size:clamp(16.8px,2.46vw,26.8px);line-height:1.35}body .lede br{display:none}html body .modes{margin-top:16px}html body .langs{margin-top:18px}}
+ html body .lede{max-width:none;margin:0 0 24px;font-size:clamp(16.8px,2.46vw,26.8px);line-height:1.35}body .lede br{display:none}html body .modes{margin-top:16px}}
 /* the search area: what to do, one box with one button, its settings, then examples */
 .does{display:flex;gap:0 26px;margin:0 0 12px}
 .does button{border:0;border-bottom:3px solid transparent;background:none;color:rgba(255,255,255,.78);font:600 17px/1.25 "Public Sans",system-ui,sans-serif;padding:8px 0 7px;min-height:44px;cursor:pointer}
 .does .sm{display:none}.does button:hover{color:#fff}.does button[aria-pressed=true]{color:#fff;border-bottom-color:#e9b44c}
 .does button:focus-visible{outline:2px solid #fff;outline-offset:3px}
-header:is([data-m=q],[data-m=c]) :is(#qform,.modes,#scopeNote,#rg,#opts,#exs){display:none!important}
+header:is([data-m=q],[data-m=c]) :is(#qform,.modes,#scopeNote,#rg,#srcBox,#langBox,#opts,#exs){display:none!important}
 html body form.q .btn{flex:0 0 auto;padding-inline:30px}
 html body .modes{margin-top:8px;gap:4px}
 html body .modes>button{border-color:transparent;padding-inline:12px;color:rgba(255,255,255,.9)}
 html body .modes>button:first-of-type:not([aria-expanded=true]){margin-inline-start:-12px}html body .modes .sx~button{margin-inline-start:0!important}
 html body .modes>button:hover{background:rgba(255,255,255,.12)}html body .modes>button[aria-expanded=true]{background:#fff;color:var(--band)}
 html body :is(#qtBox,#ckBox){max-width:none;margin:0;padding:0;background:none}html body :is(#qtBox,#ckBox) label{font-weight:400;font-size:15px;margin-bottom:8px}
-html body .exs{margin:14px 0 0}html body .lede{margin-bottom:18px}#opts .langs{margin-top:14px}
+html body .exs{margin:14px 0 0}html body .lede{margin-bottom:18px}
 @media(max-width:560px){.does{gap:0 24px}.does button{font-size:16px;white-space:nowrap}.does .lg{display:none}.does .sm{display:inline}html body form.q{flex-wrap:nowrap}html body form.q input{flex:1 1 0;min-width:0;padding-inline:14px}html body form.q .btn{padding-inline:18px}html body .modes>button{padding-inline:9px;font-size:15px}html body .modes>button:first-of-type:not([aria-expanded=true]){margin-inline-start:-9px}}
 @media(max-width:380px){html body form.q input{font-size:16px;padding-inline:12px}html body form.q .btn{padding-inline:14px}html body .modes{gap:0}html body .modes>button{padding-inline:7px}}
 /* buttons on the band come in three kinds, all with the same corners: the one main action (blue), choices (outlined: the top buttons, examples, corpora) and settings (plain text, white while open). A new button here takes one of these */
 html body header :is(.top .btn,.topmid #projBtn,.topmid #supBtn,.exs button,.qex,#rg .qk button){display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 14px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.07);color:#fff;font:500 15px/1.2 "Public Sans",system-ui,sans-serif;text-decoration:none}
 html body header :is(.top .btn,.topmid #projBtn,.topmid #supBtn,.exs button,.qex,#rg .qk button):hover{background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.6)}
-html body header .exs button b[lang=he]{font:500 17px/1.1 var(--he)}html body header #opts .advx .qex{font-family:var(--he);font-size:16px}
+html body header .exs button b[lang=he]{font:500 17px/1.1 var(--he)}
 html body header .btn.pri{min-height:52px;padding:8px 30px;border-radius:10px;font-size:16px;font-weight:600}
 html body header :is(form.q input,#qtIn,#ckIn){border-radius:10px}
 html body header .modes>button,html body header .modes .sx{border-radius:10px;font-size:15px}html body header .modes .sx button{border-radius:7px}
@@ -184,6 +184,23 @@ html body header :is(#qtMsg,#ckMsg){grid-row:3}
 /* the results tabs have a line to themselves at every width; the order buttons (Most connected...) sit in their own row under it */
 html body .results>.sech{border-bottom:0;padding-bottom:0}html body .results>.sech .rtabs{flex:1 1 100%;order:-1;margin-bottom:0;border-bottom:3px solid var(--line)}html body .results>.sech .rtabs button{margin-bottom:-3px}
 @media(max-width:359px){html body .results>.sech .rtabs:has(>:nth-child(5)){flex-wrap:wrap;overflow:visible}html body .results>.sech .rtabs:has(>:nth-child(5)) button{flex:1 1 auto;margin-bottom:0}#rank{flex-wrap:wrap}html body #rank button{flex:1 1 40%}}
+/* under the search box, always open: two choices, each with one line that follows the choice, then the shortcuts */
+#opts .av{padding:0 0 14px}#opts .av>b{display:block;margin-bottom:8px;font-size:15px}
+.avc{display:flex;flex-wrap:wrap;gap:8px}html body #opts .avc label{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 14px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.07);color:#fff;font-weight:500;font-size:15px;line-height:1.2;cursor:pointer}
+#opts .avc input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}html body #opts .avc label:hover{background:rgba(255,255,255,.17)}html body #opts .avc label:has(:checked){background:#fff;border-color:#fff;color:#26334f}.avc label:has(:focus-visible){outline:2px solid #fff;outline-offset:2px}
+.avh{display:none;margin:8px 0 0;font-size:14px;line-height:1.45}.av:has([value=lemma]:checked) [data-for=lemma],.av:has([value=exact]:checked) [data-for=exact],.av:has([value=near]:checked) [data-for=near],.av:has([value=order]:checked) [data-for=order],.av:has([value=any]:checked) [data-for=any]{display:block}
+#opts .avh label{display:inline-flex}@media(max-width:480px){.avc{flex-wrap:nowrap;gap:6px}html body #opts .avc label{flex:0 1 auto;padding:7px clamp(6px,2.7vw,14px);font-size:clamp(14px,3.8vw,15px);white-space:nowrap}}@media(min-width:900px){#opts{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}#opts>details{grid-column:1/-1}}.avh bdi{font:17px/1.2 var(--he)}
+.avd summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;color:#fff;font-size:15px;font-weight:500;text-decoration:none;list-style:none}.avd summary::-webkit-details-marker{display:none}.avd summary::after{content:"▾";margin-inline-start:auto}.avd[open]>summary::after{transform:rotate(180deg)}
+.avd p{margin:0 0 14px;font-size:14px;line-height:1.45}
+.avk{list-style:none;margin:4px 0 12px;padding:0;display:grid;gap:8px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,24em),1fr))}.avk li{display:grid;grid-template-columns:9.6em minmax(0,1fr);gap:12px;align-items:center;font-size:14px;line-height:1.35}html body header #opts .avk .qex{font-family:var(--he);font-size:16px;padding:7px 8px}
+html body #opts{margin-top:16px;padding:0;background:none;border-radius:0}.avd summary::after{margin-inline-start:0!important}.avd summary{width:fit-content}
+#srcBox,#langBox{max-width:680px}#langBox{margin-top:14px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.1);font-size:14px;line-height:1.45}#langBox[hidden],#srcBox[hidden]{display:none}#langBox label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}#langBox p{margin:10px 0 0;max-width:80ch}
+@media(max-width:359px){html body header .modes button{padding-inline:4px!important;font-size:13.5px!important;font-weight:500!important}}
+#srcBox{margin-top:14px;padding:14px 16px 10px;border-radius:12px;background:rgba(255,255,255,.1);font-size:14px;line-height:1.45}#srcBox h5{margin:0 0 4px;font-size:15px;font-weight:600}#srcBox p{margin:10px 0 0}
+#srcMenu{list-style:none;margin:0;padding:0}#srcMenu li,#srcMenu .sw{display:flex;align-items:center;justify-content:space-between;gap:16px}#srcMenu li{min-height:52px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.18)}#srcMenu .sw{flex:1;min-height:44px;cursor:pointer}#srcMenu b{font-weight:500;font-size:16px;line-height:1.3}#srcMenu small{display:block;font-size:13.5px;font-weight:400;color:rgba(255,255,255,.8)}#srcMenu em{font-style:normal;font-size:14px;white-space:nowrap}
+#srcMenu .sw input{background:rgba(255,255,255,.35)!important}#srcMenu .sw input:checked{background:#fff!important}#srcMenu .sw input:checked::after{background:#26334f}#srcMenu .sw input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.srcgo{display:flex;flex-wrap:wrap;gap:0 24px}.srcgo button{border:0;background:none;padding:0;min-height:44px;color:#fff;font:500 15px/1.3 "Public Sans",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#langSel{font:500 16px/1.2 "Public Sans",system-ui,sans-serif;min-height:44px;width:min(100%,340px);padding:8px 12px;border-radius:10px;border:0;background:#fff;color:#1b1815}#langWks:not(:empty){margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.18);max-height:280px;overflow:auto}#langWks h4{margin:0 0 6px;font-size:15px}#langWks a{color:#fff}
 </style>
 </head>
 <body class="landing">
@@ -241,10 +258,6 @@ form.q .btn.busy::after{content:"";position:absolute;inset:0;background:linear-g
 .modes .hint{color:rgba(255,255,255,.75);font-size:14px;margin-left:6px}
 #opts{margin-top:14px;padding:6px 16px 16px;border-radius:12px;background:rgba(255,255,255,.1)}
 #opts[hidden]{display:none}
-.advl{list-style:none;margin:0;padding:0}
-.advl li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 16px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.18)}
-.advk{font-weight:600;padding-top:7px}
-.advv{display:flex;flex-wrap:wrap;gap:2px 22px}
 #opts label{display:flex;gap:8px;align-items:center;min-height:36px}
 #opts label small{opacity:.75}
 .modes #scopeBtn b{font-weight:600}
@@ -340,15 +353,6 @@ body.tracing main>.results{display:none}
 #qtOut:has(#qtWait){min-height:100vh}#qtWait{padding:22px 0 60px}.qtbar{height:6px;max-width:420px;margin-top:10px;border-radius:3px;background:var(--soft);overflow:hidden}.qtbar i{display:block;height:100%;width:0;background:var(--ui);border-radius:3px;transition:width .3s}
 @media(max-width:820px){.qtg{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.qtctl .seg2{display:flex;flex:1 1 100%}.qtctl .seg2 button{flex:1 1 auto;padding:4px 5px;font-size:12.5px}.qtctl .seg2 small{display:block}.qtctl select{flex:1 1 40%}#qtOut .sech .tools{flex-wrap:wrap}}
-.advhelp{padding-top:12px;font-size:14px;line-height:1.45}
-.advhelp h4{margin:6px 0 6px;font-size:15px}
-.advhelp p{margin:0 0 8px}
-.advx{margin:0 0 12px;display:grid;gap:8px}
-.advx div{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 16px;align-items:center}
-.advx dt,.advx dd{margin:0}
-.advx .qex{min-width:10em}
-.advn{margin:0;padding-inline-start:18px;display:grid;gap:5px}
-@media(max-width:640px){.advl li,.advx div{grid-template-columns:minmax(0,1fr)}.advk{padding-top:0}.advv{flex-direction:column}.advx .qex{min-width:0}}
 .qex{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;border-radius:8px;padding:4px 10px;min-height:36px;font:500 15px/1.2 var(--he);cursor:pointer;unicode-bidi:plaintext}
 .qex:hover{background:rgba(255,255,255,.22)}
 .exs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:14px}
@@ -412,21 +416,6 @@ body.tracing main>.results{display:none}
 #sbCard .sbr em b{font-weight:600;font-family:var(--he);color:var(--ink)}
 #opts input[type=number]{width:72px;min-height:36px;padding:4px 8px;border-radius:8px;border:0;color:#1b1815;background:#fff}
 #status{margin:12px 0 0;color:rgba(255,255,255,.85);font-size:14px;min-height:1.4em}
-.langs{margin-top:14px}
-.langs summary{cursor:pointer;color:#fff;font-size:15px;text-decoration:underline;text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center;gap:6px}
-.langs summary::marker{color:rgba(255,255,255,.7)}
-.lpanel{margin-top:10px;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.1);font-size:14px;color:rgba(255,255,255,.9)}
-.lpanel p{margin:0 0 10px;max-width:80ch}
-.lpanel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:4px 18px}
-.lpanel li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.15)}
-.wbtn{border:0;background:none;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-underline-offset:3px;padding:2px 0;min-height:28px;cursor:pointer}
-.wbtn[aria-expanded=true]{color:#c9dbf5;text-decoration-color:currentColor}
-.lpanel li.wl{grid-column:1/-1;display:block;border-bottom:0;background:rgba(0,0,0,.18);border-radius:10px;padding:10px 12px;margin:2px 0 8px;max-height:280px;overflow:auto}
-.wl h4{margin:0 0 6px;font-size:14px;color:#fff}
-.wl p{margin:0 0 6px;font-size:13px;line-height:1.5}
-.wl p b{color:#fff}
-.wl a{color:#fff;text-decoration-color:rgba(255,255,255,.4)}
-.wl a:hover{text-decoration-color:#fff}
 </style>
 <header>
  <div class="wrap">
@@ -452,8 +441,8 @@ body.tracing main>.results{display:none}
   </form>
   <div class="modes" role="group" aria-label="Search options">
    <span id="scopeChips" style="display:contents"></span><button type="button" id="scopeBtn" aria-expanded="false" aria-controls="rg">Whole library ▾</button>
-   <button type="button" id="srcBtn" data-src="search" aria-haspopup="dialog">All sources ▾</button>
-   <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Advanced ▾</button>
+   <button type="button" id="srcBtn" aria-expanded="false" aria-controls="srcBox">All sources ▾</button>
+   <button type="button" id="langBtn" aria-expanded="false" aria-controls="langBox">Languages ▾</button>
   </div>
   <div id="qtBox" hidden>
    <label for="qtIn">Paste a quotation to find where it appears, even when the wording differs</label>
@@ -483,46 +472,35 @@ body.tracing main>.results{display:none}
    <div class="tpick"><label>Time period <select data-tp="per" aria-label="Narrow to a time period"></select></label><form class="tpy" hidden><label>From <input name="a" inputmode="text" autocomplete="off" placeholder="1750" aria-label="First year"></label><label>to <input name="b" inputmode="text" autocomplete="off" placeholder="1850" aria-label="Last year"></label><button class="btn">Show these years</button><span class="tpm" role="status">Add BCE for years before the Common Era, such as 200 BCE. Leave a box empty for no limit.</span></form><label>Place <select data-tp="pl" aria-label="Narrow to a place"></select></label></div>
    <p id="rgHelp">You can also type any of these above: a book, a section such as Talmud or Rashi, a period such as Rishonim, years such as 1750-1850, or a place such as Spain. Hebrew titles work too.</p>
   </div>
-  <div id="opts" hidden>
-   <ul class="advl">
-    <li><span class="advk" id="advM">Word forms</span><div class="advv" role="radiogroup" aria-labelledby="advM">
-     <label><input type="radio" name="match" value="exact" id="mExact"> Exact as written</label>
-     <label><input type="radio" name="match" value="lemma" id="mLemma"> <span>Also prefixes, vowels and spelling variants <small>(Hebrew)</small></span></label>
-    </div></li>
-    <li><span class="advk" id="advF">Where the words fall</span><div class="advv" role="radiogroup" aria-labelledby="advF">
-     <label><input type="radio" name="flow" value="order" id="fOrder"> Side by side, as a phrase</label>
-     <label><input type="radio" name="flow" value="near" id="fNear"> Within <input type="number" id="slop" min="1" max="30" value="10" aria-label="Number of words"> words, in any order</label>
-     <label><input type="radio" name="flow" value="any" id="fAny"> Anywhere in the same passage</label>
-    </div></li>
-   </ul>
-   <div class="advhelp">
-    <h4>Combining words in the search box</h4>
-    <p>You can also type these into the search box. They replace the “Where the words fall” setting for that search. Tap an example to try it.</p>
-    <dl class="advx">
-     <div><dt><button type="button" class="qex" data-qex="&quot;עושה חסד&quot;">"עושה חסד"</button></dt><dd><b>Quotes</b> find the exact phrase, word for word and in this order.</dd></div>
-     <div><dt><button type="button" class="qex" data-qex="חסד AND אמת">חסד AND אמת</button></dt><dd><b>AND</b> finds passages that have both words, anywhere in the passage.</dd></div>
-     <div><dt><button type="button" class="qex" data-qex="חסד NEAR/5 אמת">חסד NEAR/5 אמת</button></dt><dd><b>NEAR/5</b> finds the words within 5 words of each other, in any order. Use any number up to 50.</dd></div>
-     <div><dt><button type="button" class="qex" data-qex="חסד OR רחמים">חסד OR רחמים</button></dt><dd><b>OR</b> finds passages that have either word, or both. Up to three words.</dd></div>
-     <div><dt><button type="button" class="qex" data-qex="חסד NOT אמת">חסד NOT אמת</button></dt><dd><b>NOT</b> finds passages with the first word that don’t have the second anywhere in the passage.</dd></div>
-     <div><dt><button type="button" class="qex" data-qex="חסד IN Talmud">חסד IN Talmud</button></dt><dd><b>IN</b> searches only one book, a section such as Talmud or Rashi, a time period or a place, such as <bdi>IN Rishonim</bdi>, <bdi>IN 1750-1850</bdi> or <bdi>IN Spain</bdi>. It works with everything above, and shows up as a chip under the search box.</dd></div>
-    </dl>
-    <h4>Good to know</h4>
-    <ul class="advn">
-     <li>Write AND, OR, NOT and NEAR in capitals, with a single word on each side. Use one kind in a search. AND and NEAR take up to four words, OR up to three, and NOT leaves out one word. A phrase in quotes works on its own.</li>
-     <li><b>OR and NOT counts are exact.</b> Sefaria counts each word, and Mareh Makom combines them: OR adds the words and takes away the passages that have both, and NOT takes the passages with both away from the first word.</li>
-     <li>A <b>passage</b> is one Sefaria segment: a verse, a mishnah, a single comment or a few lines of Talmud. “The same passage” means that segment.</li>
-     <li>Every word follows the Word forms setting. With prefixes and variants on, חסד also finds בחסד and החסד, so counts run much higher: <bdi dir="rtl">חסד AND אמת</bdi> gives about 12,000 results that way and 2,300 exact.</li>
-     <li>Each passage counts once, however many editions of it Sefaria has. The <b>Count</b> switch under the total counts every edition instead.</li>
-     <li>Searches with AND or NEAR also list the books that use every word, even when the words never meet in one passage.</li>
+  <div id="srcBox" hidden>
+   <h5>Texts you’re searching</h5>
+   <ul id="srcMenu"></ul>
+   <p id="srcMore"></p>
+   <p class="srcgo"><button type="button" id="srcAll2"></button><button type="button" data-src="search">About all the data sources</button></p>
+  </div>
+  <div id="langBox" hidden>
+   <label for="langSel">See what you can search in each language</label>
+   <select id="langSel"><option value="">Choose a language</option><option value="he">Hebrew & Aramaic (6,677 works)</option><option value="en">English (460+ works)</option><option value="de">German (225 works)</option><option value="fr">French (186 works)</option><option value="pt">Portuguese (154 works)</option><option value="es">Spanish (62 works)</option><option value="yi">Yiddish (40 works)</option><option value="eo">Esperanto (39 works)</option><option value="pl">Polish (34 works)</option><option value="ru">Russian (16 works)</option><option value="fa">Persian (11 works)</option><option value="it">Italian (8 works)</option><option value="tr">Turkish (8 works)</option><option value="fi">Finnish (5 works)</option><option value="ar">Arabic (3 works)</option><option value="hu">Hungarian (2 works)</option><option value="jrb">Judeo-Arabic (2 works)</option><option value="ca">Catalan (1 work)</option><option value="cs">Czech (1 work)</option><option value="ko">Korean (1 work)</option><option value="lad">Ladino (1 work)</option><option value="itk">Judeo-Italian (1 work)</option></select>
+   <div id="langWks" aria-live="polite"></div>
+   <p>A search finds passages only in works translated into that language. Accents are ignored. All forms of a word are found in Hebrew only.</p>
+  </div>
+  <div id="opts">
+   <div class="av" role="radiogroup" aria-labelledby="advM"><b id="advM">Forms of the word</b>
+    <div class="avc"><label><input type="radio" name="match" value="lemma" id="mLemma">All forms</label><label><input type="radio" name="match" value="exact" id="mExact">Exact spelling</label></div>
+    <p class="avh" data-for="lemma">In Hebrew, <bdi lang="he">חסד</bdi> also finds <bdi lang="he">בחסד</bdi> and <bdi lang="he">החסד</bdi>.</p><p class="avh" data-for="exact"><bdi lang="he">חסד</bdi> finds only <bdi lang="he">חסד</bdi>.</p></div>
+   <div class="av" role="radiogroup" aria-labelledby="advF"><b id="advF">If you type several words</b>
+    <div class="avc"><label><input type="radio" name="flow" value="near" id="fNear">Nearby</label><label><input type="radio" name="flow" value="order" id="fOrder">As a phrase</label><label><input type="radio" name="flow" value="any" id="fAny">Same passage</label></div>
+    <p class="avh" data-for="near"><label>Within <input type="number" id="slop" min="1" max="30" value="10" aria-label="Number of words"> words, in any order</label></p><p class="avh" data-for="order">Side by side, in the order you typed them.</p><p class="avh" data-for="any">Anywhere in the same verse, mishnah or comment.</p></div>
+   <details class="avd" id="avKeys"><summary>Shortcuts you can type</summary>
+    <ul class="avk">
+     <li><button type="button" class="qex" data-qex="&quot;עושה חסד&quot;">"עושה חסד"</button><span>this exact phrase</span></li>
+     <li><button type="button" class="qex" data-qex="חסד AND אמת">חסד AND אמת</button><span>both words</span></li>
+     <li><button type="button" class="qex" data-qex="חסד OR רחמים">חסד OR רחמים</button><span>either word</span></li>
+     <li><button type="button" class="qex" data-qex="חסד NOT אמת">חסד NOT אמת</button><span>the first without the second</span></li>
+     <li><button type="button" class="qex" data-qex="חסד NEAR/5 אמת">חסד NEAR/5 אמת</button><span>within 5 words of each other</span></li>
+     <li><button type="button" class="qex" data-qex="חסד IN Talmud">חסד IN Talmud</button><span>only in one book, section, time period or place</span></li>
     </ul>
-   </div>
-  <details class="langs" id="langs">
-   <summary>Learn more about supported languages here</summary>
-   <div class="lpanel">
-    <p>A search in any language returns passages only in the works Sefaria has translated into it. Prefixes, vowels and spelling variants are handled for Hebrew only; other languages match the word as typed, ignoring accents.</p>
-    <ul id="langList"><li><span>Hebrew & Aramaic</span><button type="button" class="wbtn" data-lc="he" data-ln="Hebrew & Aramaic" aria-expanded="false" title="Show the works">6,677 works</button></li><li><span>English</span><button type="button" class="wbtn" data-lc="en" data-ln="English" aria-expanded="false" title="Show the works">460+ works</button></li><li><span>German</span><button type="button" class="wbtn" data-lc="de" data-ln="German" aria-expanded="false" title="Show the works">225 works</button></li><li><span>French</span><button type="button" class="wbtn" data-lc="fr" data-ln="French" aria-expanded="false" title="Show the works">186 works</button></li><li><span>Portuguese</span><button type="button" class="wbtn" data-lc="pt" data-ln="Portuguese" aria-expanded="false" title="Show the works">154 works</button></li><li><span>Spanish</span><button type="button" class="wbtn" data-lc="es" data-ln="Spanish" aria-expanded="false" title="Show the works">62 works</button></li><li><span>Yiddish</span><button type="button" class="wbtn" data-lc="yi" data-ln="Yiddish" aria-expanded="false" title="Show the works">40 works</button></li><li><span>Esperanto</span><button type="button" class="wbtn" data-lc="eo" data-ln="Esperanto" aria-expanded="false" title="Show the works">39 works</button></li><li><span>Polish</span><button type="button" class="wbtn" data-lc="pl" data-ln="Polish" aria-expanded="false" title="Show the works">34 works</button></li><li><span>Russian</span><button type="button" class="wbtn" data-lc="ru" data-ln="Russian" aria-expanded="false" title="Show the works">16 works</button></li><li><span>Persian</span><button type="button" class="wbtn" data-lc="fa" data-ln="Persian" aria-expanded="false" title="Show the works">11 works</button></li><li><span>Italian</span><button type="button" class="wbtn" data-lc="it" data-ln="Italian" aria-expanded="false" title="Show the works">8 works</button></li><li><span>Turkish</span><button type="button" class="wbtn" data-lc="tr" data-ln="Turkish" aria-expanded="false" title="Show the works">8 works</button></li><li><span>Finnish</span><button type="button" class="wbtn" data-lc="fi" data-ln="Finnish" aria-expanded="false" title="Show the works">5 works</button></li><li><span>Arabic</span><button type="button" class="wbtn" data-lc="ar" data-ln="Arabic" aria-expanded="false" title="Show the works">3 works</button></li><li><span>Hungarian</span><button type="button" class="wbtn" data-lc="hu" data-ln="Hungarian" aria-expanded="false" title="Show the works">2 works</button></li><li><span>Judeo-Arabic</span><button type="button" class="wbtn" data-lc="jrb" data-ln="Judeo-Arabic" aria-expanded="false" title="Show the works">2 works</button></li><li><span>Catalan</span><button type="button" class="wbtn" data-lc="ca" data-ln="Catalan" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Czech</span><button type="button" class="wbtn" data-lc="cs" data-ln="Czech" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Korean</span><button type="button" class="wbtn" data-lc="ko" data-ln="Korean" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Ladino</span><button type="button" class="wbtn" data-lc="lad" data-ln="Ladino" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Judeo-Italian</span><button type="button" class="wbtn" data-lc="itk" data-ln="Judeo-Italian" aria-expanded="false" title="Show the works">1 work</button></li></ul>
-   </div>
-  </details>
+    <p>Tap one to try it. Type AND, OR, NOT, NEAR and IN in capitals, with one word on each side. AND and NEAR take up to four words, OR up to three. Use one kind in a search; IN works with any of them.</p></details>
   </div>
   <div class="exs" id="exs" role="group" aria-label="Example searches">
    <span>Try an example:</span>
@@ -587,6 +565,8 @@ main.wrap{padding-block:22px 48px}
 .npick{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}
 .npick label{display:inline-flex;gap:6px;align-items:center;min-height:40px;font-weight:600}
 .tpick{display:contents}.tpy{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;flex-basis:100%}.tpy[hidden]{display:none}.tpy label{display:inline-flex;gap:6px;align-items:center;font-weight:600}.tpy input{width:100px;min-height:40px;font:inherit;font-weight:400;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:4px 10px}.tpy .tpm{flex-basis:100%;font-size:13px;color:var(--mute)}
+/* the same width open or closed, so the row under the search box never moves under a tap */
+html body header #scopeChips:not(:empty)~#scopeBtn{margin-inline-start:0!important;font-weight:600!important}
 #rg .tpick{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}#rg .tpick>label{display:inline-flex;gap:8px;align-items:center;min-height:40px;font-weight:500}#rg .tpick select,#rg .tpy input{font:inherit;min-height:40px;max-width:min(260px,62vw);border:1px solid rgba(255,255,255,.35);border-radius:10px;background:#fff;color:#2b2420;padding:4px 10px}#rg .tpy .tpm{color:inherit;opacity:.85}#rg .tpy .btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.07);color:#fff}#rg .tpy .btn:hover{background:rgba(255,255,255,.17)}.tpick>label{white-space:nowrap}#rg .tpick .tpy label{white-space:nowrap}
 #narrow .nrun{flex-basis:100%;margin:2px 0 0;font-size:14px;color:var(--mute)}#narrow .nrun .linkbtn{font-size:inherit}
 .npick select{max-width:min(260px,70vw);font:inherit;font-weight:400;min-height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:4px 10px}
@@ -881,6 +861,8 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 #trPick{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:2px 0 8px;font-size:13px;color:var(--mute)}#trPick:empty{display:none}#trPick button{border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:34px;padding:3px 11px;font-size:14px}#trPick button[aria-pressed=true]{background:var(--band);color:#fff}#trPick bdi{font-family:"Frank Ruhl Libre",serif;font-size:17px}
 @media(max-width:599px){.trr,.trv{grid-template-columns:minmax(0,1fr)}.trr>b small{display:inline;margin-inline-start:6px}.trw{grid-column:1}.trw button{min-height:40px}}
 .cnote:empty{display:none}
+/* the mark on anything an AI model wrote, estimated or corrected; it opens About at #ai. See SOURCES-AND-AI.md */
+.aib{font:600 13px/1.3 "Public Sans",system-ui,sans-serif;color:light-dark(#a8452c,#e3866a);background:none;border:1px solid currentColor;border-radius:6px;padding:2px 8px;margin-inline-end:4px;white-space:nowrap}button.aib{cursor:pointer;position:relative}button.aib::after{content:'';position:absolute;inset:-10px -4px}button.aib:hover{text-decoration:underline}#ai+p{padding-inline-end:44px}#aboutDlg .ail{margin:0 0 8px;padding-inline-start:20px;line-height:1.55}#aboutDlg .ail li{margin:4px 0}
 /* chart notes: a thin gold line at the side and softer text; the line runs on beside About this chart */
 .cnote,#tlMsg,.cmore{border-inline-start:2px solid var(--ochre);padding-inline-start:10px;color:var(--mute)}
 .cnote,#tlMsg{margin:0 0 8px}#tlMsg:empty{display:none}#askFoot,#readFoot,#tlBy .cnote,#tlBy .cmore{border:0;padding:0}
@@ -1078,6 +1060,54 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 @media(max-width:640px){.cmfr{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px}.cmfr>b{grid-column:1/-1}.cmfr .fsnip{display:none}.cmfc small{display:block}}
 .cmstats.hflash{animation:hflash 1.6s ease-out;border-radius:12px}@media(prefers-reduced-motion:reduce){.cmstats.hflash{animation:none}}
 #cmGrid .chart,.cmstats{scroll-margin-top:12px}
+/* ---------- source sheets ---------- */
+#ssOut{padding-bottom:40px;scroll-margin-top:8px}
+.ssbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:0 0 14px}
+.ssbar .fld{display:flex;align-items:center;gap:8px;font-size:14px}
+.ssbar select{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px;max-width:100%}
+.ssbar .chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;cursor:pointer}.ssbar .fld{flex-wrap:wrap}.ssbar .chk input{flex:none;width:18px;height:18px;accent-color:var(--acc)}
+.ssbar .ssx{margin-inline-start:auto;display:flex;gap:8px}
+#ssSheet{max-width:900px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,4vw,44px)}
+#ssTitle{width:100%;border:0;border-bottom:1px dashed var(--line);background:none;color:var(--ink);font:600 clamp(23px,3.6vw,32px)/1.25 "Frank Ruhl Libre",serif;padding:4px 0 8px;border-radius:0;display:block;resize:none;overflow:hidden;field-sizing:content}
+#ssOut .sech{align-items:center}.ssbar .two{display:flex;gap:12px 20px;flex-wrap:wrap}
+#ssOut .linkbtn{color:var(--ui);font-weight:600}.ssyr input{width:92px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px}
+@media(max-width:640px){.ssbar .two{flex:1 1 100%}.ssbar .two .fld{flex:1 1 100%;display:grid;grid-template-columns:92px minmax(0,1fr)}.ssbar .two select{width:100%}}
+.sssub{color:var(--mute);margin:8px 0 4px;font-size:14.5px}
+.sssub b{color:var(--ink);font-weight:600}
+#ssList{list-style:none;margin:0;padding:0}
+#ssList>li{padding:24px 0 14px;border-top:1px solid var(--line)}#ssList>li:first-child{border-top:0}
+.ssh{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+.ssh h3{margin:0;font-size:18px;line-height:1.35}.ssh h3 a{color:inherit;text-decoration:none}.ssh h3 a:hover{text-decoration:underline}
+.ssh [dir=rtl]{font:600 18px/1.3 var(--he)}
+.ssm{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.ssi{margin:10px 0 0;font-size:15px;line-height:1.5}.ssi small{font-size:12.5px;color:var(--mute)}
+.sst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px;margin-top:12px}.sst.one{grid-template-columns:minmax(0,1fr)}
+.sst p{margin:0;line-height:1.6;font-size:16px;overflow-wrap:anywhere}.sst p[dir=rtl]{font:400 20px/1.6 var(--he)}
+.sst .no{color:var(--mute);font-size:14.5px}
+.ssc{margin:10px 0 0;font-size:12.5px;color:var(--mute)}
+.ssn{width:100%;margin-top:10px;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.ssb{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}.ssb button{border:0;background:none;color:var(--ui);font-weight:600;font-size:14px;min-height:40px;padding:4px 0}.ssb button:disabled{opacity:.4}
+#ssAdd{max-width:900px;margin:18px auto 0}#ssAdd h3{font-size:17px;margin:0 0 6px}
+.ssa{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}.ssa b{font-weight:600}.ssa small{display:block;color:var(--mute);font-size:13.5px}.ssa .btn{flex:none;min-height:40px;padding:4px 14px;font-size:14px}
+#ssHow{max-width:900px;margin:18px auto 0}
+@media(max-width:640px){.sst{grid-template-columns:minmax(0,1fr)}.ssbar .ssx{margin-inline-start:0}.ssbar .seg2{display:flex;flex:1 1 100%}.ssbar .seg2 button{flex:1 1 auto;padding-inline:6px}}
+.sspr{display:none}
+@media print{
+ @page{margin:18mm 16mm}
+ body.sheeting{background:#fff!important}
+ body.sheeting>:not(main),body.sheeting main>:not(#ssOut),body.sheeting #ssOut>:not(#ssSheet),body.sheeting :is(.ssb,.ssy,.ssd){display:none!important}
+ body.sheeting *{color:#111!important}
+ body.sheeting :is(main,#ssOut){padding:0;margin:0;max-width:none}
+ body.sheeting #ssSheet{border:0;padding:0;max-width:none;background:none}body.sheeting #ssTitle{border:0}
+ body.sheeting .sst{grid-template-columns:1fr 1fr;gap:6px 22px}body.sheeting .sst.one{grid-template-columns:1fr}
+ body.sheeting .sst p{font-size:11pt;line-height:1.45}body.sheeting .sst p[dir=rtl]{font-size:14pt;line-height:1.45}
+ body.sheeting #ssList>li{padding:14px 0 10px;border-color:#bbb}body.sheeting .ssh{break-after:avoid}body.sheeting .ssi{break-after:avoid;font-size:10.5pt}
+ body.sheeting .ssn{border:0;padding:0;min-height:0;background:none;resize:none;font-style:italic;field-sizing:content}body.sheeting .ssn:placeholder-shown{display:none}
+ body.sheeting .sspr{display:block;margin-top:14px;font-size:9.5pt}
+}
+#ssWait{padding:18px 0 60px;min-height:60vh}#ssWait p{margin:0}#ssWait[hidden]{display:none}#ssAddT{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px;width:170px}
+/* the one button on the page with a gold outline (Andrew, Dec 31, 2026) */
+#ssFrom{border:2px solid var(--ochre);font-weight:600}#ssFrom:hover{background:color-mix(in srgb,var(--ochre) 16%,var(--card))}
 </style>
 <main class="wrap">
  <section aria-labelledby="rh" class="results">
@@ -1185,15 +1215,15 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="pgrid" id="wdS" hidden>
     <p id="hrNone" class="wide" hidden>None of the recordings we use has a verse with this word.</p>
     <div class="chart wide" id="hrCard" hidden><div class="cardh"><h3>Hear it</h3></div><p class="cnote">People reading and chanting verses from Tanakh that have this word. Tap any word in the verse to hear only that word.</p><div id="hr"></div><p class="hrs muted" role="status" id="hrSay"></p><div class="hrm" id="hrMore"></div>
-     <details class="cmore"><summary>About these recordings</summary><p><b>Rabbi Dan Be’eri</b> reads in a Sephardi pronunciation. He chants the Torah in the Jerusalem Sephardi tradition, in a simpler version taught to schoolchildren, and the Prophets and Writings in the tradition of the Jews of Aleppo, both as taught by Rabbi Mordecai Attiya. He left some books out or unfinished, such as Jeremiah, Ezekiel and Chronicles. From <a href="https://archive.org/details/TanakhAudioRecordingByRabbiDanBeeri-BookByBook" target="_blank" rel="noopener">the Internet Archive</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p><p><b>Ashkenazi chanting</b> of the Torah is from <a href="https://ejewishphilanthropy.com/torah-on-the-go/" target="_blank" rel="noopener">PocketTorah</a>, by Russel Neiss and Rabbi Charlie Schwartz, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>.</p><p><b>Medieval Tiberian</b> is Alex Foreman’s performance of the pronunciation Geoffrey Khan reconstructed, for Genesis 1:1–13 and Psalm 1. It is a scholar’s reconstruction, not a living tradition. From <a href="https://www.openbookpublishers.com/product/951" target="_blank" rel="noopener">The Tiberian Pronunciation Tradition of Biblical Hebrew</a> (2020), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p><p>We play one verse at a time from longer recordings. Except in the Ashkenazi chanting, software found where each word starts, so a word can begin a moment early or late. Hebrew text: Tanach with Nikkud. English: JPS 1917.</p></details></div>
+     <details class="cmore"><summary>About these recordings</summary><p><b>Rabbi Dan Be’eri</b> reads in a Sephardi pronunciation. He chants the Torah in the Jerusalem Sephardi tradition, in a simpler version taught to schoolchildren, and the Prophets and Writings in the tradition of the Jews of Aleppo, both as taught by Rabbi Mordecai Attiya. He left some books out or unfinished, such as Jeremiah, Ezekiel and Chronicles. From <a href="https://archive.org/details/TanakhAudioRecordingByRabbiDanBeeri-BookByBook" target="_blank" rel="noopener">the Internet Archive</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</p><p><b>Ashkenazi chanting</b> of the Torah is from <a href="https://ejewishphilanthropy.com/torah-on-the-go/" target="_blank" rel="noopener">PocketTorah</a>, by Russel Neiss and Rabbi Charlie Schwartz, <a href="https://creativecommons.org/licenses/by-sa/2.5/" target="_blank" rel="noopener">CC BY-SA 2.5</a>.</p><p><b>Medieval Tiberian</b> is Alex Foreman’s performance of the pronunciation Geoffrey Khan reconstructed, for Genesis 1:1–13 and Psalm 1. It is a scholar’s reconstruction, not a living tradition. From <a href="https://www.openbookpublishers.com/product/951" target="_blank" rel="noopener">The Tiberian Pronunciation Tradition of Biblical Hebrew</a> (2020), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p><p>We play one verse at a time from longer recordings. The voices are people’s. Except in the Ashkenazi chanting, a speech recognition program found where each word starts, so a word can begin a moment early or late. Hebrew text: Tanach with Nikkud. English: JPS 1917.</p></details></div>
     <div class="chart wide" id="readCard" hidden><div class="cardh"><h3>When you’ll next hear it read</h3><span class="seg2 sm" role="group" aria-label="Readings as followed"><button type="button" data-hil="0">Outside Israel</button><button type="button" data-hil="1">In Israel</button></span></div><p class="cnote" id="readNote"></p><details class="cmore" hidden><summary>About this list</summary><p></p></details><div id="read"></div><p class="cnote" id="readFoot"></p></div>
-    <div class="chart wide" id="psCard" hidden><div class="cardh"><h3>How it was pronounced</h3></div><p class="cnote">Written out in five traditions, by rule and not from recordings. No scholar has checked these rules yet, so please don’t cite them as an authority.</p><div id="ps" aria-live="polite"></div><details class="cmore"><summary>How these were worked out</summary><p>Each spelling was turned into sounds by a set of rules for each tradition. The colored part is the stressed syllable. The line in brackets uses the International Phonetic Alphabet.</p><p><b>Tiberian:</b> Geoffrey Khan, <a href="https://books.openbookpublishers.com/10.11647/obp.0163.05.pdf" target="_blank" rel="noopener">The Tiberian Pronunciation Tradition of Biblical Hebrew</a>, volume 1 (2020), pages 609–616. The marks for length are simplified.</p><p><b>Yemenite, Sephardi and Ashkenazi:</b> <a href="https://www.jewishvirtuallibrary.org/pronunciations-of-hebrew" target="_blank" rel="noopener">Pronunciations of Hebrew</a>, Encyclopaedia Judaica, with some details from Wikipedia. Traditional Ashkenazi speech often stressed the syllable before the last; many readers of the Torah did not.</p><p><b>Modern Hebrew:</b> general descriptions of <a href="https://en.wikipedia.org/wiki/Modern_Hebrew_phonology" target="_blank" rel="noopener">its sounds</a> and of <a href="https://en.wikipedia.org/wiki/Shva" target="_blank" rel="noopener">when a sheva is said</a>. Speakers vary.</p><p>Vowels found in Tanakh come from the Westminster Leningrad Codex, through the <a href="https://github.com/openscriptures/morphhb" target="_blank" rel="noopener">Open Scriptures Hebrew Bible</a> (CC BY 4.0).</p></details></div>
+    <div class="chart wide" id="psCard" hidden><div class="cardh"><h3>How it was pronounced</h3></div><p class="cnote">Written out in five traditions, by rule and not from recordings.</p><p class="cnote"><button type="button" class="aib" data-ai>AI-written rules</button> Claude, an AI model, wrote the rules from published descriptions. No scholar has checked them, so please don’t cite them as an authority.</p><div id="ps" aria-live="polite"></div><details class="cmore"><summary>How these were worked out</summary><p>Each spelling is turned into sounds by a set of rules for each tradition. Scholars wrote most of the descriptions below. Claude turned them into rules. The colored part is the stressed syllable. The line in brackets uses the International Phonetic Alphabet.</p><p><b>Tiberian:</b> Geoffrey Khan, <a href="https://books.openbookpublishers.com/10.11647/obp.0163.05.pdf" target="_blank" rel="noopener">The Tiberian Pronunciation Tradition of Biblical Hebrew</a>, volume 1 (2020), pages 609–616. The marks for length are simplified.</p><p><b>Yemenite, Sephardi and Ashkenazi:</b> <a href="https://www.jewishvirtuallibrary.org/pronunciations-of-hebrew" target="_blank" rel="noopener">Pronunciations of Hebrew</a>, Encyclopaedia Judaica, with some details from Wikipedia. Traditional Ashkenazi speech often stressed the syllable before the last; many readers of the Torah did not.</p><p><b>Modern Hebrew:</b> general descriptions of <a href="https://en.wikipedia.org/wiki/Modern_Hebrew_phonology" target="_blank" rel="noopener">its sounds</a> and of <a href="https://en.wikipedia.org/wiki/Shva" target="_blank" rel="noopener">when a sheva is said</a>. Speakers vary.</p><p>Vowels found in Tanakh come from the Westminster Leningrad Codex, through the <a href="https://github.com/openscriptures/morphhb" target="_blank" rel="noopener">Open Scriptures Hebrew Bible</a> (CC BY 4.0).</p></details></div>
     </div>
     <div class="pgrid" id="wdV" hidden>
     <div class="chart wide" id="ilCard" hidden><div class="cardh"><h3>See it drawn</h3></div><div id="ilan"></div></div>
-    <div class="chart wide" id="hwCard" hidden><div class="cardh"><h3>Your word in real handwriting</h3></div><p class="cnote" id="hwN"></p><div id="hw"></div><details class="cmore"><summary>How these were found</summary><p>A free program that reads old Hebrew handwriting, Kraken, went through about 1,150 pages. A word is used only where the program’s reading and the known text of the book, or a scholar’s reading of the document, agree on every letter. Together they cover 13,000 Hebrew words and forms, mostly from the Bible, so many rabbinic and modern words have no photo yet. Dates and places come from the libraries. A “Bible” scribe wrote slowly and carefully. Everyday letters from the Cairo Geniza look quicker and rougher.</p></details></div>
-    <div class="chart wide" id="lsCard" hidden><div class="cardh"><h3>The story of each letter</h3></div><p class="cnote">The first alphabet was made of small pictures. Each stood for the first sound of the thing it showed. Tap a letter of your word. No scholar has checked these stories yet.</p><div id="ls"></div><details class="cmore"><summary>How sure is this?</summary><p>The pictures, and the labels “widely agreed,” “likely” and “debated,” follow general reference works on the early alphabet. The first inscriptions, from about 1800 to 1500 BCE, are few and only partly understood, so experts differ about many signs. Letter shapes adapted from open fonts, credited under “How your word looked over time.”</p></details></div>
-    <div class="chart wide" id="scCard" hidden><div class="cardh"><h3>How your word looked over time</h3></div><p class="cnote">Your word in the letters of each period. This shows how the letters looked. It isn’t proof that the word was written then.</p><details class="cmore"><summary>About these scripts</summary><p>Most are modeled on one real find, named under the word, so another scribe of the same time could look different. Dates are approximate, and some are debated. The spelling is the one shown above. Older writing used fewer vowel letters, such as <bdi lang="he">ו</bdi> and <bdi lang="he">י</bdi>, so a word may have been spelled shorter. The oldest scripts had no separate final letters. Letter shapes adapted from open fonts by <a href="https://culmus.sourceforge.io/ancient/" target="_blank" rel="noopener">Yoram Gnat and Maxim Iorsh</a> (GPL 2), the Noto, Solitreo and Frank Ruhl Libre projects (Open Font License).</p></details><div class="scseg"><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-scv="w">Whole word</button><button type="button" data-scv="l">Letter by letter</button></span></div><div id="sc"></div><p class="small" id="scDs"></p></div>
+    <div class="chart wide" id="hwCard" hidden><div class="cardh"><h3>Your word in real handwriting</h3></div><p class="cnote" id="hwN"></p><div id="hw"></div><details class="cmore"><summary>How these were found</summary><p>A free program that reads old Hebrew handwriting, Kraken, went through about 1,150 pages. A word is used only where the program’s reading and the known text of the book, or a scholar’s reading of the document, agree on every letter. Claude, an AI model, looked at about 300 of the words and found no mistakes. No scholar has checked them. Together they cover 13,000 Hebrew words and forms, mostly from the Bible, so many rabbinic and modern words have no photo yet. Dates and places come from the libraries. A “Bible” scribe wrote slowly and carefully. Everyday letters from the Cairo Geniza look quicker and rougher.</p></details></div>
+    <div class="chart wide" id="lsCard" hidden><div class="cardh"><h3>The story of each letter</h3></div><p class="cnote">The first alphabet was made of small pictures. Each stood for the first sound of the thing it showed. Tap a letter of your word.</p><p class="cnote"><button type="button" class="aib" data-ai>Written by AI</button> Claude, an AI model, wrote these stories. No scholar has checked them.</p><div id="ls"></div><details class="cmore"><summary>How sure is this?</summary><p>Claude chose the pictures and the labels “widely agreed,” “likely” and “debated.” It worked from the table of signs in Wikipedia’s article on <a href="https://en.wikipedia.org/wiki/Proto-Sinaitic_script" target="_blank" rel="noopener">the Proto-Sinaitic script</a> and from its own general knowledge. The labels are its judgment, not a scholar’s. The first inscriptions, from about 1800 to 1500 BCE, are few and only partly understood, so experts differ about many signs. Letter shapes adapted from open fonts, credited under “How your word looked over time.”</p></details></div>
+    <div class="chart wide" id="scCard" hidden><div class="cardh"><h3>How your word looked over time</h3></div><p class="cnote">Your word in the letters of each period. This shows how the letters looked. It isn’t proof that the word was written then.</p><p class="cnote"><button type="button" class="aib" data-ai>AI-written captions</button> People drew the letter shapes. Claude, an AI model, wrote the captions and settled the dates from published sources. No scholar has checked them.</p><details class="cmore"><summary>About these scripts</summary><p>Most are modeled on one real find, named under the word, so another scribe of the same time could look different. Dates are approximate, and some are debated. The spelling is the one shown above. Older writing used fewer vowel letters, such as <bdi lang="he">ו</bdi> and <bdi lang="he">י</bdi>, so a word may have been spelled shorter. The oldest scripts had no separate final letters. Letter shapes adapted from open fonts by <a href="https://culmus.sourceforge.io/ancient/" target="_blank" rel="noopener">Yoram Gnat and Maxim Iorsh</a> (GPL 2), the Noto, Solitreo and Frank Ruhl Libre projects (Open Font License).</p></details><div class="scseg"><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-scv="w">Whole word</button><button type="button" data-scv="l">Letter by letter</button></span></div><div id="sc"></div><p class="small" id="scDs"></p></div>
     </div>
    </section>
    <section class="psec" id="secToday" aria-labelledby="secTodayH">
@@ -1240,6 +1270,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <div class="seg2" role="group" aria-label="Result layout"><button type="button" data-view="list">Cards</button><button type="button" data-view="kwic">Concordance</button></div>
    <label class="small" for="tf">Show</label>
    <select id="tf"><option value="all">All passages</option><option value="none" id="tfNone">Untagged</option><option value="any">All tagged or noted</option><option value="rel">Relevant</option><option value="tan">Tangential</option><option value="irr">Irrelevant</option></select>
+   <button class="btn" id="ssFrom" type="button">Make a source sheet</button>
    <button class="btn" id="methodBtn" type="button">Method note</button>
    <details class="exp" id="exp"><summary class="btn">Export ▾</summary><div class="menu">
     <button type="button" id="csvBtn">All results as CSV</button>
@@ -1271,11 +1302,12 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <p data-ab="by">Project Ben-Yehuda is a free library of Hebrew literature typed up by volunteers. The list has works by authors who died at least 70 years ago, from medieval poets to the writers of the modern revival, a paragraph or so to a result.</p>
     <p data-ab="dic">The Dicta library has rabbinic books that a computer read from scanned pages. The list has the 1,067 volumes printed in 1930 or earlier, by authors believed to have died by 1955. The year shown is when that copy was printed, and the book itself can be much older. A page that repeats a passage in Sefaria’s results is shown with that passage.</p>
     <p data-ab="iip">The inscriptions are short texts on stone, pottery, mosaics and plaster from the Land of Israel. Words are looked up in the original and in the English translation.</p>
-    <p>A Geniza page marked “likely holds” or “likely quotes” was matched by computer to a passage in the Bible, Mishnah or Talmud. In a check of 148 matches, 146 were right and the other two were parallel passages.</p>
+    <p>A Geniza page marked “likely holds” or “likely quotes” was matched by computer to a passage in the Bible, Mishnah or Talmud. Claude, an AI model, checked 148 matches: 146 were right and the other two were parallel passages. No scholar has checked them.</p>
    </details>
    <p class="cnote">Scrolls transcribed by Martin Abegg and colleagues, from the <a href="https://github.com/ETCBC/dss" target="_blank" rel="noopener">ETCBC Dead Sea Scrolls dataset</a>, under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, reformatted here. See photographs in the <a href="https://www.deadseascrolls.org.il/" target="_blank" rel="noopener">Leon Levy Digital Library</a>. Geniza documents, descriptions and transcriptions from the <a href="https://geniza.princeton.edu/en/" target="_blank" rel="noopener">Princeton Geniza Project</a> (December 2026), under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, shortened here. Computer readings from <a href="https://doi.org/10.5281/zenodo.17734473" target="_blank" rel="noopener">MiDRASH Automatic Transcriptions of the Cairo Geniza Fragments</a> (Stökl Ben Ezra and others, 2025), under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, shortened here, with titles from the National Library of Israel.<span data-ab="by"> Hebrew literature from <a href="https://benyehuda.org/" target="_blank" rel="noopener">Project Ben-Yehuda</a>, in the public domain.</span><span data-ab="dic"> Rabbinic books scanned and read by computer by <a href="https://library.dicta.org.il/" target="_blank" rel="noopener">Dicta</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, shortened here.</span><span data-ab="iip"> Inscriptions from <a href="https://doi.org/10.26300/pz1d-st89" target="_blank" rel="noopener">Inscriptions of Israel/Palestine</a>, Brown University, under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, shortened here.</span></p>
   </div>
  </section>
+ <section id="ssOut" aria-labelledby="ssH" hidden></section>
  <section id="qtOut" aria-labelledby="qtH" hidden></section>
  <section id="ckOut" aria-labelledby="ckH" hidden></section>
  <div id="runBar" hidden role="status"><span id="runMsg"></span><button class="btn" id="runView" type="button">View map</button><button class="btn" id="runStop" type="button">Stop</button></div>
@@ -1413,7 +1445,7 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
 <dialog id="srcDlg" aria-labelledby="srcH">
  <div>
   <h2 id="srcH" tabindex="-1" autofocus style="outline:none">Data sources</h2>
-  <p>Every search runs on Sefaria, and the charts count Sefaria’s results alone. For single words, the Passages page also lists matches from the Dead Sea Scrolls and the Cairo Geniza, each labeled with its source and counted separately. The other sources add to Patterns, Meaning and Sound. Switch one off and what it adds disappears, and your searches are no longer sent there.</p>
+  <p>Every search runs on Sefaria. Passages also lists matches from the Dead Sea Scrolls, the Cairo Geniza, Project Ben-Yehuda, the Dicta library and ancient inscriptions, each labeled with its source and counted separately. For Hebrew and Aramaic searches across the whole library, some charts on Patterns count these too. The other sources add to Patterns, Meaning, Sound and Images. Switch one off and what it adds disappears, and your searches are no longer sent there. <a href="#ai" data-ai>See what AI made</a></p>
   <ul class="srcs" id="srcList"></ul>
   <details class="cmore" id="srcPriv"><summary>What is sent where</summary>
    <p>Searches, and words you tap for their meaning, go straight from your browser to Sefaria.</p>
@@ -1448,6 +1480,14 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
   <h3 id="numbers" tabindex="-1">How far to trust it</h3>
   <p>Counts are exact, apart from a few very common words marked “about”. Dates and places are the ones Sefaria gives each book, and scholars dispute some of them. Some charts read a sample of the passages, and a few features rely on software that makes mistakes. Each one says so where it applies.</p>
   <p>Use the site to find sources, then read the passage itself before you rely on it. After a search, <b>How these numbers work</b>, under the count, explains your results.</p>
+  <h3 id="ai" tabindex="-1">What AI made</h3>
+  <p>The texts, translations, dictionary entries and recordings come from the collections named here, and the counts are worked out from them. Claude, an AI model, made some of what surrounds them. No scholar has checked its work, and it is marked <span class="aib">AI</span> where it appears:</p>
+  <ul class="ail">
+   <li><b>Written by AI:</b> the story of each letter, the rules behind the written pronunciations, the captions of pictures, manuscript pages and old scripts, and the explanations on the <a href="words/">word pages</a>.</li>
+   <li><b>Estimated by AI:</b> the years of 36 authors in the Dicta library, used to date 81 of its books.</li>
+   <li><b>Corrected by AI:</b> the openings from The Jewish Encyclopedia. People wrote them in 1901–1906, software read the scans, and Claude fixed the misreadings.</li>
+  </ul>
+  <p>“Found by software” and “read by computer” mean something else: a program matched or read texts that people wrote. It can mismatch or misread them. <a href="https://github.com/asam26/mareh-makom/blob/main/SOURCES-AND-AI.md" target="_blank" rel="noopener">See the full record of who made what</a></p>
   <h3>Private and open</h3>
   <p>Your saved searches, tags and notes stay in your browser. Searches go straight from your browser to Sefaria, and a few cards ask other services. <button type="button" class="linkbtn" data-src="privacy">See what is sent where</button></p>
   <p>The code is public on <a href="https://github.com/asam26/mareh-makom" target="_blank" rel="noopener">GitHub</a> under the MIT License, so anyone can check how it works or build on it.</p>
@@ -1752,7 +1792,7 @@ function parse(d){
  return{total:U1?O.n:hits,est:!!(U1&&O.est),rows,buckets:U1?O.path:buckets,years:U1?O.years:years,hits,hb:buckets,hy:years,once:O,capped,combo:d.combo};
 }
 function merge(map,r){
- const k=r.ref;const v={ver:r.ver,lang:r.lang,fam:r.fam};const main=f=>!f||f==='hebrew'||f==='english';
+ const k=r.ref;const v={ver:r.ver,lang:r.lang,fam:r.fam};const main=f=>!f||f==='hebrew'||f===(oriInc()?oriLgOf(ORI.lg,0):'english');
  if(map.has(k)){const m=map.get(k);if(!m.vers.some(x=>x.ver===v.ver))m.vers.push(v);const h1=HEB.test(m.frag),h2=HEB.test(r.frag);/* with the originals added, a passage found both ways shows its English */if((!main(m.fam)&&main(r.fam))||((oriInc()?h1&&!h2:!h1&&h2)&&main(r.fam))){m.frag=r.frag;m.fam=r.fam;m.ver=r.ver}if(m.date==null&&r.date!=null)m.date=r.date}
  else map.set(k,{...r,vers:[v]});
 }
@@ -1925,14 +1965,14 @@ const edAn=A=>A&&['near','phr','forms'].some(edOn)?{...A,near:edW('near',A.near)
 const chartYears=()=>dmYears(S.years,S.buckets,adds());
 function centKey(y){if(y===null||y===undefined)return 'u';return y>0?Math.floor((y-1)/100):-(Math.floor((-y-1)/100)+1)}
 function ord(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
-/* books whose dates in Sefaria are far from what scholars usually say. Sefaria's dates stay in every count and chart (Andrew's choice, Dec 2026); these add a warning. [the year Sefaria's search uses, the usual scholarly date]. Sources are in UNS_SRC, linked under the timeline. The MCP server reads this line too */
+/* books whose dates in Sefaria are far from what scholars usually say. Sefaria's dates stay in every count and chart (Andrew's choice, Dec 2026); these add a warning. [the year Sefaria's search uses, the usual scholarly date]. Claude, an AI model, compiled the list from the reference works in UNS_SRC, linked under the timeline. The MCP server reads this line too */
 const UNS={"Tractate Derekh Eretz Rabbah":[-100,"the 9th or 10th century"],"Tractate Derekh Eretz Zuta":[-100,"the 9th or 10th century"],"Tractate Kallah Rabbati":[-100,"the 8th or 9th century"],"Tractate Kallah":[-100,"the 8th century, though this is disputed"],"Tractate Avadim":[-100,"anywhere from before 400 to about 1000, and scholars disagree"],"Tractate Gerim":[-100,"anywhere from before 400 to about 1000, and scholars disagree"],"Tractate Mezuzah":[-100,"anywhere from before 400 to about 1000, and scholars disagree"],"Tractate Sefer Torah":[-100,"anywhere from before 400 to about 1000, and scholars disagree"],"Tractate Tefillin":[-100,"anywhere from before 400 to about 1000, and scholars disagree"],"Tractate Tzitzit":[-100,"anywhere from before 400 to about 1000, and scholars disagree"],"Zohar":[1100,"about 1270 to 1300"],"Zohar Chadash":[1100,"about 1270 to 1300"],"Tikkunei Zohar":[1100,"around 1300"],"Sefer HaKanah":[100,"the late 14th century"],"Sefer HaBahir":[200,"the late 12th or early 13th century"]};
 const UNS_SRC=[[/Derekh Eretz/,'https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/derekh-erez'],[/Kallah/,'https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/kallah'],[/^Tractate/,'https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/minor-tractates'],[/Zohar/,'https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/zohar'],[/HaKanah/,'https://www.jewishvirtuallibrary.org/kanah-and-peliyah-books-of'],[/HaBahir/,'https://en.wikipedia.org/wiki/Bahir']],unsSrc=t=>UNS_SRC.find(x=>x[0].test(t))[1];
 const unsOf=r=>r&&Object.prototype.hasOwnProperty.call(UNS,bookOf(r))?UNS[bookOf(r)]:null,unsT=r=>{const u=unsOf(r);return u?`Uncertain date. Scholars usually say ${u[1]}.`:''},unsH=r=>{const t=unsT(r);return t?`<span class="uns">${esc(t)}</span>`:''};
 /* under the timeline: how many of the results sit in those books */
 function drawUns(){const el=$('#tlUns');if(!el)return;const L=S.tl?(S.buckets||[]).map(b=>({t:b.key.split('/').pop(),n:b.doc_count})).filter(x=>Object.prototype.hasOwnProperty.call(UNS,x.t)).sort((a,b)=>b.n-a.n):[];el.hidden=!L.length;if(!L.length){el.innerHTML='';return}
  const n=L.reduce((a,x)=>a+x.n,0),op=!!el.querySelector('details[open]');
- el.innerHTML=`<details class="cmore"${op?' open':''}><summary>${n.toLocaleString()} result${n===1?' is':'s are'} from ${L.length===1?'a book with an uncertain date':`${L.length} books with uncertain dates`}</summary><p>The chart uses Sefaria’s dates. For these books, scholars usually give a different one. The list isn’t complete.</p><ul>${L.map(x=>`<li><b>${esc(x.t)}</b> (${x.n.toLocaleString()}): charted at ${esc(yLabel(dmOn()?dmBook(x.t)??UNS[x.t][0]:UNS[x.t][0]))}. Scholars usually say ${esc(UNS[x.t][1])} (<a href="${unsSrc(x.t)}" target="_blank" rel="noopener">source</a>).</li>`).join('')}</ul></details>`}
+ el.innerHTML=`<details class="cmore"${op?' open':''}><summary>${n.toLocaleString()} result${n===1?' is':'s are'} from ${L.length===1?'a book with an uncertain date':`${L.length} books with uncertain dates`}</summary><p>The chart uses Sefaria’s dates. For these books, scholars usually give a different one. Claude, an AI model, put this list together from the sources linked here, and it isn’t complete.</p><ul>${L.map(x=>`<li><b>${esc(x.t)}</b> (${x.n.toLocaleString()}): charted at ${esc(yLabel(dmOn()?dmBook(x.t)??UNS[x.t][0]:UNS[x.t][0]))}. Scholars usually say ${esc(UNS[x.t][1])} (<a href="${unsSrc(x.t)}" target="_blank" rel="noopener">source</a>).</li>`).join('')}</ul></details>`}
 function centLabel(k){return k>=0?ord(k+1)+' c. CE':ord(-k)+' c. BCE'}
 function undatedBooks(){
  const rows=S.collected||S.rows;
@@ -2014,7 +2054,7 @@ async function search(page=0,fromInput=false){
  const req=++S.req;S.err=null;
  if(page===0){await oriPrep();await fmPrep();if(req!==S.req)return}
  if(page===0&&(EX.want===S.q||EX.on)){await exUse(!oriInc()&&!fmInc()&&(EX.want===S.q||(EX.on&&EX.on.q===S.q))?S.q:'');if(req!==S.req)return}
- if(QP().bad){status(QP().bad+' See Advanced for examples.');return}
+ if(QP().bad){status(QP().bad+' See “Shortcuts you can type” under the search box.');return}
  if(page===0){trSearch();loadSB();if(fromInput){FB.n++;store.set('fbN',FB.n)}}
  S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
  if(page===0){S.tl=null;S.more={c:false,b:false};S.searchedAt=today();nextViews();if(EDT.key!==useKey()){EDT.key=useKey();edClear()}if(CSL.want!=null){csApply(CSL.want);CSL.want=null;CSL.on=true;csDraw()}loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.par=null;U.parSel=-1;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.tr=null;U.clusters=null;U.heat=null;U.err={}}}
@@ -2054,7 +2094,7 @@ function shareHash(){
  if(S.filters.length)p.set('in',S.filters.join('|'));
  narHash(p);
  if(S.rank)p.set('sort',S.rank);
- if(oriInc())p.set('orig',ORI.inc.join('.'));if(fmInc())p.set('forms',FM.inc.join('.'));
+ if(oriInc())p.set('orig',(ORI.lg==='en'?'':ORI.lg+'.')+ORI.inc.join('.'));if(fmInc())p.set('forms',FM.inc.join('.'));
  if(S.cmp){p.set('view','compare');if(CM.b)p.set('vs',CM.b)}else if(S.vis){if(S.wd){p.set('view',wTab().view);const w=TW.q!==S.q?TW.want:TW.typed||(TW.i!==Math.max(0,TW.L.findIndex(x=>x.o))?TW.w:'');if(w)p.set('word',w)}else{p.set('view','visual');p.set('charts',csCode())}}
  return '#'+p;
 }
@@ -2067,7 +2107,7 @@ function applyHash(h){
  S.cent=perParse(p.get('c'));S.reg=regParse((p.get('pl')||'').split('.').filter(Boolean));S.regU=S.reg.length>0&&p.get('np')==='1';if(narOn())S.estF=p.get('es')!=='0';
  const so=p.get('sort');S.rank=RANKS.includes(so)?so:'';store.set('rank3',S.rank);
  FM.want=(p.get('forms')||'').split('.').filter(x=>/^\d$/.test(x)).map(Number);if(!FM.want.length)FM.want=null;
- ORI.want=(p.get('orig')||'').split('.').filter(x=>/^\d{1,2}$/.test(x)).map(Number).slice(0,20);if(!ORI.want.length)ORI.want=null;
+ ORI.wantLg=oriLgOf((p.get('orig')||'').slice(0,2),1)[0];ORI.want=(p.get('orig')||'').split('.').filter(x=>/^\d{1,2}$/.test(x)).map(Number).slice(0,20);if(!ORI.want.length)ORI.want=null;
  S.wd=(WTABS.find(t=>t.view===p.get('view'))||{wd:false}).wd;S.vis=S.wd||p.get('view')==='visual';TW.want=S.wd?(p.get('word')||'').slice(0,40):null;TW.q=null;CSL.want=S.vis&&!S.wd?p.get('charts'):null;S.cmp=p.get('view')==='compare';if(S.cmp)CM.b=(p.get('vs')||'').trim().slice(0,120);
  return q;
 }
@@ -2121,7 +2161,7 @@ function render(){
  if(S.q&&S.filters.length){const sm=document.createElement('small');sm.textContent='in '+S.filters.map(f=>f.split('/').pop()).join(', ');cnt.append(sm)}
  if(S.q&&narOn()){const sm=document.createElement('small');sm.textContent=(S.filters.length?'· ':'')+narSay();cnt.append(sm)}
  drawCmpTot();drawHow();
- $('#countNote').textContent=S.q&&S.total&&oriInc()?`Passages with “${ORI.w}” in the English, or ${oriNames().join(', ')} in the original.`:S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Versions of the same passage are listed together.'):'';
+ $('#countNote').textContent=S.q&&S.total&&oriInc()?`Passages with “${ORI.w}” in the ${oriLn()}, or ${oriNames().join(', ')} in the original.`:S.q&&combo()&&S.combo?comboNote():S.q&&multi()?`Passages with ${listW(QP().terms)} ${QP().kind==='and'?'anywhere in the same passage':`within ${QP().n} words of each other`}.${QP().mixedN?` Used the widest distance you typed, ${QP().n} words.`:''}`:S.q?(S.total>MAXR?'Pages show the first 10,000 results. Collect every result splits the search by corpus so none are left out.':'Versions of the same passage are listed together.'):'';
  if(S.q&&S.total&&!S.vis&&!S.cmp&&!mxTagV()&&rk()==='conn'&&!(mx&&mxOwn())){const n=$('#countNote');n.textContent=[n.textContent,'Most connected first: ordered by how many different later works link to each passage in Sefaria’s library.'].filter(Boolean).join(' ')}
  renderDist();drawSB();drawOri();drawFm();
  const has=!!(S.q&&(S.total||S.collected||mx));
@@ -2144,7 +2184,7 @@ function render(){
  if(S.err){list.innerHTML=`<li class="empty err">${esc(S.err.msg)}<button type="button" class="btn" id="retryBtn">Try again</button></li>`}
  else if(!S.q){list.innerHTML='<li class="empty">Enter a word or phrase to search the library.</li>'}
  else if(!rows.length&&!S.clientList&&rk()==='conn'&&S.total&&!S.got){list.innerHTML='<li class="empty">Putting the most connected passages first…</li>'}
- else if(!rows.length){list.innerHTML='<li class="empty">'+(tagView?'Nothing tagged here yet. Tag passages with the buttons under each result.':S.tf!=='all'?'No passages here match the current tag.':narOn()&&!S.total?'No results in '+esc(narSay())+'. Remove a choice above with its ×, or pick a wider one.':'No passages on this page match. Try Advanced, under the search box, to ignore vowels and prefixes, a different spelling, or a wider corpus.')+'</li>'}
+ else if(!rows.length){list.innerHTML='<li class="empty">'+(tagView?'Nothing tagged here yet. Tag passages with the buttons under each result.':S.tf!=='all'?'No passages here match the current tag.':narOn()&&!S.total?'No results in '+esc(narSay())+'. Remove a choice above with its ×, or pick a wider one.':'No passages on this page match. Try All forms or Nearby, under the search box, to ignore vowels and prefixes, a different spelling, or a wider corpus.')+'</li>'}
  else if(S.view==='kwic')list.innerHTML=rows.map((r,i)=>{if(r.x)return mxLine(r);const k=kwic(r);const d=dirOf(r.frag);const t=tagOf(r.ref);
   return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${lab?(mx?mxSef(r).replace('</span><span class="mxt',' · </span><span class="mxt'):mxTag('sef'))+' · ':''}${esc(r.ref)}${famTag(r)}${(c=>c?' · '+c:'')(cnTag(r))}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button>${mx?mxCp(r):''}</li>`}).join('');
  else list.innerHTML=rows.map((r,i)=>{if(r.x)return mxCard(r,i,tagBtns);const p=r.path.split('/');p.pop();const fd=dirOf(r.frag);const t=tagOf(r.ref);const n=noteOf(r.ref);
@@ -2641,12 +2681,12 @@ function drawFirst(){
  if(!U.groups){load(box);return}
  const G=firstRowsNow();
  const col=corpusColors([...new Set([...U.groups.map(g=>g.name),...G.map(g=>g.name)])]);U.firstRows=G.map(g=>g.first);firstFetch(G);
- $(box).innerHTML=G.length?`<ol class="firsts">${G.map((g,i)=>`<li><span class="cdot" style="background:${col(g.name)}"></span><div><b>${esc(g.name)}</b> <span class="acc">· ${g.near?'about ':''}${esc(yLabel(g.y))}</span><br>${g.added?`<bdi>${esc(g.first.ref)}</bdi>${g.added.x?` <span class="muted small">${esc(XB_S[g.added.x])}</span>`:''}`:g.bookOnly?`<button type="button" class="cl" data-mbook="${esc(g.first.path)}" title="Show only the results in this book">${esc(g.first.ref)}</button>`:`<button type="button" class="cl" data-fi="${i}">${esc(g.first.ref)}</button>`}${unsH(g.first)}${g.first.frag?`<p class="fsnip" dir="${dirOf(g.first.frag)}">${fragHtml(g.first.frag)}</p>`:''}</div></li>`).join('')}</ol>`:'<p class="muted small">No dated results.</p>';
+ $(box).innerHTML=G.length?`<ol class="firsts">${G.map((g,i)=>`<li><span class="cdot" style="background:${col(g.name)}"></span><div><b>${esc(g.name)}</b> <span class="acc">· ${g.near?'about ':''}${esc(yLabel(g.y))}</span><br>${g.added?`<bdi>${esc(g.first.ref)}</bdi>${g.added.x?` <span class="muted small">${esc(XB_S[g.added.x])}${aiDt(g.added)?'. Date: AI estimate':''}</span>`:''}`:g.bookOnly?`<button type="button" class="cl" data-mbook="${esc(g.first.path)}" title="Show only the results in this book">${esc(g.first.ref)}</button>`:`<button type="button" class="cl" data-fi="${i}">${esc(g.first.ref)}</button>`}${unsH(g.first)}${g.first.frag?`<p class="fsnip" dir="${dirOf(g.first.frag)}">${fragHtml(g.first.frag)}</p>`:''}</div></li>`).join('')}</ol>`:'<p class="muted small">No dated results.</p>';
 }
 function bookItems(){
  const books=cardBooks('booksCard');const items=[];let nodate=0;
  books.forEach(b=>{const t=b.key.split('/').pop(),e=edB()&&EDT.b.get(t),x=U.binfo[t]||(e&&catInfo(t));if(!x||e&&(e.out||!e.n))return;const d=e?edD(t):x.d||[];if(!d.length){nodate++;return}items.push({t,path:b.key,corp:b.key.split('/')[0],n:e?e.n:b.doc_count,a:Math.min(...d),z:Math.max(...d),u:dmY(d),p:e?e.p??x.p:x.p})});
- const add=[...(edB()?EDT.add:[]),...(xa().length?XB.bk.map(b=>b.add):[])];nodate+=add.filter(x=>x.x&&x.a==null).length;add.forEach(x=>{const d=[x.a??x.z,x.z??x.a].filter(v=>v!=null);if(!x.out&&d.length)items.push({x:x.x,t:x.t,path:x.corp,corp:x.corp,n:x.n,a:Math.min(...d),z:Math.max(...d),u:dmY(d),p:x.p||''})});
+ const add=[...(edB()?EDT.add:[]),...(xa().length?XB.bk.map(b=>b.add):[])];nodate+=add.filter(x=>x.x&&x.a==null).length;add.forEach(x=>{const d=[x.a??x.z,x.z??x.a].filter(v=>v!=null);if(!x.out&&d.length)items.push({x:x.x,ai:aiDt(x),t:x.t,path:x.corp,corp:x.corp,n:x.n,a:Math.min(...d),z:Math.max(...d),u:dmY(d),p:x.p||''})});
  if(!cardAll('booksCard')&&xa().length&&items.length>60){items.sort((a,b)=>b.n-a.n);items.length=60}return{items,nodate};
 }
 function drawBooks(){
@@ -2658,9 +2698,9 @@ function drawBooks(){
  const W=uw(box),ph=W<600,LW=ph?6:110,m=8,x0=LW,x1=W-m,span=(f(hi)-f(lo))||1,X=y=>x0+(f(y)-f(lo))/span*(x1-x0);
  const RH=18,mxN=Math.max(...items.map(i=>i.n));let y=4,out='',lanes='';
  corp.forEach(c=>{const its=items.filter(i=>i.corp===c).sort((a,b)=>a.a-b.a);const rows=[];
-  its.forEach(it=>{const bx=X(it.a),bw=Math.max(5,X(it.z)-bx),lw=it.t.length*6.3+8;const left=bx+bw+lw>W-2;it.left=left;const st0=left?bx-lw:bx,end=left?bx+bw:bx+bw+lw;let r=rows.findIndex(e=>e<st0-4);if(r<0){rows.push(0);r=rows.length-1}rows[r]=end;it.r=r;it.bx=bx;it.bw=bw});
+  its.forEach(it=>{const bx=X(it.a),bw=Math.max(5,X(it.z)-bx),lw=(it.t.length+(it.ai?14:0))*6.3+8;const left=bx+bw+lw>W-2;it.left=left;const st0=left?bx-lw:bx,end=left?bx+bw:bx+bw+lw;let r=rows.findIndex(e=>e<st0-4);if(r<0){rows.push(0);r=rows.length-1}rows[r]=end;it.r=r;it.bx=bx;it.bw=bw});
   const top=y+(ph?RH:0);its.forEach(it=>{const yy=top+it.r*RH;const op=(0.45+0.55*Math.sqrt(it.n/mxN)).toFixed(2);
-   out+=`<g class="bk" data-path="${esc(it.path)}"><rect x="${it.bx.toFixed(1)}" y="${yy+3}" width="${it.bw.toFixed(1)}" height="${RH-6}" rx="3" fill="${col(c)}" fill-opacity="${op}"/>${dmOn()&&it.z!==it.a?`<line class="used" x1="${X(it.u).toFixed(1)}" x2="${X(it.u).toFixed(1)}" y1="${yy+1}" y2="${yy+RH-1}"/>`:''}<text x="${(it.left?it.bx-4:it.bx+it.bw+4).toFixed(1)}" y="${yy+RH/2+1}" dominant-baseline="middle"${it.left?' text-anchor="end"':''}>${esc(it.t)}</text><title>${esc(it.t)} · ${esc(yLabel(it.a))}${it.z!==it.a?' to '+esc(yLabel(it.z)):''} · ${it.n.toLocaleString()} results${it.p?' · '+esc(it.p):''} · click to narrow to this book</title></g>`});
+   out+=`<g class="bk" data-path="${esc(it.path)}"><rect x="${it.bx.toFixed(1)}" y="${yy+3}" width="${it.bw.toFixed(1)}" height="${RH-6}" rx="3" fill="${col(c)}" fill-opacity="${op}"/>${dmOn()&&it.z!==it.a?`<line class="used" x1="${X(it.u).toFixed(1)}" x2="${X(it.u).toFixed(1)}" y1="${yy+1}" y2="${yy+RH-1}"/>`:''}<text x="${(it.left?it.bx-4:it.bx+it.bw+4).toFixed(1)}" y="${yy+RH/2+1}" dominant-baseline="middle"${it.left?' text-anchor="end"':''}>${it.ai?`<tspan>\u2068${esc(it.t)}\u2069</tspan> (AI estimate)`:esc(it.t)}</text><title>${esc(it.t)} · ${esc(yLabel(it.a))}${it.z!==it.a?' to '+esc(yLabel(it.z)):''}${it.ai?' (AI estimate)':''} · ${it.n.toLocaleString()} results${it.p?' · '+esc(it.p):''} · click to narrow to this book</title></g>`});
   const h=Math.max(1,rows.length)*RH;lanes+=`<text class="lane" x="4" y="${((ph?y:top)+Math.min(h,RH)/2+1).toFixed(1)}" dominant-baseline="middle">${esc(c)}</text><line class="lsep" x1="0" x2="${W}" y1="${top+h+2}" y2="${top+h+2}"/>`;y=top+h+5});
  const ticks=[-1000,-500,0,500,1000,1500,2000].filter(t=>t>=lo-50&&t<=hi+50);
  const H=y+22;let ax='';ticks.forEach(t=>{const x=X(t);ax+=`<line class="tick" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="0" y2="${y}"/><text class="tl" x="${Math.min(Math.max(x,18),W-18).toFixed(1)}" y="${H-6}" text-anchor="middle">${t<0?(-t)+' BCE':t===0?'0':t}</text>`});
@@ -3203,6 +3243,8 @@ function xbBuild(){
  XB.src=['dic','by','gen','dss','iip'].filter(k=>srcOn(k==='gen'?'pgp':k)&&!XB.fail.includes(k)&&(iq||k==='gen'||k==='dss'));XB.w=null}
 /* words of the sources in the charts: from each time, and in each corpus */
 function xbWords(){if(XB.w)return XB.w;const L=[],c={},add=(k,a,z,w)=>{L.push([a,z,w]);c[k]=(c[k]||0)+w};XB.src.forEach(s=>s==='dic'?Object.values(XB.f.dicta).forEach(v=>add(XB.f.corpora[v[0]],v[1],v[2],v[3])):XB.f.words[s].forEach(([y,w])=>add(XB_C[s],y,y,w)));return XB.w={L,c,k:XB.src.join('')}}
+/* Dicta volumes placed by years Claude, an AI model, gave from general knowledge (ai in charts.json) */
+const aiDt=x=>!!x&&x.x==='dic'&&!!XB.f&&(XB.f.ai||[]).includes(x.t);
 const xbCorpW=k=>xa().length?xbWords().c[k]||0:0;
 /* loads them, then draws the charts that count them again */
 function xbLoad(){if(!xbWant()||XB.busy)return;if(xbOk())return;if(XB.bad&&XB.bad===useKey())return;
@@ -3222,7 +3264,7 @@ function xbDraw(){
  else if(XB.bad)n.innerHTML='The other sources couldn’t be loaded, so the charts count Sefaria only. <button type="button" class="linkbtn" data-xs="again">Try again</button>';
  else if(!on)n.textContent='Adding the other sources to the charts…';
  else n.innerHTML=(L.length?`The charts add ${listAnd(L)}${XB.und?`. ${XB.und.toLocaleString()} of these have no known date, so they’re left off the time charts`:''}.`:'None of the other sources has more to add for this search.')+(XB.fail.length?` Couldn’t load ${esc(listAnd(XB.fail.map(k=>XB_S[k])))}, so ${XB.fail.length===1?'it isn’t':'they aren’t'} counted. <button type="button" class="linkbtn" data-xs="again">Try again</button>`:'');
- $('#xsMore p').textContent='These dates are approximate. A Dicta book is placed by its author’s adult years, or by Sefaria’s date when Sefaria has the same book. Most authors’ years come from Wikidata, the rest from Sefaria or general knowledge, and some could be wrong. Works in Project Ben-Yehuda are placed by the year given there or by when the author lived. Geniza papers use the date scholars gave them, and the scrolls are all placed at about 100 BCE. A page that repeats a passage of Sefaria’s isn’t counted again. The map, words nearby, themes, citations and Compare count Sefaria only.'}
+ $('#xsMore p').textContent='These dates are approximate. A Dicta book is placed by its author’s adult years, or by Sefaria’s date when Sefaria has the same book. Most authors’ years come from Wikidata or Sefaria. The years of 36 authors, who wrote 81 of the 1,067 volumes, are AI estimates (Claude), from general knowledge, with no source checked and no review by a scholar. The charts of books and of earliest appearances mark them “AI estimate”. Works in Project Ben-Yehuda are placed by the year given there or by when the author lived. Geniza papers use the date scholars gave them, and the scrolls are all placed at about 100 BCE. A page that repeats a passage of Sefaria’s isn’t counted again. The map, words nearby, themes, citations and Compare count Sefaria only.'}
 /* ---------- modern Hebrew band: Project Ben-Yehuda ----------
    Ready-made counts in data/benyehuda/, one small file for each pair of first letters: how many paragraphs of its original Hebrew works have a word, with or without a prefix,
    by the half-century in the middle of each author's life. Kept apart from Sefaria's counts. */
@@ -3427,7 +3469,7 @@ async function cnGrow(st,want){
   if(st.out.length<want){[...F.c].sort().forEach(put);st.done=true}})();
  try{await st.busy}finally{st.busy=null}}
 /* results a to b of the list, with their texts */
-async function cnGet(a,b){const st=cnState();await cnGrow(st,b);const L=st.out.slice(a,b),need=L.filter(c=>!st.R.has(c)),P=st.P;
+async function cnGet(a,b,st=cnState()){await cnGrow(st,b);const L=st.out.slice(a,b),need=L.filter(c=>!st.R.has(c)),P=st.P;
  if(need.length){const got=new Map(),add=h=>{const o=h._source.order;if(o)(got.get(o)||got.set(o,[]).get(o)).push(h)},own=need.filter(c=>P.fix.has(c)),o={size:300,source_proj:['ref','heRef','path','version','lang','comp_date','categories','languageFamilyName','order']},rest=need.filter(c=>!P.fix.has(c));
   await Promise.all([own.length?fmHits(P.X,own.map(c=>P.fix.get(c))).then(H=>H.forEach(add)):0,...(rest.length?P.q:[]).map(async q=>{for(let s=0;;s+=o.size){const d=await api('/api/search-wrapper',{...cnBody(q,rest,o),start:s}),H=(d.hits&&d.hits.hits)||[];H.forEach(add);if(H.length<o.size)break}})]);
   need.forEach(c=>st.R.set(c,got.get(c)||[]))}
@@ -3559,20 +3601,27 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(b=q('[data-dsnear]')){const i=+b.dataset.dsnear,show=()=>{render();const n=$(`[data-dsnear="${i}"]`);if(n)n.focus({preventScroll:true})};if(MX.near.has(i)){MX.near.delete(i);show();return}
   const L=[];for(let k=-3;k<=3;k++)if(i+k>=0&&i+k<DS.m.lines)L.push(i+k);dsLoad(L).then(()=>{MX.near.add(i);show()},()=>{b.textContent='Couldn’t load the lines. Try again'})}});
 document.addEventListener('change',e=>{const k={mxMidI:'mid',mxRbI:'rb'}[e.target.id];if(k){MX[k]=e.target.checked;S.cpage=0;S.page=0;render()}});
-/* ---------- the Hebrew and Aramaic behind an English word ----------
-   An English search reads translations only, and most of the library has none. For about 5,600 English words, ready-made files in data/originals/ list the Hebrew and Aramaic words
+/* ---------- the Hebrew and Aramaic behind an English, German, French, Polish or Esperanto word ----------
+   A search in another language reads translations only, and most of the library has none. For about 5,600 English words, ready-made files in data/originals/ list the Hebrew and Aramaic words
    that translations render that way: word -> [[name, spellings, % of its translated passages whose English has the word, ticked at first, other English words those passages use]].
+   The other four languages have a folder each (de, fr, pl, eo), made the same way; there the share counts every form of the word. The results say which language a word is in.
+   In the notes and names below, "English" and en stand for whichever of these languages the search is in.
    Nothing more is sent to Sefaria until the reader asks. Each spelling is then searched as written, because Sefaria's broad Hebrew matching brings back many unrelated words.
    Sefaria's library-order code is the same for a passage in every language, so passages found both ways count once.
    Once the words are in (ORI.inc), body() marks every search with them and sw() hands it to oriSw(), so the count, the list and the charts all read the same passages. */
-const ORI={f:{},p:{},bad:{},w:'',sig:'',tok:0,open:false,L:[],on:new Set(),inc:null,want:null,mute:false,X:new Map(),C:new Map(),M:null,Mp:null,err:'',busy:false,t:0,q:[],run:0};
+const ORI={f:{},p:{},bad:{},w:'',lg:'en',wantLg:'en',pre:'',sig:'',tok:0,open:false,L:[],on:new Set(),inc:null,want:null,mute:false,X:new Map(),C:new Map(),M:null,Mp:null,err:'',busy:false,t:0,q:[],run:0};
 const ORI_CC=4,ORI_CAP=9500,ORI_N=60;
-/* the searched word, when it is a single plain English one: "Mercy", mercy. and MERCY are all mercy */
-function oriBase(){const P=QP();if(!S.q||(P.kind!=='plain'&&P.kind!=='phrase'))return'';const t=String(P.text||S.q).trim().toLowerCase().replace(/[.,;:!?]+$/,'');return/^[a-z]{3,}$/.test(t)?t:''}
+/* the languages with word lists, by the name Sefaria gives each: folder and name */
+const ORI_LG={english:['en','English'],german:['de','German'],french:['fr','French'],polish:['pl','Polish'],esperanto:['eo','Esperanto']},oriLgOf=(c,i)=>(Object.entries(ORI_LG).find(([,x])=>x[0]===c)||['english',ORI_LG.english])[i];
+/* the language of the search: its accents tell where they can, because Sefaria ignores them (öl also finds ol); otherwise it's the one most results on hand are in, '' when it has no lists. Once the words are in, the results are mostly Hebrew, so it is remembered */
+function oriLang(){if(ORI.pre)return ORI.pre;if(oriInc())return ORI.lg;if(HEB.test(S.q))return'';const t=oriBase(),h=/[äöüß]/.test(t)?'de':/[ĉĝĥĵŝŭ]/.test(t)?'eo':/[ąćęłńśźż]/.test(t)?'pl':/[àâçèéêëîïùûœ]/.test(t)?'fr':'';if(h)return h;const R=S.collected||S.rows||[],n={};R.forEach(r=>{const f=r.fam||(r.lang==='en'?'english':'');n[f]=(n[f]||0)+1});const f=Object.keys(ORI_LG).find(f=>n[f]*2>=R.length);return f&&R.length?ORI_LG[f][0]:''}
+const oriLn=()=>oriLgOf(oriLang()||'en',1)[1];
+/* the searched word, when it is a single plain one: "Mercy", mercy. and MERCY are all mercy */
+function oriBase(){const P=QP();if(!S.q||(P.kind!=='plain'&&P.kind!=='phrase'))return'';const t=String(P.text||S.q).trim().toLowerCase().replace(/[.,;:!?]+$/,'');return/^\p{L}{2,}$/u.test(t)&&!HEB.test(t)?t.normalize('NFC'):''}
 const oriInc=()=>!!ORI.inc&&!ORI.mute&&ORI.w===oriBase();
 /* one of the site's helpers, run on the English alone */
 const oriOff=f=>{const m=ORI.mute;ORI.mute=true;try{return f()}finally{ORI.mute=m}};
-function oriWord(){if(S.cmp||!S.q||S.err||(!S.total&&!oriInc()))return'';const t=oriBase();return t&&nmLang()==='en'?t:''}
+function oriWord(){if(S.cmp||!S.q||S.err||(!S.total&&!oriInc()))return'';const t=oriBase();return t&&oriLang()?t:''}
 /* at most four requests at a time, whoever asks; dead() drops one that nobody is waiting for any more */
 function oriApi(b,dead){return new Promise((ok,no)=>{ORI.q.push(async()=>{if(dead&&dead())return no(new Error('STALE'));try{ok(await api('/api/search-wrapper',b))}catch(e){no(e)}});oriNext()})}
 function oriNext(){while(ORI.run<ORI_CC&&ORI.q.length){ORI.run++;ORI.q.shift()().finally(()=>{ORI.run--;oriNext()})}}
@@ -3636,14 +3685,20 @@ const oriOnly=()=>{const X=oriInc()&&oriSet();return X&&X.D?r=>!!r.ord&&!X.D.en.
 const oriNames=()=>(ORI.inc||[]).map(i=>ORI.L[i].f);
 const oriMethod=()=>oriInc()?`, together with the original Hebrew and Aramaic words ${oriL(oriNames())} (each searched in its common spellings), counting each passage once`:'';
 /* the word list for a word, once its file has arrived: null when there is nothing to offer, undefined while it loads */
-function oriList(w){const c=w[0],F=ORI.f[c];if(F)return Object.prototype.hasOwnProperty.call(F,w)?F[w]:null;return ORI.bad[c]?null:undefined}
-function oriFile(w){const c=w[0];return ORI.p[c]||(ORI.p[c]=fetch(`data/originals/${c}.json`).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{ORI.f[c]=j}).catch(()=>{ORI.bad[c]=true;setTimeout(()=>{delete ORI.bad[c]},3e4)}).finally(()=>{delete ORI.p[c]}))}
-function oriInit(w,L){if(ORI.w!==w)oriDrop();Object.assign(ORI,{w,L:L.map(([f,sp,p,o,also])=>({f,sp,p,o,also})),on:new Set(L.flatMap((x,i)=>x[3]?[i]:[])),open:false,inc:null,err:'',busy:false});ORI.tok++}
+function oriList(w){const g=oriLang()||'en',c=oriKey(g,w),F=c&&ORI.f[c];if(!c)return null;if(!F)return ORI.bad[c]?null:undefined;if(Object.hasOwn(F.w,w))return F.w[w];
+ /* Sefaria finds König for "konig" too, so a word typed without its accents finds its list */
+ if(g==='en')return null;if(!F.b){F.b=new Map();for(const k in F.w){const b=oriBare(k);if(!F.b.has(b))F.b.set(b,k)}}const k=F.b.get(oriBare(w));return k?F.w[k]:null}
+const oriBare=w=>w.normalize('NFD').replace(/\p{M}/gu,'').replace(/ł/g,'l').replace(/ß/g,'ss').replace(/œ/g,'oe');
+/* the file a word is in, by its first letter without the accent. Letters such as ł share the file "_" */
+function oriKey(g,w){const c=w.normalize('NFD')[0],a=/[a-z]/.test(c);return g==='en'?a?c:'':g+'/'+(a?c:'_')}
+function oriFile(w,g){const c=oriKey(g||oriLang()||'en',w);if(!c)return Promise.resolve();return ORI.p[c]||(ORI.p[c]=fetch(`data/originals/${c}.json`).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{ORI.f[c]={w:j,b:null}}).catch(()=>{ORI.bad[c]=true;setTimeout(()=>{delete ORI.bad[c]},3e4)}).finally(()=>{delete ORI.p[c]}))}
+function oriInit(w,L,lg){if(ORI.w!==w||ORI.lg!==lg)oriDrop();Object.assign(ORI,{w,lg,L:L.map(([f,sp,p,o,also])=>({f,sp,p,o,also})),on:new Set(L.flatMap((x,i)=>x[3]?[i]:[])),open:false,inc:null,err:'',busy:false});ORI.tok++}
 /* leaving a word: forget its lists and any request still waiting */
 function oriDrop(){ORI.C.forEach(o=>{o.drop=true});ORI.C.clear();ORI.X.clear();clearTimeout(ORI.t);ORI.tok++;Object.assign(ORI,{w:'',sig:'',L:[],on:new Set(),inc:null,open:false,err:'',busy:false})}
 /* before a search: a shared link can ask for the words, and another word starts without them */
 async function oriPrep(){const want=ORI.want,w=oriBase();ORI.want=null;if(ORI.w&&ORI.w!==w)oriDrop();if(!want||!w)return;
- if(oriList(w)===undefined)await oriFile(w);const L=oriList(w);if(!L||oriBase()!==w)return;const on=want.filter(i=>i<L.length);if(!on.length)return;oriInit(w,L);ORI.on=new Set(on);ORI.open=true;ORI.inc=on}
+ /* the link says the language, as there are no results to tell it from yet */
+ const g=ORI.wantLg,get=()=>{ORI.pre=g;try{return oriList(w)}finally{ORI.pre=''}};if(get()===undefined)await oriFile(w,g);const L=get();if(!L||oriBase()!==w)return;const on=want.filter(i=>i<L.length);if(!on.length)return;oriInit(w,L,g);ORI.on=new Set(on);ORI.open=true;ORI.inc=on}
 const oriTicked=()=>[...ORI.on].sort((a,b)=>a-b);
 /* loads the ticked words, then runs the search again with them in. The results on the page stay until the new ones are ready */
 function oriGo(wait){clearTimeout(ORI.t);const tok=++ORI.tok;ORI.err='';const on=oriTicked();if(!ORI.open||String(ORI.inc||'')===String(on)){ORI.busy=false;return drawOri()}
@@ -3654,21 +3709,21 @@ function oriGo(wait){clearTimeout(ORI.t);const tok=++ORI.tok;ORI.err='';const on
 function drawOri(){
  const card=$('#oriCard'),w=oriWord();drawOriNotes();if(!w){card.hidden=true;return}
  const L=oriList(w);if(!L){card.hidden=true;if(L===undefined)oriFile(w).then(drawOri);return}
- if(ORI.w!==w)oriInit(w,L);
+ if(ORI.w!==w||ORI.lg!==oriLang())oriInit(w,L,oriLang());const ln=oriLn();
  const inc=oriInc(),X=inc&&oriSet(),n0=ORI.L.length;card.hidden=false;card.classList.toggle('shut',!ORI.open);$('#oriBody').hidden=!ORI.open;
  {const o=$('#oriOpen');o.textContent=ORI.open?n0>1?'Take these out':'Take this out':n0>1?'Search these too':'Search this too';o.setAttribute('aria-expanded',String(ORI.open))}
  $('#oriSum').innerHTML=ORI.open?inc?'Now part of the count, the passages and the charts. Untick any word that doesn’t belong.':'Untick any word that doesn’t belong.':`This search reads translations, and most of the library has none. Behind “${esc(w)}”: ${ORI.L.slice(0,5).map(x=>oriHe(x.f)).join(', ')}.${S.vis?' Adding them brings their passages into the charts.':''}`;
  if(!ORI.open)return;
  const T=$('#oriTot'),done=inc&&X.D;
  T.innerHTML=ORI.err?`<p class="muted small">${esc(ORI.err)} <button type="button" class="nclear" data-ori="again">Try again</button></p>`:!ORI.on.size?'<p class="muted">Tick a word to add its passages.</p>':ORI.busy||!done?`<p class="muted">Finding every passage with ${oriL(oriTicked().map(i=>oriHe(ORI.L[i].f)))}…</p>`:
-  (R=>`<p class="orin"><b>${R.est?'At least ':''}${(R.en+R.he).toLocaleString()}</b> passages in all, each counted once</p><div class="orib" aria-hidden="true"><i style="flex:${R.en||.001}"></i><i style="flex:${R.he||.001}"></i></div><ul class="orik"><li><b>${R.en.toLocaleString()}</b> found in the English</li><li><b>${R.he.toLocaleString()}</b> found only in the original</li></ul>`)(oriTot(X));
+  (R=>`<p class="orin"><b>${R.est?'At least ':''}${(R.en+R.he).toLocaleString()}</b> passages in all, each counted once</p><div class="orib" aria-hidden="true"><i style="flex:${R.en||.001}"></i><i style="flex:${R.he||.001}"></i></div><ul class="orik"><li><b>${R.en.toLocaleString()}</b> found in the ${ln}</li><li><b>${R.he.toLocaleString()}</b> found only in the original</li></ul>`)(oriTot(X));
  const act=document.activeElement,fi=act&&act.dataset?act.dataset.orii:null;
- $('#oriWs').innerHTML=ORI.L.map((x,i)=>{const c=done&&ORI.inc.includes(i)&&oriWordN(X,x);return`<li><label><input type="checkbox" data-orii="${i}" ${ORI.on.has(i)?'checked':''}><span class="oriw">${oriHe(x.f)}</span><span class="orid">${c?`<b>${c.all?'':'at least '}${c.n.toLocaleString()}</b> passage${c.n===1?'':'s'}, ${c.add.toLocaleString()} not found in the English. `:ORI.busy&&ORI.on.has(i)?'Counting… ':''}<span class="muted">Where translated, the English has “${esc(w)}” in ${x.p}% of passages${x.also.length?`; the others often have ${esc(oriL(x.also))}`:''}.</span></span></label></li>`}).join('');
+ $('#oriWs').innerHTML=ORI.L.map((x,i)=>{const c=done&&ORI.inc.includes(i)&&oriWordN(X,x);return`<li><label><input type="checkbox" data-orii="${i}" ${ORI.on.has(i)?'checked':''}><span class="oriw">${oriHe(x.f)}</span><span class="orid">${c?`<b>${c.all?'':'at least '}${c.n.toLocaleString()}</b> passage${c.n===1?'':'s'}, ${c.add.toLocaleString()} not found in the ${ln}. `:ORI.busy&&ORI.on.has(i)?'Counting… ':''}<span class="muted">Where translated${ln==='English'?'':` into ${ln}`}, the ${ln} has “${esc(w)}”${ln==='English'?'':' or a form of it'} in ${x.p}% of passages${x.also.length?`; the others often have ${esc(oriL(x.also))}`:''}.</span></span></label></li>`}).join('');
  if(fi!=null){const e=card.querySelector(`[data-orii="${fi}"]`);if(e)e.focus({preventScroll:true})}}
 const oriTot=X=>{const C=oriCount(X,X.D,X.F),en=X.D.en.size;return{en,he:C.once.n-en,est:C.once.est}};
 /* ---------- background: how the Jewish Encyclopedia (1901-1906, public domain) begins its article on the word ----------
    data/encyclopedia/ holds one file per first letter: search word -> [title, volume, page, opening, more].
-   The openings were read and corrected by hand, so only the words listed there have the card. */
+   Claude, an AI model, read and corrected the openings one by one, so only the words listed there have the card. */
 const JE={f:new Map(),open:false,k:''};
 const jeKey=q=>String(q||'').replace(/[\u0591-\u05c7"“”״'’׳]/g,'').trim().replace(/\s+/g,' ').toLowerCase();
 /* undefined while the file is on its way */
@@ -3678,23 +3733,23 @@ function jeFind(k){const c=k[0];if(!c||!/[a-zא-ת]/.test(c))return null;
 function drawJe(){const c=$('#jeCard'),on=srcOn('je')&&onW(),a0=on&&!TW.typed?jeKey(S.q):'',b0=on?TW.w:'',x=a0&&jeFind(a0)||b0&&b0!==a0&&jeFind(b0)||null,k=x&&x[0];c.hidden=!x;if(!x)return;
  if(JE.k!==k){JE.k=k;JE.open=false}
  const [t,v,p,a,b]=x,o=$('#jeOpen');o.textContent=JE.open?'Show less':'Read more';o.setAttribute('aria-expanded',String(JE.open));
- $('#jeText').innerHTML=`<b>${esc(t)}.</b> ${esc(a)}`;$('#jeMore').hidden=!JE.open;
- $('#jeMore').innerHTML=`${b?`<p>${esc(b)}</p>`:''}<p><a href="https://archive.org/details/jewishencycloped${String(v).padStart(2,'0')}sing/page/${p}/mode/1up" target="_blank" rel="noopener">Read the full article on the scanned page</a> <span class="muted small">(volume ${v}, page ${p}, Internet Archive)</span></p><p class="jen">This is the start of an article in The Jewish Encyclopedia, published in New York in 1901–1906. It is more than a century old, so its facts, opinions and spelling of Hebrew words may be out of date. Its references to sources are left out here. Software read the scanned pages, and Claude, an AI model, corrected this opening by comparing several scans.</p>`}
+ $('#jeText').innerHTML=`<b>${esc(t)}.</b> ${esc(a)} <button type="button" class="aib" data-ai>Scan corrected by AI</button>`;$('#jeMore').hidden=!JE.open;
+ $('#jeMore').innerHTML=`${b?`<p>${esc(b)}</p>`:''}<p><a href="https://archive.org/details/jewishencycloped${String(v).padStart(2,'0')}sing/page/${p}/mode/1up" target="_blank" rel="noopener">Read the full article on the scanned page</a> <span class="muted small">(volume ${v}, page ${p}, Internet Archive)</span></p><p class="jen">This is the start of an article in The Jewish Encyclopedia, published in New York in 1901–1906. It is more than a century old, so its facts, opinions and spelling of Hebrew words may be out of date. Its references to sources are left out here. Software read the scanned pages, and Claude, an AI model, corrected this opening by comparing several scans. No scholar has checked it.</p>`}
 $('#jeOpen').addEventListener('click',()=>{JE.open=!JE.open;drawJe();if(JE.open)track('background-open',{})});
 
 /* one word, all its spellings */
 function oriWordN(X,x){const U=new Set();let all=true,add=0;X.ws.forEach((w,j)=>{if(!j||!x.sp.includes(w))return;const t=X.D.T[j];t.K.forEach(k=>U.add(k));if(!t.all)all=false});U.forEach(k=>{if(!X.D.en.has(k))add++});return{n:U.size,add,all}}
 /* charts that can't mix the two languages say so, and switches that would mislead are off */
-const ORI_EN='This chart reads the English translations only. Words in two languages can’t be ranked or grouped together.',ORI_RT='“Per 100,000 words” is off while the Hebrew and Aramaic words are in. A translation and its original differ in length, so one rate would mislead.';
+const ORI_EN='This chart reads the % translations only. Words in two languages can’t be ranked or grouped together.',ORI_RT='“Per 100,000 words” is off while the Hebrew and Aramaic words are in. A translation and its original differ in length, so one rate would mislead.';
 const ORI_NOTES={phraseCard:ORI_EN,nearCard:ORI_EN,clusterCard:ORI_EN,tlBox:ORI_RT,tmBox:ORI_RT.replace('words” is off','words” and “Compared” are off'),flowCard:ORI_RT};
-function drawOriNotes(){const on=oriInc()&&S.vis;for(const id in ORI_NOTES){const c=$('#'+id);let p=c.querySelector(':scope>.orinote');if(on&&!p){p=document.createElement('p');p.className='orinote';p.textContent=ORI_NOTES[id];const h=c.querySelector(':scope>.cardh,:scope>.tlhead');h.after(p)}else if(!on&&p)p.remove()}
+function drawOriNotes(){const on=oriInc()&&S.vis;for(const id in ORI_NOTES){const c=$('#'+id);let p=c.querySelector(':scope>.orinote');if(on&&!p){p=document.createElement('p');p.className='orinote';p.textContent=ORI_NOTES[id].replace('%',oriLn());const h=c.querySelector(':scope>.cardh,:scope>.tlhead');h.after(p)}else if(!on&&p)p.remove()}
  document.querySelectorAll('[data-tlr="r"],[data-sunr="r"],[data-flr="r"],[data-rt="rate"]').forEach(b=>{b.disabled=on})}
 document.addEventListener('click',e=>{const t=e.target;
  if(t.closest('#oriOpen')){ORI.open=!ORI.open;if(ORI.open){track('originals-open',{on:S.vis?'patterns':'passages'});oriGo()}else{clearTimeout(ORI.t);ORI.tok++;ORI.busy=false;ORI.err='';if(ORI.inc){ORI.inc=null;search(0)}else drawOri()}return}
  if(t.closest('[data-ori="again"]'))oriGo()});
 document.addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.orii;if(i==null)return;e.target.checked?ORI.on.add(+i):ORI.on.delete(+i);oriGo(500)});
-function oriCsv(){const X=oriInc()&&oriSet();if(!X||!X.D)return null;const R=oriTot(X);
- return[['Word','Counted','Passages','Not found in the English','Spellings searched','English has the word (% of its translated passages)','Other English words'],[ORI.w,'yes',R.en,'','','',''],...ORI.L.map((x,i)=>{const c=ORI.inc.includes(i)&&oriWordN(X,x);return[x.f,c?'yes':'no',c?c.n:'',c?c.add:'',x.sp.join(' '),x.p,x.also.join(', ')]}),[],['Total, each passage once',R.en+R.he],['Found in the English',R.en],['Found only in the original',R.he],...(R.est?[['Some words are too common to count in full, so these are minimums']]:[]),['Searched in',(S.filters.length?S.filters.join('; '):'the whole library')+narNote()],['Date',today()]]}
+function oriCsv(){const X=oriInc()&&oriSet();if(!X||!X.D)return null;const R=oriTot(X),N=oriLn();
+ return[['Word','Counted','Passages',`Not found in the ${N}`,'Spellings searched',`${N} has the word${N==='English'?'':' or a form of it'} (% of its translated passages)`,`Other ${N} words`],[ORI.w,'yes',R.en,'','','',''],...ORI.L.map((x,i)=>{const c=ORI.inc.includes(i)&&oriWordN(X,x);return[x.f,c?'yes':'no',c?c.n:'',c?c.add:'',x.sp.join(' '),x.p,x.also.join(', ')]}),[],['Total, each passage once',R.en+R.he],[`Found in the ${N}`,R.en],['Found only in the original',R.he],...(R.est?[['Some words are too common to count in full, so these are minimums']]:[]),['Searched in',(S.filters.length?S.filters.join('; '):'the whole library')+narNote()],['Date',today()]]}
 /* ---------- every form of a word in Tanakh ----------
    Sefaria matches spellings, so חסד misses חסדו and חסדך and brings in חסיד. data/bible-words/ holds every word of Tanakh under its dictionary word
    (Open Scriptures Hebrew Bible and MACULA Hebrew, CC BY 4.0), made ahead of time: f/ spelling -> its words, w/ the words with their verses, t/ the verses, meta.json the books.
@@ -3797,13 +3852,13 @@ function fmSrc(){if(!S.q)return;if(FM.inc&&!srcOn('bw')){fmDrop();search(0)}else
 function fmCsv(){if(!FM.L||!FM.L.length)return null;const on=new Set(FM.open?fmTicked():[]),r=[['Word','Counted','Meaning','Kind','Verses in Tanakh','Written form','Times']];
  FM.L.forEach((x,i)=>fmForms(x).forEach(([f,c],j)=>r.push([x.h,on.has(i)?'yes':'no',j?'':x.g,j?'':(x.a?'Aramaic ':'')+x.p,j?'':x.n,f,c])));
  return[...r,[],['Adapted from the Open Scriptures Hebrew Bible (https://github.com/openscriptures/morphhb) and MACULA Hebrew (https://github.com/Clear-Bible/macula-hebrew), CC BY 4.0'],['Date',today()]]}
-/* ---------- kabbalistic diagrams: a link to the Ilanot Project's page on an idea, for the words it covers (checked by hand) ---------- */
+/* ---------- kabbalistic diagrams: a link to the Ilanot Project's page on an idea, for the words it covers (matched and checked by Claude, an AI model) ---------- */
 const IL_P={'sefirah/keter':['Keter, one of the ten sefirot','כתר keter'],'sefirah/hokmah':['Ḥokhmah, one of the ten sefirot','חכמה hokhmah chochmah hokmah'],'sefirah/binah':['Binah, one of the ten sefirot','בינה binah'],'sefirah/daat':['Da‘at, counted among the sefirot','דעת daat'],'sefirah/hesed':['Ḥesed, one of the ten sefirot','חסד hesed chesed'],'sefirah/gevurah':['Gevurah, one of the ten sefirot','גבורה gevurah'],'sefirah/tiferet':['Tif’eret, one of the ten sefirot','תפארת tiferet'],'sefirah/nezah':['Netsaḥ, one of the ten sefirot','נצח netzach netzah nezah'],'sefirah/hod':['Hod, one of the ten sefirot','הוד hod'],'sefirah/yesod':['Yesod, one of the ten sefirot','יסוד yesod'],'sefirah/malkhut':['Malkhut, one of the ten sefirot','מלכות malkhut'],
  'angel/metatron':['the angel Metatron','מטטרון metatron'],'angel/sandalfon':['the angel Sandalfon','סנדלפון sandalfon'],'demon/lilith':['Lilith','לילית lilith'],'demon/samael':['Samael','סמאל samael'],adamkadmon:['Adam Kadmon, the primordial human','"אדם קדמון" "adam kadmon"'],ensof:['Ein Sof, the infinite','"אין סוף" "ein sof"'],shefa:['shefa, the divine flow','שפע shefa'],menorah:['the menorah','מנורה menorah'],chariot:['the divine chariot','מרכבה merkavah chariot'],klippot:['the kelippot, the husks','קליפות קליפה kelippot klippot'],zinnor:['the channels between sefirot','צינור צנור'],hashmal:['ḥashmal','חשמל hashmal chashmal'],treeoflife:['the Tree of Life','"עץ חיים" "עץ החיים" "tree of life"'],treeofknowledge:['the Tree of Knowledge','"עץ הדעת" "tree of knowledge"'],
  'olam/azilut':['the world of Atsilut','אצילות atzilut'],'olam/beriah':['the world of Beri’ah','בריאה beriah'],'olam/yezirah':['the world of Yetsirah','יצירה yetzirah'],'olam/assiah':['the world of Asiyah','עשיה עשייה asiyah'],'olam/tohu':['the world of Tohu','תוהו תהו tohu'],'olam/tikkun':['the world of Tikkun','תיקון תקון tikkun']};
 const IL={};Object.entries(IL_P).forEach(([p,[n,w]])=>(w.match(/"[^"]+"|\S+/g)||[]).forEach(x=>{IL[x.replace(/"/g,'')]=[p,n]}));
 /* ---------- See it drawn: pictures from manuscripts and amulets for the words they show or are labeled with, and a link to the Ilanot Project's page on the idea ----------
-   Pictures, captions and credits are in data/diagrams/ (made by hand from each library's own scans). DG says which pictures a word gets, first the clearest.
+   Pictures, captions and credits are in data/diagrams/ (cut from each library's own scans; Claude, an AI model, wrote the captions and chose the words). DG says which pictures a word gets, first the clearest.
    A picture is listed only for words that can be read on it, or for what it plainly shows. In list.json, s marks a scene rather than a kabbalistic diagram, and f is the folio. */
 const DG_W={'ספירות "עשר ספירות" "עשר הספירות" sefirot "ten sefirot"':'tree-worlds hands patriarchs','"עץ חיים" "עץ החיים" "tree of life"':'tree-life tree-faces amulet ets-hayim','כתר keter חכמה hokhmah chochmah hokmah בינה binah דעת daat חסד hesed chesed גבורה gevurah תפארת tiferet נצח netzach netzah nezah הוד hod יסוד yesod':'tree-worlds beriah amulet','מלכות malkhut':'beriah yetzirah amulet',
  '"אדם קדמון" "adam kadmon"':'primordial-head circles circles-line','"אריך אנפין" "arikh anpin"':'arikh tree-faces','פרצוף פרצופים partzufim':'mini-faces tree-faces arikh','בריאה beriah':'beriah names','יצירה yetzirah':'yetzirah yetzirah-1895','עשיה עשייה asiyah':'asiyah husks','מטטרון metatron':'yetzirah yetzirah-1895 firmament','סנדלפון sandalfon':'asiyah','אכתריאל akatriel':'beriah',
@@ -3839,19 +3894,19 @@ const dgCredit=x=>`${x.m.name}, ${x.m.date}. ${x.m.credit} ${x.m.lic}.`;
 function drawIlan(){const c=$('#ilCard'),k=ilKey(),x=srcOn('ila')&&own(IL,k),ids=srcOn('dg')&&own(DG,k);c.hidden=!x&&!ids;queueHid();if(c.hidden){$('#ilan').innerHTML='';return}
  if(ids&&!DGD&&!dgBad){$('#ilan').innerHTML='<p class="muted small">Loading the drawings…</p>';dgLoad().then(drawIlan);return}
  const L=dgNow(),h=own(DGL,k),more=x?`<p class="small">Kabbalists drew ${esc(x[1])}, in their diagrams of the divine. <a href="https://ilanot.org/features/${x[0]}" target="_blank" rel="noopener">${L.length?'Read about it':'See it'} on the Ilanot Project’s site</a></p>`:L.some(p=>!p.s)&&srcOn('ila')?'<p class="small">Scholars map and explain hundreds of kabbalistic diagrams on the <a href="https://ilanot.org" target="_blank" rel="noopener">Ilanot Project’s site</a>.</p>':'';
- $('#ilan').innerHTML=(L.length?`<p class="cnote">How it was drawn, in manuscripts ${L.every(p=>p.s)?'':'and amulets '}from library collections.${h?` Look for <bdi lang="he">${h}</bdi>.`:''} Tap a picture to see it larger.</p><div class="dgs">${L.map(p=>`<figure><button type="button" class="dgi" data-dg="${p.id}" aria-label="See it larger: ${esc(p.alt)}"><img src="data/diagrams/${p.id}-s.jpg" width="${p.w}" height="${p.h}" loading="lazy" alt=""></button><figcaption><p>${p.cap}</p><p class="dgw">${esc(p.m.name)}, ${esc(p.m.date)}. ${esc(p.m.holder)}.</p></figcaption></figure>`).join('')}</div>`:ids?'<p class="muted small">Couldn’t load the drawings. <button type="button" class="linkbtn" data-dgretry>Try again</button></p>':'')+more}
-function dgShow(p,src){const D=$('#dgDlg');$('#dgH').textContent=`${p.m.name}, ${p.m.date}`;$('#dgPic').className='';$('#dgPic').innerHTML=`<button type="button" aria-label="Zoom in" aria-pressed="false"><img src="${src}" alt="${esc(p.alt)}"></button>`;$('#dgCap').innerHTML=p.cap;$('#dgCr').textContent=`${p.m.credit} ${p.m.lic}.`;$('#dgCopy').textContent='Copy credit';$('#dgCopy').dataset.t=`${dgCredit(p)} ${p.m.url}`;$('#dgSave').href=src;$('#dgSave').download=p.id+'.jpg';$('#dgAll').href=p.m.url;D.showModal();D.scrollTop=0;}
+ $('#ilan').innerHTML=(L.length?`<p class="cnote">How it was drawn, in manuscripts ${L.every(p=>p.s)?'':'and amulets '}from library collections.${h?` Look for <bdi lang="he">${h}</bdi>.`:''} Tap a picture to see it larger.</p><p class="cnote"><button type="button" class="aib" data-ai>AI-written captions</button> Claude, an AI model, wrote the captions and matched pictures to words. The dates and credits are the libraries’. No scholar has checked the captions.</p><div class="dgs">${L.map(p=>`<figure><button type="button" class="dgi" data-dg="${p.id}" aria-label="See it larger: ${esc(p.alt)}"><img src="data/diagrams/${p.id}-s.jpg" width="${p.w}" height="${p.h}" loading="lazy" alt=""></button><figcaption><p>${p.cap}</p><p class="dgw">${esc(p.m.name)}, ${esc(p.m.date)}. ${esc(p.m.holder)}.</p></figcaption></figure>`).join('')}</div>`:ids?'<p class="muted small">Couldn’t load the drawings. <button type="button" class="linkbtn" data-dgretry>Try again</button></p>':'')+more}
+function dgShow(p,src){const D=$('#dgDlg');$('#dgH').textContent=`${p.m.name}, ${p.m.date}`;$('#dgPic').className='';$('#dgPic').innerHTML=`<button type="button" aria-label="Zoom in" aria-pressed="false"><img src="${src}" alt="${esc(p.alt)}"></button>`;$('#dgCap').innerHTML=p.cap+(p.ai?' <span class="muted small">(Caption written by AI.)</span>':'');$('#dgCr').textContent=`${p.m.credit} ${p.m.lic}.`;$('#dgCopy').textContent='Copy credit';$('#dgCopy').dataset.t=`${dgCredit(p)} ${p.m.url}`;$('#dgSave').href=src;$('#dgSave').download=p.id+'.jpg';$('#dgAll').href=p.m.url;D.showModal();D.scrollTop=0;}
 document.addEventListener('click',async e=>{const q=s=>e.target.closest(s);let b;
- if(b=q('[data-mp]')){const p=mpOne(b.dataset.mp);dgShow(p,p.src);track('mspage',{id:p.id});return}
+ if(b=q('[data-mp]')){const p=mpOne(b.dataset.mp);dgShow({...p,ai:1},p.src);track('mspage',{id:p.id});return}
  if(q('[data-dgretry]')){dgBad=false;drawIlan();return}
- if(b=q('[data-dg]')){const p=dgNow().find(x=>x.id===b.dataset.dg);if(!p)return;dgShow(p,`data/diagrams/${p.id}.jpg`);track('diagram',{id:p.id});return}
+ if(b=q('[data-dg]')){const p=dgNow().find(x=>x.id===b.dataset.dg);if(!p)return;dgShow({...p,ai:1},`data/diagrams/${p.id}.jpg`);track('diagram',{id:p.id});return}
  if(b=q('#dgPic button')){const P=$('#dgPic'),r=b.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width||.5,fy=(e.clientY-r.top)/r.height||.5,on=P.classList.toggle('big');b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Zoom out':'Zoom in');if(on){P.scrollLeft=P.scrollWidth*fx-P.clientWidth/2;P.scrollTop=P.scrollHeight*fy-P.clientHeight/2}return}
  if(q('#dgX')||e.target.id==='dgDlg'){$('#dgDlg').close();return}
  if(b=q('#dgCopy')){try{await navigator.clipboard.writeText(b.dataset.t);b.textContent='Copied'}catch(x){$('#dgCr').textContent=b.dataset.t;b.textContent='Copy it from the line above'}}});
-const dgCsv=()=>{const L=dgNow();return L.length?[['Picture','What it shows','Source','Date','Credit','License','Link'],...L.map(p=>[new URL(`data/diagrams/${p.id}.jpg`,location.href).href,p.cap.replace(/<[^>]+>/g,''),p.m.name,p.m.date,p.m.credit,p.m.lic,p.m.url])]:null};
+const dgCsv=()=>{const L=dgNow();return L.length?[['Picture','What it shows','Source','Date','Credit','License','Link'],...L.map(p=>[new URL(`data/diagrams/${p.id}.jpg`,location.href).href,p.cap.replace(/<[^>]+>/g,''),p.m.name,p.m.date,p.m.credit,p.m.lic,p.m.url]),[],['What each picture shows was written by AI (Claude). Not checked by a scholar']]:null};
 /* ---------- how the word looked over time ----------
    The word drawn in the letters of each period, from data/scripts/glyphs.json: one outline for each letter, adapted from open fonts (sources and licenses in data/scripts/README.md).
-   Each letter is [advance, left, right, top, bottom, path], where 0 to 100 is the height of a usual letter. Dates were checked one by one and differ from the fonts' own notes in places.
+   Each letter is [advance, left, right, top, bottom, path], where 0 to 100 is the height of a usual letter. The descriptions and dates below were written by Claude, an AI model, which checked the dates against published sources; no scholar has checked them. They differ from the fonts' own notes in places.
    Each script: [key, date, name, where the letters come from, group, scroll it is copied from, shown before "Show all"] */
 const SC_G=[['The first alphabets','Letters that began as pictures. The word for each picture gave its sound: an ox head, alef, stood for the sound that starts “alef”.','--k3'],
  ['Paleo-Hebrew letters','The writing of ancient Israel and Judah, and of its neighbors. Samaritans still use a form of it.','--k1'],
@@ -3911,14 +3966,14 @@ function drawSc(){const card=$('#scCard');if(!card)return;const w=TW.w.length<19
  else h=SC_G.map((g,i)=>`<div class="scg"><h4>${g[0]}</h4><p>${g[1]}</p><ul class="scl">${L.filter(x=>x[4]===i).map(tile).join('')}</ul></div>`).join('');
  $('#sc').innerHTML=h+`<button type="button" class="more scmore" data-scall aria-expanded="${SC.all}">${SC.all?'Show fewer':`Show all ${SC_L.length} scripts`}</button>`;
  const own=TW.src==='he'&&!TW.typed;$('#scDs').innerHTML=D.n?`${own?'Your':'This'} word, or a form of it, survives in ${D.n.toLocaleString()} line${D.n===1?'':'s'} of the Dead Sea Scrolls.${own?` <button type="button" class="linkbtn" data-scds>See ${D.n===1?'it':'them'} in Passages</button>`:''}`:''}
-function scCsv(){const w=TW.w,D=SC.ds||{by:{}};return w?[['Word','Date','Script','Modeled on','Group','In this scroll'],...SC_L.map(x=>[w,x[1],x[2],x[3],SC_G[x[4]][0],D.by[x[0]]?`${D.by[x[0]].t}, ${D.by[x[0]].at}`:''])]:null}
+function scCsv(){const w=TW.w,D=SC.ds||{by:{}};return w?[['Word','Date','Script','Modeled on','Group','In this scroll'],...SC_L.map(x=>[w,x[1],x[2],x[3],SC_G[x[4]][0],D.by[x[0]]?`${D.by[x[0]].t}, ${D.by[x[0]].at}`:'']),[],['The dates and descriptions were written by AI (Claude) from published sources. Not checked by a scholar']]:null}
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(b=q('[data-scv]')){SC.v=b.dataset.scv;drawSc();return}
  if(q('[data-scretry]')){SC.err=false;drawSc();return}
  if(q('[data-scall]')){SC.all=!SC.all;drawSc();const n=$('[data-scall]');n.focus({preventScroll:true});if(!SC.all)$('#scCard').scrollIntoView({block:'start'});return}
  if(q('[data-scds]')){const x=mxWord();if(x){if(MX.word!==x.w)Object.assign(MX,{word:x.w,mid:false,rb:false,near:new Set()});MX.src='dss'}S.page=S.cpage=0;setTab(false);const n=$('#mxSrc');if(n)n.scrollIntoView({block:'center'})}});
 /* ---------- the story of each letter ----------
-   What each sign of the first alphabet may have shown: [name, picture, how sure (2 widely agreed, 1 likely, 0 debated), a line about it]. Not checked by a scholar, and the card says so. */
+   What each sign of the first alphabet may have shown: [name, picture, how sure (2 widely agreed, 1 likely, 0 debated), a line about it]. Written by Claude, an AI model, from Wikipedia's table of signs and general knowledge; the numbers for how sure are its judgment. Not checked by a scholar. The card says all this. */
 const LS_L={א:['Alef','An ox’s head',2,'The ancient word for ox was alp. Later scribes turned the head on its side, and Greek and Latin turned it again: flip a capital A upside down and the horns are back.'],
 ב:['Bet','A house',2,'A floor plan with a doorway. Bayit is still the Hebrew word for house.'],
 ג:['Gimel','A throwing stick',1,'Early signs look like a bent stick used for hunting. The better-known story links the name to a camel, gamal, but the drawings don’t show one.'],
@@ -3952,7 +4007,7 @@ function drawLs(){const card=$('#lsCard'),a=lsWord();card.hidden=!a.length;queue
  $('#ls').innerHTML=`${a.length>1?`<div class="lsb" role="group" aria-label="Letter to show" lang="he">${a.map((x,i)=>`<button type="button" data-ls="${i}" aria-pressed="${i===LS.at}" aria-label="${LS_L[SC_F[x]||x][0]}, letter ${i+1}">${x}</button>`).join('')}</div>`:''}
  <div class="lst"><div class="lsp" role="img" aria-label="The early sign for ${s[0]}">${scSvg('sinai',c,100)}</div><div><h4>${s[0]}: ${s[1][0].toLowerCase()+s[1].slice(1)}</h4><span class="lss s${s[2]}">${LS_S[s[2]]}</span><p>${s[3]}</p></div></div>
  <ul class="scl">${LS_R.map(k=>{const x=SC_L.find(y=>y[0]===k);return`<li style="--sc:var(${SC_G[x[4]][2]})"><b>${x[1]}</b><span class="scw" role="img" aria-label="${s[0]} in this script">${scSvg(k,c,44)}</span><strong>${x[2]}</strong></li>`}).join('')}</ul>`}
-const lsCsv=()=>{const a=lsWord();return a.length?[['Letter','Name','What the first sign may have shown','How sure','About it'],...a.map(c=>{const s=LS_L[SC_F[c]||c];return[c,s[0],s[1],LS_S[s[2]],s[3]]}),[],['Not checked by a scholar']]:null};
+const lsCsv=()=>{const a=lsWord();return a.length?[['Letter','Name','What the first sign may have shown','How sure','About it'],...a.map(c=>{const s=LS_L[SC_F[c]||c];return[c,s[0],s[1],LS_S[s[2]],s[3]]}),[],['Written by AI (Claude), including how sure each one is. Not checked by a scholar']]:null};
 /* ---------- the word in real handwriting ----------
    data/handwriting/: list.json has the manuscripts (m) and the photographed lines (l: [manuscript, page number on OPenn, folio, place in the text, width, height, paper color]).
    w/<n>.json, one file for each first letter: word -> [[line, left, width]...], in thousandths of the line. l/<line>.jpg is the photo. Made by tools described in data/handwriting/README.md. */
@@ -3989,16 +4044,16 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
    Two tabs that share a heading and a choice of word. Patterns shows how a word is used across texts; these cards describe the word.
    Meaning (S.wd true, view=word): meaning, letters, forms, translations, gematria, background. Sound (S.wd 's', view=sound): recordings and how it was pronounced.
    It is drawn inside the Patterns page (S.vis with S.wd on), so exports, Hide and loading on scroll work the same way.
-   TW.w is the Hebrew word shown: the search itself, one word of a phrase, one of the words behind an English search (data/originals/), or one the reader typed. */
+   TW.w is the Hebrew word shown: the search itself, one word of a phrase, one of the words behind a search in English or another language (data/originals/), or one the reader typed. */
 const TW={q:null,L:[],src:'',i:0,typed:'',want:null,w:'',raw:'',tok:0,m:null,err:'',all:false,open:new Set(),ps:null,pe:'',pi:0,fm:null,fa:new Set(),c:new Map(),x:null},W_CARDS=new Set(['scCard','lsCard','hwCard','formsCard','trCard','gemCard','readCard']);
 const onW=()=>!!(S.vis&&S.wd),onS=()=>onW()&&S.wd==='s';
 /* the tabs that describe the word. wd: what S.wd holds. To add one: a line here, its button in .rtabs, its .pgrid in #secWord, and its color beside #tabS */
 const WTABS=[{wd:true,tab:'tabW',grid:'wdM',view:'word',name:'Meaning'},{wd:'s',tab:'tabS',grid:'wdS',view:'sound',name:'Sound'},{wd:'v',tab:'tabI',grid:'wdV',view:'visuals',name:'Images'}],wTab=()=>WTABS.find(t=>t.wd===S.wd)||WTABS[0];
 const twBare=s=>String(s).replace(/[^א-ת]/g,''),twRaw=s=>String(s).normalize('NFD').replace(/[^\u05b0-\u05bd\u05c1\u05c2\u05c7א-ת]/g,''),TW_VOW=/[\u05b0-\u05bb\u05c7]/;
 function twHeb(q){const seen=new Set();return(String(q).split(/\sNOT\s/)[0].replace(/([א-ת][\u0591-\u05c7]*)["״”'׳’](?=[א-ת])/g,'$1').match(/[א-ת][א-ת\u0591-\u05bd\u05bf-\u05c2\u05c4-\u05c7]*/g)||[]).map(t=>({w:twBare(t),raw:twRaw(t)})).filter(x=>x.w.length>1&&!seen.has(x.w)&&seen.add(x.w)).slice(0,8)}
-/* the words to choose from; undefined while the list for an English word loads */
+/* the words to choose from; undefined while the list for a word in another language loads */
 function twWords(){const H=twHeb(S.q);if(H.length)return{src:H.length>1?'ph':'he',L:H};
- const t=oriBase();if(!t||nmLang()!=='en'&&(S.collected||S.rows||[]).length)return{src:'none',L:[]};const L=oriList(t);if(L===undefined)return;
+ const t=oriBase();if(!t||!oriLang()&&(S.collected||S.rows||[]).length)return{src:'none',L:[]};const L=oriList(t);if(L===undefined)return;
  return L&&L.length?{src:'en',L:L.map(([w,,,o,also])=>({w:twBare(w),raw:'',o,also})).filter(x=>x.w.length>1).slice(0,8)}:{src:'none',L:[]}}
 function twSync(){if(TW.q!==S.q){TW.q=S.q;TW.L=[];TW.src='';TW.typed=''}
  if(!TW.src){const r=twWords();if(!r){oriFile(oriBase()).then(()=>{if(onW())renderUse()});return false}
@@ -4024,7 +4079,7 @@ function drawWord(){
  P.innerHTML=!ok?'<p class="muted">Finding the Hebrew for your word…</p>':TW.typed?`<p>A word you typed. <button type="button" class="linkbtn" data-twback>Back to “<bdi>${esc(S.q)}</bdi>”</button></p>`:
   TW.src==='en'?`<p>${many?`Hebrew and Aramaic words behind “${esc(oriBase())}”. Choose the one to describe here.`:`The Hebrew or Aramaic word behind “${esc(oriBase())}”.`}</p>${many?bs():''}<p class="small">Found by software that compared translations with their originals, so a word can be wrong or missing.</p>`:
   TW.src==='ph'?`<p>These cards describe one word at a time.${onS()?'':' Gematria adds up all of them.'}</p>${bs()}`:
-  TW.src==='none'?`<p>${(jelList()||[]).length?'The other cards describe a Hebrew or Aramaic word. Type one to see them.':'These cards describe a Hebrew or Aramaic word, and we don’t have one for this search. Type one to see it.'}</p>`:'';
+  TW.src==='none'?`<p>${(jelList()||[]).length?'The other cards describe a Hebrew or Aramaic word. Type one to see them.':'These cards describe a Hebrew or Aramaic word, and we don’t have one for this search. We have them for many single words in English, German, French, Polish and Esperanto. For anything else, type a Hebrew word to see it.'}</p>`:'';
  if(f!=null){const b=P.querySelector(`[data-twi="${f}"]`);if(b)b.focus({preventScroll:true})}
  $('#twLab').textContent=TW.src==='none'&&!TW.typed?'Hebrew word':'Look at another Hebrew word';
  drawTw();drawJel();drawHr();drawRead();drawHw();drawLs();drawSc();drawPs();drawTwf();drawWords();drawTr();drawGem();drawJe()}
@@ -4178,7 +4233,7 @@ function drawPs(){const c=$('#psCard'),w=TW.w,el=$('#ps');c.hidden=!w;if(!w)retu
  el.innerHTML=`<div class="psw"><b lang="he" dir="rtl">${esc(r.p)}</b><span class="muted small">${from}</span></div>`+(rs.length>1?`<div class="psrs"><p class="small">These letters can be read ${rs.length+more} ways. Choose one:</p><div class="twbs">${rs.map((x,i)=>`<button type="button" data-psr="${i}" aria-pressed="${i===TW.pi}"><bdi lang="he">${esc(x.p)}</bdi><span>${esc(x.g||(x.n?'in Tanakh, '+(x.n===1?'once':x.n.toLocaleString()+' times'):''))}</span></button>`).join('')}</div></div>`:'')+un.map(x=>`<p class="psu">${x}</p>`).join('')+
  `<ul class="pst">${PS_T.map(([k,n,d])=>{const x=A.R[k],nt=x.notes.join('; ');return`<li><div class="pn">${n}<small>${d}</small></div><div class="pss">${psLine(x)}${x.or&&psFlat(x.or)!==psFlat(x)?` <span class="por">or</span> ${psLine(x.or)}`:''}<span class="ipa">${esc(x.ipa)}${x.or?' or '+esc(x.or.ipa):''}</span></div><div class="pd">${nt?`<div>${psHe(nt[0].toUpperCase()+nt.slice(1))}.</div>`:''}${psAlso(k,A)}</div></li>`}).join('')}</ul>`;
  if(fi!=null){const b=el.querySelector(`[data-psr="${fi}"]`);if(b)b.focus({preventScroll:true})}}
-function psCsv(){const X=psNow();return X?[['Word','Tradition','Said (stressed syllable in capitals)','IPA','Or','Worked out by rule, not checked by a scholar'],...[...PS_T.map(x=>[x[0],x[1]]),['aden','Yemenite, Aden'],['lit','Ashkenazi, Lithuanian'],['pol','Ashkenazi, Polish and southeastern']].map(([k,n])=>{const a=X.A.R[k],s=a=>a.plain.map(x=>x.hit?x.t.toUpperCase():x.t).join('-');return[X.r.p,n,s(a),a.ipa,a.or?s(a.or):'','']})]:null}
+function psCsv(){const X=psNow();return X?[['Word','Tradition','Said (stressed syllable in capitals)','IPA','Or','By rules AI (Claude) wrote from published descriptions, not checked by a scholar'],...[...PS_T.map(x=>[x[0],x[1]]),['aden','Yemenite, Aden'],['lit','Ashkenazi, Lithuanian'],['pol','Ashkenazi, Polish and southeastern']].map(([k,n])=>{const a=X.A.R[k],s=a=>a.plain.map(x=>x.hit?x.t.toUpperCase():x.t).join('-');return[X.r.p,n,s(a),a.ipa,a.or?s(a.or):'','']})]:null}
 /* ---------- Hear it: verses with the word, read and chanted ----------
    data/hear/ holds times only, made ahead of time (hear-build/): one file for each voice and book, plus meta.json, the verses each voice lacks. The sound stays where it is
    published, apart from the four short Tiberian files. Rabbi Be'eri's files have a changing bit rate, so a browser can't jump to a time in them exactly. Instead the page
@@ -4388,7 +4443,7 @@ function drawTr(){
  $('#trSeg').hidden=!(e.b&&e.m);document.querySelectorAll('[data-trc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.trc===c)));
  if(T.c.length>1)$('#trPick').innerHTML=`<span>“<bdi lang="he">${esc(T.w)}</bdi>” can be:</span>`+T.c.map((x,i)=>{const d=x.e.b||x.e.m;return`<button type="button" data-tri="${i}" aria-pressed="${x.e===e}"><bdi lang="he">${esc(x.e.h)}</bdi> ${esc(d.w[0]||'')}</button>`}).join('');
  say('#trNote',`The English words that ${D.rows.length===1?'the one translation':`${D.rows.length} translations`} on Sefaria use for ${'\u2068'+e.h+'\u2069'}, which is in the ${RND_N[c]} ${D.n===1?'once':D.n.toLocaleString()+' times'}. Longer bars mean the word is used more. ${tapW()} a word to see where.`,
-  `Software matched each Hebrew word to its English, so some matches are wrong: in a spot check of 80, about 9 in 10 were right. Every form of the word counts, with prefixes and endings, in the whole ${RND_N[c]}, even if your search is narrowed. Percentages are of the places each translation covers, and not every one covers every book. “No single word” means it was reworded, left out, or not matched.`+(c==='b'?' Hebrew word forms come from the Open Scriptures Hebrew Bible (CC BY 4.0).':' Mishnah words were grouped by spelling, so close look-alikes can be mixed together.'));
+  `Software matched each Hebrew word to its English, so some matches are wrong: Claude, an AI model, checked 80 of them and found about 9 in 10 right. Every form of the word counts, with prefixes and endings, in the whole ${RND_N[c]}, even if your search is narrowed. Percentages are of the places each translation covers, and not every one covers every book. “No single word” means it was reworded, left out, or not matched.`+(c==='b'?' Hebrew word forms come from the Open Scriptures Hebrew Bible (CC BY 4.0).':' Mishnah words were grouped by spelling, so close look-alikes can be mixed together.'));
  $(box).innerHTML=D.rows.map(r=>{const[n,y]=r.nm?[r.nm,'']:RND_V[r.v],col=r.m.filter(([x])=>D.col.has(x)),top=r.m.slice(0,4),rest=r.m.length-top.length,o=r.n-r.no-col.reduce((a,x)=>a+x[1],0),bar=(k,bg,t)=>`<i style="width:${(k/r.n*100).toFixed(2)}%;background:${bg}" title="${esc(t)}: ${k.toLocaleString()} of ${r.n.toLocaleString()}"></i>`;
   return`<div class="trr"><b>${esc(n)}${y?`<small>${esc(y)}</small>`:''}</b><div class="trbar" aria-hidden="true">${col.map(([x,k])=>bar(k,trHue(D,x),W[x-1])).join('')}${o?bar(o,RND_G,'Other words'):''}</div><div class="trw">${top.map(([x,k])=>`<button type="button" data-trw="${r.nm?'':r.v+'|'+x}" aria-pressed="${!!RND.sel&&RND.sel.v===r.v&&RND.sel.x===x}"><i class="trd" style="background:${trHue(D,x)}"></i><span>${esc(W[x-1])}</span><em>${pc(k,r.n)}</em></button>`).join('')}${rest>0?`<span>${rest.toLocaleString()} other${rest===1?'':'s'}</span>`:''}${r.no/r.n>=.01?`<span>no single word ${pc(r.no,r.n)}</span>`:''}</div></div>`}).join('');
  drawTrList()}
@@ -4442,7 +4497,7 @@ const SHEET_TTL=30*864e5,SHEETN=store.get('sheetN',{})||{};
 function saveSheetN(){const e=Object.entries(SHEETN).filter(([,x])=>x&&Date.now()-x.at<SHEET_TTL).sort((a,b)=>b[1].at-a[1].at).slice(0,3000);Object.keys(SHEETN).forEach(k=>delete SHEETN[k]);e.forEach(([k,v])=>SHEETN[k]=v);store.set('sheetN',SHEETN)}
 async function loadTaught(live){
  const b=body(0,100);b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04;delete b.aggs;delete b.sort_reverse;
- const d=parse(await sw(b));const heb=HEB.test(S.q),own=r=>oriInc()?(!r.fam||r.fam==='hebrew'||r.fam==='english'):heb?(r.fam?r.fam==='hebrew':r.lang!=='en'):(r.fam?r.fam==='english':r.lang==='en');
+ const d=parse(await sw(b));const heb=HEB.test(S.q),own=r=>oriInc()?(!r.fam||r.fam==='hebrew'||r.fam===oriLgOf(ORI.lg,0)):heb?(r.fam?r.fam==='hebrew':r.lang!=='en'):(r.fam?r.fam==='english':r.lang==='en');
  const ranked=dedupe(d.rows.filter(own));U.topRows=ranked.slice(0,40);const top=ranked.slice(0,15),out=[];
  const fresh=x=>x&&Date.now()-x.at<SHEET_TTL,need=top.filter(r=>{const x=SHEETN[r.ref];if(fresh(x)){out.push({r,n:x.n});return false}return true});let i=0,bad=null;
  const w=async()=>{while(i<need.length&&live()){const r=need[i++];try{const s=await api('/api/sheets/ref/'+encodeURI(r.ref.replace(/:/g,'.').replace(/ /g,'_').replace(/[?#]/g,'')));const n=Array.isArray(s)?s.length:Array.isArray(s.sheets)?s.sheets.length:0;out.push({r,n});SHEETN[r.ref]={n,at:Date.now()}}catch(e){if(e instanceof TypeError)throw e;bad=e}}};
@@ -4703,7 +4758,7 @@ const mpAt=(ref,t)=>ref.startsWith(t)&&/^(?:$|,| \d)/.test(ref.slice(t.length));
 function mpFor(ref){if(!MPD)return[];const best=o=>Object.keys(o).filter(t=>/[\s]$/.test(t)?ref.startsWith(t):mpAt(ref,t)).sort((a,b)=>b.length-a.length)[0],t=best(MPD.books);if(t)return MPD.books[t].map(id=>[id,false]);const k=best(MPD.like);return k?[[MPD.like[k],true]]:[]}
 const mpOne=id=>{const p=MPD.pages[id],m=MPD.manuscripts[p.ms],f=t=>t.replace('{f}',p.f);return{id,...p,alt:p.cap,src:`data/manuscript-pages/${id}.jpg`,m:{...m,credit:f(m.credit),url:f(m.url)}}};
 async function loadMp(r){if(!srcOn('mp'))return;await mpLoad();if(!S.cur||S.cur.r!==r)return;const L=mpFor(String(r.ref));if(!L.length)return;
- const html=`<h3>This work in manuscript</h3>${L.map(([id,o])=>{const p=mpOne(id);return`<figure class="mpf"><button type="button" class="dgi" data-mp="${id}" aria-label="See the page larger"><img src="data/manuscript-pages/${id}-s.jpg" width="${p.w}" height="${p.h}" loading="lazy" alt=""></button><figcaption><p>${o?'From another part of this work. ':''}${esc(p.cap)}</p><p class="dgw">${esc(p.m.credit)} ${esc(p.m.lic)}.</p><p><a href="${esc(p.m.url)}" target="_blank" rel="noopener">See the full scan</a></p></figcaption></figure>`}).join('')}`;
+ const html=`<h3>This work in manuscript</h3><p class="cnote"><button type="button" class="aib" data-ai>AI-written captions</button> Claude, an AI model, wrote these captions from the libraries’ records. No scholar has checked them.</p>${L.map(([id,o])=>{const p=mpOne(id);return`<figure class="mpf"><button type="button" class="dgi" data-mp="${id}" aria-label="See the page larger"><img src="data/manuscript-pages/${id}-s.jpg" width="${p.w}" height="${p.h}" loading="lazy" alt=""></button><figcaption><p>${o?'From another part of this work. ':''}${esc(p.cap)}</p><p class="dgw">${esc(p.m.credit)} ${esc(p.m.lic)}.</p><p><a href="${esc(p.m.url)}" target="_blank" rel="noopener">See the full scan</a></p></figcaption></figure>`}).join('')}`;
  const put=h=>{const d=document.createElement('div');d.innerHTML=h;const x=d.querySelector('#mpBox');if(x)x.innerHTML=html;return d.innerHTML};
  S.cur.passHtml=put(S.cur.passHtml);const x=$('#vbody #mpBox');if(x&&S.cur.view==='passage')x.innerHTML=html}
 async function loadMs(r){
@@ -4751,7 +4806,7 @@ function loadNorms(){return NM.p||(NM.p=fetch('data/norms.json?v=2').then(r=>{if
 const nmSet=l=>cntOnce()&&S.once?NM.d[l].once:NM.d[l];
 function nmReady(redraw){if(NM.d)return true;if(NM.err<2)loadNorms().then(d=>{if(d)redraw()});return false}
 const nmName=l=>l==='he'?'Hebrew':'English';
-function nmLang(){if(HEB.test(S.q))return'he';if(oriInc())return'en';if(!/^[a-z’' "“”.,;:!?-]+$/i.test(S.q))return null;const R=S.collected||S.rows||[],n=R.filter(r=>r.fam?r.fam==='english':r.lang==='en').length;return R.length&&n*2>=R.length?'en':null}
+function nmLang(){if(HEB.test(S.q))return'he';if(oriInc())return ORI.lg==='en'?'en':null;if(!/^[a-z’' "“”.,;:!?-]+$/i.test(S.q))return null;const R=S.collected||S.rows||[],n=R.filter(r=>r.fam?r.fam==='english':r.lang==='en').length;return R.length&&n*2>=R.length?'en':null}
 /* the whole library, one word or phrase, with the match setting the scales were made with */
 function nmWhole(){const k=QP().kind;if(!S.q||!S.total||S.err||S.filters.length||narOn()||(k!=='plain'&&k!=='phrase'))return null;const l=nmLang();return l&&(l==='en'||settings().field==='naive_lemmatizer')?l:null}
 /* the scales come from searches in one language, so there is no fair comparison once the originals are added */
@@ -4769,9 +4824,10 @@ let HOW=false;
 function howRows(){const he=HEB.test(S.q),s=settings(),one=QP().terms.length===1,L=[];
  L.push(['What is counted',`Each result is one passage: a verse, a mishnah, a single comment or a few lines of Talmud. ${CNT==='all'?'You’ve chosen to count it again for every edition Sefaria has, which makes texts with many editions, such as Tanakh and Talmud, look bigger.':'It counts once, however many editions of it Sefaria has.'}`]);
  L.push(S.est?['Why it says “about”','This word is very common, so the count is an estimate based on how many editions each book usually has.']:['How exact it is',S.hits>MAXR?'The count is exact. Sefaria hands over at most 10,000 results per search, so the site adds up Sefaria’s count for each book. <b>Collect every result</b> gathers them all.':'The count is exact and comes from Sefaria’s own search.']);
- if(he)L.push(['Which forms of the word',(s.field==='naive_lemmatizer'?'Prefixes, vowels and spelling variants are included, so <bdi lang="he">חסד</bdi> also finds <bdi lang="he">בחסד</bdi> and <bdi lang="he">החסד</bdi>.':'Only the exact spelling is counted.')+' You can change this in Advanced.']);
+ if(he)L.push(['Which forms of the word',(s.field==='naive_lemmatizer'?'Prefixes, vowels and spelling variants are included, so <bdi lang="he">חסד</bdi> also finds <bdi lang="he">בחסד</bdi> and <bdi lang="he">החסד</bdi>.':'Only the exact spelling is counted.')+' You can change this under the search box.']);
  else if(!oriInc())L.push(['Translations only','This search reads translations, and most of the library doesn’t have one, so it finds far less than a Hebrew search.']);
  if(!S.vis&&mxWord()&&mxOn()){const A=mxAll(),N=['dss','gen',...MX_NEW].filter(k=>A[k].length).map(k=>(k==='by'?'':'the ')+(k==='by'?'Project Ben-Yehuda':k==='iip'?'ancient inscriptions of the Land of Israel':MX_N[k]));if(N.length)L.push(['Other sources',`The total also has matches from ${listAnd(N)}. A copy of a passage Sefaria’s results already have is shown with that passage and not counted again. The buttons above the list count each source separately. ${he?'The number at the top of Patterns is Sefaria’s alone, but the charts there add the other sources too, apart from Bible scroll copies and pages a computer read.':'These sources are in Hebrew and Aramaic, so for this search Patterns counts Sefaria only, and its number is lower.'}`])}
+ if(QP().kind==='or'||QP().kind==='not')L.push(['OR and NOT','Sefaria counts each word, and the site combines the counts: OR takes away the passages that have both words so they count once, and NOT takes them away from the first word.']);
  if(!$('#cmpTot').hidden)L.push(['More common or rarer','Your word is compared with words picked at random from those in at least 20 passages, each searched the same way.']);
  if(S.vis)L.push(['Samples','The time, corpus and book charts cover every result. Cards that read the passages themselves, such as Common phrases and Words nearby, use a random sample of up to 900 unless you choose <b>Run on all results</b>. Each card says which it used.']);
  L.push(['Dates and places','A passage takes the date and place of its book in Sefaria’s catalog. A commentary gets its own author’s date, not the date of the text it explains. Books with no date drop out when you pick a century.']);
@@ -4895,15 +4951,15 @@ function frHtml(id){
  if(id==='heatCard'&&U.heat&&!U.heat.partial&&!frFull())return'';
  if(FR.run){const R=FR.run,left=Math.max(0,R.req-R.done)*(LAT.v+0.45);return`<div class="frbar"><i style="width:${Math.min(100,R.got/Math.max(1,S.total)*100).toFixed(1)}%"></i></div><span class="frrun">Collecting ${R.got.toLocaleString()} of ${N} results · ${durShort(left)} left</span><button type="button" class="btn plain" data-fr="stop">Stop</button>`}
  if(frFull()){const cl=id==='clusterCard'&&FR.n>CL_CAP,d=new Date(exLive()&&EX.on.full?EX.on.savedAt+'T12:00:00':FR.at),td=new Date().toDateString()===d.toDateString();
-  return`<span class="tag ok">All ${(oriInc()&&id!=='heatCard'&&U.sampleRows?U.sampleRows.length:FR.n).toLocaleString()} passages${oriInc()&&id!=='heatCard'?' found in the English':''}</span><span class="frinfo">${cl?`Clusters use ${CL_CAP.toLocaleString()} of them, picked evenly, to keep phones fast. `:''}Collected ${td?'today':d.toLocaleDateString(undefined,{day:'numeric',month:'short'})}.</span>`}
+  return`<span class="tag ok">All ${(oriInc()&&id!=='heatCard'&&U.sampleRows?U.sampleRows.length:FR.n).toLocaleString()} passages${oriInc()&&id!=='heatCard'?` found in the ${oriLn()}`:''}</span><span class="frinfo">${cl?`Clusters use ${CL_CAP.toLocaleString()} of them, picked evenly, to keep phones fast. `:''}Collected ${td?'today':d.toLocaleDateString(undefined,{day:'numeric',month:'short'})}.</span>`}
  const eng=oriInc()&&id!=='heatCard',EN=eng&&oriSet().D?oriSet().D.en.size.toLocaleString():'';
- if(S.hits<=1000)return`<span class="tag ok">Uses all ${eng?EN:N} passages${eng?' found in the English':''}</span>`;
+ if(S.hits<=1000)return`<span class="tag ok">Uses all ${eng?EN:N} passages${eng?` found in the ${oriLn()}`:''}</span>`;
  if(S.hits>FR_CAP)return`<span class="frinfo">Too many results to run on all ${N}. Narrow by corpus, book, time period or place to run on every one.</span>`;
  const P=frPlan();
  if(FR.ask===id){const others=FR_CARDS.filter(c=>{const e=$('#'+c);return e&&!e.hidden&&!FOLD.has(c)}).map(c=>$('#'+c+' h3').textContent);
   return`<p><b>Run on all ${N} results?</b> This collects every result from Sefaria: ${P.req.toLocaleString()} requests, ${durShort(P.secs)}. It runs gently so Sefaria isn’t overloaded, and you can stop at any time.${P.reach<S.hits?` ${(S.hits-P.reach).toLocaleString()} results in single books past Sefaria’s 10,000 limit can’t be reached.`:''}</p><p class="frsub">The same run updates ${andList([...others,'the Passages list'])}. It is kept in this browser for 7 days.</p><div class="row"><button type="button" class="btn go" data-fr="go">Run on all results</button><button type="button" class="btn plain" data-fr="cancel">Cancel</button></div>`}
  const n=U.sampleRows?U.sampleRows.length:0;
- const lead=FR.err?esc(FR.err)+' Still showing the sample.':FR.stopped?'Stopped. Still showing the sample.':n?`From a sample of ${n.toLocaleString()} of the ${eng?EN:N} passages${eng?' found in the English':''}.`:'Uses a sample of the passages.';
+ const lead=FR.err?esc(FR.err)+' Still showing the sample.':FR.stopped?'Stopped. Still showing the sample.':n?`From a sample of ${n.toLocaleString()} of the ${eng?EN:N} passages${eng?` found in the ${oriLn()}`:''}.`:'Uses a sample of the passages.';
  return`<span class="frinfo">${lead}</span><button type="button" class="btn" data-fr="ask" data-card="${id}"${S.busy?' disabled':''}>${FR.err||FR.stopped?'Try again':`Run on all ${N}`} · ${durShort(P.secs)}</button>`;
 }
 function drawFR(){
@@ -5615,10 +5671,10 @@ async function showCat(){
 const CEXP={
  sbCard:{name:'same-book',body:['#sb'],csv:()=>S.sb&&S.sb.res?[['Book','Category path',...S.sb.terms.map(t=>'Results for '+t)],...sbRows().map(r=>[r.t,r.k,...r.n])]:null},
  tlBox:{name:'when-it-appears',src:()=>(byRows()||[]).length?'Project Ben-Yehuda (benyehuda.org)':'',body:['#tl','#tlBy'],csv:()=>{const B=byRows()||[],by=B.length?[[],['Project Ben-Yehuda (approximate dates)','Paragraphs','Words','Paragraphs per 100,000 words'],...B.map(x=>[`${x.y}–${x.y+50}`,x.n,x.w,+x.v.toFixed(2)])]:[];const rows=[...document.querySelectorAll('#tl .tc')].map(b=>{const m=(b.getAttribute('title')||'').match(/^(.*): ([\d,]+)/);return m?[m[1],+m[2].replace(/,/g,'')]:null}).filter(Boolean);const per=U.tg==='era'&&S.vis?'Era':'Century';if(rtOn('tl')&&S.tlRate)return[[per,'Results',`${HEB.test(S.q)?'Hebrew and Aramaic':'English'} words surviving (dated books)`,'Results per 100,000 words'],...S.tlRate,...by];return[[per,'Results'],...rows,...by]}},
- firstCard:{name:'earliest-appearance',body:['#first'],csv:()=>U.groups?[['Corpus','Year','Passage','Hebrew reference','Text','Date note'],...firstRowsNow().map(g=>[g.name,g.y,g.first.ref,g.first.he,plain(g.first.frag),unsT(g.first)])]:null},
+ firstCard:{name:'earliest-appearance',body:['#first'],csv:()=>U.groups?[['Corpus','Year','Passage','Hebrew reference','Text','Date note'],...firstRowsNow().map(g=>[g.name,g.y,g.first.ref,g.first.he,plain(g.first.frag),aiDt(g.added)?'AI estimate (Claude), from general knowledge':unsT(g.first)])]:null},
  tmBox:{name:'corpus-and-book',body:['#tm','#sun svg','#tmRate','#tmCmp'],csv:()=>tmV()==='cmp'&&!edB()&&cmpSplit('c')?[['Corpus','Results','Share of results (%)','Typical share for a word this common (%)','Higher than this many of 100 such words'],...cmpSplit('c').sort((a,b)=>b.v-a.v).map(x=>[x.k,x.n,+(x.v*100).toFixed(2),+(x.mid*100).toFixed(2),x.p])]:tmV()==='rate'&&WORDS.b?(R=>[['Corpus','Category path','Book','Results',(R.li?'English':'Hebrew and Aramaic')+' words in Sefaria','Results per 100,000 words'],...R.all.sort((a,b)=>(b.v??-1)-(a.v??-1)).map(x=>[x.corpus,x.key,x.label,x.n,x.w||'',x.v==null?'':+x.v.toFixed(2)])])(rateRows()):S.rt==='sun'&&U.sunRt&&WORDS.b?(R=>[['Corpus','Category path','Book','Results',(R.li?'English':'Hebrew and Aramaic')+' words in Sefaria','Results per 100,000 words'],...R.all.sort((a,b)=>b.n-a.n).map(x=>[x.corpus,x.key,x.label,x.n,x.w||'',x.v==null?'':+x.v.toFixed(2)])])(rateRows()):[['Corpus','Category path','Book','Results'],...[...edBk()].sort((a,b)=>b.doc_count-a.doc_count).map(b=>[b.key.split('/')[0],b.key,b.key.split('/').pop(),b.doc_count])]},
  streamCard:{name:'usage-by-corpus',body:['#stream svg','#stLegend'],csv:()=>{if(!U.stG)return null;const P=U.stP;return[['Period',...U.stG.map(g=>g.name)],...P.map(k=>[perTitle(k),...U.stG.map(g=>g.m.get(k)||0)])]}},
- booksCard:{name:'book-timeline',body:['#books'],csv:()=>{if(booksWait('booksCard'))return null;const{items}=bookItems();return[['Book','Category path','Corpus','Composed from','Composed to','Place','Results'],...items.map(i=>[i.t,i.path,i.corp,i.a,i.z,i.p||'',i.n])]}},
+ booksCard:{name:'book-timeline',body:['#books'],csv:()=>{if(booksWait('booksCard'))return null;const{items}=bookItems();return[['Book','Category path','Corpus','Composed from','Composed to','Place','Results','Date note'],...items.map(i=>[i.t,i.path,i.corp,i.a,i.z,i.p||'',i.n,i.ai?'AI estimate (Claude), from general knowledge':''])]}},
  heatCard:{name:'chapter-map',body:['#heat'],csv:()=>{const H=edHeat();if(!H||H.none)return null;return[[H.tal?'Daf':'Chapter','Passages'],...H.ch.map((len,i)=>len?[H.tal?`${Math.floor(i/2)+1}${i%2?'b':'a'}`:i+1,H.cnt[i]]:null).filter(Boolean)]}},
  phraseCard:{name:'common-phrases',body:['#phrases'],csv:()=>anCsv('phr','Phrase')},
  nearCard:{name:'words-nearby',body:['#near'],csv:()=>anCsv('near','Word')},
@@ -5626,9 +5682,9 @@ const CEXP={
  jelCard:{name:'jewish-english',src:()=>'Jewish English Lexicon, © Sarah Bunin Benor (CC BY-SA 4.0)',body:['#jel'],csv:()=>{const L=jelList()||[];return L.length?[['Word','Definition','Languages of origin','Entry'],...L.flatMap(x=>x.D.map(d=>[x.w,d,x.L.join(', '),JEL_URL+'words/'+x.i])),[],['From the Jewish English Lexicon ('+JEL_URL+'), © Sarah Bunin Benor, CC BY-SA 4.0']]:null}},
  ilCard:{name:'see-it-drawn',noImg:'The pictures, what they show and their credits',csv:()=>dgCsv()},
  hwCard:{name:'real-handwriting',noImg:'Each photo, its manuscript, date, place and credit',csv:()=>hwCsv()},
- lsCard:{name:'letter-stories',src:()=>'letter shapes from open fonts (credits on marehmakom.org)',body:['#ls'],csv:()=>lsCsv()},
- scCard:{name:'word-over-time',src:()=>'letter shapes from open fonts (credits on marehmakom.org)',body:['#sc'],csv:()=>scCsv()},
- psCard:{name:'pronunciation',body:['#ps'],csv:()=>psCsv()},
+ lsCard:{name:'letter-stories',src:()=>'stories written by AI (Claude), not checked by a scholar, with letter shapes from open fonts (credits on marehmakom.org)',body:['#ls'],csv:()=>lsCsv()},
+ scCard:{name:'word-over-time',src:()=>'captions and dates by AI (Claude), not checked by a scholar, with letter shapes from open fonts (credits on marehmakom.org)',body:['#sc'],csv:()=>scCsv()},
+ psCard:{name:'pronunciation',src:()=>'rules written by AI (Claude), not checked by a scholar',body:['#ps'],csv:()=>psCsv()},
  twfCard:{name:'forms-in-tanakh',src:()=>'Open Scriptures Hebrew Bible and MACULA Hebrew (CC BY 4.0)',body:['#twf'],csv:()=>TW.fm&&TW.fm.length?[['Dictionary word','Meaning','Form','Times'],...TW.fm.flatMap(x=>fmForms(x).map(([f,n])=>[x.h,x.g||'',f,n]))]:null},
  gemCard:{name:'gematria',body:['#gemVals','#gem'],csv:()=>{const g=GEM.cur;return g&&g.arr.length?[['Word','Count','Value','Counting system','Forms'],...g.arr.map(([w,c])=>[w,c,g.v,GSYS[g.m],GFORM[g.f]])]:null}},
  formsCard:{name:'word-forms',body:['#forms'],csv:()=>U.an?[['Form','Passages in sample'],...[...U.an.forms].sort((a,b)=>b[1]-a[1])]:null},
@@ -5967,7 +6023,7 @@ function cmHowD(){const{A,B}=CM.D;
  if(S.filters.length)h+=` Searching only in ${esc(S.filters.map(cmBookN).join(', '))}.`;
  if(narOn())h+=` Showing only ${esc(narSay())}.`;
  if(CM.saved)h+=` A saved example, with Sefaria’s results as of ${new Date(CM.saved+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}.`;
- if(oriInc())h+=' Compare counts the English alone, without the Hebrew and Aramaic words you added.';
+ if(oriInc())h+=' Compare counts the '+oriLn()+' alone, without the Hebrew and Aramaic words you added.';
  if(fmInc())h+=' Compare uses the plain search, without the extra forms from Tanakh.';
  $('#cmHow').innerHTML=h}
 
@@ -6170,11 +6226,11 @@ const SRC=[
  {id:'pgp',name:'Princeton Geniza Project',url:'https://geniza.princeton.edu/en/',what:'Letters, contracts and lists found in the storeroom of a synagogue in old Cairo, typed out and described by scholars.',adds:'Documents that have your words, among the results on the Passages page and in the Patterns charts, labeled Cairo Geniza.',lic:'CC BY-NC 4.0.'},
  {id:'mid',name:'MiDRASH',url:'https://doi.org/10.5281/zenodo.17734473',what:'Pages from the Cairo Geniza read by a computer, with some mistakes.',adds:'Manuscript pages that have your Hebrew words, if you add them to the results on the Passages page. Their titles come from the National Library of Israel.',lic:'CC BY 4.0. Funded by the European Union (ERC, MiDRASH, 101071829).'},
  {id:'ila',name:'Ilanot Project',url:'https://ilanot.org',what:'A study of the kabbalistic trees that map the sefirot, the angels and the worlds.',adds:'A link to its page when you search for one of the ideas it covers.',lic:'Linked only, nothing is copied.'},
- {id:'dg',name:'Pictures from library collections',url:'https://openn.library.upenn.edu/',what:'Scenes from illuminated Haggadot and other manuscripts, and kabbalistic diagrams and amulets, at the National Library of Israel, the British Library, the University of Pennsylvania and the John Rylands Library in Manchester.',adds:'“See it drawn” on Images, for about 200 words, such as Noah, the ten plagues, Leviathan and the sefirot.',lic:'Marked public domain or free use by the libraries, except one picture under CC BY 4.0. Each has its own credit.'},
+ {id:'dg',name:'Pictures from library collections',url:'https://openn.library.upenn.edu/',what:'Scenes from illuminated Haggadot and other manuscripts, and kabbalistic diagrams and amulets, at the National Library of Israel, the British Library, the University of Pennsylvania and the John Rylands Library in Manchester.',adds:'“See it drawn” on Images, for about 200 words, such as Noah, the ten plagues, Leviathan and the sefirot. Claude, an AI model, wrote the captions.',lic:'Marked public domain or free use by the libraries, except one picture under CC BY 4.0. Each has its own credit.'},
  {id:'hw',name:'Handwriting from dated manuscripts',url:'https://openn.library.upenn.edu/',what:'Lines from manuscripts at the British Library and from Cairo Geniza letters and contracts at the University of Pennsylvania, found with <a href="https://kraken.re" target="_blank" rel="noopener">Kraken</a>, a free program that reads old handwriting, and its <a href="https://zenodo.org/records/5468286" target="_blank" rel="noopener">model for medieval Hebrew</a>.',adds:'“Your word in real handwriting” on Images.',lic:'Photos marked public domain by the libraries.'},
- {id:'mp',name:'Manuscript pages from library collections',url:'https://openn.library.upenn.edu/',what:'Pages from medieval and later manuscripts at the British Library, the University of Pennsylvania and the John Rylands Library in Manchester, including leaves from the Cairo Geniza.',adds:'“This work in manuscript”, under a passage you open, for about 100 books, such as Rashi, Alfasi, Genesis Rabbah, the Zohar and Mishneh Torah.',lic:'Marked public domain by the libraries. Each has its own credit.'},
+ {id:'mp',name:'Manuscript pages from library collections',url:'https://openn.library.upenn.edu/',what:'Pages from medieval and later manuscripts at the British Library, the University of Pennsylvania and the John Rylands Library in Manchester, including leaves from the Cairo Geniza.',adds:'“This work in manuscript”, under a passage you open, for about 100 books, such as Rashi, Alfasi, Genesis Rabbah, the Zohar and Mishneh Torah. Claude, an AI model, wrote the captions.',lic:'Marked public domain by the libraries. Each has its own credit.'},
  {id:'hr',name:'Hebrew recordings',url:'https://archive.org/details/TanakhAudioRecordingByRabbiDanBeeri-BookByBook',what:'People reading and chanting Tanakh: Rabbi Dan Be’eri, the PocketTorah project, and Alex Foreman’s performance of medieval Tiberian Hebrew.',adds:'“Hear it” on Sound, for words in Tanakh. Sound comes from the Internet Archive and GitHub, only when you press play.',lic:'CC BY-SA 3.0, CC BY-SA 2.5 and CC BY 4.0.'},
- {id:'je',name:'The Jewish Encyclopedia, 1901–1906',url:'https://archive.org/details/jewishencycloped01sing',what:'A twelve-volume encyclopedia of Jewish history, religion and literature, published in New York more than a century ago.',adds:'For about 800 common words and names, how its article begins, on Meaning, with a link to the scanned page.',lic:'In the public domain.'},
+ {id:'je',name:'The Jewish Encyclopedia, 1901–1906',url:'https://archive.org/details/jewishencycloped01sing',what:'A twelve-volume encyclopedia of Jewish history, religion and literature, published in New York more than a century ago.',adds:'For about 800 common words and names, how its article begins, on Meaning, with a link to the scanned page. Claude, an AI model, corrected the text that software read from the scans.',lic:'In the public domain.'},
  {id:'jel',name:'Jewish English Lexicon',url:'https://jel.jewish-languages.org/',what:'A dictionary of the Hebrew, Yiddish and other words English-speaking Jews use, built by the public and edited by Sarah Bunin Benor.',adds:'A short definition on Meaning, when your word is in it.',lic:'© Sarah Bunin Benor, CC BY-SA 4.0. Shortened here.'}];
 const srcOff=new Set(store.get('srcOff',[]));
 function srcOn(id){return id==='sef'||!srcOff.has(id)}
@@ -6183,19 +6239,26 @@ function srcList(){$('#srcList').innerHTML=SRC.map(x=>`<li data-li="${x.id}"><h3
  srcSync()}
 function srcSync(){const n=SRC.filter(x=>srcOn(x.id)).length;
  $('#srcBtn').innerHTML=(n===SRC.length?'All sources':n===1?'Sefaria only':n+' of '+SRC.length+' sources')+' ▾';
- $('#srcAll').hidden=SRC.length<3;$('#srcAll').textContent=n===1?'Turn all on':'Use Sefaria only';
+ $('#srcAll').hidden=SRC.length<3;$('#srcAll').textContent=$('#srcAll2').textContent=n===1?'Turn all on':'Use Sefaria only';
  document.querySelectorAll('[data-srcid]').forEach(i=>{const on=srcOn(i.dataset.srcid);i.checked=on;const t=i.parentElement.querySelector('span');if(t)t.textContent=on?'On':'Off'});
  document.querySelectorAll('#srcList [data-li]').forEach(l=>l.classList.toggle('off',!srcOn(l.dataset.li)));
  store.set('srcOff',[...srcOff]);fmSrc()}
 /* a switch changed: hide the source’s card, or show it and let it load when it is next near the screen */
 function srcApply(){if(onW())renderUse();if(S.q&&!S.vis&&!S.cmp){S.page=S.cpage=0;MX.src='all';render()}if(!U.key)return;[['my','askCard','ask'],['heb','readCard','read']].forEach(([id,c,k])=>{if(srcOn(id)&&!U[k]){U[k]=null;LZ.seen.delete(c);delete LZ.run[k];delete U.err[k]}});drawAsk();drawRead();drawIlan();drawBy();lzWatch()}
+/* the menu under the search box: the collections that add passages to the results. The rest add cards, and are switched in the Data sources pop-up */
+const SRC_TX=['by','dic','iip','dss','pgp','mid'],SRC_SAY={by:'modern Hebrew literature',dic:'rabbinic books, read by a computer',iip:'about 5,100 of them',dss:'about 2,000 years old',pgp:'Cairo Geniza letters and lists',mid:'Geniza pages read by a computer, added when you ask'};
+$('#srcMenu').innerHTML='<li><b>Sefaria<small>the main library</small></b><em>Always on</em></li>'+SRC_TX.map(id=>{const x=SRC.find(x=>x.id===id);return `<li><label class="sw"><b>${x.name}<small>${SRC_SAY[id]}</small></b><input type="checkbox" role="switch" data-srcid="${id}"></label></li>`}).join('');
+$('#srcMore').textContent=`${SRC.length-1-SRC_TX.length} more sources add pictures, recordings, definitions and other cards.`;
 srcList();
+/* the menus under the search box open one at a time */
+const MENUS=[['#srcBtn','#srcBox'],['#langBtn','#langBox']],menuSet=(b,x,on)=>{$(x).hidden=!on;$(b).setAttribute('aria-expanded',String(on))};
+MENUS.forEach(([b,x])=>{$(b).addEventListener('click',()=>{const on=$(x).hidden;MENUS.forEach(([c,y])=>menuSet(c,y,on&&c===b))});$(x).addEventListener('keydown',e=>{if(e.key==='Escape'){menuSet(b,x,false);$(b).focus()}})});
+$('#scopeBtn').addEventListener('click',()=>MENUS.forEach(([b,x])=>menuSet(b,x,false)));
 document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();srcApply();track('source',{id:i.dataset.srcid,on:i.checked})});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){const d=$('#srcDlg');if(!d.open)d.showModal();d.scrollTop=0;if(b.dataset.src==='privacy'){const p=$('#srcPriv');p.open=true;p.scrollIntoView({block:'center'})}track('sources',{from:b.dataset.src})}
  if(e.target.closest('#srcScope')){$('#srcDlg').close();if($('#rg').hidden)$('#scopeBtn').click();$('#rg').scrollIntoView({block:'center'})}});
 $('#srcClose').addEventListener('click',()=>$('#srcDlg').close());
-$('#srcAll').addEventListener('click',()=>{const only=SRC.filter(x=>srcOn(x.id)).length===1;SRC.slice(1).forEach(x=>only?srcOff.delete(x.id):srcOff.add(x.id));srcSync();srcApply()});
-$('#optBtn').addEventListener('click',()=>{const o=$('#opts');o.hidden=!o.hidden;$('#optBtn').setAttribute('aria-expanded',String(!o.hidden))});
+['#srcAll','#srcAll2'].forEach(b=>$(b).addEventListener('click',()=>{const only=SRC.filter(x=>srcOn(x.id)).length===1;SRC.slice(1).forEach(x=>only?srcOff.delete(x.id):srcOff.add(x.id));srcSync();srcApply()}));
 $('#qform').addEventListener('submit',e=>{e.preventDefault();if(!$('#q').value.trim()){goHome();return}if(!S.q||S.cmp)[S.vis,S.wd]=store.get('tab',[false,false]);S.cmp=false;if(S.vis){S.tf='all';C.note=''}S.goRes=true;search(0,true)});
 document.addEventListener('submit',e=>{if(e.target.id!=='gemForm')return;e.preventDefault();GEM.typed=$('#gemIn').value.trim();drawGem()});
 $('#exs').addEventListener('click',e=>{const b=e.target.closest('[data-exq]');if(b)exGo(b.dataset.exq)});
@@ -6215,12 +6278,139 @@ $('#exs').addEventListener('focusin',e=>{const b=e.target.closest('[data-exq]');
 /* results open on the tab in view; for a first search, on the tab this visitor picked last, or Passages */
 document.querySelector('.rtabs').addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(()=>{if(S.q&&!S.cmp)store.set('tab',[!!S.vis,S.wd||false])})});
 /* what the header's box does: w a word or phrase, q trace a quotation, c check an AI answer */
-function sMode(m){document.querySelector('header').dataset.m=m;$('#qtBox').hidden=m!=='q';$('#ckBox').hidden=m!=='c';[['w','#wdBtn'],['q','#qtBtn'],['c','#ckBtn']].forEach(([k,b])=>$(b).setAttribute('aria-pressed',String(k===m)));if(m!=='w')rgClose()}
+/* ---------- source sheets ----------
+   Make a source sheet, on Passages: a draft sheet for a class, made from the search on the page.
+   Passages come from two places: the search itself (its passages with the most later works), and the Sefaria topics whose name matches the search or that the reader adds
+   (data/topics.json has the names; api/v2/topics lists their passages, some with a title and introduction that Sefaria drafted with AI and its staff reviewed: ai_title marks those, and the sheet says so).
+   ssPlan puts the likeliest first from what is known without asking; the first of those are then looked up one by one (links and text, ssRead), and scored among the others of their century:
+   links with other works, Sefaria's own picks for the topic, an English translation. A further passage of the same kind or book counts for less, and a new sheet takes at most two from a book. */
+const SS={on:false,run:0,busy:false,err:'',key:'',topic:'',words:true,W:null,tp:[],T:new Map(),C:new Map(),Q:[],per:'',reg:'',regU:false,yrs:false,len:8,lang:'both',en:false,ord:'old',L:[],out:new Set(),notes:{},full:new Set(),title:'',more:false,n:0,of:0,rest:0,next:[],miss:0};
+const SS_FIRST=24,SS_MORE=10,ssT=ms=>new Promise(ok=>setTimeout(ok,ms));
+/* topics a search means although no topic has that name */
+const SS_AL={niddah:['family purity','sexual purity','taharat hamishpacha','taharat hamishpachah','טהרת המשפחה'],mikveh:['family purity','sexual purity','taharat hamishpacha','taharat hamishpachah','טהרת המשפחה','mikvah'],'welcoming-guests':['hospitality'],'lashon-hara':['gossip','slander']};
+/* time period: '' any, 'e:3' an era of the site's ERAS, 'c:19' a century (the 1800s), 'y:1800:1850' years typed in */
+const ssIn=(y,p)=>{if(!p)return true;if(y==null)return false;const[k,a,b]=p.split(':');if(k==='e')return eraIdx(y)===+a;if(k==='c')return centKey(y)===a-1;return(a===''||y>=+a)&&(b===''||y<=+b)};
+const ssPN=p=>{if(!p)return'';const[k,a,b]=p.split(':');return k==='e'?`${ERAS[a].n} (${ERAS[a].r})`:k==='c'?`the ${a-1}00s`:a&&b?`${a} to ${b}`:a?`${a} on`:b?`up to ${b}`:''};
+const SS_NR=REG_N.length-1,ssReg=b=>regionOf((catInfo(b)||{}).p),ssFitP=b=>{if(SS.reg==='')return true;const r=ssReg(b);return r===+SS.reg||SS.regU&&r===SS_NR};
+const ssYr=(b,y)=>bookYear(b,validYear(y));
+/* a century chosen on Passages carries over */
+const ssCent=k=>{if(typeof k==='number')return k>=1&&k<=20?'c:'+(k+1):'';const m=/^(?:e(\d)|(-?\d*)~(-?\d*))$/.exec(k||'');return m?m[1]?'e:'+m[1]:`y:${m[2]}:${m[3]}`:''};
+function ssOff(){if(!SS.on)return;SS.on=false;SS.run++;SS.busy=false;document.body.classList.remove('tracing','sheeting');$('#ssOut').hidden=true}
+/* ---- topics ---- */
+const ssName=s=>String(s||'').toLowerCase().replace(/[\u0591-\u05c7]/g,'').replace(/[-–]/g,' ').replace(/\b(laws? of|the)\b/g,' ').replace(/[^a-z0-9\u05d0-\u05ea ]/g,'').replace(/\s+/g,' ').trim(),ssOne=s=>s.replace(/(\S{3,})s$/,'$1');
+const ssTopics=()=>RK.t?Promise.resolve(RK.t):fetch('data/topics.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>RK.t=j);
+const ssTN=t=>(RK.t&&RK.t.t[t]||[slugTitle(t)])[0];
+function ssMatch(q){const k=ssOne(ssName(q)),out=[];if(!k)return out;
+ for(const[t,v]of Object.entries(RK.t.t)){const n=[v[0],v[0].replace(/\(.*/,''),v[1],...[...v[0].matchAll(/\((.*?)\)/g)].map(m=>m[1])].map(x=>ssOne(ssName(x)));if(n.includes(k)||own(SS_AL,t)&&SS_AL[t].some(a=>ssOne(ssName(a))===k))out.push([t,v[2]+v[3]])}
+ return out.sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}
+/* the topic someone typed: its exact name first, then the same name written a little differently */
+const ssTyped=s=>{const E=Object.entries(RK.t.t),k=ssOne(ssName(s)),x=E.find(([,v])=>v[0].toLowerCase()===s.trim().toLowerCase())||k&&E.find(([,v])=>ssOne(ssName(v[0]))===k||ssName(v[1])===k);return x?x[0]:ssMatch(s)[0]};
+/* the book a reference is in: the longest title in the catalog that it starts with */
+function ssBook(r){while(r){if(CAT.b&&own(CAT.b,r))return r;const n=r.replace(/(, [^,]*| [^ ,]*)$/,'');if(n===r)return'';r=n}return''}
+async function ssTopic(t){if(SS.T.has(t))return SS.T.get(t);const d=await api('/api/v2/topics/'+encodeURIComponent(t)+'?with_refs=1'),R=((d.refs||{}).about||{}).refs||[],L=[];
+ R.forEach(x=>{const o=x.order||{};if(x.is_sheet||!x.ref)return;const b=ssBook(x.ref);if(!b)return;const D=x.descriptions&&x.descriptions.en;
+  L.push({r:x.ref,b,y:ssYr(b,o.comp_date),o:String(o.order_id||'').split('-')[0],c:o.curatedPrimacy&&o.curatedPrimacy.en?1:0,e:x.dataSources&&x.dataSources['learning-team']?1:0,tf:+o.tfidf||0,en:(o.availableLangs||[]).includes('en'),d:D&&D.title&&D.published!==false?[D.title,D.prompt||'',D.ai_title||D.ai_prompt?1:0]:null})});
+ SS.T.set(t,L);return L}
+/* ---- the search's own passages with the most later works, in the period and place chosen: 40, or, for any time, 8 from each era, since older texts have had longest to be quoted ---- */
+async function ssWords(){const k=JSON.stringify([cnState().k,SS.per,SS.reg,SS.regU]);if(SS.W&&SS.W.k===k)return SS.W.L;
+ const P=await cnParts(),okP=p=>{const b=p.split('/').pop();return ssIn(ssYr(b),SS.per)&&ssFitP(b)},B=S.hb.filter(b=>!b.key.startsWith('Reference/')&&okP(b.key)).sort((a,b)=>b.doc_count-a.doc_count).map(b=>b.key),era=p=>eraIdx(ssYr(p.split('/').pop())),L=[];
+ const get=async(F,fix,n)=>{const G=[];for(let i=0;i<F.length;i+=40)G.push(F.slice(i,i+40));const by=q=>G.map(f=>({...q,filters:f,filter_fields:f.map(()=>'path')})),p={...P,q:P.q.flatMap(by),neg:P.neg.flatMap(by),fix};if(!p.q.length&&!fix.size)return;
+  const[Y,N]=await Promise.all([Promise.all(p.q.map(q=>cnAsk(q))),Promise.all(p.neg.map(q=>cnAsk(q)))]),c=new Set([...Y.flatMap(x=>x.c),...fix.keys()]),num=x=>CN.m&&CN.m.get(x)||0;N.forEach(x=>x.c.forEach(y=>c.delete(y)));if(!c.size)return;
+  const out=[...c].sort((a,b)=>num(b)-num(a)||(a<b?-1:1)).slice(0,n),R=await cnGet(0,n,{k,P:p,out,done:true,R:new Map(),busy:null});R.forEach(r=>{const b=bookOf(r);L.push({r:r.ref,b,y:ssYr(b,r.date),o:r.ord||'',c:0,e:0,tf:0,en:r.fam==='english',d:null,w:Math.max(1,(String(r.frag).match(/<b>/g)||[]).length)})})};
+ /* forms of a word in Tanakh come from the site's own files, so their books are checked here */
+ const X=[...P.fix].filter(([,v])=>okP(fmPlace(v).b.path));
+ if(SS.per)await get(B.slice(0,120),new Map(X),40);
+ else{let i=0;const w=async()=>{while(i<ERAS.length){const e=i++;await get(B.filter(p=>era(p)===e).slice(0,40),new Map(X.filter(([,v])=>era(fmPlace(v).b.path)===e)),8)}};await Promise.all([w(),w(),w()])}
+ SS.W={k,L};return L}
+/* ---- one passage: how many other works it is linked with, and its text, in an edition that may be reused where there is a choice ---- */
+const ssClean=t=>{if(Array.isArray(t))return t.map(ssClean).filter(Boolean).join(' ');const d=new DOMParser().parseFromString(String(t||'').replace(/<br\s*\/?>/g,' '),'text/html');d.querySelectorAll('sup.footnote-marker,.footnote').forEach(x=>x.remove());return d.body.textContent.replace(/\s+/g,' ').trim()};
+const ssKind=c=>/^(Tanakh|Talmud|Mishnah|Tosefta)$/.test(c[0])&&/Rishonim|Acharonim|Commentary/.test(c[1]||'')?'Commentary':{Musar:'Ethics (Musar)',Halakhah:'Jewish law','Jewish Thought':'Jewish thought',Liturgy:'Prayer'}[c[0]]||c[0]||'Other';
+async function ssRead(r){if(SS.C.has(r))return SS.C.get(r);const u=encodeURIComponent(r.replace(/ /g,'_')),[K,D]=await Promise.all([Promise.race([api('/api/links/'+u+'?with_text=0').catch(()=>null),ssT(7000).then(()=>null)]),api('/api/v3/texts/'+u+'?version='+encodeURIComponent('source|all')+'&version='+encodeURIComponent('english|all'))]);
+ const V=(D.versions||[]).map(v=>({v,t:ssClean(v.text),en:(v.actualLanguage||v.language)==='en'})).filter(x=>x.t),one=L=>L.find(x=>!/copyright/i.test(x.v.license||''))||L[0],h=one(V.filter(x=>x.v.isSource&&!x.en)),e=one(V.filter(x=>x.en)),of=x=>x?[x.v.versionTitle||'',x.v.license||'']:null;
+ const o={h:D.heRef||'',k:ssKind(D.categories||[]),n:Array.isArray(K)?new Set(K.map(l=>l.index_title).filter(Boolean)).size:null,he:h?h.t:'',en:e?e.t:'',hv:of(h),ev:of(e)};
+ SS.C.set(r,o);return o}
+/* ---- choosing ---- */
+const ssCk=x=>x.y==null?'u':centKey(x.y);
+async function ssPlan(){const all=new Map(),miss=new Set();
+ const add=x=>{const a=all.get(x.r);if(!a){all.set(x.r,{...x,t:x.w?0:1});return}a.w=Math.max(a.w||0,x.w||0);a.t+=x.w?0:1;a.c=a.c||x.c;a.e=a.e||x.e;a.d=a.d||x.d;a.en=a.en||x.en;a.tf=Math.max(a.tf,x.tf);if(a.y==null)a.y=x.y};
+ const got=await Promise.allSettled([...SS.tp.filter(x=>x.on).map(x=>ssTopic(x.t)),...(SS.words?[ssWords()]:[])]),ok=got.filter(x=>x.status==='fulfilled');if(got.length&&!ok.length)throw got[0].reason;ok.forEach(x=>x.value.forEach(add));
+ const L=[...all.values()].filter(x=>{if(!ssIn(x.y,SS.per))return false;if(ssFitP(x.b))return true;if(ssReg(x.b)===SS_NR)miss.add(x.r);return false});SS.miss=miss.size;
+ L.forEach(x=>{x.p=.4*x.c+.2*x.en+.25*Math.min(1,Math.log2(1+(CN.m&&CN.m.get(x.o)||0))/6)+.1*Math.min(1,x.tf/40)+(x.w&&x.t?.2:0)+.0125*Math.min(x.w||0,4)+(x.t>1?.05:0)});L.sort((a,b)=>b.p-a.p);
+ /* every century gets its turn, and no book fills the list */
+ const cen=new Map(),bk=new Map(),A=[],B=[];L.forEach(x=>{const c=ssCk(x),i=cen.get(c)||0,j=bk.get(x.b)||0;if((SS.per[0]==='c'||i<4)&&j<3){cen.set(c,i+1);bk.set(x.b,j+1);A.push(x)}else B.push(x)});return[...A,...B]}
+/* read the next few candidates */
+async function ssFill(n,run){const Q=SS.Q.filter(x=>!x.x&&!x.bad).slice(0,n);SS.n=0;SS.of=Q.length;let i=0,fail=0,last;const w=async()=>{while(i<Q.length&&run===SS.run){const x=Q[i++];try{Object.assign(x,await ssRead(x.r));/* the links took too long: go by the count of later works the site has */if(x.n==null){x.n=CN.m&&CN.m.get(x.o)||0;x.nn=1}x.x=1;if(!x.he&&!x.en||x.k==='Reference'||(x.he||x.en).split(' ').length>4000)x.bad=1}catch(e){x.bad=1;fail++;last=e}SS.n++;if(run===SS.run)ssWait()}};
+ /* one slow answer doesn't hold up the sheet once most are in */
+ let over=false;const slow=(async()=>{const t=performance.now();while(!over){await ssT(250);if(performance.now()-t>9000&&SS.n>=Q.length*.7)return}})();await Promise.race([Promise.all([w(),w(),w(),w(),w(),w()]),slow]);over=true;if(run!==SS.run)return;if(Q.length&&fail===Q.length){Q.forEach(x=>{x.bad=0});throw last}SS.rest=SS.Q.filter(x=>!x.x&&!x.bad).length}
+/* what can go on the sheet, scored among the passages of the same century */
+function ssPool(){const L=SS.Q.filter(x=>x.x&&!x.bad),by=new Map();L.forEach(x=>{const c=ssCk(x);by.has(c)?by.get(c).push(x):by.set(c,[x])});
+ L.forEach(x=>{const G=by.get(ssCk(x));x.s=.45*(G.length>1?G.filter(y=>y.n<x.n).length/(G.length-1):.5)+(x.c?.4:0)+(x.en?.2:0)+(x.w&&x.t?.15:0)+.025*Math.min(x.w||0,4)-((x.he||x.en).split(' ').length<12?.3:0)});
+ return L.filter(x=>!SS.en||x.en)}
+function ssNext(have,cap){let b=null,bs=-9;for(const x of ssPool()){if(have.some(y=>y.r===x.r)||SS.out.has(x.r))continue;const c=f=>have.filter(f).length,nb=c(y=>y.b===x.b),s=x.s-.18*c(y=>y.k===x.k)-.35*nb-(SS.per[0]==='c'?0:.15*c(y=>ssCk(y)===ssCk(x)));if(!(cap&&nb>=cap)&&s>bs){bs=s;b=x}}return b}
+function ssSort(){const y=x=>x.y??1e9;SS.L.sort(SS.ord==='conn'?(a,b)=>b.n-a.n:(a,b)=>y(a)-y(b)||b.s-a.s)}
+function ssPick(){const L=[];while(L.length<SS.len){const x=ssNext(L,2);if(!x)break;L.push(x)}SS.L=L;SS.ord=SS.ord||'old';ssSort()}
+/* a new draft, after the search, the topics, the period or the place changed */
+async function ssMake(focus){const run=++SS.run,foc=f=>{const x=f&&$(f);if(x)x.focus({preventScroll:true})};SS.busy=true;SS.err='';SS.out.clear();SS.more=false;SS.n=SS.of=SS.miss=0;ssDraw();foc(focus);
+ try{await Promise.all([loadCat(),cnLoad().catch(()=>{}),ssTopics().catch(()=>{})]);if(run!==SS.run)return;
+  if(RK.t&&!SS.asked){SS.asked=true;SS.tp=ssMatch(S.q).map(t=>({t,on:true}))}
+  const Q=await ssPlan();if(run!==SS.run)return;SS.Q=Q;await ssFill(SS_FIRST,run);
+  /* too few so far, such as when only passages with English are wanted: read on */
+  for(let i=0;i<3&&run===SS.run&&SS.rest&&ssPool().length<SS.len+2;i++)await ssFill(SS_MORE,run);
+  if(run!==SS.run)return;ssPick()}catch(e){if(run!==SS.run)return;SS.err=netErr(e);SS.L=[]}
+ const at=$('#ssOut').contains(document.activeElement)&&document.activeElement.id;SS.busy=false;ssDraw();foc(at&&'#'+at)}
+/* more to choose from, for Swap and Add */
+async function ssMore(){const run=SS.run;try{await ssFill(SS_MORE,run)}catch(e){}return run===SS.run}
+function ssWait(){const w=$('#ssWait');if(!w)return;w.hidden=!SS.busy;w.firstElementChild.textContent=SS.of?`Reading passages… ${SS.n} of ${SS.of}`:'Finding passages…';w.querySelector('i').style.width=(SS.of?SS.n/SS.of*100:0).toFixed(0)+'%'}
+function ssOpen(){const key=JSON.stringify([useKey(),S.cent,S.reg,S.regU]);
+ if(SS.key===key&&SS.L.length&&!SS.err){SS.on=true;ssDraw()}
+ else{Object.assign(SS,{on:true,key,topic:S.q.replace(/["“”]/g,'').replace(/^[a-z]/,c=>c.toUpperCase()),words:true,tp:[],asked:false,W:null,per:ssCent(S.cent),reg:S.reg&&S.reg.length===1?String(S.reg[0]):'',regU:!!S.regU,yrs:/~/.test(S.cent),len:8,en:false,notes:{},full:new Set(),title:'',ord:'old',L:[],Q:[],rest:0});track('sheet',{open:1});ssMake()}
+ $('#ssOut').scrollIntoView({block:'start'});$('#ssH').focus({preventScroll:true})}
+/* a long passage is cut at the end of a sentence; the English is cut at about the same point */
+const ssCut=(t,n)=>{const w=t.split(/\s+/);if(w.length<=n*1.3)return t;const a=w.slice(0,n).join(' '),m=Math.max(a.lastIndexOf('. '),a.lastIndexOf(': '),a.lastIndexOf('? '));return(m>a.length*.5?a.slice(0,m+1):a)+' …'};
+const SS_HN=110,ssLong=x=>(x.he||x.en).split(/\s+/).length>SS_HN*1.3;
+const ssText=(x,l)=>{const t=x[l];if(!t||SS.full.has(x.r)||!ssLong(x))return t;const h=(x.he||x.en).split(/\s+/).length;return ssCut(t,Math.round(t.split(/\s+/).length*Math.min(1,SS_HN/h)))};
+const ssYear=x=>{const n=y=>y<0?`${-y} BCE`:String(y),d=(catInfo(x.b)||{d:[]}).d;return d.length>1&&d[0]!==d[1]?`${n(d[0])} to ${n(d[1])}`:d.length||x.y!=null?`about ${n(d.length?d[0]:x.y)}`:'date not recorded'};
+const ssWhy=x=>[x.nn?'':x.n?`linked with ${x.n.toLocaleString()} other work${x.n===1?'':'s'}`:'no linked works',x.e?x.d&&x.d[2]?'picked by Sefaria with AI help':'picked by Sefaria':''].filter(Boolean).join(', ');
+const ssTitle=()=>{if(SS.title)return SS.title;const p=ssPN(SS.per).replace(/ \(.*/,''),k=SS.per[0],g=SS.reg!==''&&!SS.regU?REG_N[SS.reg].replace(/^Land/,'the Land'):'';if(!p&&!g)return SS.topic;
+ if(!g)return`${SS.topic}: ${k==='e'&&!/^(Tan|Am|Ge|Ri|Ac)/.test(p)?p+' sources':'sources from '+(k==='e'?'the ':'')+p}`;
+ return`${SS.topic}: sources from ${g}${!p?'':k==='c'?' in '+p:', '+p}`};
+const SS_LIC={'CC-BY':1,'CC-BY-SA':1,'CC-BY-NC':1,CC0:1,'Public Domain':1};
+const ssCred=x=>[['he','hv','Original'],['en','ev','English']].filter(([l,v])=>x[l]&&x[v]&&(SS.lang==='both'||SS.lang===l)).map(([,v,n])=>`${n}: ${x[v][0]}${SS_LIC[x[v][1]]?` (${x[v][1].replace(/^CC-BY/,'CC BY')})`:''}`).join('. ');
+const ssBy=x=>` <small>(${x.d[2]?'Introduction drafted by AI, reviewed by Sefaria':'Introduction by Sefaria'})</small>`;
+function ssItem(x,i){const two=SS.lang==='both'&&x.en&&x.he,A=(l)=>{const t=ssText(x,l);return t?`<p dir="${l==='he'?'rtl':'ltr'}" lang="${l}">${esc(t)}</p>`:`<p class="no">${l==='en'?'No English translation on Sefaria yet.':'No Hebrew text on Sefaria.'}</p>`};
+ return `<li data-i="${i}"><div class="ssh"><h3>${i+1}. <a href="${sUrl(x.r)}" target="_blank" rel="noopener">${esc(x.r)}</a></h3><span dir="rtl" lang="he">${esc(x.h)}</span></div>
+<p class="ssm">${esc(x.k)}, ${ssYear(x)}<span class="ssy"> · ${ssWhy(x)}</span></p>${x.d&&x.d[1]?`<p class="ssi"><b>${esc(x.d[0].replace(/[\s.]+$/,''))}${/[?!]\s*$/.test(x.d[0])?'':'.'}</b> ${esc(x.d[1])}${ssBy(x)}</p>`:''}
+<div class="sst${two?'':' one'}">${SS.lang==='both'?A('en')+A('he'):A(SS.lang)}</div>
+<p class="ssc">${esc(ssCred(x))}${ssLong(x)&&!SS.full.has(x.r)?'. Excerpt.':''}</p>
+${x.r in SS.notes?`<textarea class="ssn" data-note="${i}" aria-label="Your note or question for ${esc(x.r)}" placeholder="Your note or a question to discuss">${esc(SS.notes[x.r])}</textarea>`:''}
+<div class="ssb"><button type="button" data-ss="up" ${i?'':'disabled'}>Move up</button><button type="button" data-ss="down" ${i<SS.L.length-1?'':'disabled'}>Move down</button><button type="button" data-ss="swap" title="Take this passage out and put in the next best one">Swap for another</button>${ssLong(x)?`<button type="button" data-ss="full">${SS.full.has(x.r)?'Shorten':'Use the whole passage'}</button>`:''}${x.r in SS.notes?'':'<button type="button" data-ss="note">Add a note</button>'}<button type="button" data-ss="del">Remove</button></div></li>`}
+function ssDraw(){
+ const o=$('#ssOut');document.body.classList.toggle('tracing',SS.on||QT.on||CK.on);document.body.classList.toggle('sheeting',SS.on);o.hidden=!SS.on;if(!SS.on)return;
+ const noEn=SS.L.filter(x=>!x.en).length,left=SS.busy?0:ssPool().filter(x=>!SS.L.includes(x)&&!SS.out.has(x.r)).length+SS.rest,opt=(v,l)=>`<option value="${v}"${v===(SS.yrs?'y':SS.per)?' selected':''}>${esc(l)}</option>`,yb=SS.per[0]==='y'?SS.per.split(':'):[];
+ const seg=(k,v,L)=>`<span class="seg2" role="group">${L.map(([a,b])=>`<button type="button" data-set="${k}:${a}" aria-pressed="${String(v)===String(a)}">${b}</button>`).join('')}</span>`;
+ const next=[];if(SS.more&&!SS.busy)while(next.length<7){const x=ssNext([...SS.L,...next]);if(!x)break;next.push(x)}SS.next=next;
+ const bar=`<div class="sech"><h2 id="ssH" tabindex="-1">Your source sheet</h2><button type="button" class="btn" data-ss="back">Back to passages</button></div>
+<div class="ssbar"><span class="two"><label class="fld">Time period <select id="ssPer">${opt('','Any time')}<optgroup label="Eras">${ERAS.map((e,i)=>opt('e:'+i,`${e.n} (${e.r})`)).join('')}</optgroup><optgroup label="Centuries">${Array.from({length:20},(x,i)=>i+2).map(n=>opt('c:'+n,`${ord(n)} century (${n-1}00s)`)).join('')}</optgroup><optgroup label="Other">${opt('y','Choose years…')}</optgroup></select></label><label class="fld">Place <select id="ssReg"><option value="">Any place</option>${REG_N.slice(0,-1).map((n,i)=>`<option value="${i}"${String(i)===SS.reg?' selected':''}>${n}</option>`).join('')}</select></label><label class="fld">Length <select id="ssLen">${[[5,'Short (5)'],[8,'Medium (8)'],[12,'Long (12)']].map(([n,l])=>`<option value="${n}"${n===SS.len?' selected':''}>${l}</option>`).join('')}</select></label></span>${SS.yrs?`<span class="fld ssyr"><label for="ssY1">From</label><input id="ssY1" type="number" inputmode="numeric" placeholder="1800" value="${esc(yb[1]||'')}"><label for="ssY2">to</label><input id="ssY2" type="number" inputmode="numeric" placeholder="1850" value="${esc(yb[2]||'')}"><span class="muted small">Put a minus for BCE</span></span>`:''}
+${seg('lang',SS.lang,[['both','Both'],['en','English'],['he','Original']])}${seg('ord',SS.ord,[['old','Oldest first'],['conn','Most connected']])}
+<label class="chk"><input type="checkbox" id="ssEn"${SS.en?' checked':''}>Only passages with English</label>
+<span class="fld" role="group" aria-label="Where the passages come from">Passages from: <label class="chk"><input type="checkbox" id="ssW"${SS.words?' checked':''}>Your search</label>${SS.tp.map((x,i)=>`<label class="chk"><input type="checkbox" id="ssT${i}" data-top="${i}"${x.on?' checked':''}>Topic: ${esc(ssTN(x.t))}</label>`).join('')}<input id="ssAddT" list="ssTL" type="text" dir="auto" placeholder="Add a topic" aria-label="Add a Sefaria topic" autocomplete="off"><datalist id="ssTL"></datalist></span>
+${SS.L.length&&!SS.busy?`<span class="ssx"><button type="button" class="btn pri" data-ss="print">Print or PDF</button><details class="exp"><summary class="btn">Export ▾</summary><div class="menu" style="left:auto;right:0"><button type="button" data-ss="word">Word file</button><button type="button" data-ss="copy">Copy for Google Docs or email</button></div></details></span>`:''}</div>
+<div id="ssWait" role="status"${SS.busy?'':' hidden'}><p>Finding passages…</p><div class="qtbar"><i></i></div></div>`;
+ const it=n=>n===1?'it':'them',say=SS.L.length?`<b>${SS.L.length} passage${SS.L.length===1?'':'s'}</b>${SS.L.length<SS.len?left?', with no more than two from one book':', all that fit these choices':''}. ${noEn?`${noEn} ${noEn===1?'has':'have'} no English translation on Sefaria. `:''}A draft to edit: read each one before you teach it.`:'No passages fit these choices. Try another time period or place, add a topic, or allow passages without English.';
+ o.innerHTML=bar+(SS.busy?'':SS.err?`<p class="empty err">${esc(SS.err)}<button type="button" class="btn" data-ss="again">Try again</button></p>`:`<div id="ssSheet">${SS.L.length?`<textarea id="ssTitle" rows="1" aria-label="Title of the sheet">${esc(ssTitle())}</textarea>`:''}
+<p class="sssub ssd" role="status" id="ssSay">${say}</p>
+${SS.miss?`<p class="sssub ssd">${SS.miss.toLocaleString()} more passage${SS.miss===1?' fits':'s fit'} the topic and time, but Sefaria doesn’t record where ${SS.miss===1?'its book was':'their books were'} written, so ${SS.miss===1?'it’s':'they’re'} left out. <button type="button" class="linkbtn" data-ss="nr">Include ${it(SS.miss)}</button></p>`:SS.regU&&SS.reg!==''?`<p class="sssub ssd">Passages whose place isn’t recorded are being included. <button type="button" class="linkbtn" data-ss="nr">Leave them out</button></p>`:''}
+<ol id="ssList">${SS.L.map(ssItem).join('')}</ol><p class="sspr">Made with Mareh Makom, marehmakom.org. Texts from Sefaria.</p></div>
+<div id="ssAdd">${SS.more?`<h3>More passages that fit</h3>${next.map((x,i)=>`<div class="ssa"><span><b>${esc(x.r)}</b><small>${esc(x.k)}, ${ssYear(x)}, ${ssWhy(x)}${x.en?'':', no English'}</small></span><button type="button" class="btn" data-add="${i}">Add</button></div>`).join('')||'<p class="muted">Nothing else fits.</p>'}`:left?`<button type="button" class="btn" data-ss="more">Add another passage</button>`:''}</div>
+<details class="cmore" id="ssHow"><summary>How the passages are chosen</summary><p>They come from two places: your search, and the Sefaria topics ticked above, which find texts that never use your exact words. Untick any of them, or add a topic. The Dead Sea Scrolls, the Geniza and the other sources beside Sefaria aren’t included. Passages linked with more other works come first, but each is compared only with others from its own century, because newer texts have had less time to be quoted. Ones Sefaria picked for the topic, and ones with an English translation, move up. A second passage from the same book or of the same kind moves down, so the sheet has some variety. The date and place are those of the book, and the place is grouped into regions by today’s map. Some early places are uncertain. <b>Where AI comes in:</b> on many of its topic pages, Sefaria used AI to help pick passages and draft the titles and introductions, and its staff <a href="https://www.sefaria.org/ai" target="_blank" rel="noopener">reviewed them</a>. Those are marked on the sheet. Mareh Makom’s own choosing and ordering follow the fixed rules above, with no AI.</p></details>`);
+ ssWait();if(RK.t&&!SS.busy)$('#ssTL').innerHTML=Object.values(RK.t.t).map(v=>`<option value="${esc(v[0])}">`).join('')}
+function ssHtml(){return `<h1>${esc(ssTitle())}</h1>`+SS.L.map((x,i)=>`<h2>${i+1}. <a href="${sUrl(x.r)}">${esc(x.r)}</a></h2><p><i>${esc(x.k)}, ${ssYear(x)}</i></p>${x.d&&x.d[1]?`<p><b>${esc(x.d[0].replace(/[\s.]+$/,''))}${/[?!]\s*$/.test(x.d[0])?'':'.'}</b> ${esc(x.d[1])}${ssBy(x)}</p>`:''}${SS.lang!=='en'&&x.he?`<p dir="rtl" style="text-align:right;font-size:14pt">${esc(ssText(x,'he'))}</p>`:''}${SS.lang!=='he'&&x.en?`<p>${esc(ssText(x,'en'))}</p>`:''}<p style="font-size:8pt;color:#666">${esc(ssCred(x))}</p>${SS.notes[x.r]?`<p><b>${esc(SS.notes[x.r])}</b></p>`:''}`).join('')+'<p style="font-size:8pt">Made with Mareh Makom, marehmakom.org. Texts from Sefaria.</p>'}
+function sMode(m){ssOff();document.querySelector('header').dataset.m=m;$('#qtBox').hidden=m!=='q';$('#ckBox').hidden=m!=='c';[['w','#wdBtn'],['q','#qtBtn'],['c','#ckBtn']].forEach(([k,b])=>$(b).setAttribute('aria-pressed',String(k===m)));if(m!=='w')rgClose()}
 $('#wdBtn').addEventListener('click',()=>{sMode('w');$('#q').focus()});
 $('#q').addEventListener('input',e=>{e.target.dir=HEB.test(e.target.value)?'rtl':'ltr';if(!e.target.value&&!e.inputType)goHome()});
 /* the X in the search box (or Escape, or Enter on an empty box) clears that search: its results go and the home page is back. Backspacing to type another word doesn't, so the results stay until the next search. Browsers differ: Safari's X sends an input event with no inputType, Chrome's also a search event */
 $('#q').addEventListener('search',()=>{if(!$('#q').value.trim())goHome()});
-function goHome(){if(!S.q&&!QT.on&&!CK.on)return;qtOff();
+function goHome(){ssOff();if(!S.q&&!QT.on&&!CK.on)return;qtOff();
  S.req++;S.q='';S.err=null;S.stop=true;if(C.pipe)C.stop=true;S.vis=false;S.cmp=false;S.goRes=false;EX.want='';
  S.total=S.hits=0;S.once=null;S.est=false;S.hb=[];S.hy=[];S.rows=[];S.buckets=[];S.years=[];S.combo=null;S.collected=null;S.cinfo=null;C.sample=null;S.tf='all';setNar({cent:null,reg:[]},false);
  try{history.replaceState(null,'',location.pathname)}catch(e){}
@@ -6337,7 +6527,8 @@ $('#shareRow').addEventListener('click',async e=>{const b=e.target.closest('[dat
  if(via==='native'){e.preventDefault();try{await navigator.share({title:'Mareh Makom',text:SHARE_TXT,url:SHARE_URL})}catch(x){}}
  else if(via==='copy'){e.preventDefault();try{await navigator.clipboard.writeText(SHARE_URL);b.textContent='Link copied'}catch(x){b.textContent=SHARE_URL}setTimeout(()=>{b.textContent='Copy link'},2500)}});
 $('#supGo').addEventListener('click',()=>{track('support-go',{from:'about'})});
-$('#aboutDlg').addEventListener('close',()=>{if(/^#(about|numbers|support|feedback)$/.test(location.hash))try{history.replaceState(null,'',location.pathname)}catch(e){}});
+document.addEventListener('click',e=>{if(e.target.closest('[data-ai]')){e.preventDefault();$('#srcDlg').close();openAbout('ai')}});
+$('#aboutDlg').addEventListener('close',()=>{if(/^#(about|numbers|ai|support|feedback)$/.test(location.hash))try{history.replaceState(null,'',location.pathname)}catch(e){}});
 $('#methodBtn').addEventListener('click',()=>{$('#methodText').value=methodNote();$('#methodDlg').showModal()});
 $('#methodCopy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('#methodText').value);e.target.textContent='Copied'}catch(x){$('#methodText').select();e.target.textContent='Press Cmd+C'}setTimeout(()=>e.target.textContent='Copy note',1800)});
 $('#taggedCsv').addEventListener('click',()=>{closeExp();const p=curProj();if(p)download('mareh-makom-tagged-'+slug()+'.csv',projCsv(p),'text/csv;charset=utf-8')});
@@ -6538,28 +6729,20 @@ async function worksFor(code){
  walk(j,null);
  return wcache[code]={n:seen.size,groups:[...groups].sort((a,b)=>b[1].length-a[1].length)};
 }
-$('#langList').addEventListener('click',async e=>{
- const b=e.target.closest('.wbtn');if(!b)return;
- const li=b.closest('li'),open=b.getAttribute('aria-expanded')==='true';
- document.querySelectorAll('#langList .wl').forEach(x=>x.remove());
- document.querySelectorAll('#langList .wbtn').forEach(x=>x.setAttribute('aria-expanded','false'));
- if(open)return;
- b.setAttribute('aria-expanded','true');
- const box=document.createElement('li');box.className='wl';box.setAttribute('aria-live','polite');
- let last=li;for(const x of li.parentElement.children){if(!x.classList.contains('wl')&&x.offsetTop===li.offsetTop)last=x}last.after(box);
- const code=b.dataset.lc,name=b.dataset.ln;
+$('#langSel').addEventListener('change',async()=>{
+ const e=$('#langSel'),box=$('#langWks'),code=e.value,name=code?e.selectedOptions[0].textContent.replace(/ \(.*/,''):'';
+ if(!code){box.textContent='';return}
  if(code==='he'){box.innerHTML='<h4>Hebrew &amp; Aramaic: the full library</h4><p>Every work in Sefaria’s catalog is searchable in its original language. <a href="https://www.sefaria.org/texts" target="_blank" rel="noopener">Browse the full library on Sefaria ↗</a></p>';return}
  box.textContent='Loading the list of works…';
  try{
-  const w=await worksFor(code);
-  if(b.getAttribute('aria-expanded')!=='true')return;
+  const w=await worksFor(code);if(e.value!==code)return;
   box.innerHTML=`<h4>${esc(name)}: ${w.n.toLocaleString()} work${w.n===1?'':'s'} with a translation</h4>`+w.groups.map(([g,ts])=>`<p><b>${esc(g||'Other')}:</b> ${ts.sort((a,c)=>a.t.localeCompare(c.t)).map(t=>`<a href="https://www.sefaria.org${esc(t.u)}" target="_blank" rel="noopener">${esc(t.t)}</a>`).join(', ')}</p>`).join('');
- }catch(err){box.textContent='Could not load the list from Sefaria right now. '+(err instanceof TypeError?'Check your connection and try again.':err.message)}
+ }catch(err){if(e.value===code)box.textContent='Could not load the list from Sefaria right now. '+(err instanceof TypeError?'Check your connection and try again.':err.message)}
 });
 setMode(S.mode);chips();
 const phMQ=window.matchMedia?window.matchMedia('(max-width:480px)'):null;const setPh=()=>{$('#q').placeholder=phMQ&&phMQ.matches?'Search in 22 languages':'Search any word or phrase in 22 languages'};setPh();if(phMQ&&phMQ.addEventListener)phMQ.addEventListener('change',setPh);
 let start='';try{start=applyHash(location.hash.slice(1))}catch(e){}
-if(/^#(about|numbers|support|feedback)$/.test(location.hash))openAbout(location.hash==='#about'?'':location.hash.slice(1));
+if(/^#(about|numbers|ai|support|feedback)$/.test(location.hash))openAbout(location.hash==='#about'?'':location.hash.slice(1));
 setMode(S.mode);syncOpts();chips();
 $('#q').value=start;$('#q').dir=HEB.test(start)?'rtl':'ltr';
 /* ---------- trace a passage ----------
@@ -7141,6 +7324,36 @@ function hmDraw(){const d=HM.d,box=$('#hmBox');if(!d||!box.clientWidth)return;co
  /* the same as tapping an example: its saved copy loads as the pointer comes near, and it opens on Patterns */
  const get=()=>exPack(HMQ);box.addEventListener('pointerover',get,{once:true});box.addEventListener('focusin',get,{once:true});
  $('#hmGo').addEventListener('click',()=>{track('home-map',{go:1});exGo(HMQ)})}
+$('#ssFrom').addEventListener('click',ssOpen);
+$('#ssOut').addEventListener('input',e=>{const t=e.target;if(t.id==='ssTitle')SS.title=t.value;else if(t.dataset.note)SS.notes[SS.L[+t.dataset.note].r]=t.value});
+$('#ssOut').addEventListener('change',e=>{const t=e.target;let f='#'+t.id,again=true;
+ if(t.id==='ssPer'){SS.yrs=t.value==='y';const p=SS.yrs?'':t.value;again=p!==SS.per;SS.per=p;if(SS.yrs)f='#ssY1'}
+ else if(t.id==='ssY1'||t.id==='ssY2'){const n=x=>x.value.trim()===''?'':String(Math.trunc(+x.value)||''),a=n($('#ssY1')),b=n($('#ssY2'));SS.per=a||b?`y:${a}:${b}`:'';f='#ssY2'}
+ else if(t.id==='ssReg'){SS.reg=t.value;SS.regU=false}
+ else if(t.id==='ssLen'){SS.len=+t.value;again=false;if(!SS.busy&&!SS.err){if(ssPool().length<SS.len&&SS.rest)again=true;else ssPick()}}
+ else if(t.id==='ssEn')SS.en=t.checked;
+ else if(t.id==='ssW')SS.words=t.checked;
+ else if(t.dataset.top)SS.tp[+t.dataset.top].on=t.checked;
+ else if(t.id==='ssAddT'){if(!t.value.trim()||!RK.t)return;const x=ssTyped(t.value);if(!x){t.value='';t.placeholder='No such topic';return}const h=SS.tp.find(y=>y.t===x);if(h)h.on=true;else SS.tp.push({t:x,on:true})}
+ else return;
+ if(again)ssMake(f);else{ssDraw();if($(f))$(f).focus()}});
+$('#ssOut').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.set){const[k,v]=b.dataset.set.split(':');SS[k]=v;if(k==='ord'&&!SS.busy)ssSort();ssDraw();$(`[data-set="${b.dataset.set}"]`).focus();return}
+ if(b.dataset.add){SS.ord='';SS.L.push(SS.next[+b.dataset.add]);ssDraw();return}
+ const a=b.dataset.ss,li=b.closest('li'),i=li?+li.dataset.i:-1,x=SS.L[i];if(!a)return;let at=i;
+ if(a==='up'||a==='down'){at=i+(a==='up'?-1:1);SS.L.splice(i,1);SS.L.splice(at,0,x);SS.ord=''}
+ else if(a==='del'){SS.out.add(x.r);SS.L.splice(i,1)}
+ else if(a==='swap'){SS.out.add(x.r);const h=SS.L.filter(y=>y!==x);let n=ssNext(h);if(!n&&SS.rest){b.textContent='Finding another…';b.disabled=true;if(!await ssMore()||SS.L[i]!==x)return;n=ssNext(h)}if(!n){SS.out.delete(x.r);$('#ssSay').textContent='There’s nothing else that fits to swap in.';$('#ssSay').scrollIntoView({block:'center'});return}SS.L[i]=n;SS.ord=''}
+ else if(a==='full')SS.full.has(x.r)?SS.full.delete(x.r):SS.full.add(x.r);
+ else if(a==='note')SS.notes[x.r]='';
+ else if(a==='back'){ssOff();render();$('#vbar2').scrollIntoView({block:'center'});$('#ssFrom').focus({preventScroll:true});return}
+ else if(a==='nr'){SS.regU=!SS.regU;ssMake('#ssReg');return}
+ else if(a==='again'){ssMake();return}
+ else if(a==='more'){if(SS.rest){b.textContent='Finding more…';b.disabled=true;if(!await ssMore())return}SS.more=true}
+ else if(a==='print'){track('sheet',{print:1});window.print();return}
+ else if(a==='word'){download('source-sheet.doc','\ufeff<html><head><meta charset="utf-8"></head><body>'+ssHtml()+'</body></html>','application/msword');return}
+ else if(a==='copy'){const t=ssHtml();try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([t],{type:'text/html'}),'text/plain':new Blob([SS.L.map(x=>[x.r,ssText(x,'he'),ssText(x,'en')].filter(Boolean).join('\n')).join('\n\n')],{type:'text/plain'})})]);b.textContent='Copied'}catch(e){b.textContent='Copying isn’t allowed here'}return}
+ ssDraw();const f=a==='note'?$(`[data-note="${i}"]`):$(`#ssList>li[data-i="${Math.min(at,SS.L.length-1)}"] [data-ss="${a}"]:not(:disabled)`)||$('#ssH');if(f)f.focus()});
 render();if(start)search(0,true);else if(location.hash.startsWith('#trace=')){let t='';try{t=decodeURIComponent(location.hash.slice(7))}catch(e){}if(t.trim())qtFrom(t)}else if(location.hash==='#check')ckOpen(true,true);else if(location.hash==='#ai-tools')ckOpen(true);else if(location.hash==='#trace')qtOpen(true,true)
 }
 </script>

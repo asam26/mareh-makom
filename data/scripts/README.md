@@ -9,7 +9,9 @@ Source files: https://github.com/aharonium/fonts (each font's own license file a
 
 Left out: Haifa University's scroll fonts (Cryptic A, 4Q416 and others). Folder says OFL, files ask for a credit line or carry no license.
 
-Dates changed from the font author's notes:
+The letter shapes are the work of the type designers above. The captions and dates on the card (`SC_L` in `index.html`) were written by Claude, an AI model, from the designers' notes and published catalogs. No scholar has checked them.
+
+Dates Claude changed from the font author's notes:
 - Gözne: notes say 7th century BCE; Ohio State's DEAPS catalog says 550 to 332 BCE (https://deaps.osu.edu/text_objects/11699).
 - Ahiram: notes say 1300 to 1000 BCE; about 1000 BCE is the usual date, still debated.
 - Lachish: package README says about 500 BCE; the letters are from about 588 BCE.

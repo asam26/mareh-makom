@@ -4,7 +4,7 @@ Pages shown under "This work in manuscript" when a passage is opened from a book
 
 `list.json` holds `manuscripts` (shelf mark, date, credit, license label, link to the full scan), `pages` (folio `f` and caption), `books` (Sefaria title to page ids) and `like` (titles that show a page from another part of the same work, which the site says).
 
-Every picture is the library's own scan, taken from OPenn (openn.library.upenn.edu), saved smaller. These pictures are not covered by this repository's license: every one is marked public domain by its library, as read from its record on December 30, 2026. Dates, places and scribes are from the same records. The opening of each book was checked by eye against the page; no scholar has checked the captions.
+Every picture is the library's own scan, taken from OPenn (openn.library.upenn.edu), saved smaller. These pictures are not covered by this repository's license: every one is marked public domain by its library, as read from its record on December 30, 2026. Dates, places and scribes are from the same records. Claude, an AI model, chose the pages, checked by eye that each shows what its caption says, and wrote the captions. No scholar has checked them.
 
 | Pages | Manuscript |
 |---|---|

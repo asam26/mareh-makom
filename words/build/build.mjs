@@ -59,6 +59,7 @@ function word(w){
 <h1><bdi lang="he" dir="rtl">${w.he}</bdi> <span>${esc(w.en)}</span></h1>
 <p class="gloss">${esc(w.gloss)}</p>
 <p class="also">${esc(w.also)}</p>
+<p class="ai"><a href="../../#ai">Written by AI</a> Claude, an AI model, wrote the explanations on this page. No scholar has checked them. The passages and counts come from Sefaria.</p>
 <div class="intro">${w.intro.map(p=>`<p>${link(p)}</p>`).join('')}</div>
 <div class="go"><p>${tot(w,1)} passages in Sefaria’s library match this word</p><div><a class="btn pri" href="${find(w.q,x)}">Read the passages</a><a class="btn" href="${find(w.q,x+'&view=visual')}">See all the charts</a></div></div>
 <section><h2>What stands out</h2><div class="found">${w.found.map(([t,p])=>`<div><h3>${esc(t)}</h3><p>${link(p)}</p></div>`).join('')}</div></section>
@@ -77,7 +78,7 @@ ${others.length?`<section><h2>More words</h2><p class="more">${others.map(x=>`<a
 <div class="go end"><p>Trace any word or phrase the same way</p><div><a class="btn pri" href="../../">Search Mareh Makom</a></div></div>`,`words/${w.slug}/preview.jpg`,`${w.he}, ${w.en}: ${w.gloss}. Passages by century, ${tot(w).toLowerCase()} in all`)}
 for(const w of W){fs.mkdirSync(new URL(`words/${w.slug}/`,root),{recursive:true});fs.writeFileSync(new URL(`words/${w.slug}/index.html`,root),word(w))}
 fs.writeFileSync(new URL('words/index.html',root),page('../','words/','Hebrew words through Jewish history · Mareh Makom','Short guides to Hebrew words: what each one means, when it appears across Jewish texts, and which books use it most.',{'@context':'https://schema.org','@type':'CollectionPage',name:'Hebrew words through Jewish history',url:site+'words/'},
-`<nav aria-label="Breadcrumb" class="crumb"><a href="../">Mareh Makom</a> › Words</nav><h1><span>Hebrew words through Jewish history</span></h1><ul class="phr">${W.map(w=>`<li><a href="${w.slug}/" lang="he" dir="rtl">${w.he}</a><p><a class="en" href="${w.slug}/">${esc(w.en)}</a> ${esc(w.gloss)}</p><small>${tot(w)} passages</small></li>`).join('')}</ul>`));
+`<nav aria-label="Breadcrumb" class="crumb"><a href="../">Mareh Makom</a> › Words</nav><h1><span>Hebrew words through Jewish history</span></h1><p class="ai"><a href="../#ai">Written by AI</a> Claude, an AI model, wrote the explanations on these pages. No scholar has checked them. The passages and counts come from Sefaria.</p><ul class="phr">${W.map(w=>`<li><a href="${w.slug}/" lang="he" dir="rtl">${w.he}</a><p><a class="en" href="${w.slug}/">${esc(w.en)}</a> ${esc(w.gloss)}</p><small>${tot(w)} passages</small></li>`).join('')}</ul>`));
 /* the sitemap's other pages are kept as they are */
 const day=W.map(w=>w.iso).sort().pop(),sm=new URL('sitemap.xml',root),old=fs.readFileSync(sm,'utf8').split('\n').filter(l=>!l.includes(site+'words/'));
 old.splice(old.indexOf('</urlset>'),0,...[['words/',day],...W.map(w=>[`words/${w.slug}/`,w.iso])].map(([p,d])=>`  <url><loc>${site}${p}</loc><lastmod>${d}</lastmod></url>`));

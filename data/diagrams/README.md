@@ -40,6 +40,6 @@ All through OPenn, read on December 30, 2026. In `list.json` these have `"s": 1`
 | Esther scroll, British Library, Or 1047 | Public domain |
 | `messiah`: the Rylands Ashkenazi Haggadah, The University of Manchester Library, Hebrew MS 7, folio 33a | CC BY 4.0 |
 
-The captions describe what can be read on the pictures or in the libraries' records. No scholar has checked them.
+Claude, an AI model, wrote the captions, from what can be read on the pictures or in the libraries' records, and chose which words each picture goes with. No scholar has checked them.
 
 To add a picture: put `id.jpg` (large) and `id-s.jpg` (small) here, add it to `list.json`, and list its words under `DG_W` in `index.html`.
