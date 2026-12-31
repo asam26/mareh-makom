@@ -357,9 +357,9 @@ body.tracing main>.results{display:none}
 .cexp+.cfold,.cexp~.cfold{margin-inline-start:0}
 .cfold:hover{background:var(--soft)}
 .chart.folded,.chart.few,.psec.none{display:none!important}
-#fewBar{font-size:13px;color:var(--mute);margin:0 0 12px;line-height:1.6}#fewBar[hidden]{display:none}#fewBar button{border:0;background:none;padding:4px 0;font:inherit;color:var(--ui);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:start}
-#hidBar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 12px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px;font-size:14px}
+#hidBar{margin:0 0 12px;padding:8px 12px;border:1px dashed var(--line);border-radius:12px;font-size:14px}
 #hidBar[hidden]{display:none}
+#hidBar .hrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}#hidBar .hrow+.hrow{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 /* one size for every button in a chart's heading */
 .btn.edb,.tlhead .btn.edb,.tlhead .cexp summary.btn{min-height:32px;padding:3px 10px;font-size:13px}
 #edDlg{max-width:min(1120px,96vw);width:100%;max-height:94vh;padding:16px 18px;overflow:auto}
@@ -378,10 +378,12 @@ body.tracing main>.results{display:none}
 #cset .csa{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;align-items:center;font-size:14px}#cset .csa button{min-height:36px}
 .usvg.books .used{stroke:var(--ink);stroke-width:2.5}
 @media(max-width:560px){#cset .seg2{display:flex;flex:1 1 100%}#cset .seg2 button{flex:1 1 auto;padding:6px 8px}}
-#hidBar>b{font-size:13px;font-weight:600;color:var(--mute);margin-inline-end:2px}
+#hidBar b{font-size:13px;font-weight:600;color:var(--mute);margin-inline-end:2px}
 #hidBar .hchip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;min-height:32px;padding:3px 12px 3px 9px;font:inherit;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
 #hidBar .hchip::before{content:"+";font-weight:700;color:var(--ui)}
 #hidBar .hchip:hover{background:var(--soft)}
+#hidBar .hfew .hchip{background:none;border-style:dashed;color:var(--mute)}#hidBar .hfew .hchip:hover{background:var(--soft);color:var(--ink)}#hidBar .hmore{display:none}
+@media(max-width:640px){#hidBar .hmore{display:inline-block}#hidBar .hcap .hchip:nth-of-type(n+4){display:none}}
 #hidBar .hall{border:0;background:none;color:var(--ui);font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:32px;padding:3px 6px;text-decoration:underline;text-underline-offset:3px;margin-inline-start:auto}
 .chart.hflash{animation:hflash 1.6s ease-out}
 @keyframes hflash{0%,30%{box-shadow:0 0 0 3px var(--ui)}100%{box-shadow:0 0 0 3px transparent}}
@@ -1108,7 +1110,6 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
   <nav id="jump" aria-label="Chart sections" hidden><span>Jump to</span><button type="button" data-jump="secWhen">When</button><button type="button" data-jump="secWhere">Where</button><button type="button" data-jump="secWords">Words</button><button type="button" data-jump="secToday">Today</button><button type="button" data-jump="lkBox">Citations</button><button type="button" data-wj data-jump="twCard" hidden>Definitions</button><button type="button" data-wj data-jump="jelCard" hidden>Jewish English</button><button type="button" data-wj data-jump="hrCard" hidden>Hear it</button><button type="button" data-wj data-jump="psCard" hidden>Pronunciation</button><button type="button" data-wj data-jump="twfCard" hidden>Forms</button><button type="button" data-wj data-jump="trCard" hidden>Translations</button><button type="button" data-wj data-jump="gemCard" hidden>Gematria</button><button type="button" data-wj data-jump="jeCard" hidden>Background</button><button type="button" data-wj data-jump="ilCard" hidden>Pictures</button><button type="button" data-wj data-jump="hwCard" hidden>Handwriting</button><button type="button" data-wj data-jump="lsCard" hidden>Letter stories</button><button type="button" data-wj data-jump="scCard" hidden>Old scripts</button></nav>
   <div id="cset" role="group" aria-label="Settings for every chart" hidden><div id="xsBox"><div class="csr"><b id="xsL">Count results from</b><span class="seg2 sm" role="group" aria-labelledby="xsL"><button type="button" data-xs="all">All sources</button><button type="button" data-xs="sef">Sefaria only</button></span></div><p id="xsNote" aria-live="polite"></p><details class="cmore" id="xsMore"><summary>How the other sources are dated</summary><p></p></details></div><div class="csr"><b id="csL">Date each book by the</b><span class="seg2 sm" role="group" aria-labelledby="csL"><button type="button" data-dm="first">Earliest year</button><button type="button" data-dm="mid">Middle year</button><button type="button" data-dm="last">Latest year</button></span></div><p id="csNote" aria-live="polite"></p><div class="csa"><button type="button" class="linkbtn" id="csCopy">Copy a link to these charts</button><button type="button" class="linkbtn" id="csReset">Reset chart settings</button><span id="csMsg" class="muted" role="status"></span></div></div>
   <div id="hidBar" role="group" aria-label="Hidden charts" hidden></div>
-  <p id="fewBar" hidden></p>
   <div class="chart" id="sbCard" hidden><div class="cardh"><h3 id="sbH">Books that use every word</h3><span class="seg2 sm" role="group" aria-label="Sort books"><button type="button" data-sbs="both">Most of both</button><button type="button" data-sbs="az">A to Z</button></span></div><p class="cnote" id="sbNote"></p><div id="sb"></div></div>
   <div id="charts"><div id="useBox" hidden>
    <section class="psec" id="secWhen" aria-labelledby="secWhenH">
@@ -2875,7 +2876,7 @@ const EDK={
  gem:{id:['w'],csv:['w'],sc:()=>GEM.cur?GEM.cur.m+GEM.cur.f+GEM.cur.v:'',f:()=>edWF('Word','Times in the library'),rows:()=>GEM.cur?GEM.cur.raw.map(([w,n])=>({w,n})):null,add:()=>({w:'',n:1}),help:()=>'One row for each word with this total. Untick it to leave it out, or change its number. Each counting system keeps its own edits.',draw:()=>drawGem()},
  themes:{id:['t'],csv:['w'],f:()=>edWF('Topic','Passages'),rows:()=>U.themes?edThemes():null,add:()=>({w:'',n:1}),help:()=>'One row for each topic. Untick it to leave it out, rename it, or change its number of tagged passages. Edited topics are ranked by number, because edited data can’t be compared with the usual rate.',draw:()=>drawThemes()},
  taught:{id:['ref'],csv:['w'],f:()=>edWF('Passage','Source sheets'),rows:()=>U.taught?taughtBase():null,add:()=>({w:'',n:1}),help:()=>'One row for each passage. Untick it to leave it out, or change its number of source sheets.',draw:()=>drawTaught()},
- cited:{id:['ref'],csv:['w'],sc:()=>(C.view&&C.view.books?'b':'p')+(C.scope||'in'),f:()=>edWF(C.view&&C.view.books?'Book':'Passage','Times cited'),rows:()=>C.view?C.citedBase:null,add:()=>({w:'',n:1}),help:()=>'One row for each book or passage. Untick it to leave it out, rename it, or change how many times it’s cited. To correct single links, use Edit data on Citations across time.',draw:()=>{if(C.view)drawCited(C.view)}},
+ cited:{id:['ref'],csv:['w'],sc:()=>(C.view&&C.view.books?'b':'p')+(C.view&&citeAll(C.view)?'all':'in'),f:()=>edWF(C.view&&C.view.books?'Book':'Passage','Times cited'),rows:()=>C.view?C.citedBase:null,add:()=>({w:'',n:1}),help:()=>'One row for each book or passage. Untick it to leave it out, rename it, or change how many times it’s cited. To correct single links, use Edit data on Citations across time.',draw:()=>{if(C.view)drawCited(C.view)}},
  heat:{id:['i'],csv:['w'],f:()=>[['w',U.heat&&U.heat.tal?'Page':'Chapter','r'],['n','Passages','n']],rows:()=>heatBase(),help:()=>'One row for each part of the book. Change its number of passages, or untick it to count none there.',draw:()=>drawHeat()},
  par:{id:['i'],csv:['w'],f:()=>[['w','Portion','r'],['he','Hebrew','ru'],['n','Verses','n']],rows:()=>parBase(),help:()=>'One row for each weekly portion. Change its number of verses, or untick it to count none there.',draw:()=>drawPar()},
  cl:{id:['c'],csv:['w'],f:()=>[['w','Group','s'],['n','Passages','r']],rows:()=>clBase(),help:()=>'One row for each group of passages, named by the words it shares. Give a group a name of your own, or untick it to take its dots off the chart. Where the dots sit is worked out from the texts, so it can’t be edited. Edits show in the flat view.',draw:()=>drawClusters()},
@@ -3842,7 +3843,7 @@ function twSync(){if(TW.q!==S.q){TW.q=S.q;TW.L=[];TW.src='';TW.typed=''}
   Object.assign(TW,r);TW.i=Math.max(0,r.L.findIndex(x=>x.o));
   if(TW.want){const w=twBare(TW.want),i=r.L.findIndex(x=>x.w===w);if(i>=0)TW.i=i;else if(w.length>1)TW.typed=twRaw(TW.want)}TW.want=null}
  const x=TW.typed?{w:twBare(TW.typed),raw:TW.typed}:TW.L[TW.i]||{w:'',raw:''},raw=TW_VOW.test(x.raw)?x.raw:'';
- if(TW.w!==x.w||TW.raw!==raw){Object.assign(TW,{w:x.w,raw,m:null,err:'',all:false,ps:null,pe:'',pi:0,fm:null});TW.open.clear();TW.fa.clear();TW.tok++;if(TW.w)twLoad()}
+ if(TW.w!==x.w||TW.raw!==raw){Object.assign(TW,{w:x.w,raw,m:null,err:'',all:false,ps:null,pe:'',pi:0,fm:null});TW.open.clear();TW.fa.clear();TW.tok++;['twCard','trCard','gemCard'].forEach(k=>FEWX.delete(k));if(TW.w)twLoad()}
  /* the translators card loads by itself, so it starts again when the word changes */
  if(U.tr&&U.tr.w!==TW.w||U.err.tr&&TW.tr!==TW.w||TW.tr!==TW.w){TW.tr=TW.w;U.tr=null;delete U.err.tr;delete LZ.run.tr;if(LZ.seen.has('trCard')&&TW.w)need('tr',U.tok)}
  return true}
@@ -3865,7 +3866,7 @@ function drawWord(){
  if(f!=null){const b=P.querySelector(`[data-twi="${f}"]`);if(b)b.focus({preventScroll:true})}
  $('#twLab').textContent=TW.src==='none'&&!TW.typed?'Hebrew word':'Look at another Hebrew word';
  drawTw();drawJel();drawHr();drawHw();drawLs();drawSc();drawPs();drawTwf();drawWords();drawTr();drawGem();drawJe()}
-function drawTw(){const c=$('#twCard'),w=TW.w;c.hidden=!w;if(!w)return;const R=TW.m,L=R?R.e:[],n=TW.all?L.length:3;
+function drawTw(){const c=$('#twCard'),w=TW.w;c.hidden=!w;queueHid();if(!w)return;const R=TW.m,L=R?R.e:[],n=TW.all?L.length:3;
  $('#tw').innerHTML=TW.err?`<p class="muted small">${esc(TW.err)} <button type="button" class="nclear" data-twre>Try again</button></p>`:!R?'<p class="muted">Looking it up…</p>':!L.length?'<p>The dictionaries have no entry for this form. It may be a name, a rare form or a joined word.</p>':
   (R.t?`<p class="muted">No entry for this exact form. The closest match, <bdi lang="he">${esc(R.t)}</bdi>, leaves off a prefix or changes the spelling, so it may be a different word.</p>`:'')+`<ul class="wdl">${L.slice(0,n).map((x,i)=>wdLi(x,TW.open.has(i),`data-two="${i}"`)).join('')}</ul>`+(L.length>3?`<button type="button" class="more" data-twall aria-expanded="${TW.all}">${TW.all?'Show fewer':`Show all ${L.length} entries`}</button>`:'')}
 /* ---------- In Jewish English: short definitions from the Jewish English Lexicon ----------
@@ -4252,10 +4253,10 @@ async function loadThemes(live){
  const topSecs=secsOf(top).slice(0,20),tset=new Set(topSecs),sampSecs=secsOf(samp).filter(s=>!tset.has(s)).slice(0,30),secs=[...topSecs,...sampSecs];
  const covered=new Set(secs),seen=new Map();[...top,...samp].forEach(r=>{if(covered.has(secOf(r.ref))&&!seen.has(r.ref))seen.set(r.ref,r)});const inSecs=[...seen.values()],refs=new Set(seen.keys());
  const nTop=top.filter(r=>tset.has(secOf(r.ref))).length;
- const tagged=new Map(),cnt=new Map();let i=0;
- const w=async()=>{while(i<secs.length&&live()){const sec=secs[i++];let L;try{L=await secLinks(sec)}catch(e){if(e instanceof TypeError)throw e;continue}
+ const tagged=new Map(),cnt=new Map();let i=0,bad=null;
+ const w=async()=>{while(i<secs.length&&live()){const sec=secs[i++];let L;try{L=await secLinks(sec)}catch(e){if(e instanceof TypeError)throw e;bad=e;continue}
   L.forEach(([tp,ex])=>ex.forEach(a=>{if(!refs.has(a))return;let t=tagged.get(a);if(!t)tagged.set(a,t=new Set());t.add(tp)}))}};
- await Promise.all([w(),w(),w()]);tcSave();
+ await Promise.all([w(),w(),w()]);tcSave();if(bad&&!tagged.size)throw bad;
  tagged.forEach(ts=>ts.forEach(t=>cnt.set(t,(cnt.get(t)||0)+1)));
  const topT=[...cnt].sort((a,b)=>b[1]-a[1]).slice(0,15);
  const need=topT.filter(([t])=>!U.tt[t]).map(x=>x[0]);let k=0;const w3=async()=>{while(k<need.length&&live()){const t=need[k++];try{const d=await api('/api/topics/'+encodeURIComponent(t)+'?with_links=0&annotate_links=0&with_refs=0');const en=d.primaryTitle&&d.primaryTitle.en||(d.en)||slugTitle(t),he=d.primaryTitle&&d.primaryTitle.he||d.he||'';U.tt[t]={en,he}}catch(e){U.tt[t]={en:slugTitle(t),he:''}}}};
@@ -4281,9 +4282,9 @@ async function loadTaught(live){
  const b=body(0,100);b.sort_method='score';b.sort_fields=['pagesheetrank'];b.sort_score_missing=0.04;delete b.aggs;delete b.sort_reverse;
  const d=parse(await sw(b));const heb=HEB.test(S.q),own=r=>oriInc()?(!r.fam||r.fam==='hebrew'||r.fam==='english'):heb?(r.fam?r.fam==='hebrew':r.lang!=='en'):(r.fam?r.fam==='english':r.lang==='en');
  const ranked=dedupe(d.rows.filter(own));U.topRows=ranked.slice(0,40);const top=ranked.slice(0,15),out=[];
- const fresh=x=>x&&Date.now()-x.at<SHEET_TTL,need=top.filter(r=>{const x=SHEETN[r.ref];if(fresh(x)){out.push({r,n:x.n});return false}return true});let i=0;
- const w=async()=>{while(i<need.length&&live()){const r=need[i++];try{const s=await api('/api/sheets/ref/'+encodeURI(r.ref.replace(/:/g,'.').replace(/ /g,'_').replace(/[?#]/g,'')));const n=Array.isArray(s)?s.length:Array.isArray(s.sheets)?s.sheets.length:0;out.push({r,n});SHEETN[r.ref]={n,at:Date.now()}}catch(e){if(e instanceof TypeError)throw e}}};
- await Promise.all([w(),w(),w()]);saveSheetN();
+ const fresh=x=>x&&Date.now()-x.at<SHEET_TTL,need=top.filter(r=>{const x=SHEETN[r.ref];if(fresh(x)){out.push({r,n:x.n});return false}return true});let i=0,bad=null;
+ const w=async()=>{while(i<need.length&&live()){const r=need[i++];try{const s=await api('/api/sheets/ref/'+encodeURI(r.ref.replace(/:/g,'.').replace(/ /g,'_').replace(/[?#]/g,'')));const n=Array.isArray(s)?s.length:Array.isArray(s.sheets)?s.sheets.length:0;out.push({r,n});SHEETN[r.ref]={n,at:Date.now()}}catch(e){if(e instanceof TypeError)throw e;bad=e}}};
+ await Promise.all([w(),w(),w()]);saveSheetN();if(bad&&!out.some(x=>x.n>0))throw bad;
  return out.filter(x=>x.n>0).sort((a,b)=>b.n-a.n);
 }
 const taughtBase=()=>(U.taught||[]).map(x=>({ref:x.r.ref,w:x.r.ref,n:x.n,r:x.r})),edTaught=()=>edL('taught',taughtBase()).filter(x=>x.w&&x.n>0).sort((a,b)=>b.n-a.n);
@@ -4559,7 +4560,7 @@ async function useStep(k,tok){const[fn,set,draw]=USTEPS[k],live=()=>tok===U.tok;
 async function runUse(){
  if(!useOn()){renderUse();return}
  const key=useKey();if(U.key===key){renderUse();return}
- U.key=key;FEWX.clear();FRB.clear();U.allB={booksCard:false,mapCard:false};U.booksFull=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.tr=null;U.clusters=null;U.clZ=null;U.clZs=[];U.heat=null;U.par=null;U.parSel=-1;U.err={};
+ U.key=key;FEWX.clear();FEWO=false;FRB.clear();U.allB={booksCard:false,mapCard:false};U.booksFull=false;FR.ask=null;FR.err='';FR.stopped=false;FR.thErr='';OPEN.clear();U.mapSel=-1;U.tok++;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.tr=null;U.clusters=null;U.clZ=null;U.clZs=[];U.heat=null;U.par=null;U.parSel=-1;U.err={};
  LZ.seen.clear();renderUse();lzWatch();
  if(exLive())Object.keys(LAZY).forEach(lzSee);
 }
@@ -5022,7 +5023,7 @@ function drawConn(){
  const unit=C.unit||(innerWidth<600||Rp.deg.size>260?'book':'passage');$('#lkUnit').value=unit;
  const R=unit==='book'?bookView(Rp):Rp;C.view=R;
  if(C.sel&&!R.rows.some(r=>r.ref===C.sel))C.sel=null;
- drawTypes();drawFilt();drawStats(Rp);drawLegend();drawArcs(R);drawCited(R);drawFlow(Rp.flowEdges);drawSide();
+ drawTypes();drawFilt();drawStats(Rp);drawLegend();drawArcs(R);drawCited(R);drawFlow(Rp.flowEdges);drawSide();queueHid();
  C.drawn=C.key+'|'+innerWidth;soDraw();
 }
 function drawTypes(){
@@ -5124,8 +5125,10 @@ function hlArc(ref,svg){
  const near=new Set([ref]);svg.querySelectorAll('path[data-s]').forEach(p=>{if(p.dataset.s===ref||p.dataset.c===ref){p.classList.add('on');near.add(p.dataset.s);near.add(p.dataset.c)}});
  svg.querySelectorAll('circle').forEach(c=>{if(near.has(c.dataset.ref))c.classList.add('on')});svg.classList.add('hl');
 }
+/* when none of the results cite one another, start with citations from anywhere, unless the visitor chose */
+const citeAll=R=>C.scope==='all'||!C.scopeSet&&!C.hide.size&&!C.pair&&!C.win&&!R.indeg.size&&R.allCite.size>0;
 function drawCited(R){
- const all=C.scope==='all';
+ const all=citeAll(R);$('#citeScope').value=all?'all':'in';
  $('#citedH').textContent=R.books?'Most-cited books':'Most-cited passages';
  say('#citedNote',`How many times each ${R.books?'book':'passage'} that uses your word or phrase is cited ${all?'anywhere in Sefaria':`by the other ${R.books?'books':'passages'} here`}. ${tapW()} one to see it on the timeline.`);
  C.citedBase=R.rows.map(r=>({ref:r.ref,w:r.ref,r,n:all?(R.allCite.get(r.ref)||{size:0}).size:(R.indeg.get(r.ref)||0)})).filter(x=>x.n>0).sort((a,b)=>b.n-a.n);edMark();
@@ -5558,41 +5561,52 @@ function addFolds(){foldCards().forEach(card=>{if(card.querySelector('.cfold'))r
  const t=document.createElement('span');t.className='cbtns';h.append(t);t.append(...h.querySelectorAll(':scope>.cexp,:scope>.edb,:scope>.cfold'));syncFold(card)})}
 function syncFold(card){queueHid();const f=FOLD.has(card.id),b=card.querySelector('.cfold');card.classList.toggle('folded',f);if(b){b.textContent=f?'Show':'Hide';b.setAttribute('aria-expanded',String(!f));const t=(card.querySelector('h3')||{}).textContent||'this chart';b.setAttribute('aria-label',(f?'Show ':'Hide ')+t)}}
 /* hidden charts leave the page and wait in a strip at the top; the grid closes up around them */
-/* A chart with nothing useful to show leaves the page by itself, and a small line names it. Each entry: [fewest worth showing, how many there are].
-   null means not known (still loading, failed, or only a sample was read), and the chart stays: a chart that failed to load must say so. Add a line here for every new card. */
-const fewDone=(k,v)=>U.err[k]||!v?null:v,fewAll=()=>frFull()||!!S.collected||S.hits<=1000;
+/* A chart with nothing useful to show leaves the page by itself and waits in the same strip, in a row of its own, only for this search and never saved as the visitor's choice.
+   Each entry: [fewest rows worth showing, how many there are, fewest passages it can be drawn from]. null means not known yet, or that something failed to load, and the chart stays: a chart that failed must say so.
+   The passage count is known before anything loads, so a chart that needs more never asks Sefaria for its data. Add a line here for every new card. */
+const fewDone=(k,v)=>U.err[k]||!v?null:v,fewN=()=>S.total+xa().reduce((a,x)=>a+(x.n||0),0);
+/* the citation charts: counted only when every link is in and the visitor hasn't filtered any out */
+const fewLk=f=>C.view&&C.res&&!C.res.missing&&!C.hide.size&&!C.pair&&!C.win&&!C.fz?f(C.view):null;
 const ENOUGH={
- tlBox:[2,()=>S.cent!==null||!S.tl||S.tlBusy||(S.tlNeed||[]).length?null:new Set(S.years.map(b=>centKey(validYear(b.key))).filter(k=>k!=='u')).size+(byRows()||[]).length],
- firstCard:[2,()=>fewDone('groups',U.groups)&&U.groups.filter(g=>g.first).length],
- streamCard:[2,()=>{const G=fewDone('groups',U.groups);if(!G)return null;const c=new Set();let n=0;G.forEach(g=>{let has=0;g.years.forEach(b=>{const k=centKey(validYear(b.key));if(k!=='u'){c.add(k);has=1}});n+=has});return Math.min(n,c.size)}],
- booksCard:[3,()=>U.err.books||booksWait('booksCard')?null:bookItems().items.length],
- tmBox:[2,()=>S.buckets.length||null],
+ tlBox:[2,()=>{if(S.cent!==null||!S.tl||S.tlBusy||(S.tlNeed||[]).length)return null;const b=(byRows()||[]).length;return b||fewN()>=5?new Set(S.years.map(b=>centKey(validYear(b.key))).filter(k=>k!=='u')).size+b:0}],
+ firstCard:[2,()=>{const G=fewDone('groups',U.groups);return!G||G.some(g=>g.err)?null:firstRowsNow().length}],
+ streamCard:[2,()=>{const G=fewDone('groups',U.groups);if(!G||G.some(g=>g.err))return null;const c=new Set();let n=0;G.forEach(g=>{let has=0;g.years.forEach(b=>{const k=centKey(validYear(b.key));if(k!=='u'){c.add(k);has=1}});n+=has});const X=new Set();xa().forEach(x=>{const y=dmY(edDt(x));if(y!=null){c.add(centKey(y));X.add(x.corp)}});return Math.min(n+X.size,c.size)},20],
+ booksCard:[3,()=>U.err.books||!CAT.b||booksWait('booksCard')?null:bookItems().items.length],
+ tmBox:[2,()=>S.buckets.length+new Set(xa().map(x=>x.corp)).size||null,5],
  heatCard:[2,()=>{const h=fewDone('heat',U.heat);return h&&(h.none?0:h.cnt.filter(n=>n).length)}],
  parCard:[3,()=>{const p=fewDone('par',U.par);return p&&!p.none?p.cnt.filter(n=>n).length:null}],
- mapCard:[2,()=>U.err.books||booksWait('mapCard')?null:new Set(cardBooks('mapCard').map(b=>(U.binfo[b.key.split('/').pop()]||{}).p).filter(p=>p&&geocode(p))).size],
- setsCard:[2,()=>CAT.b&&S.buckets.length?new Set(S.buckets.map(b=>b.key.split('/')[0])).size:null],
- phraseCard:[3,()=>fewAll()&&fewDone('sample',U.an)?[...U.an.phr.values()].filter(n=>n>1).length:null],
- nearCard:[3,()=>fewAll()&&fewDone('sample',U.an)?[...U.an.near.values()].filter(n=>n>1).length:null],
- clusterCard:[1,()=>fewAll()&&!U.err.sample&&fewDone('clusters',U.clusters)?(U.clusters.few?0:1):null],
- themeCard:[3,()=>fewAll()&&!U.err.sample&&fewDone('themes',U.themes)?U.themes.top.length:null],
+ mapCard:[2,()=>U.err.books||!CAT.b||booksWait('mapCard')?null:new Set(cardBooks('mapCard').map(b=>(U.binfo[b.key.split('/').pop()]||{}).p).filter(p=>p&&geocode(p))).size],
+ setsCard:[2,()=>CAT.b&&S.buckets.length?new Set([...S.buckets.map(b=>b.key.split('/')[0]),...xa().map(x=>x.corp)]).size:null,10],
+ phraseCard:[3,()=>fewDone('sample',U.an)&&[...U.an.phr.values()].filter(n=>n>1).length,10],
+ nearCard:[3,()=>fewDone('sample',U.an)&&[...U.an.near.values()].filter(n=>n>1).length,10],
+ clusterCard:[1,()=>!U.err.sample&&fewDone('clusters',U.clusters)?(U.clusters.few?0:1):null,40],
+ themeCard:[3,()=>{const T=U.err.sample?null:fewDone('themes',U.themes);return T&&(T.tagged<5?0:T.top.length)},5],
+ sbCard:[1,()=>S.sb&&S.sb.res&&!S.sb.err?sbRows().length:null],
+ twCard:[1,()=>TW.err||!TW.m?null:TW.m.e.length],
  gemCard:[2,()=>GEM.cur?GEM.cur.arr.length:null],
  taughtCard:[3,()=>fewDone('taught',U.taught)&&U.taught.length],
  trCard:[1,()=>fewDone('tr',U.tr)&&U.tr.c.length],
  readCard:[3,()=>{const R=U.err.read?null:readList();return R&&R.rows.length}],
- askCard:[1,()=>fewDone('ask',U.ask)&&U.ask.rows.length]};
+ askCard:[1,()=>fewDone('ask',U.ask)&&U.ask.rows.length],
+ arcCard:[3,()=>fewLk(R=>R.edges.length)],
+ citedCard:[2,()=>fewLk(R=>Math.max(R.indeg.size,R.allCite.size))],
+ flowCard:[3,()=>fewLk(R=>R.flowEdges.length)]};
 const FEWX=new Set(),FEW=new Set();/* FEWX: shown anyway, at the visitor's request, until the next search */
-function fewCheck(id){const e=ENOUGH[id];if(!e||EDT.id===id||edOnC(id)||FEWX.has(id)||!S.vis||!S.q||!S.total||S.err)return false;try{const n=e[1]();return n!==null&&n<e[0]}catch(x){return false}}
+function fewCheck(id){const e=ENOUGH[id];if(!e||EDT.id===id||edOnC(id)||FEWX.has(id)||!S.vis||!S.q||S.err||!S.total&&!onW())return false;try{if(e[2]&&fewN()<e[2])return true;const n=e[1]();return n!==null&&n<e[0]}catch(x){return false}}
+/* on a phone a long row shows its first three until asked for the rest */
+let FEWO=false;document.addEventListener('click',e=>{if(e.target.closest('#hidBar .hmore')){FEWO=!FEWO;syncHid()}});
 let hidQ=0;function queueHid(){if(!hidQ)hidQ=requestAnimationFrame(()=>{hidQ=0;syncHid()})}
 function cardOut(el){return!el||el.hidden||!!(el.parentElement&&el.parentElement.closest('[hidden]'))}
 function syncHid(){const bar=$('#hidBar');if(!bar)return;const all=foldCards();
- all.forEach(c=>{const x=!c.hidden&&!FOLD.has(c.id)&&fewCheck(c.id);if(x)FEW.add(c.id);else FEW.delete(c.id);c.classList.toggle('few',x)});
+ let back=false;all.forEach(c=>{const x=!c.hidden&&!FOLD.has(c.id)&&fewCheck(c.id);if(x)FEW.add(c.id);else if(FEW.delete(c.id)&&!cardOut(c)&&!FOLD.has(c.id))back=true;c.classList.toggle('few',x)});
+ /* a chart that comes back was last drawn with no width */
+ if(back&&!EDT.id)requestAnimationFrame(afterUnfold);
  for(const g of document.querySelectorAll('.pgrid')){let run=[];const end=()=>{if(run.length%2)run[run.length-1].classList.add('solo');run=[]};
   [...g.children].forEach(c=>{c.classList.remove('solo');if(c.hidden||FOLD.has(c.id)||FEW.has(c.id))return;if(c.classList.contains('wide'))end();else run.push(c)});end()}
  const list=S.vis&&S.q?foldCards().filter(c=>FOLD.has(c.id)&&!cardOut(c)):[];
- const html=list.length?`<b>Hidden charts</b>${list.map(c=>`<button type="button" class="hchip" data-unhide="${c.id}" aria-label="Show ${esc((c.querySelector('h3')||{}).textContent||'chart')}">${esc((c.querySelector('h3')||{}).textContent||'Chart')}</button>`).join('')}${list.length>1?'<button type="button" class="hall" data-unhide="*">Show all</button>':''}`:'';
- if(bar.innerHTML!==html)bar.innerHTML=html;if(bar.hidden!==!list.length)bar.hidden=!list.length;
- const few=S.vis&&S.q?all.filter(c=>FEW.has(c.id)&&!cardOut(c)):[],fb=$('#fewBar'),fh=few.length?`Left out, with too little to show for this search: ${few.map(c=>`<button type="button" data-few="${c.id}" aria-label="Show ${esc(c.querySelector('h3').textContent)} anyway">${esc(c.querySelector('h3').textContent)}</button>`).join(', ')}. ${tapW()} one to see it anyway.`:'';
- if(fb.innerHTML!==fh)fb.innerHTML=fh;if(fb.hidden!==!few.length)fb.hidden=!few.length;
+ const few=S.vis&&S.q?all.filter(c=>FEW.has(c.id)&&!cardOut(c)):[],nm=c=>esc((c.querySelector('h3')||{}).textContent||'Chart'),chip=(c,at,x)=>`<button type="button" class="hchip" data-${at}="${c.id}" aria-label="Show ${nm(c)}${x}">${nm(c)}</button>`;
+ const html=(list.length?`<div class="hrow"><b>Hidden charts</b>${list.map(c=>chip(c,'unhide','')).join('')}${list.length>1?'<button type="button" class="hall" data-unhide="*">Show all</button>':''}</div>`:'')+(few.length?`<div class="hrow hfew${few.length>4&&!FEWO?' hcap':''}"><b>Too little to show for this search</b>${few.map(c=>chip(c,'few',' anyway')).join('')}${few.length>4?`<button type="button" class="hall hmore" aria-expanded="${FEWO}">${FEWO?'Show fewer':`Show all ${few.length}`}</button>`:''}</div>`:''),none=!list.length&&!few.length;
+ if(bar._h!==html){const a=bar.contains(document.activeElement)&&document.activeElement.dataset,k=a&&(a.few?'[data-few="'+a.few+'"]':a.unhide?'[data-unhide="'+a.unhide+'"]':'.hmore');bar._h=html;bar.innerHTML=html;const f=k&&bar.querySelector(k);if(f)f.focus({preventScroll:true})}if(bar.hidden!==none)bar.hidden=none;
  /* a section with no charts left goes too, with its place in the jump menu */
  document.querySelectorAll('#useBox .psec').forEach(x=>{const none=![...x.querySelectorAll('.chart[id]')].some(c=>!c.hidden&&!FOLD.has(c.id)&&!FEW.has(c.id));x.classList.toggle('none',none&&x.id!=='secWord');});jumpSync()}
 function jumpSync(){const W=onW();$('#jump').classList.toggle('wj',W);document.querySelectorAll('#jump button').forEach(j=>{const x=$('#'+j.dataset.jump),h=j.hasAttribute('data-wj')!==W||!!x.closest('.pgrid[hidden]')||x.id!=='lkBox'&&x.hidden||['none','folded','few'].some(c=>x.classList.contains(c));if(j.hidden!==h)j.hidden=h})}
@@ -5924,6 +5938,8 @@ $('#cmTl').addEventListener('pointerleave',()=>{if(CM.X)cmInfo(CM.pt)});
 ['pointerover','pointerdown','focusin'].forEach(n=>$('#cmEx').addEventListener(n,e=>{const t=e.target.closest('[data-cm^="sug:"]');if(!t)return;const w=t.dataset.cm.slice(4);cmPack().then(pk=>{if(pk&&pk.words[w])return;cmWord(w).catch(()=>{});cmBoth(S.q,w).catch(()=>{})})}));
 addFolds();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fold]');if(!b)return;const id=b.dataset.fold,card=$('#'+id);
+ /* a chart shown anyway goes back to its row, and isn't saved as hidden for every search */
+ if(!FOLD.has(id)&&FEWX.delete(id)&&fewCheck(id)){syncHid();const fb=$('#hidBar [data-few="'+id+'"]');if(fb)fb.focus({preventScroll:true});return}
  if(FOLD.has(id))FOLD.delete(id);else FOLD.add(id);store.set('fold',[...FOLD]);syncFold(card);track('chart-fold',{chart:TR_CARDS[id]||id,hidden:FOLD.has(id)});if(FOLD.has(id)){syncHid();const hb=$('#hidBar [data-unhide="'+id+'"]');if(hb)hb.focus({preventScroll:true})}
  if(!FOLD.has(id)){lzSee(id);if(S.vis&&!$('#useBox').hidden){drawTreemap();renderUse()}if(C.view&&!$('#lkOut').hidden){C.drawn='';drawConn()}}});
 document.addEventListener('click',e=>{const m=e.target.closest('[data-cxm]');if(m){store.set('cxMode',m.dataset.cxm);document.querySelectorAll('[data-cxm]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.cxm===m.dataset.cxm));return}
@@ -6299,7 +6315,7 @@ $('#lkBtn').addEventListener('click',()=>{track('connections',{kind:'full'});run
 $('#lkSample').addEventListener('click',()=>{track('connections',{kind:'sample'});runSample()});
 $('#lkTypes').addEventListener('click',e=>{const b=e.target.closest('[data-lg]');if(b)setGroup(b.dataset.lg,!S.lg.has(b.dataset.lg))});
 $('#lkUnit').addEventListener('change',e=>{C.unit=e.target.value;C.sel=null;drawConn()});
-$('#citeScope').addEventListener('change',e=>{C.scope=e.target.value;if(C.view)drawCited(C.view)});
+$('#citeScope').addEventListener('change',e=>{C.scope=e.target.value;C.scopeSet=true;if(C.view)drawCited(C.view)});
 $('#cited').addEventListener('click',e=>{if(e.target.id==='citeMore'){C.citeMore=!C.citeMore;drawCited(C.view);return}const b=e.target.closest('[data-ref]');if(b)selectNode(b.dataset.ref)});
 $('#arcLegend').addEventListener('click',e=>{const b=e.target.closest('[data-corp]');if(!b)return;const k=b.dataset.corp;if(C.hide.has(k))C.hide.delete(k);else C.hide.add(k);drawConn()});
 $('#lkFilt').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(!b)return;const f=b.dataset.fx;if(f==='h')C.hide.delete(b.dataset.k);else if(f==='p')C.pair=null;else if(f==='w'){C.win=null;C.wins=[];C.wins=[]}else{C.hide.clear();C.pair=null;C.win=null}drawConn()});
