@@ -526,8 +526,9 @@ body.tracing main>.results{display:none}
    <span>Try an example:</span>
    <button type="button" data-exq="קול דממה דקה"><b lang="he" dir="rtl">קול דממה דקה</b></button>
    <button type="button" data-exq="pomegranate"><b>pomegranate</b></button>
+   <button type="button" data-exq="מנורה"><b lang="he" dir="rtl">מנורה</b></button>
    <button type="button" data-exq="שכינה"><b lang="he" dir="rtl">שכינה</b></button>
-   <button type="button" data-exq="lumière"><b lang="fr">lumière</b></button>
+   <button type="button" data-exq="König"><b lang="de">König</b></button>
   </div>
   <section id="hvTiles" aria-labelledby="hvH"><h2 id="hvH">What a search can show you</h2><ul><li><button type="button" data-tq="שכינה" data-tc="streamCard"><img src="data/home/stream.jpg" width="640" height="400" alt="" loading="lazy"><b>Over the centuries</b><span>When a word rises and falls, and in which kinds of texts</span><small>See it for <bdi>שכינה</bdi></small></button></li><li><button type="button" data-tq="pomegranate" data-tc="mapCard"><img src="data/home/map.jpg" width="640" height="400" alt="" loading="lazy"><b>On a map</b><span>Where the books that use it were written</span><small>See it for <bdi>pomegranate</bdi></small></button></li><li><button type="button" data-tq="קול דממה דקה" data-tc="hrCard"><img src="data/home/sound.jpg" width="640" height="400" alt="" loading="lazy"><b>How it sounds</b><span>Hear verses from Tanakh read aloud and chanted</span><small>Hear it for <bdi>קול דממה דקה</bdi></small></button></li><li><button type="button" data-tq="שכינה" data-tc="scCard"><img src="data/home/scripts.jpg" width="640" height="400" alt="" loading="lazy"><b>In old scripts</b><span>How its letters looked, from early inscriptions to today</span><small>See it for <bdi>שכינה</bdi></small></button></li></ul></section>
   <p id="status" aria-live="polite"></p>
@@ -1511,7 +1512,7 @@ const SEFARIA_KEY='sfr_cTyPwkv8fcjsZYa6RyENHOWGgqoUGMR0';let keyOff=false;
 const keyed=(u,h={})=>{try{const x=new URL(u);if(SEFARIA_KEY&&!keyOff&&x.protocol==='https:'&&/^(www\.)?sefaria\.org$/.test(x.hostname))h['x-api-key']=SEFARIA_KEY}catch(e){}return h};
 const LAT={v:0.8};
 /* example searches on the home screen: Sefaria's answers for them are saved in data/examples/ and replayed, so the first look is instant. Anything not saved (other settings, narrowing, a later page) goes to Sefaria as usual. EX.rec, set only by the recording script, collects answers for new packs. */
-const EXS={'קול דממה דקה':'kol-demamah-dakah','pomegranate':'pomegranate','שכינה':'shechina','lumière':'lumiere','מראה מקום':'mareh-makom'};
+const EXS={'קול דממה דקה':'kol-demamah-dakah','pomegranate':'pomegranate','שכינה':'shechina','מנורה':'menorah','König':'koenig','מראה מקום':'mareh-makom'};
 const EX={p:new Map(),on:null,want:null,rec:null,part:new Set(),refs:new Set()};
 const exKey=(path,body)=>path+(body?' '+JSON.stringify(body):'');
 const exLive=()=>!!(EX.on&&EX.on.q===S.q&&S.base===DEF);
@@ -2414,13 +2415,16 @@ async function loadSample(live,en){
 function mixRows(live){if(!oriInc())return Promise.resolve(U.sampleRows||[]);if(U.mix&&U.mix.tok===U.tok&&U.mix.full===frFull())return U.mix.p;const p=loadSample(live);U.mix={tok:U.tok,full:frFull(),p};p.catch(()=>{if(U.mix&&U.mix.p===p)U.mix=null});return p}
 const STOP_HE=new Set('של את על אל לא כי הוא היא הם הן זה זו זאת אשר מה או גם כל עם מן אם אין יש לו לה לך לי לנו להם בו בה בהם כן כך אבל רק עוד היה היו יהיה הזה הזאת האלה אלא שם כמו כדי אחר אחד ולא וכל ועל ואת ואם וכי והוא שהוא שלא דהא הכא היכי מאי הא לא דלא ליה להו נמי אי ואי הוה דף עמוד וגו׳ וגו וכן וכו אפילו בזה הרב בספר ספר עיין שנאמר דכתיב כתב כתוב אמר אמרו אומר תנן תניא דתניא היכי והא ואי רבי זהו ידי יתברך גבי דאי הכי להא ליכא איכא אית'.split(' '));
 const STOP_EN=new Set('the a an and or of to in on at for with by from as is are was were be been it its this that these those his her their he she they them we you i not but so if then than which who whom what when where there here all any some no shall will would should may might can could unto upon into out up down over said say says one also our your my me us him had has have do does did thy thee thou ye'.split(' '));
+/* everyday words of the other languages with full translations on Sefaria. "die", "war" and "hat" mean something in English, so a language's list is used only when the passages themselves are in it */
+const STOP_X=['der die das den dem des ein eine einer eines einem einen und oder aber auch als am an auf aus bei bis da daher damit dann darauf darin daß dass davon dazu denn deren dessen dich dir diese diesem diesen dieser dieses doch du durch er es euch euer für gegen gewesen hab habe haben hat hast hatte hatten hätte hier ich ihm ihn ihnen ihr ihre ihrem ihren ihrer ihres im in indem ist ja jede jeder jedem jeden jener jene jenen kann kannst können man mein meine meinem meinen meiner mich mir mit muß müssen nach nicht nichts noch nun nur ob ohne sagt sagte sagten sprach sprachen spricht sei seid sein seine seinem seinen seiner seines selbst sich sie sind so soll sollen sollst solche sondern über um uns unser unsere unter vom von vor war waren ward warum was weil welche welcher welches wenn wer werden werde wie will wir wird wo wurde wurden würde zu zum zur zwischen alle allen aller alles also etwa heißt hin her wegen jemand derselbe derjenige dein deine deinem deinen deiner kam kamen','le la les un une des du de et ou où que qui quoi dont dans par pour sur sous avec sans ce cet cette ces cela ceci est sont était étaient être été sera seront soit serait fut furent il ils elle elles je tu nous vous on lui leur leurs me te se en y ne pas plus point si son sa ses mon ma mes ton ta tes notre nos votre vos au aux comme mais car donc quand lorsque même tout toute tous toutes ainsi aussi très bien fait faire dit dire dirent disent a ai as ont avait avaient avoir ayant eu celui celle ceux celles chez entre vers puis afin selon ni non cest quil quils quelle quelles quon nest jusquà jusque alors cependant encore peut quel quelle là','el la los las un una unos unas de del y e o u que quien quienes cual cuales en por para con sin sobre entre hasta desde hacia al a es son era eran ser sido fue fueron será sea está están estaba esta este esto estos estas ese esa eso esos esas aquel aquella aquellos aquellas él ella ellos ellas yo tú nosotros vosotros usted lo le les se me te nos os mi mis tu tus su sus nuestro nuestra vuestro no ni si sí como más pero sino porque pues cuando donde también así muy todo toda todos todas ha han había haber he hay dijo dice dicen decir cada otro otra uno mismo misma ya'].map(t=>new Set(t.split(' ')));
+function stopFor(rows,heb){if(heb)return STOP_HE;const n=[0,0,0],st=Math.max(1,Math.floor(rows.length/200));let en=0;for(let i=0;i<rows.length;i+=st)toks(rows[i].frag).forEach(x=>{if(STOP_EN.has(x.w))en++;STOP_X.forEach((X,j)=>{if(X.has(x.w))n[j]++})});const m=Math.max(...n);return m>en?new Set([...STOP_EN,...STOP_X[n.indexOf(m)]]):STOP_EN}
 function toks(frag){
  const s=String(frag||'').replace(/<b>/gi,'\u0001').replace(/<\/b>/gi,'\u0002').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;|&#39;|&apos;|["״׳'’]/g,'').replace(/[֑-ֽֿ-ׇ]/g,'').replace(/־/g,' ');
  const out=[];let hit=false,cur='';const push=()=>{if(cur){const w=cur.toLowerCase();if(/[\p{L}\p{N}]/u.test(w))out.push({w,hit})}cur=''};
  for(const ch of s){if(ch==='\u0001'){push();hit=true;continue}if(ch==='\u0002'){push();hit=false;continue}if(/[\s.,:;!?()\[\]{}“”‘|…—–\-]/.test(ch)){push();continue}cur+=ch}push();return out;
 }
 function analyze(rows){
- const heb=HEB.test(S.q),STOP=heb?STOP_HE:STOP_EN;
+ const heb=HEB.test(S.q),STOP=stopFor(rows,heb);
  const ok=w=>w.length>(heb?2:1)&&!STOP.has(w)&&!/^\d+$/.test(w);
  const nw=w=>heb&&w.length>3&&w[0]==='ו'?w.slice(1):w;
  const inc=(m,k)=>m.set(k,(m.get(k)||0)+1);
@@ -3041,11 +3045,16 @@ const readErr=()=>'Couldn’t match the synagogue readings just now.';
    Every match outside Sefaria (mxAll, the same list as on Passages) becomes a row like the books a visitor can add to a chart: {corp, t, a, z, n, x: source}, with a the earliest and z the latest year, or none.
    data/dates/charts.json gives Dicta's volumes a corpus and years, and the words each source has from each time. Left out: Bible scrolls and pages that repeat a passage of Sefaria's, and Geniza pages read by a computer.
    Only for Hebrew and Aramaic searches of the whole library. The word nearby lists, the map, links and Compare stay with Sefaria */
-const XB={v:store.get('xs','all')==='sef'?'sef':'all',f:null,p:null,key:'',rows:[],bk:[],src:[],n:0,und:0,bad:0,q:0,w:null},XB_C={by:'Hebrew literature',dss:'Dead Sea Scrolls',gen:'Cairo Geniza',iip:'Inscriptions'},XB_S={by:'Project Ben-Yehuda',dic:'Dicta library',gen:'Cairo Geniza',dss:'Dead Sea Scrolls',iip:'Inscriptions'},XB_CARDS=['tlBox','firstCard','streamCard','booksCard','tmBox','setsCard'],XB_0=[];
+const XB={v:store.get('xs','all')==='sef'?'sef':'all',f:null,p:null,key:'',pk:null,rows:[],bk:[],src:[],n:0,und:0,bad:0,q:0,w:null},XB_C={by:'Hebrew literature',dss:'Dead Sea Scrolls',gen:'Cairo Geniza',iip:'Inscriptions'},XB_S={by:'Project Ben-Yehuda',dic:'Dicta library',gen:'Cairo Geniza',dss:'Dead Sea Scrolls',iip:'Inscriptions'},XB_CARDS=['tlBox','firstCard','streamCard','booksCard','tmBox','setsCard'],XB_0=[];
 const xbFile=()=>XB.p||(XB.p=fetch('data/dates/charts.json').then(r=>{if(!r.ok)throw new Error('FILE');return r.json()}).then(j=>XB.f=j).catch(e=>{XB.p=null;throw e}));
-const xbCan=()=>{if(!S.vis||S.wd||!HEB.test(S.q))return null;if(S.cent!==null&&!(XB.key&&XB.key===MX.key&&XB.uk===useKey()))return null;const x=mxWord0();return x&&x.l==='he'?x:null},xbWant=()=>XB.v==='all'&&!!xbCan();
+/* a saved example keeps these rows as they were counted that day (rows, src), so its charts don't wait for the index; not when a source is switched off or the search is changed */
+const xbSrcs=()=>['dss','pgp','mid','by','dic','iip'].map(srcOn).join(),xbPk=()=>{const x=exLive()&&EX.on.xb;return x&&x.on===xbSrcs()&&x.uk===useKey()?x:null};
+const xbOk=()=>XB.uk===useKey()&&(XB.pk?XB.pk===xbPk():!!XB.key&&XB.key===MX.key);
+const xbCan=()=>{if(!S.vis||S.wd||!HEB.test(S.q))return null;if(S.cent!==null&&!xbOk())return null;const x=mxWord0();return x&&x.l==='he'?x:null},xbWant=()=>XB.v==='all'&&!!xbCan();
 /* the rows, when they are ready for this search */
-const xa=()=>XB.v==='all'&&XB.key&&XB.key===MX.key&&XB.uk===useKey()&&xbCan()?XB.rows:XB_0,adds=()=>xa().length?[...EDT.add,...xa()]:EDT.add;
+const xa=()=>XB.v==='all'&&xbOk()&&xbCan()?XB.rows:XB_0,adds=()=>xa().length?[...EDT.add,...xa()]:EDT.add;
+function xbSum(){const B=new Map();XB.rows.forEach(x=>{const k=x.corp+'/'+x.t,b=B.get(k);if(!b){B.set(k,{key:k,doc_count:x.n,add:{...x}});return}b.doc_count+=x.n;const o=b.add;o.n+=x.n;if(x.a!=null){o.a=o.a==null?x.a:Math.min(o.a,x.a);o.z=o.z==null?x.z:Math.max(o.z,x.z)}});
+ XB.bk=[...B.values()];XB.n=XB.rows.reduce((s,x)=>s+x.n,0);XB.und=XB.rows.reduce((s,x)=>s+(x.a==null?x.n:0),0);XB.w=null}
 function xbBuild(){
  const A=mxAll(),m=new Map(),D=XB.f.dicta,C=XB.f.corpora,au=XB.f.authors,tot=k=>XB.f.words[k].reduce((s,x)=>s+x[1],0),W={dss:tot('dss'),gen:tot('gen'),iip:tot('iip')},put=(x,corp,t,a,z,w)=>{const k=[corp,t,a,z].join('\u0001'),o=m.get(k);if(o)o.n++;else m.set(k,{corp,t,a,z,n:1,p:'',x,w})},own=t=>!(t.c&&!t.off);
  A.by.forEach(t=>{const b=t.bo,y=b.y||null;put('by',XB_C.by,b.a||b.t,y,y,au[b.a])});
@@ -3053,23 +3062,25 @@ function xbBuild(){
  A.gen.forEach(t=>{if(t.m||t.src==='mid'||!own(t))return;const y=MX.yr&&MX.yr[t.i]||null;put('gen',XB_C.gen,'Princeton Geniza Project',y,y,W.gen)});
  A.dss.forEach(t=>{if(t.b||t.bo&&t.bo.k==='Bible copies'||!own(t))return;put('dss',XB_C.dss,'Scrolls other than Bible copies',-100,-100,W.dss)});
  A.iip.forEach(t=>{const y=t.h.y||null;put('iip',XB_C.iip,'Inscriptions of Israel/Palestine',y,y,W.iip)});
- XB.rows=[...m.values()];const B=new Map();XB.rows.forEach(x=>{const k=x.corp+'/'+x.t,b=B.get(k);if(!b){B.set(k,{key:k,doc_count:x.n,add:{...x}});return}b.doc_count+=x.n;const o=b.add;o.n+=x.n;if(x.a!=null){o.a=o.a==null?x.a:Math.min(o.a,x.a);o.z=o.z==null?x.z:Math.max(o.z,x.z)}});
- XB.bk=[...B.values()];XB.n=XB.rows.reduce((s,x)=>s+x.n,0);XB.und=XB.rows.reduce((s,x)=>s+(x.a==null?x.n:0),0);
+ XB.rows=[...m.values()];XB.pk=null;xbSum();
  const E=MX.err,ix=E.ix||[],one=mxWord0().one;XB.fail=[['by','by',ix.includes('by')],['dic','dicta',ix.includes('dicta')],['gen','pgp',one?E.gn:ix.includes('pgp')],['dss','dss',one?E.ds:ix.includes('dss')],['iip','iip',ix.includes('iip')]].filter(x=>x[2]).map(x=>x[0]);
  XB.src=['dic','by','gen','dss','iip'].filter(k=>srcOn(k==='gen'?'pgp':k)&&!XB.fail.includes(k));XB.w=null}
 /* words of the sources in the charts: from each time, and in each corpus */
 function xbWords(){if(XB.w)return XB.w;const L=[],c={},add=(k,a,z,w)=>{L.push([a,z,w]);c[k]=(c[k]||0)+w};XB.src.forEach(s=>s==='dic'?Object.values(XB.f.dicta).forEach(v=>add(XB.f.corpora[v[0]],v[1],v[2],v[3])):XB.f.words[s].forEach(([y,w])=>add(XB_C[s],y,y,w)));return XB.w={L,c,k:XB.src.join('')}}
 const xbCorpW=k=>xa().length?xbWords().c[k]||0:0;
 /* loads them, then draws the charts that count them again */
-function xbLoad(){if(!xbWant()||XB.busy)return;if(XB.key&&XB.key===MX.key&&XB.uk===useKey())return;if(XB.bad&&XB.bad===useKey())return;
+function xbLoad(){if(!xbWant()||XB.busy)return;if(xbOk())return;if(XB.bad&&XB.bad===useKey())return;
+ const P=xbPk();if(P){XB.busy=true;xbFile().then(()=>{XB.busy=false;if(P!==xbPk())return xbLoad();XB.pk=P;XB.uk=P.uk;XB.rows=P.rows.map(([x,corp,t,a,z,n,w])=>({corp,t,a,z,n,p:'',x,w}));XB.src=P.src;XB.fail=[];xbSum();xbShow();setTimeout(xbWarm,3000)},()=>{XB.busy=false;XB.bad=useKey();xbShow()});return}
  XB.busy=true;Promise.all([xbFile(),mxLoad()]).then(()=>{XB.busy=false;xbSoon()},()=>{XB.busy=false;XB.bad=useKey();xbShow()})}
-function xbSoon(){if(XB.q)return;XB.q=1;requestAnimationFrame(()=>{XB.q=0;if(!xbWant()||!XB.f||MX.ixBusy||MX.done!==MX.key||!MX.yr)return;const x=mxWord();if(!x||!MX.key.startsWith([x.l,x.w].join())||!MX.key.endsWith(useKey())||XB.key===MX.key)return;xbBuild();XB.bad=XB.src.length?0:useKey();XB.key=MX.key;XB.uk=useKey();xbShow()})}
+/* once a saved example's charts are up, looks its word up in the index, so that Passages has the other sources ready */
+function xbWarm(){const c=navigator.connection;if(XB.pk&&XB.pk===xbPk()&&!(c&&c.saveData))mxLoad()}
+function xbSoon(){if(XB.q)return;XB.q=1;requestAnimationFrame(()=>{XB.q=0;if(!xbWant()||!XB.f||MX.ixBusy||MX.done!==MX.key||!MX.yr)return;const x=mxWord();if(!x||!MX.key.startsWith([x.l,x.w].join())||!MX.key.endsWith(useKey())||xbOk())return;xbBuild();XB.bad=XB.src.length?0:useKey();XB.key=MX.key;XB.uk=useKey();xbShow()})}
 function xbShow(){if(!S.vis||S.wd||$('#useBox').hidden)return;csDraw();renderTimeline();drawTreemap();drawStream();drawFirst();drawBooks();drawSets();drawFR();queueHid()}
 function xbSet(v){if(v==='again'){XB.bad=0;XB.key='';MX.key='';csDraw();return}if(v===XB.v)return;XB.v=v;CSL.on=false;store.set('xs',v);track('chart-sources',{by:v});xbShow();csHash()}
 function xbGo(p){const x=xa().find(x=>x.corp===p||x.corp+'/'+x.t===p);if(!x||S.hb.some(b=>b.key===p||b.key.startsWith(p+'/')))return false;MX.src=x.x;S.page=S.cpage=0;setTab(false);const n=$('#mxSrc');if(n)n.scrollIntoView({block:'center'});return true}
 function xbDraw(){
  const he=HEB.test(S.q),can=!!xbCan();document.querySelectorAll('#xsBox [data-xs]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.xs===(can?XB.v:'sef'));b.disabled=!can&&b.dataset.xs==='all'});xbLoad();
- const n=$('#xsNote'),X=xa(),on=XB.key===MX.key&&XB.uk===useKey()&&XB.v==='all'&&can,c=k=>X.reduce((s,x)=>s+(x.x===k?x.n:0),0),L=on?XB.src.filter(c).map(k=>`${c(k).toLocaleString()} from ${k==='by'||k==='iip'?'':'the '}${k==='iip'?'ancient inscriptions':XB_S[k]}`):[];$('#xsMore').hidden=!X.length;
+ const n=$('#xsNote'),X=xa(),on=xbOk()&&XB.v==='all'&&can,c=k=>X.reduce((s,x)=>s+(x.x===k?x.n:0),0),L=on?XB.src.filter(c).map(k=>`${c(k).toLocaleString()} from ${k==='by'||k==='iip'?'':'the '}${k==='iip'?'ancient inscriptions':XB_S[k]}`):[];$('#xsMore').hidden=!X.length;
  if(!can)n.textContent=!he?'The other sources are in Hebrew and Aramaic, so charts for this search count Sefaria only.':S.filters.length||S.cent!==null?'While the results are narrowed, the charts count Sefaria only.':'For this kind of search, the charts count Sefaria only.';
  else if(XB.v==='sef')n.textContent='The charts leave out the Dicta library, Project Ben-Yehuda, the Cairo Geniza, the Dead Sea Scrolls and ancient inscriptions.';
  else if(XB.bad)n.innerHTML='The other sources couldn’t be loaded, so the charts count Sefaria only. <button type="button" class="linkbtn" data-xs="again">Try again</button>';
@@ -4401,7 +4412,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-cv],[data-
 const v3tip=(r,extra)=>{const t=String(r.frag||'').replace(/<[^>]+>/g,'').slice(0,90);return`<b>${esc(r.ref)}</b>${esc(yLabel(rowYear(r)))}${extra||''}${t?`<div dir="${dirOf(t)}">${esc(t)}…</div>`:''}`};
 /* the same word counts as the flat map, reduced to three dimensions instead of two, with groups found in 3D */
 async function clusters3d(K){
- const heb=HEB.test(S.q),ST=heb?STOP_HE:STOP_EN,use=K.pts.map(p=>({w:ctxWords(p.r,heb,ST)})),df=new Map();use.forEach(d=>new Set(d.w).forEach(w=>df.set(w,(df.get(w)||0)+1)));
+ const heb=HEB.test(S.q),ST=stopFor(K.pts.map(p=>p.r),heb),use=K.pts.map(p=>({w:ctxWords(p.r,heb,ST)})),df=new Map();use.forEach(d=>new Set(d.w).forEach(w=>df.set(w,(df.get(w)||0)+1)));
  const vocab=[...df].filter(x=>x[1]>=3&&x[1]<use.length*.5).sort((a,b)=>b[1]-a[1]).slice(0,300).map(x=>x[0]),vi=new Map(vocab.map((w,i)=>[w,i]));
  const X=use.map(d=>{const v=new Array(vocab.length).fill(0);d.w.forEach(w=>{const i=vi.get(w);if(i!==undefined)v[i]++});let q=0;v.forEach((x,i)=>{if(x){v[i]=x*Math.log(use.length/df.get(vocab[i]));q+=v[i]*v[i]}});q=Math.sqrt(q)||1;return v.map(x=>x/q)});
  const emb=await umapWorker(X,Math.min(15,X.length-1),()=>U.clusters===K,3);if(!emb)return null;return group3d(v3fit(emb),use)}
@@ -4442,7 +4453,7 @@ function ctxWords(r,heb,STOP){
 }
 async function loadClusters(live){
  if(exLive()&&EX.on.clusters&&U.sampleRows){const by=new Map(U.sampleRows.map(r=>[r.ref,r])),c=EX.on.clusters;if(c.few)return c;const pts=c.pts.map(([ref,x,y,k])=>({r:by.get(ref),x,y,c:k}));if(pts.every(p=>p.r))return{pts,cent:c.cent,labels:c.labels,n:c.n}}
- let rows=U.sampleRows||[];if(rows.length>CL_CAP){const st=rows.length/CL_CAP;rows=Array.from({length:CL_CAP},(_,i)=>rows[Math.floor(i*st)])}const heb=HEB.test(S.q),STOP=heb?STOP_HE:STOP_EN;
+ let rows=U.sampleRows||[];if(rows.length>CL_CAP){const st=rows.length/CL_CAP;rows=Array.from({length:CL_CAP},(_,i)=>rows[Math.floor(i*st)])}const heb=HEB.test(S.q),STOP=stopFor(rows,heb);
  const docs=rows.map(r=>({r,w:ctxWords(r,heb,STOP)})).filter(d=>d.w.length>=2);
  if(docs.length<40)return{few:true,n:docs.length};
  const df=new Map();docs.forEach(d=>new Set(d.w).forEach(w=>df.set(w,(df.get(w)||0)+1)));
@@ -5734,13 +5745,13 @@ async function cmRun(){const tok=CM.tok,live=()=>tok===CM.tok,a=S.q,b=CM.b,bad=c
 /* three words to compare with, worked out afresh for each search from about 840 of its own passages. A word scores for turning up near the searched one,
    more for being joined to it (X and Y, X ו-Y), counted by different surroundings so that one much-quoted phrase counts once, and at most three times a book; then the number of passages each word has
    takes the edge off words that are common everywhere. */
-async function cmSug(q,ex){const heb=HEB.test(q),STOP=heb?STOP_HE:STOP_EN;let bk,n;
+async function cmSug(q,ex){const heb=HEB.test(q);let bk,n;
  if(!ex&&cmHave(q)){bk=new Map(S.hb.map(x=>[x.key,x.doc_count]));n=cmSum0(S.hb)}else{const o=await cmWord(q,ex);bk=o.hb;n=cmN0(bk)}
  if(!n)return[];const pF=cmFreq();
  /* Sefaria's broad Hebrew matching can be mostly about another word: ענן (cloud) brings back ענין (matter). When the word itself is a small part of the count, only exact matches are read */
  if(!ex&&heb&&cmOne(q)&&cmWith(q,()=>settings().field)==='naive_lemmatizer'&&n>2000&&((await pF).get(parseQ(q).text)||500)<n*.3&&(await pF).size){const l=await cmSug(q,true);if(l.length>2)return l}
  let src;if(!ex&&q===S.q&&U.key===useKey()&&U.an&&U.sampleRows)src=U.sampleRows;else{const g=cmPages(q,bk,ex);await cmQuorum(g.ps,Math.ceil(g.ps.length*.75),Math.ceil(g.ps.length/2),3000);src=[...g.rows.values()]}
- const rows=new Map(src.map((r,i)=>[i,r]));
+ const STOP=stopFor(src,heb),rows=new Map(src.map((r,i)=>[i,r]));
  const abbr=new Map(),forms=new Set(),seen=new Map(),T=[];
  rows.forEach(r=>{const t=toks(r.frag);if(!t.some(x=>x.hit))return;t.bk=r.path;T.push(t);t.forEach(x=>{if(x.hit)forms.add(x.w);seen.set(x.w,(seen.get(x.w)||0)+1)});if(heb)for(const m of r.frag.replace(/<[^>]+>/g,'').matchAll(/[א-ת]+["״׳'’]+[א-ת]*/g)){const w=m[0].replace(/["״׳'’]/g,'');abbr.set(w,(abbr.get(w)||0)+1)}});
  const skip=w=>HEB.test(w)!==heb||CMAND.has(w)||STOP.has(w)||CMSKIP.has(w)||CMCITE.has(w)||CMFILL.has(w)||/\d/.test(w)||w.length<(heb?2:3)||(abbr.get(w)||0)>(seen.get(w)||0)*.5;
