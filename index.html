@@ -184,7 +184,7 @@ html body header :is(#qtMsg,#ckMsg){grid-row:3}
 /* the results tabs have a line to themselves at every width; the order buttons (Most connected...) sit in their own row under it */
 html body .results>.sech{border-bottom:0;padding-bottom:0}html body .results>.sech .rtabs{flex:1 1 100%;order:-1;margin-bottom:0;border-bottom:3px solid var(--line)}html body .results>.sech .rtabs button{margin-bottom:-3px}
 @media(max-width:359px){html body .results>.sech .rtabs:has(>:nth-child(5)){flex-wrap:wrap;overflow:visible}html body .results>.sech .rtabs:has(>:nth-child(5)) button{flex:1 1 auto;margin-bottom:0}#rank{flex-wrap:wrap}html body #rank button{flex:1 1 40%}}
-/* under the search box, always open: two choices, each with one line that follows the choice, then the shortcuts */
+/* behind the Advanced button: two choices, each with one line that follows the choice, then the shortcuts */
 #opts .av{padding:0 0 14px}#opts .av>b{display:block;margin-bottom:8px;font-size:15px}
 .avc{display:flex;flex-wrap:wrap;gap:8px}html body #opts .avc label{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 14px;border:1px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.07);color:#fff;font-weight:500;font-size:15px;line-height:1.2;cursor:pointer}
 #opts .avc input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}html body #opts .avc label:hover{background:rgba(255,255,255,.17)}html body #opts .avc label:has(:checked){background:#fff;border-color:#fff;color:#26334f}.avc label:has(:focus-visible){outline:2px solid #fff;outline-offset:2px}
@@ -443,6 +443,7 @@ body.tracing main>.results{display:none}
    <span id="scopeChips" style="display:contents"></span><button type="button" id="scopeBtn" aria-expanded="false" aria-controls="rg">Whole library ▾</button>
    <button type="button" id="srcBtn" aria-expanded="false" aria-controls="srcBox">All sources ▾</button>
    <button type="button" id="langBtn" aria-expanded="false" aria-controls="langBox">Languages ▾</button>
+   <button type="button" id="advBtn" aria-expanded="false" aria-controls="opts">Advanced ▾</button>
   </div>
   <div id="qtBox" hidden>
    <label for="qtIn">Paste a quotation to find where it appears, even when the wording differs</label>
@@ -484,7 +485,7 @@ body.tracing main>.results{display:none}
    <div id="langWks" aria-live="polite"></div>
    <p>A search finds passages only in works translated into that language. Accents are ignored. All forms of a word are found in Hebrew only.</p>
   </div>
-  <div id="opts">
+  <div id="opts" hidden>
    <div class="av" role="radiogroup" aria-labelledby="advM"><b id="advM">Forms of the word</b>
     <div class="avc"><label><input type="radio" name="match" value="lemma" id="mLemma">All forms</label><label><input type="radio" name="match" value="exact" id="mExact">Exact spelling</label></div>
     <p class="avh" data-for="lemma">In Hebrew, <bdi lang="he">חסד</bdi> also finds <bdi lang="he">בחסד</bdi> and <bdi lang="he">החסד</bdi>.</p><p class="avh" data-for="exact"><bdi lang="he">חסד</bdi> finds only <bdi lang="he">חסד</bdi>.</p></div>
@@ -2057,7 +2058,7 @@ async function search(page=0,fromInput=false){
  const req=++S.req;S.err=null;
  if(page===0){await oriPrep();await fmPrep();if(req!==S.req)return}
  if(page===0&&(EX.want===S.q||EX.on)){await exUse(!oriInc()&&!fmInc()&&(EX.want===S.q||(EX.on&&EX.on.q===S.q))?S.q:'');if(req!==S.req)return}
- if(QP().bad){status(QP().bad+' See “Shortcuts you can type” under the search box.');return}
+ if(QP().bad){status(QP().bad+' See “Shortcuts you can type” under Advanced.');return}
  if(page===0){trSearch();loadSB();if(fromInput){FB.n++;store.set('fbN',FB.n)}}
  S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
  if(page===0){S.tl=null;S.more={c:false,b:false};S.searchedAt=today();nextViews();if(EDT.key!==useKey()){EDT.key=useKey();edClear()}if(CSL.want!=null){csApply(CSL.want);CSL.want=null;CSL.on=true;csDraw()}loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.par=null;U.parSel=-1;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.tr=null;U.clusters=null;U.heat=null;U.err={}}}
@@ -6254,7 +6255,7 @@ $('#srcMenu').innerHTML='<li><b>Sefaria<small>the main library</small></b><em>Al
 $('#srcMore').textContent=`${SRC.length-1-SRC_TX.length} more sources add pictures, recordings, definitions and other cards.`;
 srcList();
 /* the menus under the search box open one at a time */
-const MENUS=[['#srcBtn','#srcBox'],['#langBtn','#langBox']],menuSet=(b,x,on)=>{$(x).hidden=!on;$(b).setAttribute('aria-expanded',String(on))};
+const MENUS=[['#srcBtn','#srcBox'],['#langBtn','#langBox'],['#advBtn','#opts']],menuSet=(b,x,on)=>{$(x).hidden=!on;$(b).setAttribute('aria-expanded',String(on))};
 MENUS.forEach(([b,x])=>{$(b).addEventListener('click',()=>{const on=$(x).hidden;MENUS.forEach(([c,y])=>menuSet(c,y,on&&c===b))});$(x).addEventListener('keydown',e=>{if(e.key==='Escape'){menuSet(b,x,false);$(b).focus()}})});
 $('#scopeBtn').addEventListener('click',()=>MENUS.forEach(([b,x])=>menuSet(b,x,false)));
 document.addEventListener('change',e=>{const i=e.target.closest('[data-srcid]');if(!i)return;i.checked?srcOff.delete(i.dataset.srcid):srcOff.add(i.dataset.srcid);srcSync();srcApply();track('source',{id:i.dataset.srcid,on:i.checked})});
