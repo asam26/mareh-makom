@@ -152,7 +152,7 @@ header{background:var(--band);color:#fff;padding-block:18px 36px}
 .lname{height:56px!important}
 .top .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
 h1{font:700 clamp(30px,4.4vw,48px)/1.08 var(--he);margin:12px 0 6px}
-.lede{margin:22px 0 40px;color:rgba(255,255,255,.86);max-width:60ch;font-size:clamp(18px,1.2vw + 12px,23px);line-height:1.55}
+.lede{text-wrap:balance;margin:22px 0 40px;color:rgba(255,255,255,.86);max-width:60ch;font-size:clamp(18px,1.2vw + 12px,23px);line-height:1.55}
 form.q{display:flex;gap:8px;flex-wrap:wrap}
 form.q input{flex:1 1 320px;min-height:52px;padding:10px 16px;border-radius:12px;border:0;background:#fbf7ef;color:#2b2420;font-size:19px;color-scheme:light}
 form.q input:lang(he),form.q input[dir=rtl]{font-family:var(--he);font-size:21px}
@@ -386,7 +386,7 @@ body.tracing main>.results{display:none}
    <div class="hmf"><h2 id="hmH"><bdi lang="he" dir="rtl">מראה מקום</bdi> passages citing one another</h2><span id="hmTip"></span><button type="button" id="hmGo" aria-label="See all charts for מראה מקום">See all charts</button></div>
   </section>
     <h1>Explore a word or phrase<br>across Jewish textual history</h1>
-  <p class="lede">Count, chart and map every result. <br>Narrow them by corpus, book or century. <br>Tag, annotate and export what you need.</p>
+  <p class="lede">Follow a word through more than 500 million words of Jewish texts. See when it appears, where it was written, and who quotes whom.</p>
   <div class="exs" id="exs" role="group" aria-label="Example searches">
    <span>Try an example:</span>
    <button type="button" data-exq="קול דממה דקה"><b lang="he" dir="rtl">קול דממה דקה</b></button>
@@ -1368,7 +1368,8 @@ dialog input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--
    <div><dt>Use it in Claude</dt><dd>Connect Mareh Makom to the AI assistant Claude, and it can look up words and quotations here while it answers you. <a href="connect/">See how to connect it</a></dd></div>
   </dl>
   <h3>Where the texts come from</h3>
-  <p>Searches run on <a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria</a>’s free library, through its public API. Other open collections add to it, such as the Dead Sea Scrolls, the Princeton Geniza Project and Project Ben-Yehuda. <button type="button" class="linkbtn" data-src="about">See all data sources</button></p>
+  <p>You can search more than 500 million words here, one of the largest free, searchable collections of Jewish texts. It starts with <a href="https://www.sefaria.org" target="_blank" rel="noopener">Sefaria</a>’s free library and adds rabbinic books from Dicta, Hebrew literature from Project Ben-Yehuda, the Dead Sea Scrolls, papers from the Cairo Geniza and ancient inscriptions.</p>
+  <p>The total is our own count. It includes texts that appear in more than one collection, and pages read by computer, which have some mistakes. Each source keeps its own license, and some allow only non-commercial use. <button type="button" class="linkbtn" data-src="about">See all data sources</button></p>
   <p>Powered by Sefaria and <a href="https://powered-by.sefaria.org/projects/219-mahre-makom" target="_blank" rel="noopener">listed in the Powered by Sefaria gallery</a>. An independent project, not run by Sefaria.</p>
   <h3 id="numbers" tabindex="-1">How far to trust it</h3>
   <p>Counts are exact, apart from a few very common words marked “about”. Dates and places are the ones Sefaria gives each book, and scholars dispute some of them. Some charts read a sample of the passages, and a few features rely on software that makes mistakes. Each one says so where it applies.</p>
