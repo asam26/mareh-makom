@@ -335,7 +335,7 @@ body.tracing main>.results{display:none}
 .edchip{font-size:12.5px;font-weight:600;padding:2px 9px;border:1px solid var(--ochre);border-radius:999px;background:var(--soft)}
 @media(max-width:560px){#edDlg{padding:12px}#edTab th,#edTab td{padding:4px 5px}#edTab input[type=number]{width:58px;padding:4px 5px;appearance:textfield;-moz-appearance:textfield}#edTab input::-webkit-inner-spin-button{display:none}#edTab td.wn{min-width:104px}#edTab td.wn+td.wn{min-width:96px}#edSlot>.chart{max-height:40vh}}
 #cset{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-#cset .csr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}#cset .csr b{font-size:15px}
+#xsBox{padding:0 0 14px}#cset #xsMore{margin:8px 0 0}#cset .csr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}#cset .csr b{font-size:15px}
 #cset p{margin:8px 0 0;font-size:14px;line-height:1.5;color:var(--mute);max-width:78ch}#cset p b{color:var(--ink)}
 #cset .csa{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 0;align-items:center;font-size:14px}#cset .csa button{min-height:36px}
 .usvg.books .used{stroke:var(--ink);stroke-width:2.5}
@@ -1069,7 +1069,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
   </div>
   <p class="small" id="qtHint" hidden>Is this a quotation? <button type="button" class="linkbtn">Trace it</button> to find it even where the wording differs.</p>
   <nav id="jump" aria-label="Chart sections" hidden><span>Jump to</span><button type="button" data-jump="secWhen">When</button><button type="button" data-jump="secWhere">Where</button><button type="button" data-jump="secWords">Words</button><button type="button" data-jump="secToday">Today</button><button type="button" data-jump="lkBox">Citations</button><button type="button" data-wj data-jump="twCard" hidden>Meaning</button><button type="button" data-wj data-jump="jelCard" hidden>Jewish English</button><button type="button" data-wj data-jump="scCard" hidden>Letters</button><button type="button" data-wj data-jump="psCard" hidden>Sound</button><button type="button" data-wj data-jump="twfCard" hidden>Forms</button><button type="button" data-wj data-jump="trCard" hidden>Translations</button><button type="button" data-wj data-jump="gemCard" hidden>Gematria</button><button type="button" data-wj data-jump="jeCard" hidden>Background</button></nav>
-  <div id="cset" role="group" aria-label="Settings for every chart" hidden><div class="csr"><b id="csL">Date each book by the</b><span class="seg2 sm" role="group" aria-labelledby="csL"><button type="button" data-dm="first">Earliest year</button><button type="button" data-dm="mid">Middle year</button><button type="button" data-dm="last">Latest year</button></span></div><p id="csNote" aria-live="polite"></p><div class="csa"><button type="button" class="linkbtn" id="csCopy">Copy a link to these charts</button><button type="button" class="linkbtn" id="csReset">Reset chart settings</button><span id="csMsg" class="muted" role="status"></span></div></div>
+  <div id="cset" role="group" aria-label="Settings for every chart" hidden><div id="xsBox"><div class="csr"><b id="xsL">Count results from</b><span class="seg2 sm" role="group" aria-labelledby="xsL"><button type="button" data-xs="all">All sources</button><button type="button" data-xs="sef">Sefaria only</button></span></div><p id="xsNote" aria-live="polite"></p><details class="cmore" id="xsMore"><summary>How the other sources are dated</summary><p></p></details></div><div class="csr"><b id="csL">Date each book by the</b><span class="seg2 sm" role="group" aria-labelledby="csL"><button type="button" data-dm="first">Earliest year</button><button type="button" data-dm="mid">Middle year</button><button type="button" data-dm="last">Latest year</button></span></div><p id="csNote" aria-live="polite"></p><div class="csa"><button type="button" class="linkbtn" id="csCopy">Copy a link to these charts</button><button type="button" class="linkbtn" id="csReset">Reset chart settings</button><span id="csMsg" class="muted" role="status"></span></div></div>
   <div id="hidBar" role="group" aria-label="Hidden charts" hidden></div>
   <p id="fewBar" hidden></p>
   <div class="chart" id="sbCard" hidden><div class="cardh"><h3 id="sbH">Books that use every word</h3><span class="seg2 sm" role="group" aria-label="Sort books"><button type="button" data-sbs="both">Most of both</button><button type="button" data-sbs="az">A to Z</button></span></div><p class="cnote" id="sbNote"></p><div id="sb"></div></div>
@@ -1078,7 +1078,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     <div class="pshead"><h2 id="secWhenH" tabindex="-1">When it appears</h2><span class="seg2 sm tgSeg" role="group" aria-label="Group time by"><button type="button" data-tg="century">By century</button><button type="button" data-tg="era">By era</button></span></div>
     <div id="whenTop">
     <div class="chart" id="tlBox"><div class="tlhead"><h3 id="tlH">When it appears, by century</h3><button class="btn" id="tlBtn" type="button" hidden>Look up dates</button></div><div class="subseg"><span>Count by</span><span class="seg2 sm" role="group" aria-label="Count by"><button type="button" data-tlr="n">Results</button><button type="button" data-tlr="r">Per 100,000 words</button></span></div><div id="tlMsg"></div><p class="finding" id="tlFind"></p><div id="tl"></div><div id="tlUns" hidden></div><div id="tlBy" hidden></div></div>
-    <div class="chart" id="firstCard"><div class="cardh"><h3>Earliest appearance in each corpus</h3></div><p class="cnote">The oldest dated result in each corpus, starting with the earliest. Dates are when Sefaria says each book was written.</p><div id="first"></div></div>
+    <div class="chart" id="firstCard"><div class="cardh"><h3>Earliest appearance in each corpus</h3></div><p class="cnote">The oldest dated result in each corpus, starting with the earliest. Dates are when each book was written, as Sefaria or another source gives them.</p><div id="first"></div></div>
     </div>
     <div class="pgrid">
     <div class="chart wide" id="streamCard"><div class="cardh"><h3>Which corpora use it over time</h3><span class="seg2 sm" role="group" aria-label="Show"><button type="button" data-st="n">Counts</button><button type="button" data-st="p">Share</button></span></div><p class="cnote" id="stNote"></p><div id="stream"></div><div class="legend" id="stLegend"></div></div>
@@ -1712,18 +1712,18 @@ const edDt=x=>[x.a??x.z,x.z??x.a].filter(v=>v!=null),edD=t=>{const e=EDT.b.get(t
 /* the year a book is charted at: null when undated, undefined when it was left out */
 function bookYear(path,y0=null){const t=path.split('/').pop(),e=edB()&&EDT.b.get(t);if(e)return e.out?undefined:dmY(edD(t));return dmOn()?dmBook(t)??null:(dmBook(t,'first')??y0)}
 /* the books with their edited numbers. edSwap lets a chart that reads S.buckets draw from them; colors still go by the books as they were */
-function edBk(){if(!edB()||!S.buckets.length||EDT.src)return S.buckets;const C=EDT.bk;if(C&&C.of===S.buckets&&C.v===EDT.ver)return C.L;
- const L=[];S.buckets.forEach(b=>{const e=EDT.b.get(b.key.split('/').pop());if(!e)L.push(b);else if(!e.out&&e.n>0)L.push({...b,doc_count:e.n})});EDT.add.forEach(x=>{if(!x.out&&x.t&&x.n>0)L.push({key:x.corp+'/'+x.t,doc_count:x.n,add:x})});EDT.bk={of:S.buckets,v:EDT.ver,L};return L}
-function edSwap(f){if(EDT.src||!edB())return f();const B=S.buckets,L=edBk();EDT.src=B;S.buckets=L;try{return f()}finally{S.buckets=B;EDT.src=null}}
+function edBk(){const X=xa();if(!edB()&&!X.length||!S.buckets.length||EDT.src)return S.buckets;const C=EDT.bk;if(C&&C.of===S.buckets&&C.v===EDT.ver&&C.x===X)return C.L;
+ const L=[];S.buckets.forEach(b=>{const e=EDT.b.get(b.key.split('/').pop());if(!e)L.push(b);else if(!e.out&&e.n>0)L.push({...b,doc_count:e.n})});EDT.add.forEach(x=>{if(!x.out&&x.t&&x.n>0)L.push({key:x.corp+'/'+x.t,doc_count:x.n,add:x})});if(X.length)L.push(...XB.bk);EDT.bk={of:S.buckets,v:EDT.ver,x:X,L};return L}
+function edSwap(f){if(EDT.src||!edB()&&!xa().length)return f();const B=S.buckets,L=edBk();EDT.src=B;S.buckets=L;try{return f()}finally{S.buckets=B;EDT.src=null}}
 /* a book's dates and place after edits */
-const edX=(b,x)=>{if(!edB())return x;if(b.add)return{d:edDt(b.add),p:b.add.p||''};const t=b.key.split('/').pop(),e=EDT.b.get(t);return e?{...x,d:edD(t),p:e.p??((x&&x.p)||'')}:x};
+const edX=(b,x)=>{if(b.add)return{d:edDt(b.add),p:b.add.p||''};if(!edB())return x;const t=b.key.split('/').pop(),e=EDT.b.get(t);return e?{...x,d:edD(t),p:e.p??((x&&x.p)||'')}:x};
 /* words of the books left out, so rates don't count them */
 const edOutW=(path,li)=>!edB()?0:[...(EDT.src||S.buckets)].reduce((a,b)=>{const t=b.key.split('/').pop(),e=EDT.b.get(t);return a+(e&&e.out&&(!path||b.key===path||b.key.startsWith(path+'/'))?((WORDS.b[t]||[])[li]||0):0)},0);
 /* any other table: its rows with the edits in */
 function edL(k,L){if(!edOn(k))return L;const E=edS(k),o=[];L.forEach(x=>{const e=E.m.get(edId(k,x));if(!e)o.push(x);else if(!e.out)o.push({...x,...e})});E.add.forEach(x=>{if(!x.out)o.push({...x,add:1})});return o}
 const edId=(k,o)=>EDK[k].id.map(f=>o[f]).join('\u0001');
 /* counts by year after the chosen date and any edits: each book's results are taken off its earliest year and put on the new one */
-function dmYears(years,buckets,add=[]){if(!years||!(dmOn()||edB()))return years;const m=new Map(years.map(b=>[b.key,b.doc_count])),none=[...m.keys()].find(k=>validYear(k)==null)??0;
+function dmYears(years,buckets,add=[]){if(!years||!(dmOn()||edB()||add.length))return years;const m=new Map(years.map(b=>[b.key,b.doc_count])),none=[...m.keys()].find(k=>validYear(k)==null)??0;
  buckets.forEach(b=>{const t=b.key.split('/').pop(),e=EDT.b.get(t),d=(catInfo(t)||{d:[]}).d,a=d.length?d[0]:none;if(!e&&(!d.length||a===dmY(d)))return;const n=Math.min(b.doc_count,m.get(a)||0);if(!e&&!n)return;m.set(a,(m.get(a)||0)-n);if(e&&e.out)return;
   const y=dmY(edD(t))??none;m.set(y,(m.get(y)||0)+(e&&e.n!==b.doc_count?e.n:n))});
  add.forEach(x=>{const y=dmY([x.a??x.z,x.z??x.a].filter(v=>v!=null))??none;if(!x.out)m.set(y,(m.get(y)||0)+x.n)});
@@ -1731,7 +1731,7 @@ function dmYears(years,buckets,add=[]){if(!years||!(dmOn()||edB()))return years;
 /* words and phrases: two rows given the same spelling are added together */
 function edW(k,map){if(!edOn(k))return map;const o=new Map();edL(k,[...map].map(([w,n])=>({w,n}))).forEach(({w,n})=>{if(w&&n>0)o.set(w,(o.get(w)||0)+n)});return o}
 const edAn=A=>A&&['near','phr','forms'].some(edOn)?{...A,near:edW('near',A.near),phr:edW('phr',A.phr),forms:edW('forms',A.forms)}:A;
-const chartYears=()=>dmYears(S.years,S.buckets,EDT.add);
+const chartYears=()=>dmYears(S.years,S.buckets,adds());
 function centKey(y){if(y===null||y===undefined)return 'u';return y>0?Math.floor((y-1)/100):-(Math.floor((-y-1)/100)+1)}
 function ord(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
 /* books whose dates in Sefaria are far from what scholars usually say. Sefaria's dates stay in every count and chart (Andrew's choice, Dec 2026); these add a warning. [the year Sefaria's search uses, the usual scholarly date]. Sources are in UNS_SRC, linked under the timeline. The MCP server reads this line too */
@@ -1777,7 +1777,7 @@ function renderTimeline(){soDraw();drawBy();drawUns();
  const btn=$('#tlBtn');if(!S.tlBusy){btn.hidden=!S.tlNeed.length;btn.textContent=`Date ${S.tlNeed.length} more book${S.tlNeed.length===1?'':'s'}`}
  if(!S.tl){$('#tl').innerHTML='';return}
  if(S.vis&&U.tg==='era'){renderEraTl();return}
- const CT=cmpTime('y'),useAgg=S.years.length&&(!S.collected||CT||edB()||dmOn()&&!rtOn('tl'));
+ const CT=cmpTime('y'),useAgg=S.years.length&&(!S.collected||CT||edB()||xa().length||dmOn()&&!rtOn('tl'));
  const rows=(S.collected||S.rows);
  const counts=new Map();let und=0;
  if(useAgg)chartYears().forEach(b=>{const k=centKey(validYear(b.key));if(k==='u')und+=b.doc_count;else counts.set(k,(counts.get(k)||0)+b.doc_count)});
@@ -1800,7 +1800,7 @@ function renderTimeline(){soDraw();drawBy();drawUns();
  $('#tl').innerHTML=`<div class="ctl">${cols.join('')}</div><div class="tlax"><span>${esc(centShort(lo))}</span>${hi-lo>3?`<span>${esc(centShort(mid))}</span>`:''}<span>${esc(centShort(hi))}</span></div>`+(und?`<button type="button" class="und${S.cent==='u'?' on':''}" data-c="u">Undated: ${und.toLocaleString()}</button>`:'');
  if(S.tlBusy)return;
  const tot=useAgg?[...counts.values()].reduce((a,b)=>a+b,0)+und:rows.length,dated=tot-und;
- $('#tlMsg').textContent=S.cent!==null?(useAgg?(S.centRows?`Showing all ${S.centRows.length.toLocaleString()} passages from ${S.cent==='u'?'undated works':centLabel(S.cent)}. Click the column again to clear.`:`Loading every passage from ${S.cent==='u'?'undated works':centLabel(S.cent)}…`):`Showing ${S.cent==='u'?'undated passages':centLabel(S.cent)} only; click again to clear.`):'';
+ $('#tlMsg').textContent=S.cent!==null?(useAgg?(S.centRows?`Showing all ${S.centRows.length.toLocaleString()} ${xa().length?'Sefaria ':''}passages from ${S.cent==='u'?'undated works':centLabel(S.cent)}. Click the column again to clear.`:`Loading every passage from ${S.cent==='u'?'undated works':centLabel(S.cent)}…`):`Showing ${S.cent==='u'?'undated passages':centLabel(S.cent)} only; click again to clear.`):'';
  if(S.cent!==null)say('#tlMsg',$('#tlMsg').textContent);else if(rt)say('#tlMsg',`More writing survives from some centuries than others. Here taller bars mean more results in every 100,000 words, so no century stands out just because more of it survives.${thin?' Striped bars have too little text to compare.':''} ${tapW()} a bar to see only its results.`,perMore(PW,'century',thin));else say('#tlMsg',`${rtErr}Each bar is a century. Taller bars mean more results in books written then. ${tapW()} a bar to see only its results.`,DATED);
 }
 /* ---------- search ---------- */
@@ -1845,12 +1845,12 @@ async function search(page=0,fromInput=false){
  }catch(e){if(req!==S.req)return;busy(false);if(page===0){S.total=S.hits=0;S.once=null;S.est=false;S.hb=[];S.hy=[];S.rows=[];S.buckets=[]}S.err={msg:netErr(e),retry:()=>search(page)};$('#list').classList.remove('loading');$('#narrowBox').classList.remove('loading');render();if(go)toRes()}
 }
 /* chart settings a link carries. Views that change by themselves from one search to the next are always written down; the rest only when changed */
-const CS=[['d',()=>DM.v,v=>{DM.v=v},['first','mid','last']],['t',()=>U.tg,v=>{U.tg=v},['century','era']],['l',()=>RATE.tl,v=>{RATE.tl=v},['n','r']],['e',()=>CNT,v=>{if(v!==CNT)setCnt(v,1)},['once','all']],['w',()=>S.rt,v=>{S.rt=v},['tm','sun','rate','cmp'],1],['u',()=>RATE.sun,v=>{RATE.sun=v},['n','r']],['s',()=>U.st,v=>{U.st=v},['n','p'],1],['p',()=>U.pv,v=>{U.pv=v},['list','cloud','3d'],1],['n',()=>U.nv,v=>{U.nv=v},['list','cloud','3d'],1],['k',()=>RK.v,v=>{RK.v=v},['x','n']],['c',()=>U.cc||'corpus',v=>{U.cc=v},['corpus','era'],1],['g',()=>GEM.v,v=>{GEM.v=v},['list','cloud','3d'],1],['gm',()=>GEM.m,v=>{GEM.m=v},['standard','gadol','katan']],['gf',()=>GEM.f,v=>{GEM.f=v},['written','noprefix']],['v',()=>AS3.cl?'3d':'2d',v=>{AS3.cl=v==='3d'},['2d','3d']],['a',()=>AS3.arc?'3d':'2d',v=>{AS3.arc=v==='3d'},['2d','3d']],['f',()=>RATE.fl,v=>{RATE.fl=v},['n','r']],['pr',()=>U.pv2||'n',v=>{U.pv2=v},['n','r']]];
+const CS=[['x',()=>XB.v,v=>{XB.v=v},['all','sef']],['d',()=>DM.v,v=>{DM.v=v},['first','mid','last']],['t',()=>U.tg,v=>{U.tg=v},['century','era']],['l',()=>RATE.tl,v=>{RATE.tl=v},['n','r']],['e',()=>CNT,v=>{if(v!==CNT)setCnt(v,1)},['once','all']],['w',()=>S.rt,v=>{S.rt=v},['tm','sun','rate','cmp'],1],['u',()=>RATE.sun,v=>{RATE.sun=v},['n','r']],['s',()=>U.st,v=>{U.st=v},['n','p'],1],['p',()=>U.pv,v=>{U.pv=v},['list','cloud','3d'],1],['n',()=>U.nv,v=>{U.nv=v},['list','cloud','3d'],1],['k',()=>RK.v,v=>{RK.v=v},['x','n']],['c',()=>U.cc||'corpus',v=>{U.cc=v},['corpus','era'],1],['g',()=>GEM.v,v=>{GEM.v=v},['list','cloud','3d'],1],['gm',()=>GEM.m,v=>{GEM.m=v},['standard','gadol','katan']],['gf',()=>GEM.f,v=>{GEM.f=v},['written','noprefix']],['v',()=>AS3.cl?'3d':'2d',v=>{AS3.cl=v==='3d'},['2d','3d']],['a',()=>AS3.arc?'3d':'2d',v=>{AS3.arc=v==='3d'},['2d','3d']],['f',()=>RATE.fl,v=>{RATE.fl=v},['n','r']],['pr',()=>U.pv2||'n',v=>{U.pv2=v},['n','r']]];
 const csCode=()=>[...CS.filter(([k,get,,all,rot])=>rot||get()!==all[0]).map(([k,get])=>k+'-'+get()),...(S.lg.size!==LGRP.length-1||S.lg.has('auto')?['y-'+([...S.lg].join('_')||'none')]:[])].join('.');
 /* settings from a link are used for this visit and not saved, so the visitor's own choices come back next time */
 function csApply(str){const m=new Map(String(str||'').split('.').map(x=>[x.slice(0,x.indexOf('-')),x.slice(x.indexOf('-')+1)]));CS.forEach(([k,,set,all])=>{const v=m.get(k);set(all.includes(v)?v:all[0])});
  const y=m.get('y');S.lg=new Set(y==null?LGRP.map(g=>g.k).filter(k=>k!=='auto'):y.split('_').filter(k=>LGRP.some(g=>g.k===k)))}
-function csText(){const a=[`books dated by the ${DMN[DM.v]} year Sefaria gives`];if(CNT==='all')a.push('every edition counted');return a.join(', ')}
+function csText(){const a=[`books dated by the ${DMN[DM.v]} year ${xa().length?'known':'Sefaria gives'}`,...(xa().length?['all sources counted']:XB.v==='sef'?['Sefaria only']:[])];if(CNT==='all')a.push('every edition counted');return a.join(', ')}
 /* the same, for one chart */
 function edT(k){if(!edOn(k))return'';const E=edS(k),L=[...E.m.values()],ad=E.add.filter(x=>!x.out).length,o=L.filter(x=>x.out).length,c=L.length-o;return[c&&`${c} row${c===1?'':'s'} changed`,o&&`${o} left out`,ad&&`${ad} added`].filter(Boolean).join(', ')}
 const edText=id=>edKs(id).map(k=>{const t=edT(k);return t&&k==='lk'&&EDC[id]!=='lk'?'links: '+t:t}).filter(Boolean).join('; ');
@@ -2401,11 +2401,14 @@ function stepSecs(k,seen=new Set()){
 const aboutSecs=s=>s<4?'A few seconds':s<55?`About ${Math.max(5,Math.round(s/5)*5)} seconds`:`About ${Math.max(1,Math.round(s/60))} minute${Math.round(s/60)>1?'s':''}`;
 const load=(id,msg)=>{const k=BOXSTEP[id];let sub='';if(k){const s=stepSecs(k);const queued=k!=='sb'&&k!=='gem'&&S.vis&&!(LZ.tok===U.tok&&LZ.run[k]);sub=queued?`Starts when you scroll here · ${aboutSecs(s).toLowerCase()}`:aboutSecs(s)}
  $(id).innerHTML=`<div class="uload" role="status"><span class="uspin" aria-hidden="true"></span><div><b>${esc(msg||'Loading…')}</b>${sub?`<small>${esc(sub)}</small>`:''}</div><i class="uprog" aria-hidden="true"></i></div>`};
+/* with the other sources in, there can be more corpora than colors: the ones without a color join Other */
+function stFold(G){const c=corpusColors(G.map(g=>g.name)),R=G.filter(g=>c(g.name)==='var(--k10)');if(R.length<2){const i=G.findIndex(g=>g.name==='Other');if(i>=0)G.push(...G.splice(i,1));return}const m=new Map();R.forEach(g=>g.m.forEach((n,k)=>m.set(k,(m.get(k)||0)+n)));R.forEach(g=>G.splice(G.indexOf(g),1));G.push({name:'Other',m,years:[],other:R.flatMap(g=>g.other||[g.name]),total:R.reduce((a,g)=>a+g.total,0)})}
 function drawStream(){
  const box='#stream';if(U.err.groups){$(box).innerHTML=uErr('groups');return}
  if(!U.groups){load(box);$('#stLegend').innerHTML='';return}
- const G=U.groups.map(g=>({...g,m:fromYears(dmYears(g.years,S.buckets.filter(b=>{const k=b.key.split('/')[0];return g.other?g.other.includes(k):k===g.name}),EDT.add.filter(x=>x.corp===g.name)))})).filter(g=>g.m.size);
- if(edB()){new Set(EDT.add.filter(x=>!x.out&&!U.groups.some(g=>g.name===x.corp&&!g.firstOnly)).map(x=>x.corp)).forEach(c=>{const m=fromYears(dmYears([],[],EDT.add.filter(x=>x.corp===c)));if(m.size)G.push({name:c,m,years:[]})});G.forEach(g=>{g.total=[...g.m.values()].reduce((a,b)=>a+b,0)})};
+ const G=U.groups.map(g=>({...g,m:fromYears(dmYears(g.years,S.buckets.filter(b=>{const k=b.key.split('/')[0];return g.other?g.other.includes(k):k===g.name}),adds().filter(x=>x.corp===g.name||g.other&&g.other.includes(x.corp))))})).filter(g=>g.m.size);
+ if(edB()||xa().length){new Set(adds().filter(x=>!x.out&&!U.groups.some(g=>g.name===x.corp&&!g.firstOnly||g.other&&g.other.includes(x.corp))).map(x=>x.corp)).forEach(c=>{const m=fromYears(dmYears([],[],adds().filter(x=>x.corp===c)));if(m.size)G.push({name:c,m,years:[]})});G.forEach(g=>{g.total=[...g.m.values()].reduce((a,b)=>a+b,0)})};
+ if(xa().length)stFold(G);
  const P=perRange([].concat(...G.map(g=>[...g.m.keys()])));
  if(!P.length){$(box).innerHTML='<p class="muted small">No dated results to chart.</p>';return}
  const col=corpusColors(G.map(g=>g.name)),pct=U.st==='p';
@@ -2430,7 +2433,9 @@ say('#stNote',U.st==='p'?'This view fills the full height at every point in time
 /* the first passage of a book that became its corpus's oldest, asked for once. A saved example has no answer for it, so the book's name stays */
 const FRB=new Map();async function firstFetch(L){const tok=U.tok,need=L.filter(g=>g.bookOnly&&!g.added&&!FRB.has(g.first.path));if(!need.length||exLive()||oriInc())return;need.forEach(g=>FRB.set(g.first.path,null));
  for(const g of need){try{const b=body(0,1,[g.first.path],'date');b.aggs=[];const d=parse(await sw(b));if(tok!==U.tok)return;if(d.rows[0]){FRB.set(g.first.path,dedupe([d.rows[0]])[0]);drawFirst()}}catch(e){if(tok!==U.tok)return}}}
-function firstRowsNow(){const G=U.groups.filter(g=>g.first&&g.name!=='Other');if(!dmOn()&&!edB())return U.groups.filter(g=>g.first).map(g=>({...g,y:rowYear(g.first)})).sort((a,b)=>a.y-b.y);
+function firstRowsNow(){const L=firstRows0(),X=new Map();if(!xa().length)return L;xa().forEach(x=>{const y=dmY(edDt(x)),o=X.get(x.corp);if(y!=null&&(!o||y<o.y))X.set(x.corp,{y,x})});const have=new Map(L.map(g=>[g.name,g.y]));
+ return[...L.filter(g=>!X.has(g.name)||g.y<=X.get(g.name).y),...[...X].filter(([k,v])=>!have.has(k)||v.y<have.get(k)).map(([name,{y,x}])=>({name,y,first:{ref:x.t,he:'',path:x.corp,frag:''},bookOnly:true,added:x,near:1}))].sort((a,b)=>a.y-b.y)}
+function firstRows0(){const G=U.groups.filter(g=>g.first&&g.name!=='Other');if(!dmOn()&&!edB())return U.groups.filter(g=>g.first).map(g=>({...g,y:rowYear(g.first)})).sort((a,b)=>a.y-b.y);
  const best=new Map(),see=(c,y,t,path,x)=>{if(y==null)return;const o=best.get(c);if(!o||y<o.y)best.set(c,{y,t,path,x})};
  S.buckets.forEach(b=>{const t=b.key.split('/').pop(),e=EDT.b.get(t);if(e&&(e.out||!e.n))return;see(b.key.split('/')[0],dmY(edD(t)),t,b.key)});EDT.add.forEach(x=>{if(!x.out&&x.n)see(x.corp,dmY([x.a??x.z,x.z??x.a].filter(v=>v!=null)),x.t,x.corp,1)});
  const names=new Set([...G.map(g=>g.name),...EDT.add.filter(x=>!x.out).map(x=>x.corp)]),pool=(S.collected||[]).concat(U.sampleRows||[]);
@@ -2441,13 +2446,13 @@ function drawFirst(){
  if(!U.groups){load(box);return}
  const G=firstRowsNow();
  const col=corpusColors([...new Set([...U.groups.map(g=>g.name),...G.map(g=>g.name)])]);U.firstRows=G.map(g=>g.first);firstFetch(G);
- $(box).innerHTML=G.length?`<ol class="firsts">${G.map((g,i)=>`<li><span class="cdot" style="background:${col(g.name)}"></span><div><b>${esc(g.name)}</b> <span class="acc">· ${esc(yLabel(g.y))}</span><br>${g.added?`${esc(g.first.ref)}`:g.bookOnly?`<button type="button" class="cl" data-mbook="${esc(g.first.path)}" title="Show only the results in this book">${esc(g.first.ref)}</button>`:`<button type="button" class="cl" data-fi="${i}">${esc(g.first.ref)}</button>`}${unsH(g.first)}${g.first.frag?`<p class="fsnip" dir="${dirOf(g.first.frag)}">${fragHtml(g.first.frag)}</p>`:''}</div></li>`).join('')}</ol>`:'<p class="muted small">No dated results.</p>';
+ $(box).innerHTML=G.length?`<ol class="firsts">${G.map((g,i)=>`<li><span class="cdot" style="background:${col(g.name)}"></span><div><b>${esc(g.name)}</b> <span class="acc">· ${g.near?'about ':''}${esc(yLabel(g.y))}</span><br>${g.added?`<bdi>${esc(g.first.ref)}</bdi>${g.added.x?` <span class="muted small">${esc(XB_S[g.added.x])}</span>`:''}`:g.bookOnly?`<button type="button" class="cl" data-mbook="${esc(g.first.path)}" title="Show only the results in this book">${esc(g.first.ref)}</button>`:`<button type="button" class="cl" data-fi="${i}">${esc(g.first.ref)}</button>`}${unsH(g.first)}${g.first.frag?`<p class="fsnip" dir="${dirOf(g.first.frag)}">${fragHtml(g.first.frag)}</p>`:''}</div></li>`).join('')}</ol>`:'<p class="muted small">No dated results.</p>';
 }
 function bookItems(){
  const books=cardBooks('booksCard');const items=[];let nodate=0;
  books.forEach(b=>{const t=b.key.split('/').pop(),e=edB()&&EDT.b.get(t),x=U.binfo[t]||(e&&catInfo(t));if(!x||e&&(e.out||!e.n))return;const d=e?edD(t):x.d||[];if(!d.length){nodate++;return}items.push({t,path:b.key,corp:b.key.split('/')[0],n:e?e.n:b.doc_count,a:Math.min(...d),z:Math.max(...d),u:dmY(d),p:e?e.p??x.p:x.p})});
- if(edB())EDT.add.forEach(x=>{const d=[x.a??x.z,x.z??x.a].filter(v=>v!=null);if(!x.out&&d.length)items.push({t:x.t,path:x.corp,corp:x.corp,n:x.n,a:Math.min(...d),z:Math.max(...d),u:dmY(d),p:x.p||''})});
- return{items,nodate};
+ const add=[...(edB()?EDT.add:[]),...(xa().length?XB.bk.map(b=>b.add):[])];nodate+=add.filter(x=>x.x&&x.a==null).length;add.forEach(x=>{const d=[x.a??x.z,x.z??x.a].filter(v=>v!=null);if(!x.out&&d.length)items.push({x:x.x,t:x.t,path:x.corp,corp:x.corp,n:x.n,a:Math.min(...d),z:Math.max(...d),u:dmY(d),p:x.p||''})});
+ if(!cardAll('booksCard')&&xa().length&&items.length>60){items.sort((a,b)=>b.n-a.n);items.length=60}return{items,nodate};
 }
 function drawBooks(){
  const box='#books';if(U.err.books){$(box).innerHTML=uErr('books');return}
@@ -2465,7 +2470,7 @@ function drawBooks(){
  const ticks=[-1000,-500,0,500,1000,1500,2000].filter(t=>t>=lo-50&&t<=hi+50);
  const H=y+22;let ax='';ticks.forEach(t=>{const x=X(t);ax+=`<line class="tick" x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="0" y2="${y}"/><text class="tl" x="${Math.min(Math.max(x,18),W-18).toFixed(1)}" y="${H-6}" text-anchor="middle">${t<0?(-t)+' BCE':t===0?'0':t}</text>`});
  $(box).innerHTML=`<svg class="usvg books" viewBox="0 0 ${W} ${H}" width="100%" height="${H}" role="img" aria-label="When the books that use the word were written">${ax}${lanes}${out}</svg>`;
- const cov=items.reduce((a,b)=>a+b.n,0)/Math.max(1,S.buckets.reduce((a,b)=>a+b.doc_count,0))*100;
+ const cov=items.reduce((a,b)=>a+b.n,0)/Math.max(1,edBk().reduce((a,b)=>a+b.doc_count,0))*100;
  say('#booksNote',`Each bar is a book, placed at the time it was written. Longer bars mean a wider range of possible years, and darker bars have more results.${dmOn()?` The dark line marks the ${DMN[DM.v]} year, which the other charts use.`:''} ${tapW()} a book to see only its results.`,`${cardAll('booksCard')?`Shows all ${items.length} dated books with results`:`Shows the ${items.length} dated books with the most results`}, which hold ${Math.round(cov)}% of all results.${nodate?` ${nodate} more ${nodate===1?'has':'have'} no recorded date.`:''}`);
 }
 function drawMap(){
@@ -2609,7 +2614,7 @@ function regionOf(p){if(!p)return REG_N.length-1;const g=geocode(p);if(!g)return
 function setsData(){
  const groups=topGroups(),top=groups.slice(0,7).map(g=>g[0]),isTop=new Set(top),C0=[...top];if(groups.length>7)C0.push('Other');
  const E0=[...ERAS.map(e=>e.n),'Undated'],cell=new Map();let tot=0;
- S.buckets.forEach(b=>{const k=b.key.split('/')[0],c=C0.indexOf(isTop.has(k)?k:'Other'),x=edX(b,catInfo(b.key.split('/').pop()));
+ [...S.buckets.filter(b=>!b.add||!b.add.x),...xa().map(x=>({key:x.corp+'/'+x.t,doc_count:x.n,add:x}))].forEach(b=>{const k=b.key.split('/')[0],c=C0.indexOf(isTop.has(k)?k:'Other'),x=edX(b,catInfo(b.key.split('/').pop()));
   const y=x&&x.d.length?dmY(x.d):null,e=y==null?E0.length-1:eraIdx(y),r=regionOf(x&&x.p);const key=c+':'+e+':'+r;cell.set(key,(cell.get(key)||0)+b.doc_count);tot+=b.doc_count});
  const rows=[...cell].map(([k,n])=>{const[c,e,r]=k.split(':').map(Number);return{c,e,r,n}});
  return{C0,E0,R0:REG_N,rows,tot}}
@@ -2704,18 +2709,19 @@ const wMain=a=>!a?0:a[0]>=RT_MIN?a[0]:a[1];
 const perPaths=()=>S.filters.length&&!PL.items&&!PL.bad?loadPlaces().then(x=>{if(!x)PL.bad=1}):null;
 function rateReady(redraw,cat){if(WORDS.b&&(!cat||CAT.b&&!perPaths()))return true;if(WORDS.err&&!WORDS.p){WORDS.err=0;return'err'}Promise.all([loadWords(),cat?loadCat():1,cat?perPaths():1]).then(()=>redraw());return false}
 /* words that survive from each century or era: books Sefaria dates, by the start of their composition date; only the chosen texts when the search is narrowed */
-function periodWords(era,dm=dmOn()?DM.v:'first',ed=edB()){const li=HEB.test(S.q)?0:1,fl=S.filters.length&&PL.items?S.filters:null,k=li+(era?'e':'c')+dm+(ed?'#'+EDT.ver:'')+JSON.stringify(fl);if(fl&&!PL.at)PL.at=new Map(PL.items.filter(x=>!x.cat).map(x=>[x.t,x.k]));WORDS.per=WORDS.per||{};if(WORDS.per[k])return WORDS.per[k];const m=new Map();let all=0,dated=0;
+function periodWords(era,dm=dmOn()?DM.v:'first',ed=edB(),xs={w:xa().length&&!S.cmp?xbWords():null}){const li=HEB.test(S.q)?0:1,fl=S.filters.length&&PL.items?S.filters:null,k=li+(era?'e':'c')+dm+(ed?'#'+EDT.ver:'')+(xs.w?xs.w.k:'')+JSON.stringify(fl);if(fl&&!PL.at)PL.at=new Map(PL.items.filter(x=>!x.cat).map(x=>[x.t,x.k]));WORDS.per=WORDS.per||{};if(WORDS.per[k])return WORDS.per[k];const m=new Map();let all=0,dated=0;
  for(const t in WORDS.b){const w=WORDS.b[t][li]||0;if(!w)continue;if(fl){const p=PL.at.get(t);if(!p||!fl.some(f=>p===f||p.startsWith(f+'/')))continue}const e=ed&&EDT.b.get(t);if(e&&e.out)continue;all+=w;const x=CAT.b[t],y=e?dmY(edD(t),dm):x&&x[0]&&x[0].length?(dm==='first'?validYear(x[0][0]):dmBook(t,dm)):null;if(y==null)continue;dated+=w;const key=era?eraIdx(y):centKey(y);m.set(key,(m.get(key)||0)+w)}
+ if(xs.w)xs.w.L.forEach(([a,z,w])=>{all+=w;if(a==null)return;dated+=w;const y=dmY([a,z],dm),key=era?eraIdx(y):centKey(y);m.set(key,(m.get(key)||0)+w)});
  m.share=all?dated/all:0;m.li=li;m.sc=!!fl;return WORDS.per[k]=m}
 /* the folded details of the Per 100,000 words view */
 const DATED='A passage is dated by its book in Sefaria’s catalog, and a commentary by its own author, not by the text it explains. Books with no date show as Undated.';
-const perMore=(PW,what,thin)=>{const L=PW.li?'English':'Hebrew and Aramaic';return`${DATED} Results for every 100,000 ${L} words from each ${what}${PW.sc?', in the texts you narrowed to':''}. The word counts cover the books Sefaria dates, ${Math.round(PW.share*100)}% of ${PW.sc?'those':'its '+L} words, ${dmOn()?`by the ${DMN[DM.v]} year Sefaria gives each`:'by when each was begun'}.${S.filters.length&&!PW.sc?' They cover the whole library, not only the texts you narrowed to.':''}${thin?` Striped bars have under ${RT_TMIN.toLocaleString()} words.`:''}`};
+const perMore=(PW,what,thin)=>{const L=PW.li?'English':'Hebrew and Aramaic';return`${DATED} Results for every 100,000 ${L} words from each ${what}${PW.sc?', in the texts you narrowed to':''}. The word counts cover the books with dates, ${Math.round(PW.share*100)}% of ${PW.sc?'those':'its '+L} words, ${dmOn()?`by the ${DMN[DM.v]} year Sefaria gives each`:'by when each was begun'}.${S.filters.length&&!PW.sc?' They cover the whole library, not only the texts you narrowed to.':''}${thin?` Striped bars have under ${RT_TMIN.toLocaleString()} words.`:''}`};
 function rateFor(n,w,min){return w>=min?n/w*100000:null}
 function rateRows(){return edSwap(rateRows0)}
-function rateRows0(){const li=HEB.test(S.q)?0:1,top=new Map();S.buckets.forEach(b=>{if(b.add)return;const k=b.key.split('/')[0];top.set(k,(top.get(k)||0)+b.doc_count)});
+function rateRows0(){const li=HEB.test(S.q)?0:1,top=new Map();S.buckets.forEach(b=>{if(b.add&&!b.add.x)return;const k=b.key.split('/')[0];top.set(k,(top.get(k)||0)+b.doc_count)});
  const per=(x,w)=>{x.w=w;x.v=w>=RT_MIN?x.n/w*100000:null;return x};
- const cats=[...top].map(([k,n])=>per({key:k,label:k,n},Math.max(0,(((WORDS.c[k]||[])[li])||0)-edOutW(k,li))));
- const books=S.buckets.map(b=>{const t=b.key.split('/').pop();return per({key:b.key,label:t,corpus:b.key.split('/')[0],n:b.doc_count},((WORDS.b[t]||[])[li])||0)});
+ const cats=[...top].map(([k,n])=>per({key:k,label:k,n},Math.max(0,(((WORDS.c[k]||[])[li])||0)-edOutW(k,li))+xbCorpW(k)));
+ const books=S.buckets.map(b=>{const t=b.key.split('/').pop();return per({key:b.key,label:t,corpus:b.key.split('/')[0],n:b.doc_count},b.add&&b.add.x?b.add.w||0:((WORDS.b[t]||[])[li])||0)});
  const by=(a,b)=>b.v-a.v;return{li,cats:cats.filter(x=>x.v!=null).sort(by),books:books.filter(x=>x.v!=null).sort(by),skip:books.filter(x=>x.v==null).length,all:books}}
 function rateFmt(v){return v>=10?Math.round(v).toLocaleString():v>=1?v.toFixed(1):v.toFixed(2)}
 function drawRate(){return edSwap(drawRate0)}
@@ -2726,7 +2732,7 @@ function drawRate0(){
  const bar=(x,m)=>{const on=S.filters.includes(x.key);return `<button class="bar${on?' on':''}" type="button" data-path="${esc(x.key)}" aria-pressed="${on}" style="--c:${col(x.key.split('/')[0])}" title="${esc(`${x.label}: ${x.n.toLocaleString()} results in ${x.w.toLocaleString()} words · ${rateFmt(x.v)} per 100,000 words · ${on?'click to remove this narrowing':'click to show only these'}`)}"><span>${esc(x.label)}</span><i style="width:${Math.max(2,x.v/m*100).toFixed(1)}%"></i><em>${rateFmt(x.v)}</em></button>`};
  const list=(k,h,arr)=>{const n=S.more[k]?arr.length:7;return `<div><h4>${h}</h4>${arr.length?arr.slice(0,n).map(x=>bar(x,arr[0].v)).join(''):'<p class="muted small">None long enough to compare.</p>'}${arr.length>7?`<button type="button" class="more" data-rmore="${k}">${S.more[k]?'Show fewer':`Show all ${arr.length.toLocaleString()}`}</button>`:''}</div>`};
  box.innerHTML=list('rc','Corpora',R.cats)+list('rb','Books',R.books);
- say('#tmNote',`Long books collect more results just by being long. This view evens that out: it ranks each corpus and book by results in every 100,000 words. ${tapW()} one to see only its results.`,`Counts the ${lang} words Sefaria has in each corpus or book.${R.skip?` ${R.skip.toLocaleString()} book${R.skip===1?' is':'s are'} left out for being under ${RT_MIN.toLocaleString()} words, where one or two results would look huge.`:''}`);
+ say('#tmNote',`Long books collect more results just by being long. This view evens that out: it ranks each corpus and book by results in every 100,000 words. ${tapW()} one to see only its results.`,`Counts the ${lang} words ${xa().length?'each corpus or book has here':'Sefaria has in each corpus or book'}.${R.skip?` ${R.skip.toLocaleString()} book${R.skip===1?' is':'s are'} left out for being under ${RT_MIN.toLocaleString()} words, where one or two results would look huge.`:''}`);
 }
 /* rings (sunburst): corpus at the center, then sections and books; tap to zoom */
 function sunTree(){const root={name:'All results',path:'',n:0,kids:new Map()};S.buckets.forEach(b=>{const parts=b.key.split('/');let nd=root;root.n+=b.doc_count;parts.forEach((p,i)=>{let k=nd.kids.get(p);if(!k){k={name:p,path:parts.slice(0,i+1).join('/'),n:0,x:0,kids:new Map(),par:nd};nd.kids.set(p,k)}k.n+=b.doc_count;if(b.add)k.x+=b.doc_count;nd=k})});return root}
@@ -2791,7 +2797,7 @@ function squarify(items,x,y,w,h){
 }
 function renderEraTl(){
  const counts=new Map();let und=0;
- const CT=cmpTime('e');if(S.years.length&&(!S.collected||CT||edB()||dmOn()&&!rtOn('tl')))chartYears().forEach(b=>{const y=validYear(b.key);const i=eraIdx(y);if(i<0)und+=b.doc_count;else counts.set(i,(counts.get(i)||0)+b.doc_count)});
+ const CT=cmpTime('e');if(S.years.length&&(!S.collected||CT||edB()||xa().length||dmOn()&&!rtOn('tl')))chartYears().forEach(b=>{const y=validYear(b.key);const i=eraIdx(y);if(i<0)und+=b.doc_count;else counts.set(i,(counts.get(i)||0)+b.doc_count)});
  else(S.collected||S.rows).forEach(r=>{const i=eraIdx(rowYear(r));if(i<0)und++;else counts.set(i,(counts.get(i)||0)+1)});
  const keys=[...counts.keys()];if(!keys.length){$('#tl').innerHTML='';$('#tlMsg').textContent='No dated results.';return}
  const P=perRange(keys);
@@ -2814,7 +2820,7 @@ const EDK={
  b:{id:['t'],csv:['t'],f:()=>{const m=EDT.id==='mapCard'||EDT.id==='setsCard';return[['t','Book','l'],['corp','Corpus','lu'],...(m?[['p','Place','su']]:[]),...(EDT.id==='tmBox'?[]:[['a','From','y'],['z','To','y']]),['n','Results','n']]},
   rows:()=>CAT.b?[...S.buckets].sort((a,b)=>b.doc_count-a.doc_count).map(b=>{const t=b.key.split('/').pop(),c=catInfo(t)||{d:[]},d=c.d;return{t,corp:b.key.split('/')[0],p:c.p||'',a:d.length?Math.min(...d):null,z:d.length?Math.max(...d):null,n:b.doc_count}}):null,
   add:()=>({t:'New book',corp:(topGroups()[0]||['Other'])[0],p:'',a:null,z:null,n:1}),lists:()=>({corp:topGroups().map(g=>g[0]),p:[...new Set(S.buckets.map(b=>(catInfo(b.key.split('/').pop())||{}).p).filter(Boolean))].sort()}),
-  help:()=>`One row for each book. Change its ${EDT.id==='tmBox'?'number of results':EDT.id==='mapCard'||EDT.id==='setsCard'?'place, its dates or its number of results':'dates or its number of results'}, untick it to leave it out, or add your own. ${EDT.id==='tmBox'?'':'Write BCE years with a minus, so 400 BCE is -400. '}Every chart built on this list of books follows your edits: the four about time, corpus and book, the map, and corpus to period to place.`,
+  help:()=>`One row for each book. Change its ${EDT.id==='tmBox'?'number of results':EDT.id==='mapCard'||EDT.id==='setsCard'?'place, its dates or its number of results':'dates or its number of results'}, untick it to leave it out, or add your own. ${EDT.id==='tmBox'?'':'Write BCE years with a minus, so 400 BCE is -400. '}Every chart built on this list of books follows your edits: the four about time, corpus and book, the map, and corpus to period to place.${xa().length?' Only Sefaria’s books are listed here.':''}`,
   draw(){renderTimeline();if(U.groups){drawStream();drawFirst()}if(!booksWait('booksCard'))drawBooks();drawTreemap();if(!booksWait('mapCard'))drawMap();drawSets()}},
  near:{id:['w'],csv:['w'],f:()=>edWF('Word','Passages'),rows:edMap('near'),add:()=>({w:'',n:2}),help:()=>edSample('word'),draw:()=>drawWords()},
  phr:{id:['w'],csv:['w'],f:()=>edWF('Phrase','Passages'),rows:edMap('phr'),add:()=>({w:'',n:2}),help:()=>edSample('phrase'),draw:()=>drawWords()},
@@ -2890,7 +2896,7 @@ $('#edSlot').addEventListener('click',e=>{const t=e.target;if(t.closest('.cexp,[
 $('#edSlot').addEventListener('change',()=>setTimeout(edSync,0));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ed]');if(b)edOpen(b.dataset.ed,b)});
 /* the settings bar above the charts */
-function csDraw(){const el=$('#cset'),on=!!(S.vis&&!S.wd&&S.q&&S.total&&!S.err);el.hidden=!on;if(!on)return;if(!CAT.b){loadCat().then(x=>{if(x)DM.v==='first'?csDraw():dmRedraw()})}
+function csDraw(){const el=$('#cset'),on=!!(S.vis&&!S.wd&&S.q&&S.total&&!S.err);el.hidden=!on;if(!on)return;xbDraw();if(!CAT.b){loadCat().then(x=>{if(x)DM.v==='first'?csDraw():dmRedraw()})}
  document.querySelectorAll('[data-dm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.dm===DM.v));$('#csReset').hidden=!csCode().split('.').some(x=>x&&!CS.some(([k,,,,rot])=>rot&&x.startsWith(k+'-')));
  const n=$('#csNote');if(!CAT.b){n.textContent='Loading book dates…';return}
  let ex=null,mv=0,all=0;S.buckets.forEach(b=>{const t=b.key.split('/').pop(),d=(catInfo(t)||{d:[]}).d;if(!d.length)return;all+=b.doc_count;if(centKey(dmY(d,'first'))===centKey(dmY(d,'last')))return;if(centKey(dmY(d,'first'))!==centKey(dmY(d)))mv+=b.doc_count;const w=b.doc_count*(Math.max(...d)-Math.min(...d));if(!ex||w>ex.w)ex={t,d,w}});
@@ -2900,8 +2906,8 @@ function dmRedraw(){U.mapSel=-1;C.win=null;C.wins=[];C.sel=null;C.key='';C.drawn
 async function setDm(v){if(!CAT.b&&!await loadCat()){$('#csMsg').textContent='The book dates couldn’t be loaded. Try again.';return}DM.v=v;CSL.on=false;store.set('dm',v);track('chart-dates',{by:v});dmRedraw()}
 /* the address bar follows the chart settings, so copying it works too */
 function csHash(){if(S.vis&&S.q&&!S.err)try{history.replaceState(null,'',shareHash())}catch(e){}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-dm]');if(b){setDm(b.dataset.dm);return}
- if(e.target.closest('#csReset')){csApply(CS.filter(x=>x[4]).map(x=>x[0]+'-'+x[1]()).join('.'));CSL.on=false;[['dm','first'],['tg',U.tg],['tlr','n'],['cnt','once'],['rk','x'],['lg',[...S.lg]],['cl3',false],['arc3',false],['flr','n'],['sunr','n']].forEach(([k,v])=>store.set(k,v));dmRedraw();$('#csMsg').textContent='Back to the usual settings.';return}
+document.addEventListener('click',e=>{const xs=e.target.closest('[data-xs]');if(xs){xbSet(xs.dataset.xs);return}const b=e.target.closest('[data-dm]');if(b){setDm(b.dataset.dm);return}
+ if(e.target.closest('#csReset')){csApply(CS.filter(x=>x[4]).map(x=>x[0]+'-'+x[1]()).join('.'));CSL.on=false;[['xs','all'],['dm','first'],['tg',U.tg],['tlr','n'],['cnt','once'],['rk','x'],['lg',[...S.lg]],['cl3',false],['arc3',false],['flr','n'],['sunr','n']].forEach(([k,v])=>store.set(k,v));dmRedraw();$('#csMsg').textContent='Back to the usual settings.';return}
  if(e.target.closest('#csCopy')){const u=location.origin+location.pathname+shareHash(),m=$('#csMsg'),ok=()=>{m.textContent='Link copied.'},no=()=>{m.textContent='Couldn’t copy. The address bar has the same link.'};try{navigator.clipboard.writeText(u).then(ok,no)}catch(x){no()}return}
  if(e.target.closest('#charts,#lkBox'))setTimeout(()=>{csHash();if(!$('#cset').hidden)csDraw()},0)});
 /* The word also works for a search with no results, such as a Yiddish word */
@@ -2966,12 +2972,51 @@ document.addEventListener('click',e=>{const v=e.target.closest('[data-rdv]');if(
  const b=e.target.closest('[data-hil]');if(!b)return;const il=b.dataset.hil==='1';if(il===readIl())return;FEWX.add('readCard');store.set('hebIl',il);drawRead();if(!U.read)return;const tok=U.tok;
  hebLoad(il).then(()=>{if(tok===U.tok)drawRead()}).catch(x=>{if(tok===U.tok&&il===readIl()){U.err.read=readErr(x);drawRead()}})});
 const readErr=()=>'Couldn’t match the synagogue readings just now.';
+/* ---------- the other sources in the charts ----------
+   Every match outside Sefaria (mxAll, the same list as on Passages) becomes a row like the books a visitor can add to a chart: {corp, t, a, z, n, x: source}, with a the earliest and z the latest year, or none.
+   data/dates/charts.json gives Dicta's volumes a corpus and years, and the words each source has from each time. Left out: Bible scrolls and pages that repeat a passage of Sefaria's, and Geniza pages read by a computer.
+   Only for Hebrew and Aramaic searches of the whole library. The word nearby lists, the map, links and Compare stay with Sefaria */
+const XB={v:store.get('xs','all')==='sef'?'sef':'all',f:null,p:null,key:'',rows:[],bk:[],src:[],n:0,und:0,bad:0,q:0,w:null},XB_C={by:'Hebrew literature',dss:'Dead Sea Scrolls',gen:'Cairo Geniza',iip:'Inscriptions'},XB_S={by:'Project Ben-Yehuda',dic:'Dicta library',gen:'Cairo Geniza',dss:'Dead Sea Scrolls',iip:'Inscriptions'},XB_CARDS=['tlBox','firstCard','streamCard','booksCard','tmBox','setsCard'],XB_0=[];
+const xbFile=()=>XB.p||(XB.p=fetch('data/dates/charts.json').then(r=>{if(!r.ok)throw new Error('FILE');return r.json()}).then(j=>XB.f=j).catch(e=>{XB.p=null;throw e}));
+const xbCan=()=>{if(!S.vis||S.wd||!HEB.test(S.q))return null;if(S.cent!==null&&!(XB.key&&XB.key===MX.key&&XB.uk===useKey()))return null;const x=mxWord0();return x&&x.l==='he'?x:null},xbWant=()=>XB.v==='all'&&!!xbCan();
+/* the rows, when they are ready for this search */
+const xa=()=>XB.v==='all'&&XB.key&&XB.key===MX.key&&XB.uk===useKey()&&xbCan()?XB.rows:XB_0,adds=()=>xa().length?[...EDT.add,...xa()]:EDT.add;
+function xbBuild(){
+ const A=mxAll(),m=new Map(),D=XB.f.dicta,C=XB.f.corpora,au=XB.f.authors,tot=k=>XB.f.words[k].reduce((s,x)=>s+x[1],0),W={dss:tot('dss'),gen:tot('gen'),iip:tot('iip')},put=(x,corp,t,a,z,w)=>{const k=[corp,t,a,z].join('\u0001'),o=m.get(k);if(o)o.n++;else m.set(k,{corp,t,a,z,n:1,p:'',x,w})},own=t=>!(t.c&&!t.off);
+ A.by.forEach(t=>{const b=t.bo,y=b.y||null;put('by',XB_C.by,b.a||b.t,y,y,au[b.a])});
+ A.dic.forEach(t=>{if(!own(t))return;const v=D[t.bo.key]||[C.length-1,null,null];put('dic',C[v[0]],t.bo.t.replace(/\//g,' '),v[1],v[2],v[3])});
+ A.gen.forEach(t=>{if(t.m||t.src==='mid'||!own(t))return;const y=MX.yr&&MX.yr[t.i]||null;put('gen',XB_C.gen,'Princeton Geniza Project',y,y,W.gen)});
+ A.dss.forEach(t=>{if(t.b||t.bo&&t.bo.k==='Bible copies'||!own(t))return;put('dss',XB_C.dss,'Scrolls other than Bible copies',-100,-100,W.dss)});
+ A.iip.forEach(t=>{const y=t.h.y||null;put('iip',XB_C.iip,'Inscriptions of Israel/Palestine',y,y,W.iip)});
+ XB.rows=[...m.values()];const B=new Map();XB.rows.forEach(x=>{const k=x.corp+'/'+x.t,b=B.get(k);if(!b){B.set(k,{key:k,doc_count:x.n,add:{...x}});return}b.doc_count+=x.n;const o=b.add;o.n+=x.n;if(x.a!=null){o.a=o.a==null?x.a:Math.min(o.a,x.a);o.z=o.z==null?x.z:Math.max(o.z,x.z)}});
+ XB.bk=[...B.values()];XB.n=XB.rows.reduce((s,x)=>s+x.n,0);XB.und=XB.rows.reduce((s,x)=>s+(x.a==null?x.n:0),0);
+ const E=MX.err,ix=E.ix||[],one=mxWord0().one;XB.fail=[['by','by',ix.includes('by')],['dic','dicta',ix.includes('dicta')],['gen','pgp',one?E.gn:ix.includes('pgp')],['dss','dss',one?E.ds:ix.includes('dss')],['iip','iip',ix.includes('iip')]].filter(x=>x[2]).map(x=>x[0]);
+ XB.src=['dic','by','gen','dss','iip'].filter(k=>srcOn(k==='gen'?'pgp':k)&&!XB.fail.includes(k));XB.w=null}
+/* words of the sources in the charts: from each time, and in each corpus */
+function xbWords(){if(XB.w)return XB.w;const L=[],c={},add=(k,a,z,w)=>{L.push([a,z,w]);c[k]=(c[k]||0)+w};XB.src.forEach(s=>s==='dic'?Object.values(XB.f.dicta).forEach(v=>add(XB.f.corpora[v[0]],v[1],v[2],v[3])):XB.f.words[s].forEach(([y,w])=>add(XB_C[s],y,y,w)));return XB.w={L,c,k:XB.src.join('')}}
+const xbCorpW=k=>xa().length?xbWords().c[k]||0:0;
+/* loads them, then draws the charts that count them again */
+function xbLoad(){if(!xbWant()||XB.busy)return;if(XB.key&&XB.key===MX.key&&XB.uk===useKey())return;if(XB.bad&&XB.bad===useKey())return;
+ XB.busy=true;Promise.all([xbFile(),mxLoad()]).then(()=>{XB.busy=false;xbSoon()},()=>{XB.busy=false;XB.bad=useKey();xbShow()})}
+function xbSoon(){if(XB.q)return;XB.q=1;requestAnimationFrame(()=>{XB.q=0;if(!xbWant()||!XB.f||MX.ixBusy||MX.done!==MX.key||!MX.yr)return;const x=mxWord();if(!x||!MX.key.startsWith([x.l,x.w].join())||!MX.key.endsWith(useKey())||XB.key===MX.key)return;xbBuild();XB.bad=XB.src.length?0:useKey();XB.key=MX.key;XB.uk=useKey();xbShow()})}
+function xbShow(){if(!S.vis||S.wd||$('#useBox').hidden)return;csDraw();renderTimeline();drawTreemap();drawStream();drawFirst();drawBooks();drawSets();drawFR();queueHid()}
+function xbSet(v){if(v==='again'){XB.bad=0;XB.key='';MX.key='';csDraw();return}if(v===XB.v)return;XB.v=v;CSL.on=false;store.set('xs',v);track('chart-sources',{by:v});xbShow();csHash()}
+function xbGo(p){const x=xa().find(x=>x.corp===p||x.corp+'/'+x.t===p);if(!x||S.hb.some(b=>b.key===p||b.key.startsWith(p+'/')))return false;MX.src=x.x;S.page=S.cpage=0;setTab(false);const n=$('#mxSrc');if(n)n.scrollIntoView({block:'center'});return true}
+function xbDraw(){
+ const he=HEB.test(S.q),can=!!xbCan();document.querySelectorAll('#xsBox [data-xs]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.xs===(can?XB.v:'sef'));b.disabled=!can&&b.dataset.xs==='all'});xbLoad();
+ const n=$('#xsNote'),X=xa(),on=XB.key===MX.key&&XB.uk===useKey()&&XB.v==='all'&&can,c=k=>X.reduce((s,x)=>s+(x.x===k?x.n:0),0),L=on?XB.src.filter(c).map(k=>`${c(k).toLocaleString()} from ${k==='by'||k==='iip'?'':'the '}${k==='iip'?'ancient inscriptions':XB_S[k]}`):[];$('#xsMore').hidden=!X.length;
+ if(!can)n.textContent=!he?'The other sources are in Hebrew and Aramaic, so charts for this search count Sefaria only.':S.filters.length||S.cent!==null?'While the results are narrowed, the charts count Sefaria only.':'For this kind of search, the charts count Sefaria only.';
+ else if(XB.v==='sef')n.textContent='The charts leave out the Dicta library, Project Ben-Yehuda, the Cairo Geniza, the Dead Sea Scrolls and ancient inscriptions.';
+ else if(XB.bad)n.innerHTML='The other sources couldn’t be loaded, so the charts count Sefaria only. <button type="button" class="linkbtn" data-xs="again">Try again</button>';
+ else if(!on)n.textContent='Adding the other sources to the charts…';
+ else n.innerHTML=(L.length?`The charts add ${listAnd(L)}${XB.und?`. ${XB.und.toLocaleString()} of these have no known date, so they’re left off the time charts`:''}.`:'None of the other sources has more to add for this search.')+(XB.fail.length?` Couldn’t load ${esc(listAnd(XB.fail.map(k=>XB_S[k])))}, so ${XB.fail.length===1?'it isn’t':'they aren’t'} counted. <button type="button" class="linkbtn" data-xs="again">Try again</button>`:'');
+ $('#xsMore p').textContent='These dates are approximate. A Dicta book is placed by its author’s adult years, or by Sefaria’s date when Sefaria has the same book. Most authors’ years come from Wikidata, the rest from Sefaria or general knowledge, and some could be wrong. Works in Project Ben-Yehuda are placed by the year given there or by when the author lived. Geniza papers use the date scholars gave them, and the scrolls are all placed at about 100 BCE. A page that repeats a passage of Sefaria’s isn’t counted again. The map, words nearby, themes, citations and Compare count Sefaria only.'}
 /* ---------- modern Hebrew band: Project Ben-Yehuda ----------
    Ready-made counts in data/benyehuda/, one small file for each pair of first letters: how many paragraphs of its original Hebrew works have a word, with or without a prefix,
    by the half-century in the middle of each author's life. Kept apart from Sefaria's counts. */
 const BYB={meta:null,f:{},p:{},err:false},BY_AB='אבגדהוזחטיכלמנסעפצקרשת',BY_FIN={'ך':'כ','ם':'מ','ן':'נ','ף':'פ','ץ':'צ'};
 /* a single Hebrew word, searched across the whole library with prefixes ignored: the only searches the counts can answer */
-function byWord(){if(!srcOn('by')||!S.vis||nmWhole()!=='he')return'';const w=String(QP().text||S.q).trim().replace(/[\u0591-\u05c7]/g,'').replace(/^["“”]+|["“”]+$/g,'').replace(/["'״׳”“’‘]/g,'');return/^[א-ת]{2,}$/.test(w)&&QP().kind==='plain'?w:''}
+function byWord(){if(!srcOn('by')||!S.vis||xbWant()&&!XB.bad||nmWhole()!=='he')return'';const w=String(QP().text||S.q).trim().replace(/[\u0591-\u05c7]/g,'').replace(/^["“”]+|["“”]+$/g,'').replace(/["'״׳”“’‘]/g,'');return/^[א-ת]{2,}$/.test(w)&&QP().kind==='plain'?w:''}
 function byFile(w){const i=[...w.slice(0,2)].map(c=>BY_AB.indexOf(BY_FIN[c]||c));return i.join('-')}
 async function byLoad(k){
  const get=async(u,j)=>{const r=await fetch('data/benyehuda/'+u);if(!r.ok)throw new Error('HTTP '+r.status);return j?r.json():r.text()};
@@ -3082,8 +3127,8 @@ const ixTry=async f=>{try{return await f()}catch(e){IX.p=null;IX.f.clear();retur
 async function ixCodes(id,k){const X=await ixOpen(),u=X.D[id]+`c/${k}.bin`;if(!IX.f.has(u)){const p=fetch(u).then(async r=>{if(!r.ok)throw new Error('HTTP '+r.status);const b=new Uint8Array(await r.arrayBuffer());return JSON.parse(b[0]===31&&b[1]===139?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text():new TextDecoder().decode(b))});p.catch(()=>IX.f.delete(u));IX.f.set(u,p)}return IX.f.get(u)}
 const ixPlace=async n=>(await ixCodes('sefaria',n>>>12))[n&4095]||null;
 /* every match in one source. c: code of the Sefaria passage it is a copy of */
-async function ixFind(id,x){const E=await ixEng(id),i=x.ix,r=await E.search(i.q,{mode:i.mode,near:i.near,exact:i.exact,spell:i.spell}),H=r.hits.filter(h=>h.copyOf===undefined).sort((a,b)=>b.score-a.score||a.n-b.n),F=new Set();
- const T=H.map(h=>({x:IX_K[id],k:id+h.n,src:id,h,n:h.n,y:id==='by'?E.book(h.n).y||null:id==='iip'?h.y||null:id==='dss'?-100:id==='dicta'?null:1100,lost:!!h.filled}));
+async function ixFind(id,x){const X=id==='dicta'?await xbFile().catch(()=>null):null,E=await ixEng(id),i=x.ix,r=await E.search(i.q,{mode:i.mode,near:i.near,exact:i.exact,spell:i.spell}),H=r.hits.filter(h=>h.copyOf===undefined).sort((a,b)=>b.score-a.score||a.n-b.n),F=new Set();
+ const T=H.map(h=>({x:IX_K[id],k:id+h.n,src:id,h,n:h.n,bo:E.book(h.n),y:id==='by'?E.book(h.n).y||null:id==='iip'?h.y||null:id==='dss'?-100:id==='dicta'?X&&(X.dicta[E.book(h.n).key]||[])[1]||null:1100,lost:!!h.filled}));
  if(id==='dicta'){H.forEach(h=>{if(h.x)F.add(h.n>>>13)});const M=new Map(await Promise.all([...F].map(async k=>[k,await ixCodes(id,k)])));T.forEach(t=>{const m=t.h.x&&M.get(t.n>>>13);if(m)t.c=m[t.n&8191]})}
  else{const at=t=>id==='dss'?t.h.x-1:t.h.link&&t.h.link.holds&&t.h.link.inside?t.h.link.at:-1,W=T.filter(t=>at(t)>=0);W.forEach(t=>F.add(at(t)>>>12));await Promise.all([...F].map(k=>ixCodes('sefaria',k)));for(const t of W){const p=await ixPlace(at(t));if(p&&p[0]){t.c=p[0];t.cr=p[1]}}}
  if(id==='pgp'){const I=await ixCodes('pgp',0);T.forEach(t=>{t.i=I[t.n]})}
@@ -3123,7 +3168,7 @@ const ixTie=t=>({...(t.lk?{lk:t.lk}:{}),...(t.c&&!t.off?{ord:t.c}:{}),...(t.in?{
 const MX={src:'all',mid:false,rb:false,key:'',word:'',yr:null,R:new Map(),memo:null,busy:false,tried:'',near:new Set(),op:new Set(),bad:new Set(),wait:null};
 const MX_N={sef:'Sefaria',gen:'Cairo Geniza',dss:'Dead Sea Scrolls',by:'Ben-Yehuda',dic:'Dicta library',iip:'Inscriptions'},MX_PER=100,MX_NEW=['by','dic','iip'],mxOwn=()=>MX.src!=='all'&&MX.src!=='sef';
 /* what the other sources are searched for: one plain word (one), or a phrase or several words, which only our own index can find (ix) */
-const mxWord=()=>{if(S.cent!==null||S.filters.length||!S.q)return null;const x=gnWord(),i=ixQ();if(x){x.one=true;x.ix=i;return gnHas(x)||x.l==='he'&&srcOn('dss')||i&&ixSrc(x).length?x:null}return i&&ixSrc(i).length?{...i,ix:i}:null};
+const mxWord=()=>S.cent!==null?null:mxWord0(),mxWord0=()=>{if(S.filters.length||!S.q)return null;const x=gnWord(),i=ixQ();if(x){x.one=true;x.ix=i;return gnHas(x)||x.l==='he'&&srcOn('dss')||i&&ixSrc(x).length?x:null}return i&&ixSrc(i).length?{...i,ix:i}:null};
 const mxTagV=()=>['any','rel','tan','irr'].includes(S.tf);
 /* the order in use. Until the reader picks another: most connected first on Passages, oldest first in Patterns and Compare, which their saved examples count on */
 const rk=()=>S.rank||(!S.vis&&!S.cmp?'conn':'date'),RANKS=['date','dateRev','score'];
@@ -3181,9 +3226,9 @@ function mxLoad(){const x=mxWord();if(!x)return null;const key=[x.l,x.w,srcOn('d
   MX.wait=Promise.all([go(he&&srcOn('dss'),'ds',()=>dsItems(x.w)),go(srcOn('pgp'),'gn',()=>gnPgp(x)),go(he&&srcOn('mid'),'mdr',()=>gnMid(x))]).then(()=>{if(MX.key===key){MX.memo=null;MX.done=key;mxSoon()}});
   const L=ixSrc(x);if(L.length){MX.ixBusy=true;ixAll(x,L).then(({R,bad})=>{if(MX.key!==key)return;MX.ix=R;MX.ixBusy=false;MX.err.ix=x.one?bad.filter(i=>i!=='pgp'):bad;MX.memo=null;mxSoon()})}}
  if(MX.mid&&!MX.ixm&&!MX.ixmBusy&&x.ix&&x.l==='he'){MX.ixmBusy=true;const k=MX.key;ixAll(x,['mid']).then(({R})=>{if(MX.key===k){MX.ixm=R.mid||[];MX.err.mid=!R.mid;MX.ixmBusy=false;MX.memo=null;MX.R.clear();mxSoon()}})}
- if(!mxEven(rk())&&!MX.yr&&!MX.yrP)MX.yrP=gnGet('p/years.json',1).then(y=>{MX.yr=y},()=>{MX.yr=[]}).then(()=>{MX.memo=null;mxSoon()});
+ if((!mxEven(rk())||S.vis)&&!MX.yr&&!MX.yrP)MX.yrP=gnGet('p/years.json',1).then(y=>{MX.yr=y},()=>{MX.yr=[]}).then(()=>{MX.memo=null;mxSoon()});
  return Promise.all([MX.wait,mxEven(rk())?0:MX.yrP])}
-let mxT=0;const mxSoon=()=>{if(mxT)return;mxT=1;requestAnimationFrame(()=>{mxT=0;if(!S.vis&&!S.cmp&&!$('#list').classList.contains('loading'))render()})};
+let mxT=0;const mxSoon=()=>{if(S.vis)xbSoon();if(mxT)return;mxT=1;requestAnimationFrame(()=>{mxT=0;if(!S.vis&&!S.cmp&&!$('#list').classList.contains('loading'))render()})};
 /* every match outside Sefaria that is switched on, in the order in use */
 function mxAll(){
  const o=rk(),k=[MX.key,o,MX.mid,MX.rb,!!MX.ds,!!MX.gn,!!MX.mdr,!!MX.yr,!!CN.m,!!MX.ix,!!MX.ixm].join();if(MX.memo&&MX.memo.k===k)return MX.memo;
@@ -3285,7 +3330,7 @@ function drawMx(){
  const lost=x.one?new Set((MX.ds||[]).flatMap(b=>b.hits.filter(h=>h.lost).map(h=>h.i))).size:(MX.ix&&MX.ix.dss||[]).filter(t=>t.lost).length,M=MX.mdr,opt=(id,on,t)=>{const l=$(id);l.hidden=!t;l.querySelector('input').checked=on;l.querySelector('span').textContent=t||''};
  opt('#mxMid',MX.mid,MX.ixmBusy?'Adding Geniza pages read by a computer…':MX.ixm?`Add ${MX.ixm.length.toLocaleString()} Geniza page${MX.ixm.length===1?'':'s'} read by a computer`:!x.one?x.l==='he'&&srcOn('mid')&&MX.ix?'Add Geniza pages read by a computer':'':M&&M.rows.length?MX.ix?`Add Geniza pages read by a computer, about ${M.n.toLocaleString()} manuscript${M.n===1?'':'s'}`:`Add ${M.rows.length} example${M.rows.length===1?'':'s'} read by a computer, from about ${M.n.toLocaleString()} Geniza manuscripts`:'');
  opt('#mxRb',MX.rb,lost?`Add ${lost.toLocaleString()} scroll line${lost===1?'':'s'} where editors filled in the word`:'');
- const o=rk(),dt=!mxEven(o)&&MX.src!=='sef'?[A.dss.length&&MX.src!=='gen'?'The scrolls are placed at about 100 BCE.':'',A.gen.length&&MX.src!=='dss'?'Geniza papers with no date are placed at about 1100, when most were written.':'',A.dic.length&&['all','dic'].includes(MX.src)?'Dicta’s books have no dates here yet, so they come last.':'']:[];
+ const o=rk(),dt=!mxEven(o)&&MX.src!=='sef'?[A.dss.length&&MX.src!=='gen'?'The scrolls are placed at about 100 BCE.':'',A.gen.length&&MX.src!=='dss'?'Geniza papers with no date are placed at about 1100, when most were written.':'',A.dic.length&&['all','dic'].includes(MX.src)?'Dicta’s books are placed by when their authors lived, and come last if that isn’t known.':'']:[];
  $('#mxNote').textContent=[late?`Looking in ${listAnd([...new Set(ixSrc(x).filter(i=>!x.one||i!=='pgp').map(i=>MX_N[IX_K[i]]))])}…`:'',W.length&&MX.src!=='gen'?`A Bible verse counts once, however many scrolls copy it: ${cps.toLocaleString()} scroll cop${cps===1?'y':'ies'} of ${W.length.toLocaleString()} verse${W.length===1?'':'s'}, ${both===W.length?W.length===1?'also in Sefaria’s results':'all also in Sefaria’s results':`${both.toLocaleString()} of them also in Sefaria’s results`}.`:'',...dt,S.collected&&MX.src==='all'&&A.all.length?mxEven(o)?'The full list has the other sources mixed in among Sefaria’s results.':'In the full list, the other sources come after Sefaria’s results.':'','Charts in Patterns count Sefaria only.'].filter(Boolean).join(' ');
  const er=$('#mxErr');er.hidden=!bad;if(bad)er.innerHTML=`Couldn’t load the ${esc(listAnd([...new Set([MX.err.ds&&MX_N.dss,(MX.err.gn||MX.err.mdr||MX.err.mid)&&MX_N.gen,...E.map(i=>MX_N[IX_K[i]])].filter(Boolean))]))} results just now. <button type="button" class="nclear" id="mxAgain">Try again</button>`;
  $('#mxKey').hidden=!A.dss.length;document.querySelectorAll('#mxFoot [data-ab]').forEach(e=>{e.hidden=!n[e.dataset.ab]});return on}
@@ -4371,7 +4416,7 @@ function howRows(){const he=HEB.test(S.q),s=settings(),one=QP().terms.length===1
  L.push(S.est?['Why it says “about”','This word is very common, so the count is an estimate based on how many editions each book usually has.']:['How exact it is',S.hits>MAXR?'The count is exact. Sefaria hands over at most 10,000 results per search, so the site adds up Sefaria’s count for each book. <b>Collect every result</b> gathers them all.':'The count is exact and comes from Sefaria’s own search.']);
  if(he)L.push(['Which forms of the word',(s.field==='naive_lemmatizer'?'Prefixes, vowels and spelling variants are included, so <bdi lang="he">חסד</bdi> also finds <bdi lang="he">בחסד</bdi> and <bdi lang="he">החסד</bdi>.':'Only the exact spelling is counted.')+' You can change this in Advanced search.']);
  else if(!oriInc())L.push(['Translations only','This search reads translations, and most of the library doesn’t have one, so it finds far less than a Hebrew search.']);
- if(!S.vis&&mxWord()&&mxOn()){const A=mxAll(),N=['dss','gen',...MX_NEW].filter(k=>A[k].length).map(k=>(k==='by'?'':'the ')+(k==='by'?'Project Ben-Yehuda':k==='iip'?'ancient inscriptions of the Land of Israel':MX_N[k]));if(N.length)L.push(['Other sources',`The total also has matches from ${listAnd(N)}. A copy of a passage Sefaria’s results already have is shown with that passage and not counted again. The buttons above the list count each source separately, and the charts in Patterns count Sefaria only.`])}
+ if(!S.vis&&mxWord()&&mxOn()){const A=mxAll(),N=['dss','gen',...MX_NEW].filter(k=>A[k].length).map(k=>(k==='by'?'':'the ')+(k==='by'?'Project Ben-Yehuda':k==='iip'?'ancient inscriptions of the Land of Israel':MX_N[k]));if(N.length)L.push(['Other sources',`The total also has matches from ${listAnd(N)}. A copy of a passage Sefaria’s results already have is shown with that passage and not counted again. The buttons above the list count each source separately, and the charts in Patterns count them too, apart from pages a computer read.`])}
  if(!$('#cmpTot').hidden)L.push(['More common or rarer','Your word is compared with words picked at random from those in at least 20 passages, each searched the same way.']);
  if(S.vis)L.push(['Samples','The time, corpus and book charts cover every result. Cards that read the passages themselves, such as Common phrases and Words nearby, use a random sample of up to 900 unless you choose <b>Run on all results</b>. Each card says which it used.']);
  L.push(['Dates and places','A passage takes the date and place of its book in Sefaria’s catalog. A commentary gets its own author’s date, not the date of the text it explains. Books with no date drop out when you pick a century.']);
@@ -4416,8 +4461,8 @@ function drawCmpCorp(){const f=$('#tmFind'),box=$('#tmCmp');f.textContent='';box
  const a=R.filter(x=>x.n||x.mid>=.02).sort((x,y)=>y.v-x.v),mx=Math.max(...a.map(x=>Math.max(x.v,x.hi)))||1;
  say('#tmNote',`This view shows where your word or phrase breaks the usual pattern. Each bar is a corpus’s share of your results, and the pale band behind it is the usual range for words about as common. ${tapW()} one to see only its results.`,`Common words spread out more just by turning up more, so yours is compared only with ${nmName(nmLang())} words about as common, counted the same way. The band covers the middle half of them. This view is left out when a search is narrowed or combines words, because it wouldn’t be fair.`);
  box.innerHTML=cap('cmpc',a.map(x=>`<button type="button" class="cmpr${x.odd?' odd':''}" data-path="${esc(x.k)}"${x.n?'':' disabled'} title="${esc(`${x.k}: ${x.n.toLocaleString()} results, ${nmShare(x.v)} of them. Usually ${nmShare(x.mid)}`)}"><span>${esc(x.k)}</span><div class="cb"><u style="left:${(x.lo/mx*100).toFixed(1)}%;width:${Math.max(.5,(x.hi-x.lo)/mx*100).toFixed(1)}%"></u><i style="width:${Math.max(.4,x.v/mx*100).toFixed(1)}%"></i></div><em>${nmShare(x.v)} · ${x.odd>0?`higher than ${x.p}% of words`:x.odd<0?`lower than ${100-x.p}% of words`:'not unusual'}</em></button>`))+'<div class="cmpkey"><span><i style="background:var(--act)"></i>Unusual</span><span><i style="background:var(--ui)"></i>Not unusual</span><span><i style="background:var(--typ)"></i>Middle half of words</span></div>';return true}
-function cmpTime(kind){const f=$('#tlFind');f.textContent='';if(dmOn()||edB()){if(!rtOn('tl')&&nmCmp())f.innerHTML=`<span class="muted">The comparison with a typical word appears only ${edB()?'without edits, because edited data can’t be compared fairly':'with the earliest year, because it was worked out that way'}.</span>`;return null}if(!S.years.length||rtOn('tl')||!nmCmp()||!nmReady(renderTimeline))return null;const R=cmpSplit(kind);if(!R)return null;
- f.innerHTML=nmFinding(R,k=>kind==='e'?ERAS[+k].n:'the '+centLabel(+k).replace(' CE',''),kind==='e'?'era':'century')+' <span class="muted">Black lines mark a typical word.</span>';return new Map(R.map(x=>[+x.k,x]))}
+function cmpTime(kind){const f=$('#tlFind');f.textContent='';if(dmOn()||edB()){if(!rtOn('tl')&&nmCmp())f.innerHTML=`<span class="muted">The comparison with a typical word appears only ${edB()?'without edits, because edited data can’t be compared fairly':'with the earliest year, because it was worked out that way'}.</span>`;return null}if(!S.years.length||rtOn('tl')||!nmCmp()||!nmReady(renderTimeline))return null;const R=cmpSplit(kind);if(!R)return null;const X=xa().length;
+ f.innerHTML=nmFinding(R,k=>kind==='e'?ERAS[+k].n:'the '+centLabel(+k).replace(' CE',''),kind==='e'?'era':'century')+` <span class="muted">${X?'This compares Sefaria’s results only.':'Black lines mark a typical word.'}</span>`;return X?null: new Map(R.map(x=>[+x.k,x]))}
 /* words and themes against their usual rate: rank by how often they turn up here and how far that is above usual */
 const RK={v:store.get('rk','x')==='n'?'n':'x',w:{},t:null,err:{}};
 function rkLoad(key,url,set,redraw){if((RK.err[key]||0)>1)return;RK.p=RK.p||{};if(!RK.p[key])RK.p[key]=fetch(url).then(r=>{if(!r.ok)throw 0;return r.json()}).then(set).then(()=>redraw()).catch(()=>{RK.err[key]=(RK.err[key]||0)+1;delete RK.p[key]})}
@@ -4476,7 +4521,7 @@ async function thRun(){
 }
 function frHtml(id){
  const N=S.total.toLocaleString();
- if(ALL_CARDS.includes(id))return`<span class="tag ok">Uses all ${N} results</span><span class="frinfo">Counted by Sefaria, nothing to run.</span>`;
+ if(ALL_CARDS.includes(id))return`<span class="tag ok">Uses all ${N} results</span><span class="frinfo">Counted by Sefaria, nothing to run.${xa().length&&XB_CARDS.includes(id)?` Also ${XB.n.toLocaleString()} from other sources.`:''}</span>`;
  if(id==='booksCard'||id==='mapCard'){const nb=new Set(S.buckets.map(b=>b.key.split('/').pop())).size;if(nb<=60)return`<span class="tag ok">Uses all ${nb.toLocaleString()} books</span>`;
   return cardAll(id)?`<span class="tag ok">All ${nb.toLocaleString()} books</span><span class="frinfo">From Sefaria’s library catalog.</span><button type="button" class="btn plain" data-fr="top" data-card="${id}">Top 60 only</button>`:`<span class="frinfo">The 60 books with the most results.</span><button type="button" class="btn" data-fr="books" data-card="${id}">Show all ${nb.toLocaleString()} books · instant</button>`}
  if(id==='themeCard'){if(!frFull())return'';const th=FR.th&&FR.th.key===U.key?FR.th:null;
@@ -4631,7 +4676,7 @@ function assignPal(names,m,used){names.forEach(n=>{if(m.has(n)||n==='Other')retu
  let f=0;names.forEach(n=>{if(m.has(n)||n==='Other')return;while(f<10&&used.has(f))f++;if(f<10){m.set(n,f);used.add(f)}else m.set(n,10)})}
 let PAL={key:null,m:new Map()};
 function corpusColors(names){
- const B=EDT.src||S.buckets;if(PAL.key!==B){const m=new Map();assignPal(topGroups(B).map(g=>g[0]),m,new Set());PAL={key:B,m}}
+ const B=EDT.src||S.buckets,X=xa();if(PAL.key!==B||PAL.x!==X){const m=new Map(),L=topGroups(X.length?[...B,...XB.bk]:B).map(g=>g[0]);assignPal(X.length?L.slice(0,10):L,m,new Set());PAL={key:B,x:X,m}}
  const m=new Map(PAL.m),used=new Set(PAL.m.values());assignPal(names,m,used);
  return n=>`var(--k${n==='Other'?10:m.has(n)?m.get(n):10})`;
 }
@@ -5176,7 +5221,7 @@ $('#scopeNote').addEventListener('click',e=>{if(e.target.id==='scopeFix'&&PL.fix
 /* ---------- corpus ---------- */
 function chips(){renderNarrow()}
 function addFilter(p){if(!S.filters.includes(p)){S.filters=S.filters.filter(f=>!(p.startsWith(f+'/')||f.startsWith(p+'/')));S.filters.push(p);store.set('filters',S.filters);chips();if(S.q)search(0)}}
-function toggleFilter(p){if(!p||edB()&&EDT.add.some(x=>x.corp===p||x.corp+'/'+x.t===p)&&!S.hb.some(b=>b.key===p||b.key.startsWith(p+'/')))return;if(S.filters.includes(p)){const parent=p.includes('/')?p.split('/').slice(0,-1).join('/'):'';S.filters=S.filters.filter(f=>f!==p);store.set('filters',S.filters);chips();if(S.q)search(0)}else addFilter(p)}
+function toggleFilter(p){if(p&&xbGo(p))return;if(!p||edB()&&EDT.add.some(x=>x.corp===p||x.corp+'/'+x.t===p)&&!S.hb.some(b=>b.key===p||b.key.startsWith(p+'/')))return;if(S.filters.includes(p)){const parent=p.includes('/')?p.split('/').slice(0,-1).join('/'):'';S.filters=S.filters.filter(f=>f!==p);store.set('filters',S.filters);chips();if(S.q)search(0)}else addFilter(p)}
 function renderNarrow(){
  const parts=S.filters.map((f,i)=>`<span class="nchip">${esc(f.split('/').join(' › '))}<button type="button" data-nx="${i}" aria-label="Remove ${esc(f)}">×</button></span>`);
  if(S.cent!==null)parts.push(`<span class="nchip">${esc(S.cent==='u'?'Undated passages':centLabel(S.cent))}<button type="button" data-nc="1" aria-label="Remove century">×</button></span>`);
@@ -5735,12 +5780,12 @@ const SRC=[
  {id:'sef',name:'Sefaria',url:'https://www.sefaria.org',what:'A free library of Jewish texts and translations, from Tanakh to modern works.',adds:'Every passage, count and chart, plus topics, source sheets and the links between texts.',lic:'Each passage keeps the license of its version; check the version on sefaria.org before quoting.'},
  {id:'bw',name:'Open Scriptures Hebrew Bible',url:'https://github.com/openscriptures/morphhb',what:'Every word of Tanakh matched to its dictionary word by volunteers and scholars. Used together with <a href="https://github.com/Clear-Bible/macula-hebrew" target="_blank" rel="noopener">MACULA Hebrew</a>, which builds on it.',adds:'Every form in Tanakh, a card above the results for single Hebrew words, so a search can find all the forms of a word.',lic:'Both CC BY 4.0.'},
  {id:'my',name:'Mi Yodeya',url:'https://judaism.stackexchange.com',what:'Questions and answers about Jewish life and learning, written by the public on the Stack Exchange network.',adds:'Questions that mention your word.',lic:'Posts are CC BY-SA, credited to their authors.'},
- {id:'by',name:'Project Ben-Yehuda',url:'https://benyehuda.org',what:'A free library of Hebrew literature, from medieval poetry to the writers of the modern revival, typed up by volunteers.',adds:'Paragraphs that have your Hebrew words, among the results on the Passages page, and a separate band of modern Hebrew, about 1750 to 1950, on the timeline.',lic:'The works used are in the public domain: their authors died at least 70 years ago.'},
- {id:'dic',name:'Dicta library',url:'https://library.dicta.org.il',what:'More than a thousand rabbinic books printed up to 1930, such as responsa, Talmud commentaries and works of Hasidism, scanned and read by a computer by Dicta, a non-profit research center in Israel.',adds:'Pages that have your Hebrew words, among the results on the Passages page. The computer makes some mistakes, so check the page image before you quote.',lic:'<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.'},
- {id:'iip',name:'Inscriptions of Israel/Palestine',url:'https://doi.org/10.26300/pz1d-st89',what:'About 5,100 inscriptions from the Land of Israel, from the Persian period to the early Middle Ages, in Hebrew, Aramaic, Greek and Latin, collected at Brown University.',adds:'Inscriptions that have your word, in the original or in the English translation, among the results on the Passages page.',lic:'CC BY-NC 4.0.'},
+ {id:'by',name:'Project Ben-Yehuda',url:'https://benyehuda.org',what:'A free library of Hebrew literature, from medieval poetry to the writers of the modern revival, typed up by volunteers.',adds:'Paragraphs that have your Hebrew words, among the results on the Passages page and in the Patterns charts. When the charts count Sefaria only, there is a separate band of modern Hebrew, about 1750 to 1950, on the timeline.',lic:'The works used are in the public domain: their authors died at least 70 years ago.'},
+ {id:'dic',name:'Dicta library',url:'https://library.dicta.org.il',what:'More than a thousand rabbinic books printed up to 1930, such as responsa, Talmud commentaries and works of Hasidism, scanned and read by a computer by Dicta, a non-profit research center in Israel.',adds:'Pages that have your Hebrew words, among the results on the Passages page and in the Patterns charts. The computer makes some mistakes, so check the page image before you quote.',lic:'<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.'},
+ {id:'iip',name:'Inscriptions of Israel/Palestine',url:'https://doi.org/10.26300/pz1d-st89',what:'About 5,100 inscriptions from the Land of Israel, from the Persian period to the early Middle Ages, in Hebrew, Aramaic, Greek and Latin, collected at Brown University.',adds:'Inscriptions that have your word, in the original or in the English translation, among the results on the Passages page and in the Patterns charts.',lic:'CC BY-NC 4.0.'},
  {id:'heb',name:'Hebcal',url:'https://www.hebcal.com',what:'A Jewish calendar of holidays, Torah readings and Hebrew dates.',adds:'When the Bible verses a search finds are next read in synagogue.',lic:'CC BY 4.0.'},
- {id:'dss',name:'Dead Sea Scrolls',url:'https://github.com/ETCBC/dss',what:'The Hebrew and Aramaic scrolls found in caves by the Dead Sea, about 2,000 years old, typed out by Martin Abegg and colleagues and shared by the ETCBC in Amsterdam.',adds:'Lines that have your Hebrew words, among the results on the Passages page, with the parts editors filled in marked.',lic:'CC BY-NC 4.0.'},
- {id:'pgp',name:'Princeton Geniza Project',url:'https://geniza.princeton.edu/en/',what:'Letters, contracts and lists found in the storeroom of a synagogue in old Cairo, typed out and described by scholars.',adds:'Documents that have your words, among the results on the Passages page, labeled Cairo Geniza.',lic:'CC BY-NC 4.0.'},
+ {id:'dss',name:'Dead Sea Scrolls',url:'https://github.com/ETCBC/dss',what:'The Hebrew and Aramaic scrolls found in caves by the Dead Sea, about 2,000 years old, typed out by Martin Abegg and colleagues and shared by the ETCBC in Amsterdam.',adds:'Lines that have your Hebrew words, among the results on the Passages page and in the Patterns charts, with the parts editors filled in marked.',lic:'CC BY-NC 4.0.'},
+ {id:'pgp',name:'Princeton Geniza Project',url:'https://geniza.princeton.edu/en/',what:'Letters, contracts and lists found in the storeroom of a synagogue in old Cairo, typed out and described by scholars.',adds:'Documents that have your words, among the results on the Passages page and in the Patterns charts, labeled Cairo Geniza.',lic:'CC BY-NC 4.0.'},
  {id:'mid',name:'MiDRASH',url:'https://doi.org/10.5281/zenodo.17734473',what:'Pages from the Cairo Geniza read by a computer, with some mistakes.',adds:'Manuscript pages that have your Hebrew words, if you add them to the results on the Passages page. Their titles come from the National Library of Israel.',lic:'CC BY 4.0. Funded by the European Union (ERC, MiDRASH, 101071829).'},
  {id:'ila',name:'Ilanot Project',url:'https://ilanot.org',what:'A study of the kabbalistic trees that map the sefirot, the angels and the worlds.',adds:'A link to its page when you search for one of the ideas it covers.',lic:'Linked only, nothing is copied.'},
  {id:'dg',name:'Pictures from library collections',url:'https://openn.library.upenn.edu/',what:'Scenes from illuminated Haggadot and other manuscripts, and kabbalistic diagrams and amulets, at the National Library of Israel, the British Library, the University of Pennsylvania and the John Rylands Library in Manchester.',adds:'“See it drawn” on Patterns, for about 200 words, such as Noah, the ten plagues, Leviathan and the sefirot.',lic:'Marked public domain or free use by the libraries, except one picture under CC BY 4.0. Each has its own credit.'},
