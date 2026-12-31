@@ -4071,7 +4071,7 @@ async function hrEn(v){const{b,c,v:n}=fmPlace(v);if(!HR.en.has(v)){const d=await
 function drawHr(){const c=$('#hrCard'),top=$('#hrTop'),w=onW()&&srcOn('hr')?TW.w:'';
  if(!onS()&&(HR.v||HR.busy))hrStop();if(HR.w!==w||HR.q!==S.q){hrStop();$('#hrNone').hidden=true;Object.assign(HR,{w,q:S.q,P:null,i:0,T:''});const tok=++HR.tok;c.hidden=top.hidden=true;if(!w)return;
   hrPick(w,!TW.typed&&TW.src==='ph'?TW.L.map(x=>x.w):[w]).then(P=>{if(tok!==HR.tok)return;HR.P=P;HR.i=Math.max(0,P.findIndex(x=>x.first));HR.sh=null;drawHr()},()=>{});return}
- const n=HR.P&&HR.P.length;if(!HR.P)return;top.innerHTML=HR_I.p+'Hear it';top.hidden=!n;$('#hrNone').hidden=!!n||!w;if(!n)c.hidden=true;else if(onS()&&HR.sh!==HR.P)hrShow()}
+ const n=HR.P&&HR.P.length;if(!HR.P)return;top.innerHTML=HR_I.p+'Hear it';top.hidden=!n||!onS();$('#hrNone').hidden=!!n||!w;if(!n)c.hidden=true;else if(onS()&&HR.sh!==HR.P)hrShow()}
 async function hrShow(){const P=hrNow(),c=$('#hrCard'),tok=HR.tok,i=HR.i;if(!P)return;HR.sh=HR.P;
  let T;try{T=(await fmGet('t/'+Math.floor(P.v/FM_T)))[P.v%FM_T]}catch(e){return}if(tok!==HR.tok||i!==HR.i)return;
  const t=T.split(/([ ־])/),W=[];for(let j=0;j<t.length;j+=2)W.push(t[j]+(t[j+1]==='־'?'־':''));const b=FM.M.B.indexOf(fmPlace(P.v).b),ref=v=>{const x=fmPlace(v);return`${x.b.t} ${x.c}:${x.v}`},me=P.at[0],word=W[me].replace(/[־׃\[\]]/g,'');
@@ -4081,7 +4081,7 @@ async function hrShow(){const P=hrNow(),c=$('#hrCard'),tok=HR.tok,i=HR.i;if(!P)r
  /* where a voice has no time for this word, its button goes */
  P.k.forEach(k=>hrInfo(k,P.v).then(x=>{if(tok===HR.tok&&i===HR.i&&!x.t[me]){const b=$(`[data-hrw="${k}"]`);if(b)b.hidden=true}},()=>{}));
  hrEn(P.v).then(t=>{const e=$('#hrEn');if(t&&e&&tok===HR.tok&&i===HR.i){e.textContent=t;e.hidden=false}},()=>{})}
-$('#hrTop').addEventListener('click',async()=>{if(HR.v||HR.busy){hrStop();return}const P=hrNow();if(!P)return;if(!onS())setTab(true,'s');const k=P.k.find(k=>{const b=$(`[data-hrw="${k}"]`);return b&&!b.hidden});k?hrPlay(k,P.at[0]):hrPlay(P.k[0])});
+$('#hrTop').addEventListener('click',async()=>{if(HR.v||HR.busy){hrStop();return}const P=hrNow();if(!P)return;const k=P.k.find(k=>{const b=$(`[data-hrw="${k}"]`);return b&&!b.hidden});k?hrPlay(k,P.at[0]):hrPlay(P.k[0])});
 $('#hrCard').addEventListener('click',async e=>{const q=s=>e.target.closest(s),P=hrNow();let b;if(!P)return;
  if(b=q('[data-hrk]')){hrStop();HR.i=+b.dataset.hrk;await hrShow();const f=$(`[data-hrk="${HR.i}"]`);if(f)f.focus({preventScroll:true});return}
  if(b=q('[data-hrp]')){const k=b.dataset.hrp;HR.v===k&&HR.wi<0||HR.busy===k?hrStop():hrPlay(k);return}
