@@ -146,6 +146,9 @@ html body :is(#qtBox,#ckBox){max-width:none;margin:0;padding:0;background:none}h
 html body .exs{margin:14px 0 0}html body .lede{margin-bottom:18px}#opts .langs{margin-top:14px}
 @media(max-width:560px){.does{gap:0 24px}.does button{font-size:16px;white-space:nowrap}.does .lg{display:none}.does .sm{display:inline}html body form.q{flex-wrap:nowrap}html body form.q input{flex:1 1 0;min-width:0;padding-inline:14px}html body form.q .btn{padding-inline:18px}html body .modes>button{padding-inline:9px;font-size:15px}html body .modes>button:first-of-type:not([aria-expanded=true]){margin-inline-start:-9px}}
 @media(max-width:380px){html body form.q input{font-size:16px;padding-inline:12px}html body form.q .btn{padding-inline:14px}html body .modes{gap:0}html body .modes>button{padding-inline:7px}}
+/* the results tabs have a line to themselves at every width; the order buttons (Most connected...) sit in their own row under it */
+html body .results>.sech{border-bottom:0;padding-bottom:0}html body .results>.sech .rtabs{flex:1 1 100%;order:-1;margin-bottom:0;border-bottom:3px solid var(--line)}html body .results>.sech .rtabs button{margin-bottom:-3px}
+@media(max-width:359px){html body .results>.sech .rtabs:has(>:nth-child(5)){flex-wrap:wrap;overflow:visible}html body .results>.sech .rtabs:has(>:nth-child(5)) button{flex:1 1 auto;margin-bottom:0}#rank{flex-wrap:wrap}html body #rank button{flex:1 1 40%}}
 </style>
 </head>
 <body class="landing">
