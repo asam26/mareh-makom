@@ -1,0 +1,1242 @@
+{
+"manuscripts": {
+"rashi-torah": {
+"name": "Harley MS 5708",
+"date": "14th century",
+"credit": "British Library, Harley MS 5708, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/harley_ms_5708.html#a{f}"
+},
+"rashi-scrolls": {
+"name": "Harley MS 150, part 1",
+"date": "16th century",
+"credit": "British Library, Harley MS 150, folio {f}, through OPenn. Copied by Moses Merkis.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/harley_ms_150.html#a{f}"
+},
+"rashi-prophets": {
+"name": "Harley MS 150, part 2",
+"date": "1257",
+"credit": "British Library, Harley MS 150, folio {f}, through OPenn. Copied by Joseph ben Nathan.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/harley_ms_150.html#a{f}"
+},
+"rif1": {
+"name": "Add MS 17049",
+"date": "1394",
+"credit": "British Library, Add MS 17049, folio {f}, through OPenn. Copied by Shemaiah.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/add_ms_17049.html#a{f}"
+},
+"rif2": {
+"name": "Add MS 17050",
+"date": "1386",
+"credit": "British Library, Add MS 17050, folio {f}, through OPenn. Copied by Shemaiah.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/add_ms_17050.html#a{f}"
+},
+"tosafot": {
+"name": "Add MS 17053",
+"date": "14th or 15th century",
+"credit": "British Library, Add MS 17053, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/add_ms_17053.html#a{f}"
+},
+"tosafot-hullin": {
+"name": "Add MS 27295",
+"date": "14th century",
+"credit": "British Library, Add MS 27295, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/add_ms_27295.html#a{f}"
+},
+"hananel": {
+"name": "Add MS 27194",
+"date": "15th century",
+"credit": "British Library, Add MS 27194, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/add_ms_27194.html#a{f}"
+},
+"rabbah": {
+"name": "Add MS 27169",
+"date": "about 1060 to 1170",
+"credit": "British Library, Add MS 27169, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/add_ms_27169.html#a{f}"
+},
+"sifra": {
+"name": "Add MS 16406",
+"date": "12th century",
+"credit": "British Library, Add MS 16406, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/add_ms_16406.html#a{f}"
+},
+"zohar": {
+"name": "Add MS 17745",
+"date": "15th century",
+"credit": "British Library, Add MS 17745, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/add_ms_17745.html#a{f}"
+},
+"tikkunei": {
+"name": "Royal MS 16 A XIV",
+"date": "16th century",
+"credit": "British Library, Royal MS 16 A XIV, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/royal_ms_16_a_xiv.html#a{f}"
+},
+"onkelos": {
+"name": "Harley MS 5520",
+"date": "13th century",
+"credit": "British Library, Harley MS 5520, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/harley_ms_5520.html#a{f}"
+},
+"targum": {
+"name": "Add MS 27031",
+"date": "16th century",
+"credit": "British Library, Add MS 27031, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/add_ms_27031.html#a{f}"
+},
+"ramban": {
+"name": "Rylands Hebrew MS 8",
+"date": "about 1460 to 1470",
+"credit": "The University of Manchester Library, Hebrew MS 8, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0021/html/HebrewMss8.html#a{f}"
+},
+"etz": {
+"name": "Rylands Hebrew MS 32",
+"date": "17th century",
+"credit": "The University of Manchester Library, Hebrew MS 32, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0021/html/HebrewMss32.html#a{f}"
+},
+"barcelona": {
+"name": "The Barcelona Haggadah",
+"date": "14th century",
+"credit": "British Library, Add MS 14761, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0047/html/add_ms_14761.html#a{f}"
+},
+"h056": {
+"name": "Halper 56",
+"date": "13th or 14th century",
+"credit": "University of Pennsylvania, Library at the Katz Center for Advanced Judaic Studies, Halper 56, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0002/html/h056.html#a{f}"
+},
+"h084": {
+"name": "Halper 84",
+"date": "10th or 11th century",
+"credit": "University of Pennsylvania, Library at the Katz Center for Advanced Judaic Studies, Halper 84, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0002/html/h084.html#a{f}"
+},
+"h095": {
+"name": "Halper 95",
+"date": "12th or 13th century",
+"credit": "University of Pennsylvania, Library at the Katz Center for Advanced Judaic Studies, Halper 95, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0002/html/h095.html#a{f}"
+},
+"h099": {
+"name": "Halper 99",
+"date": "12th or 13th century",
+"credit": "University of Pennsylvania, Library at the Katz Center for Advanced Judaic Studies, Halper 99, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0002/html/h099.html#a{f}"
+},
+"h100": {
+"name": "Halper 100",
+"date": "12th or 13th century",
+"credit": "University of Pennsylvania, Library at the Katz Center for Advanced Judaic Studies, Halper 100, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0002/html/h100.html#a{f}"
+},
+"h101": {
+"name": "Halper 101",
+"date": "12th or 13th century",
+"credit": "University of Pennsylvania, Library at the Katz Center for Advanced Judaic Studies, Halper 101, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0002/html/h101.html#a{f}"
+},
+"h128": {
+"name": "Halper 128",
+"date": "13th century",
+"credit": "University of Pennsylvania, Library at the Katz Center for Advanced Judaic Studies, Halper 128, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0002/html/h128.html#a{f}"
+},
+"h130": {
+"name": "Halper 130",
+"date": "13th or 14th century",
+"credit": "University of Pennsylvania, Library at the Katz Center for Advanced Judaic Studies, Halper 130, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0002/html/h130.html#a{f}"
+},
+"h131": {
+"name": "Halper 131",
+"date": "13th century",
+"credit": "University of Pennsylvania, Library at the Katz Center for Advanced Judaic Studies, Halper 131, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0002/html/h131.html#a{f}"
+},
+"h132": {
+"name": "Halper 132",
+"date": "13th or 14th century",
+"credit": "University of Pennsylvania, Library at the Katz Center for Advanced Judaic Studies, Halper 132, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0002/html/h132.html#a{f}"
+},
+"h133": {
+"name": "Halper 133",
+"date": "13th or 14th century",
+"credit": "University of Pennsylvania, Library at the Katz Center for Advanced Judaic Studies, Halper 133, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0002/html/h133.html#a{f}"
+},
+"h143": {
+"name": "Halper 143",
+"date": "14th or 15th century",
+"credit": "University of Pennsylvania, Library at the Katz Center for Advanced Judaic Studies, Halper 143, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0002/html/h143.html#a{f}"
+},
+"h154": {
+"name": "Halper 154",
+"date": "14th or 15th century",
+"credit": "University of Pennsylvania, Library at the Katz Center for Advanced Judaic Studies, Halper 154, folio {f}, through OPenn.",
+"lic": "Marked public domain by the library",
+"url": "https://openn.library.upenn.edu/Data/0002/html/h154.html#a{f}"
+}
+},
+"pages": {
+"rashi-genesis": {
+"ms": "rashi-torah",
+"f": "1r",
+"cap": "Where Rashi on Genesis begins, in a manuscript copied in France in the 14th century.",
+"w": 440,
+"h": 587
+},
+"rashi-exodus": {
+"ms": "rashi-torah",
+"f": "30r",
+"cap": "Where Rashi on Exodus begins, in a manuscript copied in France in the 14th century.",
+"w": 440,
+"h": 580
+},
+"rashi-leviticus": {
+"ms": "rashi-torah",
+"f": "63r",
+"cap": "Where Rashi on Leviticus begins, in a manuscript copied in France in the 14th century.",
+"w": 440,
+"h": 578
+},
+"rashi-numbers": {
+"ms": "rashi-torah",
+"f": "83v",
+"cap": "Where Rashi on Numbers begins, in a manuscript copied in France in the 14th century.",
+"w": 440,
+"h": 535
+},
+"rashi-deuteronomy": {
+"ms": "rashi-torah",
+"f": "105r",
+"cap": "Where Rashi on Deuteronomy begins, in a manuscript copied in France in the 14th century.",
+"w": 440,
+"h": 559
+},
+"onkelos-genesis": {
+"ms": "onkelos",
+"f": "1r",
+"cap": "Where Genesis in Onkelos’s Aramaic translation begins, in a manuscript copied in France in the 13th century.",
+"w": 411,
+"h": 600
+},
+"onkelos-exodus": {
+"ms": "onkelos",
+"f": "32v",
+"cap": "Where Exodus in Onkelos’s Aramaic translation begins, in a manuscript copied in France in the 13th century.",
+"w": 438,
+"h": 600
+},
+"onkelos-leviticus": {
+"ms": "onkelos",
+"f": "56r",
+"cap": "Where Leviticus in Onkelos’s Aramaic translation begins, in a manuscript copied in France in the 13th century.",
+"w": 433,
+"h": 600
+},
+"onkelos-numbers": {
+"ms": "onkelos",
+"f": "72v",
+"cap": "Where Numbers in Onkelos’s Aramaic translation begins, in a manuscript copied in France in the 13th century.",
+"w": 428,
+"h": 600
+},
+"onkelos-deuteronomy": {
+"ms": "onkelos",
+"f": "92v",
+"cap": "Where Deuteronomy in Onkelos’s Aramaic translation begins, in a manuscript copied in France in the 13th century.",
+"w": 431,
+"h": 600
+},
+"targum-genesis": {
+"ms": "targum",
+"f": "4r",
+"cap": "Where Genesis in this Aramaic translation begins, in a manuscript copied in northern Italy in the 16th century.",
+"w": 396,
+"h": 600
+},
+"targum-exodus": {
+"ms": "targum",
+"f": "59r",
+"cap": "Where Exodus in this Aramaic translation begins, in a manuscript copied in northern Italy in the 16th century.",
+"w": 404,
+"h": 600
+},
+"targum-leviticus": {
+"ms": "targum",
+"f": "105r",
+"cap": "Where Leviticus in this Aramaic translation begins, in a manuscript copied in northern Italy in the 16th century.",
+"w": 418,
+"h": 600
+},
+"targum-numbers": {
+"ms": "targum",
+"f": "139r",
+"cap": "Where Numbers in this Aramaic translation begins, in a manuscript copied in northern Italy in the 16th century.",
+"w": 413,
+"h": 600
+},
+"targum-deuteronomy": {
+"ms": "targum",
+"f": "189r",
+"cap": "Where Deuteronomy in this Aramaic translation begins, in a manuscript copied in northern Italy in the 16th century.",
+"w": 396,
+"h": 600
+},
+"ramban-genesis": {
+"ms": "ramban",
+"f": "1a",
+"cap": "Where Nahmanides’ commentary on Genesis begins, in a manuscript copied in Italy about 1460 to 1470.",
+"w": 430,
+"h": 600
+},
+"ramban-exodus": {
+"ms": "ramban",
+"f": "70a",
+"cap": "Where Nahmanides’ commentary on Exodus begins, in a manuscript copied in Italy about 1460 to 1470.",
+"w": 418,
+"h": 600
+},
+"ramban-leviticus": {
+"ms": "ramban",
+"f": "128b",
+"cap": "Where Nahmanides’ commentary on Leviticus begins, in a manuscript copied in Italy about 1460 to 1470.",
+"w": 426,
+"h": 600
+},
+"ramban-numbers": {
+"ms": "ramban",
+"f": "173a",
+"cap": "Where Nahmanides’ commentary on Numbers begins, in a manuscript copied in Italy about 1460 to 1470.",
+"w": 422,
+"h": 600
+},
+"ramban-deuteronomy": {
+"ms": "ramban",
+"f": "211a",
+"cap": "Where Nahmanides’ commentary on Deuteronomy begins, in a manuscript copied in Italy about 1460 to 1470.",
+"w": 426,
+"h": 600
+},
+"rashi-ecclesiastes": {
+"ms": "rashi-scrolls",
+"f": "1r",
+"cap": "Where Rashi on Ecclesiastes begins, in a manuscript copied in Italy in the 16th century.",
+"w": 440,
+"h": 577
+},
+"rashi-ruth": {
+"ms": "rashi-scrolls",
+"f": "11v",
+"cap": "Where Rashi on Ruth begins, in a manuscript copied in Italy in the 16th century.",
+"w": 440,
+"h": 553
+},
+"rashi-song-of-songs": {
+"ms": "rashi-scrolls",
+"f": "13r",
+"cap": "Where Rashi on Song of Songs begins, in a manuscript copied in Italy in the 16th century.",
+"w": 440,
+"h": 575
+},
+"rashi-esther": {
+"ms": "rashi-scrolls",
+"f": "21v",
+"cap": "Where Rashi on Esther begins, in a manuscript copied in Italy in the 16th century.",
+"w": 440,
+"h": 548
+},
+"rashi-lamentations": {
+"ms": "rashi-scrolls",
+"f": "23v",
+"cap": "Where Rashi on Lamentations begins, in a manuscript copied in Italy in the 16th century.",
+"w": 440,
+"h": 545
+},
+"rashi-joshua": {
+"ms": "rashi-prophets",
+"f": "28v",
+"cap": "Where Rashi on Joshua begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 542
+},
+"rashi-judges": {
+"ms": "rashi-prophets",
+"f": "35r",
+"cap": "Where Rashi on Judges begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 591
+},
+"rashi-samuel": {
+"ms": "rashi-prophets",
+"f": "41v",
+"cap": "Where Rashi on Samuel begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 542
+},
+"rashi-kings": {
+"ms": "rashi-prophets",
+"f": "59v",
+"cap": "Where Rashi on Kings begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 540
+},
+"rashi-jeremiah": {
+"ms": "rashi-prophets",
+"f": "79v",
+"cap": "Where Rashi on Jeremiah begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 530
+},
+"rashi-ezekiel": {
+"ms": "rashi-prophets",
+"f": "96r",
+"cap": "Where Rashi on Ezekiel begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 563
+},
+"rashi-isaiah": {
+"ms": "rashi-prophets",
+"f": "127v",
+"cap": "Where Rashi on Isaiah begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 523
+},
+"rashi-hosea": {
+"ms": "rashi-prophets",
+"f": "174v",
+"cap": "Where Rashi on Hosea begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 539
+},
+"rashi-joel": {
+"ms": "rashi-prophets",
+"f": "183r",
+"cap": "Where Rashi on Joel begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 557
+},
+"rashi-amos": {
+"ms": "rashi-prophets",
+"f": "184r",
+"cap": "Where Rashi on Amos begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 557
+},
+"rashi-obadiah": {
+"ms": "rashi-prophets",
+"f": "188v",
+"cap": "Where Rashi on Obadiah begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 534
+},
+"rashi-jonah": {
+"ms": "rashi-prophets",
+"f": "189v",
+"cap": "Where Rashi on Jonah begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 534
+},
+"rashi-micah": {
+"ms": "rashi-prophets",
+"f": "190r",
+"cap": "Where Rashi on Micah begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 557
+},
+"rashi-nahum": {
+"ms": "rashi-prophets",
+"f": "193v",
+"cap": "Where Rashi on Nahum begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 545
+},
+"rashi-habakkuk": {
+"ms": "rashi-prophets",
+"f": "195r",
+"cap": "Where Rashi on Habakkuk begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 544
+},
+"rashi-zephaniah": {
+"ms": "rashi-prophets",
+"f": "197v",
+"cap": "Where Rashi on Zephaniah begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 545
+},
+"rashi-haggai": {
+"ms": "rashi-prophets",
+"f": "199r",
+"cap": "Where Rashi on Haggai begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 553
+},
+"rashi-zechariah": {
+"ms": "rashi-prophets",
+"f": "200r",
+"cap": "Where Rashi on Zechariah begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 553
+},
+"rashi-malachi": {
+"ms": "rashi-prophets",
+"f": "207r",
+"cap": "Where Rashi on Malachi begins, in a manuscript copied in France in 1257.",
+"w": 440,
+"h": 553
+},
+"rif-berakhot": {
+"ms": "rif1",
+"f": "2r",
+"cap": "The first page that survives of Alfasi on Berakhot, badly worn, in a manuscript copied in Germany or Italy, 1394.",
+"w": 430,
+"h": 600
+},
+"rif-megillah": {
+"ms": "rif1",
+"f": "39v",
+"cap": "Where Alfasi on Megillah begins, in a manuscript copied in Germany or Italy in 1394.",
+"w": 397,
+"h": 600
+},
+"rif-beitzah": {
+"ms": "rif1",
+"f": "50v",
+"cap": "Where Alfasi on Beitzah begins, in a manuscript copied in Germany or Italy in 1394.",
+"w": 409,
+"h": 600
+},
+"rif-rosh-hashanah": {
+"ms": "rif1",
+"f": "63r",
+"cap": "Where Alfasi on Rosh Hashanah begins, in a manuscript copied in Germany or Italy in 1394.",
+"w": 424,
+"h": 600
+},
+"rif-yoma": {
+"ms": "rif1",
+"f": "69r",
+"cap": "Where Alfasi on Yoma begins, in a manuscript copied in Germany or Italy in 1394.",
+"w": 424,
+"h": 600
+},
+"rif-sukkah": {
+"ms": "rif1",
+"f": "73v",
+"cap": "Where Alfasi on Sukkah begins, in a manuscript copied in Germany or Italy in 1394.",
+"w": 409,
+"h": 600
+},
+"rif-pesachim": {
+"ms": "rif1",
+"f": "83r",
+"cap": "Where Alfasi on Pesachim begins, in a manuscript copied in Germany or Italy in 1394.",
+"w": 423,
+"h": 600
+},
+"rif-moed-katan": {
+"ms": "rif1",
+"f": "99v",
+"cap": "Where Alfasi on Moed Katan begins, in a manuscript copied in Germany or Italy in 1394.",
+"w": 405,
+"h": 600
+},
+"rif-shabbat": {
+"ms": "rif1",
+"f": "114v",
+"cap": "Where Alfasi on Shabbat begins, in a manuscript copied in Germany or Italy in 1394.",
+"w": 404,
+"h": 600
+},
+"rif-chullin": {
+"ms": "rif1",
+"f": "164r",
+"cap": "Where Alfasi on Chullin begins, in a manuscript copied in Germany or Italy in 1394.",
+"w": 427,
+"h": 600
+},
+"rif-eruvin": {
+"ms": "rif1",
+"f": "188r",
+"cap": "Where Alfasi on Eruvin begins, in a manuscript copied in Germany or Italy in 1394.",
+"w": 427,
+"h": 600
+},
+"rif-taanit": {
+"ms": "rif1",
+"f": "33r",
+"cap": "Where Alfasi on Ta’anit begins, in a manuscript copied in Germany or Italy in 1394.",
+"w": 419,
+"h": 600
+},
+"rif-kiddushin": {
+"ms": "rif2",
+"f": "1r",
+"cap": "Where Alfasi on Kiddushin begins, in a manuscript copied in Italy in 1386.",
+"w": 410,
+"h": 600
+},
+"rif-yevamot": {
+"ms": "rif2",
+"f": "16v",
+"cap": "Where Alfasi on Yevamot begins, in a manuscript copied in Italy in 1386.",
+"w": 407,
+"h": 600
+},
+"rif-ketubot": {
+"ms": "rif2",
+"f": "56v",
+"cap": "Where Alfasi on Ketubot begins, in a manuscript copied in Italy in 1386.",
+"w": 393,
+"h": 600
+},
+"rif-gittin": {
+"ms": "rif2",
+"f": "101r",
+"cap": "Where Alfasi on Gittin begins, in a manuscript copied in Italy in 1386.",
+"w": 400,
+"h": 600
+},
+"rif-bava-kamma": {
+"ms": "rif2",
+"f": "126r",
+"cap": "Where Alfasi on Bava Kamma begins, in a manuscript copied in Italy in 1386.",
+"w": 400,
+"h": 600
+},
+"rif-bava-metzia": {
+"ms": "rif2",
+"f": "157v",
+"cap": "Where Alfasi on Bava Metzia begins, in a manuscript copied in Italy in 1386.",
+"w": 399,
+"h": 600
+},
+"rif-bava-batra": {
+"ms": "rif2",
+"f": "216r",
+"cap": "Where Alfasi on Bava Batra begins, in a manuscript copied in Italy in 1386.",
+"w": 395,
+"h": 600
+},
+"rif-avodah-zarah": {
+"ms": "rif2",
+"f": "273r",
+"cap": "Where Alfasi on Avodah Zarah begins, in a manuscript copied in Italy in 1386.",
+"w": 395,
+"h": 600
+},
+"rif-sanhedrin": {
+"ms": "rif2",
+"f": "288v",
+"cap": "Where Alfasi on Sanhedrin begins, in a manuscript copied in Italy in 1386.",
+"w": 394,
+"h": 600
+},
+"rif-makkot": {
+"ms": "rif2",
+"f": "303v",
+"cap": "Where Alfasi on Makkot begins, in a manuscript copied in Italy in 1386.",
+"w": 401,
+"h": 600
+},
+"rif-shevuot": {
+"ms": "rif2",
+"f": "307v",
+"cap": "Where Alfasi on Shevuot begins, in a manuscript copied in Italy in 1386.",
+"w": 401,
+"h": 600
+},
+"tosafot-bava-kamma": {
+"ms": "tosafot",
+"f": "1r",
+"cap": "Where Tosafot on Bava Kamma begins, in a manuscript copied in France in the 14th or 15th century. Copies of Tosafot differ, so the wording may not match the printed text.",
+"w": 406,
+"h": 600
+},
+"tosafot-bava-metzia": {
+"ms": "tosafot",
+"f": "46r",
+"cap": "Where Tosafot on Bava Metzia begins, in a manuscript copied in France in the 14th or 15th century. Copies of Tosafot differ, so the wording may not match the printed text.",
+"w": 417,
+"h": 600
+},
+"tosafot-bava-batra": {
+"ms": "tosafot",
+"f": "74r",
+"cap": "Where Tosafot on Bava Batra begins, in a manuscript copied in France in the 14th or 15th century. Copies of Tosafot differ, so the wording may not match the printed text.",
+"w": 429,
+"h": 600
+},
+"tosafot-chullin": {
+"ms": "tosafot-hullin",
+"f": "2v",
+"cap": "Where Tosafot on Chullin begins, in a manuscript copied in France in the 14th century. Copies of Tosafot differ, so the wording may not match the printed text.",
+"w": 440,
+"h": 586
+},
+"hananel-bava-kamma": {
+"ms": "hananel",
+"f": "3r",
+"cap": "Where Rabbenu Hananel on Bava Kamma begins, in a manuscript copied in Italy in the 15th century.",
+"w": 440,
+"h": 583
+},
+"hananel-bava-metzia": {
+"ms": "hananel",
+"f": "42r",
+"cap": "Where Rabbenu Hananel on Bava Metzia begins, in a manuscript copied in Italy in the 15th century.",
+"w": 440,
+"h": 560
+},
+"hananel-sanhedrin": {
+"ms": "hananel",
+"f": "67r",
+"cap": "Where Rabbenu Hananel on Sanhedrin begins, in a manuscript copied in Italy in the 15th century.",
+"w": 440,
+"h": 573
+},
+"hananel-makkot": {
+"ms": "hananel",
+"f": "127r",
+"cap": "Where Rabbenu Hananel on Makkot begins, in a manuscript copied in Italy in the 15th century.",
+"w": 440,
+"h": 581
+},
+"hananel-shevuot": {
+"ms": "hananel",
+"f": "141r",
+"cap": "Where Rabbenu Hananel on Shevuot begins, in a manuscript copied in Italy in the 15th century.",
+"w": 440,
+"h": 572
+},
+"bereshit-rabbah": {
+"ms": "rabbah",
+"f": "1v",
+"cap": "Where Genesis Rabbah begins, in a manuscript copied in Greece or Italy about 1060 to 1170.",
+"w": 440,
+"h": 574
+},
+"vayikra-rabbah": {
+"ms": "rabbah",
+"f": "275v",
+"cap": "Where Leviticus Rabbah begins, in a manuscript copied in Greece or Italy about 1060 to 1170.",
+"w": 440,
+"h": 554
+},
+"vayikra-rabbah-geniza": {
+"ms": "h084",
+"f": "1r",
+"cap": "A leaf from the Cairo Geniza with Leviticus Rabbah 25:2 to 26:3, 10th or 11th century.",
+"w": 440,
+"h": 284
+},
+"sifra": {
+"ms": "sifra",
+"f": "137r",
+"cap": "Where Sifra begins, in a manuscript copied in Greece or Italy in the 12th century.",
+"w": 435,
+"h": 600
+},
+"sifrei-bamidbar": {
+"ms": "sifra",
+"f": "259r",
+"cap": "Where Sifrei on Numbers begins, in a manuscript copied in Greece or Italy in the 12th century.",
+"w": 425,
+"h": 600
+},
+"zohar": {
+"ms": "zohar",
+"f": "1r",
+"cap": "The first page of a manuscript of the Zohar on Genesis, copied in Italy, 15th century.",
+"w": 411,
+"h": 600
+},
+"tikkunei-zohar": {
+"ms": "tikkunei",
+"f": "1r",
+"cap": "Where Tikkunei Zohar begins, in a manuscript copied in Italy in the 16th century.",
+"w": 435,
+"h": 600
+},
+"etz-chaim": {
+"ms": "etz",
+"f": "2a",
+"cap": "Where the introduction to Hayyim Vital’s Ets Hayim begins, in a manuscript copied in the 17th century.",
+"w": 400,
+"h": 600
+},
+"haggadah": {
+"ms": "barcelona",
+"f": "28v",
+"cap": "“This is the bread of affliction” (הא לחמא עניא), with a family at the seder table, in the Barcelona Haggadah, 14th century.",
+"w": 430,
+"h": 600
+},
+"rashi-proverbs": {
+"ms": "h056",
+"f": "1r",
+"cap": "A leaf from the Cairo Geniza with part of Rashi on Proverbs 18:4 to 22:4, 13th or 14th century.",
+"w": 440,
+"h": 419
+},
+"rashi-eruvin": {
+"ms": "h099",
+"f": "1r",
+"cap": "A leaf from the Cairo Geniza with Rashi on Eruvin 88b to 89b, 12th or 13th century.",
+"w": 440,
+"h": 287
+},
+"arukh": {
+"ms": "h095",
+"f": "1r",
+"cap": "Part of the Arukh, the dictionary of Nathan of Rome, from the Cairo Geniza, 12th or 13th century.",
+"w": 440,
+"h": 397
+},
+"mishnah-intro": {
+"ms": "h100",
+"f": "1r",
+"cap": "A leaf from the Cairo Geniza with part of Maimonides’ introduction to his commentary on the Mishnah, 12th or 13th century.",
+"w": 440,
+"h": 337
+},
+"middot": {
+"ms": "h101",
+"f": "1r",
+"cap": "A leaf from the Cairo Geniza with Maimonides’ commentary on Mishnah Middot 1:8 to 2:4, with a plan of the Temple Mount, 12th or 13th century.",
+"w": 416,
+"h": 600
+},
+"mt-study": {
+"ms": "h128",
+"f": "1r",
+"cap": "A leaf from the Cairo Geniza with Maimonides’ laws of Torah study 4:7 to 5:3, 13th century.",
+"w": 434,
+"h": 600
+},
+"mt-prayer": {
+"ms": "h130",
+"f": "3r",
+"cap": "The start of chapter 14 of Maimonides’ laws of prayer, on the priests’ blessing, in a booklet from the Cairo Geniza, 13th or 14th century.",
+"w": 403,
+"h": 600
+},
+"mt-tefillin": {
+"ms": "h130",
+"f": "8v",
+"cap": "The heading of Maimonides’ laws of tefillin, mezuzah and the Torah scroll, in a booklet from the Cairo Geniza, 13th or 14th century.",
+"w": 431,
+"h": 600
+},
+"mt-forbidden": {
+"ms": "h131",
+"f": "1r",
+"cap": "A leaf from the Cairo Geniza with Maimonides’ laws of forbidden intercourse 1:7 to 1:15, 13th century.",
+"w": 389,
+"h": 600
+},
+"mt-idolatry": {
+"ms": "h132",
+"f": "1v",
+"cap": "Where chapter 1 of Maimonides’ laws of idolatry begins, on a torn leaf from the Cairo Geniza, 13th or 14th century.",
+"w": 434,
+"h": 600
+},
+"mt-slaughter": {
+"ms": "h133",
+"f": "1v",
+"cap": "Maimonides’ laws of slaughter, with an Arabic translation after each paragraph, in a booklet from the Cairo Geniza, 13th or 14th century.",
+"w": 440,
+"h": 591
+},
+"tur": {
+"ms": "h143",
+"f": "1r",
+"cap": "A leaf of the Tur, Yoreh De’ah 340, copied in Spain, 14th or 15th century.",
+"w": 429,
+"h": 600
+},
+"ramban-gittin": {
+"ms": "h154",
+"f": "1r",
+"cap": "A leaf of Nahmanides on Gittin 25b to 26a, 14th or 15th century.",
+"w": 420,
+"h": 600
+}
+},
+"books": {
+"Rashi on Genesis": [
+"rashi-genesis"
+],
+"Rashi on Exodus": [
+"rashi-exodus"
+],
+"Rashi on Leviticus": [
+"rashi-leviticus"
+],
+"Rashi on Numbers": [
+"rashi-numbers"
+],
+"Rashi on Deuteronomy": [
+"rashi-deuteronomy"
+],
+"Onkelos Genesis": [
+"onkelos-genesis"
+],
+"Onkelos Exodus": [
+"onkelos-exodus"
+],
+"Onkelos Leviticus": [
+"onkelos-leviticus"
+],
+"Onkelos Numbers": [
+"onkelos-numbers"
+],
+"Onkelos Deuteronomy": [
+"onkelos-deuteronomy"
+],
+"Targum Jonathan on Genesis": [
+"targum-genesis"
+],
+"Targum Jonathan on Exodus": [
+"targum-exodus"
+],
+"Targum Jonathan on Leviticus": [
+"targum-leviticus"
+],
+"Targum Jonathan on Numbers": [
+"targum-numbers"
+],
+"Targum Jonathan on Deuteronomy": [
+"targum-deuteronomy"
+],
+"Ramban on Genesis": [
+"ramban-genesis"
+],
+"Ramban on Exodus": [
+"ramban-exodus"
+],
+"Ramban on Leviticus": [
+"ramban-leviticus"
+],
+"Ramban on Numbers": [
+"ramban-numbers"
+],
+"Ramban on Deuteronomy": [
+"ramban-deuteronomy"
+],
+"Rashi on Ecclesiastes": [
+"rashi-ecclesiastes"
+],
+"Rashi on Ruth": [
+"rashi-ruth"
+],
+"Rashi on Song of Songs": [
+"rashi-song-of-songs"
+],
+"Rashi on Esther": [
+"rashi-esther"
+],
+"Rashi on Lamentations": [
+"rashi-lamentations"
+],
+"Rashi on Joshua": [
+"rashi-joshua"
+],
+"Rashi on Judges": [
+"rashi-judges"
+],
+"Rashi on I Samuel": [
+"rashi-samuel"
+],
+"Rashi on II Samuel": [
+"rashi-samuel"
+],
+"Rashi on I Kings": [
+"rashi-kings"
+],
+"Rashi on II Kings": [
+"rashi-kings"
+],
+"Rashi on Jeremiah": [
+"rashi-jeremiah"
+],
+"Rashi on Ezekiel": [
+"rashi-ezekiel"
+],
+"Rashi on Isaiah": [
+"rashi-isaiah"
+],
+"Rashi on Hosea": [
+"rashi-hosea"
+],
+"Rashi on Joel": [
+"rashi-joel"
+],
+"Rashi on Amos": [
+"rashi-amos"
+],
+"Rashi on Obadiah": [
+"rashi-obadiah"
+],
+"Rashi on Jonah": [
+"rashi-jonah"
+],
+"Rashi on Micah": [
+"rashi-micah"
+],
+"Rashi on Nahum": [
+"rashi-nahum"
+],
+"Rashi on Habakkuk": [
+"rashi-habakkuk"
+],
+"Rashi on Zephaniah": [
+"rashi-zephaniah"
+],
+"Rashi on Haggai": [
+"rashi-haggai"
+],
+"Rashi on Zechariah": [
+"rashi-zechariah"
+],
+"Rashi on Malachi": [
+"rashi-malachi"
+],
+"Rif Berakhot": [
+"rif-berakhot"
+],
+"Rif Megillah": [
+"rif-megillah"
+],
+"Rif Beitzah": [
+"rif-beitzah"
+],
+"Rif Rosh Hashanah": [
+"rif-rosh-hashanah"
+],
+"Rif Yoma": [
+"rif-yoma"
+],
+"Rif Sukkah": [
+"rif-sukkah"
+],
+"Rif Pesachim": [
+"rif-pesachim"
+],
+"Rif Moed Katan": [
+"rif-moed-katan"
+],
+"Rif Shabbat": [
+"rif-shabbat"
+],
+"Rif Chullin": [
+"rif-chullin"
+],
+"Rif Eruvin": [
+"rif-eruvin"
+],
+"Rif Ta'anit": [
+"rif-taanit"
+],
+"Rif Kiddushin": [
+"rif-kiddushin"
+],
+"Rif Yevamot": [
+"rif-yevamot"
+],
+"Rif Ketubot": [
+"rif-ketubot"
+],
+"Rif Gittin": [
+"rif-gittin"
+],
+"Rif Bava Kamma": [
+"rif-bava-kamma"
+],
+"Rif Bava Metzia": [
+"rif-bava-metzia"
+],
+"Rif Bava Batra": [
+"rif-bava-batra"
+],
+"Rif Avodah Zarah": [
+"rif-avodah-zarah"
+],
+"Rif Sanhedrin": [
+"rif-sanhedrin"
+],
+"Rif Makkot": [
+"rif-makkot"
+],
+"Rif Shevuot": [
+"rif-shevuot"
+],
+"Tosafot on Bava Kamma": [
+"tosafot-bava-kamma"
+],
+"Tosafot on Bava Metzia": [
+"tosafot-bava-metzia"
+],
+"Tosafot on Bava Batra": [
+"tosafot-bava-batra"
+],
+"Tosafot on Chullin": [
+"tosafot-chullin"
+],
+"Rabbeinu Chananel on Bava Kamma": [
+"hananel-bava-kamma"
+],
+"Rabbeinu Chananel on Bava Metzia": [
+"hananel-bava-metzia"
+],
+"Rabbeinu Chananel on Sanhedrin": [
+"hananel-sanhedrin"
+],
+"Rabbeinu Chananel on Makkot": [
+"hananel-makkot"
+],
+"Rabbeinu Chananel on Shevuot": [
+"hananel-shevuot"
+],
+"Bereshit Rabbah": [
+"bereshit-rabbah"
+],
+"Vayikra Rabbah": [
+"vayikra-rabbah",
+"vayikra-rabbah-geniza"
+],
+"Sifra": [
+"sifra"
+],
+"Sifrei Bamidbar": [
+"sifrei-bamidbar"
+],
+"Zohar": [
+"zohar"
+],
+"Tikkunei Zohar": [
+"tikkunei-zohar"
+],
+"Sefer Etz Chaim": [
+"etz-chaim"
+],
+"Pesach Haggadah": [
+"haggadah"
+],
+"Rashi on Proverbs": [
+"rashi-proverbs"
+],
+"Rashi on Eruvin": [
+"rashi-eruvin"
+],
+"Sefer HeArukh": [
+"arukh"
+],
+"Rambam Introduction to the Mishnah": [
+"mishnah-intro"
+],
+"Rambam on Mishnah Middot": [
+"middot"
+],
+"Mishneh Torah, Torah Study": [
+"mt-study"
+],
+"Mishneh Torah, Prayer and the Priestly Blessing": [
+"mt-prayer"
+],
+"Mishneh Torah, Tefillin, Mezuzah and the Torah Scroll": [
+"mt-tefillin"
+],
+"Mishneh Torah, Forbidden Intercourse": [
+"mt-forbidden"
+],
+"Mishneh Torah, Foreign Worship and Customs of the Nations": [
+"mt-idolatry"
+],
+"Mishneh Torah, Ritual Slaughter": [
+"mt-slaughter"
+],
+"Tur": [
+"tur"
+],
+"Chiddushei Ramban on Gittin": [
+"ramban-gittin"
+]
+},
+"like": {
+"Mishneh Torah, ": "mt-prayer",
+"Rambam on Mishnah ": "middot",
+"Rambam Introduction to ": "mishnah-intro",
+"Rashi on Avodah Zarah": "rashi-eruvin",
+"Rashi on Bava Batra": "rashi-eruvin",
+"Rashi on Bava Kamma": "rashi-eruvin",
+"Rashi on Bava Metzia": "rashi-eruvin",
+"Rashi on Beitzah": "rashi-eruvin",
+"Rashi on Berakhot": "rashi-eruvin",
+"Rashi on Chullin": "rashi-eruvin",
+"Rashi on Gittin": "rashi-eruvin",
+"Rashi on Ketubot": "rashi-eruvin",
+"Rashi on Kiddushin": "rashi-eruvin",
+"Rashi on Makkot": "rashi-eruvin",
+"Rashi on Megillah": "rashi-eruvin",
+"Rashi on Moed Katan": "rashi-eruvin",
+"Rashi on Nedarim": "rashi-eruvin",
+"Rashi on Pesachim": "rashi-eruvin",
+"Rashi on Rosh Hashanah": "rashi-eruvin",
+"Rashi on Sanhedrin": "rashi-eruvin",
+"Rashi on Shabbat": "rashi-eruvin",
+"Rashi on Shevuot": "rashi-eruvin",
+"Rashi on Sukkah": "rashi-eruvin",
+"Rashi on Yevamot": "rashi-eruvin",
+"Rashi on Yoma": "rashi-eruvin",
+"Rashi on Chagigah": "rashi-eruvin",
+"Rashi on Nazir": "rashi-eruvin",
+"Rashi on Sotah": "rashi-eruvin",
+"Rashi on Horayot": "rashi-eruvin",
+"Rashi on Zevachim": "rashi-eruvin",
+"Rashi on Menachot": "rashi-eruvin",
+"Rashi on Bekhorot": "rashi-eruvin",
+"Rashi on Arakhin": "rashi-eruvin",
+"Rashi on Temurah": "rashi-eruvin",
+"Rashi on Keritot": "rashi-eruvin",
+"Rashi on Meilah": "rashi-eruvin",
+"Rashi on Niddah": "rashi-eruvin",
+"Rashi on Taanit": "rashi-eruvin"
+}
+}
