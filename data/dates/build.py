@@ -7,6 +7,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 tsv = lambda f: list(csv.DictReader(open(f'{HERE}/{f}', encoding='utf8'), delimiter='\t', quoting=csv.QUOTE_NONE))
 num = lambda s: int(s) if s else None
 AUTHORS = {r['author']: (num(r['born']), num(r['died'])) for r in tsv('authors.tsv')}
+# authors whose years Claude, an AI model, gave from general knowledge
+CLAUDE = {r['author'] for r in tsv('authors.tsv') if r['source'] == 'claude'}
 BOOKS = {r['volume']: (int(r['from']), int(r['to'])) for r in tsv('books.tsv')}
 # Dicta's own labels -> the corpus a volume is counted in. Commentaries on Maimonides are Halakhah, as at Sefaria
 CORPORA = ['Responsa', 'Talmud Commentary', 'Halakhah', 'Chasidut', 'Tanakh Commentary', 'Mishnah Commentary', 'Kabbalah', 'Jewish Thought', 'Homilies', 'Other rabbinic works']
@@ -63,10 +65,12 @@ def books(folder):
 
 
 def main():
-    info, vol, out = {x['fileName']: x for x in json.load(open(LIST, encoding='utf8'))}, {}, {}
+    info, vol, out, ai = {x['fileName']: x for x in json.load(open(LIST, encoding='utf8'))}, {}, {}, []
     for b, w in books('dicta'):
         d = info[b['key']]
         vol[b['key']] = [CORPORA.index(corpus(b['k'], d.get('subcategoryEnglish') or '')), *years(b['key'], d.get('author', ''), b.get('p')), round(w)]
+        if d.get('author') in CLAUDE and b['key'] not in BOOKS and vol[b['key']][1] is not None:
+            ai.append(b['t'].replace('/', ' '))
     B = books('benyehuda')
     out['by'] = by_year([w for _, w in B], [b.get('y') for b, _ in B])
     by = collections.Counter()
@@ -80,7 +84,7 @@ def main():
     at = json.loads(gzip.decompress(open(f'{SRC}/geniza/c/0.bin', 'rb').read()))
     Y = json.load(open(f'{HERE}/../geniza/p/years.json'))
     out['gen'] = by_year(L, [Y[i] or None if i is not None and i < len(Y) else None for i in at])
-    json.dump({'corpora': CORPORA, 'dicta': vol, 'words': out, 'authors': {a: round(w) for a, w in by.items() if w >= 1000}}, open(f'{HERE}/charts.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
+    json.dump({'corpora': CORPORA, 'dicta': vol, 'words': out, 'authors': {a: round(w) for a, w in by.items() if w >= 1000}, 'ai': sorted(ai)}, open(f'{HERE}/charts.json', 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))
     n = [v for v in vol.values() if v[1] is not None]
     print(f"Dicta: {len(n)} of {len(vol)} volumes dated, {sum(v[3] for v in n) / sum(v[3] for v in vol.values()):.0%} of the words")
     for k, v in out.items():

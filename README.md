@@ -56,6 +56,10 @@ Explore a word or phrase across Jewish history. Mareh Makom is a single-page res
 - **Export:** all results or only your tagged passages as CSV, or copy them into a spreadsheet
 - **Method note and shareable links:** a citation-ready paragraph recording the search terms, settings, corpus limits, date, result counts and the kind of text editions searched, and links that reopen exactly the same search
 
+## What AI made
+
+Some of the data here was written, estimated or corrected by Claude, an AI model, and no scholar has checked it. The site marks it “AI”, and [SOURCES-AND-AI.md](SOURCES-AND-AI.md) records who made each file. Add a line there, and the mark on the site, whenever AI makes something new.
+
 ## How it works
 
 No build step and no server: every search goes straight from the visitor's browser to Sefaria, and the card of Mi Yodeya questions asks Stack Exchange the same way. The only other file loaded is the small open-source UMAP library (umap-js, from the jsDelivr CDN), and only when the usage-clusters chart is drawn. The gematria card reads small word-count files from the site's own `data/gematria/` folder, fetched only when needed. Settings and saved searches are kept only in each visitor's browser, until they clear its browsing data; use **Back up all** under My searches to keep a copy.
@@ -70,13 +74,13 @@ No build step and no server: every search goes straight from the visitor's brows
 
 **Your word in real handwriting.** `data/handwriting/` holds lines cut from photos of manuscripts (`l/`), the manuscripts and lines (`list.json`), and where each word sits (`w/`, one file for each first letter). The photos are public domain, from the British Library and the University of Pennsylvania through [OPenn](https://openn.library.upenn.edu/). The words were found with [Kraken](https://kraken.re) and its [model for medieval Hebrew](https://zenodo.org/records/5468286) (CC BY-SA 4.0, not included here). A word is listed only where the program's reading and the known text agree on every letter. See `data/handwriting/README.md`.
 
-**The story of each letter.** `LS_L` in `index.html`: what each sign of the first alphabet may have shown, and how sure that is. No scholar has checked it.
+**The story of each letter.** `LS_L` in `index.html`: what each sign of the first alphabet may have shown, and how sure that is. Written by Claude, an AI model, from the table of signs in Wikipedia's Proto-Sinaitic script article and general knowledge; the certainty labels are its judgment. No scholar has checked it.
 
 **How your word looked over time.** `data/scripts/glyphs.json` holds outlines of the 27 Hebrew letters in 22 scripts, adapted from open fonts. Each script names the find it is modeled on. The card shows letter shapes, not proof that a word was written then. Dates, sources and licenses are in `data/scripts/README.md`.
 
 **Hear it.** The page streams the sound from where it is published and plays one verse, or one word, at a time. `data/hear/` holds only times: one file for each voice and book (`r` read and `c` chanted by Rabbi Dan Be'eri, archive.org, CC BY-SA 3.0; `a` the Ashkenazi chanting of PocketTorah, CC BY-SA 2.5; `t` and `m` Alex Foreman's reconstructed Tiberian, read and with a melody, CC BY 4.0, whose four short MP3 files are kept here), and `meta.json`, the verses each voice lacks. Rabbi Be'eri's word times come from a free speech model, ivrit-ai's Hebrew Whisper, matched to the text of each chapter, so a word can start slightly early or late; a verse where fewer than 70% of the words were found is left out. In all there are 14,567 chanted and 14,053 read verses from Rabbi Be'eri, and all 5,846 of the Torah from PocketTorah. PocketTorah comes with its own times. The raw times (about 25 MB) aren't kept here. To rebuild: run the two "Hear it" workflows by hand on a branch, then `hear-build/combine.py`.
 
-**How it was pronounced.** Rules in `index.html` (`PS`) turn a vowelled word into sounds, after Geoffrey Khan's *The Tiberian Pronunciation Tradition of Biblical Hebrew* (2020, CC BY 4.0) for Tiberian and general descriptions for the others. No scholar has checked them, and the card says so. Vowels come from the reader, the dictionaries on Sefaria, or Tanakh (`data/vowels/`); in a test of 40 common spellings, 25 had some.
+**How it was pronounced.** Rules in `index.html` (`PS`) turn a vowelled word into sounds, after Geoffrey Khan's *The Tiberian Pronunciation Tradition of Biblical Hebrew* (2020, CC BY 4.0) for Tiberian and general descriptions for the others. Claude, an AI model, wrote the rules. No scholar has checked them, and the card says so. Vowels come from the reader, the dictionaries on Sefaria, or Tanakh (`data/vowels/`); in a test of 40 common spellings, 25 had some.
 
 **Every form in Tanakh.** The files in `data/bible-words/` were made once, in December 2026. Each word of the Westminster Leningrad Codex is matched to its dictionary word by the [Open Scriptures Hebrew Bible](https://github.com/openscriptures/morphhb); dictionary forms, the joining of words that it numbers in two parts (such as הלך) and some of the meanings come from [MACULA Hebrew](https://github.com/Clear-Bible/macula-hebrew), and the other meanings are the commonest renderings in `data/renderings/`. Verses follow Sefaria’s numbering, and their text matches its Tanach with Nikkud edition in all but 25 of 23,206 verses. The browser reads the files itself, so the only extra request to Sefaria is one small one, to say how many of the verses the plain search finds. Sorting by popularity uses Sefaria’s figures as of December 2026.
 
@@ -96,7 +100,7 @@ Each line of the file is a group of passages: how many characters of the code be
 
 **In Jewish English.** When a search is a word or phrase in the [Jewish English Lexicon](https://jel.jewish-languages.org/), Meaning shows a short definition, with a link to the full entry. It looks in ready-made files in `data/jel/`, so the search isn't sent anywhere. The search as typed is looked up first, then the Hebrew word the tab is showing. A word matches in any of the spellings the lexicon lists, and in the Hebrew or Yiddish spelling its etymology starts with. A word that is only another entry's alternate spelling shows that entry. At most two entries are shown in full.
 
-**Background from The Jewish Encyclopedia.** The files in `data/encyclopedia/` hold the openings of articles in the 1901–1906 edition, which is in the public domain. They come from the text that software read from scans on the Internet Archive. Claude, an AI model, corrected each opening and matched it to its search words, and software then checked that its words appear in the scans, with the few it could not find checked by eye. References to sources, Hebrew type and some sentences are left out; square brackets mark an added word. The files are read from the site, so the search isn't sent anywhere, and the scans are only linked.
+**Background from The Jewish Encyclopedia.** The files in `data/encyclopedia/` hold the openings of articles in the 1901–1906 edition, which is in the public domain. They come from the text that software read from scans on the Internet Archive. Claude, an AI model, corrected each opening and matched it to its search words, and software then checked that its words appear in the scans, with the few it could not find checked by eye by Claude. References to sources, Hebrew type and some sentences are left out; square brackets mark an added word. The files are read from the site, so the search isn't sent anywhere, and the scans are only linked.
 
 **Word meanings.** Tapping a word asks Sefaria's dictionary lookup (`/api/words`) at that moment; nothing is stored on the site. Sefaria recognizes most inflected forms. When it has no entry, the page tries the word without its prefixes, then with other endings, in up to 14 more small requests, and says that the match is a guess. Entries are matched by spelling, not context. In Tanakh the biblical dictionaries come first; elsewhere Jastrow and Klein do.
 
@@ -107,6 +111,7 @@ Each line of the file is a group of passages: how many characters of the code be
 | File | Purpose |
 |---|---|
 | `index.html` | The whole site |
+| `SOURCES-AND-AI.md` | Who made each part of the data: scholars, libraries, software or AI |
 | `CNAME` | Tells GitHub Pages to serve the site at marehmakom.org (do not delete) |
 | `favicon.svg`, `favicon-192.png`, `favicon.ico` | Browser-tab icon, as SVG and for browsers that need PNG or ICO. Raise the `?v=` number in `index.html` when they change, so browsers fetch them again |
 | `apple-touch-icon.png` | Icon used when the site is saved to a phone's home screen |
