@@ -3692,8 +3692,8 @@ function oriList(w){const g=oriLang()||'en',c=oriKey(g,w),F=c&&ORI.f[c];if(!c)re
  /* Sefaria finds König for "konig" too, so a word typed without its accents finds its list */
  if(g==='en')return null;if(!F.b){F.b=new Map();for(const k in F.w){const b=oriBare(k);if(!F.b.has(b))F.b.set(b,k)}}const k=F.b.get(oriBare(w));return k?F.w[k]:null}
 const oriBare=w=>w.normalize('NFD').replace(/\p{M}/gu,'').replace(/ł/g,'l').replace(/ß/g,'ss').replace(/œ/g,'oe');
-/* the file a word is in, by its first letter without the accent. Letters such as ł share the file "_" */
-function oriKey(g,w){const c=w.normalize('NFD')[0],a=/[a-z]/.test(c);return g==='en'?a?c:'':g+'/'+(a?c:'_')}
+/* the file a word is in, by its first letter without the accent. Letters such as ł share the file "other" (GitHub Pages leaves out files that start with _) */
+function oriKey(g,w){const c=w.normalize('NFD')[0],a=/[a-z]/.test(c);return g==='en'?a?c:'':g+'/'+(a?c:'other')}
 function oriFile(w,g){const c=oriKey(g||oriLang()||'en',w);if(!c)return Promise.resolve();return ORI.p[c]||(ORI.p[c]=fetch(`data/originals/${c}.json`).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>{ORI.f[c]={w:j,b:null}}).catch(()=>{ORI.bad[c]=true;setTimeout(()=>{delete ORI.bad[c]},3e4)}).finally(()=>{delete ORI.p[c]}))}
 function oriInit(w,L,lg){if(ORI.w!==w||ORI.lg!==lg)oriDrop();Object.assign(ORI,{w,lg,L:L.map(([f,sp,p,o,also])=>({f,sp,p,o,also})),on:new Set(L.flatMap((x,i)=>x[3]?[i]:[])),open:false,inc:null,err:'',busy:false});ORI.tok++}
 /* leaving a word: forget its lists and any request still waiting */

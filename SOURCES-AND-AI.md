@@ -63,6 +63,7 @@ Claude also drafted the site's explanations and wrote its code.
 |---|---|---|
 | Hebrew words matched to their translations | `data/renderings/` | eflomal, a statistical word aligner |
 | Hebrew behind English words | `data/originals/` | Software that compared Sefaria's translations with their originals |
+| Hebrew behind German, French, Polish and Esperanto words | `data/originals/de`, `fr`, `pl`, `eo` | The same, by software Claude wrote. Claude read random samples and corrected about ten words; no person has checked them |
 | Words found in photos of manuscripts | `data/handwriting/` | Kraken, with the BiblIA model by Daniel Stökl Ben Ezra. Kept only where it agrees with the known text |
 | When each word is said in Rabbi Be'eri's recordings | `data/hear/` | ivrit-ai's Hebrew Whisper, a speech recognition model. The voices are people's |
 | Text of the Dicta library | Search index | Read from scans by Dicta |
