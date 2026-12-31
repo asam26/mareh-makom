@@ -2,7 +2,7 @@
 
 This records which parts of Mareh Makom come from people and their published work, which come from software, and which were made by AI. "AI" here means Claude, an AI model made by Anthropic, unless another program is named.
 
-**No scholar has checked anything listed under "Made by AI".** If one does, write their name, the date and what they checked in the table.
+**No scholar has checked anything listed under "Made by AI".** Andrew chose and approved these features, which is not the same as reviewing each fact, so the site claims no human review. If someone does review something, write their name, the date and what they checked in the table, and change the label on the site to say so.
 
 ## The words we use
 
