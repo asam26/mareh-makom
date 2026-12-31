@@ -2,7 +2,18 @@
 
 This records which parts of Mareh Makom come from people and their published work, which come from software, and which were made by AI. "AI" here means Claude, an AI model made by Anthropic, unless another program is named.
 
-**No scholar has checked anything listed under "Made by AI".** Andrew chose and approved these features, which is not the same as reviewing each fact, so the site claims no human review. If someone does review something, write their name, the date and what they checked in the table, and change the label on the site to say so.
+**No scholar has checked anything listed under "Made by AI", and no person's review has been recorded yet.** Andrew chose and approved these features, which is not the same as reviewing each fact.
+
+## Reviewed or not
+
+The site shows two levels, as [Sefaria does](https://www.sefaria.org/ai):
+
+| Mark | Meaning |
+|---|---|
+| Outlined, "not reviewed" (short marks such as "AI estimate" are outlined too) | No person has reviewed it |
+| Filled, "reviewed" | A person read all of it and corrected what they found. The label says who and when |
+
+Claim a review only when the person has said they did it, and record who, when and what they read. "Reviewed by the site's creator" is right for Andrew; "checked by a scholar" is only for a scholar. A review ends when the text changes. Word pages handle this themselves: see `words/build/README.md`. Elsewhere, add the class `rv` to the mark, say who and when beside it, and note it in the table below.
 
 ## The words we use
 
@@ -26,9 +37,9 @@ On the site, a small outlined mark ("Written by AI", "AI estimate" and so on) sh
 | Captions and dates of old scripts | `SC_L`, `SC_G` in `index.html` | Wrote them from the type designers' notes and published sources. Changes are listed in `data/scripts/README.md` | On the card and in exports |
 | Captions of pictures | `data/diagrams/list.json`; `DG_W`, `DG_L`, `IL_P` in `index.html` | Wrote captions from the pictures and library records, and matched pictures and Ilanot Project pages to words | On the card, in the larger view and in exports |
 | Captions of manuscript pages | `data/manuscript-pages/list.json` | Chose the pages and wrote captions from library records | In the passage viewer |
-| Word pages | `words/build/data/` | Wrote meanings, findings and notes. The numbers come from Sefaria's search | At the top of each page |
+| Word pages | `words/build/data/` | Wrote meanings, findings and notes. The numbers come from Sefaria's search | At the top of each page, with whether a person has reviewed it |
 | Years of 37 Dicta authors | rows marked `claude` in `data/dates/authors.tsv` | Estimated from general knowledge. 81 volumes by 36 of them are dated this way (`ai` in `charts.json`) | "AI estimate" in two charts and their CSV files, and in "How the other sources are dated" |
-| Estimated places and dates | `data/estimates/` | Some estimates, some choices based on Sefaria, some calculated. Each value says which in `data/estimates.json` once pull request 85 is merged | Not used on the site yet. Whatever uses them must show the label |
+| Estimated places and dates | `data/estimates/` | Some estimates, some choices based on Sefaria, some calculated. Each value says which in `data/estimates.json` | Not used on the site yet. Whatever uses them must show the label |
 | Openings from The Jewish Encyclopedia | `data/encyclopedia/` | Corrected scanning errors, shortened the text and matched it to search words. People wrote the articles in 1901–1906 | On the card |
 | Books with uncertain dates | `UNS` in `index.html` | Chose the books and summed up the usual dates from the reference works linked in `UNS_SRC` | Under the timeline. The answers given to AI assistants (`mcp/`) don't say so yet |
 | Matching Dicta authors to Wikidata and Sefaria | `data/dates/authors.tsv`, `books.tsv` | Matched by name and checked against years of printing. The years are Wikidata's or Sefaria's | No, only here |
