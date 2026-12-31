@@ -1,4 +1,4 @@
-"""bytes.py N K FILE_LIST OUT : where each half second starts in Rabbi Be'eri's MP3 files, in bytes. Worker N of K.
+"""bytes.py N K FILE_LIST OUT : where each half second starts in Rabbi Be'eri's MP3 files, in bytes. Worker N of K (the workflow uses 4).
 The files have a changing bit rate, so a browser can't jump to a time exactly. With these the site asks for only the bytes of one verse.
 Per file: r = seconds in 20 frames, n = the file's size, b = the byte where every 20th frame starts (the first number, then the steps)."""
 import sys,json,os,subprocess,urllib.parse
