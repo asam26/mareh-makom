@@ -1,12 +1,9 @@
-# Finds when each word is said in Rabbi Dan Be'eri's recordings of Tanakh (archive.org, CC BY-SA 3.0), for "Hear it" on The word tab.
-# Runs by hand, or when the script changes on the branch it was written on. Free: standard runners cost nothing for a public repository.
+# Finds when each word is said in Rabbi Dan Be'eri's recordings of Tanakh (archive.org, CC BY-SA 3.0), for "Hear it" on the Sound tab.
+# Runs by hand, on a branch. Free: standard runners cost nothing for a public repository.
 # Results go to hear-build/times/ on that branch.
 name: Hear it word times
 on:
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-9qwgh2]
-    paths: ['hear-build/job.py', 'hear-build/files.tsv']
 permissions:
   contents: read
 concurrency: {group: hear-times, cancel-in-progress: true}
