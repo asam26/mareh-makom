@@ -72,6 +72,15 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 .sct thead th{font:700 20px/1 var(--he)}.sct tbody th{position:sticky;inset-inline-start:0;background:var(--card);text-align:start;font-size:13.5px;line-height:1.3;font-weight:600;min-width:122px;border-inline-start:3px solid var(--sc)}.sct tbody th small{display:block;font-size:12.5px;font-weight:400;color:var(--mute)}
 #scCard .scmore{margin-top:12px}#scDs:not(:empty){margin:14px 0 0}
 @media(max-width:600px){.scl{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.scl li{padding:8px 9px 10px}.scl .scw{height:76px}.sct th,.sct td{padding:6px 5px}.sct tbody th{min-width:104px}}
+/* letter stories, and the word cut from photos of manuscripts */
+.lsb{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;direction:rtl}.lsb button{width:54px;height:58px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:700 32px/1 var(--he);cursor:pointer}.lsb button:hover{border-color:var(--vis)}.lsb button[aria-pressed=true]{background:var(--vis);border-color:var(--vis);color:light-dark(#fff,#1a1714)}
+#lsCard,#hwCard{--vis:light-dark(#7a4a78,#cfa3cc)}
+.lst{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;align-items:center;margin:0 0 16px}.lsp{display:grid;place-items:center;aspect-ratio:1;border-radius:14px;background:var(--soft);color:var(--vis);padding:14px}.lsp svg{fill:currentColor;width:72%;height:72%;overflow:visible}
+.lst h4{margin:0 0 6px;font:700 24px/1.2 var(--he)}.lst p{margin:0;max-width:62ch;line-height:1.5}.lss{display:inline-block;font-size:14px;font-weight:600;border:1px solid currentColor;border-radius:99px;padding:1px 11px;margin:0 0 8px}.lss.s2{color:light-dark(#4f6720,#a9c66b)}.lss.s1{color:var(--ui)}.lss.s0{color:light-dark(#85540c,#e0b060)}
+.hws{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:16px;margin:0 0 6px}.hws figure{margin:0}.hws button{position:relative;display:block;width:100%;aspect-ratio:2.4;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:zoom-in}.hws button:hover{border-color:var(--vis)}
+.hws button img{position:absolute;max-width:none}.hws button i{position:absolute;top:0;bottom:0;opacity:.8}.hws figcaption{padding-top:7px;font-size:14px;line-height:1.45}.hws figcaption b{display:block;font:700 18px/1.3 var(--he)}.hws figcaption small{display:block;font-size:13px;color:var(--mute)}
+.hwl{position:relative;display:block}#dgPic .hwl img{max-height:none;width:100%}#dgPic.big .hwl{width:200%}.hwl i{position:absolute;top:2%;bottom:2%;border:3px solid #a8452c;border-radius:6px}
+@media(max-width:600px){.lst{grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:start}.lsp{padding:4px}.lst .lsx{grid-column:1/-1}.lsb button{width:46px;height:50px;font-size:27px}.hws{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}.hws figcaption b{font-size:16px}}
 /* the word tab */
 .rtabs button#tabS[aria-selected=true]{color:var(--mxg);border-bottom-color:var(--mxg)}
 .rtabs button#tabI[aria-selected=true]{color:light-dark(#7a4a78,#cfa3cc);border-bottom-color:light-dark(#7a4a78,#cfa3cc)}
@@ -1078,7 +1087,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <div class="npick" id="npick"><label>Corpus <select id="pkC" aria-label="Narrow to a corpus"></select></label><label>Book <select id="pkB" aria-label="Narrow to a book"></select></label><label>Century <select id="pkT" aria-label="Narrow to a century"></select></label></div>
   </div>
   <p class="small" id="qtHint" hidden>Is this a quotation? <button type="button" class="linkbtn">Trace it</button> to find it even where the wording differs.</p>
-  <nav id="jump" aria-label="Chart sections" hidden><span>Jump to</span><button type="button" data-jump="secWhen">When</button><button type="button" data-jump="secWhere">Where</button><button type="button" data-jump="secWords">Words</button><button type="button" data-jump="secToday">Today</button><button type="button" data-jump="lkBox">Citations</button><button type="button" data-wj data-jump="twCard" hidden>Definitions</button><button type="button" data-wj data-jump="jelCard" hidden>Jewish English</button><button type="button" data-wj data-jump="hrCard" hidden>Hear it</button><button type="button" data-wj data-jump="psCard" hidden>Pronunciation</button><button type="button" data-wj data-jump="twfCard" hidden>Forms</button><button type="button" data-wj data-jump="trCard" hidden>Translations</button><button type="button" data-wj data-jump="gemCard" hidden>Gematria</button><button type="button" data-wj data-jump="jeCard" hidden>Background</button><button type="button" data-wj data-jump="ilCard" hidden>Pictures</button><button type="button" data-wj data-jump="scCard" hidden>Old scripts</button></nav>
+  <nav id="jump" aria-label="Chart sections" hidden><span>Jump to</span><button type="button" data-jump="secWhen">When</button><button type="button" data-jump="secWhere">Where</button><button type="button" data-jump="secWords">Words</button><button type="button" data-jump="secToday">Today</button><button type="button" data-jump="lkBox">Citations</button><button type="button" data-wj data-jump="twCard" hidden>Definitions</button><button type="button" data-wj data-jump="jelCard" hidden>Jewish English</button><button type="button" data-wj data-jump="hrCard" hidden>Hear it</button><button type="button" data-wj data-jump="psCard" hidden>Pronunciation</button><button type="button" data-wj data-jump="twfCard" hidden>Forms</button><button type="button" data-wj data-jump="trCard" hidden>Translations</button><button type="button" data-wj data-jump="gemCard" hidden>Gematria</button><button type="button" data-wj data-jump="jeCard" hidden>Background</button><button type="button" data-wj data-jump="ilCard" hidden>Pictures</button><button type="button" data-wj data-jump="hwCard" hidden>Handwriting</button><button type="button" data-wj data-jump="lsCard" hidden>Letter stories</button><button type="button" data-wj data-jump="scCard" hidden>Old scripts</button></nav>
   <div id="cset" role="group" aria-label="Settings for every chart" hidden><div id="xsBox"><div class="csr"><b id="xsL">Count results from</b><span class="seg2 sm" role="group" aria-labelledby="xsL"><button type="button" data-xs="all">All sources</button><button type="button" data-xs="sef">Sefaria only</button></span></div><p id="xsNote" aria-live="polite"></p><details class="cmore" id="xsMore"><summary>How the other sources are dated</summary><p></p></details></div><div class="csr"><b id="csL">Date each book by the</b><span class="seg2 sm" role="group" aria-labelledby="csL"><button type="button" data-dm="first">Earliest year</button><button type="button" data-dm="mid">Middle year</button><button type="button" data-dm="last">Latest year</button></span></div><p id="csNote" aria-live="polite"></p><div class="csa"><button type="button" class="linkbtn" id="csCopy">Copy a link to these charts</button><button type="button" class="linkbtn" id="csReset">Reset chart settings</button><span id="csMsg" class="muted" role="status"></span></div></div>
   <div id="hidBar" role="group" aria-label="Hidden charts" hidden></div>
   <p id="fewBar" hidden></p>
@@ -1136,6 +1145,8 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
     </div>
     <div class="pgrid" id="wdV" hidden>
     <div class="chart wide" id="ilCard" hidden><div class="cardh"><h3>See it drawn</h3></div><div id="ilan"></div></div>
+    <div class="chart wide" id="hwCard" hidden><div class="cardh"><h3>Your word in real handwriting</h3></div><p class="cnote" id="hwN"></p><div id="hw"></div><details class="cmore"><summary>How these were found</summary><p>A free program that reads old Hebrew handwriting, Kraken, went through about 1,150 pages. A word is used only where the program’s reading and the known text of the book, or a scholar’s reading of the document, agree on every letter. Together they cover 13,000 Hebrew words and forms, mostly from the Bible, so many rabbinic and modern words have no photo yet. Dates and places come from the libraries. A “Bible” scribe wrote slowly and carefully. Everyday letters from the Cairo Geniza look quicker and rougher.</p></details></div>
+    <div class="chart wide" id="lsCard" hidden><div class="cardh"><h3>The story of each letter</h3></div><p class="cnote">The first alphabet was made of small pictures. Each stood for the first sound of the thing it showed. Tap a letter of your word. No scholar has checked these stories yet.</p><div id="ls"></div><details class="cmore"><summary>How sure is this?</summary><p>The pictures, and the labels “widely agreed,” “likely” and “debated,” follow general reference works on the early alphabet. The first inscriptions, from about 1800 to 1500 BCE, are few and only partly understood, so experts differ about many signs. Letter shapes adapted from open fonts, credited under “How your word looked over time.”</p></details></div>
     <div class="chart wide" id="scCard" hidden><div class="cardh"><h3>How your word looked over time</h3></div><p class="cnote">Your word in the letters of each period. This shows how the letters looked. It isn’t proof that the word was written then.</p><details class="cmore"><summary>About these scripts</summary><p>Most are modeled on one real find, named under the word, so another scribe of the same time could look different. Dates are approximate, and some are debated. The spelling is the one shown above. Older writing used fewer vowel letters, such as <bdi lang="he">ו</bdi> and <bdi lang="he">י</bdi>, so a word may have been spelled shorter. The oldest scripts had no separate final letters. Letter shapes adapted from open fonts by <a href="https://culmus.sourceforge.io/ancient/" target="_blank" rel="noopener">Yoram Gnat and Maxim Iorsh</a> (GPL 2), the Noto, Solitreo and Frank Ruhl Libre projects (Open Font License).</p></details><div class="scseg"><span class="seg2 sm" role="group" aria-label="Show as"><button type="button" data-scv="w">Whole word</button><button type="button" data-scv="l">Letter by letter</button></span></div><div id="sc"></div><p class="small" id="scDs"></p></div>
     </div>
    </section>
@@ -3724,12 +3735,80 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  if(q('[data-scretry]')){SC.err=false;drawSc();return}
  if(q('[data-scall]')){SC.all=!SC.all;drawSc();const n=$('[data-scall]');n.focus({preventScroll:true});if(!SC.all)$('#scCard').scrollIntoView({block:'start'});return}
  if(q('[data-scds]')){const x=mxWord();if(x){if(MX.word!==x.w)Object.assign(MX,{word:x.w,mid:false,rb:false,near:new Set()});MX.src='dss'}S.page=S.cpage=0;setTab(false);const n=$('#mxSrc');if(n)n.scrollIntoView({block:'center'})}});
+/* ---------- the story of each letter ----------
+   What each sign of the first alphabet may have shown: [name, picture, how sure (2 widely agreed, 1 likely, 0 debated), a line about it]. Not checked by a scholar, and the card says so. */
+const LS_L={א:['Alef','An ox’s head',2,'The ancient word for ox was alp. Later scribes turned the head on its side, and Greek and Latin turned it again: flip a capital A upside down and the horns are back.'],
+ב:['Bet','A house',2,'A floor plan with a doorway. Bayit is still the Hebrew word for house.'],
+ג:['Gimel','A throwing stick',1,'Early signs look like a bent stick used for hunting. The better-known story links the name to a camel, gamal, but the drawings don’t show one.'],
+ד:['Dalet','A door, or a fish',0,'The name means door, delet. But in some of the oldest inscriptions the sign for this sound seems to be a fish, dag.'],
+ה:['He','A person with raised arms',1,'Someone calling out or rejoicing. The body was lost, and the arms and head became three strokes.'],
+ו:['Vav','A hook or peg',1,'Vav still means hook in the Torah, where the Tabernacle’s posts have vavim (Exodus 27:10).'],
+ז:['Zayin','Two short lines',0,'Some scholars see an eyebrow, others a weapon, which is what the later name means.'],
+ח:['Het','A fence or a courtyard wall',1,'The crossbars dropped away until only one was left, at the top.'],
+ט:['Tet','A wheel with a cross',0,'What it showed is unknown. One guess is the weight on a spinner’s spindle.'],
+י:['Yod','A hand and forearm',2,'Yad means hand. A whole arm shrank into the smallest letter of the alphabet.'],
+כ:['Kaf','An open palm',2,'Kaf is still the word for palm. The oldest forms show the fingers.'],
+ל:['Lamed','A herder’s stick',1,'A goad for driving oxen. The same root, ל־מ־ד, gives the Hebrew words for learning and teaching.'],
+מ:['Mem','Water',2,'A line of waves. Mayim means water.'],
+נ:['Nun','A snake',1,'Nahash means snake. The later name, nun, means fish in Aramaic, so the name may have changed after the picture was forgotten.'],
+ס:['Samekh','A post, or a fish’s spine',0,'The name is close to a word for support. Its oldest form is hardly known from the first inscriptions.'],
+ע:['Ayin','An eye',2,'Ayin still means eye. The outline alone became a circle, and Greek turned that into the letter O.'],
+פ:['Pe','A mouth, or a corner',0,'Peh means mouth, but some of the early signs look more like a corner or bend.'],
+צ:['Tsadi','A plant',0,'It may be a plant with leaves on both sides. Others see a hook.'],
+ק:['Qof','A knotted cord',0,'Other suggestions are a monkey, since kof means monkey, or the back of a head.'],
+ר:['Resh','A head',2,'Rosh means head. The Latin letter R goes back to the same sign.'],
+ש:['Shin','A bow, or a breast',0,'The name sounds like shen, tooth, and later forms do look like teeth. The first sign was probably something else.'],
+ת:['Tav','A mark',2,'Two crossed lines, the simplest mark there is. Tav still means a mark in Ezekiel 9:4.']};
+const LS={at:0,w:'',wait:false},LS_S=['Debated','Likely','Widely agreed'],LS_R=['sinai','ahiram','siloam','yeb','isaiah','rashi','hand','print'];
+const lsWord=()=>TW.w.length<19?[...TW.w].filter(c=>LS_L[SC_F[c]||c]):[];
+function drawLs(){const card=$('#lsCard'),a=lsWord();card.hidden=!a.length;queueHid();if(!a.length)return;
+ if(LS.w!==TW.w){LS.w=TW.w;LS.at=0}
+ if(!LZ.seen.has('lsCard')){LS.wait=true;load('#ls','Drawing the letters…');return}LS.wait=false;
+ if(SC.err){$('#ls').innerHTML='<p class="muted small">The letter shapes couldn’t be loaded. <button type="button" class="linkbtn" data-scretry>Try again</button></p>';return}
+ if(!SC.g){load('#ls','Drawing the letters…');scLoad().then(()=>drawLs(),()=>{SC.err=true;drawLs()});return}
+ const c=SC_F[a[LS.at]]||a[LS.at],s=LS_L[c];
+ $('#ls').innerHTML=`${a.length>1?`<div class="lsb" role="group" aria-label="Letter to show" lang="he">${a.map((x,i)=>`<button type="button" data-ls="${i}" aria-pressed="${i===LS.at}" aria-label="${LS_L[SC_F[x]||x][0]}, letter ${i+1}">${x}</button>`).join('')}</div>`:''}
+ <div class="lst"><div class="lsp" role="img" aria-label="The early sign for ${s[0]}">${scSvg('sinai',c,100)}</div><div><h4>${s[0]}: ${s[1][0].toLowerCase()+s[1].slice(1)}</h4><span class="lss s${s[2]}">${LS_S[s[2]]}</span><p>${s[3]}</p></div></div>
+ <ul class="scl">${LS_R.map(k=>{const x=SC_L.find(y=>y[0]===k);return`<li style="--sc:var(${SC_G[x[4]][2]})"><b>${x[1]}</b><span class="scw" role="img" aria-label="${s[0]} in this script">${scSvg(k,c,44)}</span><strong>${x[2]}</strong></li>`}).join('')}</ul>`}
+const lsCsv=()=>{const a=lsWord();return a.length?[['Letter','Name','What the first sign may have shown','How sure','About it'],...a.map(c=>{const s=LS_L[SC_F[c]||c];return[c,s[0],s[1],LS_S[s[2]],s[3]]}),[],['Not checked by a scholar']]:null};
+/* ---------- the word in real handwriting ----------
+   data/handwriting/: list.json has the manuscripts (m) and the photographed lines (l: [manuscript, page number on OPenn, folio, place in the text, width, height, paper color]).
+   w/<n>.json, one file for each first letter: word -> [[line, left, width]...], in thousandths of the line. l/<line>.jpg is the photo. Made by tools described in data/handwriting/README.md. */
+const HW={d:null,p:null,f:{},fp:{},w:'',wait:false,bad:false},HW_LIC='Marked public domain by the library';
+const hwGet=u=>fetch('data/handwriting/'+u).then(r=>{if(!r.ok)throw new Error('FILE');return r.json()});
+const hwFile=w=>BY_AB.indexOf(w[0]);
+function hwLoad(k){HW.p=HW.p||hwGet('list.json').then(d=>{HW.d=d},e=>{HW.p=null;throw e});const F=k.map(i=>HW.fp[i]=HW.fp[i]||hwGet(`w/${i}.json`).then(d=>{HW.f[i]=d},e=>{delete HW.fp[i];throw e}));return Promise.all([HW.p,...F])}
+/* the word itself, or with וו or יי written once, or else the same word after a one-letter prefix such as “and” or “the” */
+const hwForms=w=>{const s=w.replace(/וו/g,'ו').replace(/יי/g,'י'),B=s!==w&&s.length>2?[w,s]:[w];return[...B,...(w.length>2?B.flatMap(x=>[...'והבלמשכ'].map(p=>p+x)):[])]};
+const hwKeys=w=>[...new Set(hwForms(w).map(hwFile))].filter(i=>i>=0);
+function hwNow(){const w=HW.w;if(!w||!HW.d||hwKeys(w).some(i=>!HW.f[i]))return[];const out=[],ms=new Set();
+ for(const f of hwForms(w)){for(const[i,x,n]of own(HW.f[hwFile(f)]||{},f)||[]){const l=HW.d.l[i],m=HW.d.m[l[0]];if(ms.has(l[0])||out.length>6)continue;ms.add(l[0]);out.push({i,x,n,f,l,m,k:l[0]})}if(out.length>3)break}
+ return out.sort((a,b)=>a.m.y-b.m.y)}
+/* the photo is moved and sized so that the word sits in the middle; its neighbors are faded */
+function hwPic(o){const[,,,,W,H,c]=o.l,A=2.4,w=o.n/1000*W,k=Math.min(1/H,.84*A/w),iw=k*W/A*100,l=50-(o.x+o.n/2)/1000*iw,e=(100-w*k/A*100)/2;
+ return`<img src="data/handwriting/l/${o.i}.jpg" alt="" loading="lazy" style="width:${iw.toFixed(1)}%;left:${l.toFixed(1)}%;top:${((1-k*H)*50).toFixed(1)}%"><i style="left:0;width:${e.toFixed(1)}%;background:${c}"></i><i style="right:0;width:${e.toFixed(1)}%;background:${c}"></i>`}
+const hwMs=o=>{const m=o.m;return{name:m.n,date:m.d,credit:`${m.c.replace('{f}',o.l[2])}`,lic:HW_LIC,url:m.u.replace('{p}',String(o.l[1]).padStart(4,'0'))}};
+const hwTxt=o=>[o.l[3],o.m.p].filter(Boolean).join('. ');
+function drawHw(){const card=$('#hwCard'),w=srcOn('hw')&&TW.w.length>1&&TW.w.length<19&&hwFile(TW.w)>=0?TW.w:'';card.hidden=!w;queueHid();if(!w)return;HW.w=w;
+ if(!LZ.seen.has('hwCard')){HW.wait=true;load('#hw','Looking for photos…');return}HW.wait=false;
+ const K=hwKeys(w);if(!HW.d||K.some(i=>!HW.f[i])){if(HW.bad){$('#hwN').textContent='';$('#hw').innerHTML='<p class="muted small">Couldn’t load the photos. <button type="button" class="linkbtn" data-hwretry>Try again</button></p>';return}
+  load('#hw','Looking for photos…');hwLoad(K).then(()=>{if(HW.w===w)drawHw()},()=>{HW.bad=true;if(HW.w===w)drawHw()});return}
+ const L=hwNow();$('#hwN').textContent=L.length?`Cut from photos of old manuscripts, oldest first. Tap ${L.length>1?'one':'it'} to see its line.`:'';
+ $('#hw').innerHTML=L.length?`<div class="hws">${L.map((o,j)=>`<figure><button type="button" data-hw="${j}" style="background:${o.l[6]}" aria-label="See the line: ${esc(o.m.d)}, ${esc(o.m.s)}">${hwPic(o)}</button><figcaption><b>${esc(o.m.d)}</b>${esc(o.m.s)}${o.f!==w?`<br>Here as <bdi lang="he">${o.f}</bdi>`:''}<small>${esc(hwTxt(o))}</small></figcaption></figure>`).join('')}</div>`:'<p>No photo of this word yet.</p>'}
+const hwCsv=()=>{const L=hwNow();return L.length?[['Word','As written','Photo','Date','Handwriting','Text','Place','Manuscript','Folio','Credit','License','Link'],...L.map(o=>{const m=hwMs(o);return[HW.w,o.f,new URL(`data/handwriting/l/${o.i}.jpg`,location.href).href,o.m.d,o.m.s,o.l[3],o.m.p,o.m.n,o.l[2],m.credit,m.lic,m.url]})]:null};
+document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
+ if(b=q('[data-ls]')){LS.at=+b.dataset.ls;drawLs();const n=$(`[data-ls="${LS.at}"]`);if(n)n.focus({preventScroll:true});return}
+ if(q('[data-scretry]')){SC.err=false;drawLs();return}
+ if(q('[data-hwretry]')){HW.bad=false;drawHw();return}
+ if(b=q('[data-hw]')){const o=hwNow()[+b.dataset.hw];if(!o)return;const src=`data/handwriting/l/${o.i}.jpg`;
+  dgShow({id:'handwriting-'+o.i,alt:'The line around the word',cap:`<bdi lang="he">${o.f}</bdi>. ${esc(o.m.s)}. ${esc(hwTxt(o))}.${o.m.w?' '+o.m.w:''}`,m:hwMs(o)},src);
+  const g=$('#dgPic button'),P=document.createElement('span');P.className='hwl';P.append(g.firstChild);P.insertAdjacentHTML('beforeend',`<i style="left:${o.x/10}%;width:${o.n/10}%"></i>`);g.append(P);track('handwriting',{ms:o.k})}});
 /* ---------- The word: what the word itself is ----------
    Two tabs that share a heading and a choice of word. Patterns shows how a word is used across texts; these cards describe the word.
    Meaning (S.wd true, view=word): meaning, letters, forms, translations, gematria, background. Sound (S.wd 's', view=sound): recordings and how it was pronounced.
    It is drawn inside the Patterns page (S.vis with S.wd on), so exports, Hide and loading on scroll work the same way.
    TW.w is the Hebrew word shown: the search itself, one word of a phrase, one of the words behind an English search (data/originals/), or one the reader typed. */
-const TW={q:null,L:[],src:'',i:0,typed:'',want:null,w:'',raw:'',tok:0,m:null,err:'',all:false,open:new Set(),ps:null,pe:'',pi:0,fm:null,fa:new Set(),c:new Map(),x:null},W_CARDS=new Set(['scCard','formsCard','trCard','gemCard']);
+const TW={q:null,L:[],src:'',i:0,typed:'',want:null,w:'',raw:'',tok:0,m:null,err:'',all:false,open:new Set(),ps:null,pe:'',pi:0,fm:null,fa:new Set(),c:new Map(),x:null},W_CARDS=new Set(['scCard','lsCard','hwCard','formsCard','trCard','gemCard']);
 const onW=()=>!!(S.vis&&S.wd),onS=()=>onW()&&S.wd==='s';
 /* the tabs that describe the word. wd: what S.wd holds. To add one: a line here, its button in .rtabs, its .pgrid in #secWord, and its color beside #tabS */
 const WTABS=[{wd:true,tab:'tabW',grid:'wdM',view:'word',name:'Meaning'},{wd:'s',tab:'tabS',grid:'wdS',view:'sound',name:'Sound'},{wd:'v',tab:'tabI',grid:'wdV',view:'visuals',name:'Visuals'}],wTab=()=>WTABS.find(t=>t.wd===S.wd)||WTABS[0];
@@ -3766,7 +3845,7 @@ function drawWord(){
   TW.src==='none'?`<p>${(jelList()||[]).length?'The other cards describe a Hebrew or Aramaic word. Type one to see them.':'These cards describe a Hebrew or Aramaic word, and we don’t have one for this search. Type one to see it.'}</p>`:'';
  if(f!=null){const b=P.querySelector(`[data-twi="${f}"]`);if(b)b.focus({preventScroll:true})}
  $('#twLab').textContent=TW.src==='none'&&!TW.typed?'Hebrew word':'Look at another Hebrew word';
- drawTw();drawJel();drawHr();drawSc();drawPs();drawTwf();drawWords();drawTr();drawGem();drawJe()}
+ drawTw();drawJel();drawHr();drawHw();drawLs();drawSc();drawPs();drawTwf();drawWords();drawTr();drawGem();drawJe()}
 function drawTw(){const c=$('#twCard'),w=TW.w;c.hidden=!w;if(!w)return;const R=TW.m,L=R?R.e:[],n=TW.all?L.length:3;
  $('#tw').innerHTML=TW.err?`<p class="muted small">${esc(TW.err)} <button type="button" class="nclear" data-twre>Try again</button></p>`:!R?'<p class="muted">Looking it up…</p>':!L.length?'<p>The dictionaries have no entry for this form. It may be a name, a rare form or a joined word.</p>':
   (R.t?`<p class="muted">No entry for this exact form. The closest match, <bdi lang="he">${esc(R.t)}</bdi>, leaves off a prefix or changes the spelling, so it may be a different word.</p>`:'')+`<ul class="wdl">${L.slice(0,n).map((x,i)=>wdLi(x,TW.open.has(i),`data-two="${i}"`)).join('')}</ul>`+(L.length>3?`<button type="button" class="more" data-twall aria-expanded="${TW.all}">${TW.all?'Show fewer':`Show all ${L.length} entries`}</button>`:'')}
@@ -4653,7 +4732,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-fr]');if(!
  else if(a==='thstop'){if(FR.th)FR.th.stop=true}
 });
 /* load each card's data only when the card nears the screen and stays there briefly (not while scrolling past), three steps at a time */
-const LAZY={trCard:['tr'],parCard:['par'],readCard:['read'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],askCard:['ask'],clusterCard:['clusters'],scCard:[],gemCard:[]};
+const LAZY={trCard:['tr'],parCard:['par'],readCard:['read'],firstCard:['groups'],streamCard:['groups'],booksCard:['books'],mapCard:['books'],heatCard:['heat'],phraseCard:['sample'],nearCard:['sample'],formsCard:['sample'],themeCard:['themes'],taughtCard:['taught'],askCard:['ask'],clusterCard:['clusters'],scCard:[],lsCard:[],hwCard:[],gemCard:[]};
 const UDEPS={clusters:()=>['sample'],themes:()=>oriInc()?['taught']:['sample','taught'],heat:()=>!S.collected&&S.hits>2000&&!oriInc()?['sample']:[]};
 const LZ={seen:new Set(),run:{},tok:-1,act:0,q:[],io:null,t:{}};
 const uSlot=()=>new Promise(ok=>{if(LZ.act<3){LZ.act++;ok()}else LZ.q.push(ok)});
@@ -4663,7 +4742,7 @@ function need(k,tok){
  if(!LZ.run[k])LZ.run[k]=(async()=>{await Promise.all((UDEPS[k]?UDEPS[k]():[]).map(x=>need(x,tok)));if(tok!==U.tok)return;await uSlot();try{if(tok===U.tok){USTEPS[k][2]();await useStep(k,tok)}}finally{uFree()}})();
  return LZ.run[k];
 }
-function lzSee(id){if(LZ.seen.has(id)||!S.vis||FOLD.has(id)||W_CARDS.has(id)!==onW())return;LZ.seen.add(id);if(id==='gemCard'){if(GEM.wait)drawGem();return}if(id==='scCard'){if(SC.wait)drawSc();return}(LAZY[id]||[]).forEach(k=>need(k,U.tok))}
+function lzSee(id){if(LZ.seen.has(id)||!S.vis||FOLD.has(id)||W_CARDS.has(id)!==onW())return;LZ.seen.add(id);if(id==='gemCard'){if(GEM.wait)drawGem();return}if(id==='scCard'){if(SC.wait)drawSc();return}if(id==='lsCard'){if(LS.wait)drawLs();return}if(id==='hwCard'){if(HW.wait)drawHw();return}(LAZY[id]||[]).forEach(k=>need(k,U.tok))}
 function lzWatch(){
  if(!('IntersectionObserver' in window)){Object.keys(LAZY).forEach(lzSee);return}
  if(!LZ.io)LZ.io=new IntersectionObserver(es=>es.forEach(e=>{const id=e.target.id;clearTimeout(LZ.t[id]);if(e.isIntersecting)LZ.t[id]=setTimeout(()=>lzSee(id),400)}),{rootMargin:'100% 0px'});
@@ -5352,6 +5431,8 @@ const CEXP={
  twCard:{name:'meaning',body:['#tw'],csv:()=>TW.m&&TW.m.e.length?[['Word','Entry','Dictionary','Meaning'],...TW.m.e.map(({e,x})=>[TW.w,e.headword,(WD_DICT[e.parent_lexicon]||[e.parent_lexicon])[0],x])]:null},
  jelCard:{name:'jewish-english',src:()=>'Jewish English Lexicon, © Sarah Bunin Benor (CC BY-SA 4.0)',body:['#jel'],csv:()=>{const L=jelList()||[];return L.length?[['Word','Definition','Languages of origin','Entry'],...L.flatMap(x=>x.D.map(d=>[x.w,d,x.L.join(', '),JEL_URL+'words/'+x.i])),[],['From the Jewish English Lexicon ('+JEL_URL+'), © Sarah Bunin Benor, CC BY-SA 4.0']]:null}},
  ilCard:{name:'see-it-drawn',noImg:'The pictures, what they show and their credits',csv:()=>dgCsv()},
+ hwCard:{name:'real-handwriting',noImg:'Each photo, its manuscript, date, place and credit',csv:()=>hwCsv()},
+ lsCard:{name:'letter-stories',src:()=>'letter shapes from open fonts (credits on marehmakom.org)',body:['#ls'],csv:()=>lsCsv()},
  scCard:{name:'word-over-time',src:()=>'letter shapes from open fonts (credits on marehmakom.org)',body:['#sc'],csv:()=>scCsv()},
  psCard:{name:'pronunciation',body:['#ps'],csv:()=>psCsv()},
  twfCard:{name:'forms-in-tanakh',src:()=>'Open Scriptures Hebrew Bible and MACULA Hebrew (CC BY 4.0)',body:['#twf'],csv:()=>TW.fm&&TW.fm.length?[['Dictionary word','Meaning','Form','Times'],...TW.fm.flatMap(x=>fmForms(x).map(([f,n])=>[x.h,x.g||'',f,n]))]:null},
@@ -5840,7 +5921,7 @@ function trDrain(){try{while(trQ.length&&window.umami&&typeof umami.track==='fun
 (function loadUmami(){if(!UMAMI.id||location.hostname!==UMAMI.host||trOff())return;trOn=true;const s=document.createElement('script');s.defer=true;s.onload=()=>setTimeout(trDrain,300);s.src=UMAMI.src;s.dataset.websiteId=UMAMI.id;s.dataset.domains=UMAMI.host;s.dataset.excludeHash='true';s.dataset.excludeSearch='true';s.dataset.doNotTrack='true';document.head.append(s)})();
 function trSearch(){const key=S.q+'|'+(S.vis?'visual':'textual');if(key===TR.lastSearch)return;trFlush();TR.lastSearch=key;TR.sent.clear();
  track('search',{mode:S.vis?'visual':'textual',query:S.q.slice(0,60),language:HEB.test(S.q)?'hebrew':/[a-z]/i.test(S.q)?'latin':'other'})}
-const TR_CARDS={twCard:'meaning',jelCard:'jewish-english',scCard:'word-over-time',hrCard:'hear-it',psCard:'pronunciation',twfCard:'forms-in-tanakh',trCard:'translators',cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',readCard:'upcoming-readings',ilCard:'ilanot-link',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',askCard:'questions-people-ask',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
+const TR_CARDS={twCard:'meaning',jelCard:'jewish-english',hwCard:'real-handwriting',lsCard:'letter-stories',scCard:'word-over-time',hrCard:'hear-it',psCard:'pronunciation',twfCard:'forms-in-tanakh',trCard:'translators',cmTime:'compare-period',cmCorp:'compare-corpus',cmBook:'compare-book',cmNear:'compare-nearby',cmFirst:'compare-earliest',cmMeet:'compare-both',parCard:'torah-portions',readCard:'upcoming-readings',ilCard:'ilanot-link',setsCard:'corpus-period-place',sbCard:'same-book',tlBox:'when-it-appears',firstCard:'earliest-appearance',tmBox:'corpus-and-book',streamCard:'usage-by-corpus',booksCard:'book-timeline',heatCard:'chapter-map',phraseCard:'common-phrases',nearCard:'words-nearby',gemCard:'gematria',formsCard:'word-forms',themeCard:'themes',taughtCard:'most-taught',askCard:'questions-people-ask',clusterCard:'usage-clusters',mapCard:'places-of-composition',arcCard:'citation-arcs',flowCard:'corpus-flow',citedCard:'most-cited'};
 function trFlush(){const now=performance.now();TR.cards.forEach((c,id)=>{if(c.since!=null){c.ms+=now-c.since;c.since=document.visibilityState==='visible'&&c.on?now:null}
   if(c.ms>=5000&&!TR.sent.has(id)){TR.sent.add(id);track('chart-view',{chart:TR_CARDS[id],seconds:Math.round(c.ms/1000)})}c.ms=0})}
 TR_CARDS.oriCard='hebrew-and-aramaic';TR_CARDS.fmCard='every-form-in-tanakh';TR_CARDS.jeCard='background-1901';
@@ -5883,6 +5964,7 @@ const SRC=[
  {id:'mid',name:'MiDRASH',url:'https://doi.org/10.5281/zenodo.17734473',what:'Pages from the Cairo Geniza read by a computer, with some mistakes.',adds:'Manuscript pages that have your Hebrew words, if you add them to the results on the Passages page. Their titles come from the National Library of Israel.',lic:'CC BY 4.0. Funded by the European Union (ERC, MiDRASH, 101071829).'},
  {id:'ila',name:'Ilanot Project',url:'https://ilanot.org',what:'A study of the kabbalistic trees that map the sefirot, the angels and the worlds.',adds:'A link to its page when you search for one of the ideas it covers.',lic:'Linked only, nothing is copied.'},
  {id:'dg',name:'Pictures from library collections',url:'https://openn.library.upenn.edu/',what:'Scenes from illuminated Haggadot and other manuscripts, and kabbalistic diagrams and amulets, at the National Library of Israel, the British Library, the University of Pennsylvania and the John Rylands Library in Manchester.',adds:'“See it drawn” on Visuals, for about 200 words, such as Noah, the ten plagues, Leviathan and the sefirot.',lic:'Marked public domain or free use by the libraries, except one picture under CC BY 4.0. Each has its own credit.'},
+ {id:'hw',name:'Handwriting from dated manuscripts',url:'https://openn.library.upenn.edu/',what:'Lines from manuscripts at the British Library and from Cairo Geniza letters and contracts at the University of Pennsylvania, found with <a href="https://kraken.re" target="_blank" rel="noopener">Kraken</a>, a free program that reads old handwriting, and its <a href="https://zenodo.org/records/5468286" target="_blank" rel="noopener">model for medieval Hebrew</a>.',adds:'“Your word in real handwriting” on Visuals.',lic:'Photos marked public domain by the libraries.'},
  {id:'mp',name:'Manuscript pages from library collections',url:'https://openn.library.upenn.edu/',what:'Pages from medieval and later manuscripts at the British Library, the University of Pennsylvania and the John Rylands Library in Manchester, including leaves from the Cairo Geniza.',adds:'“This work in manuscript”, under a passage you open, for about 100 books, such as Rashi, Alfasi, Genesis Rabbah, the Zohar and Mishneh Torah.',lic:'Marked public domain by the libraries. Each has its own credit.'},
  {id:'hr',name:'Hebrew recordings',url:'https://archive.org/details/TanakhAudioRecordingByRabbiDanBeeri-BookByBook',what:'People reading and chanting Tanakh: Rabbi Dan Be’eri, the PocketTorah project, and Alex Foreman’s performance of medieval Tiberian Hebrew.',adds:'“Hear it” on Sound, for words in Tanakh. Sound comes from the Internet Archive and GitHub, only when you press play.',lic:'CC BY-SA 3.0, CC BY-SA 2.5 and CC BY 4.0.'},
  {id:'je',name:'The Jewish Encyclopedia, 1901–1906',url:'https://archive.org/details/jewishencycloped01sing',what:'A twelve-volume encyclopedia of Jewish history, religion and literature, published in New York more than a century ago.',adds:'For about 800 common words and names, how its article begins, on Meaning, with a link to the scanned page.',lic:'In the public domain.'},
