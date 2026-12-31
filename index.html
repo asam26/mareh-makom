@@ -1875,7 +1875,7 @@ function shareHash(){
  if(S.cent!==null)p.set('c',S.cent);
  if(S.rank)p.set('sort',S.rank);
  if(oriInc())p.set('orig',ORI.inc.join('.'));if(fmInc())p.set('forms',FM.inc.join('.'));
- if(S.cmp){p.set('view','compare');if(CM.b)p.set('vs',CM.b)}else if(S.vis){if(S.wd){p.set('view',onS()?'sound':'word');const w=TW.q!==S.q?TW.want:TW.typed||(TW.i!==Math.max(0,TW.L.findIndex(x=>x.o))?TW.w:'');if(w)p.set('word',w)}else{p.set('view','visual');p.set('charts',csCode())}}
+ if(S.cmp){p.set('view','compare');if(CM.b)p.set('vs',CM.b)}else if(S.vis){if(S.wd){p.set('view',wTab().view);const w=TW.q!==S.q?TW.want:TW.typed||(TW.i!==Math.max(0,TW.L.findIndex(x=>x.o))?TW.w:'');if(w)p.set('word',w)}else{p.set('view','visual');p.set('charts',csCode())}}
  return '#'+p;
 }
 const CSL={want:null,on:false};
@@ -1888,7 +1888,7 @@ function applyHash(h){
  const so=p.get('sort');S.rank=RANKS.includes(so)?so:'';store.set('rank3',S.rank);
  FM.want=(p.get('forms')||'').split('.').filter(x=>/^\d$/.test(x)).map(Number);if(!FM.want.length)FM.want=null;
  ORI.want=(p.get('orig')||'').split('.').filter(x=>/^\d{1,2}$/.test(x)).map(Number).slice(0,20);if(!ORI.want.length)ORI.want=null;
- S.wd=p.get('view')==='sound'?'s':p.get('view')==='word';S.vis=S.wd||p.get('view')==='visual';TW.want=S.wd?(p.get('word')||'').slice(0,40):null;TW.q=null;CSL.want=S.vis&&!S.wd?p.get('charts'):null;S.cmp=p.get('view')==='compare';if(S.cmp)CM.b=(p.get('vs')||'').trim().slice(0,120);
+ S.wd=(WTABS.find(t=>t.view===p.get('view'))||{wd:false}).wd;S.vis=S.wd||p.get('view')==='visual';TW.want=S.wd?(p.get('word')||'').slice(0,40):null;TW.q=null;CSL.want=S.vis&&!S.wd?p.get('charts'):null;S.cmp=p.get('view')==='compare';if(S.cmp)CM.b=(p.get('vs')||'').trim().slice(0,120);
  return q;
 }
 const methodSummary=()=>methodBase()+oriMethod()+fmMethod();
@@ -2928,7 +2928,7 @@ const useOn=()=>!!(S.vis&&S.q&&!S.err&&(S.total||onW()&&S.okKey===useKey()));
 function renderUse(){
  const box=$('#useBox');const on=useOn();box.hidden=!on;csDraw();if(!on)return;
  soDraw();syncTg();document.querySelectorAll('[data-st]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===U.st));document.querySelectorAll('[data-nv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.nv===U.nv));document.querySelectorAll('[data-pv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pv===U.pv));
- const W=onW();['secWhen','secWhere','secWords','secToday'].forEach(i=>{$('#'+i).hidden=W});$('#secWord').hidden=!W;$('#wdM').hidden=onS();$('#wdS').hidden=!onS();
+ const W=onW();['secWhen','secWhere','secWords','secToday'].forEach(i=>{$('#'+i).hidden=W});$('#secWord').hidden=!W;WTABS.forEach(t=>{$('#'+t.grid).hidden=t!==wTab()});
  if(W){drawWord();drawFR();queueHid();return}
  drawStream();drawFirst();drawBooks();drawMap();drawSets();drawPar();drawWords();drawThemes();drawTaught();drawAsk();drawRead();drawIlan();drawClusters();drawHeat();
  document.querySelectorAll('[data-cc]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cc===(U.cc||'corpus')));
@@ -3726,6 +3726,8 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
    TW.w is the Hebrew word shown: the search itself, one word of a phrase, one of the words behind an English search (data/originals/), or one the reader typed. */
 const TW={q:null,L:[],src:'',i:0,typed:'',want:null,w:'',raw:'',tok:0,m:null,err:'',all:false,open:new Set(),ps:null,pe:'',pi:0,fm:null,fa:new Set(),c:new Map(),x:null},W_CARDS=new Set(['scCard','formsCard','trCard','gemCard']);
 const onW=()=>!!(S.vis&&S.wd),onS=()=>onW()&&S.wd==='s';
+/* the tabs that describe the word. wd: what S.wd holds. To add one: a line here, its button in .rtabs, its .pgrid in #secWord, and its color beside #tabS */
+const WTABS=[{wd:true,tab:'tabW',grid:'wdM',view:'word',name:'Meaning'},{wd:'s',tab:'tabS',grid:'wdS',view:'sound',name:'Sound'}],wTab=()=>WTABS.find(t=>t.wd===S.wd)||WTABS[0];
 const twBare=s=>String(s).replace(/[^א-ת]/g,''),twRaw=s=>String(s).normalize('NFD').replace(/[^\u05b0-\u05bd\u05c1\u05c2\u05c7א-ת]/g,''),TW_VOW=/[\u05b0-\u05bb\u05c7]/;
 function twHeb(q){const seen=new Set();return(String(q).split(/\sNOT\s/)[0].replace(/([א-ת][\u0591-\u05c7]*)["״”'׳’](?=[א-ת])/g,'$1').match(/[א-ת][א-ת\u0591-\u05bd\u05bf-\u05c2\u05c4-\u05c7]*/g)||[]).map(t=>({w:twBare(t),raw:twRaw(t)})).filter(x=>x.w.length>1&&!seen.has(x.w)&&seen.add(x.w)).slice(0,8)}
 /* the words to choose from; undefined while the list for an English word loads */
@@ -4808,7 +4810,7 @@ function renderPick(){
 function renderConn(){
  const box=$('#lkBox');const has=!!(S.q&&(S.total||S.collected))&&!S.err;const vis=has&&!!S.vis;
  box.hidden=!vis||onW();box.parentElement.classList.toggle('wtab',onW());syncRunBar();soPlace();
- $('#rh').textContent=onW()&&S.q?onS()?'Sound':'Meaning':S.vis&&S.q?'Patterns':'Passages';
+ $('#rh').textContent=onW()&&S.q?wTab().name:S.vis&&S.q?'Patterns':'Passages';
  cmSync();
  $('#charts').hidden=!S.vis;$('#npick').hidden=!!S.vis;if(!S.vis)renderPick();
  $('#charts').classList.toggle('vis',!!S.vis);$('#tmBox').hidden=!S.vis;$('#dcC').hidden=$('#dcB').hidden=!!S.vis;if(S.vis&&!onW()&&S.buckets.length)requestAnimationFrame(drawTreemap);syncTg();renderUse();
@@ -5577,7 +5579,7 @@ const cmPick=w=>CNT==='once'&&w.once||w;
 const cmUnpack=(q,w)=>({q,n:cmPick(w).n,bk:new Map(cmPick(w).bk),hb:new Map(w.bk),years:cmPick(w).years.map(([key,doc_count])=>({key,doc_count})),first:w.first,fm:new Map(),forms:w.forms,lemma:w.lemma});
 /* called whenever the page redraws: shows or hides the tab and starts a comparison when something changed */
 function cmSync(){const on=!!(S.cmp&&S.q),box=$('#cmBox'),sec=box.parentElement;sec.classList.toggle('cmp',on);box.hidden=!on;
- [['#tabP',!on&&!S.vis],['#tabV',!on&&!!S.vis&&!S.wd],['#tabW',!on&&onW()&&!onS()],['#tabS',!on&&onS()],['#tabC',on]].forEach(([id,x])=>{const t=$(id);t.setAttribute('aria-selected',x);t.tabIndex=x?0:-1});
+ [['#tabP',!on&&!S.vis],['#tabV',!on&&!!S.vis&&!S.wd],...WTABS.map(t=>['#'+t.tab,!on&&onW()&&t===wTab()]),['#tabC',on]].forEach(([id,x])=>{const t=$(id);t.setAttribute('aria-selected',x);t.tabIndex=x?0:-1});
  if(!on)return;
  const k=cmKey();if(k===CM.key&&(CM.D||CM.busy||CM.err))return;
  CM.key=k;CM.tok++;CM.D=CM.X=CM.near=CM.first=CM.saved=null;CM.err='';CM.corpus='';CM.more={};CM.pt=null;CM.busy=false;cmForm();cmRun()}
@@ -5904,7 +5906,7 @@ $('#qform').addEventListener('submit',e=>{e.preventDefault();if(!$('#q').value.t
 document.addEventListener('submit',e=>{if(e.target.id!=='gemForm')return;e.preventDefault();GEM.typed=$('#gemIn').value.trim();drawGem()});
 $('#exs').addEventListener('click',e=>{const b=e.target.closest('[data-exq]');if(b)exGo(b.dataset.exq)});
 $('#hvTiles').addEventListener('click',e=>{const b=e.target.closest('[data-tq]');if(!b)return;const id=b.dataset.tc;exGo(b.dataset.tq);
- let n=0,at=0;const t=setInterval(()=>{const c=$('#'+id);if((id==='scCard'||id==='hrCard')&&S.vis&&!S.wd&&!S.busy&&S.q)setTab(true,id==='scCard'||'s');
+ let n=0,at=0;const t=setInterval(()=>{const c=$('#'+id),g=c&&c.closest('#secWord .pgrid');if(g&&S.vis&&!S.wd&&!S.busy&&S.q)setTab(true,WTABS.find(t=>t.grid===g.id).wd);
   if(c&&c.getClientRects().length){at++;c.scrollIntoView({block:'start'})}if(at>6||++n>40)clearInterval(t)},200);
  ['wheel','touchstart','keydown'].forEach(x=>addEventListener(x,()=>clearInterval(t),{once:true,passive:true}))});
 function exGo(q){$('#q').value=q;$('#q').dir=dirOf(q);
@@ -6234,16 +6236,15 @@ lensSync();FINE.addEventListener&&FINE.addEventListener('change',()=>{lensSync()
 function setTab(vis,wd=false){
  if(!S.q||!S.cmp&&!!S.vis===vis&&(!vis||(S.wd||false)===wd))return;const from=onW();S.cmp=false;S.vis=vis;S.wd=wd;C.ready=false;if(vis){S.tf='all';C.note=''}
  try{history.replaceState(null,'',shareHash())}catch(e){}
- track('tab',{to:wd==='s'?'sound':wd?'word':vis?'patterns':'passages'});render();if(vis){visPlan();runUse();if(from&&exLive())Object.keys(LAZY).forEach(lzSee)}
+ track('tab',{to:wd?wTab().view:vis?'patterns':'passages'});render();if(vis){visPlan();runUse();if(from&&exLive())Object.keys(LAZY).forEach(lzSee)}
  const tb=document.querySelector('.rtabs');if(tb.getBoundingClientRect().top<0)tb.scrollIntoView({block:'start'});
 }
 $('#tabP').addEventListener('click',()=>setTab(false));
 $('#tabV').addEventListener('click',()=>setTab(true));
 function cmTab(){if(S.cmp||!S.q)return;S.cmp=true;S.vis=false;try{history.replaceState(null,'',shareHash())}catch(e){}track('tab',{to:'compare'});render();if(!CM.b&&matchMedia('(hover:hover)').matches)$('#cmB').focus({preventScroll:true})}
-$('#tabW').addEventListener('click',()=>setTab(true,true));
-$('#tabS').addEventListener('click',()=>setTab(true,'s'));
+WTABS.forEach(t=>$('#'+t.tab).addEventListener('click',()=>setTab(true,t.wd)));
 $('#tabC').addEventListener('click',cmTab);
-document.querySelector('.rtabs').addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const T=['#tabP','#tabV','#tabW','#tabS','#tabC'],n=((S.cmp?4:onS()?3:onW()?2:S.vis?1:0)+(e.key==='ArrowRight'?1:4))%5;if(n===4)cmTab();else setTab(n>0,n===3?'s':n===2);$(T[n]).focus()});
+document.querySelector('.rtabs').addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const T=['#tabP','#tabV',...WTABS.map(t=>'#'+t.tab),'#tabC'],k=T.length,n=(T.findIndex(t=>$(t).getAttribute('aria-selected')==='true')+(e.key==='ArrowRight'?1:k-1))%k;if(n===k-1)cmTab();else setTab(n>0,n>1&&WTABS[n-2].wd);$(T[n]).focus()});
 $('#runView').addEventListener('click',()=>{S.vis=true;S.wd=false;S.cmp=false;C.ready=false;try{history.replaceState(null,'',shareHash())}catch(e){}render();runUse();$('#lkBox').scrollIntoView({block:'start',behavior:'smooth'})});
 $('#runStop').addEventListener('click',()=>{if(C.pipe){S.stop=true;C.stop=true;$('#runMsg').textContent='Stopping…'}});
 $('#mapList').addEventListener('click',async e=>{const o=e.target.closest('[data-mo]'),d=e.target.closest('[data-md]');if(o)openMap(o.dataset.mo);else if(d){await IDB.del('maps',d.dataset.md);renderMaps()}});
