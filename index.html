@@ -1051,6 +1051,54 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
 @media(max-width:640px){.cmfr{grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 14px}.cmfr>b{grid-column:1/-1}.cmfr .fsnip{display:none}.cmfc small{display:block}}
 .cmstats.hflash{animation:hflash 1.6s ease-out;border-radius:12px}@media(prefers-reduced-motion:reduce){.cmstats.hflash{animation:none}}
 #cmGrid .chart,.cmstats{scroll-margin-top:12px}
+/* ---------- source sheets ---------- */
+#ssOut{padding-bottom:40px;scroll-margin-top:8px}
+.ssbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:0 0 14px}
+.ssbar .fld{display:flex;align-items:center;gap:8px;font-size:14px}
+.ssbar select{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px;max-width:100%}
+.ssbar .chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;font-size:14px;cursor:pointer}.ssbar .fld{flex-wrap:wrap}.ssbar .chk input{flex:none;width:18px;height:18px;accent-color:var(--acc)}
+.ssbar .ssx{margin-inline-start:auto;display:flex;gap:8px}
+#ssSheet{max-width:900px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,4vw,44px)}
+#ssTitle{width:100%;border:0;border-bottom:1px dashed var(--line);background:none;color:var(--ink);font:600 clamp(23px,3.6vw,32px)/1.25 "Frank Ruhl Libre",serif;padding:4px 0 8px;border-radius:0;display:block;resize:none;overflow:hidden;field-sizing:content}
+#ssOut .sech{align-items:center}.ssbar .two{display:flex;gap:12px 20px;flex-wrap:wrap}
+#ssOut .linkbtn{color:var(--ui);font-weight:600}.ssyr input{width:92px;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px}
+@media(max-width:640px){.ssbar .two{flex:1 1 100%}.ssbar .two .fld{flex:1 1 100%;display:grid;grid-template-columns:92px minmax(0,1fr)}.ssbar .two select{width:100%}}
+.sssub{color:var(--mute);margin:8px 0 4px;font-size:14.5px}
+.sssub b{color:var(--ink);font-weight:600}
+#ssList{list-style:none;margin:0;padding:0}
+#ssList>li{padding:24px 0 14px;border-top:1px solid var(--line)}#ssList>li:first-child{border-top:0}
+.ssh{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline;justify-content:space-between}
+.ssh h3{margin:0;font-size:18px;line-height:1.35}.ssh h3 a{color:inherit;text-decoration:none}.ssh h3 a:hover{text-decoration:underline}
+.ssh [dir=rtl]{font:600 18px/1.3 var(--he)}
+.ssm{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.ssi{margin:10px 0 0;font-size:15px;line-height:1.5}.ssi small{font-size:12.5px;color:var(--mute)}
+.sst{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 28px;margin-top:12px}.sst.one{grid-template-columns:minmax(0,1fr)}
+.sst p{margin:0;line-height:1.6;font-size:16px;overflow-wrap:anywhere}.sst p[dir=rtl]{font:400 20px/1.6 var(--he)}
+.sst .no{color:var(--mute);font-size:14.5px}
+.ssc{margin:10px 0 0;font-size:12.5px;color:var(--mute)}
+.ssn{width:100%;margin-top:10px;min-height:64px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}
+.ssb{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}.ssb button{border:0;background:none;color:var(--ui);font-weight:600;font-size:14px;min-height:40px;padding:4px 0}.ssb button:disabled{opacity:.4}
+#ssAdd{max-width:900px;margin:18px auto 0}#ssAdd h3{font-size:17px;margin:0 0 6px}
+.ssa{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line)}.ssa b{font-weight:600}.ssa small{display:block;color:var(--mute);font-size:13.5px}.ssa .btn{flex:none;min-height:40px;padding:4px 14px;font-size:14px}
+#ssHow{max-width:900px;margin:18px auto 0}
+@media(max-width:640px){.sst{grid-template-columns:minmax(0,1fr)}.ssbar .ssx{margin-inline-start:0}.ssbar .seg2{display:flex;flex:1 1 100%}.ssbar .seg2 button{flex:1 1 auto;padding-inline:6px}}
+.sspr{display:none}
+@media print{
+ @page{margin:18mm 16mm}
+ body.sheeting{background:#fff!important}
+ body.sheeting>:not(main),body.sheeting main>:not(#ssOut),body.sheeting #ssOut>:not(#ssSheet),body.sheeting :is(.ssb,.ssy,.ssd){display:none!important}
+ body.sheeting *{color:#111!important}
+ body.sheeting :is(main,#ssOut){padding:0;margin:0;max-width:none}
+ body.sheeting #ssSheet{border:0;padding:0;max-width:none;background:none}body.sheeting #ssTitle{border:0}
+ body.sheeting .sst{grid-template-columns:1fr 1fr;gap:6px 22px}body.sheeting .sst.one{grid-template-columns:1fr}
+ body.sheeting .sst p{font-size:11pt;line-height:1.45}body.sheeting .sst p[dir=rtl]{font-size:14pt;line-height:1.45}
+ body.sheeting #ssList>li{padding:14px 0 10px;border-color:#bbb}body.sheeting .ssh{break-after:avoid}body.sheeting .ssi{break-after:avoid;font-size:10.5pt}
+ body.sheeting .ssn{border:0;padding:0;min-height:0;background:none;resize:none;font-style:italic;field-sizing:content}body.sheeting .ssn:placeholder-shown{display:none}
+ body.sheeting .sspr{display:block;margin-top:14px;font-size:9.5pt}
+}
+#ssWait{padding:18px 0 60px;min-height:60vh}#ssWait p{margin:0}#ssWait[hidden]{display:none}#ssAddT{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:16px;width:170px}
+/* the one button on the page with a gold outline (Andrew, Dec 31, 2026) */
+#ssFrom{border:2px solid var(--ochre);font-weight:600}#ssFrom:hover{background:color-mix(in srgb,var(--ochre) 16%,var(--card))}
 </style>
 <main class="wrap">
  <section aria-labelledby="rh" class="results">
@@ -1213,6 +1261,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <div class="seg2" role="group" aria-label="Result layout"><button type="button" data-view="list">Cards</button><button type="button" data-view="kwic">Concordance</button></div>
    <label class="small" for="tf">Show</label>
    <select id="tf"><option value="all">All passages</option><option value="none" id="tfNone">Untagged</option><option value="any">All tagged or noted</option><option value="rel">Relevant</option><option value="tan">Tangential</option><option value="irr">Irrelevant</option></select>
+   <button class="btn" id="ssFrom" type="button">Make a source sheet</button>
    <button class="btn" id="methodBtn" type="button">Method note</button>
    <details class="exp" id="exp"><summary class="btn">Export ▾</summary><div class="menu">
     <button type="button" id="csvBtn">All results as CSV</button>
@@ -1249,6 +1298,7 @@ button.stat{cursor:pointer}button.stat:hover{border-color:var(--ui)}
    <p class="cnote">Scrolls transcribed by Martin Abegg and colleagues, from the <a href="https://github.com/ETCBC/dss" target="_blank" rel="noopener">ETCBC Dead Sea Scrolls dataset</a>, under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, reformatted here. See photographs in the <a href="https://www.deadseascrolls.org.il/" target="_blank" rel="noopener">Leon Levy Digital Library</a>. Geniza documents, descriptions and transcriptions from the <a href="https://geniza.princeton.edu/en/" target="_blank" rel="noopener">Princeton Geniza Project</a> (December 2026), under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, shortened here. Computer readings from <a href="https://doi.org/10.5281/zenodo.17734473" target="_blank" rel="noopener">MiDRASH Automatic Transcriptions of the Cairo Geniza Fragments</a> (Stökl Ben Ezra and others, 2025), under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, shortened here, with titles from the National Library of Israel.<span data-ab="by"> Hebrew literature from <a href="https://benyehuda.org/" target="_blank" rel="noopener">Project Ben-Yehuda</a>, in the public domain.</span><span data-ab="dic"> Rabbinic books scanned and read by computer by <a href="https://library.dicta.org.il/" target="_blank" rel="noopener">Dicta</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, shortened here.</span><span data-ab="iip"> Inscriptions from <a href="https://doi.org/10.26300/pz1d-st89" target="_blank" rel="noopener">Inscriptions of Israel/Palestine</a>, Brown University, under <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>, shortened here.</span></p>
   </div>
  </section>
+ <section id="ssOut" aria-labelledby="ssH" hidden></section>
  <section id="qtOut" aria-labelledby="qtH" hidden></section>
  <section id="ckOut" aria-labelledby="ckH" hidden></section>
  <div id="runBar" hidden role="status"><span id="runMsg"></span><button class="btn" id="runView" type="button">View map</button><button class="btn" id="runStop" type="button">Stop</button></div>
@@ -3279,7 +3329,7 @@ async function cnGrow(st,want){
   if(st.out.length<want){[...F.c].sort().forEach(put);st.done=true}})();
  try{await st.busy}finally{st.busy=null}}
 /* results a to b of the list, with their texts */
-async function cnGet(a,b){const st=cnState();await cnGrow(st,b);const L=st.out.slice(a,b),need=L.filter(c=>!st.R.has(c)),P=st.P;
+async function cnGet(a,b,st=cnState()){await cnGrow(st,b);const L=st.out.slice(a,b),need=L.filter(c=>!st.R.has(c)),P=st.P;
  if(need.length){const got=new Map(),add=h=>{const o=h._source.order;if(o)(got.get(o)||got.set(o,[]).get(o)).push(h)},own=need.filter(c=>P.fix.has(c)),o={size:300,source_proj:['ref','heRef','path','version','lang','comp_date','categories','languageFamilyName','order']},rest=need.filter(c=>!P.fix.has(c));
   await Promise.all([own.length?fmHits(P.X,own.map(c=>P.fix.get(c))).then(H=>H.forEach(add)):0,...(rest.length?P.q:[]).map(async q=>{for(let s=0;;s+=o.size){const d=await api('/api/search-wrapper',{...cnBody(q,rest,o),start:s}),H=(d.hits&&d.hits.hits)||[];H.forEach(add);if(H.length<o.size)break}})]);
   need.forEach(c=>st.R.set(c,got.get(c)||[]))}
@@ -6078,12 +6128,139 @@ $('#exs').addEventListener('focusin',e=>{const b=e.target.closest('[data-exq]');
 /* results open on the tab in view; for a first search, on the tab this visitor picked last, or Passages */
 document.querySelector('.rtabs').addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(()=>{if(S.q&&!S.cmp)store.set('tab',[!!S.vis,S.wd||false])})});
 /* what the header's box does: w a word or phrase, q trace a quotation, c check an AI answer */
-function sMode(m){document.querySelector('header').dataset.m=m;$('#qtBox').hidden=m!=='q';$('#ckBox').hidden=m!=='c';[['w','#wdBtn'],['q','#qtBtn'],['c','#ckBtn']].forEach(([k,b])=>$(b).setAttribute('aria-pressed',String(k===m)));if(m!=='w')rgClose()}
+/* ---------- source sheets ----------
+   Make a source sheet, on Passages: a draft sheet for a class, made from the search on the page.
+   Passages come from two places: the search itself (its passages with the most later works), and the Sefaria topics whose name matches the search or that the reader adds
+   (data/topics.json has the names; api/v2/topics lists their passages, some with a title and introduction that Sefaria drafted with AI and its staff reviewed: ai_title marks those, and the sheet says so).
+   ssPlan puts the likeliest first from what is known without asking; the first of those are then looked up one by one (links and text, ssRead), and scored among the others of their century:
+   links with other works, Sefaria's own picks for the topic, an English translation. A further passage of the same kind or book counts for less, and a new sheet takes at most two from a book. */
+const SS={on:false,run:0,busy:false,err:'',key:'',topic:'',words:true,W:null,tp:[],T:new Map(),C:new Map(),Q:[],per:'',reg:'',regU:false,yrs:false,len:8,lang:'both',en:false,ord:'old',L:[],out:new Set(),notes:{},full:new Set(),title:'',more:false,n:0,of:0,rest:0,next:[],miss:0};
+const SS_FIRST=24,SS_MORE=10,ssT=ms=>new Promise(ok=>setTimeout(ok,ms));
+/* topics a search means although no topic has that name */
+const SS_AL={niddah:['family purity','sexual purity','taharat hamishpacha','taharat hamishpachah','טהרת המשפחה'],mikveh:['family purity','sexual purity','taharat hamishpacha','taharat hamishpachah','טהרת המשפחה','mikvah'],'welcoming-guests':['hospitality'],'lashon-hara':['gossip','slander']};
+/* time period: '' any, 'e:3' an era of the site's ERAS, 'c:19' a century (the 1800s), 'y:1800:1850' years typed in */
+const ssIn=(y,p)=>{if(!p)return true;if(y==null)return false;const[k,a,b]=p.split(':');if(k==='e')return eraIdx(y)===+a;if(k==='c')return centKey(y)===a-1;return(a===''||y>=+a)&&(b===''||y<=+b)};
+const ssPN=p=>{if(!p)return'';const[k,a,b]=p.split(':');return k==='e'?`${ERAS[a].n} (${ERAS[a].r})`:k==='c'?`the ${a-1}00s`:a&&b?`${a} to ${b}`:a?`${a} on`:b?`up to ${b}`:''};
+const SS_NR=REG_N.length-1,ssReg=b=>regionOf((catInfo(b)||{}).p),ssFitP=b=>{if(SS.reg==='')return true;const r=ssReg(b);return r===+SS.reg||SS.regU&&r===SS_NR};
+const ssYr=(b,y)=>bookYear(b,validYear(y));
+/* a century chosen on Passages carries over */
+const ssCent=k=>{if(typeof k==='number')return k>=1&&k<=20?'c:'+(k+1):'';const m=/^(?:e(\d)|(-?\d*)~(-?\d*))$/.exec(k||'');return m?m[1]?'e:'+m[1]:`y:${m[2]}:${m[3]}`:''};
+function ssOff(){if(!SS.on)return;SS.on=false;SS.run++;SS.busy=false;document.body.classList.remove('tracing','sheeting');$('#ssOut').hidden=true}
+/* ---- topics ---- */
+const ssName=s=>String(s||'').toLowerCase().replace(/[\u0591-\u05c7]/g,'').replace(/[-–]/g,' ').replace(/\b(laws? of|the)\b/g,' ').replace(/[^a-z0-9\u05d0-\u05ea ]/g,'').replace(/\s+/g,' ').trim(),ssOne=s=>s.replace(/(\S{3,})s$/,'$1');
+const ssTopics=()=>RK.t?Promise.resolve(RK.t):fetch('data/topics.json').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(j=>RK.t=j);
+const ssTN=t=>(RK.t&&RK.t.t[t]||[slugTitle(t)])[0];
+function ssMatch(q){const k=ssOne(ssName(q)),out=[];if(!k)return out;
+ for(const[t,v]of Object.entries(RK.t.t)){const n=[v[0],v[0].replace(/\(.*/,''),v[1],...[...v[0].matchAll(/\((.*?)\)/g)].map(m=>m[1])].map(x=>ssOne(ssName(x)));if(n.includes(k)||own(SS_AL,t)&&SS_AL[t].some(a=>ssOne(ssName(a))===k))out.push([t,v[2]+v[3]])}
+ return out.sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0])}
+/* the topic someone typed: its exact name first, then the same name written a little differently */
+const ssTyped=s=>{const E=Object.entries(RK.t.t),k=ssOne(ssName(s)),x=E.find(([,v])=>v[0].toLowerCase()===s.trim().toLowerCase())||k&&E.find(([,v])=>ssOne(ssName(v[0]))===k||ssName(v[1])===k);return x?x[0]:ssMatch(s)[0]};
+/* the book a reference is in: the longest title in the catalog that it starts with */
+function ssBook(r){while(r){if(CAT.b&&own(CAT.b,r))return r;const n=r.replace(/(, [^,]*| [^ ,]*)$/,'');if(n===r)return'';r=n}return''}
+async function ssTopic(t){if(SS.T.has(t))return SS.T.get(t);const d=await api('/api/v2/topics/'+encodeURIComponent(t)+'?with_refs=1'),R=((d.refs||{}).about||{}).refs||[],L=[];
+ R.forEach(x=>{const o=x.order||{};if(x.is_sheet||!x.ref)return;const b=ssBook(x.ref);if(!b)return;const D=x.descriptions&&x.descriptions.en;
+  L.push({r:x.ref,b,y:ssYr(b,o.comp_date),o:String(o.order_id||'').split('-')[0],c:o.curatedPrimacy&&o.curatedPrimacy.en?1:0,e:x.dataSources&&x.dataSources['learning-team']?1:0,tf:+o.tfidf||0,en:(o.availableLangs||[]).includes('en'),d:D&&D.title&&D.published!==false?[D.title,D.prompt||'',D.ai_title||D.ai_prompt?1:0]:null})});
+ SS.T.set(t,L);return L}
+/* ---- the search's own passages with the most later works, in the period and place chosen: 40, or, for any time, 8 from each era, since older texts have had longest to be quoted ---- */
+async function ssWords(){const k=JSON.stringify([cnState().k,SS.per,SS.reg,SS.regU]);if(SS.W&&SS.W.k===k)return SS.W.L;
+ const P=await cnParts(),okP=p=>{const b=p.split('/').pop();return ssIn(ssYr(b),SS.per)&&ssFitP(b)},B=S.hb.filter(b=>!b.key.startsWith('Reference/')&&okP(b.key)).sort((a,b)=>b.doc_count-a.doc_count).map(b=>b.key),era=p=>eraIdx(ssYr(p.split('/').pop())),L=[];
+ const get=async(F,fix,n)=>{const G=[];for(let i=0;i<F.length;i+=40)G.push(F.slice(i,i+40));const by=q=>G.map(f=>({...q,filters:f,filter_fields:f.map(()=>'path')})),p={...P,q:P.q.flatMap(by),neg:P.neg.flatMap(by),fix};if(!p.q.length&&!fix.size)return;
+  const[Y,N]=await Promise.all([Promise.all(p.q.map(q=>cnAsk(q))),Promise.all(p.neg.map(q=>cnAsk(q)))]),c=new Set([...Y.flatMap(x=>x.c),...fix.keys()]),num=x=>CN.m&&CN.m.get(x)||0;N.forEach(x=>x.c.forEach(y=>c.delete(y)));if(!c.size)return;
+  const out=[...c].sort((a,b)=>num(b)-num(a)||(a<b?-1:1)).slice(0,n),R=await cnGet(0,n,{k,P:p,out,done:true,R:new Map(),busy:null});R.forEach(r=>{const b=bookOf(r);L.push({r:r.ref,b,y:ssYr(b,r.date),o:r.ord||'',c:0,e:0,tf:0,en:r.fam==='english',d:null,w:Math.max(1,(String(r.frag).match(/<b>/g)||[]).length)})})};
+ /* forms of a word in Tanakh come from the site's own files, so their books are checked here */
+ const X=[...P.fix].filter(([,v])=>okP(fmPlace(v).b.path));
+ if(SS.per)await get(B.slice(0,120),new Map(X),40);
+ else{let i=0;const w=async()=>{while(i<ERAS.length){const e=i++;await get(B.filter(p=>era(p)===e).slice(0,40),new Map(X.filter(([,v])=>era(fmPlace(v).b.path)===e)),8)}};await Promise.all([w(),w(),w()])}
+ SS.W={k,L};return L}
+/* ---- one passage: how many other works it is linked with, and its text, in an edition that may be reused where there is a choice ---- */
+const ssClean=t=>{if(Array.isArray(t))return t.map(ssClean).filter(Boolean).join(' ');const d=new DOMParser().parseFromString(String(t||'').replace(/<br\s*\/?>/g,' '),'text/html');d.querySelectorAll('sup.footnote-marker,.footnote').forEach(x=>x.remove());return d.body.textContent.replace(/\s+/g,' ').trim()};
+const ssKind=c=>/^(Tanakh|Talmud|Mishnah|Tosefta)$/.test(c[0])&&/Rishonim|Acharonim|Commentary/.test(c[1]||'')?'Commentary':{Musar:'Ethics (Musar)',Halakhah:'Jewish law','Jewish Thought':'Jewish thought',Liturgy:'Prayer'}[c[0]]||c[0]||'Other';
+async function ssRead(r){if(SS.C.has(r))return SS.C.get(r);const u=encodeURIComponent(r.replace(/ /g,'_')),[K,D]=await Promise.all([Promise.race([api('/api/links/'+u+'?with_text=0').catch(()=>null),ssT(7000).then(()=>null)]),api('/api/v3/texts/'+u+'?version='+encodeURIComponent('source|all')+'&version='+encodeURIComponent('english|all'))]);
+ const V=(D.versions||[]).map(v=>({v,t:ssClean(v.text),en:(v.actualLanguage||v.language)==='en'})).filter(x=>x.t),one=L=>L.find(x=>!/copyright/i.test(x.v.license||''))||L[0],h=one(V.filter(x=>x.v.isSource&&!x.en)),e=one(V.filter(x=>x.en)),of=x=>x?[x.v.versionTitle||'',x.v.license||'']:null;
+ const o={h:D.heRef||'',k:ssKind(D.categories||[]),n:Array.isArray(K)?new Set(K.map(l=>l.index_title).filter(Boolean)).size:null,he:h?h.t:'',en:e?e.t:'',hv:of(h),ev:of(e)};
+ SS.C.set(r,o);return o}
+/* ---- choosing ---- */
+const ssCk=x=>x.y==null?'u':centKey(x.y);
+async function ssPlan(){const all=new Map(),miss=new Set();
+ const add=x=>{const a=all.get(x.r);if(!a){all.set(x.r,{...x,t:x.w?0:1});return}a.w=Math.max(a.w||0,x.w||0);a.t+=x.w?0:1;a.c=a.c||x.c;a.e=a.e||x.e;a.d=a.d||x.d;a.en=a.en||x.en;a.tf=Math.max(a.tf,x.tf);if(a.y==null)a.y=x.y};
+ const got=await Promise.allSettled([...SS.tp.filter(x=>x.on).map(x=>ssTopic(x.t)),...(SS.words?[ssWords()]:[])]),ok=got.filter(x=>x.status==='fulfilled');if(got.length&&!ok.length)throw got[0].reason;ok.forEach(x=>x.value.forEach(add));
+ const L=[...all.values()].filter(x=>{if(!ssIn(x.y,SS.per))return false;if(ssFitP(x.b))return true;if(ssReg(x.b)===SS_NR)miss.add(x.r);return false});SS.miss=miss.size;
+ L.forEach(x=>{x.p=.4*x.c+.2*x.en+.25*Math.min(1,Math.log2(1+(CN.m&&CN.m.get(x.o)||0))/6)+.1*Math.min(1,x.tf/40)+(x.w&&x.t?.2:0)+.0125*Math.min(x.w||0,4)+(x.t>1?.05:0)});L.sort((a,b)=>b.p-a.p);
+ /* every century gets its turn, and no book fills the list */
+ const cen=new Map(),bk=new Map(),A=[],B=[];L.forEach(x=>{const c=ssCk(x),i=cen.get(c)||0,j=bk.get(x.b)||0;if((SS.per[0]==='c'||i<4)&&j<3){cen.set(c,i+1);bk.set(x.b,j+1);A.push(x)}else B.push(x)});return[...A,...B]}
+/* read the next few candidates */
+async function ssFill(n,run){const Q=SS.Q.filter(x=>!x.x&&!x.bad).slice(0,n);SS.n=0;SS.of=Q.length;let i=0,fail=0,last;const w=async()=>{while(i<Q.length&&run===SS.run){const x=Q[i++];try{Object.assign(x,await ssRead(x.r));/* the links took too long: go by the count of later works the site has */if(x.n==null){x.n=CN.m&&CN.m.get(x.o)||0;x.nn=1}x.x=1;if(!x.he&&!x.en||x.k==='Reference'||(x.he||x.en).split(' ').length>4000)x.bad=1}catch(e){x.bad=1;fail++;last=e}SS.n++;if(run===SS.run)ssWait()}};
+ /* one slow answer doesn't hold up the sheet once most are in */
+ let over=false;const slow=(async()=>{const t=performance.now();while(!over){await ssT(250);if(performance.now()-t>9000&&SS.n>=Q.length*.7)return}})();await Promise.race([Promise.all([w(),w(),w(),w(),w(),w()]),slow]);over=true;if(run!==SS.run)return;if(Q.length&&fail===Q.length){Q.forEach(x=>{x.bad=0});throw last}SS.rest=SS.Q.filter(x=>!x.x&&!x.bad).length}
+/* what can go on the sheet, scored among the passages of the same century */
+function ssPool(){const L=SS.Q.filter(x=>x.x&&!x.bad),by=new Map();L.forEach(x=>{const c=ssCk(x);by.has(c)?by.get(c).push(x):by.set(c,[x])});
+ L.forEach(x=>{const G=by.get(ssCk(x));x.s=.45*(G.length>1?G.filter(y=>y.n<x.n).length/(G.length-1):.5)+(x.c?.4:0)+(x.en?.2:0)+(x.w&&x.t?.15:0)+.025*Math.min(x.w||0,4)-((x.he||x.en).split(' ').length<12?.3:0)});
+ return L.filter(x=>!SS.en||x.en)}
+function ssNext(have,cap){let b=null,bs=-9;for(const x of ssPool()){if(have.some(y=>y.r===x.r)||SS.out.has(x.r))continue;const c=f=>have.filter(f).length,nb=c(y=>y.b===x.b),s=x.s-.18*c(y=>y.k===x.k)-.35*nb-(SS.per[0]==='c'?0:.15*c(y=>ssCk(y)===ssCk(x)));if(!(cap&&nb>=cap)&&s>bs){bs=s;b=x}}return b}
+function ssSort(){const y=x=>x.y??1e9;SS.L.sort(SS.ord==='conn'?(a,b)=>b.n-a.n:(a,b)=>y(a)-y(b)||b.s-a.s)}
+function ssPick(){const L=[];while(L.length<SS.len){const x=ssNext(L,2);if(!x)break;L.push(x)}SS.L=L;SS.ord=SS.ord||'old';ssSort()}
+/* a new draft, after the search, the topics, the period or the place changed */
+async function ssMake(focus){const run=++SS.run,foc=f=>{const x=f&&$(f);if(x)x.focus({preventScroll:true})};SS.busy=true;SS.err='';SS.out.clear();SS.more=false;SS.n=SS.of=SS.miss=0;ssDraw();foc(focus);
+ try{await Promise.all([loadCat(),cnLoad().catch(()=>{}),ssTopics().catch(()=>{})]);if(run!==SS.run)return;
+  if(RK.t&&!SS.asked){SS.asked=true;SS.tp=ssMatch(S.q).map(t=>({t,on:true}))}
+  const Q=await ssPlan();if(run!==SS.run)return;SS.Q=Q;await ssFill(SS_FIRST,run);
+  /* too few so far, such as when only passages with English are wanted: read on */
+  for(let i=0;i<3&&run===SS.run&&SS.rest&&ssPool().length<SS.len+2;i++)await ssFill(SS_MORE,run);
+  if(run!==SS.run)return;ssPick()}catch(e){if(run!==SS.run)return;SS.err=netErr(e);SS.L=[]}
+ const at=$('#ssOut').contains(document.activeElement)&&document.activeElement.id;SS.busy=false;ssDraw();foc(at&&'#'+at)}
+/* more to choose from, for Swap and Add */
+async function ssMore(){const run=SS.run;try{await ssFill(SS_MORE,run)}catch(e){}return run===SS.run}
+function ssWait(){const w=$('#ssWait');if(!w)return;w.hidden=!SS.busy;w.firstElementChild.textContent=SS.of?`Reading passages… ${SS.n} of ${SS.of}`:'Finding passages…';w.querySelector('i').style.width=(SS.of?SS.n/SS.of*100:0).toFixed(0)+'%'}
+function ssOpen(){const key=JSON.stringify([useKey(),S.cent,S.reg,S.regU]);
+ if(SS.key===key&&SS.L.length&&!SS.err){SS.on=true;ssDraw()}
+ else{Object.assign(SS,{on:true,key,topic:S.q.replace(/["“”]/g,'').replace(/^[a-z]/,c=>c.toUpperCase()),words:true,tp:[],asked:false,W:null,per:ssCent(S.cent),reg:S.reg&&S.reg.length===1?String(S.reg[0]):'',regU:!!S.regU,yrs:/~/.test(S.cent),len:8,en:false,notes:{},full:new Set(),title:'',ord:'old',L:[],Q:[],rest:0});track('sheet',{open:1});ssMake()}
+ $('#ssOut').scrollIntoView({block:'start'});$('#ssH').focus({preventScroll:true})}
+/* a long passage is cut at the end of a sentence; the English is cut at about the same point */
+const ssCut=(t,n)=>{const w=t.split(/\s+/);if(w.length<=n*1.3)return t;const a=w.slice(0,n).join(' '),m=Math.max(a.lastIndexOf('. '),a.lastIndexOf(': '),a.lastIndexOf('? '));return(m>a.length*.5?a.slice(0,m+1):a)+' …'};
+const SS_HN=110,ssLong=x=>(x.he||x.en).split(/\s+/).length>SS_HN*1.3;
+const ssText=(x,l)=>{const t=x[l];if(!t||SS.full.has(x.r)||!ssLong(x))return t;const h=(x.he||x.en).split(/\s+/).length;return ssCut(t,Math.round(t.split(/\s+/).length*Math.min(1,SS_HN/h)))};
+const ssYear=x=>{const n=y=>y<0?`${-y} BCE`:String(y),d=(catInfo(x.b)||{d:[]}).d;return d.length>1&&d[0]!==d[1]?`${n(d[0])} to ${n(d[1])}`:d.length||x.y!=null?`about ${n(d.length?d[0]:x.y)}`:'date not recorded'};
+const ssWhy=x=>[x.nn?'':x.n?`linked with ${x.n.toLocaleString()} other work${x.n===1?'':'s'}`:'no linked works',x.e?x.d&&x.d[2]?'picked by Sefaria with AI help':'picked by Sefaria':''].filter(Boolean).join(', ');
+const ssTitle=()=>{if(SS.title)return SS.title;const p=ssPN(SS.per).replace(/ \(.*/,''),k=SS.per[0],g=SS.reg!==''&&!SS.regU?REG_N[SS.reg].replace(/^Land/,'the Land'):'';if(!p&&!g)return SS.topic;
+ if(!g)return`${SS.topic}: ${k==='e'&&!/^(Tan|Am|Ge|Ri|Ac)/.test(p)?p+' sources':'sources from '+(k==='e'?'the ':'')+p}`;
+ return`${SS.topic}: sources from ${g}${!p?'':k==='c'?' in '+p:', '+p}`};
+const SS_LIC={'CC-BY':1,'CC-BY-SA':1,'CC-BY-NC':1,CC0:1,'Public Domain':1};
+const ssCred=x=>[['he','hv','Original'],['en','ev','English']].filter(([l,v])=>x[l]&&x[v]&&(SS.lang==='both'||SS.lang===l)).map(([,v,n])=>`${n}: ${x[v][0]}${SS_LIC[x[v][1]]?` (${x[v][1].replace(/^CC-BY/,'CC BY')})`:''}`).join('. ');
+const ssBy=x=>` <small>(${x.d[2]?'Introduction drafted by AI, reviewed by Sefaria':'Introduction by Sefaria'})</small>`;
+function ssItem(x,i){const two=SS.lang==='both'&&x.en&&x.he,A=(l)=>{const t=ssText(x,l);return t?`<p dir="${l==='he'?'rtl':'ltr'}" lang="${l}">${esc(t)}</p>`:`<p class="no">${l==='en'?'No English translation on Sefaria yet.':'No Hebrew text on Sefaria.'}</p>`};
+ return `<li data-i="${i}"><div class="ssh"><h3>${i+1}. <a href="${sUrl(x.r)}" target="_blank" rel="noopener">${esc(x.r)}</a></h3><span dir="rtl" lang="he">${esc(x.h)}</span></div>
+<p class="ssm">${esc(x.k)}, ${ssYear(x)}<span class="ssy"> · ${ssWhy(x)}</span></p>${x.d&&x.d[1]?`<p class="ssi"><b>${esc(x.d[0].replace(/[\s.]+$/,''))}${/[?!]\s*$/.test(x.d[0])?'':'.'}</b> ${esc(x.d[1])}${ssBy(x)}</p>`:''}
+<div class="sst${two?'':' one'}">${SS.lang==='both'?A('en')+A('he'):A(SS.lang)}</div>
+<p class="ssc">${esc(ssCred(x))}${ssLong(x)&&!SS.full.has(x.r)?'. Excerpt.':''}</p>
+${x.r in SS.notes?`<textarea class="ssn" data-note="${i}" aria-label="Your note or question for ${esc(x.r)}" placeholder="Your note or a question to discuss">${esc(SS.notes[x.r])}</textarea>`:''}
+<div class="ssb"><button type="button" data-ss="up" ${i?'':'disabled'}>Move up</button><button type="button" data-ss="down" ${i<SS.L.length-1?'':'disabled'}>Move down</button><button type="button" data-ss="swap" title="Take this passage out and put in the next best one">Swap for another</button>${ssLong(x)?`<button type="button" data-ss="full">${SS.full.has(x.r)?'Shorten':'Use the whole passage'}</button>`:''}${x.r in SS.notes?'':'<button type="button" data-ss="note">Add a note</button>'}<button type="button" data-ss="del">Remove</button></div></li>`}
+function ssDraw(){
+ const o=$('#ssOut');document.body.classList.toggle('tracing',SS.on||QT.on||CK.on);document.body.classList.toggle('sheeting',SS.on);o.hidden=!SS.on;if(!SS.on)return;
+ const noEn=SS.L.filter(x=>!x.en).length,left=SS.busy?0:ssPool().filter(x=>!SS.L.includes(x)&&!SS.out.has(x.r)).length+SS.rest,opt=(v,l)=>`<option value="${v}"${v===(SS.yrs?'y':SS.per)?' selected':''}>${esc(l)}</option>`,yb=SS.per[0]==='y'?SS.per.split(':'):[];
+ const seg=(k,v,L)=>`<span class="seg2" role="group">${L.map(([a,b])=>`<button type="button" data-set="${k}:${a}" aria-pressed="${String(v)===String(a)}">${b}</button>`).join('')}</span>`;
+ const next=[];if(SS.more&&!SS.busy)while(next.length<7){const x=ssNext([...SS.L,...next]);if(!x)break;next.push(x)}SS.next=next;
+ const bar=`<div class="sech"><h2 id="ssH" tabindex="-1">Your source sheet</h2><button type="button" class="btn" data-ss="back">Back to passages</button></div>
+<div class="ssbar"><span class="two"><label class="fld">Time period <select id="ssPer">${opt('','Any time')}<optgroup label="Eras">${ERAS.map((e,i)=>opt('e:'+i,`${e.n} (${e.r})`)).join('')}</optgroup><optgroup label="Centuries">${Array.from({length:20},(x,i)=>i+2).map(n=>opt('c:'+n,`${ord(n)} century (${n-1}00s)`)).join('')}</optgroup><optgroup label="Other">${opt('y','Choose years…')}</optgroup></select></label><label class="fld">Place <select id="ssReg"><option value="">Any place</option>${REG_N.slice(0,-1).map((n,i)=>`<option value="${i}"${String(i)===SS.reg?' selected':''}>${n}</option>`).join('')}</select></label><label class="fld">Length <select id="ssLen">${[[5,'Short (5)'],[8,'Medium (8)'],[12,'Long (12)']].map(([n,l])=>`<option value="${n}"${n===SS.len?' selected':''}>${l}</option>`).join('')}</select></label></span>${SS.yrs?`<span class="fld ssyr"><label for="ssY1">From</label><input id="ssY1" type="number" inputmode="numeric" placeholder="1800" value="${esc(yb[1]||'')}"><label for="ssY2">to</label><input id="ssY2" type="number" inputmode="numeric" placeholder="1850" value="${esc(yb[2]||'')}"><span class="muted small">Put a minus for BCE</span></span>`:''}
+${seg('lang',SS.lang,[['both','Both'],['en','English'],['he','Original']])}${seg('ord',SS.ord,[['old','Oldest first'],['conn','Most connected']])}
+<label class="chk"><input type="checkbox" id="ssEn"${SS.en?' checked':''}>Only passages with English</label>
+<span class="fld" role="group" aria-label="Where the passages come from">Passages from: <label class="chk"><input type="checkbox" id="ssW"${SS.words?' checked':''}>Your search</label>${SS.tp.map((x,i)=>`<label class="chk"><input type="checkbox" id="ssT${i}" data-top="${i}"${x.on?' checked':''}>Topic: ${esc(ssTN(x.t))}</label>`).join('')}<input id="ssAddT" list="ssTL" type="text" dir="auto" placeholder="Add a topic" aria-label="Add a Sefaria topic" autocomplete="off"><datalist id="ssTL"></datalist></span>
+${SS.L.length&&!SS.busy?`<span class="ssx"><button type="button" class="btn pri" data-ss="print">Print or PDF</button><details class="exp"><summary class="btn">Export ▾</summary><div class="menu" style="left:auto;right:0"><button type="button" data-ss="word">Word file</button><button type="button" data-ss="copy">Copy for Google Docs or email</button></div></details></span>`:''}</div>
+<div id="ssWait" role="status"${SS.busy?'':' hidden'}><p>Finding passages…</p><div class="qtbar"><i></i></div></div>`;
+ const it=n=>n===1?'it':'them',say=SS.L.length?`<b>${SS.L.length} passage${SS.L.length===1?'':'s'}</b>${SS.L.length<SS.len?left?', with no more than two from one book':', all that fit these choices':''}. ${noEn?`${noEn} ${noEn===1?'has':'have'} no English translation on Sefaria. `:''}A draft to edit: read each one before you teach it.`:'No passages fit these choices. Try another time period or place, add a topic, or allow passages without English.';
+ o.innerHTML=bar+(SS.busy?'':SS.err?`<p class="empty err">${esc(SS.err)}<button type="button" class="btn" data-ss="again">Try again</button></p>`:`<div id="ssSheet">${SS.L.length?`<textarea id="ssTitle" rows="1" aria-label="Title of the sheet">${esc(ssTitle())}</textarea>`:''}
+<p class="sssub ssd" role="status" id="ssSay">${say}</p>
+${SS.miss?`<p class="sssub ssd">${SS.miss.toLocaleString()} more passage${SS.miss===1?' fits':'s fit'} the topic and time, but Sefaria doesn’t record where ${SS.miss===1?'its book was':'their books were'} written, so ${SS.miss===1?'it’s':'they’re'} left out. <button type="button" class="linkbtn" data-ss="nr">Include ${it(SS.miss)}</button></p>`:SS.regU&&SS.reg!==''?`<p class="sssub ssd">Passages whose place isn’t recorded are being included. <button type="button" class="linkbtn" data-ss="nr">Leave them out</button></p>`:''}
+<ol id="ssList">${SS.L.map(ssItem).join('')}</ol><p class="sspr">Made with Mareh Makom, marehmakom.org. Texts from Sefaria.</p></div>
+<div id="ssAdd">${SS.more?`<h3>More passages that fit</h3>${next.map((x,i)=>`<div class="ssa"><span><b>${esc(x.r)}</b><small>${esc(x.k)}, ${ssYear(x)}, ${ssWhy(x)}${x.en?'':', no English'}</small></span><button type="button" class="btn" data-add="${i}">Add</button></div>`).join('')||'<p class="muted">Nothing else fits.</p>'}`:left?`<button type="button" class="btn" data-ss="more">Add another passage</button>`:''}</div>
+<details class="cmore" id="ssHow"><summary>How the passages are chosen</summary><p>They come from two places: your search, and the Sefaria topics ticked above, which find texts that never use your exact words. Untick any of them, or add a topic. The Dead Sea Scrolls, the Geniza and the other sources beside Sefaria aren’t included. Passages linked with more other works come first, but each is compared only with others from its own century, because newer texts have had less time to be quoted. Ones Sefaria picked for the topic, and ones with an English translation, move up. A second passage from the same book or of the same kind moves down, so the sheet has some variety. The date and place are those of the book, and the place is grouped into regions by today’s map. Some early places are uncertain. <b>Where AI comes in:</b> on many of its topic pages, Sefaria used AI to help pick passages and draft the titles and introductions, and its staff <a href="https://www.sefaria.org/ai" target="_blank" rel="noopener">reviewed them</a>. Those are marked on the sheet. Mareh Makom’s own choosing and ordering follow the fixed rules above, with no AI.</p></details>`);
+ ssWait();if(RK.t&&!SS.busy)$('#ssTL').innerHTML=Object.values(RK.t.t).map(v=>`<option value="${esc(v[0])}">`).join('')}
+function ssHtml(){return `<h1>${esc(ssTitle())}</h1>`+SS.L.map((x,i)=>`<h2>${i+1}. <a href="${sUrl(x.r)}">${esc(x.r)}</a></h2><p><i>${esc(x.k)}, ${ssYear(x)}</i></p>${x.d&&x.d[1]?`<p><b>${esc(x.d[0].replace(/[\s.]+$/,''))}${/[?!]\s*$/.test(x.d[0])?'':'.'}</b> ${esc(x.d[1])}${ssBy(x)}</p>`:''}${SS.lang!=='en'&&x.he?`<p dir="rtl" style="text-align:right;font-size:14pt">${esc(ssText(x,'he'))}</p>`:''}${SS.lang!=='he'&&x.en?`<p>${esc(ssText(x,'en'))}</p>`:''}<p style="font-size:8pt;color:#666">${esc(ssCred(x))}</p>${SS.notes[x.r]?`<p><b>${esc(SS.notes[x.r])}</b></p>`:''}`).join('')+'<p style="font-size:8pt">Made with Mareh Makom, marehmakom.org. Texts from Sefaria.</p>'}
+function sMode(m){ssOff();document.querySelector('header').dataset.m=m;$('#qtBox').hidden=m!=='q';$('#ckBox').hidden=m!=='c';[['w','#wdBtn'],['q','#qtBtn'],['c','#ckBtn']].forEach(([k,b])=>$(b).setAttribute('aria-pressed',String(k===m)));if(m!=='w')rgClose()}
 $('#wdBtn').addEventListener('click',()=>{sMode('w');$('#q').focus()});
 $('#q').addEventListener('input',e=>{e.target.dir=HEB.test(e.target.value)?'rtl':'ltr';if(!e.target.value&&!e.inputType)goHome()});
 /* the X in the search box (or Escape, or Enter on an empty box) clears that search: its results go and the home page is back. Backspacing to type another word doesn't, so the results stay until the next search. Browsers differ: Safari's X sends an input event with no inputType, Chrome's also a search event */
 $('#q').addEventListener('search',()=>{if(!$('#q').value.trim())goHome()});
-function goHome(){if(!S.q&&!QT.on&&!CK.on)return;qtOff();
+function goHome(){ssOff();if(!S.q&&!QT.on&&!CK.on)return;qtOff();
  S.req++;S.q='';S.err=null;S.stop=true;if(C.pipe)C.stop=true;S.vis=false;S.cmp=false;S.goRes=false;EX.want='';
  S.total=S.hits=0;S.once=null;S.est=false;S.hb=[];S.hy=[];S.rows=[];S.buckets=[];S.years=[];S.combo=null;S.collected=null;S.cinfo=null;S.cent=null;S.centRows=null;S.centBusy++;C.sample=null;S.tf='all';
  try{history.replaceState(null,'',location.pathname)}catch(e){}
@@ -7026,6 +7203,36 @@ function hmDraw(){const d=HM.d,box=$('#hmBox');if(!d||!box.clientWidth)return;co
  /* the same as tapping an example: its saved copy loads as the pointer comes near, and it opens on Patterns */
  const get=()=>exPack(HMQ);box.addEventListener('pointerover',get,{once:true});box.addEventListener('focusin',get,{once:true});
  $('#hmGo').addEventListener('click',()=>{track('home-map',{go:1});exGo(HMQ)})}
+$('#ssFrom').addEventListener('click',ssOpen);
+$('#ssOut').addEventListener('input',e=>{const t=e.target;if(t.id==='ssTitle')SS.title=t.value;else if(t.dataset.note)SS.notes[SS.L[+t.dataset.note].r]=t.value});
+$('#ssOut').addEventListener('change',e=>{const t=e.target;let f='#'+t.id,again=true;
+ if(t.id==='ssPer'){SS.yrs=t.value==='y';const p=SS.yrs?'':t.value;again=p!==SS.per;SS.per=p;if(SS.yrs)f='#ssY1'}
+ else if(t.id==='ssY1'||t.id==='ssY2'){const n=x=>x.value.trim()===''?'':String(Math.trunc(+x.value)||''),a=n($('#ssY1')),b=n($('#ssY2'));SS.per=a||b?`y:${a}:${b}`:'';f='#ssY2'}
+ else if(t.id==='ssReg'){SS.reg=t.value;SS.regU=false}
+ else if(t.id==='ssLen'){SS.len=+t.value;again=false;if(!SS.busy&&!SS.err){if(ssPool().length<SS.len&&SS.rest)again=true;else ssPick()}}
+ else if(t.id==='ssEn')SS.en=t.checked;
+ else if(t.id==='ssW')SS.words=t.checked;
+ else if(t.dataset.top)SS.tp[+t.dataset.top].on=t.checked;
+ else if(t.id==='ssAddT'){if(!t.value.trim()||!RK.t)return;const x=ssTyped(t.value);if(!x){t.value='';t.placeholder='No such topic';return}const h=SS.tp.find(y=>y.t===x);if(h)h.on=true;else SS.tp.push({t:x,on:true})}
+ else return;
+ if(again)ssMake(f);else{ssDraw();if($(f))$(f).focus()}});
+$('#ssOut').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.set){const[k,v]=b.dataset.set.split(':');SS[k]=v;if(k==='ord'&&!SS.busy)ssSort();ssDraw();$(`[data-set="${b.dataset.set}"]`).focus();return}
+ if(b.dataset.add){SS.ord='';SS.L.push(SS.next[+b.dataset.add]);ssDraw();return}
+ const a=b.dataset.ss,li=b.closest('li'),i=li?+li.dataset.i:-1,x=SS.L[i];if(!a)return;let at=i;
+ if(a==='up'||a==='down'){at=i+(a==='up'?-1:1);SS.L.splice(i,1);SS.L.splice(at,0,x);SS.ord=''}
+ else if(a==='del'){SS.out.add(x.r);SS.L.splice(i,1)}
+ else if(a==='swap'){SS.out.add(x.r);const h=SS.L.filter(y=>y!==x);let n=ssNext(h);if(!n&&SS.rest){b.textContent='Finding another…';b.disabled=true;if(!await ssMore()||SS.L[i]!==x)return;n=ssNext(h)}if(!n){SS.out.delete(x.r);$('#ssSay').textContent='There’s nothing else that fits to swap in.';$('#ssSay').scrollIntoView({block:'center'});return}SS.L[i]=n;SS.ord=''}
+ else if(a==='full')SS.full.has(x.r)?SS.full.delete(x.r):SS.full.add(x.r);
+ else if(a==='note')SS.notes[x.r]='';
+ else if(a==='back'){ssOff();render();$('#vbar2').scrollIntoView({block:'center'});$('#ssFrom').focus({preventScroll:true});return}
+ else if(a==='nr'){SS.regU=!SS.regU;ssMake('#ssReg');return}
+ else if(a==='again'){ssMake();return}
+ else if(a==='more'){if(SS.rest){b.textContent='Finding more…';b.disabled=true;if(!await ssMore())return}SS.more=true}
+ else if(a==='print'){track('sheet',{print:1});window.print();return}
+ else if(a==='word'){download('source-sheet.doc','\ufeff<html><head><meta charset="utf-8"></head><body>'+ssHtml()+'</body></html>','application/msword');return}
+ else if(a==='copy'){const t=ssHtml();try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([t],{type:'text/html'}),'text/plain':new Blob([SS.L.map(x=>[x.r,ssText(x,'he'),ssText(x,'en')].filter(Boolean).join('\n')).join('\n\n')],{type:'text/plain'})})]);b.textContent='Copied'}catch(e){b.textContent='Copying isn’t allowed here'}return}
+ ssDraw();const f=a==='note'?$(`[data-note="${i}"]`):$(`#ssList>li[data-i="${Math.min(at,SS.L.length-1)}"] [data-ss="${a}"]:not(:disabled)`)||$('#ssH');if(f)f.focus()});
 render();if(start)search(0,true);else if(location.hash.startsWith('#trace=')){let t='';try{t=decodeURIComponent(location.hash.slice(7))}catch(e){}if(t.trim())qtFrom(t)}else if(location.hash==='#check')ckOpen(true,true);else if(location.hash==='#ai-tools')ckOpen(true);else if(location.hash==='#trace')qtOpen(true,true)
 }
 </script>
