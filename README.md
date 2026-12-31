@@ -2,7 +2,7 @@
 
 *powered by Sefaria*
 
-Explore a word or phrase across Jewish textual history. Mareh Makom is a single-page research tool built on the public [Sefaria API](https://developers.sefaria.org): count, chart and map every result, narrow them by corpus, book or century, and tag, annotate and export what you need.
+Explore a word or phrase across Jewish history. Mareh Makom is a single-page research tool built on the public [Sefaria API](https://developers.sefaria.org): count, chart and map every result, narrow them by corpus, book or century, and tag, annotate and export what you need.
 
 **Live site:** https://marehmakom.org/
 

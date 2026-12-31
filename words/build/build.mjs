@@ -14,7 +14,7 @@ const tot=(w,b)=>{const v=n(w.est?Math.round(w.total/1000)*1000:w.total);return(
 const ord=k=>k+(k%100>10&&k%100<14?'th':['th','st','nd','rd'][k%10]||'th');
 const mark=fs.readFileSync(new URL('index.html',root),'utf8').match(/<svg class="mark".*?<\/svg>/)[0];
 const css=fs.readFileSync(new URL('words.css',here),'utf8').trim();
-const page=(up,path,title,desc,ld,body,pic='preview.png',alt='Mareh Makom: explore a word or phrase across Jewish textual history')=>`<!DOCTYPE html>
+const page=(up,path,title,desc,ld,body,pic='preview.png',alt='Mareh Makom: explore a word or phrase across Jewish history')=>`<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
