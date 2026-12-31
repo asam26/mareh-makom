@@ -136,9 +136,24 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
 #hmGo::after{content:"";position:absolute;inset:-11px -8px}
 @media(max-width:659px){#homeMap .hmf{font-size:12px;grid-template-columns:minmax(0,1fr) auto}#homeMap .dot #hmTip{grid-column:1}#hmGo{grid-column:2}#homeMap .hmf:not(.dot) #hmTip{display:none}}
 @media(max-width:350px){#homeMap .hmf{font-size:11px;gap:8px}}
-@media(max-width:899px){#hmBox{height:145px}html body h1{margin-top:14px}html body .lede{margin:0 0 20px;font-size:16px;line-height:1.5}}
+@media(max-width:899px){#hmBox{height:145px}html body h1{margin-top:14px}html body .lede{margin:2px 0 20px;font-size:16.8px;line-height:1.4}}
 @media(min-width:900px){html body header{padding-block:28px 48px}html body h1{margin-top:20px;margin-bottom:12px}
- html body .lede{max-width:none;margin:0 0 24px;font-size:clamp(15.5px,1.72vw,20px)}body .lede br{display:none}html body .modes{margin-top:16px}html body .langs{margin-top:18px}}
+ html body .lede{max-width:none;margin:0 0 24px;font-size:clamp(19.4px,2.84vw,31px);line-height:1.3}body .lede br{display:none}html body .modes{margin-top:16px}html body .langs{margin-top:18px}}
+/* the search area: what to do, one box with one button, its settings, then examples */
+.does{display:flex;gap:0 26px;margin:0 0 12px}
+.does button{border:0;border-bottom:3px solid transparent;background:none;color:rgba(255,255,255,.78);font:600 17px/1.25 "Public Sans",system-ui,sans-serif;padding:8px 0 7px;min-height:44px;cursor:pointer}
+.does .sm{display:none}.does button:hover{color:#fff}.does button[aria-pressed=true]{color:#fff;border-bottom-color:#e9b44c}
+.does button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+header:is([data-m=q],[data-m=c]) :is(#qform,.modes,#scopeNote,#rg,#opts,#exs){display:none!important}
+html body form.q .btn{flex:0 0 auto;padding-inline:30px}
+html body .modes{margin-top:8px;gap:4px}
+html body .modes>button{border-color:transparent;padding-inline:12px;color:rgba(255,255,255,.9)}
+html body .modes>button:first-of-type:not([aria-expanded=true]){margin-inline-start:-12px}html body .modes .sx~button{margin-inline-start:0!important}
+html body .modes>button:hover{background:rgba(255,255,255,.12)}html body .modes>button[aria-expanded=true]{background:#fff;color:var(--band)}
+html body :is(#qtBox,#ckBox){max-width:none;margin:0;padding:0;background:none}html body :is(#qtBox,#ckBox) label{font-weight:400;font-size:15px;margin-bottom:8px}
+html body .exs{margin:14px 0 0}html body .lede{margin-bottom:18px}#opts .langs{margin-top:14px}
+@media(max-width:560px){.does{gap:0 24px}.does button{font-size:16px;white-space:nowrap}.does .lg{display:none}.does .sm{display:inline}html body form.q{flex-wrap:nowrap}html body form.q input{flex:1 1 0;min-width:0;padding-inline:14px}html body form.q .btn{padding-inline:18px}html body .modes>button{padding-inline:9px;font-size:15px}html body .modes>button:first-of-type:not([aria-expanded=true]){margin-inline-start:-9px}}
+@media(max-width:380px){html body form.q input{font-size:16px;padding-inline:12px}html body form.q .btn{padding-inline:14px}html body .modes{gap:0}html body .modes>button{padding-inline:7px}}
 </style>
 </head>
 <body class="landing">
@@ -394,25 +409,21 @@ body.tracing main>.results{display:none}
    <div class="hmf"><h2 id="hmH"><bdi lang="he" dir="rtl">מראה מקום</bdi> passages citing one another</h2><span id="hmTip"></span><button type="button" id="hmGo" aria-label="See all charts for מראה מקום">See all charts</button></div>
   </section>
     <h1>Explore a word or phrase<br>across Jewish textual history</h1>
-  <p class="lede">Follow a word through more than 500 million words of Jewish texts. See when it appears, where it was written, and who quotes whom.</p>
-  <div class="exs" id="exs" role="group" aria-label="Example searches">
-   <span>Try an example:</span>
-   <button type="button" data-exq="קול דממה דקה"><b lang="he" dir="rtl">קול דממה דקה</b></button>
-   <button type="button" data-exq="pomegranate"><b>pomegranate</b></button>
-   <button type="button" data-exq="שכינה"><b lang="he" dir="rtl">שכינה</b></button>
-   <button type="button" data-exq="lumière"><b lang="fr">lumière</b></button>
-  </div>
+  <p class="lede">Search 30 centuries and half a billion words</p>
+  <script>/* the tagline is as wide as the headline's longest line, whatever either says; the sizes in the style sheet are only the starting point */
+  (()=>{const h=document.querySelector('header h1'),l=document.querySelector('header .lede');if(!h||!l)return;
+  const wide=e=>{const r=document.createRange();r.selectNodeContents(e);const b=[...r.getClientRects()];return b.length?Math.max(...b.map(x=>x.right))-Math.min(...b.map(x=>x.left)):0};
+  const fit=()=>{const w=wide(h);if(!w)return;l.style.whiteSpace='nowrap';l.style.fontSize='20px';const n=wide(l),px=20*w/n;if(px<14){l.style.whiteSpace=l.style.fontSize='';return}l.style.fontSize=(Math.floor(px*100)/100)+'px'};
+  fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(h);if(document.fonts)document.fonts.ready.then(fit)})()</script>
+  <div class="does" role="group" aria-label="What to look up"><button type="button" id="wdBtn" aria-pressed="true">Word or phrase</button><button type="button" id="qtBtn" aria-pressed="false" aria-label="Trace a quotation"><span class="lg">Trace a quotation</span><span class="sm">Quotation</span></button><button type="button" id="ckBtn" aria-pressed="false" aria-label="Check an AI answer"><span class="lg">Check an AI answer</span><span class="sm">AI answer</span></button></div>
   <form class="q" id="qform" role="search">
    <input id="q" type="search" autocomplete="off" placeholder="Search any word or phrase in 22 languages" aria-label="Search the Sefaria library">
-   <button class="btn pri" type="submit" id="goText">Find passages</button>
-   <button class="btn vis" type="button" id="goVis">See patterns</button>
+   <button class="btn pri" type="submit" id="goText">Search</button>
   </form>
   <div class="modes" role="group" aria-label="Search options">
-   <span id="scopeChips" style="display:contents"></span><button type="button" id="scopeBtn" aria-expanded="false" aria-controls="rg">Search in: <b>whole library</b> ▾</button>
-   <button type="button" id="srcBtn" data-src="search" aria-haspopup="dialog">Data sources: <b>all</b></button>
-   <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Advanced search</button>
-   <button type="button" id="qtBtn" aria-expanded="false" aria-controls="qtBox">Trace a passage</button>
-   <button type="button" id="ckBtn" aria-expanded="false" aria-controls="ckBox">AI tools</button>
+   <span id="scopeChips" style="display:contents"></span><button type="button" id="scopeBtn" aria-expanded="false" aria-controls="rg">Whole library ▾</button>
+   <button type="button" id="srcBtn" data-src="search" aria-haspopup="dialog">All sources ▾</button>
+   <button type="button" id="optBtn" aria-expanded="false" aria-controls="opts">Advanced</button>
   </div>
   <div id="qtBox" hidden>
    <label for="qtIn">Paste a quotation to find where it appears, even when the wording differs</label>
@@ -420,19 +431,14 @@ body.tracing main>.results{display:none}
    <p id="qtMsg" role="alert" hidden></p>
    <div class="qtrow"><button type="button" class="btn pri" id="qtGo">Trace it</button><span id="qtEx">Try: <button type="button" data-qtx="כל המקיים נפש אחת מישראל מעלה עליו הכתוב כאילו קיים עולם מלא"><bdi lang="he">כל המקיים נפש אחת מישראל…</bdi></button></span></div>
   </div>
-  <div id="ckBox" role="group" aria-label="AI tools" hidden><!-- one section for each AI tool -->
-   <section aria-labelledby="ckT">
-   <h2 id="ckT">Check an AI answer</h2>
+  <div id="ckBox" role="group" aria-labelledby="ckT" hidden>
+   <section>
+   <h2 id="ckT" class="vh">Check an AI answer</h2>
    <label for="ckIn">Paste an answer from ChatGPT, Claude or another assistant to see which of its quotations can be found</label>
    <textarea id="ckIn" rows="6" dir="auto" spellcheck="false" placeholder="The whole answer, with its quotations and references"></textarea>
    <p id="ckMsg" role="alert" hidden></p>
    <div class="qtrow"><button type="button" class="btn pri" id="ckGo">Check its sources</button><span id="ckEx"><button type="button" id="ckTry">Try a sample answer</button></span></div>
    <p class="ckpv">The text goes to Sefaria to be checked. This site keeps none of it.</p>
-   </section>
-   <section aria-labelledby="ckC">
-   <h2 id="ckC">Use Mareh Makom in Claude</h2>
-   <p>Connect it once, and Claude can look up words, passages and quotations here while it answers you. It’s free and needs no <span style="white-space:nowrap">sign-in</span>. The connection is an MCP server, now in testing.</p>
-   <a class="aig" href="connect/">See how to connect it</a>
    </section>
   </div>
   <p class="qnote" id="scopeNote" hidden aria-live="polite"></p>
@@ -476,7 +482,6 @@ body.tracing main>.results{display:none}
      <li>Searches with AND or NEAR also list the books that use every word, even when the words never meet in one passage.</li>
     </ul>
    </div>
-  </div>
   <details class="langs" id="langs">
    <summary>Learn more about supported languages here</summary>
    <div class="lpanel">
@@ -484,6 +489,14 @@ body.tracing main>.results{display:none}
     <ul id="langList"><li><span>Hebrew & Aramaic</span><button type="button" class="wbtn" data-lc="he" data-ln="Hebrew & Aramaic" aria-expanded="false" title="Show the works">6,677 works</button></li><li><span>English</span><button type="button" class="wbtn" data-lc="en" data-ln="English" aria-expanded="false" title="Show the works">460+ works</button></li><li><span>German</span><button type="button" class="wbtn" data-lc="de" data-ln="German" aria-expanded="false" title="Show the works">225 works</button></li><li><span>French</span><button type="button" class="wbtn" data-lc="fr" data-ln="French" aria-expanded="false" title="Show the works">186 works</button></li><li><span>Portuguese</span><button type="button" class="wbtn" data-lc="pt" data-ln="Portuguese" aria-expanded="false" title="Show the works">154 works</button></li><li><span>Spanish</span><button type="button" class="wbtn" data-lc="es" data-ln="Spanish" aria-expanded="false" title="Show the works">62 works</button></li><li><span>Yiddish</span><button type="button" class="wbtn" data-lc="yi" data-ln="Yiddish" aria-expanded="false" title="Show the works">40 works</button></li><li><span>Esperanto</span><button type="button" class="wbtn" data-lc="eo" data-ln="Esperanto" aria-expanded="false" title="Show the works">39 works</button></li><li><span>Polish</span><button type="button" class="wbtn" data-lc="pl" data-ln="Polish" aria-expanded="false" title="Show the works">34 works</button></li><li><span>Russian</span><button type="button" class="wbtn" data-lc="ru" data-ln="Russian" aria-expanded="false" title="Show the works">16 works</button></li><li><span>Persian</span><button type="button" class="wbtn" data-lc="fa" data-ln="Persian" aria-expanded="false" title="Show the works">11 works</button></li><li><span>Italian</span><button type="button" class="wbtn" data-lc="it" data-ln="Italian" aria-expanded="false" title="Show the works">8 works</button></li><li><span>Turkish</span><button type="button" class="wbtn" data-lc="tr" data-ln="Turkish" aria-expanded="false" title="Show the works">8 works</button></li><li><span>Finnish</span><button type="button" class="wbtn" data-lc="fi" data-ln="Finnish" aria-expanded="false" title="Show the works">5 works</button></li><li><span>Arabic</span><button type="button" class="wbtn" data-lc="ar" data-ln="Arabic" aria-expanded="false" title="Show the works">3 works</button></li><li><span>Hungarian</span><button type="button" class="wbtn" data-lc="hu" data-ln="Hungarian" aria-expanded="false" title="Show the works">2 works</button></li><li><span>Judeo-Arabic</span><button type="button" class="wbtn" data-lc="jrb" data-ln="Judeo-Arabic" aria-expanded="false" title="Show the works">2 works</button></li><li><span>Catalan</span><button type="button" class="wbtn" data-lc="ca" data-ln="Catalan" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Czech</span><button type="button" class="wbtn" data-lc="cs" data-ln="Czech" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Korean</span><button type="button" class="wbtn" data-lc="ko" data-ln="Korean" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Ladino</span><button type="button" class="wbtn" data-lc="lad" data-ln="Ladino" aria-expanded="false" title="Show the works">1 work</button></li><li><span>Judeo-Italian</span><button type="button" class="wbtn" data-lc="itk" data-ln="Judeo-Italian" aria-expanded="false" title="Show the works">1 work</button></li></ul>
    </div>
   </details>
+  </div>
+  <div class="exs" id="exs" role="group" aria-label="Example searches">
+   <span>Try an example:</span>
+   <button type="button" data-exq="קול דממה דקה"><b lang="he" dir="rtl">קול דממה דקה</b></button>
+   <button type="button" data-exq="pomegranate"><b>pomegranate</b></button>
+   <button type="button" data-exq="שכינה"><b lang="he" dir="rtl">שכינה</b></button>
+   <button type="button" data-exq="lumière"><b lang="fr">lumière</b></button>
+  </div>
   <section id="hvTiles" aria-labelledby="hvH"><h2 id="hvH">What a search can show you</h2><ul><li><button type="button" data-tq="שכינה" data-tc="streamCard"><img src="data/home/stream.jpg" width="640" height="400" alt="" loading="lazy"><b>Over the centuries</b><span>When a word rises and falls, and in which kinds of texts</span><small>See it for <bdi>שכינה</bdi></small></button></li><li><button type="button" data-tq="pomegranate" data-tc="mapCard"><img src="data/home/map.jpg" width="640" height="400" alt="" loading="lazy"><b>On a map</b><span>Where the books that use it were written</span><small>See it for <bdi>pomegranate</bdi></small></button></li><li><button type="button" data-tq="pomegranate" data-tc="clusterCard"><img src="data/home/groups.jpg" width="640" height="400" alt="" loading="lazy"><b>In groups</b><span>Passages that use it in similar ways, side by side</span><small>See it for <bdi>pomegranate</bdi></small></button></li><li><button type="button" data-tq="שכינה" data-tc="scCard"><img src="data/home/scripts.jpg" width="640" height="400" alt="" loading="lazy"><b>In old scripts</b><span>How its letters looked, from early inscriptions to today</span><small>See it for <bdi>שכינה</bdi></small></button></li></ul></section>
   <p id="status" aria-live="polite"></p>
  </div>
@@ -1818,7 +1831,7 @@ function renderTimeline(){soDraw();drawBy();drawUns();
 }
 /* ---------- search ---------- */
 /* while a search loads, the button that started it reads Loading… (keeps its width so nothing jumps) */
-function busy(on){['#goText','#goVis'].forEach(id=>{const b=$(id);if(!b)return;const me=on&&(id==='#goVis')===!!S.vis;
+function busy(on){['#goText'].forEach(id=>{const b=$(id);if(!b)return;const me=!!on;
  if(me&&!b.classList.contains('busy')){b.dataset.label=b.textContent;b.style.minWidth=b.offsetWidth+'px';b.classList.add('busy');b.setAttribute('aria-busy','true');b.innerHTML='<span class="bspin" aria-hidden="true"></span>Loading…'}
  else if(!me&&b.classList.contains('busy')){b.classList.remove('busy');b.removeAttribute('aria-busy');b.textContent=b.dataset.label;b.style.minWidth=''}})}
 /* after a search the visitor started, glide the page down so the results sit at the top of the screen (closes the phone keyboard first) */
@@ -1831,12 +1844,12 @@ function toRes(){
 async function search(page=0,fromInput=false){
  const go=S.goRes;S.goRes=false;
  if(page){if(S.q)await mxFetch(page);if(go)toRes();return}
- if(fromInput||!S.q)S.q=$('#q').value.trim();if(!S.q)return;qtOff();
+ if(fromInput||!S.q)S.q=$('#q').value.trim();if(!S.q)return;qtOff();sMode('w');
  if(inSplit(S.q)){const r=await scopeFromQ(S.q);if(!r)return;S.q=r}else if(fromInput)scopeMsg('');
  const req=++S.req;S.err=null;
  if(page===0){await oriPrep();await fmPrep();if(req!==S.req)return}
  if(page===0&&(EX.want===S.q||EX.on)){await exUse(!oriInc()&&!fmInc()&&(EX.want===S.q||(EX.on&&EX.on.q===S.q))?S.q:'');if(req!==S.req)return}
- if(QP().bad){status(QP().bad+' See Advanced search for examples.');return}
+ if(QP().bad){status(QP().bad+' See Advanced for examples.');return}
  if(page===0){trSearch();loadSB();if(fromInput){FB.n++;store.set('fbN',FB.n)}}
  S.page=page;S.collected=null;S.stop=true;if(page===0&&CB.q!==S.q){CB.q=S.q;CB.s={};CB.x={}}
  if(page===0){S.tl=null;S.centRows=null;S.centBusy++;S.more={c:false,b:false};S.searchedAt=today();nextViews();if(EDT.key!==useKey()){EDT.key=useKey();edClear()}if(CSL.want!=null){csApply(CSL.want);CSL.want=null;CSL.on=true;csDraw()}loadProject();if(C.pipe)C.stop=true;C.sample=null;C.hide.clear();C.pair=null;C.fz=null;C.win=null;C.wins=[];C.sel=null;C.unit=null;C.showNarrow=false;C.ready=false;C.traceFor=null;if(U.key!==useKey()){U.tok++;U.key='';U.par=null;U.parSel=-1;U.groups=null;U.books=null;U.an=null;U.sampleRows=null;U.themes=null;U.taught=null;U.ask=null;U.read=null;U.tr=null;U.clusters=null;U.heat=null;U.err={}}}
@@ -1964,7 +1977,7 @@ function render(){
  else if(!S.q){list.innerHTML='<li class="empty">Enter a word or phrase to search the library.</li>'}
  else if(!rows.length&&!S.clientList&&rk()==='conn'&&S.total&&!S.got){list.innerHTML='<li class="empty">Putting the most connected passages first…</li>'}
  else if(!rows.length&&S.cent!==null&&!col&&!tagView&&!S.centRows&&S.years.length){list.innerHTML='<li class="empty">Loading every passage from '+esc(S.cent==='u'?'undated works':centLabel(S.cent))+'…</li>'}
- else if(!rows.length){list.innerHTML='<li class="empty">'+(tagView?'Nothing tagged here yet. Tag passages with the buttons under each result.':S.tf!=='all'||S.cent!==null?'No passages here match the current tag or century filter.':'No passages on this page match. Try Advanced search to ignore vowels and prefixes, a different spelling, or a wider corpus.')+'</li>'}
+ else if(!rows.length){list.innerHTML='<li class="empty">'+(tagView?'Nothing tagged here yet. Tag passages with the buttons under each result.':S.tf!=='all'||S.cent!==null?'No passages here match the current tag or century filter.':'No passages on this page match. Try Advanced, under the search box, to ignore vowels and prefixes, a different spelling, or a wider corpus.')+'</li>'}
  else if(S.view==='kwic')list.innerHTML=rows.map((r,i)=>{if(r.x)return mxLine(r);const k=kwic(r);const d=dirOf(r.frag);const t=tagOf(r.ref);
   return `<li class="kw${S.sel===r.ref?' on':''}${t?' t-'+t:''}"><button type="button" class="kwrow" data-i="${i}" dir="${d}"><span class="kpre"><span>${esc(k.pre)}</span></span><span class="kkey">${esc(k.key)}</span><span class="kpost"><span>${esc(k.post)}</span></span><span class="kref">${lab?(mx?mxSef(r).replace('</span><span class="mxt',' · </span><span class="mxt'):mxTag('sef'))+' · ':''}${esc(r.ref)}${famTag(r)}${(c=>c?' · '+c:'')(cnTag(r))}${t?' · '+TAGS[t]:''}${noteOf(r.ref)?' · note':''}</span></button>${mx?mxCp(r):''}</li>`}).join('');
  else list.innerHTML=rows.map((r,i)=>{if(r.x)return mxCard(r,i,tagBtns);const p=r.path.split('/');p.pop();const fd=dirOf(r.frag);const t=tagOf(r.ref);const n=noteOf(r.ref);
@@ -3124,7 +3137,7 @@ function dsWhere(l){const f=l[0],m=/^f(\d+)([ivx]*)$/.exec(f);
    Texts Sefaria's search doesn't have, and phrases in the scrolls and the Geniza, are looked up in ready-made files on a site of our own (one-search/, see its README). Nothing is typed there: the browser asks for
    the numbered files that hold the word. now.json names the newest build, whose files are all in one folder; an older folder is gone once a new one is up, so after a failure everything is asked for again once. */
 const IX={base:'https://mareh-makom-search.pages.dev/',p:null,f:new Map()},IX_K={pgp:'gen',mid:'gen',dss:'dss',by:'by',dicta:'dic',iip:'iip'},IX_MAX=500;
-/* the search as the index understands it; it follows Advanced search the way Sefaria's does */
+/* the search as the index understands it; it follows Advanced the way Sefaria's does */
 function ixQ(){const P=QP();if(!S.q||P.bad||!['plain','phrase','and','near'].includes(P.kind)||oriInc()||fmInc())return null;const s=settings(),m=P.kind==='and'||P.kind==='near';
  if(m&&P.terms.some(t=>/[\s־]/.test(t.trim())))return null;const t=m?P.terms.join(' '):String(P.text||S.q),n=t.trim().split(/[\s־]+/).length,l=HEB.test(t)?'he':'en';if(l==='he'?!/[א-ת]{2}/.test(t.replace(/["'״׳\u0591-\u05bd\u05bf-\u05c7]/g,'')):!/[\p{L}]{3}/u.test(t))return null;
  return{q:t,w:t.trim(),l,mode:n<2||!s.slop?'phrase':s.slop>=WIDE?'all':'near',near:s.slop||10,exact:s.field!=='naive_lemmatizer'&&l==='he',spell:n>2&&s.field==='naive_lemmatizer'}}
@@ -4503,7 +4516,7 @@ let HOW=false;
 function howRows(){const he=HEB.test(S.q),s=settings(),one=QP().terms.length===1,L=[];
  L.push(['What is counted',`Each result is one passage: a verse, a mishnah, a single comment or a few lines of Talmud. ${CNT==='all'?'You’ve chosen to count it again for every edition Sefaria has, which makes texts with many editions, such as Tanakh and Talmud, look bigger.':'It counts once, however many editions of it Sefaria has.'}`]);
  L.push(S.est?['Why it says “about”','This word is very common, so the count is an estimate based on how many editions each book usually has.']:['How exact it is',S.hits>MAXR?'The count is exact. Sefaria hands over at most 10,000 results per search, so the site adds up Sefaria’s count for each book. <b>Collect every result</b> gathers them all.':'The count is exact and comes from Sefaria’s own search.']);
- if(he)L.push(['Which forms of the word',(s.field==='naive_lemmatizer'?'Prefixes, vowels and spelling variants are included, so <bdi lang="he">חסד</bdi> also finds <bdi lang="he">בחסד</bdi> and <bdi lang="he">החסד</bdi>.':'Only the exact spelling is counted.')+' You can change this in Advanced search.']);
+ if(he)L.push(['Which forms of the word',(s.field==='naive_lemmatizer'?'Prefixes, vowels and spelling variants are included, so <bdi lang="he">חסד</bdi> also finds <bdi lang="he">בחסד</bdi> and <bdi lang="he">החסד</bdi>.':'Only the exact spelling is counted.')+' You can change this in Advanced.']);
  else if(!oriInc())L.push(['Translations only','This search reads translations, and most of the library doesn’t have one, so it finds far less than a Hebrew search.']);
  if(!S.vis&&mxWord()&&mxOn()){const A=mxAll(),N=['dss','gen',...MX_NEW].filter(k=>A[k].length).map(k=>(k==='by'?'':'the ')+(k==='by'?'Project Ben-Yehuda':k==='iip'?'ancient inscriptions of the Land of Israel':MX_N[k]));if(N.length)L.push(['Other sources',`The total also has matches from ${listAnd(N)}. A copy of a passage Sefaria’s results already have is shown with that passage and not counted again. The buttons above the list count each source separately, and the charts in Patterns count them too, apart from pages a computer read.`])}
  if(!$('#cmpTot').hidden)L.push(['More common or rarer','Your word is compared with words picked at random from those in at least 20 passages, each searched the same way.']);
@@ -5280,13 +5293,13 @@ async function scopeFromQ(q){const sp=inSplit(q);const cents=centOpts(sp.w);
  let it=cents.length&&/^\d/.test(sp.w)?cents[0]:null;
  if(!it){scopeMsg('Looking up “'+esc(sp.w)+'”…');await loadPlaces();if(!PL.items){scopeMsg('The list of books didn’t load. Check your connection and try again.');return null}
   const m=placeMatches(sp.w,1)[0];if(m&&(m.cent||m.sc>=80))it=m;
-  else{const n=nearest(sp.w);scopeMsg('No book or section is called “'+esc(sp.w)+'”.'+(n?' Did you mean <button type="button" id="scopeFix" data-k="'+esc(n.k)+'">'+esc(n.t)+'</button>?':' Tap Search in to look one up.'));
+  else{const n=nearest(sp.w);scopeMsg('No book or section is called “'+esc(sp.w)+'”.'+(n?' Did you mean <button type="button" id="scopeFix" data-k="'+esc(n.k)+'">'+esc(n.t)+'</button>?':' Use the first button under the search box to look one up.'));
    if(n)PL.fix={q:sp.q,it:n};return null}}
  scopeMsg('');$('#q').value=sp.q;$('#q').dir=HEB.test(sp.q)?'rtl':'ltr';setScope(it,false,true);return sp.q}
 function rScope(){const box=$('#scopeChips');if(!box)return;
  const ch=S.filters.map((f,i)=>`<span class="sx">In: ${esc(f.split('/').pop())}<button type="button" data-nx="${i}" aria-label="Stop searching only in ${esc(f.split('/').pop())}" title="${esc(f.split('/').join(' › '))}">×</button></span>`);
  if(S.cent!==null)ch.push(`<span class="sx">${esc(S.cent==='u'?'Undated works':centLabel(S.cent).replace(/ c\. CE$/,' century').replace(/ c\. BCE$/,' century BCE'))}<button type="button" data-nc="1" aria-label="Remove the century">×</button></span>`);
- box.innerHTML=ch.join('');const b=$('#scopeBtn');b.innerHTML=ch.length?'+ Add':'Search in: <b>whole library</b> ▾';b.setAttribute('aria-label',ch.length?'Add a book, section or century':'Search in: whole library. Choose a book, section or century')}
+ box.innerHTML=ch.join('');const b=$('#scopeBtn');b.innerHTML=ch.length?'+ Add':'Whole library ▾';b.setAttribute('aria-label',ch.length?'Add a book, section or century':'Whole library. Choose a book, section or century to search in')}
 function rgList(){const v=$('#rgIn').value,ms=placeMatches(v),he=HEB.test(v);PL.ms=ms;PL.act=0;
  $('#rgList').innerHTML=ms.map((m,i)=>`<li role="option" id="rgo${i}" aria-selected="${i===0}"${i===0?' class="act"':''}><button type="button" tabindex="-1" data-rgi="${i}"${he?' dir="rtl" style="text-align:right"':''}><span>${he&&m.he?`<b dir="rtl" lang="he" class="he1">${esc(m.he)}</b> <bdi class="x" dir="ltr">${esc(m.t)}</bdi>`:`<b>${esc(m.t)}</b>`}${m.x?` <span class="x">${esc(m.x)}</span>`:''}${m.cat&&m.n>1?` <span class="x">(${m.n.toLocaleString()} books)</span>`:''}</span><small><bdi dir="ltr">${esc(m.c)}</bdi></small></button></li>`).join('');
  $('#rgIn').setAttribute('aria-activedescendant',ms.length?'rgo0':'');
@@ -5885,10 +5898,10 @@ const SRC=[
 const srcOff=new Set(store.get('srcOff',[]));
 function srcOn(id){return id==='sef'||!srcOff.has(id)}
 function srcSw(x){return `<label class="sw"><input type="checkbox" role="switch" data-srcid="${x.id}" ${srcOn(x.id)?'checked':''} aria-label="${x.name}"><span aria-hidden="true">${srcOn(x.id)?'On':'Off'}</span></label>`}
-function srcList(){$('#srcList').innerHTML=SRC.map(x=>`<li data-li="${x.id}"><h3><a href="${x.url}" target="_blank" rel="noopener">${x.name}</a></h3>${x.id==='sef'?'<span class="on1">Always on</span>':srcSw(x)}<div class="sd"><p>${x.what}</p><p><b>Adds:</b> ${x.adds}</p><p class="muted">${x.lic}${x.id==='sef'?' To leave out part of the library, use <button type="button" class="linkbtn" id="srcScope">Search in</button>.':''}</p></div></li>`).join('');
+function srcList(){$('#srcList').innerHTML=SRC.map(x=>`<li data-li="${x.id}"><h3><a href="${x.url}" target="_blank" rel="noopener">${x.name}</a></h3>${x.id==='sef'?'<span class="on1">Always on</span>':srcSw(x)}<div class="sd"><p>${x.what}</p><p><b>Adds:</b> ${x.adds}</p><p class="muted">${x.lic}${x.id==='sef'?' To leave out part of the library, use <button type="button" class="linkbtn" id="srcScope">choose what to search in</button>.':''}</p></div></li>`).join('');
  srcSync()}
 function srcSync(){const n=SRC.filter(x=>srcOn(x.id)).length;
- $('#srcBtn').innerHTML=`Data sources: <b>${n===SRC.length?'all':n===1?'Sefaria only':n+' of '+SRC.length}</b>`;
+ $('#srcBtn').innerHTML=(n===SRC.length?'All sources':n===1?'Sefaria only':n+' of '+SRC.length+' sources')+' ▾';
  $('#srcAll').hidden=SRC.length<3;$('#srcAll').textContent=n===1?'Turn all on':'Use Sefaria only';
  document.querySelectorAll('[data-srcid]').forEach(i=>{const on=srcOn(i.dataset.srcid);i.checked=on;const t=i.parentElement.querySelector('span');if(t)t.textContent=on?'On':'Off'});
  document.querySelectorAll('#srcList [data-li]').forEach(l=>l.classList.toggle('off',!srcOn(l.dataset.li)));
@@ -5902,7 +5915,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(
 $('#srcClose').addEventListener('click',()=>$('#srcDlg').close());
 $('#srcAll').addEventListener('click',()=>{const only=SRC.filter(x=>srcOn(x.id)).length===1;SRC.slice(1).forEach(x=>only?srcOff.delete(x.id):srcOff.add(x.id));srcSync();srcApply()});
 $('#optBtn').addEventListener('click',()=>{const o=$('#opts');o.hidden=!o.hidden;$('#optBtn').setAttribute('aria-expanded',String(!o.hidden))});
-$('#qform').addEventListener('submit',e=>{e.preventDefault();if(!$('#q').value.trim()){goHome();return}S.vis=false;S.cmp=false;S.goRes=true;search(0,true)});
+$('#qform').addEventListener('submit',e=>{e.preventDefault();if(!$('#q').value.trim()){goHome();return}if(!S.q||S.cmp)[S.vis,S.wd]=store.get('tab',[false,false]);S.cmp=false;if(S.vis){S.tf='all';C.note=''}S.goRes=true;search(0,true)});
 document.addEventListener('submit',e=>{if(e.target.id!=='gemForm')return;e.preventDefault();GEM.typed=$('#gemIn').value.trim();drawGem()});
 $('#exs').addEventListener('click',e=>{const b=e.target.closest('[data-exq]');if(b)exGo(b.dataset.exq)});
 $('#hvTiles').addEventListener('click',e=>{const b=e.target.closest('[data-tq]');if(!b)return;const id=b.dataset.tc;exGo(b.dataset.tq);
@@ -5918,7 +5931,11 @@ function exGo(q){$('#q').value=q;$('#q').dir=dirOf(q);
  if(navigator.connection&&navigator.connection.saveData)return;addEventListener('load',()=>setTimeout(()=>('requestIdleCallback'in window)?requestIdleCallback(go,{timeout:4000}):go(),1500),{once:true})})();
 $('#exs').addEventListener('pointerover',e=>{const b=e.target.closest('[data-exq]');if(b)exPack(b.dataset.exq)});
 $('#exs').addEventListener('focusin',e=>{const b=e.target.closest('[data-exq]');if(b)exPack(b.dataset.exq)});
-$('#goVis').addEventListener('click',()=>{const typed=!!$('#q').value.trim();if(!typed&&!S.q){$('#q').focus();return}S.vis=true;S.wd=false;S.cmp=false;S.tf='all';C.note='';S.goRes=true;search(0,typed)});
+/* results open on the tab in view; for a first search, on the tab this visitor picked last, or Passages */
+document.querySelector('.rtabs').addEventListener('click',e=>{if(e.target.closest('button'))setTimeout(()=>{if(S.q&&!S.cmp)store.set('tab',[!!S.vis,S.wd||false])})});
+/* what the header's box does: w a word or phrase, q trace a quotation, c check an AI answer */
+function sMode(m){document.querySelector('header').dataset.m=m;$('#qtBox').hidden=m!=='q';$('#ckBox').hidden=m!=='c';[['w','#wdBtn'],['q','#qtBtn'],['c','#ckBtn']].forEach(([k,b])=>$(b).setAttribute('aria-pressed',String(k===m)));if(m!=='w')rgClose()}
+$('#wdBtn').addEventListener('click',()=>{sMode('w');$('#q').focus()});
 $('#q').addEventListener('input',e=>{e.target.dir=HEB.test(e.target.value)?'rtl':'ltr';if(!e.target.value&&!e.inputType)goHome()});
 /* the X in the search box (or Escape, or Enter on an empty box) clears that search: its results go and the home page is back. Backspacing to type another word doesn't, so the results stay until the next search. Browsers differ: Safari's X sends an input event with no inputType, Chrome's also a search event */
 $('#q').addEventListener('search',()=>{if(!$('#q').value.trim())goHome()});
@@ -6384,7 +6401,7 @@ function qtJoin(P,rows){
 }
 const qtBody=(x,heb,start)=>({query:x.q,type:'text',field:heb?'naive_lemmatizer':'exact',slop:x.slop,start,size:x.all?500:200,filters:[],filter_fields:[],source_proj:['ref','heRef','path','version','lang','comp_date','categories','languageFamilyName'],sort_method:'score',sort_fields:['pagesheetrank'],sort_score_missing:0.04});
 function qtMsg(t){const m=$('#qtMsg');m.textContent=t||'';m.hidden=!t}
-function qtOpen(on,focus){const b=$('#qtBox');b.hidden=!on;$('#qtBtn').setAttribute('aria-expanded',String(on));if(on)ckOpen(false);if(on&&focus)$('#qtIn').focus()}
+function qtOpen(on,focus){sMode(on?'q':'w');if(on&&focus)$('#qtIn').focus()}
 /* a text to trace: at once if it's short enough, otherwise into the box, to pick a line from */
 function qtFrom(text){
  const t=qtPlain(text).replace(/\s+/g,' ').trim(),n=qtWords(t).length;closeViewer();
@@ -6397,8 +6414,8 @@ const qtDir=()=>{const i=$('#qtIn');i.dir=!i.value||HEB.test(i.value)?'rtl':'ltr
 function qtOff(){ckOff();CK.back=false;if(!QT.on)return;QT.on=false;QT.run++;QT.busy=false;document.body.classList.remove('tracing');$('#qtOut').hidden=true;$('#vtag').hidden=false}
 async function qtRun(text){
  const all=qtWords(text=qtPlain(text).replace(/\s+/g,' ').trim());
- if(all.length<3){qtOpen(true,true);qtMsg(all.length?'Paste at least three words. For one or two words, use the search box above.':'Paste a passage first.');return}
- qtMsg('');qtOpen(false);if(CK.on){ckOff();CK.back=true}
+ if(all.length<3){qtOpen(true,true);qtMsg(all.length?'Paste at least three words. For one or two words, choose Word or phrase.':'Paste a passage first.');return}
+ qtMsg('');qtOpen(true);if(CK.on){ckOff();CK.back=true}
  const back=S.q?{h:shareHash(),q:S.q}:QT.on?QT.back:null;if(S.q){goHome();$('#q').value=''}
  const id=++QT.run,P=all.slice(0,QT_MAX),heb=P.filter(p=>HEB.test(p.n)).length*2>P.length;
  Object.assign(QT,{on:true,text,P,heb,rows:[],back,busy:true,done:0,plan:[],fail:0,more:0,cut:all.length-P.length,lv:'all',corp:'',cent:null,shown:QT_PAGE,word:-1,at:today(),err:null});
@@ -6492,7 +6509,7 @@ function qtNote(){
  const c={same:0,close:0,part:0};QT.rows.forEach(r=>c[r.j.lv]++);
  return`Parallels were located with Mareh Makom (${location.origin+location.pathname}), which queries the Sefaria library through its public API, on ${QT.at}. The passage traced was: “${QT.P.map(p=>p.t).join(' ')}”. ${QT.plan.length} overlapping searches of its words were sent${QT.fail?` (${QT.fail} did not finish)`:''}, and each passage they returned was compared with it word by word${QT.heb?', ignoring vowels, prefixes and fuller or shorter spelling':''}. ${QT.rows.length.toLocaleString()} passages share enough of the wording to be listed: ${c.same.toLocaleString()} with the same wording, ${c.close.toLocaleString()} with small changes and ${c.part.toLocaleString()} with part of it. The matching is automatic: it can miss a loose paraphrase, and a shared phrase does not by itself show that one text quotes another. Dates are Sefaria’s dates for each book. Link: ${location.href}`;
 }
-$('#qtBtn').addEventListener('click',()=>{const on=$('#qtBox').hidden;qtMsg('');qtOpen(on,true)});
+$('#qtBtn').addEventListener('click',()=>{qtMsg('');qtOpen(true,true)});
 $('#qtIn').addEventListener('input',()=>{qtDir();qtMsg('')});
 $('#qtIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();qtRun(e.target.value)}else if(e.key==='Escape'){qtOpen(false);$('#qtBtn').focus()}});
 $('#qtGo').addEventListener('click',()=>qtRun($('#qtIn').value));
@@ -6648,12 +6665,12 @@ async function ckRef(c,run){
 }
 function ckOff(){if(!CK.on)return;CK.on=false;CK.run++;CK.busy=false;document.body.classList.remove('tracing');$('#ckOut').hidden=true;$('#vtag').hidden=false}
 /* back from tracing one of its quotations: the finished check is still here, an unfinished one starts again */
-function ckBack(){qtOff();if(CK.done){CK.on=true;$('#vtag').hidden=true;try{history.replaceState(null,'',location.pathname)}catch(e){}render();ckDraw();$('#ckOut').scrollIntoView({block:'start'})}else ckRun(CK.raw)}
+function ckBack(){qtOff();ckOpen(true);if(CK.done){CK.on=true;$('#vtag').hidden=true;try{history.replaceState(null,'',location.pathname)}catch(e){}render();ckDraw();$('#ckOut').scrollIntoView({block:'start'})}else ckRun(CK.raw)}
 function ckMsg(t){const m=$('#ckMsg');m.textContent=t||'';m.hidden=!t}
-function ckOpen(on,focus){$('#ckBox').hidden=!on;$('#ckBtn').setAttribute('aria-expanded',String(on));if(on){qtOpen(false);if(focus)$('#ckIn').focus()}}
+function ckOpen(on,focus){sMode(on?'c':'w');if(on&&focus)$('#ckIn').focus()}
 async function ckRun(raw){
  raw=String(raw||'');if(qtWords(raw).length<4){ckOpen(true,true);ckMsg('Paste the answer first, with its quotations.');return}
- ckMsg('');ckOpen(false);if(S.q){goHome();$('#q').value=''}qtOff();
+ ckMsg('');ckOpen(true);if(S.q){goHome();$('#q').value=''}qtOff();
  const run=++CK.run,cut=raw.length>CK_LEN,{T,blocks}=ckClean(raw.slice(0,CK_LEN));
  Object.assign(CK,{on:true,raw,T,Q:[],C:[],busy:true,done:false,err:null,short:0,cut,rest:0,at:today(),c:new Map(),stage:'refs',reffail:false});
  $('#vtag').hidden=true;try{history.replaceState(null,'',location.pathname)}catch(e){}render();ckDraw();
@@ -6728,7 +6745,7 @@ function ckDraw(){
   h+='<p class="cknote">Found means the words are real, not that the answer explains them correctly. Not found means this site couldn’t find them in Sefaria’s library, which doesn’t prove they were made up.</p>';
   const more=[CK.short?`${ckN(CK.short,'shorter quoted phrase')} skipped, since a few words turn up almost anywhere.`:'',CK.rest?`Only the first ${CK_MAX} quotations were checked; ${CK.rest} more ${CK.rest===1?'was':'were'} left.`:'',CK.cut?`Only the first ${CK_LEN.toLocaleString()} characters were read.`:''].filter(Boolean);if(more.length)h+=`<p class="muted small">${more.join(' ')}</p>`}
  if(CK.stage!=='refs'){h+=`<div class="ckg${Q.length?'':' one'}"><section class="ckans" aria-label="The answer, marked"><h3>The answer, marked</h3>${ckMarked()}</section>${Q.length?`<section aria-label="Each quotation"><h3>Each quotation</h3><p class="cmpkey qtkey"><span><mark>Marked</mark> words are in the quotation.</span><span><u>Underlined</u> words are different or added.</span></p><ol class="ckl">${Q.map(ckCard).join('')}</ol></section>`:''}</div>`;
-  h+=`<details class="cmore" id="ckHow"${$('#ckHow[open]')?' open':''}><summary>How checking works</summary><p>The answer goes to Sefaria’s reference finder, which reads the places it names. Each quotation is compared, word by word, with every edition Sefaria has of the passage named beside it, then with the rest of that chapter or the pages around it. If it isn’t there, a few short searches look for it across the library, the way Trace a passage does. Vowels, prefixes and fuller or shorter Hebrew spellings don’t count as differences. The site keeps nothing you paste. Hebrew and Aramaic are checked best; an English quotation can only be matched to the translations Sefaria has.</p></details>`}
+  h+=`<details class="cmore" id="ckHow"${$('#ckHow[open]')?' open':''}><summary>How checking works</summary><p>The answer goes to Sefaria’s reference finder, which reads the places it names. Each quotation is compared, word by word, with every edition Sefaria has of the passage named beside it, then with the rest of that chapter or the pages around it. If it isn’t there, a few short searches look for it across the library, the way Trace a quotation does. Vowels, prefixes and fuller or shorter Hebrew spellings don’t count as differences. The site keeps nothing you paste. Hebrew and Aramaic are checked best; an English quotation can only be matched to the translations Sefaria has.</p></details>`}
  o.innerHTML=h;if(fo){const b=o.querySelector(`[data-ck="${fo}"]`);if(b)b.focus({preventScroll:true})}
 }
 function ckReport(){
@@ -6750,8 +6767,7 @@ const CK_EX=`Judaism places great weight on every single life. The Mishnah teach
 The Torah commands ואהבת לרעך כמוך אני יהוה (Leviticus 19:18), and Hillel summed it up: “What is hateful to you, never do to any other person” (Shabbat 31a).
 
 Rabbi Akiva said, “Beloved is man, for he was created in the image” (Berakhot 5b). The Talmud adds, “A person who saves a stranger has planted a garden in heaven” (Berakhot 99a).`;
-$('#ckBtn').addEventListener('click',()=>{const on=$('#ckBox').hidden;ckMsg('');ckOpen(on)});
-$('#qtBtn').addEventListener('click',()=>{if(!$('#qtBox').hidden)ckOpen(false)});
+$('#ckBtn').addEventListener('click',()=>{ckMsg('');ckOpen(true,true)});
 $('#ckIn').addEventListener('input',()=>ckMsg(''));
 $('#ckIn').addEventListener('paste',e=>{const t=e.clipboardData&&ckHtml(e.clipboardData.getData('text/html')||'');if(!t)return;e.preventDefault();e.target.setRangeText(t,e.target.selectionStart,e.target.selectionEnd,'end');ckMsg('')});
 $('#ckIn').addEventListener('keydown',e=>{if(e.key==='Escape'){ckOpen(false);$('#ckBtn').focus()}else if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();ckRun(e.target.value)}});
