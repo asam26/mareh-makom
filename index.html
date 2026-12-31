@@ -6683,6 +6683,8 @@ async function ckRefs(T){
 }
 /* a passage from Sefaria, asked for once per check */
 function ckText(ref,heb){const k=(heb?'h|':'e|')+ref;if(!CK.c.has(k))CK.c.set(k,api('/api/v3/texts/'+encodeURIComponent(ref)+'?version='+(heb?'hebrew':'english')+'|all').catch(e=>{if(!/HTTP 404/.test(e.message))CK.c.delete(k);throw e}));return CK.c.get(k)}
+/* one search, also kept, so that trying a quotation again asks only for what failed */
+function ckHits(x,heb){const b=qtBody(x,heb,0),k='s|'+JSON.stringify(b);if(!CK.c.has(k))CK.c.set(k,api('/api/search-wrapper',{...b,size:200}).catch(e=>{CK.c.delete(k);throw e}));return CK.c.get(k)}
 /* the quotation split where it leaves words out, so each piece is looked for on its own */
 function ckP(t,F){const P=qtWords(t).slice(0,240);qtWeigh(P,F);const cut=[0];for(const m of t.matchAll(/…|\.\s?\.\s?\.|\[\s*\]/g)){const i=P.findIndex(p=>p.i>m.index);if(i-cut[cut.length-1]>=3&&P.length-i>=3)cut.push(i)}return{P,cut:[...cut,P.length]}}
 /* every word there and nothing added between them is the same wording; anything else is a change worth seeing, down to a missing "not" */
@@ -6712,7 +6714,7 @@ async function ckTrace(q,run,book){
  const P=q.P.slice(0,QT_MAX),all=qtPlan(P),n=all.length,pick=k=>Array.from({length:Math.min(k,n)},(_,i)=>all[Math.round(i*(n-1)/Math.max(1,Math.min(k,n)-1))]),first=pick(5),rounds=[first,pick(12).filter(x=>!first.includes(x))];
  const found=new Map();let fail=0,sent=0,rows=[];
  for(const r of rounds){const todo=[...r];
-  await Promise.all([0,1].map(async()=>{while(todo.length&&run===CK.run){const x=todo.shift();sent++;try{const d=await api('/api/search-wrapper',{...qtBody(x,q.heb,0),size:200});
+  await Promise.all([0,1].map(async()=>{while(todo.length&&run===CK.run){const x=todo.shift();sent++;try{const d=await ckHits(x,q.heb);
    (d.hits&&d.hits.hits||[]).forEach(h=>{const r=parse({hits:{hits:[h]}}).rows[0];let f=found.get(r.ref+'|'+r.ver);if(!f)found.set(r.ref+'|'+r.ver,f={r,fr:new Set()});const hl=h.highlight||{};(hl.naive_lemmatizer||hl.exact||Object.values(hl)[0]||[]).forEach(t=>f.fr.add(qtPlain(t)))})}catch(e){fail++;CK.err=e}}}));
   if(run!==CK.run)return null;
   rows=[...found.values()].map(f=>({r:f.r,j:qtJudge(P,[...f.fr])})).filter(x=>x.j.ok).sort((a,b)=>b.j.cov-a.j.cov);
@@ -6761,14 +6763,18 @@ function ckOff(){if(!CK.on)return;CK.on=false;CK.run++;CK.busy=false;document.bo
 function ckBack(){qtOff();ckOpen(true);if(CK.done){CK.on=true;$('#vtag').hidden=true;try{history.replaceState(null,'',location.pathname)}catch(e){}render();ckDraw();$('#ckOut').scrollIntoView({block:'start'})}else ckRun(CK.raw)}
 function ckMsg(t){const m=$('#ckMsg');m.textContent=t||'';m.hidden=!t}
 function ckOpen(on,focus){sMode(on?'c':'w');if(on&&focus)$('#ckIn').focus()}
-async function ckRun(raw){
- raw=String(raw||'');if(qtWords(raw).length<4){ckOpen(true,true);ckMsg('Paste the answer first, with its quotations.');return}
+function ckStart(raw){
  ckMsg('');ckOpen(true);if(S.q){goHome();$('#q').value=''}qtOff();
  const run=++CK.run,cut=raw.length>CK_LEN,{T,blocks}=ckClean(raw.slice(0,CK_LEN));
- Object.assign(CK,{on:true,raw,T,Q:[],C:[],busy:true,done:false,err:null,short:0,cut,rest:0,at:today(),c:new Map(),stage:'refs',reffail:false});
+ Object.assign(CK,{on:true,raw,T,Q:[],C:[],busy:true,done:false,err:null,short:0,cut,rest:0,at:today(),c:new Map(),stage:'refs',reffail:false,again:false,saved:false});
  $('#vtag').hidden=true;try{history.replaceState(null,'',location.pathname)}catch(e){}render();ckDraw();
  requestAnimationFrame(()=>$('#ckOut').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}));
- const[F,C]=await Promise.all([cmFreq(),ckRefs(T).catch(e=>{CK.err=e;return null})]);if(run!==CK.run)return;
+ return{run,T,blocks};
+}
+async function ckRun(raw){
+ raw=String(raw||'');if(qtWords(raw).length<4){ckOpen(true,true);ckMsg('Paste the answer first, with its quotations.');return}
+ const{run,T,blocks}=ckStart(raw);
+ const[F,C]=await Promise.all([cmFreq(),ckRefs(T).catch(()=>sleep(4000).then(()=>run===CK.run?ckRefs(T):null)).catch(e=>{CK.err=e;return null})]);if(run!==CK.run)return;
  CK.reffail=!C;CK.C=C||[];const{Q,short}=ckQuotes(T,blocks,CK.C);CK.short=short;CK.rest=Math.max(0,Q.length-CK_MAX);CK.Q=Q.slice(0,CK_MAX);CK.stage='quotes';
  track('check-answer',{quotes:Q.length,refs:CK.C.length});ckDraw();
  /* the same words quoted twice are looked up once */
@@ -6776,8 +6782,19 @@ async function ckRun(raw){
  const refs=CK.C.slice(0,60);
  await Promise.all([...[0,1].map(async()=>{while(todo.length&&run===CK.run){const q=todo.shift();try{await ckOne(q,run,F)}catch(e){CK.err=e;q.st='err'}if(run===CK.run)ckDraw()}}),
   (async()=>{for(const c of refs){if(run!==CK.run)return;await ckRef(c,run)}})()]);
- if(run!==CK.run)return;CK.Q.forEach(q=>{if(q.twin){const{s,e,t,twin}=q;Object.assign(q,twin,{s,e,t,twin})}});
+ /* what Sefaria didn't answer is asked again, first after a few seconds, then after the pause that follows two timeouts */
+ for(const ms of[4000,21000]){if(run!==CK.run)return;const L=CK.Q.filter(q=>q.st==='err'),R=refs.filter(c=>c.st==='err');if(!L.length&&!R.length)break;
+  CK.again=true;ckDraw();await sleep(ms);for(const q of L){if(run!==CK.run)return;['st','hit','seen','close','also','fail'].forEach(k=>delete q[k]);try{await ckOne(q,run,F)}catch(e){CK.err=e;q.st='err'}if(run===CK.run)ckDraw()}
+  for(const c of R){if(run!==CK.run)return;await ckRef(c,run)}}
+ if(run!==CK.run)return;CK.again=false;CK.Q.forEach(q=>{if(q.twin){const{s,e,t,twin}=q;Object.assign(q,twin,{s,e,t,twin})}});
  CK.busy=false;CK.done=true;ckDraw();
+}
+/* the sample answer opens with results saved by previews/sample-check.mjs, so it always works in full. If the file can't load, or the sample has changed since, it is checked live */
+async function ckSample(){
+ $('#ckIn').value=CK_EX;const X=await fetch('data/examples/ai-answer.json').then(r=>r.ok?r.json():null).catch(()=>null);
+ if(!X||X.raw!==CK_EX){ckRun(CK_EX);return}
+ ckStart(CK_EX);const back=x=>x&&{...x,j:{...x.j,got:new Map(x.j.got),parts:x.j.parts.map(p=>({...p,W:qtWords(p.f)}))}};
+ Object.assign(CK,{C:X.C,Q:X.Q.map(q=>({...q,cite:q.cite>=0?X.C[q.cite]:null,hit:back(q.hit),seen:back(q.seen),close:back(q.close)})),at:X.at,stage:'quotes',saved:true,busy:false,done:true});track('check-sample');ckDraw();
 }
 const ckN=(n,s)=>`${n.toLocaleString()} ${s}${n===1?'':'s'}`;
 const ckRow=x=>({ref:x.ref,he:x.he,path:x.path,ver:x.v.versionTitle,lang:x.v.language,fam:x.v.languageFamilyName,date:x.date,frag:x.j.parts.map(p=>qtMark(p,true)).join(' … ')});
@@ -6827,8 +6844,9 @@ function ckDraw(){
  const o=$('#ckOut');document.body.classList.toggle('tracing',CK.on||QT.on);o.hidden=!CK.on;if(!CK.on)return;
  const Q=CK.Q,n=ckCount(),done=Q.filter(q=>q.st||q.twin).length,fo=document.activeElement&&o.contains(document.activeElement)&&document.activeElement.dataset.ck;
  let h=`<div class="sech"><h2 id="ckH" tabindex="-1">Quotations in this answer</h2><div class="tools"><button type="button" class="btn" data-ck="edit">Check another answer</button>${!CK.busy&&Q.length?'<button type="button" class="btn" data-ck="report">Copy a report</button>':''}</div></div>`;
- if(CK.busy)h+=`<div class="ckwait" role="status"><span>${CK.stage==='refs'?'Finding the quotations and references…':`Checking against Sefaria’s library: ${done} of ${ckN(Q.length,'quotation')} done…`}</span><div class="qtbar"><i style="width:${CK.stage==='refs'?4:Math.max(6,done/Math.max(1,Q.length)*100).toFixed(0)}%"></i></div></div>`;
+ if(CK.busy)h+=`<div class="ckwait" role="status"><span>${CK.stage==='refs'?'Finding the quotations and references…':CK.again?'Some searches didn’t go through, so they are being tried again…':`Checking against Sefaria’s library: ${done} of ${ckN(Q.length,'quotation')} done…`}</span><div class="qtbar"><i style="width:${CK.stage==='refs'?4:Math.max(6,done/Math.max(1,Q.length)*100).toFixed(0)}%"></i></div></div>`;
  const bad=ckBadRefs();
+ if(CK.saved)h+=`<p class="qtnote">This sample was written with one wrong reference and one made-up quotation, the last two, to show how each is marked. Its results were saved on ${esc(CK.at)}.</p>`;
  if(!CK.busy){
   if(Q.length)h+=`<p class="qtsum"><b>${ckN(Q.length,'quotation')} checked.</b> ${['ok','chg','else','none','err'].filter(k=>n[k]).map(k=>`<span class="ckst ${k}"><i aria-hidden="true">${CK_ST[k][1]}</i> ${CK_ST[k][0]}: ${n[k]}</span>`).join(' ')}</p>`;
   else h+='<p class="empty">No quotations to check. The site looks for text in quotation marks, block quotations, and Hebrew inside an English answer, of at least four words (three in Hebrew). If the answer quotes without marking it, add quotation marks around the words and check again.</p>';
@@ -6865,7 +6883,7 @@ $('#ckIn').addEventListener('input',()=>ckMsg(''));
 $('#ckIn').addEventListener('paste',e=>{const t=e.clipboardData&&ckHtml(e.clipboardData.getData('text/html')||'');if(!t)return;e.preventDefault();e.target.setRangeText(t,e.target.selectionStart,e.target.selectionEnd,'end');ckMsg('')});
 $('#ckIn').addEventListener('keydown',e=>{if(e.key==='Escape'){ckOpen(false);$('#ckBtn').focus()}else if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();ckRun(e.target.value)}});
 $('#ckGo').addEventListener('click',()=>ckRun($('#ckIn').value));
-$('#ckTry').addEventListener('click',()=>{$('#ckIn').value=CK_EX;ckRun(CK_EX)});
+$('#ckTry').addEventListener('click',ckSample);
 $('#ckOut').addEventListener('click',async e=>{
  const b=e.target.closest('[data-ck]');if(!b)return;e.preventDefault();const[a,v]=b.dataset.ck.split(':'),q=CK.Q[+v];
  if(a==='go'){const c=$('#ckq'+v);c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});c.focus({preventScroll:true});return}
