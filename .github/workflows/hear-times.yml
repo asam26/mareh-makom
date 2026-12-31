@@ -1,0 +1,53 @@
+# Finds when each word is said in Rabbi Dan Be'eri's recordings of Tanakh (archive.org, CC BY-SA 3.0), for "Hear it" on The word tab.
+# Runs by hand, or when the script changes on the branch it was written on. Free: standard runners cost nothing for a public repository.
+# Results go to hear-build/times/ on that branch.
+name: Hear it word times
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-9qwgh2]
+    paths: ['hear-build/job.py', 'hear-build/files.tsv']
+permissions:
+  contents: read
+concurrency: {group: hear-times, cancel-in-progress: true}
+jobs:
+  time:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v6
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v6
+        with: {python-version: '3.13'}
+      - name: Get the speech model
+        run: |
+          sudo apt-get install -y -q ffmpeg >/dev/null
+          pip install --quiet faster-whisper==1.2.1 ctranslate2==4.9.5 av==19.1.0 numpy==2.6.0 rapidfuzz==4.0.1
+          mkdir model; for f in config.json preprocessor_config.json tokenizer.json vocabulary.json model.bin; do curl -sSfL --retry 5 -o "model/$f" "https://huggingface.co/ivrit-ai/whisper-large-v3-turbo-ct2/resolve/72ad623a37947395efcc3933132353790e5a12f5/$f"; done
+          echo "db2a2265aa012c16c7db9edda3d699c99f984efdd3f2e22a72a8ce7e9720f3a2  model/model.bin" | sha256sum -c
+      - name: Time the words
+        run: HEAR_DIR=work HEAR_MODEL=model python hear-build/job.py ${{ matrix.n }} hear-build/files.tsv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: 'times-${{ matrix.n }}', path: work/out/, retention-days: 7}
+  save:
+    needs: time
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with: {path: got, merge-multiple: true}
+      - name: Save the times on this branch
+        env: {BRANCH: '${{ github.ref_name }}'}
+        run: |
+          [ "$BRANCH" != main ] || exit 0
+          mkdir -p hear-build/times; cp got/*.json hear-build/times/; ls hear-build/times | wc -l
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add hear-build/times; git commit -q -m "Hear it: word times for Rabbi Be'eri's recordings"; git pull -q --rebase origin "$BRANCH"; git push -q origin "HEAD:$BRANCH"
