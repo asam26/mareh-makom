@@ -24,6 +24,22 @@ These pictures are not covered by this repository's license. The labels below we
 | `planet-wheels`, `raphael` | Treatise on amulets and practical kabbalah, about 1860 to 1899, CAJS Rar Ms 698, folios 3r and 8v. University of Pennsylvania Libraries, through OPenn | Public domain |
 | `hexagram` | Amulet book, about 1875 to 1899, CAJS Rar Ms 790, folio 5v. University of Pennsylvania Libraries, through OPenn | Public domain |
 
+
+## Scenes from illuminated manuscripts
+
+All through OPenn, read on December 30, 2026. In `list.json` these have `"s": 1` and a folio, `f`.
+
+| Manuscript | Label |
+|---|---|
+| The Golden Haggadah, British Library, Add MS 27210 | Public domain |
+| The Barcelona Haggadah, British Library, Add MS 14761 | Public domain |
+| The Sister Haggadah, British Library, Or 2884 | Public domain |
+| The North French Miscellany, British Library, Add MS 11639 | Public domain |
+| The Leipnik Haggadah, by Joseph ben David of Leipnik, 1740, British Library, Sloane MS 3173 | Public domain |
+| Marriage contract, 1757, British Library, Or 6706 | Public domain |
+| Esther scroll, British Library, Or 1047 | Public domain |
+| `messiah`: the Rylands Ashkenazi Haggadah, The University of Manchester Library, Hebrew MS 7, folio 33a | CC BY 4.0 |
+
 The captions describe what can be read on the pictures or in the libraries' records. No scholar has checked them.
 
 To add a picture: put `id.jpg` (large) and `id-s.jpg` (small) here, add it to `list.json`, and list its words under `DG_W` in `index.html`.
